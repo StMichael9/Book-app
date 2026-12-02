@@ -1,11 +1,13 @@
+import logging
 import re
+import time
 from pathlib import Path
 from typing import Generator, Literal
 
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from fastapi import Request
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, event
 from sqlalchemy.exc import DisconnectionError, OperationalError
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
@@ -90,23 +92,49 @@ class Settings(BaseSettings):
 
 settings = Settings()
 
-# The API runs far from the database (about 60 ms per round trip). Writes are rare and must not fail because the tab sat
-# idle, so they ping each connection before use; the ping also recycles anything older than Neon's idle suspend.
+# A new connection must never hang: Neon's host resolves to several addresses, and with no limit one unanswered attempt
+# held requests for about 20 s (2 Dec). connect_timeout makes libpq give up on an address after 5 s and try the next;
+# keepalives let a silently dropped connection be noticed instead of waited on.
+_CONNECT_ARGS = ({"connect_timeout": 5, "keepalives": 1, "keepalives_idle": 30, "keepalives_interval": 10,
+                  "keepalives_count": 3} if settings.database_url.startswith("postgresql") else {})
+_db_log = logging.getLogger("bookvane.db")
+
+
+def _time_new_connections(target_engine, label: str) -> None:
+    """Log any new database connection that takes over a second to open, so slow connects show in the logs."""
+    @event.listens_for(target_engine, "do_connect")
+    def _start(dialect, conn_rec, cargs, cparams):
+        conn_rec.info["connect_started"] = time.monotonic()
+
+    @event.listens_for(target_engine, "connect")
+    def _done(dbapi_connection, conn_rec):
+        took = time.monotonic() - conn_rec.info.pop("connect_started", time.monotonic())
+        if took > 1:
+            _db_log.warning("slow database connect (%s pool): %.1f s", label, took)
+
+
+# Writes are rare and must not fail because the tab sat idle, so they ping each connection before use; the ping also
+# recycles anything older than Neon's idle suspend.
 engine = create_engine(
     settings.database_url,
     pool_pre_ping=True,
     pool_recycle=240,
+    connect_args=_CONNECT_ARGS,
 )
+_time_new_connections(engine, "write")
 
 SessionLocal = sessionmaker(bind=engine)
 
 # Reads are many and cheap to repeat, so they skip the ping: connections are recycled before Neon's idle suspend can
 # drop them, and a read whose connection died is retried once (ReadSession). They also need no BEGIN/ROLLBACK round
 # trips, so they run on an autocommit connection from their own pool.
-read_engine = create_engine(
+_read_engine = create_engine(
     settings.database_url,
     pool_recycle=240,
-).execution_options(isolation_level="AUTOCOMMIT")
+    connect_args=_CONNECT_ARGS,
+)
+_time_new_connections(_read_engine, "read")
+read_engine = _read_engine.execution_options(isolation_level="AUTOCOMMIT")
 
 # Only routes that never write or stream may use it. Exports stream with server-side cursors, and imports and
 # every non-GET request keep ordinary transactions.
