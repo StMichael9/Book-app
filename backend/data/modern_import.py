@@ -22,8 +22,8 @@ from models import Book
 from data.taxonomy import GENRES, SUBJECT_ALIASES
 from data.top_up import _search, top_up
 
-MAX_LIMIT = 2000          # the gate's own daily cap (CATALOGUE_PROMOTE_DAILY_CAP) stops a run earlier if it is lower
-DEFAULT_LIMIT = 2000
+MAX_LIMIT = 5000          # the gate's daily cap (CATALOGUE_PROMOTE_DAILY_CAP) also applies; the workflow raises it for this job
+DEFAULT_LIMIT = 5000
 OVERALL_PAGES = 30        # pages of 100; a run stops early once it has added its limit, so deep pages cost nothing until needed
 GENRE_PAGES = 10
 PER_GENRE = 100
