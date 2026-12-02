@@ -2,12 +2,9 @@ name: Catalogue modern import
 
 # Add Open Library's most-read books first published in the last N years (default 10), through the same gate as every other
 # import. A manual run starts as a dry run: it writes nothing and lists the books it would add in the run summary.
-# Scheduled runs (every 6 hours, queued one after another) happen only while the repository variable CATALOGUE_MODERN is 'on'.
-# Each run adds up to 5000 books and stops at
-# CATALOGUE_MODERN_TARGET books in the catalogue (Michael, 2 Dec: 80000, check, then 100000) or at 512 MB of database.
+# Manual only. It works directly against the database, so it keeps Neon busy for the whole run: bulk growth goes through
+# "Catalogue stage batch" (built on the runner, loaded in one short transaction) instead.
 on:
-  schedule:
-    - cron: "30 */6 * * *"
   workflow_dispatch:
     inputs:
       limit:
@@ -43,7 +40,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 340
     environment: catalogue-production
-    if: ${{ github.event_name != 'schedule' || vars.CATALOGUE_MODERN == 'on' }}
     defaults:
       run:
         working-directory: backend
@@ -54,11 +50,9 @@ jobs:
       IS_DEV: "false"
       CATALOGUE_USER_AGENT: ${{ vars.CATALOGUE_USER_AGENT }}
       LIMIT: ${{ inputs.limit || '5000' }}
-      # This job only: 4 runs a day of up to 5000 (Michael, 2 Dec). The app's own reader-pick cap is unchanged.
-      CATALOGUE_PROMOTE_DAILY_CAP: "20000"
       SINCE_YEARS: ${{ inputs.since_years || '10' }}
       TARGET_BOOKS: ${{ inputs.target_books || vars.CATALOGUE_MODERN_TARGET }}
-      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+      DRY_RUN: ${{ inputs.dry_run }}
     steps:
       - uses: actions/checkout@v4
         with:

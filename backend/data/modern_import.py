@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import json
 import logging
 import os
 
@@ -84,6 +85,7 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--target-books", type=int, default=None, help="stop once the catalogue holds this many books")
     parser.add_argument("--max-mb", type=float, default=MAX_DATABASE_MB, help="stop once the database reaches this size")
+    parser.add_argument("--report-json", help="also write the counts to this file")
     args = parser.parse_args()
     url = os.getenv("CATALOGUE_DATABASE_URL")
     if not url:
@@ -93,8 +95,12 @@ def main() -> None:
     picked: list[str] = []
     try:
         with Session(engine) as db:
-            print("modern import:", modern_import(db, args.limit, args.since_years, args.dry_run, picked=picked,
-                                                         target_books=args.target_books, max_mb=args.max_mb))
+            result = modern_import(db, args.limit, args.since_years, args.dry_run, picked=picked,
+                                   target_books=args.target_books, max_mb=args.max_mb)
+            print("modern import:", result)
+            if args.report_json:
+                with open(args.report_json, "w") as handle:
+                    json.dump(result, handle)
         print(f"\n{'Would add' if args.dry_run else 'Added'} ({len(picked)}):")
         for line in picked:
             print("-", line)
