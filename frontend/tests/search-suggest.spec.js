@@ -235,6 +235,27 @@ test.describe("with SEARCH_SUGGEST on", () => {
     await expect(list(page).getByText("Du old")).toHaveCount(0);
   });
 
+  test("typing on keeps the last list in place, dimmed and not clickable, until the new answer replaces it", async ({ page, app }) => {
+    const row = (id, title) => ({ id, title, authors: [], cover_url: null, year: null });
+    app.suggest = q => (q === "four" ? { body: [row(31, "Tales of a Fourth Grade Nothing"), row(32, "The fourth war")] }
+      : q === "fourt" ? { delay: 900, body: [row(41, "Fourth Wing"), row(42, "The fourth war")] } : null);
+    await visit(page, "/book/9001");
+    const input = header(page);
+    await typeSlowly(input, "four");
+    await expect(list(page).getByRole("option").first()).toContainText("Tales of a Fourth Grade Nothing");
+    await input.pressSequentially("t");
+    // The old list holds its place while the answer is on its way: no blink, and a click on it opens nothing.
+    const first = list(page).getByRole("option").first();
+    await expect(first).toContainText("Tales of a Fourth Grade Nothing");
+    await expect(first).toHaveAttribute("aria-disabled", "true");
+    await first.click({ force: true }); // a real pointer does not wait for it to be enabled
+    await expect(page).toHaveURL(/\/book\/9001$/);
+    await expect(first).toContainText("Fourth Wing");
+    await expect(first).not.toHaveAttribute("aria-disabled", "true");
+    await first.click();
+    await expect(page).toHaveURL(/\/book\/41$/);
+  });
+
   test("an answer for words no longer in the field is dropped", async ({ page, app }) => {
     app.suggest = q => (q === "dune" ? { delay: 600 } : null);
     await visit(page, "/book/9001");
