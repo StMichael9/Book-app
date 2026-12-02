@@ -22,3 +22,6 @@
 @media (max-width: 900px), (hover: none) { .bv-root .bv-suggest-hint { display: none; } }
 @keyframes bv-suggest-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .bv-root .bv-suggest { animation: none; } }
+/* Waiting for the answer to newer typing: the last list holds its place, dimmed, and its books are not clickable. */
+.bv-root .bv-suggest.is-stale .bv-suggest-row:not(.bv-suggest-all) { opacity: 0.55; cursor: default; }
+@media (hover: hover) { .bv-root .bv-suggest.is-stale .bv-suggest-row:not(.bv-suggest-all):hover { box-shadow: none; } }

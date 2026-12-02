@@ -50,9 +50,15 @@ function useSuggestions(text, enabled) {
     return () => { clearTimeout(timer); controller.abort(); };
   }, [active, key, query]);
   const cached = answers.get(key);
-  const items = !active ? null : cached ?? (state.key === key ? state.items : null);
+  const fresh = !active ? null : cached ?? (state.key === key ? state.items : null);
   const failed = active && !cached && state.key === key && state.failed;
-  return { items, failed, active };
+  // While the next answer is on its way the last list stays where it was (stale), so rows never vanish and reappear under the
+  // pointer. A stale list is dimmed and its books ignore clicks; it is dropped when the field is cleared or an answer fails.
+  const [shown, setShown] = useState(null);
+  if (fresh && shown !== fresh) setShown(fresh);
+  if ((!active || failed) && shown) setShown(null);
+  const items = fresh ?? (active && !failed ? shown : null);
+  return { items, failed, active, stale: !fresh && items !== null };
 }
 
 // The search field with its suggestion list (the ARIA combobox pattern). `children` (an icon) sit beside the field. The list
@@ -62,12 +68,12 @@ export default function SearchSuggest({ value, onChange, onSeeAll, inputProps = 
   const listId = useId(), id = suffix => `${listId}${suffix}`;
   const [open, setOpen] = useState(false);
   const [highlight, setHighlight] = useState(-1);
-  const { items, failed, active } = useSuggestions(value, SEARCH_SUGGEST);
+  const { items, failed, active, stale } = useSuggestions(value, SEARCH_SUGGEST);
   const query = value.trim();
   const visible = SEARCH_SUGGEST && open && active && !failed && items !== null;
   const rows = visible ? items.length + 1 : 0; // the books, then "See all results"
   const current = visible && highlight >= 0 && highlight < rows ? highlight : -1;
-  const announcement = visible ? (items.length ? `${items.length} ${items.length === 1 ? "book" : "books"}` : "No books match") : "";
+  const announcement = visible && !stale ? (items.length ? `${items.length} ${items.length === 1 ? "book" : "books"}` : "No books match") : "";
 
   function openBook(book) { setOpen(false); setHighlight(-1); navigate(`/book/${book.id}`); }
   function seeAll() { setOpen(false); setHighlight(-1); onSeeAll(); }
@@ -75,11 +81,11 @@ export default function SearchSuggest({ value, onChange, onSeeAll, inputProps = 
 
   function onKeyDown(event) {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      if (!active || failed || items === null) return;
+      if (!active || failed || items === null || stale) return;
       event.preventDefault();
       if (!visible) { setOpen(true); return; }
       setHighlight(index => (event.key === "ArrowDown" ? (index + 1) % rows : (index <= 0 ? rows - 1 : index - 1)));
-    } else if (event.key === "Enter" && current >= 0) {
+    } else if (event.key === "Enter" && current >= 0 && !stale) {
       event.preventDefault();
       choose(current);
     } else if (event.key === "Escape") {
@@ -95,13 +101,13 @@ export default function SearchSuggest({ value, onChange, onSeeAll, inputProps = 
         autoComplete: "off", onKeyDown, onBlur: () => { setOpen(false); setHighlight(-1); } } : {})} />
     {SEARCH_SUGGEST && <>
       <div className="bv-sr-only" role="status" aria-live="polite">{announcement}</div>
-      {visible && <div className="bv-suggest">
+      {visible && <div className={`bv-suggest${stale ? " is-stale" : ""}`}>
         {!items.length && <p className="bv-suggest-empty">No books match “{query}”</p>}
-        <ul role="listbox" id={id("-list")} aria-label="Book suggestions">
+        <ul role="listbox" id={id("-list")} aria-label="Book suggestions" aria-busy={stale || undefined}>
           {items.map((book, index) => {
             const [before, match, after] = splitMatch(book.title, query);
             return <li key={book.id} id={id(`-row-${index}`)} role="option" aria-selected={current === index} className={`bv-suggest-row${current === index ? " is-active" : ""}`}
-              onMouseDown={event => event.preventDefault()} onClick={() => openBook(book)}>
+              onMouseDown={event => event.preventDefault()} onClick={stale ? undefined : () => openBook(book)} aria-disabled={stale || undefined}>
               <span className="bv-suggest-cover"><BookCover book={{ title: book.title, authors: book.author ? [{ name: book.author }] : [], cover_image_url: book.cover }} size="small" decorative /></span>
               <span className="bv-suggest-text">
                 <span className="bv-suggest-title">{before}{match && <span className="bv-suggest-match">{match}</span>}{after}</span>
