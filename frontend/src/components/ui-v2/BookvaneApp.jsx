@@ -58,7 +58,7 @@ function useSignedIn() {
 
 function Brand() {
   const signedIn = useSignedIn();
-  return <Link className="bv-brand" to={signedIn ? "/home" : "/"} aria-label="Bookvane home"><img src="/bookvane-logo.png" alt="" width="35" height="35" /><span>Bookvane</span></Link>;
+  return <Link className="bv-brand" to={signedIn ? "/home" : "/"} aria-label="Bookvane home"><img src="/bookvane-mark.png" alt="" width="32" height="32" /><span>Bookvane</span></Link>;
 }
 
 // The reader's own avatar, for the header and the You tab. It follows the profile once that has loaded.
