@@ -134,8 +134,8 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 .bv-root .bv-header { background: var(--bv-paper); }
 .bv-root .bv-header-inner { min-height: 84px; display: flex; align-items: center; gap: 36px; }
 .bv-root .bv-brand { display: inline-flex; align-items: center; gap: 9px; font: 400 1.75rem/1.2 var(--bv-display); letter-spacing: -0.01em; flex-shrink: 0; padding-block: 5px; margin-block: -5px; min-height: 44px; }
-.bv-root .bv-brand img { width: 35px; height: 35px; object-fit: contain; }
-.bv-root[data-theme="dark"] .bv-brand img { background: var(--bv-cloth-ink-light); border-radius: 4px; }
+.bv-root .bv-brand img { box-sizing: border-box; width: 32px; height: 32px; object-fit: contain; }
+.bv-root[data-theme="dark"] .bv-brand img { background: var(--bv-cloth-ink-light); border-radius: 6px; padding: 2px; }
 .bv-root .bv-desktop-nav { display: flex; gap: 8px; align-self: stretch; align-items: center; font-weight: 600; }
 /* The menu has no underline: the current page sits in a soft pill with a hairline ring (so it holds in light mode); hover gives the others the same fill. */
 .bv-root .bv-desktop-nav a { min-height: 44px; display: flex; align-items: center; padding: 8px 14px; border-radius: var(--bv-radius-pill); }
@@ -148,7 +148,7 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 .bv-root .bv-footer { border-top: 1px solid var(--bv-line); margin-top: 40px; padding: 25px 0 28px; color: var(--bv-muted); font-size: var(--bv-fs-helper); }
 .bv-root .bv-footer-inner { display: flex; gap: 20px; align-items: center; justify-content: space-between; }
 .bv-root .bv-footer .bv-brand { color: var(--bv-ink); font-size: 1.375rem; }
-.bv-root .bv-footer .bv-brand img { width: 27px; height: 27px; }
+.bv-root .bv-footer .bv-brand img { width: 25px; height: 25px; }
 
 .bv-root .bv-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding-top: 50px; padding-bottom: 44px; }
 .bv-root .bv-hero h1 { font-size: var(--bv-fs-display); line-height: 1.05; margin-bottom: 24px; }
@@ -382,7 +382,7 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
   .bv-root .bv-container { padding-inline: 20px; }
   .bv-root .bv-header-inner { min-height: 69px; gap: 12px; }
   .bv-root .bv-brand { font-size: 1.375rem; gap: 7px; }
-  .bv-root .bv-brand img { width: 29px; height: 29px; }
+  .bv-root .bv-brand img { width: 27px; height: 27px; }
   .bv-root .bv-desktop-nav, .bv-root .bv-desktop-label { display: none; }
   .bv-root .bv-header-actions { gap: 4px; }
   .bv-root .bv-header-actions .bv-button { font-size: var(--bv-fs-helper); padding: 9px 12px; }
@@ -485,7 +485,7 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
   .bv-root .bv-footer { margin-top: 30px; padding: 20px 0; }
   .bv-root .bv-footer-inner { flex-wrap: wrap; gap: 9px; font-size: var(--bv-fs-helper); }
   .bv-root .bv-footer .bv-brand { font-size: var(--bv-fs-title); }
-  .bv-root .bv-footer .bv-brand img { width: 24px; height: 24px; }
+  .bv-root .bv-footer .bv-brand img { width: 22px; height: 22px; }
   .bv-root .bv-toast:not(:empty) { bottom: calc(86px + env(safe-area-inset-bottom)); width: max-content; font-size: var(--bv-fs-helper); padding: 11px 16px; }
 }
 @media (max-width: 350px) {

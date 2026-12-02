@@ -458,10 +458,14 @@ test("a cursor the server rejects reloads the list from the start", async ({ pag
   await expect(page.locator(".bv-book-card")).toHaveCount(30);
 });
 
-test("an empty shelf says so once and offers the way back", async ({ page, app }) => {
+test("an empty shelf says what it is for and offers the way back", async ({ page, app }) => {
   app.entries.set(1, row(1, true, false));
   await page.goto("/my-books?status=want");
-  await expect(page.getByText("No books match these filters", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Nothing on your Want to read shelf.", exact: true })).toBeVisible();
+  await expect(page.getByText("No books match these filters", { exact: true })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Discover books", exact: true })).toHaveAttribute("href", "/browse");
+  await page.goto("/my-books?status=finished");
+  await expect(page.getByRole("heading", { name: "No finished books yet.", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Show all books", exact: true }).click();
   await expect(page.locator(".bv-book-card")).toHaveCount(1);
 });
