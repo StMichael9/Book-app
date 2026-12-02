@@ -96,7 +96,17 @@ jobs:
           tables=(books authors book_authors tags book_tags editions edition_isbns book_title_aliases catalogue_source_aliases)
           args=(); for t in "${tables[@]}"; do args+=(-t "public.$t"); done
           /usr/lib/postgresql/18/bin/pg_dump "$src" --data-only --no-owner --no-privileges -Fc "${args[@]}" -f /tmp/catalogue.dump
-          PGPASSWORD=stage /usr/lib/postgresql/18/bin/pg_restore -h localhost -U postgres -d stage --data-only --disable-triggers /tmp/catalogue.dump
+          # pg_restore empties search_path, and the title_key generated column calls helper functions unqualified: pin each
+          # public function's search_path on the copy. The migrations seed tags, so empty the copied tables first.
+          PGPASSWORD=stage /usr/lib/postgresql/18/bin/psql -h localhost -U postgres -d stage -v ON_ERROR_STOP=1 -c "
+            DO \$\$ DECLARE f record; BEGIN
+              FOR f IN SELECT p.oid::regprocedure AS sig FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+                       WHERE n.nspname = 'public' AND p.prokind = 'f' LOOP
+                EXECUTE format('ALTER FUNCTION %s SET search_path = public, pg_catalog', f.sig);
+              END LOOP; END \$\$;
+            TRUNCATE books, authors, book_authors, tags, book_tags, editions, edition_isbns, book_title_aliases,
+                     catalogue_source_aliases CASCADE;"
+          PGPASSWORD=stage /usr/lib/postgresql/18/bin/pg_restore -h localhost -U postgres -d stage --data-only --disable-triggers             --exit-on-error /tmp/catalogue.dump
           PGPASSWORD=stage /usr/lib/postgresql/18/bin/psql -h localhost -U postgres -d stage -v ON_ERROR_STOP=1 -c "
             SELECT setval(pg_get_serial_sequence('books','id'), (SELECT max(id) FROM books));
             SELECT setval(pg_get_serial_sequence('authors','id'), (SELECT max(id) FROM authors));
