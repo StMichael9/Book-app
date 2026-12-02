@@ -45,11 +45,13 @@ def get_books(
     tag: list[str] = Query(None),
     exclude_owned: bool = False,
     shelf_status: UserBookStatus | None = None,
-    sort: Literal["popular"] | None = None,
+    sort: Literal["popular", "mix"] | None = None,
     params: Params = Depends(),
 ):
     cache_if_anonymous(response, current_user)
     # Anonymous pages are the same for everyone, so they are kept for a minute; signed-in pages are personalised.
+    if sort is None and current_user is None and not (book or author or tag or exclude_owned or shelf_status):
+        sort = "mix"  # guests browsing the catalogue get three modern books for every all-time favourite
     cache_key = ("list", tuple(sorted(request.query_params.multi_items()))) if current_user is None else None
     counted = (book or author) and params.page == 1
 

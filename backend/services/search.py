@@ -1,3 +1,4 @@
+import datetime
 import re
 
 from sqlalchemy import Integer, case, cast, func, literal, select, exists, or_, tuple_, union
@@ -42,6 +43,19 @@ def not_a_poorer_copy():
                                    other.id != Book.id,
                                    _first_author(other).is_not_distinct_from(_first_author(Book)),
                                    _best_copy_key(other) > _best_copy_key(Book)).correlate(Book))
+
+
+MODERN_YEARS = 10   # "modern" in the guest mix: published in the last ten years
+MIX_MODERN_PER_CLASSIC = 3
+
+
+def mix_order(this_year: int | None = None):
+    """Slot of each book in the guest mix: modern books (popularity order) take three slots in four, the all-time popular
+    older books the fourth, so three modern interleave with every one classic."""
+    modern = Book.published_year >= (this_year or datetime.date.today().year) - MODERN_YEARS
+    rank = func.row_number().over(partition_by=modern, order_by=(Book.popularity.desc().nulls_last(), Book.id)) - 1
+    step = MIX_MODERN_PER_CLASSIC
+    return case((modern, (rank // step) * (step + 1) + rank % step), else_=rank * (step + 1) + step)
 
 
 class SearchService:
@@ -149,4 +163,8 @@ class SearchService:
             # An explicit sort wins over the reader's subject order; a text match still ranks closest titles first.
             query = query.order_by(None).order_by(*([title_rank, derivative_rank()] if title_rank is not None else []),
                                                   Book.popularity.desc().nulls_last(), Book.id)
+        if sort == "mix" and title_rank is None:
+            # Complete, listed (so covered), no derivatives, one copy of each: then interleaved modern and classic.
+            query = query.where(Book.is_complete.is_(True), derivative_rank() == 0, not_a_poorer_copy())
+            query = query.order_by(None).order_by(mix_order(), Book.id)
         return query
