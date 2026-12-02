@@ -9,9 +9,11 @@ import { useAuth } from "./AuthContext.jsx";
 const UserBooksContext = createContext(null);
 const CACHE_LIMIT = 200;
 
-function savedState(entry) {
+// Not every response carries the reading state, so a response without it keeps the one already known.
+function savedState(entry, existing) {
   return { id: entry.entry_id ?? entry.id ?? null, book_id: entry.book_id,
     is_owned: entry.is_owned, is_wanted: entry.is_wanted, version: entry.version,
+    reading_state: entry.reading_state !== undefined ? entry.reading_state : existing?.reading_state,
     status: entry.is_owned ? "owned" : entry.is_wanted ? "want" : null, known: true };
 }
 
@@ -46,7 +48,7 @@ export function UserBooksProvider({ children }) {
     for (const entry of entries) {
       if (!entry.book_id) continue;
       const existing = cache.current.get(entry.book_id);
-      const next = savedState(entry);
+      const next = savedState(entry, existing);
       // A slower lookup/page response cannot roll back a newer mutation result.
       if (existing?.id && next.id === null) continue;
       if (existing?.id === next.id && existing?.version > next.version) continue;

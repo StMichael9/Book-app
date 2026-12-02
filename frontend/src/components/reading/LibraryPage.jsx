@@ -26,6 +26,20 @@ const VIEW_KEY = "bookvane-library-view";
 const readView = () => { try { return localStorage.getItem(VIEW_KEY) === "list" ? "list" : "covers"; } catch { return "covers"; } };
 const books = count => `${count} ${count === 1 ? "book" : "books"}`;
 const LENGTH_FALLBACK = { short: "Short", medium: "Medium", long: "Long" };
+// An empty shelf, picked on its own, says what the shelf is for and offers one way on. Filters keep the plain "no match" line.
+const SHELF_EMPTY = {
+  reading: ["Nothing on the go.", "When you start a book, it shows up here."],
+  want: ["Nothing on your Want to read shelf.", "Save books you’d like to read next, and they’ll wait for you here."],
+  finished: ["No finished books yet.", "Books you finish are kept here, with the date you finished them."],
+  paused: ["No paused books.", "A book you set aside for now is kept here."],
+  dnf: ["No stopped books.", "A book you decide not to finish is kept here."],
+};
+function ShelfEmpty({ shelf, onShowAll }) {
+  const [title, text] = SHELF_EMPTY[shelf];
+  const action = shelf === "want" ? <ActionLink to="/browse">Discover books</ActionLink> : <Button variant="secondary" onClick={onShowAll}>Show all books</Button>;
+  return <EmptyState icon={BookOpen} title={title} action={action}>{text}</EmptyState>;
+}
+
 const SHORT_SORT = { added: "Added", title: "Title", author: "Author", finished: "Finished", updated: "Updated" };
 
 function SortMenu({ value, onChange }) {
@@ -238,7 +252,9 @@ export default function LibraryPage() {
               {current.failed && <p className="bv-notice bv-notice--error" role="alert">More books couldn’t load. Try again.</p>}
               <p className="bv-muted" role="status">Showing {items.length} of {total}</p>
             </div>
-          </> : filtered || state.shelf !== "all"
+          </> : !filtered && !state.onLoan && SHELF_EMPTY[state.shelf]
+            ? <ShelfEmpty shelf={state.shelf} onShowAll={() => apply({ ...state, shelf: "all" })} />
+            : filtered || state.onLoan || state.shelf !== "all"
             ? <div className="bv-library-empty"><p>No books match these filters</p>{filtered ? <Button variant="secondary" onClick={clearAll}>Clear all</Button> : <Button variant="secondary" onClick={() => apply({ ...state, shelf: "all" })}>Show all books</Button>}</div>
             : <EmptyState icon={BookOpen} title="No books here yet." action={<ActionLink to="/browse">Discover books</ActionLink>}>Mark a book Want to read or Owned to keep it here.</EmptyState>}
       </div>
