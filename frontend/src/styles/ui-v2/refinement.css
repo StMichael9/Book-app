@@ -113,7 +113,7 @@
 @media (max-width: 350px) {
   .bv-root--landing .bv-header-inner { gap: 6px; }
   .bv-root--landing .bv-brand { font-size: var(--bv-fs-card); gap: 5px; }
-  .bv-root--landing .bv-brand img { width: 22px; height: 22px; }
+  .bv-root--landing .bv-brand-mark { width: 22px; height: 22px; }
   .bv-root--landing .bv-header-actions { gap: 2px; }
   .bv-root--landing .bv-header-actions .bv-icon-button { min-width: 36px; padding-inline: 4px; }
   .bv-root--landing .bv-header-actions .bv-button { padding-inline: 8px; }

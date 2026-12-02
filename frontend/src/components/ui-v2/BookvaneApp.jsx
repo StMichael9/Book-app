@@ -56,9 +56,22 @@ function useSignedIn() {
   return auth.isAuthenticated || (auth.isLoading && hint);
 }
 
-function Brand() {
+// The Bookvane mark, drawn inline so it follows the app's theme: ink is currentColor and the ribbon is rust (one colour in dark).
+// The full mark (with the page lines) is for the desktop header; the small mark drops them and reads better at 25px and below.
+const B_SHAPE = "M22 30 38.4 37.3v54L22 84z", B_SLANT = "matrix(1 -.24 0 1 0 9.6)", B_RIBBON = "M48 43h10.5v17L53.25 55.5 48 60z";
+const B_BOWLS = "h21c10.5 0 17 6.5 17 14 0 6-3.5 10-8.5 11.5C79 65.5 85 71.5 85 79c0 8-6.5 13-18 13H{x}zM45 43h15c4.5 0 7 4 7 9s-2.5 9-7 9H45zM45 66h18.5c5.5 0 9 4 9 10s-3.5 10-9 10H45z";
+function BrandMark({ small = false }) {
+  const x = small ? 37 : 41;
+  return <svg className={`bv-brand-mark bv-brand-mark--${small ? "small" : "full"}`} viewBox={small ? "19.5 28 67 67" : "14 16 78 78"} aria-hidden="true" focusable="false">
+    <path fill="currentColor" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" d={B_SHAPE} />
+    {!small && <path fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" d="M26 29.05 60 20.9M37 32.6 66 25.6" />}
+    <g transform={B_SLANT}><path fill="currentColor" fillRule="evenodd" d={`M${x} 38${B_BOWLS.replace("{x}", x)}`} /><path className="bv-brand-ribbon" d={B_RIBBON} /></g>
+  </svg>;
+}
+
+function Brand({ footer = false }) {
   const signedIn = useSignedIn();
-  return <Link className="bv-brand" to={signedIn ? "/home" : "/"} aria-label="Bookvane home"><img src="/bookvane-mark.png" alt="" width="32" height="32" /><span>Bookvane</span></Link>;
+  return <Link className="bv-brand" to={signedIn ? "/home" : "/"} aria-label="Bookvane home">{!footer && <BrandMark />}<BrandMark small /><span>Bookvane</span></Link>;
 }
 
 // The reader's own avatar, for the header and the You tab. It follows the profile once that has loaded.
@@ -163,7 +176,7 @@ function LandingRoute() {
 }
 
 function Footer() {
-  return <footer className="bv-footer"><div className="bv-container bv-footer-inner"><Brand /><nav className="bv-footer-links" aria-label="Footer"><TextLink to="/switch">Import from Goodreads or StoryGraph</TextLink><TextLink to="/privacy">Privacy</TextLink><a className="bv-text-link" href="mailto:support@bookvane.me">Contact</a></nav></div></footer>;
+  return <footer className="bv-footer"><div className="bv-container bv-footer-inner"><Brand footer /><nav className="bv-footer-links" aria-label="Footer"><TextLink to="/switch">Import from Goodreads or StoryGraph</TextLink><TextLink to="/privacy">Privacy</TextLink><a className="bv-text-link" href="mailto:support@bookvane.me">Contact</a></nav></div></footer>;
 }
 
 function useServiceDown() {
