@@ -176,6 +176,16 @@ test("Start opens a reading from an Up next card", async ({ page, app }) => {
   expect(create.body).toMatchObject({ entry_id: 101, started_via: "next_read" });
 });
 
+test("an Up next title opens the book; the cover and the rest of the card are not links", async ({ page, app }) => {
+  app.pins = [pin(1)];
+  await page.goto("/home");
+  const card = page.locator(".bv-upshelf-item").first();
+  await expect(card.getByRole("link", { name: "Middlemarch", exact: true })).toHaveAttribute("href", "/my-books/101");
+  await expect(card.locator(".bv-upshelf-cover a")).toHaveCount(0);
+  await card.getByRole("link", { name: "Middlemarch", exact: true }).click();
+  await expect(page).toHaveURL(/\/my-books\/101$/);
+});
+
 test("Can't decide? never repeats a book Up next is showing, and costs no extra library request", async ({ page, app }) => {
   await page.goto("/home");
   const upNext = page.locator(".bv-up-next"), choose = page.locator(".bv-choose");

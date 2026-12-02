@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { ArrowDown, ArrowUp } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { putUpNext } from "../../../api/home.js";
 import { useReadingCommand } from "../../../hooks/useReadingCommand.js";
 import { BookCover, Button } from "../../ui-v2/primitives.jsx";
@@ -13,7 +13,8 @@ function ShelfItem({ card, n, label, onStart, pending, disabled }) {
   return <li className="bv-upshelf-item">
     <span className="bv-upshelf-n" aria-hidden="true">{n}</span>
     <div className="bv-upshelf-cover"><BookCover book={coverBook(card)} decorative /></div>
-    <h3>{card.title}</h3>
+    {/* Only the title opens the book, so a click near Start reading or on the cover never opens it by accident. */}
+    <h3><Link to={`/my-books/${card.entry_id}`}>{card.title}</Link></h3>
     <p className="bv-author" title={card.authors.join(", ") || undefined}><AuthorLinks names={card.authors} ids={card.author_ids} /></p>
     {label && <p className="bv-next-label">{label}</p>}
     <Button variant="quiet" className="bv-soft-action" disabled={disabled} aria-label={`Start reading ${card.title}`} onClick={() => onStart(card)}>{pending ? "Opening…" : "Start reading"}</Button>
