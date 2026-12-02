@@ -47,7 +47,7 @@ function StartShelf({ narrow }) {
 // "shelf started" note sits right below the grid, where the third save happens.
 export default function FirstRunHome() {
   const auth = useAuth(), library = useUserBooks(), narrow = useNarrow();
-  const request = useRequest(async () => catalogueResponse(await getBooks({ size: 30, cacheScope: `session:${auth.sessionGeneration}` })), `first-run:${auth.sessionGeneration}`);
+  const request = useRequest(async () => catalogueResponse(await getBooks({ sort: "mix", size: 30, cacheScope: `session:${auth.sessionGeneration}` })), `first-run:${auth.sessionGeneration}`);
   const picks = firstImpressionOrder(request.data?.items || []).slice(0, PICKS);
   const saved = picks.filter(book => library.booksById[book.id]?.is_owned || library.booksById[book.id]?.is_wanted).length;
   return <section className="bv-container bv-reading-home bv-first-run">

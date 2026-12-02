@@ -21,7 +21,8 @@ export function getBooks(params = {}) {
   // A shared ?q= link searches by title: the server only knows book= (T45 normalises it).
   const bookQuery = requestParams.book || requestParams.q;
   if (bookQuery) searchParams.set("book", bookQuery);
-  if (requestParams.sort === "popular") searchParams.set("sort", "popular");
+  // "mix": 3 recent books (last 10 years) for every older one, by popularity (the server's default for anonymous browse).
+  if (requestParams.sort === "popular" || requestParams.sort === "mix") searchParams.set("sort", requestParams.sort);
   if (requestParams.author) searchParams.set("author", requestParams.author);
   tagValues.forEach((tag) => searchParams.append("tag", tag));
   if (requestParams.page) searchParams.set("page", String(requestParams.page));
