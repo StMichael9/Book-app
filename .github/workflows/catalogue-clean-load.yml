@@ -1,0 +1,68 @@
+name: Catalogue clean-up load
+
+# Applies a change file built by "Catalogue clean-up stage" in ONE transaction: every change or none. Run by hand only, after
+# Michael has approved the report and a Neon backup branch has been taken for production. A dry run applies and rolls back.
+# Applying twice is safe. A book any reader, club or list holds at load time is never deleted.
+on:
+  workflow_dispatch:
+    inputs:
+      stage_run_id:
+        description: "Run id of the Catalogue clean-up stage run to apply"
+        required: true
+        type: string
+      target_env:
+        description: "Where to apply"
+        required: true
+        default: catalogue-rehearsal
+        type: choice
+        options: [catalogue-rehearsal, catalogue-production]
+      dry_run:
+        description: "Apply and roll back (counts only)"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: bookvane-catalogue-load
+  cancel-in-progress: false
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: ${{ inputs.target_env }}
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      TARGET_URL: ${{ secrets.CATALOGUE_DATABASE_URL }}
+      DATABASE_URL: ${{ secrets.CATALOGUE_DATABASE_URL }}
+      SECRET_KEY: importer-only-key-not-used-to-sign-app-tokens
+      IS_DEV: "false"
+      STAGE_RUN_ID: ${{ inputs.stage_run_id }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - name: Fetch the change file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$STAGE_RUN_ID" =~ ^[0-9]{1,20}$ ]] || exit 1
+          gh run download "$STAGE_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "catalogue-clean-$STAGE_RUN_ID" --dir /tmp/clean
+      - name: Apply
+        run: |
+          args=(apply --db "$TARGET_URL" --changes /tmp/clean/changes.json --max-mb 512)
+          [[ "$DRY_RUN" == "true" ]] && args+=(--dry-run)
+          python -m data.catalogue_clean "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

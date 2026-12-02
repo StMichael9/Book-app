@@ -1,0 +1,115 @@
+name: Catalogue clean-up stage
+
+# Works out the catalogue clean-up entirely on the runner. Neon is read twice, briefly and read-only: the ids of books on any
+# reader's shelf, club or list, and a data-only copy of the catalogue tables. Open Library data comes from the public dumps
+# (no per-book API calls); the optional description fallback uses the polite resolver limiter (3 requests a second).
+# The artifact "catalogue-clean-<run id>" holds changes.json and report.md. Nothing is written to Neon here: applying it is
+# "Catalogue clean-up load", run by hand after Michael has read the report.
+on:
+  workflow_dispatch:
+    inputs:
+      source_env:
+        description: "Which database to copy from"
+        required: false
+        default: catalogue-production
+        type: choice
+        options: [catalogue-production, catalogue-rehearsal]
+      api_descriptions:
+        description: "Most Open Library API lookups for kept books the dump had no description for"
+        required: false
+        default: "500"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bookvane-catalogue-clean-stage
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    environment: ${{ inputs.source_env }}
+    services:
+      stage-db:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: stage
+          POSTGRES_DB: stage
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 12
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      SOURCE_URL: ${{ secrets.CATALOGUE_DATABASE_URL }}
+      STAGE_URL: postgresql+psycopg2://postgres:stage@localhost:5432/stage
+      DATABASE_URL: postgresql+psycopg2://postgres:stage@localhost:5432/stage
+      CATALOGUE_DATABASE_URL: postgresql+psycopg2://postgres:stage@localhost:5432/stage
+      SECRET_KEY: importer-only-key-not-used-to-sign-app-tokens
+      IS_DEV: "false"
+      CATALOGUE_USER_AGENT: ${{ vars.CATALOGUE_USER_AGENT }}
+      API_DESCRIPTIONS: ${{ inputs.api_descriptions }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - name: Check inputs
+        run: '[[ "$API_DESCRIPTIONS" =~ ^[0-9]{1,5}$ ]] || exit 1'
+      - name: Postgres 18 client tools
+        run: |
+          sudo apt-get install -y postgresql-common >/dev/null
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y >/dev/null
+          sudo apt-get install -y postgresql-client-18 >/dev/null
+      - name: Build the empty schema on the runner
+        run: python -m alembic upgrade head
+      - name: Read which books readers hold (read-only, ids only)
+        run: python -m data.catalogue_clean shelved --db "$SOURCE_URL" --out /tmp/shelved.json
+      - name: Copy the catalogue tables (read-only, data only)
+        run: |
+          src="${SOURCE_URL/+psycopg2/}"
+          tables=(books authors book_authors tags book_tags editions edition_isbns book_title_aliases catalogue_source_aliases)
+          args=(); for t in "${tables[@]}"; do args+=(-t "public.$t"); done
+          /usr/lib/postgresql/18/bin/pg_dump "$src" --data-only --no-owner --no-privileges -Fc "${args[@]}" -f /tmp/catalogue.dump
+          PGPASSWORD=stage /usr/lib/postgresql/18/bin/psql -h localhost -U postgres -d stage -v ON_ERROR_STOP=1 -c "
+            DO \$\$ DECLARE f record; BEGIN
+              FOR f IN SELECT p.oid::regprocedure AS sig FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+                       WHERE n.nspname = 'public' AND p.prokind = 'f' LOOP
+                EXECUTE format('ALTER FUNCTION %s SET search_path = public, pg_catalog', f.sig);
+              END LOOP; END \$\$;
+            TRUNCATE books, authors, book_authors, tags, book_tags, editions, edition_isbns, book_title_aliases,
+                     catalogue_source_aliases CASCADE;"
+          PGPASSWORD=stage /usr/lib/postgresql/18/bin/pg_restore -h localhost -U postgres -d stage --data-only --disable-triggers --exit-on-error /tmp/catalogue.dump
+          rm -f /tmp/catalogue.dump
+      - name: Open Library works dump (first publication year, descriptions)
+        run: |
+          PGPASSWORD=stage /usr/lib/postgresql/18/bin/psql -h localhost -U postgres -d stage -At -c \
+            "SELECT source_id FROM books WHERE source_id LIKE '/works/%' ORDER BY id" > /tmp/works.txt
+          url=$(python -c "import os; from data import sources; print(sources.resolve_snapshot('auto', user_agent=os.environ['CATALOGUE_USER_AGENT']).url('works'))")
+          curl -sSL --fail -A "$CATALOGUE_USER_AGENT" -o /tmp/works.txt.gz "$url"
+          python -m data.extract_catalogue_backfill --works-file /tmp/works.txt --works-dump /tmp/works.txt.gz --output /tmp/ol.jsonl
+          rm -f /tmp/works.txt.gz
+      - name: Popularity from the reading-log and ratings dumps
+        run: python -m data.catalogue_clean popularity --db "$STAGE_URL" --out /tmp/popularity.json
+      - name: Plan the changes and write the report
+        run: |
+          mkdir -p /tmp/clean
+          python -m data.catalogue_clean plan --db "$STAGE_URL" --shelved /tmp/shelved.json --ol-jsonl /tmp/ol.jsonl \
+            --popularity-json /tmp/popularity.json --api-descriptions "$API_DESCRIPTIONS" \
+            --out /tmp/clean/changes.json --report /tmp/clean/report.md
+          cat /tmp/clean/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalogue-clean-${{ github.run_id }}
+          path: /tmp/clean
+          retention-days: 14
