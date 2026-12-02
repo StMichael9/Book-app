@@ -1,5 +1,6 @@
 from typing import Literal
 
+from fastapi.concurrency import run_in_threadpool
 from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
@@ -48,4 +49,5 @@ async def stripe_webhook(request: Request, db: Session = Depends(get_db)):
     payload = await request.body()
     if len(payload) > MAX_WEBHOOK_BYTES:
         raise HTTPException(status_code=413, detail={"code": "too_large"})
-    return billing.process_webhook(db, payload, request.headers.get("stripe-signature", ""))
+    # Database (and Stripe) work runs in the thread pool, never on the event loop, so a slow call can't stall other requests.
+    return await run_in_threadpool(billing.process_webhook, db, payload, request.headers.get("stripe-signature", ""))

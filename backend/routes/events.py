@@ -1,5 +1,6 @@
 import hmac
 
+from fastapi.concurrency import run_in_threadpool
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.exc import SQLAlchemyError
@@ -21,11 +22,16 @@ async def count_event(request: Request, db: Session = Depends(get_db)) -> Respon
     """
     event = event_counts.parse_event(await request.body())
     if event and event_counts.window.allow():
-        try:
-            event_counts.record_event(db, *event)
-        except SQLAlchemyError:
-            db.rollback()
+        # The database work runs in the thread pool: on the event loop a slow connection froze every request (2 Dec, ~20 s).
+        await run_in_threadpool(_record, db, event)
     return Response(status_code=204)
+
+
+def _record(db: Session, event) -> None:
+    try:
+        event_counts.record_event(db, *event)
+    except SQLAlchemyError:
+        db.rollback()
 
 
 def _admin_emails() -> set[str]:
