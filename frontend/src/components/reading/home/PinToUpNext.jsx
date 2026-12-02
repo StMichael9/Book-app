@@ -6,10 +6,10 @@ import { useReadingCommand } from "../../../hooks/useReadingCommand.js";
 import { useRequest } from "../../ui-v2/data.js";
 import { Button } from "../../ui-v2/primitives.jsx";
 import { MAX_PINS } from "./homeLogic.js";
+import "../../../styles/ui-v2/home.css";
 
 // A book being read, paused or finished is no longer "up next", and the server refuses to pin it, so it is never offered.
 const UNPINNABLE = new Set(["reading", "paused", "finished"]);
-import "../../../styles/ui-v2/home.css";
 
 // A quiet "Pin to Up next" / "Unpin" beside the shelf actions on a book's page. It only appears for a saved book, and only
 // where pinning exists (before the endpoint ships, or if it fails, there is simply no button).
@@ -17,7 +17,8 @@ import "../../../styles/ui-v2/home.css";
 export default function PinToUpNext({ bookId, readingState, menuItem = false, onChange }) {
   const auth = useAuth(), library = useUserBooks();
   const entry = library.booksById[bookId];
-  const eligible = auth.isAuthenticated && library.readingActions && !library.readOnly && Boolean(entry?.id) && Boolean(entry?.status) && !UNPINNABLE.has(readingState ?? entry?.reading_state);
+  // The library cache is updated by every Start, Pause and Finish response, so it wins; the caller's state covers a book not yet cached.
+  const eligible = auth.isAuthenticated && library.readingActions && !library.readOnly && Boolean(entry?.id) && Boolean(entry?.status) && !UNPINNABLE.has(entry?.reading_state !== undefined ? entry.reading_state : readingState);
   const request = useRequest(() => getUpNext().catch(() => null), `book-pins:${auth.sessionGeneration}:${library.revision}`, eligible);
   const [changed, setChanged] = useState({ base: null, pins: null });
   const command = useReadingCommand("Up next couldn’t be updated. Your pins are unchanged.");
