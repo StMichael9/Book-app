@@ -75,26 +75,31 @@ def get_books(
         shelf_status=shelf_status,
         sort=sort,
     )
-    # Page the ids first (with the total counted in the same statement), then load just those books. Selecting full
-    # rows before OFFSET evaluates the correlated Own/Want counters for skipped rows on deep catalogue pages.
-    rows = db.execute(
-        query.with_only_columns(Book.id, func.count().over().label("total"))
-        .limit(params.size).offset((params.page - 1) * params.size)
-    ).all()
-    if not rows and book and params.page == 1:
-        # Nothing matched the words themselves: try a typo-tolerant match once.
-        query = service.search_books(book=book, author=author, tags=tag, current_user=current_user,
-                                     exclude_owned=exclude_owned, shelf_status=shelf_status, sort=sort, fuzzy=True)
-        rows = db.execute(query.with_only_columns(Book.id, func.count().over().label("total"))
-                          .limit(params.size).offset(0)).all()
-    if rows:
-        total = rows[0].total
-    elif params.page == 1:
-        total = 0
-    else:  # a page past the end carries no rows to read the total from
-        total = db.execute(select(func.count()).select_from(
-            query.with_only_columns(Book.id).order_by(None).subquery())).scalar_one()
-    ids = [row.id for row in rows]
+    if sort == "mix" and not book:
+        # The guest mix pages each side (modern, older favourites) on its own, so no page sorts the whole catalogue.
+        totals_key = (tuple(sorted(tag or [])), author) if current_user is None and not (exclude_owned or shelf_status) else None
+        ids, total = search.mix_page(db, query, params.page, params.size, totals_key)
+    else:
+        # Page the ids first (with the total counted in the same statement), then load just those books. Selecting full
+        # rows before OFFSET evaluates the correlated Own/Want counters for skipped rows on deep catalogue pages.
+        rows = db.execute(
+            query.with_only_columns(Book.id, func.count().over().label("total"))
+            .limit(params.size).offset((params.page - 1) * params.size)
+        ).all()
+        if not rows and book and params.page == 1:
+            # Nothing matched the words themselves: try a typo-tolerant match once.
+            query = service.search_books(book=book, author=author, tags=tag, current_user=current_user,
+                                         exclude_owned=exclude_owned, shelf_status=shelf_status, sort=sort, fuzzy=True)
+            rows = db.execute(query.with_only_columns(Book.id, func.count().over().label("total"))
+                              .limit(params.size).offset(0)).all()
+        if rows:
+            total = rows[0].total
+        elif params.page == 1:
+            total = 0
+        else:  # a page past the end carries no rows to read the total from
+            total = db.execute(select(func.count()).select_from(
+                query.with_only_columns(Book.id).order_by(None).subquery())).scalar_one()
+        ids = [row.id for row in rows]
     if not ids:
         result = Page.create(items=[], total=total, params=params)
     else:

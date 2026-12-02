@@ -115,3 +115,28 @@ def test_anonymous_unfiltered_browse_defaults_to_the_mix_and_other_requests_do_n
 
 def test_unknown_sort_is_still_rejected(client, pool):
     assert client.get("/books?sort=newest").status_code == 422
+
+
+def test_when_one_side_runs_out_the_other_fills_the_page(client, pool):
+    modern = [pool.book(f"Mixfill new {n}", NOW - 1, popularity=50 - n) for n in range(2)]
+    classic = [pool.book(f"Mixfill old {n}", 1900, popularity=90 - n) for n in range(6)]
+    first = [i["id"] for i in mixed(client, pool, size=4, page=1)["items"]]
+    second = [i["id"] for i in mixed(client, pool, size=4, page=2)["items"]]
+    assert first == [modern[0].id, modern[1].id, classic[0].id, classic[1].id]   # 3 modern wanted, only 2 exist
+    assert second == [c.id for c in classic[2:6]]
+    assert mixed(client, pool, size=4, page=3)["items"] == []
+
+
+def test_a_page_reads_each_side_on_its_own_with_no_window_over_the_catalogue(client, pool, app_modules):
+    from sqlalchemy import event
+    for n in range(4):
+        pool.book(f"Mixsql new {n}", NOW - 1, popularity=9 - n)
+    seen = []
+    engine = app_modules["database"].engine
+    watch = lambda conn, cursor, statement, *a: seen.append(statement)  # noqa: E731
+    event.listen(engine, "before_cursor_execute", watch)
+    try:
+        mixed(client, pool, size=8, page=2)
+    finally:
+        event.remove(engine, "before_cursor_execute", watch)
+    assert not [s for s in seen if "row_number" in s.lower() or "count(*) OVER" in s]

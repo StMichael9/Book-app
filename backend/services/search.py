@@ -1,7 +1,7 @@
 import datetime
 import re
 
-from sqlalchemy import Integer, case, cast, func, literal, select, exists, or_, tuple_, union
+from sqlalchemy import Integer, case, literal_column, cast, func, literal, select, exists, or_, tuple_, union
 from sqlalchemy.orm import Session, aliased
 from models import Book, BookTitleAlias, Author, Tag, User, UserBook, UserBookStatus, UserPreference, book_authors, book_tags
 
@@ -47,15 +47,70 @@ def not_a_poorer_copy():
 
 MODERN_YEARS = 10   # "modern" in the guest mix: published in the last ten years
 MIX_MODERN_PER_CLASSIC = 3
+MIX_TOTALS_TTL = 600
 
 
-def mix_order(this_year: int | None = None):
-    """Slot of each book in the guest mix: modern books (popularity order) take three slots in four, the all-time popular
-    older books the fourth, so three modern interleave with every one classic."""
-    modern = Book.published_year >= (this_year or datetime.date.today().year) - MODERN_YEARS
-    rank = func.row_number().over(partition_by=modern, order_by=(Book.popularity.desc().nulls_last(), Book.id)) - 1
+def _is_modern(this_year: int | None = None):
+    return Book.published_year >= (this_year or datetime.date.today().year) - MODERN_YEARS
+
+
+def mix_quota(page: int, size: int, modern_total: int, classic_total: int) -> tuple[int, int, int, int]:
+    """(modern offset, modern count, classic offset, classic count) for a page of the mix: three modern for every classic
+    (rounded up to modern); when one side runs out the other fills the page."""
     step = MIX_MODERN_PER_CLASSIC
-    return case((modern, (rank // step) * (step + 1) + rank % step), else_=rank * (step + 1) + step)
+    per_modern = -(-size * step // (step + 1))
+    per_classic = size - per_modern
+    used_modern = used_classic = 0
+    for _ in range(page):
+        left_modern, left_classic = modern_total - used_modern, classic_total - used_classic
+        take_modern, take_classic = min(per_modern, left_modern), min(per_classic, left_classic)
+        if take_modern < per_modern:
+            take_classic = min(size - take_modern, left_classic)
+        elif take_classic < per_classic:
+            take_modern = min(size - take_classic, left_modern)
+        offsets = (used_modern, used_classic)
+        used_modern, used_classic = used_modern + take_modern, used_classic + take_classic
+    return offsets[0], take_modern, offsets[1], take_classic
+
+
+def interleave(modern: list, classic: list, step: int = MIX_MODERN_PER_CLASSIC) -> list:
+    """modern, modern, modern, classic, ... ; whatever is left of either side follows."""
+    out, m, c = [], 0, 0
+    while m < len(modern) or c < len(classic):
+        out += modern[m:m + step]
+        m += step
+        if c < len(classic):
+            out.append(classic[c])
+            c += 1
+    return out
+
+
+def mix_page(db: Session, base, page: int, size: int, cache_key=None) -> tuple[list[int], int]:
+    """One page of the guest mix: ids and the total. `base` is search_books(sort="mix") (filtered, ordered by popularity).
+    Each side is read with its own OFFSET/LIMIT through the popularity index, so a page never sorts the whole catalogue; the two
+    totals are counted once and kept for ten minutes."""
+    from services import catalogue_cache
+    modern = _is_modern()
+    totals = catalogue_cache.get(("mixtotals", cache_key)) if cache_key is not None else None
+    if totals is None:
+        sub = base.with_only_columns(Book.id, Book.published_year).order_by(None).subquery()
+        year = sub.c.published_year >= datetime.date.today().year - MODERN_YEARS
+        counts = db.execute(select(func.count().filter(year), func.count().filter(~year)).select_from(sub)).one()
+        totals = [counts[0], counts[1]]
+        if cache_key is not None:
+            catalogue_cache.put(("mixtotals", cache_key), totals, MIX_TOTALS_TTL)
+    m_off, m_n, c_off, c_n = mix_quota(page, size, totals[0], totals[1])
+    sides = []
+    for tier, (cond, off, n) in enumerate(((modern, m_off, m_n), (~modern, c_off, c_n))):
+        if n > 0:
+            sides.append(base.where(cond).with_only_columns(Book.id, Book.popularity, literal(tier).label("tier"))
+                         .offset(off).limit(n).subquery().select())
+    if not sides:
+        return [], totals[0] + totals[1]
+    # Both sides come back in one statement; each is already cut to its own page, so the final sort is of at most `size` rows.
+    found = db.execute(sides[0].union_all(*sides[1:]).order_by(literal_column("tier"), literal_column("popularity").desc().nulls_last(),
+                                                              literal_column("id"))).all()
+    return interleave([r.id for r in found if r.tier == 0], [r.id for r in found if r.tier == 1]), totals[0] + totals[1]
 
 
 class SearchService:
@@ -166,5 +221,5 @@ class SearchService:
         if sort == "mix" and title_rank is None:
             # Complete, listed (so covered), no derivatives, one copy of each: then interleaved modern and classic.
             query = query.where(Book.is_complete.is_(True), derivative_rank() == 0, not_a_poorer_copy())
-            query = query.order_by(None).order_by(mix_order(), Book.id)
+            query = query.order_by(None).order_by(Book.popularity.desc().nulls_last(), Book.id)
         return query
