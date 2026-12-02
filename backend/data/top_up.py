@@ -64,9 +64,10 @@ def _batches():
     yield from genre_docs()
 
 
-def top_up(db: Session, limit: int = DEFAULT_LIMIT, dry_run: bool = False, batches=None) -> dict:
-    """Add up to `limit` new books. Returns counts only."""
-    limit = max(1, min(limit, MAX_LIMIT))
+def top_up(db: Session, limit: int = DEFAULT_LIMIT, dry_run: bool = False, batches=None, cap: int = MAX_LIMIT,
+           picked: list | None = None) -> dict:
+    """Add up to `limit` new books (at most `cap`). Returns counts; `picked`, if given, collects "Title (year)" per added book."""
+    limit = max(1, min(limit, cap))
     report = Counter()
     seen: set[str] = set()
     for docs in (batches if batches is not None else _batches()):
@@ -100,6 +101,8 @@ def top_up(db: Session, limit: int = DEFAULT_LIMIT, dry_run: bool = False, batch
                 return dict(report)               # the daily cap or the storage guard: stop, never push past it
             else:
                 report["added"] += 1
+                if picked is not None:
+                    picked.append(f"{doc.get('title')} ({doc.get('first_publish_year')})")
                 if not dry_run:
                     catalogue_gate.promote(db, verdict.work)
                     db.commit()

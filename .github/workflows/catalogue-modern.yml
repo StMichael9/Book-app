@@ -1,0 +1,64 @@
+name: Catalogue modern import
+
+# Manual only: add Open Library's most-read books first published in the last N years (default 10), through the same gate as
+# every other import. Start with a dry run: it writes nothing and lists the books it would add in the run summary.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Books to add (at most 2000, the gate's daily cap)"
+        required: false
+        default: "2000"
+        type: string
+      since_years:
+        description: "Only books first published in the last N years"
+        required: false
+        default: "10"
+        type: string
+      dry_run:
+        description: "List what would be added without writing"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bookvane-catalogue-modern
+  cancel-in-progress: false
+
+jobs:
+  modern:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: catalogue-production
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      CATALOGUE_DATABASE_URL: ${{ secrets.CATALOGUE_DATABASE_URL }}
+      DATABASE_URL: ${{ secrets.CATALOGUE_DATABASE_URL }}
+      SECRET_KEY: importer-only-key-not-used-to-sign-app-tokens
+      IS_DEV: "false"
+      CATALOGUE_USER_AGENT: ${{ vars.CATALOGUE_USER_AGENT }}
+      LIMIT: ${{ inputs.limit }}
+      SINCE_YEARS: ${{ inputs.since_years }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - name: Add modern books
+        run: |
+          [[ "$LIMIT" =~ ^[0-9]{1,4}$ ]] || exit 1
+          [[ "$SINCE_YEARS" =~ ^[0-9]{1,2}$ ]] || exit 1
+          args=(--limit "$LIMIT" --since-years "$SINCE_YEARS")
+          [[ "$DRY_RUN" == "true" ]] && args+=(--dry-run)
+          python -m data.modern_import "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
