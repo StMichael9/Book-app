@@ -1,8 +1,12 @@
 name: Catalogue modern import
 
-# Manual only: add Open Library's most-read books first published in the last N years (default 10), through the same gate as
-# every other import. Start with a dry run: it writes nothing and lists the books it would add in the run summary.
+# Add Open Library's most-read books first published in the last N years (default 10), through the same gate as every other
+# import. A manual run starts as a dry run: it writes nothing and lists the books it would add in the run summary.
+# Nightly runs happen only while the repository variable CATALOGUE_MODERN is 'on'. Each night adds up to 2000 books and stops at
+# CATALOGUE_MODERN_TARGET books in the catalogue (Michael, 2 Dec: 80000, check, then 100000) or at 512 MB of database.
 on:
+  schedule:
+    - cron: "30 9 * * *"
   workflow_dispatch:
     inputs:
       limit:
@@ -14,6 +18,11 @@ on:
         description: "Only books first published in the last N years"
         required: false
         default: "10"
+        type: string
+      target_books:
+        description: "Stop once the catalogue holds this many books (blank: CATALOGUE_MODERN_TARGET)"
+        required: false
+        default: ""
         type: string
       dry_run:
         description: "List what would be added without writing"
@@ -33,6 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     environment: catalogue-production
+    if: ${{ github.event_name != 'schedule' || vars.CATALOGUE_MODERN == 'on' }}
     defaults:
       run:
         working-directory: backend
@@ -42,9 +52,10 @@ jobs:
       SECRET_KEY: importer-only-key-not-used-to-sign-app-tokens
       IS_DEV: "false"
       CATALOGUE_USER_AGENT: ${{ vars.CATALOGUE_USER_AGENT }}
-      LIMIT: ${{ inputs.limit }}
-      SINCE_YEARS: ${{ inputs.since_years }}
-      DRY_RUN: ${{ inputs.dry_run }}
+      LIMIT: ${{ inputs.limit || '2000' }}
+      SINCE_YEARS: ${{ inputs.since_years || '10' }}
+      TARGET_BOOKS: ${{ inputs.target_books || vars.CATALOGUE_MODERN_TARGET }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,5 +71,6 @@ jobs:
           [[ "$LIMIT" =~ ^[0-9]{1,4}$ ]] || exit 1
           [[ "$SINCE_YEARS" =~ ^[0-9]{1,2}$ ]] || exit 1
           args=(--limit "$LIMIT" --since-years "$SINCE_YEARS")
+          if [[ -n "$TARGET_BOOKS" ]]; then [[ "$TARGET_BOOKS" =~ ^[0-9]{1,7}$ ]] || exit 1; args+=(--target-books "$TARGET_BOOKS"); fi
           [[ "$DRY_RUN" == "true" ]] && args+=(--dry-run)
           python -m data.modern_import "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
