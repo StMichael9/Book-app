@@ -2,7 +2,8 @@
 from collections import defaultdict
 
 from fastapi import HTTPException
-from sqlalchemy import Integer, Text, and_, case, cast, false, func, literal, null, select, union_all
+from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy import any_, Integer, Text, and_, case, cast, false, func, literal, null, select, union_all
 
 from models import Author, Book, ReadingAttempt, Tag, TagType, UserBook, UserPreference, book_authors, book_tags
 from reading_schemas import NextReadChoice, NextReadResult
@@ -23,12 +24,16 @@ class NextReadService:
                    else_=func.concat("entry:", UserBook.id))
         # The scope is built from a few narrow columns: it is scanned, counted and sorted for every catalogue book.
         # Titles, covers and the rest are read afterwards for just the handful of rows that are shown.
-        # How many of the reader's chosen subjects each book has: one grouped pass over just those tags' rows, joined in,
-        # rather than a correlated lookup for every catalogue book. No chosen subjects means an empty grouped set.
-        preferred_tags = select(UserPreference.tag_id).where(UserPreference.user_id == user_id)
-        counts = select(book_tags.c.book_id.label("book_id"), func.count().label("n")).where(
-            book_tags.c.tag_id.in_(preferred_tags)).group_by(book_tags.c.book_id).subquery("preference_counts")
-        matches_column = func.coalesce(counts.c.n, 0).label("preference_matches")
+        # How many of the reader's chosen subjects each book has: one index probe on book_tags (book_id, tag_id) per book.
+        # A grouped set joined in looked cheaper, but PostgreSQL's row estimate for the scope is far too low on a large
+        # catalogue, so a different plan could choose a nested loop that re-reads the whole grouped set for every book
+        # (over 30 s on 50,000 books with hash joins off). A correlated probe has no join order to get wrong.
+        # The chosen subjects are read once, as an array, so each probe is a plain index lookup (book_id = x AND tag_id = ANY(array)).
+        preferred_tags = select(func.coalesce(func.array_agg(UserPreference.tag_id), cast(literal("{}"), ARRAY(Integer)))).where(
+            UserPreference.user_id == user_id).scalar_subquery()
+        matches_column = select(func.count()).select_from(book_tags).where(
+            book_tags.c.book_id == Book.id, book_tags.c.tag_id == any_(cast(preferred_tags, ARRAY(Integer)))).correlate(Book).scalar_subquery()
+        matches_column = matches_column.label("preference_matches")
         columns = (key.label("key"), UserBook.id.label("entry_id"), Book.id.label("book_id"), Book.source_id,
             Book.page_count, func.coalesce(UserBook.is_owned, False).label("owned"), matches_column)
         detail_columns = (key.label("key"), UserBook.id.label("entry_id"), UserBook.version,
@@ -38,7 +43,6 @@ class NextReadService:
             func.coalesce(UserBook.is_wanted, False).label("wanted"), prior.label("revisit"))
         if query.source == "want":
             base = select(*columns).select_from(UserBook).outerjoin(Book, Book.id == UserBook.book_id)\
-                .outerjoin(counts, counts.c.book_id == Book.id)\
                 .where(UserBook.user_id == user_id, UserBook.is_wanted.is_(True), ~current)
         else:
             # Explicit catalogue exploration is not padding the queue. Include
@@ -51,10 +55,8 @@ class NextReadService:
             own_books = select(UserBook.book_id).where(UserBook.user_id == user_id, UserBook.book_id.is_not(None))
             others = select((literal("book:") + cast(Book.id, Text)).label("key"), cast(null(), Integer).label("entry_id"), Book.id.label("book_id"), Book.source_id,
                             Book.page_count, false().label("owned"), matches_column).select_from(Book)\
-                .outerjoin(counts, counts.c.book_id == Book.id)\
                 .where(Book.is_listed.is_(True), Book.id.not_in(own_books))
             own = select(*columns).select_from(UserBook).join(Book, Book.id == UserBook.book_id)\
-                .outerjoin(counts, counts.c.book_id == Book.id)\
                 .where(UserBook.user_id == user_id, ~current, ~prior, UserBook.is_wanted.is_not(True))
             if query.owned_only:
                 others, own = None, own.where(UserBook.is_owned.is_(True))
