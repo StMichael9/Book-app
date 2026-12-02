@@ -1,0 +1,124 @@
+name: Catalogue stage batch
+
+# Builds a batch of modern books entirely on the runner. Neon is read once, briefly: a data-only copy of the catalogue tables
+# (no user tables) into a Postgres on the runner. The modern import then runs against that copy, as long as it needs, and the
+# new books are exported with a report as the artifact "catalogue-batch-<run id>". Nothing is written to Neon here: loading is
+# "Catalogue load batch", run by hand after Michael has read the report.
+on:
+  workflow_dispatch:
+    inputs:
+      target_books:
+        description: "Stop once the catalogue would hold this many books"
+        required: false
+        default: "85000"
+        type: string
+      limit:
+        description: "Most books to add in this batch"
+        required: false
+        default: "12000"
+        type: string
+      since_years:
+        description: "Only books first published in the last N years"
+        required: false
+        default: "10"
+        type: string
+      source_env:
+        description: "Which database to copy from"
+        required: false
+        default: catalogue-production
+        type: choice
+        options: [catalogue-production, catalogue-rehearsal]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bookvane-catalogue-stage
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment: ${{ inputs.source_env }}
+    services:
+      stage-db:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: stage
+          POSTGRES_DB: stage
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 12
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      SOURCE_URL: ${{ secrets.CATALOGUE_DATABASE_URL }}
+      STAGE_URL: postgresql+psycopg2://postgres:stage@localhost:5432/stage
+      DATABASE_URL: postgresql+psycopg2://postgres:stage@localhost:5432/stage
+      CATALOGUE_DATABASE_URL: postgresql+psycopg2://postgres:stage@localhost:5432/stage
+      SECRET_KEY: importer-only-key-not-used-to-sign-app-tokens
+      IS_DEV: "false"
+      CATALOGUE_USER_AGENT: ${{ vars.CATALOGUE_USER_AGENT }}
+      # The copy is disposable, so the gate's daily cap is no limit here; the 512 MB check still applies.
+      CATALOGUE_PROMOTE_DAILY_CAP: "100000"
+      TARGET_BOOKS: ${{ inputs.target_books }}
+      LIMIT: ${{ inputs.limit }}
+      SINCE_YEARS: ${{ inputs.since_years }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - name: Check inputs
+        run: |
+          [[ "$TARGET_BOOKS" =~ ^[0-9]{1,7}$ ]] || exit 1
+          [[ "$LIMIT" =~ ^[0-9]{1,6}$ ]] || exit 1
+          [[ "$SINCE_YEARS" =~ ^[0-9]{1,2}$ ]] || exit 1
+      - name: Postgres 18 client tools
+        run: |
+          sudo apt-get install -y postgresql-common >/dev/null
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y >/dev/null
+          sudo apt-get install -y postgresql-client-18 >/dev/null
+          /usr/lib/postgresql/18/bin/pg_dump --version
+      - name: Build the empty schema on the runner
+        run: python -m alembic upgrade head
+      - name: Copy the catalogue tables (read-only, data only)
+        run: |
+          src="${SOURCE_URL/+psycopg2/}"
+          tables=(books authors book_authors tags book_tags editions edition_isbns book_title_aliases catalogue_source_aliases)
+          args=(); for t in "${tables[@]}"; do args+=(-t "public.$t"); done
+          /usr/lib/postgresql/18/bin/pg_dump "$src" --data-only --no-owner --no-privileges -Fc "${args[@]}" -f /tmp/catalogue.dump
+          PGPASSWORD=stage /usr/lib/postgresql/18/bin/pg_restore -h localhost -U postgres -d stage --data-only --disable-triggers /tmp/catalogue.dump
+          PGPASSWORD=stage /usr/lib/postgresql/18/bin/psql -h localhost -U postgres -d stage -v ON_ERROR_STOP=1 -c "
+            SELECT setval(pg_get_serial_sequence('books','id'), (SELECT max(id) FROM books));
+            SELECT setval(pg_get_serial_sequence('authors','id'), (SELECT max(id) FROM authors));
+            SELECT setval(pg_get_serial_sequence('editions','id'), (SELECT max(id) FROM editions));
+            ANALYZE;"
+          rm -f /tmp/catalogue.dump
+      - name: Mark where the batch starts
+        run: python -m data.stage_batch watermark --db "$STAGE_URL" --out /tmp/watermark.json
+      - name: Add modern books to the copy
+        run: |
+          python -m data.modern_import --limit "$LIMIT" --since-years "$SINCE_YEARS" --target-books "$TARGET_BOOKS" \
+            --report-json /tmp/import.json > /tmp/import.log
+          head -c 4000 /tmp/import.log
+      - name: Export the batch and its report
+        run: |
+          mkdir -p /tmp/batch
+          python -m data.stage_batch export --db "$STAGE_URL" --watermark /tmp/watermark.json --import-report /tmp/import.json \
+            --out /tmp/batch/batch.json --report /tmp/batch/report.md
+          cp /tmp/import.log /tmp/batch/import.log
+          cat /tmp/batch/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalogue-batch-${{ github.run_id }}
+          path: /tmp/batch
+          retention-days: 14

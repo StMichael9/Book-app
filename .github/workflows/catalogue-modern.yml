@@ -1,19 +1,26 @@
 name: Catalogue modern import
 
-# Manual only: add Open Library's most-read books first published in the last N years (default 10), through the same gate as
-# every other import. Start with a dry run: it writes nothing and lists the books it would add in the run summary.
+# Add Open Library's most-read books first published in the last N years (default 10), through the same gate as every other
+# import. A manual run starts as a dry run: it writes nothing and lists the books it would add in the run summary.
+# Manual only. It works directly against the database, so it keeps Neon busy for the whole run: bulk growth goes through
+# "Catalogue stage batch" (built on the runner, loaded in one short transaction) instead.
 on:
   workflow_dispatch:
     inputs:
       limit:
-        description: "Books to add (at most 2000, the gate's daily cap)"
+        description: "Books to add (at most 5000)"
         required: false
-        default: "2000"
+        default: "5000"
         type: string
       since_years:
         description: "Only books first published in the last N years"
         required: false
         default: "10"
+        type: string
+      target_books:
+        description: "Stop once the catalogue holds this many books (blank: CATALOGUE_MODERN_TARGET)"
+        required: false
+        default: ""
         type: string
       dry_run:
         description: "List what would be added without writing"
@@ -31,7 +38,7 @@ concurrency:
 jobs:
   modern:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 340
     environment: catalogue-production
     defaults:
       run:
@@ -42,8 +49,9 @@ jobs:
       SECRET_KEY: importer-only-key-not-used-to-sign-app-tokens
       IS_DEV: "false"
       CATALOGUE_USER_AGENT: ${{ vars.CATALOGUE_USER_AGENT }}
-      LIMIT: ${{ inputs.limit }}
-      SINCE_YEARS: ${{ inputs.since_years }}
+      LIMIT: ${{ inputs.limit || '5000' }}
+      SINCE_YEARS: ${{ inputs.since_years || '10' }}
+      TARGET_BOOKS: ${{ inputs.target_books || vars.CATALOGUE_MODERN_TARGET }}
       DRY_RUN: ${{ inputs.dry_run }}
     steps:
       - uses: actions/checkout@v4
@@ -60,5 +68,6 @@ jobs:
           [[ "$LIMIT" =~ ^[0-9]{1,4}$ ]] || exit 1
           [[ "$SINCE_YEARS" =~ ^[0-9]{1,2}$ ]] || exit 1
           args=(--limit "$LIMIT" --since-years "$SINCE_YEARS")
+          if [[ -n "$TARGET_BOOKS" ]]; then [[ "$TARGET_BOOKS" =~ ^[0-9]{1,7}$ ]] || exit 1; args+=(--target-books "$TARGET_BOOKS"); fi
           [[ "$DRY_RUN" == "true" ]] && args+=(--dry-run)
           python -m data.modern_import "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

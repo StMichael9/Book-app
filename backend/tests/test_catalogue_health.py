@@ -263,7 +263,7 @@ def test_modern_batches_ask_for_recent_most_read_works(monkeypatch):
     from data import modern_import
     asked = []
     monkeypatch.setattr(modern_import, "_search", lambda params: asked.append(params) or [])
-    list(modern_import.modern_batches(2016, overall_pages=2, per_genre=5))
+    list(modern_import.modern_batches(2016, overall_pages=2, per_genre=5, genre_pages=1))
     assert len(asked) == 2 + len(modern_import.GENRES)
     assert all("first_publish_year:[2016 TO *]" in p["q"] and p["sort"] == "readinglog" for p in asked)
     assert [p.get("page") for p in asked[:2]] == [1, 2] and asked[2]["q"].startswith('subject:"')
@@ -280,3 +280,16 @@ def test_modern_import_dry_run_lists_the_books_it_would_add(topup, db_session, a
     assert report["added"] == 2 and report["since"] == datetime.date.today().year - 10
     assert [line.split(" (")[0] for line in picked] == ["Alpha One", "Beta Two"]
     assert db_session.scalar(select(func.count()).select_from(models.Book)) == before
+
+
+def test_modern_import_stops_at_the_book_target_and_the_size_limit(topup, db_session, app_modules):
+    from data import modern_import
+    models = app_modules["models"]
+    held = db_session.scalar(select(func.count()).select_from(models.Book))
+    topup.docs = [doc(1, title="Alpha One"), doc(2, title="Beta Two"), doc(3, title="Gamma Three")]
+    report = modern_import.modern_import(db_session, limit=10, dry_run=True, batches=[topup.docs], target_books=held)
+    assert report["stopped"] == "target_reached" and "added" not in report
+    report = modern_import.modern_import(db_session, limit=10, dry_run=True, batches=[topup.docs], target_books=held + 1)
+    assert report["added"] == 1                                    # only up to the target
+    report = modern_import.modern_import(db_session, limit=10, dry_run=True, batches=[topup.docs], max_mb=1)
+    assert report["stopped"] == "size_limit"
