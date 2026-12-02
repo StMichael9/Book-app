@@ -18,7 +18,7 @@ const test = base.extend({
       if (!url.pathname.startsWith("/test-api/")) return route.continue();
       const path = url.pathname.slice("/test-api".length);
       const body = ["POST", "PUT", "PATCH"].includes(method) ? route.request().postDataJSON() : null;
-      state.requests.push({ path, method, body });
+      state.requests.push({ path, method, body, query: url.searchParams });
       const reply = (status, json) => route.fulfill({ status, json });
       if (path === "/events") return route.fulfill({ status: 204, body: "" });
       if (path === "/auth/refresh") return reply(200, {});
@@ -66,6 +66,8 @@ test("an account with no books gets a first-run Home with a few books to pick, i
   expect((await page.getByRole("link", { name: "Tell us what you like (optional)" }).boundingBox()).y).toBeLessThan(pickTop);
   await expect(page.getByRole("main").getByRole("link", { name: /Import from Goodreads or StoryGraph/ })).toHaveCount(0);
   expect(app.requests.some(request => request.path.startsWith("/me/library/books/"))).toBe(false);
+  // The picks ask for the 3-recent-to-1-older mix.
+  expect(app.requests.find(request => request.path === "/books")?.query.get("sort")).toBe("mix");
 });
 
 test("the import path shows only when library import is on", async ({ page, app }) => {
