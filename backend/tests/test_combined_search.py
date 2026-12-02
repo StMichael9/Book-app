@@ -237,8 +237,7 @@ def test_a_typed_search_ranks_the_exact_title_first_then_popularity(client, me, 
     db_session.commit()
     titles = [i["title"].strip() for i in client.get("/books", params={"book": "sapiens"}).json()["items"]]
     assert titles[:2] == ["Sapiens", "sapiens"] or titles[:2] == ["sapiens", "Sapiens"]
-    assert titles[2:] == ["Sapiens Companion Guide", "Sapiens Reader"]
-    assert titles.index("Sapiens Companion Guide") < titles.index("Sapiens Reader")
+    assert titles[2:] == ["Sapiens Reader", "Sapiens Companion Guide"]  # a companion ranks below the others of its rank, however popular
 
 
 # --- search normalisation (T45 addition: "1984" must find Nineteen Eighty-Four) -----------------------------------------
