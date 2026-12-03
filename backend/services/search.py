@@ -1,8 +1,9 @@
+import datetime
 import re
 
-from sqlalchemy import case, func, literal, select, exists, or_, union
-from sqlalchemy.orm import Session
-from models import Book, BookTitleAlias, Author, Tag, User, UserBook, UserBookStatus, UserPreference, book_tags
+from sqlalchemy import Integer, case, literal_column, cast, func, literal, select, exists, or_, tuple_, union
+from sqlalchemy.orm import Session, aliased
+from models import Book, BookTitleAlias, Author, Tag, User, UserBook, UserBookStatus, UserPreference, book_authors, book_tags
 
 
 FUZZY_FLOOR = 0.4
@@ -14,6 +15,102 @@ def _fuzzy_words(book: str) -> list[str]:
     """The words of a search every one of which must be matched (give or take a typo) by a fuzzy result: "goblet of fire" must not
     return "Wings of Fire" or "The Golden Goblet", each of which has only one of its two words (F15)."""
     return list(dict.fromkeys(w for w in re.findall(r"[^\W_]+", book.casefold()) if len(w) >= 3 and w not in FUZZY_SKIP))
+
+
+# Summaries, workbooks, journals, study guides, analyses and companions of a book: ranked below the real thing, never hidden.
+DERIVATIVE_TITLE = r"(^|[^a-z0-9])(summary\s*(of|:|-)|summary$|workbook|journal|study guide|analysis of|companion)"
+
+
+def derivative_rank():
+    """1 for a title that reads like a summary, workbook, journal, study guide, analysis or companion, else 0."""
+    return case((func.lower(Book.title).op("~")(DERIVATIVE_TITLE), 1), else_=0)
+
+
+def _first_author(book):
+    return select(func.min(book_authors.c.author_id)).where(book_authors.c.book_id == book.id).correlate(book).scalar_subquery()
+
+
+def _best_copy_key(book):
+    """Sorts higher for the copy to keep: popularity, then complete, then quality, then the lowest id."""
+    return tuple_(func.coalesce(book.popularity, -1), case((book.is_complete.is_(True), 1), else_=0),
+                  func.coalesce(book.quality_score, -1), -book.id)
+
+
+def not_a_poorer_copy():
+    """Keeps a book only when no better listed copy (same title key, same first author) exists; other authors stay separate."""
+    other = aliased(Book)
+    return ~exists(select(1).where(other.is_listed.is_(True), other.title_key == Book.title_key,
+                                   other.id != Book.id,
+                                   _first_author(other).is_not_distinct_from(_first_author(Book)),
+                                   _best_copy_key(other) > _best_copy_key(Book)).correlate(Book))
+
+
+MODERN_YEARS = 10   # "modern" in the guest mix: published in the last ten years
+MIX_MODERN_PER_CLASSIC = 3
+MIX_TOTALS_TTL = 600
+
+
+def _is_modern(this_year: int | None = None):
+    return Book.published_year >= (this_year or datetime.date.today().year) - MODERN_YEARS
+
+
+def mix_quota(page: int, size: int, modern_total: int, classic_total: int) -> tuple[int, int, int, int]:
+    """(modern offset, modern count, classic offset, classic count) for a page of the mix: three modern for every classic
+    (rounded up to modern); when one side runs out the other fills the page."""
+    step = MIX_MODERN_PER_CLASSIC
+    per_modern = -(-size * step // (step + 1))
+    per_classic = size - per_modern
+    used_modern = used_classic = 0
+    for _ in range(page):
+        left_modern, left_classic = modern_total - used_modern, classic_total - used_classic
+        take_modern, take_classic = min(per_modern, left_modern), min(per_classic, left_classic)
+        if take_modern < per_modern:
+            take_classic = min(size - take_modern, left_classic)
+        elif take_classic < per_classic:
+            take_modern = min(size - take_classic, left_modern)
+        offsets = (used_modern, used_classic)
+        used_modern, used_classic = used_modern + take_modern, used_classic + take_classic
+    return offsets[0], take_modern, offsets[1], take_classic
+
+
+def interleave(modern: list, classic: list, step: int = MIX_MODERN_PER_CLASSIC) -> list:
+    """modern, modern, modern, classic, ... ; whatever is left of either side follows."""
+    out, m, c = [], 0, 0
+    while m < len(modern) or c < len(classic):
+        out += modern[m:m + step]
+        m += step
+        if c < len(classic):
+            out.append(classic[c])
+            c += 1
+    return out
+
+
+def mix_page(db: Session, base, page: int, size: int, cache_key=None) -> tuple[list[int], int]:
+    """One page of the guest mix: ids and the total. `base` is search_books(sort="mix") (filtered, ordered by popularity).
+    Each side is read with its own OFFSET/LIMIT through the popularity index, so a page never sorts the whole catalogue; the two
+    totals are counted once and kept for ten minutes."""
+    from services import catalogue_cache
+    modern = _is_modern()
+    totals = catalogue_cache.get(("mixtotals", cache_key)) if cache_key is not None else None
+    if totals is None:
+        sub = base.with_only_columns(Book.id, Book.published_year).order_by(None).subquery()
+        year = sub.c.published_year >= datetime.date.today().year - MODERN_YEARS
+        counts = db.execute(select(func.count().filter(year), func.count().filter(~year)).select_from(sub)).one()
+        totals = [counts[0], counts[1]]
+        if cache_key is not None:
+            catalogue_cache.put(("mixtotals", cache_key), totals, MIX_TOTALS_TTL)
+    m_off, m_n, c_off, c_n = mix_quota(page, size, totals[0], totals[1])
+    sides = []
+    for tier, (cond, off, n) in enumerate(((modern, m_off, m_n), (~modern, c_off, c_n))):
+        if n > 0:
+            sides.append(base.where(cond).with_only_columns(Book.id, Book.popularity, literal(tier).label("tier"))
+                         .offset(off).limit(n).subquery().select())
+    if not sides:
+        return [], totals[0] + totals[1]
+    # Both sides come back in one statement; each is already cut to its own page, so the final sort is of at most `size` rows.
+    found = db.execute(sides[0].union_all(*sides[1:]).order_by(literal_column("tier"), literal_column("popularity").desc().nulls_last(),
+                                                              literal_column("id"))).all()
+    return interleave([r.id for r in found if r.tier == 0], [r.id for r in found if r.tier == 1]), totals[0] + totals[1]
 
 
 class SearchService:
@@ -68,6 +165,8 @@ class SearchService:
                 # A match on the book's own title ranks before one that only an alias gives.
                 title_rank = case((Book.title_key == key, 0), (Book.title_key.like(key.concat("%")), 1),
                                   (Book.title_key.like(literal("%").concat(key).concat("%")), 2), else_=3)
+            if title_rank is not None:
+                query = query.where(not_a_poorer_copy())
             query = query.order_by(None).order_by(title_rank, Book.id)
         if author is not None:
             author_pattern = "%" + author.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
@@ -113,10 +212,14 @@ class SearchService:
 
         if (book is not None or author is not None) and sort is None:
             # A typed search puts the closest title first (exact, prefix, substring, typo), then the most popular.
-            query = query.order_by(None).order_by(*([title_rank] if title_rank is not None else []),
+            query = query.order_by(None).order_by(*([title_rank, derivative_rank()] if title_rank is not None else []),
                                                   Book.popularity.desc().nulls_last(), Book.id)
         if sort == "popular":
             # An explicit sort wins over the reader's subject order; a text match still ranks closest titles first.
-            query = query.order_by(None).order_by(*([title_rank] if title_rank is not None else []),
+            query = query.order_by(None).order_by(*([title_rank, derivative_rank()] if title_rank is not None else []),
                                                   Book.popularity.desc().nulls_last(), Book.id)
+        if sort == "mix" and title_rank is None:
+            # Complete, listed (so covered), no derivatives, one copy of each: then interleaved modern and classic.
+            query = query.where(Book.is_complete.is_(True), derivative_rank() == 0, not_a_poorer_copy())
+            query = query.order_by(None).order_by(Book.popularity.desc().nulls_last(), Book.id)
         return query

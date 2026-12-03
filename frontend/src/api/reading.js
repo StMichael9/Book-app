@@ -4,8 +4,8 @@ export const getReadingCapabilities = () => apiRequest("/me/reading-capabilities
 export const lookupLibraryBooks = (bookIds, signal) => apiRequest("/me/library/lookup", {
   method: "POST", body: JSON.stringify({ book_ids: bookIds }), signal,
 });
-export const ensureLibraryBook = (bookId, flags) => apiRequest(`/me/library/books/${bookId}`, {
-  method: "PUT", body: JSON.stringify(flags),
+export const ensureLibraryBook = (bookId, flags, signal) => apiRequest(`/me/library/books/${bookId}`, {
+  method: "PUT", body: JSON.stringify(flags), signal,
 });
 export const getLibraryPage = (params) => apiRequest(`/me/library?${new URLSearchParams(params)}`);
 export const getReadingHome = () => apiRequest("/me/home");

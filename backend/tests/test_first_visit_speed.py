@@ -79,7 +79,9 @@ def test_anonymous_list_is_two_statements(client, seeded_books, db_session, stat
     response, issued = measure(db_session, statements, lambda: client.get("/books", params={"size": 24}))
     assert response.status_code == 200 and response.json()["total"] == 4
     assert all(item["authors"] for item in response.json()["items"])
-    assert len(issued) <= 2, issued
+    assert len(issued) <= 3, issued  # the guest mix: the two side totals are counted once, then kept
+    response, issued = measure(db_session, statements, lambda: client.get("/books", params={"size": 24, "page": 2}))
+    assert response.status_code == 200 and len(issued) <= 2, issued
 
 
 def test_search_list_is_two_statements_and_keeps_its_total(client, seeded_books, db_session, statements):
