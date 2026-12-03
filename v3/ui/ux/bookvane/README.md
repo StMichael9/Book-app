@@ -40,3 +40,4 @@ New documents for this frontend workstream belong in `v3/ui/ux/bookvane/`, follo
 - [Before screenshots and source manifest](assets/before-426667e/manifest.json)
 
 This work refines the existing Bookvane identity. It does not authorize merging, production deployment, backend changes or closing outstanding device/hosted/native-export release gates. PR #22 includes the unmerged PR #20 baseline; do not merge the two independently.
+- [Sign-up onboarding and For you row](2026-12-02-onboarding-for-you.md)

@@ -164,3 +164,63 @@ def test_autocomplete_is_one_statement_and_keeps_its_shape(client, shelf, app_mo
         event.remove(engine, "before_cursor_execute", watch)
     assert rows == [{"id": book.id, "title": "Quillborne Shape", "authors": ["Ada Shape"], "cover_url": book.cover_image_url, "year": 2001}]
     assert len([s for s in seen if s.lstrip().upper().startswith(("SELECT", "WITH", "SET"))]) == 1
+
+
+# --- copies by a shared author, not by the lowest author id ---------------------------------------------------------------
+
+@pytest.fixture()
+def people(db_session, app_modules):
+    """Author rows made on demand, one per call (so one name can have several rows), removed afterwards."""
+    models = app_modules["models"]
+    made = []
+
+    def person(name):
+        row = models.Author(name=name, source_id=f"/authors/OL8{uuid.uuid4().int % 10**6:06d}A")
+        db_session.add(row)
+        db_session.commit()
+        made.append(row.id)
+        return row
+
+    yield person
+    db_session.rollback()
+    db_session.execute(delete(models.Author).where(models.Author.id.in_(made)))
+    db_session.commit()
+
+
+def copy_by(db_session, shelf, title, popularity, *people_rows):
+    book = shelf.book(title, author=None, popularity=popularity)
+    for row in people_rows:
+        book.authors.append(row)
+    db_session.commit()
+    return book
+
+
+def test_two_author_rows_for_one_person_make_one_book_even_when_an_editor_is_listed_first(client, shelf, people, db_session):
+    editor, first, second = people("Irving Howe Qx"), people("George Orwellq"), people("George Orwellq")
+    low = copy_by(db_session, shelf, "Nineteen Eighty Qz Four", 5, editor, first)
+    high = copy_by(db_session, shelf, "Nineteen Eighty Qz Four", 50, second)
+    for ids in both(client, "nineteen eighty qz four"):
+        assert ids == [high.id]
+    assert low.id not in both(client, "nineteen eighty qz four")[1]
+
+
+def test_names_match_without_case_punctuation_or_spacing(client, shelf, people, db_session):
+    one, two = people("G. Orwellq  Jr"), people("g orwellq jr")
+    a = copy_by(db_session, shelf, "Animal Qz Farm", 10, one)
+    b = copy_by(db_session, shelf, "Animal Qz Farm", 20, two)
+    assert both(client, "animal qz farm")[1] == [b.id]
+
+
+def test_one_shared_co_author_is_enough_but_unrelated_authors_stay_apart(client, shelf, people, db_session):
+    shared, other, third = people("Pat Sharedq"), people("Sam Otherq"), people("Lee Thirdq")
+    a = copy_by(db_session, shelf, "Joint Qz Work", 10, shared, other)
+    b = copy_by(db_session, shelf, "Joint Qz Work", 20, shared, third)
+    c = copy_by(db_session, shelf, "Joint Qz Work", 30, people("Unrelated Personq"))
+    assert set(both(client, "joint qz work")[1]) == {b.id, c.id}
+
+
+def test_the_better_copy_is_kept_whichever_has_the_lower_author_id(client, shelf, people, db_session):
+    first, second = people("Ida Namedq"), people("Ida Namedq")
+    best = copy_by(db_session, shelf, "Mirror Qz Book", 90, second)
+    poor = copy_by(db_session, shelf, "Mirror Qz Book", 1, first)
+    assert both(client, "mirror qz book")[1] == [best.id]

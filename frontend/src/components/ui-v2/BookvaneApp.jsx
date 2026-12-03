@@ -18,6 +18,7 @@ import SearchSuggest from "./SearchSuggest.jsx";
 import { likelySignedIn } from "../../api/bookCache.js";
 import { checkService, isServiceDown } from "../../api/client.js";
 import { usePageWarmers } from "./pagePrefetch.js";
+import WelcomePage from "../onboarding/WelcomePage.jsx";
 import ReadingLifePage from "../reading/life/ReadingLifePage.jsx";
 import RouteErrorBoundary from "./RouteErrorBoundary.jsx";
 import { useUserBooks } from "../../hooks/UserBooksContext.jsx";
@@ -265,7 +266,7 @@ function RouteEffects() {
       heading?.setAttribute("tabindex", "-1"); heading?.focus({ preventScroll: true });
     }
     first.current = false;
-    const titles = { "/": "Your personal reading home", "/browse": "Discover", "/switch": "Move from Goodreads or StoryGraph to Bookvane", "/home": "Your reading home", "/my-books": "My Books", "/my-books/private": "Add a book", "/preferences": "Favourite genres", "/login": "Sign in", "/register": "Create account", "/settings": "Settings", "/forgot-password": "Password recovery", "/reset-password": "Reset password", "/profile": "Your profile", "/clubs": "Your clubs", "/admin": "Admin" };
+    const titles = { "/": "Your personal reading home", "/browse": "Discover", "/switch": "Move from Goodreads or StoryGraph to Bookvane", "/home": "Your reading home", "/my-books": "My Books", "/my-books/private": "Add a book", "/preferences": "Favourite genres", "/welcome": "Welcome", "/login": "Sign in", "/register": "Create account", "/settings": "Settings", "/forgot-password": "Password recovery", "/reset-password": "Reset password", "/profile": "Your profile", "/clubs": "Your clubs", "/admin": "Admin" };
     // A book's own page sets its title (and the rest of its head) from the book once it has loaded.
     if (!location.pathname.startsWith("/book/")) document.title = `${titles[location.pathname] || ({ "/my-data": "Your reading data", "/reading-life": "Your reading life", "/privacy": "Privacy", "/my-books/import": "Bring your library" })[location.pathname] || (location.pathname.startsWith("/clubs/") ? "Club" : location.pathname.startsWith("/c/") ? "Join a club" : location.pathname.startsWith("/my-books/") ? "Your reading" : location.pathname.startsWith("/profile/") ? "Your list" : location.pathname.startsWith("/u/") ? "Reader profile" : "Page not found")} · Bookvane`;
     // One canonical address per page, always on bookvane.me (the Render hostname serves the same pages).
@@ -328,6 +329,7 @@ function Shell() {
         <Route path="/clubs/:clubId" element={<RequireAccount><ClubPage key={location.pathname} notFound={notFound} /></RequireAccount>} />
         <Route path="/c/:token" element={<JoinClubPage key={location.pathname} notFound={notFound} />} />
         <Route path="/my-books/:entryId" element={<RequireAccount title="Your reading"><ReadingGate title="Your reading"><ReadingWorkspacePage key={location.pathname} /></ReadingGate></RequireAccount>} />
+        <Route path="/welcome" element={<RequireAccount><WelcomePage /></RequireAccount>} />
         <Route path="/preferences" element={<RequireAccount><PreferencesPage /></RequireAccount>} />
         <Route path="/onboarding" element={<Navigate replace to="/preferences" />} /><Route path="/discover" element={<Navigate replace to="/browse" />} /><Route path="/account" element={<Navigate replace to="/settings" />} /><Route path="/settings" element={<RequireAccount><SettingsPage /></RequireAccount>} />
         <Route path="/profile" element={<RequireAccount><ProfileHubPage /></RequireAccount>} /><Route path="/profile/lists/:id" element={<RequireAccount><ProfileListPage key={location.pathname} /></RequireAccount>} />
