@@ -132,6 +132,18 @@ def books_for_title(db: Session, title: str, author: str) -> list[int]:
     return sorted({book_id for book_id, name in rows if surname(name) == surname(author)})
 
 
+def book_for_title_and_author_name(db: Session, title: str, author_names: list[str]) -> int | None:
+    """A held book with this title key and an author of the same normalised name (case, punctuation and spacing ignored), the
+    most popular first: how a second Open Library work for a book we already hold is recognised."""
+    from services.search import author_name_key
+    wanted = {key for name in author_names if (key := " ".join(re.findall(r"[^\W_]+", (name or "").casefold())))}
+    if not wanted or not title:
+        return None
+    return db.scalar(select(Book.id).join(book_authors, book_authors.c.book_id == Book.id).join(Author, Author.id == book_authors.c.author_id)
+                     .where(Book.title_key == func.bookvane_search_key(title), author_name_key(Author).in_(wanted))
+                     .order_by(Book.popularity.desc().nulls_last(), Book.id).limit(1))
+
+
 def _from_neon(db: Session, isbn, title, author) -> Resolution | None:
     if isbn and (book_id := book_for_isbn(db, isbn)):
         return Resolution(book_id=book_id, confidence="isbn")
