@@ -231,7 +231,7 @@ def test_a_typed_search_ranks_the_exact_title_first_then_popularity(client, me, 
     for n, (title, pop) in enumerate([("Sapiens Companion Guide", 99.0), ("Sapiens", 5.0), ("Sapiens Reader", 50.0), ("sapiens  ", None)]):
         item = models.Book(title=title.strip() + (" " if n == 3 else ""), source_id=f"/works/OL7{n + 200:05d}W", popularity=pop,
                            cover_image_url="x", page_count=10, published_year=2000, description="d")
-        item.authors = [models.Author(name="Yuval Test", source_id=f"/authors/OL7{n + 200:05d}A")]
+        item.authors = [models.Author(name=f"Yuval Test {n}", source_id=f"/authors/OL7{n + 200:05d}A")]   # different people: one name would make copies
         db_session.add(item)
         made.append(item)
     db_session.commit()
