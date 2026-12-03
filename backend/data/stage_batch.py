@@ -22,6 +22,8 @@ from datetime import datetime, timezone
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Connection
 
+from data import clean
+
 log = logging.getLogger("bookvane.catalogue")
 BATCH_VERSION = 1
 MAX_DATABASE_MB = 512
@@ -81,7 +83,11 @@ def report(records: list[dict], mark: dict, size_after: int, import_report: dict
              f"- Copy size before: {mark['bytes'] // 1048576} MB, after: {size_after // 1048576} MB "
              f"(+{(size_after - mark['bytes']) // 1048576} MB)",
              f"- No description: {sum(1 for r in records if not (r['description'] or '').strip())}",
-             f"- No edition/ISBN: {sum(1 for r in records if not r['edition'])}", ""]
+             f"- No edition: {sum(1 for r in records if not r['edition'])}",
+             f"- No ISBN on the edition: {sum(1 for r in records if not (r['edition'] or {}).get('isbns'))}",
+             f"- No genre tag: {sum(1 for r in records if not any(kind == 'genre' for _name, kind in r['tags']))}",
+             f"- Author keys not in the stored form (/authors/OL...A): "
+             f"{sum(1 for r in records for a in r['authors'] if a['key'] and not a['key'].startswith('/authors/'))}", ""]
     if import_report:
         lines += ["## Import counts", "", *[f"- {k}: {v}" for k, v in sorted(import_report.items())], ""]
     lines += ["## By first-published year (5-year bands)", "",
@@ -125,8 +131,9 @@ def load_batch(conn: Connection, records: list[dict], max_mb: float = MAX_DATABA
     conn.execute(text("INSERT INTO sb_books VALUES (:src, :title, :subtitle, :description, :published_year, :cover_image_url, "
                       ":page_count, :isbn13, :source_managed_fields, :popularity, :quality_score, :added_via, "
                       "cast(:added_at AS timestamptz), :edition_src, :edition_pages, :edition_cover) ON CONFLICT DO NOTHING"), rows)
-    authors = [{"book_src": r["source_id"], "pos": i, "author_src": a["key"], "name": a["name"]}
-               for r in records for i, a in enumerate(r["authors"])]
+    # Production stores author keys as "/authors/OL1A"; a batch may carry the bare "OL1A". Always load the stored form.
+    authors = [{"book_src": r["source_id"], "pos": i, "author_src": clean.author_key(a["key"]) if a["key"] else None,
+                "name": a["name"]} for r in records for i, a in enumerate(r["authors"])]
     if authors:
         conn.execute(text("INSERT INTO sb_authors VALUES (:book_src, :pos, :author_src, :name)"), authors)
     isbns = [{"e": r["edition"]["source_id"], "i": i} for r in records if r["edition"] for i in r["edition"]["isbns"]]
@@ -142,18 +149,22 @@ def load_batch(conn: Connection, records: list[dict], max_mb: float = MAX_DATABA
         "DELETE FROM sb_books s USING books b WHERE b.source_id = s.src")).rowcount
     conn.execute(text("DELETE FROM sb_authors a WHERE NOT EXISTS (SELECT 1 FROM sb_books s WHERE s.src = a.book_src)"))
     conn.execute(text("DELETE FROM sb_tags t WHERE NOT EXISTS (SELECT 1 FROM sb_books s WHERE s.src = t.book_src)"))
+    # An author production already holds, under the stored key or the bare one, is reused, never added a second time.
     counts["new_authors"] = conn.execute(text(
         "INSERT INTO authors (source_id, name, source_managed_name) "
-        "SELECT DISTINCT ON (author_src) author_src, name, true FROM sb_authors WHERE author_src IS NOT NULL "
-        "ORDER BY author_src, pos ON CONFLICT (source_id) DO NOTHING")).rowcount
+        "SELECT DISTINCT ON (s.author_src) s.author_src, s.name, true FROM sb_authors s WHERE s.author_src IS NOT NULL "
+        "AND NOT EXISTS (SELECT 1 FROM authors x WHERE x.source_id IN (s.author_src, replace(s.author_src, '/authors/', ''))) "
+        "ORDER BY s.author_src, s.pos ON CONFLICT (source_id) DO NOTHING")).rowcount
     counts["books"] = conn.execute(text(
         f"WITH ins AS (INSERT INTO books (source_id, {', '.join(BOOK_FIELDS)}) "
         f"SELECT src, {', '.join(BOOK_FIELDS)} FROM sb_books ORDER BY src RETURNING id, source_id) "
         "INSERT INTO sb_book_map SELECT id, source_id FROM ins")).rowcount
     conn.execute(text(
         "INSERT INTO book_authors (book_id, author_id, source_managed) "
-        "SELECT m.id, a.id, true FROM sb_authors s JOIN sb_book_map m ON m.src = s.book_src "
-        "JOIN authors a ON a.source_id = s.author_src WHERE s.author_src IS NOT NULL ON CONFLICT DO NOTHING"))
+        "SELECT DISTINCT ON (m.id, s.author_src) m.id, a.id, true FROM sb_authors s JOIN sb_book_map m ON m.src = s.book_src "
+        "JOIN authors a ON a.source_id IN (s.author_src, replace(s.author_src, '/authors/', '')) "
+        "WHERE s.author_src IS NOT NULL ORDER BY m.id, s.author_src, (a.source_id = s.author_src) DESC, a.id "
+        "ON CONFLICT DO NOTHING"))
     # Authors with no Open Library key get their own row, exactly as the gate's promote does.
     keyless = conn.execute(text("SELECT m.id AS book_id, s.name FROM sb_authors s JOIN sb_book_map m ON m.src = s.book_src "
                                 "WHERE s.author_src IS NULL ORDER BY m.id, s.pos")).mappings().all()
@@ -200,20 +211,28 @@ def main() -> None:
             with engine.connect() as conn:
                 mark = watermark(conn)
                 mark["books_total"] = conn.execute(text("SELECT count(*) FROM books")).scalar_one()
-            json.dump(mark, open(args.out, "w"))
+            with open(args.out, "w", encoding="utf-8") as handle:
+                json.dump(mark, handle, ensure_ascii=False)
             print("watermark:", mark)
         elif args.command == "export":
-            mark = json.load(open(args.watermark))
+            with open(args.watermark, encoding="utf-8") as handle:
+                mark = json.load(handle)
             with engine.connect() as conn:
                 records = export_batch(conn, mark)
                 size_after = conn.execute(text("SELECT pg_database_size(current_database())")).scalar_one()
-            import_report = json.load(open(args.import_report)) if args.import_report else None
-            json.dump({"version": BATCH_VERSION, "created_at": datetime.now(timezone.utc).isoformat(), "watermark": mark,
-                       "books": records}, open(args.out, "w"))
-            open(args.report, "w", encoding="utf-8").write(report(records, mark, size_after, import_report))
+            import_report = None
+            if args.import_report:
+                with open(args.import_report, encoding="utf-8") as handle:
+                    import_report = json.load(handle)
+            with open(args.out, "w", encoding="utf-8") as handle:
+                json.dump({"version": BATCH_VERSION, "created_at": datetime.now(timezone.utc).isoformat(), "watermark": mark,
+                           "books": records}, handle, ensure_ascii=False)
+            with open(args.report, "w", encoding="utf-8") as handle:
+                handle.write(report(records, mark, size_after, import_report))
             print(f"exported {len(records)} books")
         else:
-            batch = json.load(open(args.batch))
+            with open(args.batch, encoding="utf-8") as handle:
+                batch = json.load(handle)
             if batch.get("version") != BATCH_VERSION:
                 parser.error("unknown batch version")
             with engine.connect() as conn:

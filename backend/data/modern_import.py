@@ -38,7 +38,7 @@ def since_year(years: int, today: datetime.date | None = None) -> int:
 def modern_batches(since: int, overall_pages: int = OVERALL_PAGES, per_genre: int = PER_GENRE, genre_pages: int = GENRE_PAGES):
     """Most-read works first published in or after `since`: overall pages first, then each genre page by page.
     Books already held are skipped cheaply, so later nights reach deeper pages."""
-    years = f"first_publish_year:[{since} TO *]"
+    years = f"first_publish_year:[{since} TO *] AND language:eng"   # works with an English edition; its title and ISBNs are used
     for page in range(1, overall_pages + 1):
         yield _search({"q": years, "sort": "readinglog", "limit": 100, "page": page})
     for page in range(1, genre_pages + 1):
@@ -99,8 +99,8 @@ def main() -> None:
                                    target_books=args.target_books, max_mb=args.max_mb)
             print("modern import:", result)
             if args.report_json:
-                with open(args.report_json, "w") as handle:
-                    json.dump(result, handle)
+                with open(args.report_json, "w", encoding="utf-8") as handle:
+                    json.dump(result, handle, ensure_ascii=False)
         print(f"\n{'Would add' if args.dry_run else 'Added'} ({len(picked)}):")
         for line in picked:
             print("-", line)

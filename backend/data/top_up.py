@@ -32,7 +32,8 @@ TIMEOUT = 8
 
 def _search(params: dict) -> list[dict]:
     try:
-        data = catalogue_resolver.ol_get("/search.json", {**params, "fields": FIELDS}, timeout=TIMEOUT)
+        data = catalogue_resolver.ol_get("/search.json", {**params, "fields": FIELDS + ",language," + catalogue_resolver.EDITION_FIELDS},
+                                         timeout=TIMEOUT)
     except OpenLibraryUnavailable:
         return []
     return [doc for doc in (data or {}).get("docs", []) if isinstance(doc, dict)]
@@ -48,7 +49,7 @@ def trending_docs() -> list[dict]:
     docs: list[dict] = []
     for start in range(0, len(keys), 25):
         group = " OR ".join(keys[start:start + 25])
-        docs += _search({"q": f"key:({group})", "limit": 25})
+        docs += _search({"q": f"key:({group}) AND language:eng", "limit": 25})
     return docs
 
 
@@ -56,7 +57,7 @@ def genre_docs(per_genre: int = PER_GENRE):
     """The most-read works for each of the 28 genres, one search each, most read first."""
     for key, _label, _group in GENRES:
         subject = SUBJECT_ALIASES[key][0]
-        yield _search({"q": f'subject:"{subject}"', "sort": "readinglog", "limit": per_genre})
+        yield _search({"q": f'subject:"{subject}" AND language:eng', "sort": "readinglog", "limit": per_genre})
 
 
 def _batches():
