@@ -15,14 +15,15 @@ def _module(app_modules):
 
 
 def book(id, title, *, popularity=None, quality=None, listed=True, complete=True, year=2000, author=1, source=None,
-         description="d", aliases=()):
-    return cc.Book(id=id, source_id=source or f"/works/OL{id}W", title=title, title_key=title.lower(), description=description,
+         description="d", aliases=(), authors=None, key=None):
+    return cc.Book(id=id, source_id=source or f"/works/OL{id}W", title=title, title_key=(key or title).lower(), description=description,
                    popularity=popularity, quality_score=quality, is_listed=listed, is_complete=complete, published_year=year,
-                   first_author=author, alias_keys=frozenset(a.lower() for a in aliases))
+                   first_author=author, alias_keys=frozenset(a.lower() for a in aliases),
+                   authors=frozenset(authors or ()))
 
 
-def plan_of(books, shelved=(), source_aliases=None, ol=None, popularity=None, describe=None):
-    return cc.make_plan(books, set(shelved), source_aliases or {}, ol or {}, popularity or {}, describe)
+def plan_of(books, shelved=(), source_aliases=None, ol=None, popularity=None, describe=None, authors=None):
+    return cc.make_plan(books, set(shelved), source_aliases or {}, ol or {}, popularity or {}, describe, authors)
 
 
 def deleted(plan, reason=None):
@@ -151,7 +152,8 @@ def _reader(db, models):
 
 
 def changes(**parts):
-    return {"version": cc.CHANGES_VERSION, "deletes": [], "merges": [], "years": [], "popularity": [], "descriptions": [], **parts}
+    return {"version": cc.CHANGES_VERSION, "deletes": [], "merges": [], "years": [], "popularity": [], "descriptions": [],
+            "author_merges": [], "unlist": [], **parts}
 
 
 def delete_entry(item, reason="hidden"):
@@ -271,3 +273,105 @@ def test_read_books_gives_the_first_author_and_alias_keys(world):
     db.commit()
     found = {b.id: b for b in cc.read_books(db.connection())}[item.id]
     assert found.first_author == world.author.id and found.alias_keys == frozenset({"other name"})
+
+
+# --- rule 7: one person, several author rows ----------------------------------------------------------------------------
+
+PEOPLE = {1: {"source_id": "/authors/OL1A", "name": "George Orwell"}, 2: {"source_id": "/authors/OL2A", "name": "george  ORWELL."},
+          3: {"source_id": "/authors/OL3A", "name": "Irving Howe"}, 4: {"source_id": "/authors/OL4A", "name": "George Orwell"}}
+
+
+def test_two_rows_for_one_person_with_a_book_in_common_merge_into_the_row_with_more_books():
+    books = [book(1, "Nineteen Eighty Four", author=1, authors=[1], popularity=1), book(2, "Animal Farm", author=1, authors=[1]),
+             book(3, "Nineteen Eighty Four", author=3, authors=[3, 2], popularity=9)]          # an editor first, then Orwell's second row
+    plan = plan_of(books, authors=PEOPLE)
+    assert [(m["keep"], [d["id"] for d in m["drops"]]) for m in plan.author_merges] == [(1, [2])]
+    assert plan.author_merges[0]["drops"][0]["source_id"] == "/authors/OL2A"
+    assert [(m["keep"], [d["id"] for d in m["drops"]]) for m in plan.merges] == [(3, [1])]       # and the copies are found despite the editor
+
+
+def test_same_name_without_a_book_in_common_is_two_people_and_different_names_never_merge():
+    books = [book(1, "First Book", authors=[1]), book(2, "Other Book", authors=[4]), book(3, "Shared Title", authors=[1]),
+             book(4, "Shared Title", authors=[3])]
+    plan = plan_of(books, authors=PEOPLE)
+    assert plan.author_merges == [] and plan.merges == []
+
+
+def test_the_author_merge_is_optional_and_off_without_author_rows():
+    books = [book(1, "Same", author=1, authors=[1]), book(2, "Same", author=2, authors=[2])]
+    assert plan_of(books).author_merges == []
+
+
+def test_a_book_that_lists_the_same_person_twice_stays_one_book():
+    books = [book(1, "Twice", authors=[1, 4], popularity=3), book(2, "Twice", authors=[4], popularity=1)]
+    plan = plan_of(books, authors=PEOPLE)
+    assert len(plan.author_merges) == 1 and [(m["keep"], [d["id"] for d in m["drops"]]) for m in plan.merges] == [(1, [2])]
+
+
+# --- rule 8: textbooks and reference books ---------------------------------------------------------------------------------
+
+def test_textbooks_and_reference_books_are_flagged_but_never_shelved_or_ordinary_books():
+    books = [book(1, "Principles of Anatomy and Physiology"), book(2, "A Good Novel", description="A textbook example of a thriller."),
+             book(3, "The Hobbit"), book(4, "Gray's Anatomy Textbook"), book(5, "Anatomy of a Murder")]
+    plan = plan_of(books, shelved={4})
+    assert {u["id"] for u in plan.unlist} == {1, 2}
+    assert 3 not in {u["id"] for u in plan.unlist} and 4 not in {u["id"] for u in plan.unlist} and 5 not in {u["id"] for u in plan.unlist}
+    assert plan.facts["unlist_candidates"] == len(plan.unlist)
+
+
+def test_the_report_names_the_author_merges_and_the_unlist_candidates():
+    books = [book(1, "Nineteen Eighty Four", authors=[1]), book(2, "Nineteen Eighty Four", authors=[2]),
+             book(3, "Principles of Anatomy and Physiology")]
+    text_ = cc.report(plan_of(books, authors=PEOPLE), 100.0)
+    assert "## 7. Author rows merged: 1 people" in text_ and "## 8. Textbook and reference books to unlist: 1" in text_
+    assert "Principles of Anatomy and Physiology (title)" in text_
+
+
+def test_apply_merges_author_rows_repoints_every_link_and_keeps_the_old_key(world):
+    models, db = world.models, world.db
+    keep = models.Author(name="Merge Person", source_id="/authors/OL6001A")
+    dup = models.Author(name="merge person", source_id="/authors/OL6002A")
+    db.add_all([keep, dup])
+    db.commit()
+    only_dup = world.make("Only Dup Title", author=dup)
+    both = world.make("Both Title", author=keep)
+    both.authors.append(dup)
+    db.commit()
+    keep_id, dup_id, only_id, both_id = keep.id, dup.id, only_dup.id, both.id
+    data = changes(author_merges=[{"keep": keep_id, "keep_source": "/authors/OL6001A", "keep_name": "Merge Person",
+                                   "drops": [{"id": dup_id, "source_id": "/authors/OL6002A", "name": "merge person"}]}])
+    first = run(db, data)
+    second = run(db, data)
+    db.expire_all()
+    assert first["authors_merged_away"] == 1 and second["author_merge_already_done"] == 1 and second.get("authors_merged_away", 0) == 0
+    assert db.get(models.Author, dup_id) is None
+    assert [a.id for a in db.get(models.Book, only_id).authors] == [keep_id]
+    assert [a.id for a in db.get(models.Book, both_id).authors] == [keep_id]
+    alias = db.get(models.CatalogueSourceAlias, "/authors/OL6002A")
+    assert alias.canonical_source_id == "/authors/OL6001A" and alias.source_type == "merged_author"
+
+
+def test_apply_skips_an_author_merge_when_the_kept_row_changed(world):
+    models, db = world.models, world.db
+    keep = models.Author(name="Moved Person", source_id="/authors/OL6003A")
+    dup = models.Author(name="Moved Person", source_id="/authors/OL6004A")
+    db.add_all([keep, dup])
+    db.commit()
+    result = run(db, changes(author_merges=[{"keep": keep.id, "keep_source": "/authors/OL9999A", "keep_name": "x",
+                                             "drops": [{"id": dup.id, "source_id": "/authors/OL6004A", "name": "x"}]}]))
+    assert result["author_merge_skipped_keep_missing"] == 1 and db.get(models.Author, dup.id) is not None
+
+
+def test_apply_unlists_by_quality_score_and_never_a_book_a_reader_holds(world):
+    models, db = world.models, world.db
+    reference, held = world.make("Reference Book"), world.make("Held Reference")
+    db.add(models.UserBook(user_id=world.reader().id, book_id=held.id))
+    db.commit()
+    ids = (reference.id, held.id)
+    entries = [{"id": b.id, "source_id": b.source_id, "title": b.title, "why": "title"} for b in (reference, held)]
+    first = run(db, changes(unlist=entries))
+    run(db, changes(unlist=entries))
+    db.expire_all()
+    assert first["unlisted"] == 1
+    assert db.get(models.Book, ids[0]).is_listed is False and db.get(models.Book, ids[0]).quality_score == 59
+    assert db.get(models.Book, ids[1]).is_listed is True
