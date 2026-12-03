@@ -1,6 +1,10 @@
 /* Home: greeting, Reading now, Up next, Can't decide?, and the year at a glance. */
 .bv-root .bv-home { padding-bottom: 56px; }
 .bv-root .bv-home section { margin-top: 48px; }
+/* Section rhythm: the space between Home's sections is several times the space under a heading (14px), so each section
+   reads as its own block even when two open, unboxed sections (On loan, Up next) sit next to each other. */
+.bv-root .bv-home > section { margin-top: 72px; }
+@media (max-width: 700px) { .bv-root .bv-home > section { margin-top: 52px; } }
 .bv-root .bv-home-greeting { padding: 28px 0 0; }
 .bv-root .bv-home-greeting h1 { margin: 0; font-family: var(--bv-display); font-size: var(--bv-fs-page); line-height: 1.1; }
 .bv-root .bv-home-greeting p { margin: 6px 0 0; }
