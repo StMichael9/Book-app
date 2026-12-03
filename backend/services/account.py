@@ -52,6 +52,7 @@ def delete_account(db: Session, user: User) -> None:
         db.execute(delete(ImportedLibraryRecord).where(ImportedLibraryRecord.user_id == user_id))
         db.execute(delete(LibraryImportRun).where(LibraryImportRun.user_id == user_id))
         db.execute(delete(UserBook).where(UserBook.user_id == user_id))
+        db.execute(delete(UserTaste).where(UserTaste.user_id == user_id))
         db.execute(delete(ReadingList).where(ReadingList.user_id == user_id))
         db.execute(delete(EmailSignup).where(func.lower(EmailSignup.email) == email.lower()))
         db.expunge(user)
