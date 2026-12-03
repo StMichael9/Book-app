@@ -30,7 +30,10 @@ const test = base.extend({
       if (path === "/me/home") return reply(200, { current_reads: [], reading_count: 0, paused_count: 0 });
       if (path === "/me/library") return reply(200, { items: [], counts: { all: 0, owned: 0, want: 0, reading: 0, paused: 0, finished: 0, dnf: 0 }, total: 0, next_cursor: null });
       if (path === "/me/library/lookup") return reply(200, { items: [] });
-      if (path === "/books") return reply(200, { items: books, total: books.length, page: 1, size: 24 });
+      if (path === "/books") {
+        const tags = url.searchParams.getAll("tag"), items = tags.length ? (state.byTag ? state.byTag[tags[0]] || [] : books) : state.mix || books;
+        return reply(200, { items, total: items.length, page: 1, size: 24 });
+      }
       if (/^\/books\/\d+$/.test(path)) return reply(200, books[Number(path.split("/").at(-1)) - 1]);
       // A book page loads its description and the author's other books once it has opened; answer them so the test can end at any point.
       if (/^\/books\/\d+\/description$/.test(path)) return reply(404, { detail: "Not found" });
@@ -97,10 +100,10 @@ test("step 1 Next saves the genres; step 2 sends the taps once; Back keeps the c
   await expect(page.getByText("Step 2 of 2")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Tap a few books you’ve enjoyed" })).toBeVisible();
   expect(savedCalls(app).map(call => call.body.tag_ids)).toEqual([[genreId("fantasy"), genreId("romance")]]);
-  const list = app.requests.filter(request => request.path === "/books").at(-1);
-  expect(list.query.get("sort")).toBe("mix");
-  expect(list.query.get("size")).toBe("24");
-  expect(list.query.getAll("tag")).toEqual(["fantasy", "romance"]);
+  // One request per chosen genre, never several tags in one (the API ANDs them).
+  const lists = app.requests.filter(request => request.path === "/books");
+  expect(lists.map(request => request.query.getAll("tag"))).toEqual([["fantasy"], ["romance"]]);
+  expect(lists.every(request => request.query.get("sort") === "mix" && request.query.get("size") === "12")).toBe(true);
   const first = page.getByRole("button", { name: "Welcome fixture 01", exact: true });
   await expect(first).toHaveAttribute("aria-pressed", "false");
   await first.click();
@@ -192,4 +195,63 @@ test("no For you row when has_preferences is false, or when the request fails", 
   await expect(page.getByRole("heading", { name: "Welcome. Let’s fill your first shelf.", exact: true })).toBeVisible();
   await expect(page.getByRole("region", { name: "For you" })).toHaveCount(0);
   app.errors.length = 0;
+});
+
+const pick = (from, to) => books.slice(from, to);
+
+test("Back, change the genres, Next still shows books", async ({ page, app }) => {
+  app.byTag = { fantasy: pick(0, 6), romance: pick(6, 12), horror: pick(12, 18) };
+  await page.goto("/welcome");
+  await page.getByText("Fantasy", { exact: true }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Welcome fixture 01", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await page.getByText("Romance", { exact: true }).click();
+  await page.getByText("Horror", { exact: true }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Welcome fixture 07", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Welcome fixture 13", exact: true })).toBeVisible();
+});
+
+test("three genres give a merged, de-duplicated grid with one request per genre", async ({ page, app }) => {
+  app.byTag = { fantasy: [books[0], books[1], books[2], books[3]], romance: [books[1], books[4], books[5], books[6]], horror: [books[2], books[7], books[8], books[9]] };
+  await page.goto("/welcome");
+  for (const name of ["Fantasy", "Romance", "Horror"]) await page.getByText(name, { exact: true }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.locator(".bv-welcome-tile")).toHaveCount(10);
+  const titles = await page.locator(".bv-welcome-tile").evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label")));
+  expect(new Set(titles).size).toBe(10);
+  // One from each genre in turn, so the first three come from three different genres.
+  expect(titles.slice(0, 3)).toEqual(["Welcome fixture 01", "Welcome fixture 03", "Welcome fixture 02"]); // genres are taken in sorted order: fantasy, horror, romance
+  const lists = app.requests.filter(request => request.path === "/books");
+  expect(lists).toHaveLength(3);
+  expect(lists.every(request => request.query.getAll("tag").length === 1 && request.query.get("size") === "8")).toBe(true);
+});
+
+test("genres with no books fall back to the plain mix", async ({ page, app }) => {
+  app.byTag = { fantasy: [], romance: [] };
+  app.mix = pick(10, 16);
+  await page.goto("/welcome");
+  await page.getByText("Fantasy", { exact: true }).click(); await page.getByText("Romance", { exact: true }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Welcome fixture 11", exact: true })).toBeVisible();
+  await expect(page.locator(".bv-welcome-tile")).toHaveCount(6);
+  expect(app.requests.filter(request => request.path === "/books").at(-1).query.getAll("tag")).toEqual([]);
+});
+
+test("a tap on a book no longer in the grid is not sent", async ({ page, app }) => {
+  app.byTag = { fantasy: pick(0, 6), romance: pick(6, 12) };
+  await page.goto("/welcome");
+  await page.getByText("Fantasy", { exact: true }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await page.getByRole("button", { name: "Welcome fixture 01", exact: true }).click();
+  await page.getByRole("button", { name: "Welcome fixture 02", exact: true }).click();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await page.getByText("Fantasy", { exact: true }).click();
+  await page.getByText("Romance", { exact: true }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await page.getByRole("button", { name: "Welcome fixture 07", exact: true }).click();
+  await page.getByRole("button", { name: "Show my books", exact: true }).click();
+  await expect(page).toHaveURL(/\/home$/);
+  expect(tasteCalls(app).map(call => call.body)).toEqual([{ book_ids: [7] }]);
 });

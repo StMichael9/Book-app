@@ -15,15 +15,38 @@ import "../../styles/ui-v2/welcome.css";
 const SIZE = 24;
 const SAVE_FAILED = "Your choices couldn’t be saved. Please try again.";
 
-// Step 2: popular books from the chosen genres, as a cover grid. A tap toggles a tick; nothing is sent until "Show my books".
-function TasteStep({ genreKeys, tapped, setTapped }) {
-  const auth = useAuth();
-  const key = genreKeys.join(",");
-  const request = useRequest(async () => catalogueResponse(await getBooks({ sort: "mix", size: SIZE, ...(genreKeys.length ? { tag: genreKeys } : {}), cacheScope: `session:${auth.sessionGeneration}` })), `welcome:${auth.sessionGeneration}:${key}`);
+// Step 2 shows books from ANY chosen genre: one request per genre (at most 8), merged one from each genre in turn, without repeats.
+// The books API combines several tags with AND, which empties the grid as soon as a few genres are picked.
+const MAX_GENRES = 8;
+function mergeRoundRobin(lists) {
+  const seen = new Set(), out = [];
+  for (let index = 0; out.length < SIZE && lists.some(list => index < list.length); index += 1) {
+    for (const list of lists) {
+      const book = list[index];
+      if (book && !seen.has(book.id) && out.length < SIZE) { seen.add(book.id); out.push(book); }
+    }
+  }
+  return out;
+}
+async function loadTasteBooks(genreKeys, scope) {
+  const keys = genreKeys.slice(0, MAX_GENRES), size = Math.max(4, Math.ceil(SIZE / Math.max(keys.length, 1)));
+  const ask = params => getBooks({ sort: "mix", cacheScope: scope, ...params }).then(catalogueResponse);
+  if (keys.length) {
+    const settled = await Promise.allSettled(keys.map(key => ask({ tag: [key], size })));
+    const merged = mergeRoundRobin(settled.filter(result => result.status === "fulfilled").map(result => result.value.items));
+    if (merged.length) return merged;
+    if (settled.every(result => result.status === "rejected")) throw settled[0].reason;
+  }
+  // No genres, or nothing in them: the plain mix, so the grid is never blank.
+  return (await ask({ size: SIZE })).items;
+}
+
+// A tap toggles a tick; nothing is sent until "Show my books".
+function TasteStep({ request, tapped, setTapped }) {
   const toggle = id => setTapped(list => list.includes(id) ? list.filter(item => item !== id) : [...list, id]);
   if (request.loading) return <BookSkeletons count={9} />;
   if (request.error) return <EmptyState error title="The books couldn’t load." action={<Button onClick={request.retry}>Try again</Button>}>Nothing has been saved.</EmptyState>;
-  return <ul className="bv-welcome-grid">{request.data.items.map(book => {
+  return <ul className="bv-welcome-grid">{request.data.map(book => {
     const on = tapped.includes(book.id);
     return <li key={book.id}><button type="button" className={`bv-welcome-tile${on ? " is-on" : ""}`} aria-pressed={on} aria-label={on ? `${book.title}, enjoyed` : book.title} onClick={() => toggle(book.id)}>
       <BookCover book={book} decorative size="small" />{on && <span className="bv-welcome-tick" aria-hidden="true">✓</span>}
@@ -41,6 +64,9 @@ export default function WelcomePage() {
   // Genres already saved start ticked; the reader's own choices take over from the first tap.
   const known = useMemo(() => genres.genres && Array.isArray(current.data) ? current.data.map(item => item?.tag?.name).filter(name => genres.byKey[name]) : [], [current.data, genres.genres, genres.byKey]);
   const picked = chosen ?? known;
+  const auth = useAuth();
+  const tasteKeys = [...picked.slice(0, MAX_GENRES)].sort();
+  const books = useRequest(() => loadTasteBooks(tasteKeys, `session:${auth.sessionGeneration}`), `welcome:${auth.sessionGeneration}:${tasteKeys.join(",")}`, step === 2);
   useEffect(() => { heading.current?.focus({ preventScroll: true }); }, [step]);
 
   const skip = () => navigate("/home");
@@ -60,7 +86,9 @@ export default function WelcomePage() {
   }
   function show() {
     finish.run(async assertCurrent => {
-      if (tapped.length) { await saveTaste(tapped); assertCurrent(); }
+      // Only taps on books still in the grid are sent.
+      const shown = new Set((books.data || []).map(book => book.id)), ids = tapped.filter(id => shown.has(id));
+      if (ids.length) { await saveTaste(ids); assertCurrent(); }
     }, () => navigate("/home"));
   }
 
@@ -77,7 +105,7 @@ export default function WelcomePage() {
       </> : <>
         <h1 ref={heading} tabIndex={-1}>Tap a few books you’ve enjoyed</h1>
         <p className="bv-welcome-help">Only you see this. It helps us pick books for you.</p>
-        <TasteStep genreKeys={picked} tapped={tapped} setTapped={setTapped} />
+        <TasteStep request={books} tapped={tapped} setTapped={setTapped} />
       </>}
       {error && <p className="bv-field-error" role="alert">{error}</p>}
     </div>
