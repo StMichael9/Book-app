@@ -120,8 +120,11 @@ def test_neither_flag_history_and_private_rows_excluded_from_legacy(client, read
     db_session.add_all(rows)
     db_session.commit()
     assert client.get("/me/books").json() == []
-    assert client.get("/me/library").json()["total"] == 2
+    assert client.get("/me/library").json()["total"] == 1          # a flagless book with nothing in it is a leftover: not listed
     assert client.get("/me/library", params={"q": "私"}).json()["items"][0]["private_title"] == "私の本"
+    rows[0].save_note = "Kept because of this note"
+    db_session.commit()
+    assert client.get("/me/library").json()["total"] == 2          # with something in it, it stays
 
 
 def test_cursor_scope_tamper_and_new_insert_stability(client, reader, seeded_books, db_session, app_modules):
