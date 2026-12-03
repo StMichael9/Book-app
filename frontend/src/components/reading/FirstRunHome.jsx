@@ -5,9 +5,10 @@ import { getBooks } from "../../api/books.js";
 import { useAuth } from "../../hooks/AuthContext.jsx";
 import { useUserBooks } from "../../hooks/UserBooksContext.jsx";
 import { catalogueResponse, firstImpressionOrder, useRequest } from "../ui-v2/data.js";
-import { BookGrid, BookSkeletons, Button, EmptyState, PageHeading, TextLink, ActionLink } from "../ui-v2/primitives.jsx";
+import { BookGrid, BookSkeletons, Button, EmptyState, PageHeading, ActionLink } from "../ui-v2/primitives.jsx";
 import { useNarrow } from "./home/homeLogic.js";
 import { useScan } from "../ui-v2/scanKit.js";
+import { ForYouRow, OnboardingNudge } from "./home/ForYou.jsx";
 
 const PICKS = 10, HIDDEN_KEY = "bv-start-hidden";
 const readHidden = () => { try { return localStorage.getItem(HIDDEN_KEY) !== null; } catch { return false; } };
@@ -52,8 +53,9 @@ export default function FirstRunHome() {
   const saved = picks.filter(book => library.booksById[book.id]?.is_owned || library.booksById[book.id]?.is_wanted).length;
   return <section className="bv-container bv-reading-home bv-first-run">
     <div className="bv-home-heading"><PageHeading title="Welcome. Let’s fill your first shelf." /></div>
+    <ForYouRow />
     <StartShelf narrow={narrow} />
-    <p className="bv-first-run-prefs"><TextLink to="/preferences">Tell us what you like (optional)</TextLink></p>
+    <OnboardingNudge />
     <section aria-labelledby="bv-first-run-pick"><h2 id="bv-first-run-pick">Pick a few books</h2>
       {request.loading ? <BookSkeletons count={5} /> : request.error ? <EmptyState error title="The books couldn’t load." action={<Button onClick={request.retry}>Try again</Button>}>Your library is unchanged.</EmptyState> : <BookGrid books={picks} />}
     </section>

@@ -88,9 +88,11 @@ export function AuthPage({ register = false }) {
   const [errors, setErrors] = useState({});
   const [typed, setTyped] = useState("");
   const emailRef = useRef(null), passwordRef = useRef(null);
+  // A new account with no ?returnTo= or ?save= goes to /welcome; those flows win and skip onboarding.
+  const [joined, setJoined] = useState(false);
   const destination = intent ? (() => {
     const url = new URL(returnTo, window.location.origin); url.searchParams.set("save", intent.status); return url.pathname + url.search;
-  })() : returnTo;
+  })() : register && joined && !params.has("returnTo") ? "/welcome" : returnTo;
   useEffect(() => { if (auth.isAuthenticated && !auth.isLoading && !pending) navigate(destination, { replace: true }); }, [auth.isAuthenticated, auth.isLoading, pending, destination, navigate]);
   const clear = name => setErrors(current => current[name] || current.form ? { ...current, [name]: undefined, form: undefined } : current);
   async function submit(event) {
@@ -104,8 +106,8 @@ export function AuthPage({ register = false }) {
     if (problems.email || problems.password) { setErrors(problems); (problems.email ? emailRef : passwordRef).current?.focus(); return; }
     setPending(true); setErrors({});
     try {
-      if (register) { await auth.register(credentials, { src: knownSource(params.get("src")), ref: storedRef(), emailTips: values.get("email_tips") === "on" }); forgetRef(); } else await auth.login(credentials);
-      navigate(destination, { replace: true });
+      if (register) { await auth.register(credentials, { src: knownSource(params.get("src")), ref: storedRef(), emailTips: values.get("email_tips") === "on" }); forgetRef(); setJoined(true); } else await auth.login(credentials);
+      navigate(register && !intent && !params.has("returnTo") ? "/welcome" : destination, { replace: true });
     } catch (requestError) {
       const status = requestError?.status;
       if (register && status === 409) { setErrors({ email: "exists" }); emailRef.current?.focus(); }
