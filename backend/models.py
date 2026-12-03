@@ -68,6 +68,15 @@ class User(Base):
         cascade="all, delete-orphan"
     )
 
+class UserTaste(Base):
+    """A book a reader tapped in onboarding: a private signal for recommendations. Never a shelf entry, never shown to anyone."""
+    __tablename__ = 'user_taste'
+
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    book_id: Mapped[int] = mapped_column(Integer, ForeignKey("books.id", ondelete="CASCADE"), primary_key=True, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
 class UserPreference(Base):
     __tablename__ = 'user_preferences'
     __table_args__ = (UniqueConstraint('user_id', 'tag_id', name='uq_user_tag_pref'),)
