@@ -48,6 +48,7 @@ const test = base.extend({
       if (path === "/clubs/5/books/11/posts") return reply(200, { items: [], next_before: null });
       if (path === "/clubs/5/reports") return reply(200, { items: [] });
       if (path.startsWith("/club-invites/")) return reply(404, { detail: "Not found" });
+      if (path === "/me/for-you") return route.fulfill({ status: 200, json: { items: [], has_preferences: false } });
       state.errors.push(`Unhandled request ${method} ${path}`); return reply(500, {});
     });
     await installGenres(page, state);
