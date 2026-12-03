@@ -198,6 +198,28 @@ test("Own and Want coexist, removing one preserves the other and survives reload
   expect(app.requests.some(request => request.path.endsWith("/status"))).toBe(false);
 });
 
+test("a slow save shows on the clicked button only, says Still saving after 3 s, then stops with an error and re-checks", async ({ page, app }) => {
+  await page.clock.install();
+  app.holdFlag = new Promise(() => {});
+  await page.goto("/book/1");
+  await page.getByRole("button", { name: "I own it: Add Library fixture 01 to Owned", exact: true }).click();
+  const owned = page.locator('[data-shelf="owned"]'), want = page.locator('[data-shelf="want"]');
+  await expect(owned).toHaveText("Saving…");
+  await expect(want).toHaveText("Want to read");
+  await expect(want).toBeDisabled();
+  await page.clock.fastForward(3100);
+  await expect(owned).toHaveText("Still saving…");
+  const lookupsBefore = app.requests.filter(request => request.path === "/me/library/lookup").length;
+  app.holdFlag = null;
+  await page.clock.fastForward(12_500);
+  await expect(page.getByRole("alert")).toContainText("Saving took too long. Please try again.");
+  await expect(owned).toHaveText("I own it");
+  await expect(owned).toBeEnabled();
+  await expect.poll(() => app.requests.filter(request => request.path === "/me/library/lookup").length).toBeGreaterThan(lookupsBefore);
+  await owned.click();
+  await expect(page.getByRole("button", { name: "Remove Library fixture 01 from Owned", exact: true })).toHaveAttribute("aria-pressed", "true");
+});
+
 test("failed and malformed lookups block writes and offer a real retry", async ({ page, app }) => {
   app.malformedLookup = true;
   await page.goto("/book/1");
