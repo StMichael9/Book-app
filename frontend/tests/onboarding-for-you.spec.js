@@ -32,6 +32,9 @@ const test = base.extend({
       if (path === "/me/library/lookup") return reply(200, { items: [] });
       if (path === "/books") return reply(200, { items: books, total: books.length, page: 1, size: 24 });
       if (/^\/books\/\d+$/.test(path)) return reply(200, books[Number(path.split("/").at(-1)) - 1]);
+      // A book page loads its description and the author's other books once it has opened; answer them so the test can end at any point.
+      if (/^\/books\/\d+\/description$/.test(path)) return reply(404, { detail: "Not found" });
+      if (/^\/authors\/\d+\/books$/.test(path)) return reply(200, { items: [], total: 0, page: 1, size: 24, pages: 1 });
       if (path === "/me/preferences" && method === "GET") return reply(200, state.preferences);
       if (path === "/me/preferences" && method === "POST") {
         state.preferences = body.tag_ids.map((id, index) => { const genre = GENRES.find(item => genreId(item.key) === id); return { id: index + 1, tag_id: id, source_text: "", tag: { id, name: genre.key, type: "genre" } }; });
