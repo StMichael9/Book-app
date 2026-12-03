@@ -17,7 +17,7 @@ from database import settings
 from models import Author, Book, CatalogueImportIssue, Edition, EditionISBN, Tag, TagType, book_authors, book_tags
 from services import catalogue_cache
 from services.catalogue_resolver import (
-    author_names_match, book_for_isbn, book_for_work_key, books_for_title,
+    author_names_match, book_for_isbn, book_for_title_and_author_name, book_for_work_key, books_for_title,
 )
 
 ADDED_VIA = "reader_backfill"
@@ -68,12 +68,16 @@ def unique_authors(names: list[str]) -> list[str]:
     return result
 
 
-def _existing(db: Session, work: dict, authors: list[str]) -> int | None:
+def _existing(db: Session, work: dict, authors: list[str], title: str | None = None) -> int | None:
     if work.get("source_id") and (book_id := book_for_work_key(db, work["source_id"])):
         return book_id
     for isbn in work.get("isbns") or []:
         if book_id := book_for_isbn(db, isbn):
             return book_id
+    # Open Library keeps several works for one book (Atomic Habits has two): the same title key and an author with the same
+    # normalised name is the same book, whatever the work key. The most popular copy held is the one reported.
+    if (title or work.get("title")) and authors and (book_id := book_for_title_and_author_name(db, title or work["title"], authors)):
+        return book_id
     if work.get("title") and authors:
         matches = [book_id for book_id in books_for_title(db, work["title"], authors[0])]
         if len(matches) == 1 and author_names_match(authors[0], authors):
@@ -90,7 +94,7 @@ def vet(db: Session, work: dict):
     named = [name for name in listed if not _PLACEHOLDER.match(name)]
     authors = cleaner.clean_authors(named, work.get("author_support"))
     title = cleaner.clean_title(clean._text(work.get("title")), authors, work.get("edition_titles"))
-    if duplicate := _existing(db, {**work, "source_id": key}, authors):
+    if duplicate := _existing(db, {**work, "source_id": key}, authors, title):
         return Duplicate(duplicate)
     if not title or _PLACEHOLDER.match(title) or re.fullmatch(r"[0-9Xx\- ]{9,17}", title):
         return Rejected("bad_title")
