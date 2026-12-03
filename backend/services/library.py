@@ -7,7 +7,8 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session, joinedload, selectinload
 
 from database import settings
-from models import Author, Book, BookTitleAlias, ImportedLibraryRecord, ReadingAttempt, UserBook, UserBookStatus, book_authors
+from models import (Author, Book, BookTitleAlias, ImportedLibraryRecord, ImportedReadLink, Loan, ReadingAttempt, ReadingList, ReadingListItem,
+                    UserBook, UserBookStatus, book_authors)
 from reading_schemas import EntryDetail, FlagUpdate, LibraryEntry, LibraryPage
 from services.library_view import STATES, Filters, LibraryView
 from services.loans import briefs_for
@@ -39,6 +40,32 @@ def has_history(entry_id):
 
 def has_imports(entry_id):
     return select(ImportedLibraryRecord.id).where(ImportedLibraryRecord.user_book_id == entry_id).exists()
+
+
+def entry_is_kept():
+    """True for an entry worth keeping: a private book, anything flagged Own or Want, or one the reader has put something into
+    (a reading attempt, a note, a loan, an Up next pin, an import link, or a place on one of their reading lists). An entry that
+    is neither Own nor Want and holds none of that is just a leftover of an unsaved book."""
+    on_a_list = select(ReadingListItem.book_id).join(ReadingList, ReadingList.id == ReadingListItem.list_id).where(
+        ReadingList.user_id == UserBook.user_id, ReadingListItem.book_id == UserBook.book_id).exists()
+    return or_(UserBook.book_id.is_(None), UserBook.is_owned.is_(True), UserBook.is_wanted.is_(True), UserBook.save_note.is_not(None),
+               UserBook.up_next_position.is_not(None), has_history(UserBook.id), has_imports(UserBook.id),
+               select(ImportedReadLink.user_book_id).where(ImportedReadLink.user_book_id == UserBook.id).exists(),
+               select(Loan.id).where(Loan.user_book_id == UserBook.id).exists(), on_a_list)
+
+
+# The same rule as entry_is_kept, as a read-only count for the production database (run it, do not delete from it by hand):
+# entries of a catalogue book that are neither Own nor Want and hold nothing else of the reader's.
+LEFTOVER_ENTRIES_SQL = """
+SELECT count(*) FROM user_books ub
+WHERE ub.book_id IS NOT NULL AND NOT ub.is_owned AND NOT ub.is_wanted AND ub.save_note IS NULL AND ub.up_next_position IS NULL
+  AND NOT EXISTS (SELECT 1 FROM reading_attempts x WHERE x.user_book_id = ub.id)
+  AND NOT EXISTS (SELECT 1 FROM loans x WHERE x.user_book_id = ub.id)
+  AND NOT EXISTS (SELECT 1 FROM imported_library_records x WHERE x.user_book_id = ub.id)
+  AND NOT EXISTS (SELECT 1 FROM imported_read_links x WHERE x.user_book_id = ub.id)
+  AND NOT EXISTS (SELECT 1 FROM reading_list_items i JOIN reading_lists l ON l.id = i.list_id
+                  WHERE l.user_id = ub.user_id AND i.book_id = ub.book_id)
+"""
 
 
 def legacy_write_guard(db: Session, user_id, book_id):
@@ -106,7 +133,7 @@ class LibraryService:
 
     def _conditions(self, user_id, q, label):
         pattern = "%" + q.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
-        conditions = [UserBook.user_id == user_id]
+        conditions = [UserBook.user_id == user_id, entry_is_kept()]      # a flagless leftover with nothing in it is not listed
         if label:
             conditions.append(select(ImportedLibraryRecord.id).where(ImportedLibraryRecord.user_id == user_id,
                 ImportedLibraryRecord.user_book_id == UserBook.id, ImportedLibraryRecord.context["labels"].contains([label])).exists())
@@ -175,16 +202,28 @@ class LibraryService:
         entry = self.db.scalar(select(UserBook).where(UserBook.user_id == user_id, UserBook.book_id == book_id).with_for_update().execution_options(populate_existing=True))
         if new_id is None:
             self._change_flags(user_id, entry, data, allow_noop=True)
-        self.db.commit()
-        return self.detail(user_id, entry.id)
+        # A flagless entry made by this very call is kept: Next read creates one with both flags false so a reading can start on it.
+        return self._finish(user_id, entry, remove_if_empty=new_id is None)
 
     def update(self, user_id, entry_id, data):
         entry = self.db.scalar(select(UserBook).where(UserBook.user_id == user_id, UserBook.id == entry_id).with_for_update().execution_options(populate_existing=True))
         if entry is None:
             raise HTTPException(404, detail="Library entry not found")
         self._change_flags(user_id, entry, data)
+        return self._finish(user_id, entry)
+
+    def _finish(self, user_id, entry, remove_if_empty=True):
+        """Commit; an entry that is neither Own nor Want and holds nothing else of the reader's is removed in the same transaction
+        (an unsaved book leaves no trace). The answer is then the book with no entry, the shape a lookup gives for an absent book."""
+        entry_id, book_id = entry.id, entry.book_id
+        self.db.flush()
+        if remove_if_empty and not self.db.scalar(select(entry_is_kept()).where(UserBook.id == entry_id)):
+            self.db.delete(entry)
+            self.db.commit()
+            return {"id": None, "entry_id": None, "book_id": book_id, "is_owned": False, "is_wanted": False, "version": None,
+                    "reading_state": None, "removed": True}
         self.db.commit()
-        return self.detail(user_id, entry.id)
+        return self.detail(user_id, entry_id)
 
     def _change_flags(self, user_id, entry, data, allow_noop=False):
         changes = {name: getattr(data, name) for name in ("is_owned", "is_wanted", "save_note") if name in data.model_fields_set}
