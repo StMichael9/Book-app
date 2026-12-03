@@ -97,7 +97,24 @@ settings = Settings()
 # keepalives let a silently dropped connection be noticed instead of waited on.
 _CONNECT_ARGS = ({"connect_timeout": 5, "keepalives": 1, "keepalives_idle": 30, "keepalives_interval": 10,
                   "keepalives_count": 3} if settings.database_url.startswith("postgresql") else {})
+# JIT off for the app's connections. PostgreSQL's JIT compiles a query once its estimated cost passes 100,000; on the big catalogue
+# statements (next-read, the mix count) that compile took seconds on a slow CPU, longer than running the query (3 Dec CI evidence).
+# A pooled Neon host ("-pooler", PgBouncer) refuses startup options, so there the setting is sent as a SET after connecting.
+_POOLED = "-pooler" in settings.database_url
+if _CONNECT_ARGS and not _POOLED:
+    _CONNECT_ARGS = {**_CONNECT_ARGS, "options": "-c jit=off"}
 _db_log = logging.getLogger("bookvane.db")
+
+
+def _jit_off_after_connect(target_engine) -> None:
+    @event.listens_for(target_engine, "connect")
+    def _set(dbapi_connection, _record):
+        cursor = dbapi_connection.cursor()
+        try:
+            cursor.execute("SET jit = off")
+        finally:
+            cursor.close()
+        dbapi_connection.commit()
 
 
 def _time_new_connections(target_engine, label: str) -> None:
@@ -122,6 +139,8 @@ engine = create_engine(
     connect_args=_CONNECT_ARGS,
 )
 _time_new_connections(engine, "write")
+if _CONNECT_ARGS and _POOLED:
+    _jit_off_after_connect(engine)
 
 SessionLocal = sessionmaker(bind=engine)
 
@@ -134,6 +153,8 @@ _read_engine = create_engine(
     connect_args=_CONNECT_ARGS,
 )
 _time_new_connections(_read_engine, "read")
+if _CONNECT_ARGS and _POOLED:
+    _jit_off_after_connect(_read_engine)
 read_engine = _read_engine.execution_options(isolation_level="AUTOCOMMIT")
 
 # Only routes that never write or stream may use it. Exports stream with server-side cursors, and imports and
