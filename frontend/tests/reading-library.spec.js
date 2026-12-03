@@ -160,6 +160,13 @@ test("M6 genuine Start conflict has truthful copy and explicit idempotent retry"
   expect(attempts[1].path).toBe(first.path);
 });
 
+test("a signed-in reader on Discover asks for the popular order, not the guest mix", async ({ page, app }) => {
+  await page.goto("/browse");
+  await expect.poll(() => app.requests.filter(request => request.path === "/books" && !request.query.get("book")).length).toBeGreaterThan(0);
+  const sorts = app.requests.filter(request => request.path === "/books" && !request.query.get("book")).map(request => request.query.get("sort"));
+  expect(sorts.every(sort => sort === "popular")).toBe(true);
+});
+
 test("V3 discovery batches visible state and never loads the complete shelf", async ({ page, app }) => {
   await page.goto("/browse");
   await expect(page.getByRole("button", { name: "Remove Library fixture 01 from Want to read", exact: true })).toBeEnabled();
