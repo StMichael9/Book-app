@@ -16,7 +16,8 @@ export function readBrowseQuery(params, signedIn) {
 export const browseScope = (signedIn, generation, preferencesVersion, shelfRevision) => (signedIn ? `session:${generation}:${preferencesVersion}:${shelfRevision}` : "public");
 export const browseKey = (scope, queryKey, preferencesVersion) => `browse:${scope}:${queryKey}:${preferencesVersion}`;
 
+// Guests (the "public" scope) get the 3-recent-to-1-older mix; signed-in readers keep popular until Michael decides.
 export const browseRequestParams = (query, cacheScope) => ({
-  book: query.book, author: query.author, q: query.query, ...(query.searching ? {} : { sort: "popular" }), tags: query.tags,
+  book: query.book, author: query.author, q: query.query, ...(query.searching ? {} : { sort: cacheScope === "public" ? "mix" : "popular" }), tags: query.tags,
   exclude_owned: query.exclude, shelf_status: query.shelf, page: query.page, size: 20, cacheScope,
 });
