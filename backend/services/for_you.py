@@ -12,7 +12,7 @@ import datetime
 
 from fastapi import HTTPException
 from pydantic import BaseModel, Field
-from sqlalchemy import exists, func, literal, or_, select, union_all
+from sqlalchemy import Integer, and_, cast, exists, func, literal, null, or_, select, union_all
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
@@ -119,8 +119,14 @@ def for_you(db: Session, user_id, limit: int = 20) -> ForYouResult:
         book_authors.c.book_id == Book.id, book_authors.c.author_id.in_(liked_authors)).correlate(Book).scalar_subquery()
     taste_ref = select(func.min(book_tags.c.tag_id)).where(
         book_tags.c.book_id == Book.id, book_tags.c.tag_id.in_(tapped_genres)).correlate(Book).scalar_subquery()
-    parts = [pick("genre", genre_ref, genre_ref.is_not(None), 0), pick("author", author_ref, author_ref.is_not(None), 1),
-             pick("taste", taste_ref, taste_ref.is_not(None), 2), pick("popular", literal(None), literal(True), 3)]
+    # A signal the reader has no data for is switched off by a one-time condition, so it never scans the catalogue.
+    has_prefs = exists(select(1).select_from(UserPreference).where(UserPreference.user_id == user_id))
+    has_taps = exists(select(1).select_from(UserTaste).where(UserTaste.user_id == user_id))
+    has_shelf = exists(select(1).select_from(UserBook).where(UserBook.user_id == user_id, UserBook.book_id.is_not(None)))
+    parts = [pick("genre", genre_ref, and_(has_prefs, genre_ref.is_not(None)), 0),
+             pick("author", author_ref, and_(or_(has_taps, has_shelf), author_ref.is_not(None)), 1),
+             pick("taste", taste_ref, and_(has_taps, taste_ref.is_not(None)), 2),
+             pick("popular", cast(null(), Integer), ~or_(has_prefs, has_taps, has_shelf), 3)]
     pool = union_all(*parts).subquery("pool")
     authors = select(func.coalesce(func.json_agg(func.json_build_object("id", Author.id, "name", Author.name)), "[]")).select_from(
         book_authors.join(Author, Author.id == book_authors.c.author_id)).where(book_authors.c.book_id == Book.id)\

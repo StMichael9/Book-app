@@ -11,6 +11,7 @@ from rate_limit import limiter
 router = APIRouter()
 
 
+@router.put("/me/preferences", response_model=list[UserPreferenceSchema])      # the same replace-all call; PUT is what the app contract names
 @router.post("/me/preferences", response_model=list[UserPreferenceSchema])
 @limiter.limit("30/minute")
 def set_preferences(

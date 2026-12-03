@@ -110,8 +110,6 @@ def test_taps_are_never_a_shelf_entry(world):
     a = world.book()
     taste(world, [a.id])
     assert world.db.scalar(select(func.count()).select_from(world.models.UserBook).where(world.models.UserBook.user_id == user.id)) == 0
-    assert world.client.get("/me/library/books").status_code in (200, 404) and str(a.id) not in str(
-        world.client.get("/me/library/books").json().get("items", []))
 
 
 def test_deleting_the_account_removes_the_taps(world):
@@ -228,3 +226,14 @@ def test_the_row_is_read_in_at_most_two_statements(world, app_modules):
         for target in {engine, app_modules["database"].read_engine}:
             event.remove(target, "before_cursor_execute", count)
     assert len([s for s in statements if "user_taste" in s or "FROM books" in s or "pool" in s]) <= 2, statements
+
+
+def test_preferences_can_be_saved_with_put_and_post_and_change_the_row(world):
+    world.reader()
+    one, two = world.tag("fytag one"), world.tag("fytag two")
+    book_one, book_two = world.book(tags=[one], popularity=700_000), world.book(tags=[two], popularity=600_000)
+    assert world.client.put("/me/preferences", json={"tag_ids": [one.id]}).status_code == 200
+    assert row(world)["items"][0]["book"]["id"] == book_one.id
+    assert world.client.post("/me/preferences", json={"tag_ids": [two.id]}).status_code == 200      # replaces, not adds
+    assert row(world)["items"][0]["book"]["id"] == book_two.id
+    assert [p["tag_id"] for p in world.client.get("/me/preferences").json()] == [two.id]

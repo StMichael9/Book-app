@@ -12,7 +12,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from library_import_models import ImportedLibraryRecord, ImportedReadLink, LibraryImportRun
-from models import Club, ClubMember, EmailSignup, Entitlement, ReadingList, User, UserBook
+from models import Club, ClubMember, EmailSignup, Entitlement, ReadingList, User, UserBook, UserTaste
 from services import billing, clubs
 
 
