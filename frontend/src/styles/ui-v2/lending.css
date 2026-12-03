@@ -47,3 +47,13 @@
 .bv-root .bv-borrower .bv-button { width: 100%; margin-top: 12px; justify-content: center; }
 .bv-root .bv-borrower-foot { width: 100%; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--bv-line); display: grid; gap: 4px; }
 .bv-root .bv-loan-tag--inline { display: inline-flex; margin: 0; font-size: inherit; vertical-align: baseline; }
+
+/* Home: an overdue loan is a status item like a current read, so it uses the same sheet card, grid and title type as Reading now. */
+.bv-root .bv-home .bv-onloan ul { margin: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.bv-root .bv-home .bv-onloan-row { align-items: start; gap: 16px; padding: 16px; background: var(--bv-sheet); border-radius: 14px; box-shadow: var(--bv-shadow-sheet); }
+.bv-root .bv-home .bv-onloan-title { font: 400 1.15rem/1.2 var(--bv-display); font-synthesis: none; }
+.bv-root .bv-home .bv-onloan-title a { color: inherit; font-weight: 400; }
+.bv-root .bv-home .bv-onloan-title a:is(:hover, :focus-visible) { color: var(--bv-green); text-decoration: none; }
+.bv-root .bv-home .bv-onloan-row .bv-muted { margin-top: 4px; font-size: var(--bv-fs-helper); }
+.bv-root .bv-home .bv-onloan-row .bv-loan-chip { margin-inline-start: 8px; vertical-align: 1px; }
+.bv-root .bv-home .bv-onloan-row .bv-inline-action { margin-top: 6px; }
