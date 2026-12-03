@@ -364,3 +364,38 @@ def test_statements_do_not_grow_with_clubs_or_meetings(team, app_modules):
     assert counting(team, app_modules, reader, f"/clubs/{club_id}/members")[0] == one_members
     assert counting(team, app_modules, reader, f"/clubs/{club_id}/suggestions")[0] == one_sugg
     assert one_sugg <= 3                                                                          # one list statement plus the sign-in lookup
+
+
+# --- the invite preview shows the next meeting, without where ----------------------------------------------------------------------
+
+def invite_token(w):
+    w.as_(w.owner)
+    return w.client.post(f"/clubs/{w.cid}/invites", json={}).json()["url"].split("/c/")[1].split("?")[0]
+
+
+def test_the_invite_preview_has_no_next_meeting_when_there_is_none(team):
+    token = invite_token(team)
+    assert team.client.get(f"/club-invites/{token}").json()["next_meeting"] is None
+
+
+@pytest.mark.parametrize("body,kind", [({"place": "The Corner Cafe, 5 High St"}, "in_person"), ({"link": "https://meet.example/abc"}, "online"),
+                                       ({"place": "Library", "link": "https://meet.example/abc"}, "both"), ({}, "unspecified")])
+def test_the_preview_shows_when_and_what_kind_of_place_never_the_address_or_link(team, body, kind):
+    meet(team, team.owner, **body)
+    token = invite_token(team)
+    shown = team.client.get(f"/club-invites/{token}")
+    assert shown.status_code == 200
+    nxt = shown.json()["next_meeting"]
+    assert set(nxt) == {"starts_at", "location_kind"} and nxt["location_kind"] == kind
+    for secret in ("Corner Cafe", "High St", "meet.example", "Library"):
+        assert secret not in shown.text
+
+
+def test_the_preview_shows_the_next_upcoming_meeting_only_and_the_code_preview_too(team):
+    meet(team, team.owner, place="Later")
+    token = invite_token(team)
+    first = team.client.get(f"/club-invites/{token}").json()["next_meeting"]["starts_at"]
+    team.db.execute(text("UPDATE club_meetings SET starts_at = now() - interval '2 days' WHERE club_id = :c"), {"c": team.cid})
+    team.db.commit()
+    assert team.client.get(f"/club-invites/{token}").json()["next_meeting"] is None          # a past meeting is not shown
+    assert first

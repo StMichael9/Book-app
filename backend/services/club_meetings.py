@@ -60,6 +60,16 @@ def next_meeting_at(db: Session, club_ids: list) -> dict:
                            .where(ClubMeeting.club_id.in_(club_ids), ClubMeeting.starts_at >= _cutoff()).group_by(ClubMeeting.club_id)).all())
 
 
+def next_meeting_preview(db: Session, club_id: int) -> dict | None:
+    """The next upcoming meeting as a stranger may see it: when, and only what kind of place it is. Never the address or the link."""
+    row = db.execute(select(ClubMeeting.starts_at, ClubMeeting.place, ClubMeeting.link).where(ClubMeeting.club_id == club_id, ClubMeeting.starts_at >= _cutoff())
+                     .order_by(ClubMeeting.starts_at, ClubMeeting.id).limit(1)).first()
+    if row is None:
+        return None
+    kind = "both" if row.place and row.link else "in_person" if row.place else "online" if row.link else "unspecified"
+    return {"starts_at": row.starts_at, "location_kind": kind}
+
+
 def member_rsvps(db: Session, club_id: int) -> dict:
     """Each member's answer for the club's next meeting, in one statement."""
     nxt = (select(ClubMeeting.id).where(ClubMeeting.club_id == club_id, ClubMeeting.starts_at >= _cutoff())

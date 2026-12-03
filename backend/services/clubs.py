@@ -530,7 +530,8 @@ def _preview(db: Session, invite: ClubInvite) -> dict:
                          .where(ClubBook.club_id == club.id, ClubBook.status == "current").order_by(ClubBook.id).limit(1)).first()
     return {"name": club.name, "description": club.description, "color": club.color, "member_count": count, "full": _full(db, club, count),
             "member_limit": club.member_limit, "effective_cap": effective_cap(db, club), "owner_name": owner_name or "A reader",
-            "current_book": {"book_id": current[0], "title": current[1], "cover_image_url": current[2], "authors": list(current[3] or [])} if current else None}
+            "current_book": {"book_id": current[0], "title": current[1], "cover_image_url": current[2], "authors": list(current[3] or [])} if current else None,
+            "next_meeting": club_meetings.next_meeting_preview(db, club.id)}
 
 
 def join(db: Session, user: User, token: str) -> dict:
