@@ -1,0 +1,16 @@
+/* Home: the quiet nudge and the For you strip. */
+.bv-root .bv-nudge { display: flex; align-items: center; gap: 12px; background: var(--bv-sheet); box-shadow: var(--bv-shadow-sheet); border-radius: var(--bv-radius-sheet); padding: 12px 8px 12px 16px; margin: 0 0 24px; }
+.bv-root .bv-nudge p { margin: 0; flex: 1; min-width: 0; }
+.bv-root .bv-nudge strong { display: block; }
+.bv-root .bv-nudge span { color: var(--bv-muted); font-size: var(--bv-fs-helper); }
+.bv-root .bv-nudge-close { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--bv-muted); font-size: 1.25rem; line-height: 1; cursor: pointer; border-radius: 50%; }
+.bv-root .bv-for-you { margin: 0 0 28px; }
+.bv-root .bv-for-you h2 { margin: 0 0 12px; }
+.bv-root .bv-for-you-strip { list-style: none; margin: 0; padding: 0 0 4px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.bv-root .bv-for-you-card { flex: 0 0 120px; scroll-snap-align: start; min-width: 0; }
+@media (min-width: 900px) { .bv-root .bv-for-you-card { flex-basis: 140px; } }
+.bv-root .bv-for-you-card a { display: block; color: inherit; text-decoration: none; }
+.bv-root .bv-for-you-card h3 { font-size: var(--bv-fs-helper); font-weight: 600; line-height: 1.25; margin: 8px 0 2px; overflow-wrap: anywhere; }
+.bv-root .bv-for-you-why { margin: 0; font-size: var(--bv-fs-small); color: var(--bv-muted); }
+.bv-root .bv-for-you-card a:hover h3 { text-decoration: underline; }
+.bv-root .bv-for-you-card a:focus-visible { outline: 3px solid var(--bv-green); outline-offset: 3px; border-radius: 4px; }

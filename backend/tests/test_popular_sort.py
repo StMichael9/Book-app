@@ -28,7 +28,7 @@ def test_popular_orders_by_score_then_id_with_nulls_last(client, scored):
     got = ids(client, "&sort=popular")
     assert got[:3] == [c.id, a.id, d.id]  # 9.0, then the 5.0 tie by id
     assert got[3:] == sorted(book.id for book in books if book.popularity is None)  # NULLs last, by id
-    assert ids(client) == sorted(book.id for book in books)  # the default order is unchanged
+    assert ids(client, "&exclude_owned=true") == sorted(book.id for book in books)  # a filtered browse keeps id order (an unfiltered guest browse is the mix)
 
 
 def test_popular_keeps_the_text_match_first_and_works_with_filters(client, scored):
@@ -47,9 +47,9 @@ def test_unknown_sort_is_rejected(client, scored):
 def test_sort_is_part_of_the_anonymous_cache_key(client, scored):
     from services import catalogue_cache
     books, (a, b, c, d) = scored
-    plain = ids(client)
+    plain = ids(client, "&exclude_owned=true")
     popular = ids(client, "&sort=popular")
-    assert plain != popular and ids(client) == plain and ids(client, "&sort=popular") == popular  # no cross-talk
+    assert plain != popular and ids(client, "&exclude_owned=true") == plain and ids(client, "&sort=popular") == popular  # no cross-talk
     keys = [key for key in catalogue_cache._entries if isinstance(key, tuple) and key[0] == "list"]
     assert any(("sort", "popular") in key[1] for key in keys) and any(("sort", "popular") not in key[1] for key in keys)
 

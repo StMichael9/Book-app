@@ -11,7 +11,7 @@ import { getPreferences, savePreferences } from "../../api/preferences.js";
 import { requestPasswordReset, resetPassword } from "../../api/auth.js";
 import { useReader } from "./readerState.js";
 import { errorText, firstImpressionOrder, safeReturnTo, useRequest, validBookId } from "./data.js";
-import { useInstantBooks } from "./instantBooks.js";
+import { snapshotFor } from "../../api/bookCache.js";
 import GenrePicker from "./GenrePicker.jsx";
 import { useGenres } from "./useGenres.js";
 import { ActionLink, BookCover, BookGrid, BookSkeletons, Button, EmptyState, PageFrame, PageHeading, TextLink } from "./primitives.jsx";
@@ -73,24 +73,26 @@ function recoveryNavigation(params) {
   return context.size ? `?${context}` : "";
 }
 
+const SHELF_COVERS = firstImpressionOrder(snapshotFor("landing")?.items || []).slice(0, 3);
+
 export function AuthPage({ register = false }) {
   const auth = useAuth();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const { returnTo, intent } = accountIntent(params);
   const pendingBook = useRequest(() => getBookById(intent.id), `pending:${intent?.id || "none"}`, Boolean(intent));
-  // The shelf shows the landing hero's three covers from the snapshot or this browser's copy; it never asks for books of its own.
-  const idle = useRequest(() => Promise.resolve(null), "auth-shelf", false);
-  const shelf = useInstantBooks({ view: "landing", eligible: !intent, auth, live: idle });
-  const covers = firstImpressionOrder(shelf.data?.items || []).slice(0, 3);
+  // The shelf shows three fixed covers from the committed snapshot. It never asks for books, so nothing ever replaces them.
+  const covers = intent ? [] : SHELF_COVERS;
   const [pending, setPending] = useState(false);
   const started = useRef(false);
   const [errors, setErrors] = useState({});
   const [typed, setTyped] = useState("");
   const emailRef = useRef(null), passwordRef = useRef(null);
+  // A new account with no ?returnTo= or ?save= goes to /welcome; those flows win and skip onboarding.
+  const [joined, setJoined] = useState(false);
   const destination = intent ? (() => {
     const url = new URL(returnTo, window.location.origin); url.searchParams.set("save", intent.status); return url.pathname + url.search;
-  })() : returnTo;
+  })() : register && joined && !params.has("returnTo") ? "/welcome" : returnTo;
   useEffect(() => { if (auth.isAuthenticated && !auth.isLoading && !pending) navigate(destination, { replace: true }); }, [auth.isAuthenticated, auth.isLoading, pending, destination, navigate]);
   const clear = name => setErrors(current => current[name] || current.form ? { ...current, [name]: undefined, form: undefined } : current);
   async function submit(event) {
@@ -104,8 +106,8 @@ export function AuthPage({ register = false }) {
     if (problems.email || problems.password) { setErrors(problems); (problems.email ? emailRef : passwordRef).current?.focus(); return; }
     setPending(true); setErrors({});
     try {
-      if (register) { await auth.register(credentials, { src: knownSource(params.get("src")), ref: storedRef(), emailTips: values.get("email_tips") === "on" }); forgetRef(); } else await auth.login(credentials);
-      navigate(destination, { replace: true });
+      if (register) { await auth.register(credentials, { src: knownSource(params.get("src")), ref: storedRef(), emailTips: values.get("email_tips") === "on" }); forgetRef(); setJoined(true); } else await auth.login(credentials);
+      navigate(register && !intent && !params.has("returnTo") ? "/welcome" : destination, { replace: true });
     } catch (requestError) {
       const status = requestError?.status;
       if (register && status === 409) { setErrors({ email: "exists" }); emailRef.current?.focus(); }

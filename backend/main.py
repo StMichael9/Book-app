@@ -1,6 +1,7 @@
 import asyncio
 import os
 import logging
+import time
 from contextlib import asynccontextmanager, suppress
 from urllib.parse import urlsplit
 
@@ -19,6 +20,7 @@ from routes import catalogue
 from routes import autocomplete
 from routes import user_books
 from routes import user_preferences
+from routes import for_you as for_you_routes
 from routes import email_signups
 from routes import library
 from routes import reading
@@ -130,6 +132,25 @@ async def enforce_write_origin(request: Request, call_next):
         response.headers["Cache-Control"] = "private, no-store"
     return response
 
+SLOW_REQUEST_SECONDS = 2.0
+slow_logger = logging.getLogger("bookvane.slow")
+
+
+@app.middleware("http")
+async def log_slow_requests(request: Request, call_next):
+    # One line per request slower than the threshold: method, path template, status, milliseconds. No ids, query or body.
+    started = time.perf_counter()
+    status = 500
+    try:
+        response = await call_next(request)
+        status = response.status_code
+        return response
+    finally:
+        elapsed = time.perf_counter() - started
+        if elapsed > SLOW_REQUEST_SECONDS:
+            route = request.scope.get("route")
+            slow_logger.warning("slow request %s %s %s %dms", request.method, getattr(route, "path", "unmatched"), status, elapsed * 1000)
+
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
@@ -154,6 +175,7 @@ app.include_router(autocomplete.router)
 app.include_router(auth_router)
 app.include_router(user_books.router)
 app.include_router(user_preferences.router)
+app.include_router(for_you_routes.router)
 app.include_router(email_signups.router)
 app.include_router(library.router)
 app.include_router(reading.router)

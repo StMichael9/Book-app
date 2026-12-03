@@ -138,6 +138,7 @@ const test = base.extend({
       // A book page asks for the author's other books (More by); these fixtures have none.
       if (/^\/authors\/\d+\/books$/.test(path)) return route.fulfill({ status: 200, json: { items: [], total: 0, page: 1, size: 24, pages: 1 } });
       if (path === "/me/loans" && route.request().method() === "GET") return route.fulfill({ status: 200, json: { items: [] } }); // My Books and Home ask for open loans; none here
+      if (path === "/me/clubs") return route.fulfill({ status: 200, json: { items: [] } });
       state.errors.push(`Unhandled API request: ${method} ${path}`);
       return reply(500, { detail: "Unhandled test route" });
     });
@@ -451,11 +452,11 @@ test("registration, onboarding, logout and protected routes remain connected", a
   await page.getByLabel("Email address", { exact: true }).fill("browser-test@example.invalid");
   await page.getByLabel("Password", { exact: true }).fill("Test-password-123");
   await page.getByRole("button", { name: "Create account", exact: true }).click();
-  await expect(page).toHaveURL(/\/my-books$/);
+  await expect(page).toHaveURL(/\/welcome$/);
   await page.goto("/onboarding");
   await expect(page).toHaveURL(/\/preferences$/);
   await page.getByRole("link", { name: "Back", exact: true }).click();
-  await expect(page).toHaveURL(/\/my-books$/);
+  await expect(page).toHaveURL(/\/welcome$/);
   await page.getByRole("link", { name: "Your profile", exact: true }).click();
   await page.getByRole("link", { name: "Settings", exact: true }).click();
   await page.getByRole("button", { name: "Sign out", exact: true }).click();

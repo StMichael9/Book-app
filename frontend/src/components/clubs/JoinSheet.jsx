@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getInviteByCode } from "../../api/clubs.js";
 import { Button, NativeDialog } from "../ui-v2/primitives.jsx";
-import { useCamera } from "../reading/scan/ScanSheet.jsx";
+import { useCamera } from "../reading/scan/useCamera.js";
 import { cleanCode, inviteTokenOf } from "./clubFormat.js";
 import { INVITE_CODE, JOIN, JOIN_A_CLUB, JOIN_HELP, SCAN_A_QR_CODE, WRONG_CODE } from "./clubCopy.js";
 

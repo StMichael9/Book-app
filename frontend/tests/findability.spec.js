@@ -48,6 +48,7 @@ const test = base.extend({
       if (path === "/clubs/5/books/11/posts") return reply(200, { items: [], next_before: null });
       if (path === "/clubs/5/reports") return reply(200, { items: [] });
       if (path.startsWith("/club-invites/")) return reply(404, { detail: "Not found" });
+      if (path === "/me/for-you") return route.fulfill({ status: 200, json: { items: [], has_preferences: false } });
       state.errors.push(`Unhandled request ${method} ${path}`); return reply(500, {});
     });
     await installGenres(page, state);
@@ -153,7 +154,7 @@ test.describe("Scan button on a touch phone", () => {
 
   test("there is no header Scan button on the invite page or the sign-in screens", async ({ page, app }) => {
     await page.goto("/c/" + "x".repeat(24));
-    await expect(page.getByRole("heading", { name: "This page isn’t on the shelf." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "This invite link isn’t working." })).toBeVisible();
     await expect(page.getByRole("button", { name: SCAN_LABEL })).toHaveCount(0);
     app.guest = true;
     await page.goto("/login");

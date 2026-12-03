@@ -147,8 +147,11 @@ def test_a_reader_who_holds_both_duplicates_keeps_both_and_nothing_is_folded(she
         models.CatalogueSourceAlias.old_source_id == dup.source_id)) is None
 
 
-def test_the_gate_runs_the_cleaner_for_every_new_book(shelf):
+def test_the_gate_runs_the_cleaner_for_every_new_book(shelf, monkeypatch):
     from services import catalogue_gate
+    # Other tests in the run can leave a "Dracula" by Bram Stoker in the shared test database, which the gate now (rightly) reports
+    # as the same book. This test is about the cleaner, so the title-and-author match is switched off here.
+    monkeypatch.setattr(catalogue_gate, "book_for_title_and_author_name", lambda *args, **kwargs: None)
     work = {"source_id": "/works/OL8999999W", "title": "Bram Stoker's Dracula omnibus", "authors": DRACULA_AUTHORS,
             "author_keys": [], "description": ENGLISH + " This edition includes an introduction by a scholar.",
             "cover_image_url": "https://covers.example/c.jpg", "published_year": 1897, "page_count": 418, "isbns": [], "subjects": []}

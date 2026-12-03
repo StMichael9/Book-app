@@ -9,8 +9,8 @@ export function authorLabel(book) {
 }
 
 // A subtitle that only repeats the title ("Color Purple" under "The Color Purple") is left out. Both are lowercased with punctuation and a
-// leading "the", "a" or "an" removed; if either contains the other it is a repeat. A real subtitle is kept.
-const plain = text => String(text || "").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim().replace(/^(the|a|an)\s+/, "");
+// leading "the", "a" or "an" removed, and "&" read as "and"; if either contains the other it is a repeat. A real subtitle is kept.
+const plain = text => String(text || "").toLowerCase().replace(/&/g, " and ").replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim().replace(/^(the|a|an)\s+/, "");
 export function repeatsTitle(title, subtitle) {
   const a = plain(title), b = plain(subtitle);
   return Boolean(a) && Boolean(b) && (a.includes(b) || b.includes(a));

@@ -32,7 +32,8 @@ TIMEOUT = 8
 
 def _search(params: dict) -> list[dict]:
     try:
-        data = catalogue_resolver.ol_get("/search.json", {**params, "fields": FIELDS}, timeout=TIMEOUT)
+        data = catalogue_resolver.ol_get("/search.json", {**params, "fields": FIELDS + ",language," + catalogue_resolver.EDITION_FIELDS},
+                                         timeout=TIMEOUT)
     except OpenLibraryUnavailable:
         return []
     return [doc for doc in (data or {}).get("docs", []) if isinstance(doc, dict)]
@@ -48,7 +49,7 @@ def trending_docs() -> list[dict]:
     docs: list[dict] = []
     for start in range(0, len(keys), 25):
         group = " OR ".join(keys[start:start + 25])
-        docs += _search({"q": f"key:({group})", "limit": 25})
+        docs += _search({"q": f"key:({group}) AND language:eng", "limit": 25})
     return docs
 
 
@@ -56,7 +57,7 @@ def genre_docs(per_genre: int = PER_GENRE):
     """The most-read works for each of the 28 genres, one search each, most read first."""
     for key, _label, _group in GENRES:
         subject = SUBJECT_ALIASES[key][0]
-        yield _search({"q": f'subject:"{subject}"', "sort": "readinglog", "limit": per_genre})
+        yield _search({"q": f'subject:"{subject}" AND language:eng', "sort": "readinglog", "limit": per_genre})
 
 
 def _batches():
@@ -64,9 +65,10 @@ def _batches():
     yield from genre_docs()
 
 
-def top_up(db: Session, limit: int = DEFAULT_LIMIT, dry_run: bool = False, batches=None) -> dict:
-    """Add up to `limit` new books. Returns counts only."""
-    limit = max(1, min(limit, MAX_LIMIT))
+def top_up(db: Session, limit: int = DEFAULT_LIMIT, dry_run: bool = False, batches=None, cap: int = MAX_LIMIT,
+           picked: list | None = None) -> dict:
+    """Add up to `limit` new books (at most `cap`). Returns counts; `picked`, if given, collects "Title (year)" per added book."""
+    limit = max(1, min(limit, cap))
     report = Counter()
     seen: set[str] = set()
     for docs in (batches if batches is not None else _batches()):
@@ -100,6 +102,8 @@ def top_up(db: Session, limit: int = DEFAULT_LIMIT, dry_run: bool = False, batch
                 return dict(report)               # the daily cap or the storage guard: stop, never push past it
             else:
                 report["added"] += 1
+                if picked is not None:
+                    picked.append(f"{doc.get('title')} ({doc.get('first_publish_year')})")
                 if not dry_run:
                     catalogue_gate.promote(db, verdict.work)
                     db.commit()

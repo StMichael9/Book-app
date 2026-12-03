@@ -44,6 +44,7 @@ const test = base.extend({
       if (path === "/me/lists") return reply(200, []);
       if (path === "/me/up-next") return reply(404, { detail: "Not found" });
       if (path === "/me/preferences") return reply(200, []);
+      if (path === "/me/for-you") return reply(200, { items: [], has_preferences: false });
       if (/\/description$/.test(path)) return reply(404, { detail: "Not found" });
       if (path.startsWith("/autocomplete") || path === "/books/more") return reply(200, []);
       if (path === "/u/ada") return reply(200, { display_name: "Ada Reader", initials: "AR", avatar_icon: "feather", avatar_color: "plum", bio: "Quiet reader.", reading_since: 2025,
@@ -52,6 +53,7 @@ const test = base.extend({
       const isbnAt = path.match(/^\/me\/catalogue\/isbn\/(\d+)$/);
       if (isbnAt) return reply(200, { isbn13: isbnAt[1], status: "catalogue", book_id: 7, edition_id: 1, title: "Emma", authors: ["An Author"], cover_url: null, on_shelf: null });
       if (/^\/me\/library\/books\/\d+$/.test(path) && method === "PUT") { state.writes.push({ path, body }); return reply(200, { id: 900, book_id: 7, book: books[6], is_owned: true, is_wanted: false, version: 1, reading_state: null, private_title: null, private_author: null, created_at: "2026-01-01T00:00:00Z", updated_at: "2026-01-01T00:00:00Z" }); }
+      if (path === "/me/clubs") return route.fulfill({ status: 200, json: { items: [] } });
       state.errors.push(`Unhandled request ${method} ${path}`); return reply(500, {});
     });
     await installGenres(page, state);
@@ -211,7 +213,7 @@ test.describe("scan events", () => {
 
 test.describe("Start your shelf", () => {
   const card = page => page.locator(".bv-start-shelf");
-  test("on a phone the card has three rows in order, Scan opens the camera, Hide persists, and Tell us what you like stays under it", async ({ page, app }) => {
+  test("on a phone the card has three rows in order, Scan opens the camera, Hide persists, and the Tell us what you like nudge stays under it", async ({ page, app }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await withCamera(page);
     await page.goto("/home");
@@ -226,7 +228,7 @@ test.describe("Start your shelf", () => {
     await expect(rows.nth(2)).toContainText("Search");
     await expect(rows.nth(2)).toContainText("Find a book by title or author");
     await expect(page.locator(".bv-first-run-paths")).toHaveCount(0);
-    const below = await page.getByRole("link", { name: "Tell us what you like (optional)" }).boundingBox();
+    const below = await page.getByRole("region", { name: "Tell us what you like" }).boundingBox();
     expect(below.y).toBeGreaterThan((await card(page).boundingBox()).y + (await card(page).boundingBox()).height - 1);
     expect(below.y).toBeLessThan((await page.getByRole("heading", { name: "Pick a few books", exact: true }).boundingBox()).y);
     await rows.nth(0).click();
@@ -239,7 +241,7 @@ test.describe("Start your shelf", () => {
     await page.goto("/home");
     await card(page).getByRole("button", { name: "Hide", exact: true }).click();
     await expect(card(page)).toHaveCount(0);
-    await expect(page.getByRole("link", { name: "Tell us what you like (optional)" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Tell us what you like" })).toBeVisible();
     expect(await page.evaluate(() => localStorage.getItem("bv-start-hidden"))).not.toBeNull();
     await page.reload();
     await expect(page.getByRole("heading", { name: "Pick a few books", exact: true })).toBeVisible();

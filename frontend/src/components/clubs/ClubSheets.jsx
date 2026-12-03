@@ -201,12 +201,12 @@ export function AddBookSheet({ open, onClose, clubId, hasCurrent, onAdded, sugge
   const authorOf = book => (typeof book.authors?.[0] === "string" ? book.authors[0] : book.authors?.[0]?.name);
   return <NativeDialog open={open} onClose={() => { if (!pending) onClose(); }} title={picked ? picked.title : suggest ? SUGGEST_A_BOOK : ADD_A_BOOK} className="bv-club-sheet">
     {!picked ? <>
-      <div className="bv-field"><label htmlFor="bv-club-find">Search books</label><input id="bv-club-find" type="search" value={query} maxLength={200} autoComplete="off" onChange={event => setQuery(event.target.value)} /></div>
+      <div className="bv-field"><label htmlFor="bv-club-find">Search books</label><input id="bv-club-find" type="search" placeholder="Search by title or author" value={query} maxLength={200} autoComplete="off" onChange={event => setQuery(event.target.value)} /></div>
       {query.trim().length < 2 && shelves.length > 0 && <section className="bv-club-shelves" aria-labelledby="bv-club-shelves-h"><h3 id="bv-club-shelves-h" className="bv-club-label">{FROM_YOUR_SHELVES}</h3>
         <ul className="bv-club-results">{shelves.map(({ shelf, book }) => <li key={book.id}><button type="button" disabled={pending} onClick={() => pick(book)}>
-          <BookCover book={{ title: book.title, cover_image_url: book.cover_image_url, authors: [] }} size="small" decorative /><span className="bv-club-result-text"><strong>{book.title}</strong><small>{[authorOf(book), shelf].filter(Boolean).join(" · ")}</small></span><span className="bv-club-add" aria-hidden="true">{ADD}</span></button></li>)}</ul></section>}
+          <span className="bv-club-result-cover"><BookCover book={{ title: book.title, cover_image_url: book.cover_image_url, authors: [] }} size="small" decorative /></span><span className="bv-club-result-text"><strong>{book.title}</strong><small>{[authorOf(book), shelf].filter(Boolean).join(" · ")}</small></span><span className="bv-club-add" aria-hidden="true">{ADD}</span></button></li>)}</ul></section>}
       {shown.length > 0 && <ul className="bv-club-results" aria-label="Books">{shown.map(book => <li key={book.id}><button type="button" disabled={pending} onClick={() => pick(book)}>
-        <BookCover book={{ title: book.title, cover_image_url: book.cover_image_url, authors: [] }} size="small" decorative /><span className="bv-club-result-text"><strong>{book.title}</strong>{authorOf(book) && <small>{authorOf(book)}</small>}</span></button></li>)}</ul>}
+        <span className="bv-club-result-cover"><BookCover book={{ title: book.title, cover_image_url: book.cover_image_url ?? book.cover_url ?? null, authors: (book.authors || []).map(author => typeof author === "string" ? { name: author } : author) }} size="small" decorative /></span><span className="bv-club-result-text"><strong>{book.title}</strong>{authorOf(book) && <small>{authorOf(book)}</small>}</span></button></li>)}</ul>}
     </> : <>
       <div className="bv-club-choice" role="radiogroup">
         {!hasCurrent && <label><input type="radio" name="bv-club-when" checked={when === "now"} onChange={() => setWhen("now")} /><span>{READ_IT_NOW}</span></label>}

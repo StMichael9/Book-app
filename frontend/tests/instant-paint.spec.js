@@ -6,10 +6,6 @@ import { test as base, expect } from "@playwright/test";
 // Browser-only fixtures: every API request is intercepted and no hosted service is contacted.
 const frontend = new URL("../", import.meta.url);
 const snapshot = JSON.parse(readFileSync(fileURLToPath(new URL("src/data/book-snapshot.json", frontend)), "utf8"));
-const plainTitle = title => Boolean(title) && /^[ -~‘’“”–—]+$/.test(title);
-const rank = book => (book.cover_image_url ? 0 : 2) + (plainTitle(book.title) ? 0 : 1);
-const impression = items => items.map((book, index) => ({ book, index })).sort((a, b) => rank(a.book) - rank(b.book) || a.index - b.index).map(({ book }) => book);
-const firstSnapshot = impression(snapshot.items.slice(0, 20))[0]; // the first card Discover paints from the snapshot
 const PIXEL = Buffer.from("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", "base64");
 
 const live = (label, cover) => Array.from({ length: 30 }, (_, index) => ({
@@ -71,12 +67,10 @@ test("snapshot covers are self-hosted webp files of card size", () => {
   }
 });
 
-test("Discover's books are visible while /auth/refresh is still pending", async ({ page, app }) => {
+test("Discover shows skeletons, not books, while /auth/refresh is still pending, then the live list", async ({ page, app }) => {
   const release = holdRefresh(app);
   await page.goto("/browse");
-  await expect(cardTitle(page, firstSnapshot.title)).toBeVisible();
-  await expect(page.getByText("Opening Bookvane…")).toHaveCount(0);
-  await expect(page.getByRole("status", { name: "Loading books" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 3 })).toHaveCount(0);
   release();
   await expect(cardTitle(page, "Live One 1")).toBeVisible();
 });
@@ -92,25 +86,14 @@ test("a reader who was signed in last time still waits for the account check ins
   await expect(page.getByText("Opening Bookvane…")).toHaveCount(0);
 });
 
-test("Discover's plain first page also paints before the account check returns", async ({ page, app }) => {
-  const release = holdRefresh(app);
-  await page.goto("/browse");
-  await expect(page.getByRole("heading", { level: 3, name: impression(snapshot.items.slice(0, 20))[0].title, exact: true })).toBeVisible();
-  release();
-});
-
-test("Discover's snapshot covers use the self-hosted files and none is high priority", async ({ page, app }) => {
-  const release = holdRefresh(app);
-  await page.goto("/browse");
-  const first = page.locator(".bv-book-card").filter({ has: cardTitle(page, firstSnapshot.title) }).locator("img");
-  await expect(first).toHaveAttribute("src", `/covers/snapshot/${firstSnapshot.id}.webp`);
-  const rowImages = page.locator(".bv-book-card img");
-  expect(await rowImages.count()).toBeGreaterThan(0);
-  expect(await rowImages.evaluateAll(nodes => nodes.filter(node => node.getAttribute("fetchpriority") === "high").length)).toBe(0);
-  const response = await page.request.get(`/covers/snapshot/${firstSnapshot.id}.webp`);
+test("the sign-in page's three snapshot covers use the self-hosted files", async ({ page }) => {
+  await page.goto("/login");
+  const images = page.locator(".bv-auth-shelf .bv-hero-cover img");
+  await expect(images).toHaveCount(3);
+  expect(await images.evaluateAll(nodes => nodes.every(node => /^\/covers\/snapshot\/\d+\.webp$/.test(node.getAttribute("src"))))).toBe(true);
+  const response = await page.request.get(await images.first().getAttribute("src"));
   expect(response.status()).toBe(200);
   expect(response.headers()["content-type"]).toBe("image/webp");
-  release();
 });
 
 test("remote Open Library covers go through the image cache at card or page width, falling back to -M and the one -L", async ({ page, app }) => {

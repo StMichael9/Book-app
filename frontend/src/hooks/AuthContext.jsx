@@ -11,6 +11,7 @@ import { clearBookCache, rememberSignedIn } from "../api/bookCache.js";
 import { startEarly } from "../api/earlyStart.js";
 import { speculativeUntil } from "../api/client.js";
 import { clearRequestCache } from "../api/requestCache.js";
+import { forgetNudge } from "../api/onboardingNudge.js";
 
 const AuthContext = createContext(null);
 
@@ -103,7 +104,7 @@ export function AuthProvider({ children }) {
         }
       },
       async register(credentials, { src, ref, emailTips } = {}) {
-        clearBookCache(); clearRequestCache();
+        clearBookCache(); clearRequestCache(); forgetNudge();
         const version = ++sessionVersion.current;
         setSessionGeneration(version);
         setSessionError(null);
@@ -127,7 +128,7 @@ export function AuthProvider({ children }) {
         window.location.replace("/");
       },
       async logout() {
-        clearBookCache(); clearRequestCache();
+        clearBookCache(); clearRequestCache(); forgetNudge();
         rememberSignedIn(false); // now, not after the reload below: the next page must not start as "likely signed in"
         sessionVersion.current += 1;
         setSessionGeneration(sessionVersion.current);

@@ -16,7 +16,8 @@ export function readBrowseQuery(params, signedIn) {
 export const browseScope = (signedIn, generation, preferencesVersion, shelfRevision) => (signedIn ? `session:${generation}:${preferencesVersion}:${shelfRevision}` : "public");
 export const browseKey = (scope, queryKey, preferencesVersion) => `browse:${scope}:${queryKey}:${preferencesVersion}`;
 
+// Everyone (guests and signed-in readers, Michael 2 Dec) gets the mix: 5 recent books for every hot classic.
 export const browseRequestParams = (query, cacheScope) => ({
-  book: query.book, author: query.author, q: query.query, ...(query.searching ? {} : { sort: "popular" }), tags: query.tags,
+  book: query.book, author: query.author, q: query.query, ...(query.searching ? {} : { sort: "mix" }), tags: query.tags,
   exclude_owned: query.exclude, shelf_status: query.shelf, page: query.page, size: 20, cacheScope,
 });

@@ -48,6 +48,7 @@ const test = base.extend({
       if (/\/description$/.test(path)) return reply(404, { detail: "Not found" });
       if (path === "/books/1") return reply(200, { ...book, description: "A house of endless halls.", published_year: 2020, isbn13: null });
       if (path === "/me/loans" && route.request().method() === "GET") return route.fulfill({ status: 200, json: { items: [] } }); // My Books and Home ask for open loans; none here
+      if (path === "/me/clubs") return route.fulfill({ status: 200, json: { items: [] } });
       state.errors.push(`Unhandled ${method} ${path}`);
       return reply(404, { detail: "Not found" });
     });
@@ -181,13 +182,13 @@ test("Pause and Finish book are never disabled by the box", async ({ page, app }
   release();
 });
 
-test("the ••• menu holds Want to read, I own it, Add to list and Pin to Up next", async ({ page, app: _app }) => {
+test("the ••• menu holds Want to read, I own it and Add to list; a book being read is not offered Pin to Up next", async ({ page, app: _app }) => {
   await page.goto("/my-books/101");
   await page.getByRole("button", { name: "More actions for Piranesi" }).click();
   const menu = page.getByRole("menu", { name: "More actions for Piranesi" });
   await expect(menu.getByRole("menuitemcheckbox")).toHaveText(["Want to read", "I own it"]);
   await expect(menu.getByRole("menuitemcheckbox", { name: "I own it" })).toHaveAttribute("aria-checked", "true");
-  await expect(menu.getByRole("menuitem")).toHaveText(["Add to list", "Pin to Up next"]);
+  await expect(menu.getByRole("menuitem")).toHaveText(["Add to list"]);
 });
 
 test("the page shows no ISO date, never says private, and shows one date format", async ({ page, app }) => {

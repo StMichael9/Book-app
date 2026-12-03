@@ -8,10 +8,13 @@ import { useAuth } from "./AuthContext.jsx";
 
 const UserBooksContext = createContext(null);
 const CACHE_LIMIT = 200;
+const SAVE_DEADLINE_MS = 15_000;
 
-function savedState(entry) {
+// Not every response carries the reading state, so a response without it keeps the one already known.
+function savedState(entry, existing) {
   return { id: entry.entry_id ?? entry.id ?? null, book_id: entry.book_id,
     is_owned: entry.is_owned, is_wanted: entry.is_wanted, version: entry.version,
+    reading_state: entry.reading_state !== undefined ? entry.reading_state : existing?.reading_state,
     status: entry.is_owned ? "owned" : entry.is_wanted ? "want" : null, known: true };
 }
 
@@ -46,7 +49,7 @@ export function UserBooksProvider({ children }) {
     for (const entry of entries) {
       if (!entry.book_id) continue;
       const existing = cache.current.get(entry.book_id);
-      const next = savedState(entry);
+      const next = savedState(entry, existing);
       // A slower lookup/page response cannot roll back a newer mutation result.
       if (existing?.id && next.id === null) continue;
       if (existing?.id === next.id && existing?.version > next.version) continue;
@@ -180,21 +183,29 @@ export function UserBooksProvider({ children }) {
       if (token !== generation.current) throw new Error("Account changed");
       const current = cache.current.get(bookId);
       if (!current?.known) throw new Error("Check your saved status before making changes.");
+      // A save never waits silently: after SAVE_DEADLINE_MS it stops and says so, and this book's saved status is checked again, so a save
+      // the server finished late still shows as saved.
+      const controller = new AbortController();
+      const deadline = setTimeout(() => controller.abort(), SAVE_DEADLINE_MS);
       try {
         const result = await ensureLibraryBook(bookId, {
           [status === "owned" ? "is_owned" : "is_wanted"]: value,
           ...(current.version ? { expected_version: current.version } : {}),
-        });
+        }, controller.signal);
         if (token === generation.current) { rememberEntries([result]); setRevision(number => number + 1); }
         return result;
       } catch (failure) {
+        if (failure.name === "AbortError") {
+          if (token === generation.current) { await loadVisibleBooks([bookId], true).catch(() => {}); setRevision(number => number + 1); }
+          const late = new Error("Saving took too long. Please try again."); late.detail = late.message; throw late;
+        }
         if (token === generation.current && failure.status === 409) {
           if (failure.detail?.current) rememberEntries([failure.detail.current]);
           else { cache.current.delete(bookId); await loadVisibleBooks([bookId], true).catch(() => {}); }
           setRevision(number => number + 1);
         }
         throw failure;
-      }
+      } finally { clearTimeout(deadline); }
     })();
     writes.add(operation);
     pendingFlagWrites.current.set(bookId, writes);

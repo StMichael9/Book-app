@@ -8,7 +8,7 @@ import "../../styles/ui-v2/library.css";
 // controls (same components, same calls); the menu only gives them a place on the card. The button is a sibling of the cover's
 // link, never inside it, so using it never opens the book.
 // With `shelf` (the book page) the menu also holds the Want to read and I own it toggles; without a catalogue book it has only those.
-export default function BookMenu({ bookId, title, shelf, className = "" }) {
+export default function BookMenu({ bookId, title, shelf, readingState, className = "" }) {
   const [open, setOpen] = useState(false), [view, setView] = useState("items"), [status, setStatus] = useState("");
   const root = useRef(null), button = useRef(null), menu = useRef(null), listPanel = useRef(null);
   const id = useId();
@@ -56,7 +56,7 @@ export default function BookMenu({ bookId, title, shelf, className = "" }) {
       {view === "items" ? <>
         {shelf && [["is_wanted", "Want to read"], ["is_owned", "I own it"]].map(([flag, text]) => <button key={flag} type="button" role="menuitemcheckbox" aria-checked={Boolean(shelf.entry[flag])} className="bv-more-item" disabled={shelf.disabled} onClick={() => shelf.onToggle(flag)}>{shelf.entry[flag] ? <Check aria-hidden="true" /> : <span className="bv-more-blank" aria-hidden="true" />}{text}</button>)}
         {bookId && <button type="button" role="menuitem" className="bv-more-item" onClick={() => setView("lists")}>Add to list</button>}
-        {bookId && <PinToUpNext bookId={bookId} menuItem onChange={setStatus} />}
+        {bookId && <PinToUpNext bookId={bookId} readingState={readingState ?? shelf?.entry?.reading_state} menuItem onChange={setStatus} />}
       </> : <div ref={listPanel} tabIndex={-1} className="bv-more-lists">
         <AddToList book={{ id: bookId, title }} menu onChange={setStatus} onClose={close} />
       </div>}
