@@ -26,22 +26,36 @@ def derivative_rank():
     return case((func.lower(Book.title).op("~")(DERIVATIVE_TITLE), 1), else_=0)
 
 
-def _first_author(book):
-    return select(func.min(book_authors.c.author_id)).where(book_authors.c.book_id == book.id).correlate(book).scalar_subquery()
-
-
 def _best_copy_key(book):
     """Sorts higher for the copy to keep: popularity, then complete, then quality, then the lowest id."""
     return tuple_(func.coalesce(book.popularity, -1), case((book.is_complete.is_(True), 1), else_=0),
                   func.coalesce(book.quality_score, -1), -book.id)
 
 
+def author_name_key(author):
+    """An author's name for matching: lower case, punctuation stripped, spaces collapsed ("Orwell, George" is not George Orwell,
+    but "G. Orwell" and "g orwell" are the same)."""
+    return func.btrim(func.regexp_replace(func.lower(author.name), r"[^[:alnum:]]+", " ", "g"))
+
+
+def shares_an_author(first, second):
+    """True when the two books have an author with the same normalised name (an editor or co-author alone is not enough to
+    hide a book: every other author is still compared). A book with no author is never a copy of another."""
+    one, two = aliased(book_authors), aliased(book_authors)
+    name_one, name_two = aliased(Author), aliased(Author)
+    shared = exists(select(1).select_from(one).join(name_one, name_one.id == one.c.author_id)
+                    .join(two, two.c.book_id == second.id).join(name_two, name_two.id == two.c.author_id)
+                    .where(one.c.book_id == first.id, author_name_key(name_one) == author_name_key(name_two),
+                           author_name_key(name_one) != "").correlate(first, second))
+    return shared
+
+
 def not_a_poorer_copy():
-    """Keeps a book only when no better listed copy (same title key, same first author) exists; other authors stay separate."""
+    """Keeps a book only when no better listed copy exists: the same title key and a shared author by normalised name (the
+    same person can have several author rows, and a book can list an editor first); other authors stay separate."""
     other = aliased(Book)
     return ~exists(select(1).where(other.is_listed.is_(True), other.title_key == Book.title_key,
-                                   other.id != Book.id,
-                                   _first_author(other).is_not_distinct_from(_first_author(Book)),
+                                   other.id != Book.id, shares_an_author(other, Book),
                                    _best_copy_key(other) > _best_copy_key(Book)).correlate(Book))
 
 
