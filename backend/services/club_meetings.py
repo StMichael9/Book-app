@@ -8,7 +8,7 @@
 """
 from __future__ import annotations
 
-from datetime import timedelta, timezone
+from datetime import datetime, timedelta, timezone
 
 from fastapi import HTTPException
 from sqlalchemy import case, delete, exists, func, select, text
@@ -116,6 +116,7 @@ def update_meeting(db: Session, club_id: int, user: User, meeting_id: int, chang
             setattr(row, key, changes[key] or None)
     if "questions" in changes:
         row.questions = changes["questions"] or []
+    row.updated_at, row.updated_by = datetime.now(timezone.utc), user.id      # the "something new" dot, for everyone but the editor
     db.commit()
     return _view(db.execute(_query(user.id).where(ClubMeeting.id == meeting_id)).first())
 
@@ -269,7 +270,7 @@ def close_vote(db: Session, club_id: int, user: User) -> dict:
         raise fail(409, "club_shelf_full")
     suggestion, title, count = top
     has_current = db.scalar(select(ClubBook.id).where(ClubBook.club_id == club_id, ClubBook.status == "current").limit(1)) is not None
-    shelf = ClubBook(club_id=club_id, book_id=suggestion.book_id, status="upcoming" if has_current else "current")
+    shelf = ClubBook(club_id=club_id, book_id=suggestion.book_id, status="upcoming" if has_current else "current", created_by=user.id)
     db.add(shelf)
     db.execute(delete(ClubVote).where(ClubVote.suggestion_id.in_(select(ClubSuggestion.id).where(ClubSuggestion.club_id == club_id))))
     db.execute(delete(ClubSuggestion).where(ClubSuggestion.id == suggestion.id))
