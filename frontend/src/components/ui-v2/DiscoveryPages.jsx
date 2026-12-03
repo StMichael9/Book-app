@@ -13,7 +13,6 @@ import SaveContinuation from "./SaveContinuation.jsx";
 import { useAuth } from "../../hooks/AuthContext.jsx";
 import { SWITCH_DISCOVER } from "./findabilityCopy.js";
 import { useReader } from "./readerState.js";
-import { useInstantBooks } from "./instantBooks.js";
 import GetACopyBlock from "./GetACopyBlock.jsx";
 import AuthorLinks from "./AuthorLinks.jsx";
 import MoreByAuthor from "./MoreByAuthor.jsx";
@@ -79,9 +78,8 @@ export function BrowsePage() {
   const shelfRevision = shelf || exclude ? library.revision : 0;
   const scope = browseScope(auth.isAuthenticated, auth.sessionGeneration, reader.preferencesVersion, shelfRevision);
   const { searching } = browse;
-  const live = useRequest(async () => catalogueResponse(await getBooks(browseRequestParams(browse, scope))), browseKey(scope, queryKey, reader.preferencesVersion), !auth.isLoading);
-  // Only the plain first page (no search, filters or paging) may start from the snapshot or this browser's last copy.
-  const request = useInstantBooks({ view: "browse", eligible: queryKey === "", auth, live });
+  // The list is drawn once, from live data. Until it arrives the grid shows cover-shaped skeletons, never books that would then swap.
+  const request = useRequest(async () => catalogueResponse(await getBooks(browseRequestParams(browse, scope))), browseKey(scope, queryKey, reader.preferencesVersion), !auth.isLoading);
   // Guests browsing without a search get the landing's first-impression order within each page.
   // Signed-in readers keep server order, which puts their preferred subjects first.
   const items = !auth.isAuthenticated && !searching ? firstImpressionOrder(request.data?.items || []) : request.data?.items || [];

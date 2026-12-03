@@ -232,3 +232,37 @@ def test_the_exported_batch_and_report_keep_accents(staged, db_session, app_modu
     assert "Psicología oscura — «ñandú»" in report_file.read_text(encoding="utf-8")
     monkeypatch.setattr(sys, "argv", ["stage_batch", "load", "--db", url, "--batch", str(batch_file), "--dry-run"])
     stage_batch.main()          # reads the accented file back without error
+
+
+# --- a second Open Library work for a book we already hold --------------------------------------------------------------
+
+def test_a_second_work_for_the_same_book_and_author_is_a_duplicate_of_the_one_held(db_session, app_modules, clean_up):
+    from services import catalogue_gate, catalogue_resolver
+    first_id = promoted(db_session, key="/works/OL9110W", title="Atomic Habits", popularity=None)
+    other = catalogue_resolver.work_from_doc(doc(key="/works/OL9111W", title="Atomic Habits", author_key=["OL9102A"],
+                                                 author_name=["james  CLEAR"], isbn=[], editions={"docs": []}), None)
+    verdict = catalogue_gate.vet(db_session, other)
+    assert isinstance(verdict, catalogue_gate.Duplicate) and verdict.book_id == first_id
+
+
+def test_the_same_title_by_another_author_is_not_a_duplicate(db_session, app_modules, clean_up):
+    from services import catalogue_gate, catalogue_resolver
+    promoted(db_session, key="/works/OL9112W", title="Atomic Habits")
+    other = catalogue_resolver.work_from_doc(doc(key="/works/OL9113W", title="Atomic Habits", author_key=["OL9102A"],
+                                                 author_name=["Someone Else"], isbn=[], editions={"docs": []}), None)
+    assert isinstance(catalogue_gate.vet(db_session, other), catalogue_gate.Accepted)
+
+
+def test_with_two_copies_held_the_more_popular_is_the_one_reported(db_session, app_modules, clean_up):
+    m = app_modules["models"]
+    from services import catalogue_resolver
+    author = m.Author(name="James Clear", source_id="/authors/OL9102A")
+    db_session.add(author)
+    for number, popularity in ((9116, 1.0), (9117, 9.0)):
+        book = m.Book(title="Verity Twin", description="d", page_count=100, published_year=2020, popularity=popularity,
+                      cover_image_url="https://covers.example/x.jpg", source_id=f"/works/OL{number}W")
+        book.authors.append(author)
+        db_session.add(book)
+    db_session.commit()
+    best = db_session.scalar(m.Book.__table__.select().with_only_columns(m.Book.id).where(m.Book.source_id == "/works/OL9117W"))
+    assert catalogue_resolver.book_for_title_and_author_name(db_session, "Verity Twin", ["James Clear"]) == best

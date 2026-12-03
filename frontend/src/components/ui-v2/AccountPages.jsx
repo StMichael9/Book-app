@@ -11,7 +11,7 @@ import { getPreferences, savePreferences } from "../../api/preferences.js";
 import { requestPasswordReset, resetPassword } from "../../api/auth.js";
 import { useReader } from "./readerState.js";
 import { errorText, firstImpressionOrder, safeReturnTo, useRequest, validBookId } from "./data.js";
-import { useInstantBooks } from "./instantBooks.js";
+import { snapshotFor } from "../../api/bookCache.js";
 import GenrePicker from "./GenrePicker.jsx";
 import { useGenres } from "./useGenres.js";
 import { ActionLink, BookCover, BookGrid, BookSkeletons, Button, EmptyState, PageFrame, PageHeading, TextLink } from "./primitives.jsx";
@@ -73,16 +73,16 @@ function recoveryNavigation(params) {
   return context.size ? `?${context}` : "";
 }
 
+const SHELF_COVERS = firstImpressionOrder(snapshotFor("landing")?.items || []).slice(0, 3);
+
 export function AuthPage({ register = false }) {
   const auth = useAuth();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const { returnTo, intent } = accountIntent(params);
   const pendingBook = useRequest(() => getBookById(intent.id), `pending:${intent?.id || "none"}`, Boolean(intent));
-  // The shelf shows the landing hero's three covers from the snapshot or this browser's copy; it never asks for books of its own.
-  const idle = useRequest(() => Promise.resolve(null), "auth-shelf", false);
-  const shelf = useInstantBooks({ view: "landing", eligible: !intent, auth, live: idle });
-  const covers = firstImpressionOrder(shelf.data?.items || []).slice(0, 3);
+  // The shelf shows three fixed covers from the committed snapshot. It never asks for books, so nothing ever replaces them.
+  const covers = intent ? [] : SHELF_COVERS;
   const [pending, setPending] = useState(false);
   const started = useRef(false);
   const [errors, setErrors] = useState({});
