@@ -3,7 +3,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
-const SOURCE = "https://api.bookvane.me/books?size=30";
+// sort=mix: 3 recent books for every older one, the same order a signed-out reader sees on Discover.
+const SOURCE = "https://api.bookvane.me/books?sort=mix&size=30";
 const OUTPUT = fileURLToPath(new URL("../src/data/book-snapshot.json", import.meta.url));
 
 const isId = value => Number.isSafeInteger(value) && value > 0;
