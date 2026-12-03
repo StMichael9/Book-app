@@ -58,7 +58,7 @@ const cacheKeys = async page => Object.keys(await stored(page)).filter(key => ke
 
 test("snapshot shape: 1 to 30 books with only the card fields", () => {
   expect(Object.keys(snapshot).sort()).toEqual(["generatedAt", "items", "source", "total"]);
-  expect(snapshot.source).toBe("https://api.bookvane.me/books?size=30");
+  expect(snapshot.source).toBe("https://api.bookvane.me/books?sort=mix&size=30");
   expect(Number.isInteger(snapshot.total) && snapshot.total >= snapshot.items.length).toBe(true);
   expect(snapshot.items.length).toBeGreaterThanOrEqual(1);
   expect(snapshot.items.length).toBeLessThanOrEqual(30);
