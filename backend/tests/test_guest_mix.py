@@ -1,4 +1,4 @@
-"""GET /books?sort=mix: three modern books for every all-time-popular one, interleaved; listed, complete, no derivatives,
+"""GET /books?sort=mix: five modern books for every one of the hottest classics, interleaved; listed, complete, no derivatives,
 each book once. It is also the default for an anonymous, unfiltered browse."""
 import datetime
 import uuid
@@ -61,13 +61,34 @@ def mixed(client, pool, **params):
     return r.json()
 
 
-def test_three_modern_for_every_classic_each_by_popularity(client, pool):
-    modern = [pool.book(f"Mixmodern {n:02d}", NOW - 2, popularity=100 - n) for n in range(9)]
+def test_five_modern_for_every_classic_each_by_popularity(client, pool):
+    modern = [pool.book(f"Mixmodern {n:02d}", NOW - 2, popularity=100 - n) for n in range(15)]
     classic = [pool.book(f"Mixclassic {n}", 1950, popularity=1000 - n) for n in range(3)]
     ids = [i["id"] for i in mixed(client, pool)["items"]]
     m = [b.id for b in modern]
     c = [b.id for b in classic]
-    assert ids == m[0:3] + [c[0]] + m[3:6] + [c[1]] + m[6:9] + [c[2]]
+    assert ids == m[0:5] + [c[0]] + m[5:10] + [c[1]] + m[10:15] + [c[2]]
+
+
+def test_only_the_hottest_classics_appear_not_obscure_old_titles(client, pool, monkeypatch):
+    from services import catalogue_cache, search
+    monkeypatch.setattr(search, "CLASSIC_POOL", 2)           # the pool is the 2 most popular older books
+    catalogue_cache.clear()
+    top = [pool.book(f"Mixhot {n}", 1950, popularity=9_000_000 - n) for n in range(2)]
+    obscure = pool.book("Mixobscure", 1850, popularity=8_000_000)
+    modern = pool.book("Mixrecent", NOW - 1, popularity=5)
+    try:
+        ids = [i["id"] for i in mixed(client, pool)["items"]]
+    finally:
+        catalogue_cache.clear()
+    assert set(ids) == {top[0].id, top[1].id, modern.id} and obscure.id not in ids
+
+
+def test_with_fewer_older_books_than_the_pool_there_is_no_floor(client, pool):
+    from services import catalogue_cache
+    catalogue_cache.clear()
+    old = pool.book("Mixanyold", 1850, popularity=1)
+    assert old.id in [i["id"] for i in mixed(client, pool)["items"]]
 
 
 def test_modern_means_the_last_ten_years(client, pool):
@@ -122,7 +143,7 @@ def test_when_one_side_runs_out_the_other_fills_the_page(client, pool):
     classic = [pool.book(f"Mixfill old {n}", 1900, popularity=90 - n) for n in range(6)]
     first = [i["id"] for i in mixed(client, pool, size=4, page=1)["items"]]
     second = [i["id"] for i in mixed(client, pool, size=4, page=2)["items"]]
-    assert first == [modern[0].id, modern[1].id, classic[0].id, classic[1].id]   # 3 modern wanted, only 2 exist
+    assert first == [modern[0].id, modern[1].id, classic[0].id, classic[1].id]   # 5 modern wanted, only 2 exist
     assert second == [c.id for c in classic[2:6]]
     assert mixed(client, pool, size=4, page=3)["items"] == []
 
