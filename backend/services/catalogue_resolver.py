@@ -247,7 +247,7 @@ def _by_search(db: Session, title: str, author: str) -> Resolution:
     isbns = [valid for value in (best.get("isbn") or [])[:40] if (valid := clean.isbn13(value))][:5]
     work = {"source_id": best["key"], "title": clean._text(best.get("title")),
             "authors": [name for name in best.get("author_name") or [] if isinstance(name, str)],
-            "author_keys": [key for key in best.get("author_key") or [] if isinstance(key, str)],
+            "author_keys": [key for k in best.get("author_key") or [] if (key := clean.author_key(k))],
             "description": description, "cover_image_url": clean.cover_url(best.get("cover_i")),
             "published_year": clean.year(best.get("first_publish_year")),
             "page_count": clean.page_count(best.get("number_of_pages_median")), "isbns": isbns, "edition_key": None,
@@ -256,20 +256,54 @@ def _by_search(db: Session, title: str, author: str) -> Resolution:
     return Resolution(work=work, ol_description=description, confidence="title_author")
 
 
+# The search fields that name an English edition of each work (ask for these with `language:eng` in the query).
+EDITION_FIELDS = "editions,editions.key,editions.title,editions.language,editions.isbn,editions.number_of_pages"
+EDITION_KEY = re.compile(r"^/books/OL[0-9]+M$")
+
+
+def english_edition(doc: dict) -> dict | None:
+    """The English edition a search result offers, preferring one with an ISBN-13 and then one with a page count:
+    {"key", "title", "isbns", "page_count"}. None when the result lists no English edition."""
+    best = None
+    for edition in ((doc.get("editions") or {}).get("docs") or []) if isinstance(doc.get("editions"), dict) else []:
+        if not isinstance(edition, dict) or not EDITION_KEY.match(edition.get("key") or ""):
+            continue
+        if "eng" not in (edition.get("language") or []):
+            continue
+        values = [v for v in edition.get("isbn") or [] if isinstance(v, str)]
+        isbns = list(dict.fromkeys([valid for v in values if (valid := clean.isbn13(v))]
+                                   + [valid for v in values if (valid := clean.isbn10_to_13(v))]))[:5]
+        found = {"key": edition["key"], "title": clean._text(edition.get("title")), "isbns": isbns,
+                 "page_count": clean.page_count(edition.get("number_of_pages"))}
+        if best is None or (bool(isbns), bool(found["page_count"])) > (bool(best["isbns"]), bool(best["page_count"])):
+            best = found
+    return best
+
+
 def work_from_doc(doc: dict, record: dict | None) -> dict:
-    """The work a search result describes, with the work record's description when we have it."""
+    """The work a search result describes, with the work record's description when we have it.
+
+    When the result lists an English edition, that edition supplies the title, ISBNs and edition key (so the book can be found
+    by barcode and is English-first); `english` is True. With no editions in the result nothing is claimed (`english` is None)
+    unless its language list says there is no English edition at all (False)."""
     from data.popularity import popularity_score
     isbns = [valid for value in (doc.get("isbn") or [])[:40] if (valid := clean.isbn13(value))][:5]
+    edition = english_edition(doc)
+    languages = [v for v in doc.get("language") or [] if isinstance(v, str)]
+    english = True if edition else (None if not languages else "eng" in languages)
 
     def count(value):
         return value if isinstance(value, int) and not isinstance(value, bool) else 0
 
     return {"source_id": doc["key"], "title": clean._text(doc.get("title")),
             "authors": [name for name in doc.get("author_name") or [] if isinstance(name, str)],
-            "author_keys": [k for k in doc.get("author_key") or [] if isinstance(k, str)],
+            "author_keys": [key for k in doc.get("author_key") or [] if (key := clean.author_key(k))],
             "description": _work_description(record), "cover_image_url": clean.cover_url(doc.get("cover_i")),
             "published_year": clean.year(doc.get("first_publish_year")),
-            "page_count": clean.page_count(doc.get("number_of_pages_median")), "isbns": isbns, "edition_key": None,
+            "page_count": clean.page_count(doc.get("number_of_pages_median")) or (edition or {}).get("page_count"),
+            "isbns": edition["isbns"] if edition else isbns, "edition_key": edition["key"] if edition else None,
+            "english": english, "edition_titles": [edition["title"]] if edition and edition["title"] else [],
+            "edition_languages": ["eng"] if edition else [],
             "subjects": [s for s in doc.get("subject") or [] if isinstance(s, str)][:100],
             "popularity": round(popularity_score(count(doc.get("readinglog_count")), count(doc.get("ratings_count"))), 4)}
 

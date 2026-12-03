@@ -36,8 +36,9 @@ def author_key(value: object) -> str | None:
     if isinstance(value, dict):
         nested = value.get("author", value)
         value = nested.get("key") if isinstance(nested, dict) else None
-    if isinstance(value, str) and re.fullmatch(r"/authors/OL[0-9]+A", value):
-        return value
+    if isinstance(value, str) and re.fullmatch(r"(?:/authors/)?OL[0-9]+A", value):
+        # Open Library's search gives "OL7422948A"; production stores "/authors/OL7422948A". Always the stored form.
+        return value if value.startswith("/authors/") else "/authors/" + value
     return None
 
 

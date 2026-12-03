@@ -94,6 +94,8 @@ def vet(db: Session, work: dict):
         return Duplicate(duplicate)
     if not title or _PLACEHOLDER.match(title) or re.fullmatch(r"[0-9Xx\- ]{9,17}", title):
         return Rejected("bad_title")
+    if work.get("english") is False:
+        return Rejected("not_english")      # no English edition: Bookvane lists English books first
     if not listed:
         return Rejected("no_author")
     if len(named) != len(listed):
@@ -138,8 +140,10 @@ def promote(db: Session, work: dict) -> int:
     db.add(book)
     keys = list(work.get("author_keys") or [])
     for index, name in enumerate(work["authors"]):
-        key = keys[index] if index < len(keys) and len(keys) == len(work["authors"]) else None
-        author = db.scalar(select(Author).where(Author.source_id == key)) if key else None
+        key = clean.author_key(keys[index]) if index < len(keys) and len(keys) == len(work["authors"]) else None
+        # Production stores "/authors/OL1A"; a few early rows hold the bare "OL1A". Find either, never add a second author.
+        author = db.scalar(select(Author).where(Author.source_id.in_([key, key.removeprefix("/authors/")]))
+                           .order_by((Author.source_id == key).desc(), Author.id).limit(1)) if key else None
         if author is None:
             author = Author(source_id=key, name=name, source_managed_name=bool(key))
             db.add(author)
@@ -150,7 +154,8 @@ def promote(db: Session, work: dict) -> int:
     if edition_key and re.fullmatch(r"/books/OL[0-9]+M", edition_key) and not db.scalar(
             select(Edition.id).where(Edition.source_id == edition_key)):
         edition = Edition(book_id=book.id, source_id=edition_key, page_count=work["page_count"],
-                          cover_image_url=work["cover_image_url"], languages=[], publishers=[])
+                          cover_image_url=work["cover_image_url"], languages=list(work.get("edition_languages") or []),
+                          publishers=[])
         db.add(edition)
         db.flush()
         for isbn in isbns:
@@ -166,7 +171,8 @@ def _link_tags(db: Session, book_id: int, work: dict) -> None:
     """Tags come from the same subject mapping as the bulk import, and only ever link tags that already exist."""
     normalized = clean.normalize_work({
         "key": work["source_id"], "title": work["title"], "subjects": work.get("subjects") or [],
-        "authors": [{"author": {"key": key}} for key in (work.get("author_keys") or ["/authors/OL1A"])]})
+        # Only the subjects matter here; the author key is a stand-in so a missing or odd key can never drop the tags.
+        "authors": [{"author": {"key": "/authors/OL1A"}}]})
     if not normalized or not normalized["tags"]:
         return
     wanted = {tag["name"].casefold(): TagType(tag["type"]) for tag in normalized["tags"]}
