@@ -1,7 +1,7 @@
 import datetime
 import re
 
-from sqlalchemy import Integer, case, literal_column, cast, func, literal, select, exists, or_, tuple_, union
+from sqlalchemy import Integer, and_, case, literal_column, cast, func, literal, select, exists, or_, tuple_, union
 from sqlalchemy.orm import Session, aliased
 from models import Book, BookTitleAlias, Author, Tag, User, UserBook, UserBookStatus, UserPreference, book_authors, book_tags
 
@@ -46,7 +46,8 @@ def not_a_poorer_copy():
 
 
 MODERN_YEARS = 10   # "modern" in the guest mix: published in the last ten years
-MIX_MODERN_PER_CLASSIC = 3
+MIX_MODERN_PER_CLASSIC = 5
+CLASSIC_POOL = 300        # the classic slot draws only from the most popular older books: the Austens, Christies and Orwells
 MIX_TOTALS_TTL = 600
 
 
@@ -54,8 +55,17 @@ def _is_modern(this_year: int | None = None):
     return Book.published_year >= (this_year or datetime.date.today().year) - MODERN_YEARS
 
 
+def classic_floor():
+    """A subquery for the popularity of the CLASSIC_POOL-th most popular older book (complete, listed): classics below it are not
+    shown in the mix. It is read inside the statement that uses it (one index walk of a few hundred rows, no extra round trip);
+    NULL while there are fewer older books than that, which the callers treat as no floor."""
+    old = Book.published_year < datetime.date.today().year - MODERN_YEARS
+    return (select(Book.popularity).where(Book.is_listed.is_(True), Book.is_complete.is_(True), old, Book.popularity.is_not(None))
+            .order_by(Book.popularity.desc()).offset(CLASSIC_POOL - 1).limit(1).scalar_subquery())
+
+
 def mix_quota(page: int, size: int, modern_total: int, classic_total: int) -> tuple[int, int, int, int]:
-    """(modern offset, modern count, classic offset, classic count) for a page of the mix: three modern for every classic
+    """(modern offset, modern count, classic offset, classic count) for a page of the mix: five modern for every classic
     (rounded up to modern); when one side runs out the other fills the page."""
     step = MIX_MODERN_PER_CLASSIC
     per_modern = -(-size * step // (step + 1))
@@ -74,7 +84,7 @@ def mix_quota(page: int, size: int, modern_total: int, classic_total: int) -> tu
 
 
 def interleave(modern: list, classic: list, step: int = MIX_MODERN_PER_CLASSIC) -> list:
-    """modern, modern, modern, classic, ... ; whatever is left of either side follows."""
+    """modern x5, classic, ... ; whatever is left of either side follows."""
     out, m, c = [], 0, 0
     while m < len(modern) or c < len(classic):
         out += modern[m:m + step]
@@ -93,15 +103,18 @@ def mix_page(db: Session, base, page: int, size: int, cache_key=None) -> tuple[l
     modern = _is_modern()
     totals = catalogue_cache.get(("mixtotals", cache_key)) if cache_key is not None else None
     if totals is None:
-        sub = base.with_only_columns(Book.id, Book.published_year).order_by(None).subquery()
+        sub = base.with_only_columns(Book.id, Book.published_year, Book.popularity).order_by(None).subquery()
         year = sub.c.published_year >= datetime.date.today().year - MODERN_YEARS
-        counts = db.execute(select(func.count().filter(year), func.count().filter(~year)).select_from(sub)).one()
-        totals = [counts[0], counts[1]]
+        floor = classic_floor()      # read with the totals, so the pages (and the cache) carry it as a plain number
+        top = func.coalesce(sub.c.popularity >= floor, True)
+        counts = db.execute(select(func.count().filter(year), func.count().filter(~year & top), floor).select_from(sub)).one()
+        totals = [counts[0], counts[1], counts[2]]
         if cache_key is not None:
             catalogue_cache.put(("mixtotals", cache_key), totals, MIX_TOTALS_TTL)
+    hot = Book.popularity >= totals[2] if totals[2] is not None else literal(True)
     m_off, m_n, c_off, c_n = mix_quota(page, size, totals[0], totals[1])
     sides = []
-    for tier, (cond, off, n) in enumerate(((modern, m_off, m_n), (~modern, c_off, c_n))):
+    for tier, (cond, off, n) in enumerate(((modern, m_off, m_n), (and_(~modern, hot), c_off, c_n))):
         if n > 0:
             sides.append(base.where(cond).with_only_columns(Book.id, Book.popularity, literal(tier).label("tier"))
                          .offset(off).limit(n).subquery().select())
