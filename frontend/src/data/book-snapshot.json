@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-03T02:20:57.623Z",
+  "generatedAt": "2026-12-03T04:58:05.319Z",
   "source": "https://api.bookvane.me/books?sort=mix&size=30",
-  "total": 56199,
+  "total": 14241,
   "items": [
     {
       "id": 51770,
@@ -49,21 +49,6 @@
       "english_title": "Red, White and Royal Blue"
     },
     {
-      "id": 21323,
-      "title": "The 48 Laws of Power",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 20273,
-          "name": "Robert Greene"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/21323.webp",
-      "published_year": 2005,
-      "page_count": 452,
-      "english_title": "48 Laws of Power"
-    },
-    {
       "id": 34391,
       "title": "Hunting Adeline",
       "subtitle": null,
@@ -94,6 +79,21 @@
       "english_title": null
     },
     {
+      "id": 21323,
+      "title": "The 48 Laws of Power",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 20273,
+          "name": "Robert Greene"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/21323.webp",
+      "published_year": 2005,
+      "page_count": 452,
+      "english_title": "48 Laws of Power"
+    },
+    {
       "id": 48338,
       "title": "Can We Be Strangers Again?",
       "subtitle": null,
@@ -107,21 +107,6 @@
       "published_year": 2024,
       "page_count": 232,
       "english_title": null
-    },
-    {
-      "id": 54093,
-      "title": "Rich Dad, Poor Dad",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 22547,
-          "name": "Robert T. Kiyosaki"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/54093.webp",
-      "published_year": 2002,
-      "page_count": 209,
-      "english_title": "Rich Dad Poor Dad"
     },
     {
       "id": 14627,
@@ -169,21 +154,6 @@
       "english_title": null
     },
     {
-      "id": 1900,
-      "title": "Harry Potter and the Philosopher's Stone",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 1323,
-          "name": "J. K. Rowling"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/1900.webp",
-      "published_year": 1997,
-      "page_count": 446,
-      "english_title": "Harry Potter and the Sorcerer's Stone"
-    },
-    {
       "id": 51769,
       "title": "Ego is the Enemy",
       "subtitle": null,
@@ -199,17 +169,32 @@
       "english_title": null
     },
     {
+      "id": 54093,
+      "title": "Rich Dad, Poor Dad",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 22547,
+          "name": "Robert T. Kiyosaki"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/54093.webp",
+      "published_year": 2002,
+      "page_count": 209,
+      "english_title": "Rich Dad Poor Dad"
+    },
+    {
       "id": 14620,
       "title": "Silver Eyes",
       "subtitle": null,
       "authors": [
         {
-          "id": 14588,
-          "name": "Scott Cawthon"
-        },
-        {
           "id": 14722,
           "name": "Kira Breed-Wrisley"
+        },
+        {
+          "id": 14588,
+          "name": "Scott Cawthon"
         }
       ],
       "cover_image_url": "/covers/snapshot/14620.webp",
@@ -231,21 +216,6 @@
       "published_year": 2021,
       "page_count": 408,
       "english_title": null
-    },
-    {
-      "id": 30010,
-      "title": "A Game of Thrones",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 7816,
-          "name": "George R. R. Martin"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/30010.webp",
-      "published_year": 1998,
-      "page_count": 835,
-      "english_title": "Game of Thrones"
     },
     {
       "id": 51776,
@@ -293,19 +263,19 @@
       "english_title": "Turtles All the Way down Pb 12-Copy FD W/ Riser"
     },
     {
-      "id": 1925,
-      "title": "It",
+      "id": 1900,
+      "title": "Harry Potter and the Philosopher's Stone",
       "subtitle": null,
       "authors": [
         {
-          "id": 8404,
-          "name": "Stephen King"
+          "id": 1323,
+          "name": "J. K. Rowling"
         }
       ],
-      "cover_image_url": "/covers/snapshot/1925.webp",
-      "published_year": 1986,
-      "page_count": 1138,
-      "english_title": null
+      "cover_image_url": "/covers/snapshot/1900.webp",
+      "published_year": 1997,
+      "page_count": 446,
+      "english_title": "Harry Potter and the Sorcerer's Stone"
     },
     {
       "id": 15920,
@@ -328,12 +298,12 @@
       "subtitle": null,
       "authors": [
         {
-          "id": 15120,
-          "name": "KARINE SUHARD - GUIE"
-        },
-        {
           "id": 14984,
           "name": "Nicola Yoon"
+        },
+        {
+          "id": 15120,
+          "name": "KARINE SUHARD - GUIE"
         }
       ],
       "cover_image_url": "/covers/snapshot/15919.webp",
@@ -355,21 +325,6 @@
       "published_year": 2017,
       "page_count": 358,
       "english_title": null
-    },
-    {
-      "id": 1985,
-      "title": "Nineteen Eighty-Four",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 1369,
-          "name": "George Orwell"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/1985.webp",
-      "published_year": 1949,
-      "page_count": 325,
-      "english_title": "1984"
     },
     {
       "id": 51777,
@@ -402,6 +357,21 @@
       "english_title": "Gideon the Ninth : Act One"
     },
     {
+      "id": 30010,
+      "title": "A Game of Thrones",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 7816,
+          "name": "George R. R. Martin"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/30010.webp",
+      "published_year": 1998,
+      "page_count": 835,
+      "english_title": "Game of Thrones"
+    },
+    {
       "id": 37032,
       "title": "Brutal Prince",
       "subtitle": null,
@@ -415,21 +385,6 @@
       "published_year": 2020,
       "page_count": 304,
       "english_title": null
-    },
-    {
-      "id": 49203,
-      "title": "The Power of Your Subconscious Mind",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 46457,
-          "name": "Joseph Murphy"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/49203.webp",
-      "published_year": 1973,
-      "page_count": 140,
-      "english_title": "Power of Your Subconscious Mind"
     },
     {
       "id": 13797,
@@ -460,6 +415,51 @@
       "published_year": 2021,
       "page_count": 312,
       "english_title": "Locked Door"
+    },
+    {
+      "id": 23292,
+      "title": "The Butterfly Garden",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 22289,
+          "name": "Dot Hutchison"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/23292.webp",
+      "published_year": 2016,
+      "page_count": 276,
+      "english_title": null
+    },
+    {
+      "id": 13816,
+      "title": "The Wild Robot",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 13313,
+          "name": "Peter Brown"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/13816.webp",
+      "published_year": 2016,
+      "page_count": 288,
+      "english_title": "Wild Robot"
+    },
+    {
+      "id": 1925,
+      "title": "It",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 8404,
+          "name": "Stephen King"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/1925.webp",
+      "published_year": 1986,
+      "page_count": 1138,
+      "english_title": null
     }
   ]
 }
