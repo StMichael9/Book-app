@@ -18,13 +18,14 @@ import secrets
 from datetime import date, datetime, timedelta, timezone
 
 from fastapi import HTTPException
-from sqlalchemy import and_, case, func, or_, select, text, update
+from sqlalchemy import and_, case, func, or_, select, text, union, update
 from sqlalchemy.dialects.postgresql import aggregate_order_by, insert
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from database import settings
-from models import (Author, Book, Club, ClubBook, ClubCheckpoint, ClubInvite, ClubMember, ClubPost, ClubReport, ReadingAttempt, User, UserBook, book_authors)
+from models import (Author, Book, Club, ClubBook, ClubCheckpoint, ClubInvite, ClubMeeting, ClubMember, ClubPost, ClubReport, ClubSuggestion,
+                    ReadingAttempt, User, UserBook, book_authors)
 from services import entitlements
 from services.event_counts import record_event
 from services.profile import initials
@@ -165,6 +166,23 @@ def _new_post_groups(db: Session, user_id, club_id: int | None = None) -> list:
     return db.execute(query).all()
 
 
+def _clubs_with_other_activity(db: Session, user_id) -> set[int]:
+    """The reader's clubs where someone else, since the reader last opened the club (or joined it), made a meeting or changed its time,
+    suggested a book, or added a book or closed the vote: ONE statement across all their clubs. (New posts are counted separately,
+    because whether a post is unlocked depends on the reader's progress.)"""
+    me = ClubMember.user_id == user_id
+    since = func.coalesce(ClubMember.last_seen_at, ClubMember.joined_at)
+    base = lambda column: select(column.label("club_id")).select_from(ClubMember)      # noqa: E731
+    meetings = base(ClubMeeting.club_id).join(ClubMeeting, ClubMeeting.club_id == ClubMember.club_id).where(
+        me, or_(and_(ClubMeeting.created_at > since, ClubMeeting.created_by.is_distinct_from(user_id)),
+                and_(ClubMeeting.updated_at > since, ClubMeeting.updated_by.is_distinct_from(user_id))))
+    suggestions = base(ClubSuggestion.club_id).join(ClubSuggestion, ClubSuggestion.club_id == ClubMember.club_id).where(
+        me, ClubSuggestion.created_at > since, ClubSuggestion.suggested_by != user_id)
+    books = base(ClubBook.club_id).join(ClubBook, ClubBook.club_id == ClubMember.club_id).where(
+        me, ClubBook.created_at > since, ClubBook.created_by.is_distinct_from(user_id))
+    return set(db.scalars(union(meetings, suggestions, books)))
+
+
 def _unlocked_counts(groups, progress: dict) -> dict:
     counts: dict[int, int] = {}
     for row in groups:
@@ -220,6 +238,7 @@ def my_clubs(db: Session, user: User) -> list[dict]:
     progress = _progress_by_book(db, user.id, {r.book_id for r in rows} | {g.book_id for g in groups})
     checkpoints = _checkpoints(db, [r.club_book_id for r in rows if r.club_book_id])
     new_posts = _unlocked_counts(groups, progress)
+    other_activity = _clubs_with_other_activity(db, user.id)
     today = _now().date()
     meeting_at = club_meetings.next_meeting_at(db, [r.id for r in rows])
     items = []
@@ -231,7 +250,8 @@ def my_clubs(db: Session, user: User) -> list[dict]:
                                        "page_count": r.page_count} if r.club_book_id else None,
                       "next_checkpoint": {k: next_cp[k] for k in ("unit", "value", "due_on", "label")} if next_cp else None,
                       "my_progress": _my_progress(own) if own is not None else None,
-                      "new_posts": new_posts.get(r.id, 0), "checkpoint_due_soon": _due_soon(next_cp, today), "next_meeting_at": meeting_at.get(r.id)})
+                      "new_posts": new_posts.get(r.id, 0), "has_new": new_posts.get(r.id, 0) > 0 or r.id in other_activity,
+                      "checkpoint_due_soon": _due_soon(next_cp, today), "next_meeting_at": meeting_at.get(r.id)})
     return items
 
 
@@ -530,7 +550,8 @@ def _preview(db: Session, invite: ClubInvite) -> dict:
                          .where(ClubBook.club_id == club.id, ClubBook.status == "current").order_by(ClubBook.id).limit(1)).first()
     return {"name": club.name, "description": club.description, "color": club.color, "member_count": count, "full": _full(db, club, count),
             "member_limit": club.member_limit, "effective_cap": effective_cap(db, club), "owner_name": owner_name or "A reader",
-            "current_book": {"book_id": current[0], "title": current[1], "cover_image_url": current[2], "authors": list(current[3] or [])} if current else None}
+            "current_book": {"book_id": current[0], "title": current[1], "cover_image_url": current[2], "authors": list(current[3] or [])} if current else None,
+            "next_meeting": club_meetings.next_meeting_preview(db, club.id)}
 
 
 def join(db: Session, user: User, token: str) -> dict:
@@ -575,7 +596,8 @@ def add_book(db: Session, club_id: int, user: User, data: dict) -> dict:
     if data["status"] == "current":
         _make_current(db, club_id, None)
         db.flush()
-    row = ClubBook(club_id=club_id, book_id=data["book_id"], status=data["status"], starts_on=data.get("starts_on"), ends_on=data.get("ends_on"))
+    row = ClubBook(club_id=club_id, book_id=data["book_id"], status=data["status"], starts_on=data.get("starts_on"), ends_on=data.get("ends_on"),
+               created_by=user.id)
     db.add(row)
     try:
         db.commit()

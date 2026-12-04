@@ -93,14 +93,25 @@ export function BookCover({ book, priority = false, hero = false, size = "medium
   const settle = node => { arrived(node); setLoadedUrl(src); setFreeUrl(fillsFrame(node) ? null : src); };
   const fail = () => setFailed({ url, step: step === 0 && coverFallback(url, size) ? 1 : 2 });
   // The image cache can take many seconds on a first fetch. If it hasn't answered in 1.5 s, ask Open Library directly (once).
+  // The 1.5 s counts from when the cover is near the screen: a lazy cover further down isn't requested before then, so a timer
+  // from mount would swap it to the slower Open Library copy before it was ever asked for.
+  const box = useRef(null);
   useEffect(() => {
     if (step !== 0 || loaded || !src || !coverFallback(url, size)) return undefined;
-    const timer = setTimeout(() => setFailed({ url, step: 1 }), CACHE_PATIENCE_MS);
-    return () => clearTimeout(timer);
+    let timer = null;
+    const start = () => { if (!timer) timer = setTimeout(() => setFailed({ url, step: 1 }), CACHE_PATIENCE_MS); };
+    const node = box.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      start();
+      return () => clearTimeout(timer);
+    }
+    const watch = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) start(); }, { rootMargin: "200px" });
+    watch.observe(node);
+    return () => { watch.disconnect(); clearTimeout(timer); };
   }, [step, loaded, src, url, size]);
   // The jacket (title and author) shows at once and the artwork fades in over it, so a card is never blank.
   // Once the artwork is in, the soft fill goes. Off-ratio artwork also loses the frame and carries its own shadow, bottom-aligned.
-  return <div className={`bv-cover${src && !loaded ? " bv-cover--loading" : ""}${src && loaded ? " bv-cover--ready" : ""}${src && loaded && freeUrl === src ? " bv-cover--free" : ""}`}>
+  return <div ref={box} className={`bv-cover${src && !loaded ? " bv-cover--loading" : ""}${src && loaded ? " bv-cover--ready" : ""}${src && loaded && freeUrl === src ? " bv-cover--free" : ""}`}>
     {(!src || !loaded) && <Jacket book={book} className="bv-cover-fallback" {...(src ? { "aria-hidden": true } : { role: "img", "aria-label": `Cover unavailable for ${book.title || "this book"}` })} />}
     {src && <img key={src} ref={node => {
       if (!node?.complete || node.naturalWidth === 0) return;
@@ -250,11 +261,18 @@ export function PageFrame({ title }) {
   return <section className="bv-container" aria-busy="true"><PageHeading title={title} /><BookSkeletons count={3} /></section>;
 }
 
+// A plain cloth cover with no words, for a book still on its way. Loading places use it instead of an empty outline, so a
+// cover slot is never blank: first cloth, then the book's own jacket or artwork.
+const BLANK_TONES = ["sage", "ivory", "rust"];
+export function ClothBlank({ index = 0 }) {
+  return <div className={`bv-jacket bv-jacket--${BLANK_TONES[index % BLANK_TONES.length]} bv-jacket--blank`} aria-hidden="true" />;
+}
+
 export function BookSkeletons({ count = 5 }) {
   return <div role="status" aria-label="Loading books" aria-busy="true">
     <span className="bv-sr-only">Loading books…</span>
     <div className="bv-book-grid" aria-hidden="true">{Array.from({ length: count }, (_, index) => <div key={index}>
-      <div className="bv-skeleton bv-skeleton--cover" /><div className="bv-skeleton bv-skeleton--title" />
+      <div className="bv-skeleton bv-skeleton--cover"><ClothBlank index={index} /></div><div className="bv-skeleton bv-skeleton--title" />
       <div className="bv-skeleton bv-skeleton--author" /><div className="bv-skeleton bv-skeleton--action" />
     </div>)}</div>
   </div>;

@@ -123,8 +123,12 @@ def for_you(db: Session, user_id, limit: int = 20) -> ForYouResult:
     has_prefs = exists(select(1).select_from(UserPreference).where(UserPreference.user_id == user_id))
     has_taps = exists(select(1).select_from(UserTaste).where(UserTaste.user_id == user_id))
     has_shelf = exists(select(1).select_from(UserBook).where(UserBook.user_id == user_id, UserBook.book_id.is_not(None)))
+    # The author signal names its candidates as a set (`Book.id IN (...)`), so Postgres starts from the reader's few authors instead
+    # of walking the catalogue by popularity and testing every book: a reader's authors are rare, so that walk read most of the
+    # catalogue (6-9 s in production). Genres are broad, so for them the popularity walk stops early and stays the faster plan.
+    by_author = Book.id.in_(select(book_authors.c.book_id).where(book_authors.c.author_id.in_(liked_authors)))
     parts = [pick("genre", genre_ref, and_(has_prefs, genre_ref.is_not(None)), 0),
-             pick("author", author_ref, and_(or_(has_taps, has_shelf), author_ref.is_not(None)), 1),
+             pick("author", author_ref, and_(or_(has_taps, has_shelf), by_author), 1),
              pick("taste", taste_ref, and_(has_taps, taste_ref.is_not(None)), 2),
              pick("popular", cast(null(), Integer), ~or_(has_prefs, has_taps, has_shelf), 3)]
     pool = union_all(*parts).subquery("pool")
