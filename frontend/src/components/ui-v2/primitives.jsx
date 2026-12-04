@@ -261,11 +261,18 @@ export function PageFrame({ title }) {
   return <section className="bv-container" aria-busy="true"><PageHeading title={title} /><BookSkeletons count={3} /></section>;
 }
 
+// A plain cloth cover with no words, for a book still on its way. Loading places use it instead of an empty outline, so a
+// cover slot is never blank: first cloth, then the book's own jacket or artwork.
+const BLANK_TONES = ["sage", "ivory", "rust"];
+export function ClothBlank({ index = 0 }) {
+  return <div className={`bv-jacket bv-jacket--${BLANK_TONES[index % BLANK_TONES.length]} bv-jacket--blank`} aria-hidden="true" />;
+}
+
 export function BookSkeletons({ count = 5 }) {
   return <div role="status" aria-label="Loading books" aria-busy="true">
     <span className="bv-sr-only">Loading books…</span>
     <div className="bv-book-grid" aria-hidden="true">{Array.from({ length: count }, (_, index) => <div key={index}>
-      <div className="bv-skeleton bv-skeleton--cover" /><div className="bv-skeleton bv-skeleton--title" />
+      <div className="bv-skeleton bv-skeleton--cover"><ClothBlank index={index} /></div><div className="bv-skeleton bv-skeleton--title" />
       <div className="bv-skeleton bv-skeleton--author" /><div className="bv-skeleton bv-skeleton--action" />
     </div>)}</div>
   </div>;

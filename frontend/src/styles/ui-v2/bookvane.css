@@ -214,9 +214,7 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 .bv-root .bv-cover { container-type: inline-size; position: relative; }
 .bv-root .bv-cover img { position: relative; transition: opacity 150ms ease-out; }
 .bv-root .bv-cover--loading img { opacity: 0; position: absolute; inset: 0; }
-/* The jacket under loading artwork waits a beat, so a cover that arrives quickly never flashes its title text. */
-.bv-root .bv-cover--loading .bv-jacket { animation: bv-jacket-in 160ms ease-out 180ms both; }
-@keyframes bv-jacket-in { from { opacity: 0; } to { opacity: 1; } }
+/* The cloth jacket shows from the first frame while artwork loads, and the artwork fades in over it: a cover is never blank. */
 .bv-root .bv-cover--loading img[data-arrived] { opacity: 1; }
 .bv-root .bv-cover--loading:has(img[data-arrived]) .bv-jacket { opacity: 0; animation: none; }
 .bv-root .bv-jacket { position: relative; height: 100%; display: flex; flex-direction: column; gap: 6cqi; padding: 12cqi 10cqi 10cqi 16cqi; overflow: hidden; background: var(--bv-jacket-bg); color: var(--bv-jacket-ink); box-shadow: inset 5cqi 0 0 color-mix(in srgb, var(--bv-jacket-ink) 14%, transparent); }
@@ -352,9 +350,10 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 .bv-root .bv-empty { text-align: center; max-width: 480px; margin: 30px auto; padding: 40px 12px; min-height: 320px; }
 .bv-root .bv-empty-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .bv-root .bv-empty .bv-muted { line-height: 1.55; }
-/* Text-line skeletons are a quiet line-coloured bar; a cover-shaped one is an outline only. */
+/* Text-line skeletons are a quiet line-coloured bar; a cover-shaped one holds a plain cloth jacket (its frame stays transparent). */
 .bv-root .bv-skeleton { background: var(--bv-line); border-radius: 4px; }
-.bv-root .bv-skeleton--cover { aspect-ratio: 2/3; background: transparent; box-shadow: inset 0 0 0 1px var(--bv-line); }
+.bv-root .bv-skeleton--cover { aspect-ratio: 2/3; background: transparent; box-shadow: inset 0 0 0 1px var(--bv-line); overflow: hidden; container-type: inline-size; position: relative; }
+.bv-root .bv-jacket--blank { height: 100%; }
 .bv-root .bv-skeleton--title { width: 80%; height: 20px; margin-top: 14px; }
 .bv-root .bv-skeleton--line { width: 100%; height: 16px; margin-top: 12px; }
 .bv-root .bv-skeleton--short { width: 60%; }
