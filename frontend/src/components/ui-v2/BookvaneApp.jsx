@@ -39,6 +39,7 @@ import { NAV_CLUBS } from "./findabilityCopy.js";
 import { useMenuFit } from "./useMenuFit.js";
 import "../../styles/ui-v2/bookvane.css";
 import "../../styles/ui-v2/refinement.css";
+import { usePagePreload } from "./pagePreload.js";
 import "../../styles/ui-v2/search-suggest.css";
 import "../../styles/ui-v2/landing.css";
 import "../../styles/ui-v2/profile.css";
@@ -294,12 +295,15 @@ function RouteEffects() {
 
 function Shell() {
   // The library's refresh counter is on the root so tests can see a quiet refetch happen; it has no visual effect.
-  const { revision: libraryRevision } = useUserBooks();
+  const { revision: libraryRevision, readingActions } = useUserBooks();
   const serviceDown = useServiceDown();
   const reader = useReader();
   const location = useLocation();
   const auth = useAuth();
   useRefCapture();
+  // Home, My Books and Discover are asked for ahead (when idle), so switching tabs paints at once. Signed-in readers only.
+  usePagePreload({ enabled: auth.isAuthenticated && !auth.isLoading && readingActions, generation: auth.sessionGeneration, revision: libraryRevision,
+    preferencesVersion: reader.preferencesVersion, pathname: location.pathname });
   useEffect(() => {
     const idle = window.requestIdleCallback || (callback => setTimeout(callback, 1500));
     const cancel = window.cancelIdleCallback || clearTimeout;
