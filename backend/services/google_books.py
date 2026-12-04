@@ -129,9 +129,10 @@ def isbn_for(title: str, author: str) -> str | None:
 
 
 def _google_link(value) -> str | None:
+    """A Google Books page link: http or https on a google.<tld> host, always returned as https. Anything else is refused."""
     parts = urlsplit(value) if isinstance(value, str) else None
-    if parts and parts.scheme == "https" and parts.hostname and re.search(r"(^|\.)google\.[a-z.]+$", parts.hostname):
-        return value
+    if parts and parts.scheme in ("http", "https") and parts.hostname and re.search(r"(^|\.)google\.[a-z.]+$", parts.hostname):
+        return "https" + value[len(parts.scheme):]
     return None
 
 

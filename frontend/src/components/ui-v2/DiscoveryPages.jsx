@@ -165,7 +165,7 @@ export function BrowsePage() {
     <GenrePicker compact scrollRow includeAny anyLabel="All genres" label="Browse genres" className="bv-chip-row" value={tags.length === 1 ? tags[0] : ""} onChange={key => update(next => { next.delete("tag"); if (key) next.append("tag", key); })} />
     {!auth.isAuthenticated && !auth.isLoading && <p className="bv-find-switch"><TextLink to="/switch">{SWITCH_DISCOVER}</TextLink></p>}
     {(book || author || query || tags.length || exclude || shelf) ? <div className="bv-applied-filters" aria-label="Applied filters">
-      {query && <span>Search: {query}</span>}{book && <span>Title: {book}</span>}{author && <span>Author: {author}</span>}{tags.map((slug) => labelFor(slug) && <span key={slug}>{labelFor(slug)}</span>)}
+      {query && <span>Search: {query}</span>}{book && <span>Title: {book}</span>}{author && <span>Author: {author}</span>}{/* One genre is already the selected chip above, so it isn't repeated as a pill. */}{tags.length !== 1 && tags.map((slug) => labelFor(slug) && <span key={slug}>{labelFor(slug)}</span>)}
       {tags.length > 1 && <span>Match all genres</span>}{exclude && <span>Books you own hidden</span>}{shelf && <span>{shelf === "owned" ? "Owned" : "Want to read"} only</span>}
       <Button variant="quiet" onClick={() => { setDraft(""); setParams({}); }}>Clear search & filters</Button>
     </div> : null}

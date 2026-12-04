@@ -14,7 +14,7 @@ function Shot({ name, alt, eager = false }) {
   const [width, height] = SIZES[name], base = `/landing/${name}-${theme}`;
   return <picture className="bv-landing-shot">
     <source type="image/webp" srcSet={`${base}@1x.webp 1x, ${base}@2x.webp 2x`} />
-    <img src={`${base}@2x.png`} width={width} height={height} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" {...(eager ? { fetchpriority: "high" } : {})} />
+    <img src={`${base}@2x.png`} width={width} height={height} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" {...(eager ? { fetchPriority: "high" } : {})} />
   </picture>;
 }
 

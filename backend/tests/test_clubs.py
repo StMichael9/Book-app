@@ -1103,6 +1103,35 @@ def test_club_plus_still_lifts_the_plan_cap_and_a_smaller_owner_limit_still_appl
     assert world.join(latecomer, token).json()["detail"]["code"] == "club_full"
 
 
+# --- past books: a moved club can add what it has already read ---------------------------------------------------------------------
+
+def test_a_moderator_can_add_a_book_the_club_already_read_with_or_without_a_finished_month(world):
+    owner, member = world.person("Owner"), world.person("Member")
+    club_id = world.club(owner)
+    world.add_member(club_id, member)
+    current = world.current_book(owner, club_id, world.book("Now Reading"))
+    world.as_(owner)
+    dated = world.client.post(f"/clubs/{club_id}/books", json={"book_id": world.book("Read Last Spring").id, "status": "past", "ends_on": "2026-04-01"})
+    undated = world.client.post(f"/clubs/{club_id}/books", json={"book_id": world.book("Read Long Ago").id, "status": "past"})
+    assert dated.status_code == 201 and dated.json()["status"] == "past" and dated.json()["ends_on"] == "2026-04-01"
+    assert undated.status_code == 201 and undated.json()["status"] == "past" and undated.json()["ends_on"] is None
+    shown = {b["id"]: b for b in world.client.get(f"/clubs/{club_id}").json()["books"]}
+    assert shown[current]["status"] == "current"                                       # the book being read now is untouched
+    assert shown[dated.json()["id"]]["status"] == "past" and shown[undated.json()["id"]]["status"] == "past"
+
+
+def test_only_moderators_can_add_past_books_and_the_dates_are_checked(world):
+    owner, member = world.person("Owner"), world.person("Member")
+    club_id = world.club(owner)
+    world.add_member(club_id, member)
+    world.as_(member)
+    assert world.client.post(f"/clubs/{club_id}/books", json={"book_id": world.book("X").id, "status": "past"}).status_code == 403
+    world.as_(owner)
+    bad = world.client.post(f"/clubs/{club_id}/books", json={"book_id": world.book("Y").id, "status": "past",
+                                                              "starts_on": "2026-05-01", "ends_on": "2026-04-01"})
+    assert bad.status_code == 422
+
+
 # --- has_new: something made by someone else since the reader last opened the club (or joined it) ---------------------------------
 
 def seen_long_ago(world, club_id, user):
