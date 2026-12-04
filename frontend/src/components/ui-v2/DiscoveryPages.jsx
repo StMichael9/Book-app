@@ -25,7 +25,7 @@ import { useGenres } from "./useGenres.js";
 import { useBookSeo } from "./bookSeo.js";
 import { browseKey, browseRequestParams, browseScope, readBrowseQuery } from "./browseQuery.js";
 import PinToUpNext from "../reading/home/PinToUpNext.jsx";
-import { ActionLink, BookCard, BookCover, BookSkeletons, Button, EmptyState, EnglishTitle, NativeDialog, PageHeading, ShelfActions, ShelfNote, TextLink } from "./primitives.jsx";
+import { ActionLink, BookCard, BookCover, BookSkeletons, Button, ClothBlank, EmptyState, EnglishTitle, NativeDialog, PageHeading, ShelfActions, ShelfNote, TextLink } from "./primitives.jsx";
 import { useParams } from "react-router-dom";
 
 function GuestNoResults({ search }) {
@@ -241,7 +241,7 @@ export function BookPage() {
       event.preventDefault(); navigate(-1);
     }}><ArrowLeft aria-hidden="true" />Back</TextLink></div>
     {!book && request.loading ? <div key="loading" className="bv-detail" ref={trackLoading}>
-      <div className="bv-detail-art"><div className="bv-skeleton bv-skeleton--cover bv-detail-cover-placeholder" /></div>
+      <div className="bv-detail-art"><div className="bv-skeleton bv-skeleton--cover bv-detail-cover-placeholder"><ClothBlank /></div></div>
       <div className="bv-detail-body">
         <div className="bv-book-head"><PageHeading title="Loading your book…" /><div className="bv-skeleton bv-skeleton--title" /></div>
         <div className="bv-book-about"><section className="bv-description" aria-busy="true"><h2>About this book</h2><div className="bv-description-pending" aria-hidden="true"><div className="bv-skeleton bv-skeleton--line" /><div className="bv-skeleton bv-skeleton--line" /><div className="bv-skeleton bv-skeleton--line bv-skeleton--short" /></div></section></div>
