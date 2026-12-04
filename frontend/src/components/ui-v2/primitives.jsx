@@ -93,14 +93,25 @@ export function BookCover({ book, priority = false, hero = false, size = "medium
   const settle = node => { arrived(node); setLoadedUrl(src); setFreeUrl(fillsFrame(node) ? null : src); };
   const fail = () => setFailed({ url, step: step === 0 && coverFallback(url, size) ? 1 : 2 });
   // The image cache can take many seconds on a first fetch. If it hasn't answered in 1.5 s, ask Open Library directly (once).
+  // The 1.5 s counts from when the cover is near the screen: a lazy cover further down isn't requested before then, so a timer
+  // from mount would swap it to the slower Open Library copy before it was ever asked for.
+  const box = useRef(null);
   useEffect(() => {
     if (step !== 0 || loaded || !src || !coverFallback(url, size)) return undefined;
-    const timer = setTimeout(() => setFailed({ url, step: 1 }), CACHE_PATIENCE_MS);
-    return () => clearTimeout(timer);
+    let timer = null;
+    const start = () => { if (!timer) timer = setTimeout(() => setFailed({ url, step: 1 }), CACHE_PATIENCE_MS); };
+    const node = box.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      start();
+      return () => clearTimeout(timer);
+    }
+    const watch = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) start(); }, { rootMargin: "200px" });
+    watch.observe(node);
+    return () => { watch.disconnect(); clearTimeout(timer); };
   }, [step, loaded, src, url, size]);
   // The jacket (title and author) shows at once and the artwork fades in over it, so a card is never blank.
   // Once the artwork is in, the soft fill goes. Off-ratio artwork also loses the frame and carries its own shadow, bottom-aligned.
-  return <div className={`bv-cover${src && !loaded ? " bv-cover--loading" : ""}${src && loaded ? " bv-cover--ready" : ""}${src && loaded && freeUrl === src ? " bv-cover--free" : ""}`}>
+  return <div ref={box} className={`bv-cover${src && !loaded ? " bv-cover--loading" : ""}${src && loaded ? " bv-cover--ready" : ""}${src && loaded && freeUrl === src ? " bv-cover--free" : ""}`}>
     {(!src || !loaded) && <Jacket book={book} className="bv-cover-fallback" {...(src ? { "aria-hidden": true } : { role: "img", "aria-label": `Cover unavailable for ${book.title || "this book"}` })} />}
     {src && <img key={src} ref={node => {
       if (!node?.complete || node.naturalWidth === 0) return;
