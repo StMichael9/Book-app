@@ -1,0 +1,10 @@
+name = "bookvane-covers"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[r2_buckets]]
+binding = "COVERS"
+bucket_name = "bookvane-covers"
+
+# FILL_SECRET is set with `wrangler secret put FILL_SECRET`, never written here.
