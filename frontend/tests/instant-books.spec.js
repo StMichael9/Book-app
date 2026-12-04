@@ -174,3 +174,12 @@ test("blocked storage never breaks the page", async ({ page, app }) => {
   await expect(cardTitle(page, "Live One 1")).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("one genre shows once as the selected chip and once as the heading, with no repeated pill, and Clear stays", async ({ page, app: _app }) => {
+  await page.goto("/browse?tag=fantasy");
+  await expect(page.getByRole("radio", { name: "Fantasy" })).toBeChecked();
+  await expect(page.getByRole("heading", { level: 2, name: "Fantasy", exact: true })).toBeVisible();
+  const applied = page.getByLabel("Applied filters");
+  await expect(applied.getByText("Fantasy", { exact: true })).toHaveCount(0);
+  await expect(applied.getByRole("button", { name: "Clear search & filters" })).toBeVisible();
+});

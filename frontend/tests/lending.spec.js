@@ -33,6 +33,7 @@ async function mock(page, { signedIn = true, shelf = { 5: { entry_id: 50, is_own
     }
     if (path === "/me/loans" && method === "POST") {
       const body = JSON.parse(request.postData());
+      if (state.dueBeforeStart) return reply({ detail: { code: "due_before_start" } }, 422);
       const entry_id = body.entry_id ?? 70;
       if (body.book_id) state.shelf[body.book_id] = { entry_id, is_owned: false };
       const loan = { id: `loan-${state.loans.length + 1}`, direction: body.direction, person_name: body.person_name, started_on: "2026-11-21", due_on: body.due_on ?? null, overdue: false, said_back: false, has_link: false, entry_id, ended_on: null, title: `Lending fixture ${body.book_id ?? 5}`, book_id: body.book_id ?? 5, cover_image_url: null, authors: ["Fixture Author"] };
@@ -312,4 +313,32 @@ test("the borrower's page says A reader when the lender has no first name", asyn
   await expect(page.getByText("A reader lent you this on 3 Dec.")).toBeVisible();
   await page.getByRole("button", { name: "I’ve given it back" }).click();
   await expect(page.getByText("Thanks! A reader will see that it’s back.")).toBeVisible();
+});
+
+test("an empty name shows a field error, takes focus and sends nothing", async ({ page }) => {
+  const state = await mock(page);
+  await page.goto("/book/5");
+  await block(page).getByRole("button", { name: "Lend this book" }).click();
+  const sheet = page.getByRole("dialog", { name: "Lend this book" });
+  await sheet.getByRole("button", { name: "Lend", exact: true }).click();
+  await expect(sheet.getByText("Add a name.", { exact: true })).toBeVisible();
+  await expect(sheet.getByLabel("Who’s borrowing it?")).toBeFocused();
+  await expect(sheet.getByLabel("Who’s borrowing it?")).toHaveAttribute("aria-invalid", "true");
+  expect(state.requests.filter(request => request.method === "POST" && request.path === "/me/loans")).toHaveLength(0);
+  await sheet.getByLabel("Who’s borrowing it?").fill("Sam");
+  await expect(sheet.getByText("Add a name.", { exact: true })).toHaveCount(0);
+});
+
+test("a due date the API refuses as before the start says so on the date field", async ({ page }) => {
+  const state = await mock(page);
+  state.dueBeforeStart = true;
+  await page.goto("/book/5");
+  await block(page).getByRole("button", { name: "Lend this book" }).click();
+  const sheet = page.getByRole("dialog", { name: "Lend this book" });
+  await sheet.getByLabel("Who’s borrowing it?").fill("Sam");
+  await sheet.getByLabel("Due back (optional)").fill("2020-01-01");
+  await sheet.getByRole("button", { name: "Lend", exact: true }).click();
+  await expect(sheet.getByText("Pick a date after today.", { exact: true })).toBeVisible();
+  await expect(sheet.getByLabel("Due back (optional)")).toBeFocused();
+  await expect(sheet.getByText("Please try again.")).toHaveCount(0);
 });
