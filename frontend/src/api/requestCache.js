@@ -9,9 +9,10 @@ const inFlight = new Map();
 let epoch = 0; // bumped by every clear, so an answer to a pre-clear request is never stored
 let privateEpoch = 0; // bumped by every write of the reader's own data, so a private answer asked for before it is never stored
 
-// Catalogue answers are the same for every reader and no write of a reader's own changes them; every other key holds the
-// reader's own data (shelf, home, clubs, profile) and is dropped when one of their writes succeeds.
-const PUBLIC_PREFIXES = ["book:", "author:", "author-books:", "genres:", "club-invite:", "browse:public:"];
+// Answers that carry nothing of the reader's own: the genre list, an invite preview and a guest's Discover. Every other key may hold
+// the reader's data (shelf, home, clubs, profile, or a book or author answer marked with their shelf state when signed in) and is
+// dropped when one of their writes succeeds.
+const PUBLIC_PREFIXES = ["genres:", "club-invite:", "browse:public:"];
 const isPublic = key => PUBLIC_PREFIXES.some(prefix => String(key).startsWith(prefix));
 
 export const requestCacheEpoch = () => epoch;
@@ -37,7 +38,7 @@ export function clearRequestCache() {
 }
 
 // A write of the reader's own data succeeded: every private answer, kept or still on its way, is forgotten, so going back to a
-// page never paints the shelf (or anything else of theirs) as it was before the change. Catalogue answers stay.
+// page never paints the shelf (or anything else of theirs) as it was before the change. Only the answers listed above stay.
 export function dropPrivateRequests() {
   privateEpoch += 1;
   for (const key of [...entries.keys()]) if (!isPublic(key)) entries.delete(key);
