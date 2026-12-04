@@ -1,0 +1,49 @@
+name: Covers fill (R2)
+
+# Copies listed books' covers into the bookvane-covers R2 bucket through the covers Worker (see covers-worker/). Covers already
+# stored are skipped, so run it after each catalogue import. Reads only cover URLs; prints counts only.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Only the first N books by popularity (blank = all)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bookvane-covers-fill
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    environment: catalogue-production
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      CATALOGUE_DATABASE_URL: ${{ secrets.CATALOGUE_DATABASE_URL }}
+      COVERS_FILL_SECRET: ${{ secrets.COVERS_FILL_SECRET }}
+      COVERS_WORKER_URL: ${{ vars.COVERS_WORKER_URL }}
+      LIMIT: ${{ inputs.limit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Fill covers
+        run: |
+          args=()
+          if [[ -n "$LIMIT" ]]; then
+            [[ "$LIMIT" =~ ^[0-9]{1,6}$ ]] || exit 1
+            args+=(--limit "$LIMIT")
+          fi
+          python -m data.fill_covers "${args[@]}"
