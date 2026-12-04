@@ -73,7 +73,7 @@ for (const name of ["light", "dark"]) {
     expect(await greyBehindCovers(page)).toEqual([]);
   });
 
-  test(`while covers load, Browse and the book page show outlines only: no fill, no panel; ${name}`, async ({ page, app }) => {
+  test(`while covers load, Browse and the book page show the cloth jacket at once, never an empty frame or a panel; ${name}`, async ({ page, app }) => {
     await theme(page, name);
     await page.setViewportSize({ width: 1440, height: 900 });
     const slow = await withCovers(page, [[300, 450], [450, 450]], 4000);
@@ -82,14 +82,14 @@ for (const name of ["light", "dark"]) {
     await page.goto("/browse");
     await expect(page.locator(".bv-cover--loading")).toHaveCount(2);
     expect(await greyBehindCovers(page)).toEqual([]);
-    const outline = await page.locator(".bv-cover--loading").first().evaluate(node => getComputedStyle(node).boxShadow);
-    expect(outline).toMatch(/inset/);
+    const jacket = await page.locator(".bv-cover--loading .bv-jacket").first().evaluate(node => [getComputedStyle(node).opacity, getComputedStyle(node).backgroundColor]);
+    expect(jacket[0]).toBe("1"); expect(jacket[1]).not.toBe("rgba(0, 0, 0, 0)");
     await page.goto("/book/1");
     await expect(page.locator(".bv-detail-art .bv-cover--loading")).toHaveCount(1);
     expect(await greyBehindCovers(page)).toEqual([]);
   });
 
-  test(`skeletons: cover-shaped ones are outline only and text bars use the line colour; ${name}`, async ({ page, app }) => {
+  test(`skeletons: cover-shaped ones hold a plain cloth jacket in a clear frame, and text bars use the line colour; ${name}`, async ({ page, app }) => {
     await theme(page, name);
     await page.route(/\/test-api\/books\/1(\?.*)?$/, () => new Promise(() => {}));   // the book never answers, so its page stays on its skeletons
     void app;
@@ -97,6 +97,9 @@ for (const name of ["light", "dark"]) {
     await expect(page.locator(".bv-skeleton--cover").first()).toBeVisible();
     const cover = await page.locator(".bv-skeleton--cover").first().evaluate(node => { const s = getComputedStyle(node); return [s.backgroundColor, s.boxShadow]; });
     expect(cover[0]).toBe("rgba(0, 0, 0, 0)"); expect(cover[1]).toMatch(/inset/);
+    const cloth = await page.locator(".bv-skeleton--cover .bv-jacket--blank").first().evaluate(node => [getComputedStyle(node).opacity, getComputedStyle(node).backgroundColor, node.textContent]);
+    expect(cloth[0]).toBe("1"); expect(cloth[1]).not.toBe("rgba(0, 0, 0, 0)"); expect(cloth[2]).toBe("");
+    expect(await greyBehindCovers(page)).toEqual([]);
     const bar = await page.locator(".bv-skeleton--title").first().evaluate(node => getComputedStyle(node).backgroundColor);
     const line = await page.evaluate(() => { const probe = document.createElement("span"); probe.style.color = "var(--bv-line)"; document.querySelector(".bv-root").append(probe); const color = getComputedStyle(probe).color; probe.remove(); return color; });
     expect(bar).toBe(line);
