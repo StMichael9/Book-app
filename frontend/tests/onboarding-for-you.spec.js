@@ -45,7 +45,7 @@ const test = base.extend({
       }
       if (path === "/me/taste") return reply(200, { saved: body.book_ids.length, total: body.book_ids.length });
       if (path === "/me/for-you") return state.forYouFails ? reply(500, { detail: "down" }) : reply(200, state.forYou);
-      if (path === "/me/profile") return reply(200, { display_name: null, bio: null, initials: "R", handle: null, profile_public: false, show_prompt: false, reading_since: 2026 });
+      if (path === "/me/profile") return reply(200, { display_name: null, bio: null, initials: "R", handle: null, profile_public: false, show_prompt: Boolean(state.showPrompt), reading_since: 2026 });
       if (path === "/me/stats" || path === "/me/up-next") return reply(404, { detail: "Not found" });
       if (path === "/me/loans") return reply(200, { items: [] });
       if (path === "/me/clubs") return reply(200, { items: [] });
@@ -254,4 +254,28 @@ test("a tap on a book no longer in the grid is not sent", async ({ page, app }) 
   await page.getByRole("button", { name: "Show my books", exact: true }).click();
   await expect(page).toHaveURL(/\/home$/);
   expect(tasteCalls(app).map(call => call.body)).toEqual([{ book_ids: [7] }]);
+});
+
+test("the privacy sheet stays closed on /welcome and appears on the next Home visit", async ({ page, app }) => {
+  app.showPrompt = true;
+  await page.goto("/welcome");
+  await expect(page.getByRole("heading", { name: "What do you like to read?" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Let friends find you?" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Skip for now" }).click();
+  await expect(page).toHaveURL(/\/home$/);
+  await expect(page.getByRole("dialog", { name: "Let friends find you?" })).toBeVisible();
+});
+
+test("at 195px wide (200% zoom on a phone) the tab bar fits, with all five items and 44px-tall targets, and the page does not scroll sideways", async ({ page, app }) => {
+  app.preferences = [{ id: 1, tag_id: genreId("fantasy"), source_text: "", tag: { id: genreId("fantasy"), name: "fantasy", type: "genre" } }];
+  await page.setViewportSize({ width: 195, height: 700 });
+  await page.goto("/home");
+  const links = page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link");
+  await expect(links).toHaveCount(5);
+  const boxes = await links.evaluateAll(nodes => nodes.map(node => { const box = node.getBoundingClientRect(); return { left: box.left, right: box.right, height: box.height }; }));
+  for (const box of boxes) { expect(box.left).toBeGreaterThanOrEqual(0); expect(box.right).toBeLessThanOrEqual(195); expect(box.height).toBeGreaterThanOrEqual(44); }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.goto("/book/1");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
