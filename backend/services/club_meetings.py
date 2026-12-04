@@ -8,7 +8,7 @@
 """
 from __future__ import annotations
 
-from datetime import timedelta, timezone
+from datetime import datetime, timedelta, timezone
 
 from fastapi import HTTPException
 from sqlalchemy import case, delete, exists, func, select, text
@@ -58,6 +58,16 @@ def next_meeting_at(db: Session, club_ids: list) -> dict:
         return {}
     return dict(db.execute(select(ClubMeeting.club_id, func.min(ClubMeeting.starts_at))
                            .where(ClubMeeting.club_id.in_(club_ids), ClubMeeting.starts_at >= _cutoff()).group_by(ClubMeeting.club_id)).all())
+
+
+def next_meeting_preview(db: Session, club_id: int) -> dict | None:
+    """The next upcoming meeting as a stranger may see it: when, and only what kind of place it is. Never the address or the link."""
+    row = db.execute(select(ClubMeeting.starts_at, ClubMeeting.place, ClubMeeting.link).where(ClubMeeting.club_id == club_id, ClubMeeting.starts_at >= _cutoff())
+                     .order_by(ClubMeeting.starts_at, ClubMeeting.id).limit(1)).first()
+    if row is None:
+        return None
+    kind = "both" if row.place and row.link else "in_person" if row.place else "online" if row.link else "unspecified"
+    return {"starts_at": row.starts_at, "location_kind": kind}
 
 
 def member_rsvps(db: Session, club_id: int) -> dict:
@@ -116,6 +126,7 @@ def update_meeting(db: Session, club_id: int, user: User, meeting_id: int, chang
             setattr(row, key, changes[key] or None)
     if "questions" in changes:
         row.questions = changes["questions"] or []
+    row.updated_at, row.updated_by = datetime.now(timezone.utc), user.id      # the "something new" dot, for everyone but the editor
     db.commit()
     return _view(db.execute(_query(user.id).where(ClubMeeting.id == meeting_id)).first())
 
@@ -269,7 +280,7 @@ def close_vote(db: Session, club_id: int, user: User) -> dict:
         raise fail(409, "club_shelf_full")
     suggestion, title, count = top
     has_current = db.scalar(select(ClubBook.id).where(ClubBook.club_id == club_id, ClubBook.status == "current").limit(1)) is not None
-    shelf = ClubBook(club_id=club_id, book_id=suggestion.book_id, status="upcoming" if has_current else "current")
+    shelf = ClubBook(club_id=club_id, book_id=suggestion.book_id, status="upcoming" if has_current else "current", created_by=user.id)
     db.add(shelf)
     db.execute(delete(ClubVote).where(ClubVote.suggestion_id.in_(select(ClubSuggestion.id).where(ClubSuggestion.club_id == club_id))))
     db.execute(delete(ClubSuggestion).where(ClubSuggestion.id == suggestion.id))

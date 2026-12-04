@@ -177,7 +177,7 @@ def test_an_invite_link_is_a_32_byte_token_with_the_club_ref_and_previews_withou
     world.client.app.dependency_overrides.pop(get_current_user, None)
     preview = world.client.get(f"/club-invites/{token}")
     assert preview.status_code == 200 and preview.json() == {"name": "Secret Society", "description": None, "color": None, "member_count": 1, "full": False,
-                                                                  "member_limit": 25, "effective_cap": 25, "owner_name": "A reader", "current_book": None}
+                                                                  "member_limit": 25, "effective_cap": 25, "owner_name": "A reader", "current_book": None, "next_meeting": None}
     assert preview.headers["cache-control"] == "private, no-store" and "noindex" in preview.headers["x-robots-tag"]
     for bad in ("nope", "a" * 43, token + "x", "..", "a" * 200):
         assert world.client.get(f"/club-invites/{bad}").status_code == 404, bad
@@ -866,7 +866,7 @@ def test_my_clubs_uses_the_same_number_of_statements_for_one_club_and_for_ten(wo
     assert len(items) == 10 and many == one
     assert all(i["new_posts"] == 1 and i["checkpoint_due_soon"] and i["next_checkpoint"]["value"] == 100 and i["my_progress"]["value"] == 30 for i in items)
     assert all(i["current_book"]["title"] for i in items)
-    assert one <= 6                                                                                      # clubs, new posts, progress and checkpoints, plus the sign-in lookup
+    assert one <= 7                                                                                      # clubs, new posts, other activity, progress and checkpoints, plus the sign-in lookup
 
 
 # C. what is new, worked out when the page is read
@@ -1101,3 +1101,111 @@ def test_club_plus_still_lifts_the_plan_cap_and_a_smaller_owner_limit_still_appl
     world.add_member(club_id, world.person())
     assert world.client.get(f"/clubs/{club_id}").json()["effective_cap"] == 2
     assert world.join(latecomer, token).json()["detail"]["code"] == "club_full"
+
+
+# --- has_new: something made by someone else since the reader last opened the club (or joined it) ---------------------------------
+
+def seen_long_ago(world, club_id, user):
+    world.db.execute(text("UPDATE club_members SET last_seen_at = :t WHERE club_id = :c AND user_id = :u"),
+                     {"t": NOW - timedelta(days=3), "c": club_id, "u": user.id})
+    world.db.commit()
+
+
+def flag(world, reader, club_id):
+    world.as_(reader)
+    return {i["id"]: i for i in world.client.get("/me/clubs").json()["items"]}[club_id]["has_new"]
+
+
+def meeting_row(world, club_id, by, **over):
+    row = world.models.ClubMeeting(club_id=club_id, starts_at=NOW + timedelta(days=5), created_by=by.id, **over)
+    world.db.add(row)
+    world.db.commit()
+    return row
+
+
+def test_a_quiet_club_has_nothing_new(world):
+    owner, reader = world.person("Owner"), world.person("Reader")
+    club_id = world.club(owner)
+    world.add_member(club_id, reader)
+    assert flag(world, reader, club_id) is False
+
+
+def test_a_meeting_by_someone_else_is_new_until_the_club_is_opened_and_the_readers_own_is_not(world):
+    owner, reader = world.person("Owner"), world.person("Reader")
+    club_id = world.club(owner)
+    world.add_member(club_id, reader)
+    seen_long_ago(world, club_id, reader)
+    meeting = meeting_row(world, club_id, owner)
+    assert flag(world, reader, club_id) is True
+    assert flag(world, owner, club_id) is False                                   # the owner made it: not new to them
+    world.as_(reader)
+    assert world.client.get(f"/clubs/{club_id}").status_code == 200               # opening the club marks it seen
+    assert flag(world, reader, club_id) is False
+    world.db.delete(meeting)
+    world.db.commit()
+
+
+def test_a_changed_meeting_time_is_new_for_everyone_but_the_editor(world):
+    owner, reader = world.person("Owner"), world.person("Reader")
+    club_id = world.club(owner)
+    world.add_member(club_id, reader)
+    meeting = meeting_row(world, club_id, owner)
+    world.db.execute(text("UPDATE club_meetings SET created_at = :t WHERE id = :i"), {"t": NOW - timedelta(days=10), "i": meeting.id})
+    seen_long_ago(world, club_id, reader)
+    seen_long_ago(world, club_id, owner)
+    assert flag(world, reader, club_id) is False                                  # the meeting is older than both visits
+    world.as_(owner)
+    r = world.client.patch(f"/clubs/{club_id}/meetings/{meeting.id}", json={"starts_at": (NOW + timedelta(days=9)).isoformat()})
+    assert r.status_code == 200, r.text
+    assert flag(world, reader, club_id) is True and flag(world, owner, club_id) is False
+
+
+def test_a_suggestion_by_someone_else_is_new_and_the_readers_own_is_not(world):
+    owner, reader = world.person("Owner"), world.person("Reader")
+    club_id = world.club(owner)
+    world.add_member(club_id, reader)
+    seen_long_ago(world, club_id, reader)
+    seen_long_ago(world, club_id, owner)
+    world.db.add(world.models.ClubSuggestion(club_id=club_id, book_id=world.book("Suggested").id, suggested_by=owner.id))
+    world.db.commit()
+    assert flag(world, reader, club_id) is True and flag(world, owner, club_id) is False
+
+
+def test_a_book_added_or_a_vote_closed_by_someone_else_is_new_and_by_the_reader_is_not(world):
+    owner, reader = world.person("Owner"), world.person("Reader")
+    club_id = world.club(owner)
+    world.add_member(club_id, reader)
+    seen_long_ago(world, club_id, reader)
+    seen_long_ago(world, club_id, owner)
+    world.db.add(world.models.ClubBook(club_id=club_id, book_id=world.book("Closed").id, status="upcoming", created_by=owner.id))
+    world.db.commit()
+    assert flag(world, reader, club_id) is True and flag(world, owner, club_id) is False
+
+
+def test_a_new_unlocked_post_is_new(world):
+    owner, reader = world.person("Owner"), world.person("Reader")
+    club_id = world.club(owner)
+    world.add_member(club_id, reader)
+    book = world.book("Posted")
+    club_book = world.current_book(owner, club_id, book)
+    world.read(reader, book, pages=30)
+    seen_long_ago(world, club_id, reader)
+    post(world, owner, club_id, club_book, "hello")
+    assert flag(world, reader, club_id) is True
+
+
+def test_has_new_adds_no_statement_per_club(world, app_modules):
+    reader, owner = world.person("Reader"), world.person("Owner")
+    ids = []
+    for n in range(8):
+        club_id = world.club(owner, f"Dot {n}")
+        world.add_member(club_id, reader)
+        seen_long_ago(world, club_id, reader)
+        meeting_row(world, club_id, owner)
+        ids.append(club_id)
+    many, response = counting(world, app_modules, reader, "/me/clubs")
+    assert all(i["has_new"] for i in response.json()["items"] if i["id"] in ids)
+    single = world.club(owner, "Single")
+    world.add_member(single, reader)
+    one, _ = counting(world, app_modules, world.person("Lonely"), "/me/clubs")
+    assert many <= 8
