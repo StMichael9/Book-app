@@ -93,9 +93,6 @@ const withHint = page => page.addInitScript(() => { try { if (!sessionStorage.ge
 const mine = state => state.log.filter(call => call.path.startsWith("/me/"));
 // Can't decide? preselects its first pill, so Home also fetches filtered picks from /me/library. The shelf is the unfiltered call.
 const isShelf = call => { const q = new URLSearchParams(call.search); return (q.get("facet") ?? "all") === "all" && !q.get("owned") && !q.get("length") && !q.get("subject"); };
-const shelfCalls = (state, path) => (path === "/me/library" ? state.calls(path).filter(isShelf) : state.calls(path));
-const pickCalls = state => state.calls("/me/library").filter(call => !isShelf(call));
-const refreshEnd = state => state.calls("/auth/refresh", "POST")[0]?.end;
 
 // ---- Requests start with the account check -----------------------------------------------------------------------------------
 const myBooksDefault = state => state.calls("/me/library").filter(call => new URLSearchParams(call.search).get("limit") !== "100" && isShelf(call));
