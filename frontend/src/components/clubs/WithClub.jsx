@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { Users } from "lucide-react";
 import { listClubs } from "../../api/clubs.js";
@@ -11,6 +12,17 @@ export function useMyClubs(enabled = true) {
   const auth = useAuth();
   const request = useRequest(() => listClubs(), `clubs:${auth.sessionGeneration}`, enabled && auth.isAuthenticated);
   return request.data?.items || [];
+}
+
+// Whether any of the reader's clubs has something new since they last opened it (has_new on GET /me/clubs), for the nav dot.
+// Asked for once the page is idle. Leaving a club page asks again, since opening the club is what marks it as seen.
+export function useClubsHaveNew(enabled) {
+  const auth = useAuth(), location = useLocation(), idle = useAfterIdle(enabled);
+  const request = useRequest(() => listClubs(), `clubs:${auth.sessionGeneration}`, idle && enabled && auth.isAuthenticated);
+  const inClub = location.pathname.startsWith("/clubs/"), was = useRef(inClub);
+  const askAgain = useEffectEvent(() => request.retry());
+  useEffect(() => { if (was.current && !inClub && idle) askAgain(); was.current = inClub; }, [inClub, idle]);
+  return enabled && Boolean(request.data?.items?.some(club => club.has_new));
 }
 
 // True once `active` has been so and the browser is idle, so a request that is only decoration never delays first paint.
