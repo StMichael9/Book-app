@@ -56,8 +56,26 @@ def worker_call(worker, secret, path, body: bytes, content_type: str, tries=4):
             time.sleep(5 * (attempt + 1))
 
 
+def archive_url(kind, key):
+    """Open Library keeps its covers at the Internet Archive and redirects each request there, but it limits those redirects
+    to about 100 per 5 minutes per address. A cover id maps straight to its archive file, so the job asks the archive itself."""
+    if kind != "id" or not key.isdigit():
+        return None
+    number = int(key)
+    item = f"l_covers_{number // 1_000_000:04d}"
+    return f"https://archive.org/download/{item}/{item}_{(number // 10_000) % 100:02d}.zip/{number:010d}-L.jpg"
+
+
 def fetch_original(kind, key, tries=3):
-    url = f"https://covers.openlibrary.org/b/{kind}/{key}-L.jpg?default=false"
+    archived = archive_url(kind, key)
+    if archived:
+        data = fetch_url(archived, tries=2)
+        if data:
+            return data
+    return fetch_url(f"https://covers.openlibrary.org/b/{kind}/{key}-L.jpg?default=false", tries)
+
+
+def fetch_url(url, tries=3):
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"user-agent": AGENT}), timeout=60) as response:
@@ -106,7 +124,7 @@ def pack(covers):
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=0, help="only the first N books (by popularity)")
-    parser.add_argument("--workers", type=int, default=12)
+    parser.add_argument("--workers", type=int, default=16)
     args = parser.parse_args(argv)
     worker, secret = os.environ["COVERS_WORKER_URL"], os.environ["COVERS_FILL_SECRET"]
     engine = create_engine(os.environ["CATALOGUE_DATABASE_URL"])
