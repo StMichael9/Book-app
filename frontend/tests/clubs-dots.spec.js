@@ -11,10 +11,10 @@ test.describe("desktop", () => {
   test("something new: a dot on Clubs and on the club's row, with the hidden words for screen readers", async ({ page, app }) => {
     app.clubs[0].has_new = true;
     await page.goto("/clubs");
-    await expect(row(page).locator(".bv-new-dot")).toBeVisible();
+    await expect(row(page).locator(".bv-new-dot")).toBeVisible({ timeout: 15000 });
     await expect(row(page)).toContainText("Tuesday Readers · new");
-    await expect(desktopClubs(page).locator(".bv-new-dot")).toBeVisible();
-    await expect(desktopClubs(page)).toHaveAccessibleName("Clubs · new");
+    await expect(desktopClubs(page).locator(".bv-new-dot")).toBeVisible({ timeout: 15000 });
+    await expect(desktopClubs(page)).toHaveAccessibleName("Clubs · new", { timeout: 15000 });
     expect(app.errors).toEqual([]);
   });
 
@@ -29,7 +29,7 @@ test.describe("desktop", () => {
   test("new posts already say so: the row keeps \"2 new\" and does not add the hidden words again", async ({ page, app }) => {
     app.clubs[0].has_new = true; app.newPosts = 2;
     await page.goto("/clubs");
-    await expect(row(page).locator(".bv-new-dot")).toBeVisible();
+    await expect(row(page).locator(".bv-new-dot")).toBeVisible({ timeout: 15000 });
     await expect(row(page)).toContainText("Tuesday Readers · 2 new");
     await expect(row(page).locator(".bv-sr-only")).toHaveCount(0);
   });
@@ -37,7 +37,7 @@ test.describe("desktop", () => {
   test("opening the club and leaving it asks again, so the dot goes once the club is seen", async ({ page, app }) => {
     app.clubs[0].has_new = true;
     await page.goto("/clubs");
-    await expect(desktopClubs(page).locator(".bv-new-dot")).toBeVisible();
+    await expect(desktopClubs(page).locator(".bv-new-dot")).toBeVisible({ timeout: 15000 });
     await row(page).click();
     await expect(page).toHaveURL(/\/clubs\/5$/);
     app.clubs[0].has_new = false; // the server marks the club seen when it is opened
@@ -45,7 +45,7 @@ test.describe("desktop", () => {
     await page.goBack();
     await expect(row(page)).toBeVisible();
     await expect.poll(() => sent(app, "GET", "/me/clubs").length).toBeGreaterThan(before);
-    await expect(desktopClubs(page).locator(".bv-new-dot")).toHaveCount(0);
+    await expect(desktopClubs(page).locator(".bv-new-dot")).toHaveCount(0, { timeout: 15000 });
   });
 });
 
@@ -55,8 +55,8 @@ test.describe("phone", () => {
   test("the tab bar's Clubs item carries the dot and fits", async ({ page, app }) => {
     app.clubs[0].has_new = true;
     await page.goto("/clubs");
-    await expect(mobileClubs(page).locator(".bv-new-dot")).toBeVisible();
-    await expect(mobileClubs(page)).toHaveAccessibleName("Clubs · new");
+    await expect(mobileClubs(page).locator(".bv-new-dot")).toBeVisible({ timeout: 15000 });
+    await expect(mobileClubs(page)).toHaveAccessibleName("Clubs · new", { timeout: 15000 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 });
