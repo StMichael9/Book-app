@@ -1,4 +1,5 @@
 import { OnLoanHome } from "../../lending/OnLoan.jsx";
+import { usableTint } from "../../ui-v2/coverTint.js";
 import { useOpenLoans } from "../../lending/useOpenLoans.js";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -47,7 +48,7 @@ function ReadingCard({ read, onSaved, onFinished, readOnly, clubs }) {
   const started = shortDate(attempt.started_on);
   const [open, setOpen] = useState(false);
   // A soft wash of the cover's own colour across the card's top (refresh G, mock 8); none without a plain #rrggbb.
-  const tint = typeof book.cover_color === "string" && /^#[0-9a-f]{6}$/i.test(book.cover_color) ? book.cover_color : null;
+  const tint = usableTint(book.cover_color);
   return <article className={`bv-now-card${tint ? " has-tint" : ""}`} style={tint ? { "--bv-book-tint": tint } : undefined}>
     <BookCover book={book} priority />
     <div className="bv-now-body">
