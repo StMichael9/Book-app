@@ -10,6 +10,11 @@ on:
         required: false
         default: ""
         type: string
+      redo_dull:
+        description: "Recompute colours the first picker stored that are grey or cream"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -30,6 +35,7 @@ jobs:
       CATALOGUE_DATABASE_URL: ${{ secrets.CATALOGUE_DATABASE_URL }}
       COVERS_WORKER_URL: ${{ vars.COVERS_WORKER_URL }}
       LIMIT: ${{ inputs.limit }}
+      REDO_DULL: ${{ inputs.redo_dull }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,4 +51,5 @@ jobs:
             [[ "$LIMIT" =~ ^[0-9]{1,6}$ ]] || exit 1
             args+=(--limit "$LIMIT")
           fi
+          if [[ "$REDO_DULL" == "true" ]]; then args+=(--redo-dull); fi
           python -m data.cover_colors "${args[@]}"
