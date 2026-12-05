@@ -10,16 +10,21 @@ import { PAGE_SIZE, defaultLibraryState, libraryKey, loadLibraryPage } from "../
 import { browseKey, browseRequestParams, browseScope, readBrowseQuery } from "./browseQuery.js";
 import { catalogueResponse } from "./data.js";
 
+// The pages this warms, and the only pages it runs from.
+const MAIN_TABS = ["/home", "/my-books", "/browse"];
+
 // How long a page is left to settle before the next likely pages are asked for.
 const SETTLE_MS = 2000;
 
 // The three main pages a signed-in reader moves between: Home's sections, My Books and Discover, each as a plain first visit
 // would ask for it, under the very keys the pages use, so a tap on the tab paints at once. Only cheap reads: no search, no
-// pagination, nothing that fans out per book. The page the reader is on is skipped. prefetchWhenIdle waits for the browser to
+// pagination, nothing that fans out per book. The page the reader is on is skipped, and only the three tabs ask for the others. prefetchWhenIdle waits for the browser to
 // be idle, skips anything already kept or on its way, and does nothing when the reader has asked to save data.
 export function preloadLikelyPages({ generation, revision, preferencesVersion, pathname }) {
   const path = pathname.replace(/\/+$/, "") || "/";
-  if (path !== "/home" && path !== "/") {
+  // Only from one of the three tabs themselves: a flow (an import, a club, a sheet's page) is left alone.
+  if (!MAIN_TABS.includes(path)) return;
+  if (path !== "/home") {
     const keys = homeKeys(`${generation}:${revision}`);
     prefetchWhenIdle(keys.home, getReadingHome);
     prefetchWhenIdle(keys.shelf, () => loadHomeShelf().catch(() => null));
