@@ -5,7 +5,8 @@ import { getBooks } from "../../api/books.js";
 import { useAuth } from "../../hooks/AuthContext.jsx";
 import { useUserBooks } from "../../hooks/UserBooksContext.jsx";
 import { catalogueResponse, firstImpressionOrder, useRequest } from "../ui-v2/data.js";
-import { BookGrid, BookSkeletons, Button, EmptyState, PageHeading, ActionLink } from "../ui-v2/primitives.jsx";
+import { BookGrid, Button, EmptyState, PageHeading, ActionLink } from "../ui-v2/primitives.jsx";
+import { useArrival } from "./home/useArrival.js";
 import { useNarrow } from "./home/homeLogic.js";
 import { useScan } from "../ui-v2/scanKit.js";
 import { ForYouRow, OnboardingNudge } from "./home/ForYou.jsx";
@@ -49,6 +50,7 @@ function StartShelf({ narrow }) {
 export default function FirstRunHome() {
   const auth = useAuth(), library = useUserBooks(), narrow = useNarrow();
   const request = useRequest(async () => catalogueResponse(await getBooks({ sort: "mix", size: 30, cacheScope: `session:${auth.sessionGeneration}` })), `first-run:${auth.sessionGeneration}`);
+  const pickArrive = useArrival(Boolean(request.data));
   const picks = firstImpressionOrder(request.data?.items || []).slice(0, PICKS);
   const saved = picks.filter(book => library.booksById[book.id]?.is_owned || library.booksById[book.id]?.is_wanted).length;
   return <section className="bv-container bv-reading-home bv-first-run">
@@ -56,9 +58,10 @@ export default function FirstRunHome() {
     <ForYouRow />
     <StartShelf narrow={narrow} />
     <OnboardingNudge />
-    <section aria-labelledby="bv-first-run-pick"><h2 id="bv-first-run-pick">Pick a few books</h2>
-      {request.loading ? <BookSkeletons count={5} /> : request.error ? <EmptyState error title="The books couldn’t load." action={<Button onClick={request.retry}>Try again</Button>}>Your library is unchanged.</EmptyState> : <BookGrid books={picks} />}
-    </section>
+    {/* Nothing until the books are here; Start your shelf above is the page's main content (no blank rows, 6 Dec 2026). */}
+    {!request.loading && <section className={pickArrive || undefined} aria-labelledby="bv-first-run-pick"><h2 id="bv-first-run-pick">Pick a few books</h2>
+      {request.error ? <EmptyState error title="The books couldn’t load." action={<Button onClick={request.retry}>Try again</Button>}>Your library is unchanged.</EmptyState> : <BookGrid books={picks} />}
+    </section>}
     {saved >= 3 && <p role="status" className="bv-first-run-done"><strong>Your shelf is started.</strong> <ActionLink to="/my-books">Open My Books</ActionLink></p>}
   </section>;
 }

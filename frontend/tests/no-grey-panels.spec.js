@@ -137,3 +137,17 @@ for (const name of ["light", "dark"]) test(`the book page at 390, 320 and 200% t
     expect(await greyBehindCovers(page)).toEqual([]);
   }
 });
+
+// ---- No blank rows (Michael, 6 Dec 2026): a loading grid shows one row of covers at most; a single cover's cloth is fine ----
+
+for (const width of [1440, 390]) test(`while Discover's books load, the skeleton covers that show sit in one row at ${width}px`, async ({ page, app: _app }) => {
+  let release; const held = new Promise(done => { release = done; });
+  await page.route(/\/test-api\/books(\?|$)/, async route => { await held; return route.fallback(); });
+  await page.setViewportSize({ width, height: 900 });
+  await page.goto("/browse");
+  await expect(page.getByRole("status", { name: "Loading books" })).toBeVisible();
+  const tops = await page.locator(".bv-skeleton-row > *").evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect()).filter(box => box.height > 0).map(box => Math.round(box.top)));
+  expect(tops.length).toBeGreaterThan(0);
+  expect(new Set(tops).size).toBe(1);
+  release();
+});

@@ -5,7 +5,7 @@ import { workspaceKey } from "../../api/earlyStart.js";
 import { useAuth } from "../../hooks/AuthContext.jsx";
 import { useUserBooks } from "../../hooks/UserBooksContext.jsx";
 import { createPrivateEntry, createReadingAttempt, ensureLibraryBook, findPrivateMatches, getReadingAttempt, getReadingWorkspace, lookupLibraryBooks, updateLibraryEntry, updateReadingAttempt } from "../../api/reading.js";
-import { ActionLink, BookCover, BookSkeletons, Button, EmptyState, EnglishTitle, NativeDialog, PageFrame, PageHeading, TextLink } from "../ui-v2/primitives.jsx";
+import { ActionLink, BookCover, Button, LoadingCard, EmptyState, EnglishTitle, NativeDialog, PageFrame, PageHeading, TextLink } from "../ui-v2/primitives.jsx";
 import AuthorLinks from "../ui-v2/AuthorLinks.jsx";
 import { useDocumentTitle, useRequest } from "../ui-v2/data.js";
 import { useReadingCommand } from "../../hooks/useReadingCommand.js";
@@ -32,7 +32,7 @@ const displayBook = entry => entry.book || { title: entry.private_title, cover_i
 
 export function ReadingGate({ children, title }) {
   const library = useUserBooks();
-  if (library.loading) return title ? <PageFrame title={title} /> : <section className="bv-container"><BookSkeletons count={3} /></section>;
+  if (library.loading) return title ? <PageFrame title={title} /> : <section className="bv-container"><LoadingCard /></section>;
   if (library.error) return <section className="bv-container"><EmptyState error title="Your reading couldn’t load." action={<Button onClick={library.retryLoad}>Try again</Button>}>Your saved reading is unchanged.</EmptyState></section>;
   if (!library.readingActions) return <Navigate to="/my-books" replace />;
   return children;
@@ -230,8 +230,8 @@ export function ReadingWorkspacePage() {
       <TextLink to={libraryView?.href || "/my-books"} state={libraryView ? { libraryPrevious: libraryView.previous, libraryLoaded: libraryView.loaded, libraryScroll: libraryView.scroll } : null}>Back to My Books</TextLink>
     </div>
     <SlowReadingNotice loading={request.loading} />
-    {!entry && request.loading && seed ? <div key="seed" ref={trackLoading} aria-busy="true">{identity(seed)}<BookSkeletons count={1} /></div>
-      : !entry && request.loading ? <div key="loading" ref={trackLoading} className="bv-workspace-loading" aria-busy="true"><PageHeading title="Loading your reading…" /><BookSkeletons count={1} /></div>
+    {!entry && request.loading && seed ? <div key="seed" ref={trackLoading} aria-busy="true">{identity(seed)}</div>
+      : !entry && request.loading ? <div key="loading" ref={trackLoading} className="bv-workspace-loading" aria-busy="true"><PageHeading title="Loading your reading…" /><LoadingCard /></div>
       : !entry ? <div key="error" ref={trackError} className="bv-workspace-loading"><EmptyState error title="This reading couldn’t load." action={<><Button onClick={() => { restoreHeadingFocus.current = true; request.retry(); }}>Try again</Button><ActionLink to="/my-books" variant="secondary">My Books</ActionLink></>}>It may have been removed, or the server may need a moment.</EmptyState></div>
       : <>
         {identity(entry, chip, !library.readOnly && <BookMenu bookId={entry.book_id} title={book.title} className="bv-more--head" shelf={{ entry, disabled: command.pending, onToggle: toggleShelf }} />)}

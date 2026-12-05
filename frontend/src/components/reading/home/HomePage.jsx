@@ -11,7 +11,7 @@ import { getReadingHome } from "../../../api/reading.js";
 import { getStats } from "../../../api/profile.js";
 import { useRequest } from "../../ui-v2/data.js";
 import { useProfile } from "../../profile/profileState.js";
-import { BookCover, Button, ClothBlank, EmptyState, NativeDialog, TextLink } from "../../ui-v2/primitives.jsx";
+import { BookCover, Button, EmptyState, LoadingCard, NativeDialog, TextLink } from "../../ui-v2/primitives.jsx";
 import { useArrival } from "./useArrival.js";
 import FirstRunHome from "../FirstRunHome.jsx";
 import { SlowReadingNotice } from "../ReadingCards.jsx";
@@ -41,14 +41,6 @@ function ProgressSheet({ read, title, readOnly, onClose, onSaved, onFinished }) 
       onSaved={(result, info) => { onSaved(result); if (!info?.finishing) onClose(); }}
       onFinished={result => { onClose(); onFinished(result); }} onNotYet={onClose} />
   </div></NativeDialog>;
-}
-
-// Reading now before its first answer: one soft card in the shape of a reading card (one cover's cloth, two soft lines), never a row
-// of blank covers. Revisits paint the reader's own books from the request cache instead.
-function ReadingPlaceholder() {
-  return <div role="status" aria-label="Loading books" aria-busy="true"><span className="bv-sr-only">Loading books…</span>
-    <div className="bv-now-card bv-now-card--placeholder" aria-hidden="true"><div className="bv-cover bv-cover--loading"><ClothBlank /></div>
-      <div className="bv-now-body"><div className="bv-skeleton bv-skeleton--title" /><div className="bv-skeleton bv-skeleton--line" /></div></div></div>;
 }
 
 function ReadingCard({ read, onSaved, onFinished, readOnly, clubs }) {
@@ -118,7 +110,7 @@ export default function ReadingHomePage() {
   // Up next and Can't decide arrive together once the shelf is here; a fade only if they weren't on the first draw.
   const arrive = useArrival(ready && !shelf.loading);
   if (firstRun) return <FirstRunHome />;
-  if (quiet && shelf.loading) return <section className="bv-container"><ReadingPlaceholder /></section>;
+  if (quiet && shelf.loading) return <section className="bv-container"><LoadingCard /></section>;
 
   const reads = (request.data?.current_reads || []).map(read => current.reads[read.entry.id] || read);
   const pins = current.pins !== undefined ? current.pins : pinned.data;
@@ -150,7 +142,7 @@ export default function ReadingHomePage() {
     <SlowReadingNotice loading={request.loading} />
     <section className="bv-reading-now" aria-labelledby="bv-now-title">
       <div className="bv-section-head"><h2 id="bv-now-title">Reading now</h2>{!request.loading && !request.error && readingCount > reads.length && <TextLink to="/my-books?status=reading">See all current reads ({readingCount})</TextLink>}</div>
-      {request.loading ? <ReadingPlaceholder /> : request.error ? <EmptyState error title="Your reading couldn’t load." action={<Button onClick={request.retry}>Try again</Button>}>Your books haven’t changed.</EmptyState>
+      {request.loading ? <LoadingCard /> : request.error ? <EmptyState error title="Your reading couldn’t load." action={<Button onClick={request.retry}>Try again</Button>}>Your books haven’t changed.</EmptyState>
         : cards.length ? <>
           {/* Desktop (refresh G, mock 3 revised): one book is a wide card, two or three share a row, four or more wrap three across. */}
           <ul className={`bv-now-grid bv-now-grid--${cards.length === 1 ? "one" : cards.length <= 3 ? "few" : "many"}${narrow ? " bv-now-swipe" : ""}`} style={{ "--bv-now-count": cards.length }} ref={swipe} onScroll={narrow ? scrolled : undefined}>{cards.map(card => <li key={(card.finished || card.read).entry.id}

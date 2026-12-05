@@ -12,7 +12,7 @@ import LandingPage from "./landing/LandingPage.jsx";
 import AuthorPage from "./AuthorPage.jsx";
 import SwitchPage from "./SwitchPage.jsx";
 import BorrowerPage from "../lending/BorrowerPage.jsx";
-import { ActionLink, BookCover, BookSkeletons, Button, EmptyState, LibraryWarning, NativeDialog, TextLink } from "./primitives.jsx";
+import { ActionLink, BookCover, Button, EmptyState, LibraryWarning, NativeDialog, TextLink } from "./primitives.jsx";
 import { safeReturnTo } from "./data.js";
 import SearchSuggest from "./SearchSuggest.jsx";
 import { likelySignedIn } from "../../api/bookCache.js";
@@ -181,7 +181,7 @@ function LandingRoute() {
   const serviceDown = useServiceDown();
   // During an outage the banner above says everything; an endless "Opening Bookvane…" under it would only look broken.
   if (serviceDown || auth.sessionError) return null;
-  if ((auth.isLoading && wasSignedIn) || (auth.isAuthenticated && library.loading)) return <section className="bv-container bv-landing-loading" aria-busy="true"><p role="status">Opening Bookvane…</p><BookSkeletons count={3} /></section>;
+  if ((auth.isLoading && wasSignedIn) || (auth.isAuthenticated && library.loading)) return <section className="bv-container bv-landing-loading" aria-busy="true"><p role="status">Opening Bookvane…</p></section>;
   return library.readingActions ? <Navigate to="/home" replace /> : <LandingPage />;
 }
 
