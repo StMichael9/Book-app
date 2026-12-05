@@ -49,6 +49,14 @@ export function UserBooksProvider({ children }) {
     for (const entry of entries) {
       if (!entry.book_id) continue;
       const existing = cache.current.get(entry.book_id);
+      // An unsave that left nothing on the shelf ({id: null, removed: true} from the server) is a real change, not a stale lookup: both
+      // shelves go off and the entry is gone, so the next save starts fresh instead of sending an old version (409).
+      if (entry.removed) {
+        cache.current.delete(entry.book_id);
+        cache.current.set(entry.book_id, { id: null, book_id: entry.book_id, is_owned: false, is_wanted: false, version: null,
+          reading_state: existing?.reading_state ?? null, status: null, known: true });
+        continue;
+      }
       const next = savedState(entry, existing);
       // A slower lookup/page response cannot roll back a newer mutation result.
       if (existing?.id && next.id === null) continue;
