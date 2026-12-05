@@ -106,3 +106,23 @@
 .bv-root .bv-progress-box:not(.bv-progress-box--page) .bv-progress-row { position: relative; display: block; }
 .bv-root .bv-progress-box:not(.bv-progress-box--page) .bv-progress-row input { width: 100%; padding-right: 108px; }
 .bv-root .bv-progress-box:not(.bv-progress-box--page) .bv-progress-row .bv-button { position: absolute; top: 2px; right: 2px; min-height: 44px; height: 44px; min-width: 88px; border-radius: var(--bv-radius-pill); }
+
+/* Refresh B (mock 4, approved 6 Dec 2026). The progress bar is the book's fore-edge: fine page lines, the part read inked. */
+.bv-root .bv-trackbar { height: 14px; border-radius: 3px; background: repeating-linear-gradient(to right, var(--bv-sheet) 0 2px, var(--bv-line) 2px 3px); box-shadow: inset 0 0 0 1px var(--bv-line); }
+.bv-root .bv-trackbar-fill { border-radius: 3px 0 0 3px; background: repeating-linear-gradient(to right, var(--bv-green) 0 2px, color-mix(in oklab, var(--bv-green) 70%, var(--bv-paper)) 2px 3px); }
+/* The page line: a hairline from p. 1 to the last page, one mark per day read, the latest filled. */
+.bv-root .bv-pageline { margin: 8px 6px 28px; }
+.bv-root .bv-pageline-track { position: relative; height: 50px; }
+.bv-root .bv-pageline-track::before, .bv-root .bv-pageline-fill { content: ""; position: absolute; left: 0; top: 7px; height: 2px; background: var(--bv-line); }
+.bv-root .bv-pageline-track::before { right: 0; }
+.bv-root .bv-pageline-fill { background: var(--bv-green); }
+.bv-root .bv-pageline-mark { position: absolute; top: 0; transform: translateX(-50%); display: grid; justify-items: center; font-size: var(--bv-fs-small); color: var(--bv-muted); white-space: nowrap; }
+.bv-root .bv-pageline-mark i { width: 16px; height: 16px; border-radius: 50%; background: var(--bv-paper); border: 2px solid var(--bv-green); }
+.bv-root .bv-pageline-mark.is-now i { background: var(--bv-green); }
+.bv-root .bv-pageline-mark b { margin-top: 4px; color: var(--bv-ink); font-weight: 600; }
+.bv-root .bv-pageline-ends { display: flex; justify-content: space-between; font-size: var(--bv-fs-small); color: var(--bv-muted); }
+/* A phone keeps only the first and the latest mark, so labels never collide. */
+@media (max-width: 640px) { .bv-root .bv-pageline-mark:not(:nth-child(2)):not(.is-now) b, .bv-root .bv-pageline-mark:not(:nth-child(2)):not(.is-now) small { display: none; } }
+/* The cover leads (mock 4): 200px on a desktop, 112px on a phone (from 120 and 88). */
+@media (min-width: 900px) { .bv-root .bv-reading-id .bv-cover { width: 200px; } }
+@media (max-width: 640px) { .bv-root .bv-reading-id .bv-cover { width: 112px; } }

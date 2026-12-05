@@ -371,8 +371,9 @@ for (const theme of ["light", "dark"]) test(`the tracking page layout holds at e
     if (zoom) await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
     await expect(page.locator(".bv-trackbar")).toBeVisible();
     const bar = await page.locator(".bv-trackbar").evaluate(node => { const fill = node.firstElementChild, a = getComputedStyle(node), b = getComputedStyle(fill); return { track: a.backgroundImage, fill: b.backgroundImage, height: node.getBoundingClientRect().height, fillColor: b.backgroundColor, trackColor: a.backgroundColor }; });
-    expect(bar.track).toBe("none"); expect(bar.fill).toBe("none"); expect(bar.height).toBe(10);
-    expect(bar.fillColor).not.toBe(bar.trackColor);
+    // The fore-edge (mock 4, approved by Michael 6 Dec 2026, replacing the solid bar): fine page lines on the track, the part read inked.
+    expect(bar.track).toContain("repeating-linear-gradient"); expect(bar.fill).toContain("repeating-linear-gradient"); expect(bar.height).toBe(14);
+    expect(bar.fill).not.toBe(bar.track);
     await expect(page.locator(".bv-foreedge-mark")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (width === 1440) {
@@ -399,7 +400,7 @@ test("finishing a book asks How was it? inline, with three pills and Skip; one t
   await expect(group.getByRole("button")).toHaveText(["Loved it", "Liked it", "Not for me", "Skip"]);
   await expect(page.getByRole("dialog")).toHaveCount(0);
   for (const name of REACTION_NAMES) await expect(group.getByRole("button", { name, exact: true })).toHaveAttribute("aria-pressed", "false");
-  const before = await prompt(page).evaluate(node => node.getBoundingClientRect().height), top = await prompt(page).evaluate(node => node.getBoundingClientRect().top);
+  const before = await prompt(page).evaluate(node => node.getBoundingClientRect().height), top = await prompt(page).evaluate(node => node.getBoundingClientRect().top + window.scrollY); // page position: a click may scroll the window
   const skipRow = (await group.getByRole("button", { name: "Skip", exact: true }).boundingBox()).height;
   await group.getByRole("button", { name: "Loved it", exact: true }).click();
   await expect.poll(() => lastPatch(app)).toEqual({ expected_version: 2, reaction: "loved" });
@@ -410,7 +411,7 @@ test("finishing a book asks How was it? inline, with three pills and Skip; one t
   const after = await prompt(page).evaluate(node => node.getBoundingClientRect().height);
   expect(before - after).toBeLessThanOrEqual(skipRow + 1);                  // at most Skip's own row
   expect(after).toBeLessThanOrEqual(before + 1);
-  expect(Math.abs(await prompt(page).evaluate(node => node.getBoundingClientRect().top) - top)).toBeLessThanOrEqual(1);
+  expect(Math.abs(await prompt(page).evaluate(node => node.getBoundingClientRect().top + window.scrollY) - top)).toBeLessThanOrEqual(1);
   const gap = await prompt(page).evaluate(node => node.nextElementSibling.getBoundingClientRect().top - node.querySelector(".bv-thumbs-row").getBoundingClientRect().bottom);
   expect(gap).toBeLessThanOrEqual(32);                                      // no empty band below the pills
   await prompt(page).getByRole("button", { name: "Liked it", exact: true }).click();         // another pill changes it, as in the reaction row
@@ -632,4 +633,24 @@ for (const theme of ["light", "dark"]) for (const where of ["home", "book"]) tes
   const tokens = await page.evaluate(() => { const probe = document.createElement("span"), root = document.querySelector(".bv-root"); root.append(probe); const out = {}; for (const [key, token] of [["bg", "--bv-green"], ["fg", "--bv-on-green"]]) { probe.style.color = `var(${token})`; out[key] = getComputedStyle(probe).color; } probe.remove(); return out; });
   await expect.poll(() => loved.evaluate(node => { const style = getComputedStyle(node); return [style.backgroundColor, style.color, style.opacity]; })).toEqual([tokens.bg, tokens.fg, "1"]);
   for (const button of await scope.getByRole("button").all()) await expect(button).toBeEnabled();
+});
+
+// ---- Refresh B: the fore-edge bar and the page line (mock 4, approved 6 Dec 2026) ----
+
+test("the page line marks the page reached each day, latest filled, from p. 1 to the last page; hidden from screen readers", async ({ page, app }) => {
+  app.progressDays = [{ day: "2026-11-14", unit: "pages", first_value: 52, last_value: 87 }, { day: "2026-11-11", unit: "pages", first_value: 20, last_value: 52 }];
+  await page.goto("/my-books/101");
+  const line = page.locator(".bv-pageline");
+  await expect(line).toHaveAttribute("aria-hidden", "true");
+  await expect(line.locator(".bv-pageline-mark")).toHaveCount(2);
+  await expect(line.locator(".bv-pageline-mark.is-now")).toContainText("p. 87");
+  await expect(line.locator(".bv-pageline-mark").first()).toContainText("p. 52");
+  await expect(line.locator(".bv-pageline-ends")).toContainText("p. 1");
+});
+
+test("no page line without progress days", async ({ page, app }) => {
+  app.progressDays = [];
+  await page.goto("/my-books/101");
+  await expect(page.locator(".bv-journal")).toBeVisible();
+  await expect(page.locator(".bv-pageline")).toHaveCount(0);
 });
