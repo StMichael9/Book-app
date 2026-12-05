@@ -233,7 +233,7 @@ def test_history_pagination_unknown_dates_and_bounded_home(client, owner, seeded
         home = client.get("/me/home").json()
     finally:
         event.remove(engine, "before_cursor_execute", capture)
-    assert len(home["current_reads"]) == 3 and home["reading_count"] == 4
+    assert len(home["current_reads"]) == 4 and home["reading_count"] == 4                     # up to HOME_CURRENT_READS (9) are shown
     assert len(statements) <= 6, statements
     assert "note" not in home["current_reads"][0]["attempt"]
 
