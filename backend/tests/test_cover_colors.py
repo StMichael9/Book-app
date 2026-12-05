@@ -19,8 +19,15 @@ def test_a_white_cover_with_a_real_colour_block_picks_the_colour_not_the_paper()
     assert b > r and b > g
 
 
-def test_an_all_white_cover_still_gets_a_colour():
-    assert dominant_color(solid((252, 252, 252))).startswith("#f")
+def test_white_cream_grey_and_black_covers_get_no_colour():
+    for ground in ((252, 252, 252), (238, 232, 227), (128, 128, 128), (12, 12, 12)):
+        assert dominant_color(solid(ground)) == ""
+
+
+def test_a_cream_cover_with_a_small_real_colour_picks_the_colour():
+    image = solid((238, 232, 227))
+    image.paste(solid((180, 120, 40), (60, 12)), (0, 40))         # a gold title band, about 13% of the cover
+    assert dominant_color(image) != ""
 
 
 def test_only_open_library_cover_urls_are_read():

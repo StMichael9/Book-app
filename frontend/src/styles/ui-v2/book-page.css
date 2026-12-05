@@ -108,3 +108,14 @@
 }
 /* The shelf helper line sits centred under the centred head and buttons on a phone (post-release fix, 6 Dec 2026). */
 @media (max-width: 700px) { .bv-root .bv-book-actions .bv-shelf-controls > .bv-help { text-align: center; } }
+
+/* Refresh D (mock 2, approved by Michael 6 Dec 2026): the book page's cover receives the tapped card's cover. Named only during that
+   transition (coverTransition.js sets .bv-vt-cover), so no other navigation animates. Desktop: a 420ms ease-out. Phones: the iOS-style
+   spring (mock 8). The page around it cross-fades. Reduced motion never starts the transition at all. */
+.bv-vt-cover .bv-detail-art .bv-cover { view-transition-name: bv-book-cover; }
+::view-transition-group(bv-book-cover) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; }
+@media (max-width: 700px) {
+  ::view-transition-group(bv-book-cover) { animation-duration: 600ms; animation-timing-function: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 20%, 1.051 23.6%, 1.054 26.2%, 1.035 31.3%, 1.003 39.5%, .992 45.5%, 1.001 62%, 1); }
+}
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
