@@ -181,3 +181,31 @@ test("no sideways scroll at 320 with the join, invite, shelves and leave sheets 
   await page.getByRole("button", { name: "Leave club", exact: true }).click();
   expect(await fits()).toBe(true);
 });
+
+// ---- Invite preview before sign-up (clubs next step 3) --------------------------------------------------------------------
+
+test("the invite page shows the club, its book, the member count, who invited you and the next meeting date, with one primary action", async ({ page, app }) => {
+  app.preview = { ...app.preview, next_meeting: { starts_at: "2026-12-10T19:30:00Z", location_kind: "in_person" } };
+  app.guest = true;
+  await page.goto(`/c/${TOKEN}`);
+  await expect(page.getByRole("heading", { level: 1, name: "Tuesday Readers" })).toBeVisible();
+  await expect(page.getByText("Rae invited you to join")).toBeVisible();
+  await expect(page.getByText("8 members · private, invite-only")).toBeVisible();
+  await expect(page.locator(".bv-club-title")).toHaveText("Middlemarch");
+  const meeting = page.locator(".bv-club-join-meeting");
+  await expect(meeting.getByText("Next meeting", { exact: true })).toBeVisible();
+  await expect(meeting.locator(".bv-club-when")).toHaveText(/Thu 10 Dec/);
+  // One primary action: sign up, coming back here after.
+  const primary = page.locator("main .bv-button--primary");
+  await expect(primary).toHaveCount(1);
+  await expect(primary).toHaveText("Sign up to join");
+  await expect(primary).toHaveAttribute("href", `/register?ref=club&returnTo=${encodeURIComponent(`/c/${TOKEN}`)}`);
+});
+
+test("signed in, the one primary action is Join the club; no meeting means no meeting line", async ({ page, app }) => {
+  app.preview = { ...app.preview, next_meeting: null };
+  await page.goto(`/c/${TOKEN}`);
+  await expect(page.getByRole("button", { name: "Join the club" })).toBeVisible();
+  await expect(page.locator("main .bv-button--primary")).toHaveCount(1);
+  await expect(page.locator(".bv-club-join-meeting")).toHaveCount(0);
+});
