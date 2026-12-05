@@ -181,3 +181,35 @@
   .bv-root .bv-header .bv-header-avatar, .bv-root .bv-header .bv-header-check { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .bv-root .bv-header { transition: none; } }
+
+/* Refresh H, the phone shell (mock 8, approved by Michael 6 Dec 2026): iOS patterns in Bookvane's own palette and fonts. */
+.bv-root .bv-header-title { display: none; }
+@media (max-width: 700px) {
+  /* The bar stays. Once the page's large heading is under it, it turns translucent and shows that heading small and centred. */
+  .bv-root .bv-header { transition: background-color 200ms ease-out, box-shadow 200ms ease-out; }
+  .bv-root .bv-header .bv-header-inner { position: relative; }
+  .bv-root .bv-header-title { display: block; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: calc(100% - 120px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font: 600 1.0625rem/1.2 var(--bv-body); color: var(--bv-ink); opacity: 0; transition: opacity 200ms ease-out; pointer-events: none; }
+  .bv-root .bv-header.is-collapsed { background: color-mix(in oklab, var(--bv-paper) 72%, transparent); backdrop-filter: saturate(1.6) blur(20px); -webkit-backdrop-filter: saturate(1.6) blur(20px); box-shadow: 0 0.5px 0 var(--bv-line); }
+  .bv-root .bv-header.is-collapsed .bv-header-title { opacity: 1; }
+  /* Collapsed, the wordmark steps aside for the title and only the logo mark stays (the link keeps its name). */
+  .bv-root .bv-header .bv-brand > span { transition: opacity 200ms ease-out; }
+  .bv-root .bv-header.is-collapsed .bv-brand > span { opacity: 0; }
+  /* The tab bar: translucent and blurred over the page, a hairline on top. */
+  .bv-root .bv-mobile-nav { background: color-mix(in oklab, var(--bv-paper) 72%, transparent); backdrop-filter: saturate(1.6) blur(20px); -webkit-backdrop-filter: saturate(1.6) blur(20px); border-top: 0; box-shadow: 0 -0.5px 0 var(--bv-line); }
+  /* Sheets: every dialog rises from the bottom edge, full width, rounded on top, with a grabber. */
+  .bv-root .bv-dialog { width: 100%; max-width: none; margin: auto 0 0; border-radius: 14px 14px 0 0; padding: 22px 20px max(24px, env(safe-area-inset-bottom)); max-height: calc(100dvh - 40px); }
+  .bv-root .bv-dialog::before { content: ""; display: block; width: 36px; height: 5px; margin: -10px auto 14px; border-radius: 3px; background: color-mix(in oklab, var(--bv-ink) 25%, transparent); }
+  .bv-root .bv-dialog[open] { animation: bv-sheet-up 320ms cubic-bezier(.2, .8, .2, 1); }
+  /* The scanner is a full-screen camera, not a sheet: no grabber and no rise, so the aiming box never moves. */
+  .bv-root .bv-dialog.bv-scan-sheet::before { content: none; }
+  .bv-root .bv-dialog.bv-scan-sheet[open] { animation: none; }
+}
+@keyframes bv-sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@media (max-width: 700px) and (prefers-reduced-transparency: reduce) {
+  .bv-root .bv-header.is-collapsed, .bv-root .bv-mobile-nav { background: var(--bv-paper); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .bv-root .bv-header, .bv-root .bv-header-title, .bv-root .bv-header .bv-brand > span { transition: none; }
+  .bv-root .bv-dialog[open] { animation: none; }
+}

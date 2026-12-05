@@ -90,7 +90,9 @@ test("there is no theme button in the header on desktop or on a phone, and Setti
   await expect(page.getByRole("radio", { name: "Match device" })).toBeVisible();
 });
 
-test("on a phone the top bar is a slim logo bar that hides on scroll down and returns on scroll up", async ({ page, app: _app }) => {
+// Since refresh H (mock 8, approved by Michael 6 Dec 2026) the phone bar no longer hides: it stays, and once the page's heading has
+// scrolled under it, it turns translucent and shows that heading small and centred.
+test("on a phone the top bar is a slim logo bar that stays on scroll and shows the page's heading once it has scrolled under", async ({ page, app: _app }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/browse");
   const header = page.locator(".bv-header");
@@ -100,10 +102,15 @@ test("on a phone the top bar is a slim logo bar that hides on scroll down and re
   await expect(header.getByRole("link", { name: "Bookvane home" })).toBeVisible();
   await expect(header.getByRole("link", { name: "Your profile" })).toBeHidden();
   await expect(header.getByRole("button")).toHaveCount(0);
+  await expect(header).not.toHaveClass(/is-collapsed/);
   await page.evaluate(() => window.scrollTo(0, 900));
-  await expect.poll(async () => (await header.boundingBox()).y + (await header.boundingBox()).height).toBeLessThanOrEqual(1);
-  await page.evaluate(() => window.scrollTo(0, 500));
-  await expect.poll(async () => (await header.boundingBox()).y).toBeGreaterThanOrEqual(0);
+  await expect(header).toHaveClass(/is-collapsed/);
+  expect((await header.boundingBox()).y).toBeGreaterThanOrEqual(0);
+  const heading = (await page.locator("main h1").first().textContent()).trim();
+  await expect(header.locator(".bv-header-title")).toHaveText(heading);
+  await expect(header.locator(".bv-header-title")).toHaveAttribute("aria-hidden", "true");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(header).not.toHaveClass(/is-collapsed/);
   // The bottom bar stays.
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
 });

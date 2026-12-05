@@ -266,7 +266,7 @@ Headings use `text-wrap: balance` and tracking of -0.01em. Book descriptions, no
 - **The band:** full width, its content on the app column. On Home it holds the header and greeting, and the current-read sheet overlaps its lower edge by 96px. On My Books it holds the header, the page title and the shelf tabs, ending 28px below the tabs.
 - **Rhythm:** 4px steps (4, 8, 12, 16, 20, 24, 32, 40, 48). Sections sit 40px apart; more space above a heading than below it.
 - **Breakpoints:** 350px, 700px (phone nav and bottom sheets), 900px (desktop header, wider grids).
-- **Phones:** the fixed four-item bottom nav (Home, Discover, My Books, You) stays; the page pads for it and the safe area.
+- **Phones:** the fixed bottom nav stays, translucent and blurred over the page with a hairline on top (solid paper when the reader asks for reduced transparency); the page pads for it and the safe area. iOS patterns in Bookvane's own palette and fonts (mock 8, approved by Michael 6 Dec 2026).
 - **Book grids:** six across on Home's Up next on desktop and three on phones; five across in My Books on desktop and two on phones.
 
 ## Elevation & Depth
@@ -311,15 +311,15 @@ Raised fill, 1px control stroke, 10px radius, 50px tall. The label sits above; o
 - **Profile tabs:** the same pill tabs on paper (soft, selected green).
 
 ### Sheets
-- **Current read** (Home): a sheet with the lift shadow, cover left, title at page size, author, progress line and bar, then "Log progress" (primary) and "Finished" (quiet).
+- **Reading now** (Home): one card per book being read, each with its own cover, fore-edge progress, page line and "Update progress". Desktop: one book is a wide card; two or three share a row; four or more wrap three across (from 1100px; tablets two across). Phones: large rounded cards (22px) that snap one by one, the next peeking in, with page dots. A card with a cover colour takes a soft wash of it across its top.
 - **Sections** (Your year, Last thought, Get a copy): sheet fill, 16px radius, 20px padding (32–36px on desktop).
 
 ### Dialogs and Sheets
-Native dialogs on sheet fill, 16px radius, 28px padding, lift shadow, a 6px rise over 180ms. Under 700px they become bottom sheets with actions pinned in the thumb zone.
+Native dialogs on sheet fill, 16px radius, 28px padding, lift shadow, a 6px rise over 180ms. Under 700px they are bottom sheets: full width, 14px top corners, a grabber, rising from the bottom edge over 320ms (no motion when reduced motion is on), actions in the thumb zone.
 
 ### Navigation
 - **Desktop header:** the Caslon wordmark, then Home, Discover and My Books in 600, the active one in ink (on-band on the band); the search field as a soft pill, then the avatar. On paper pages the header has no rule.
-- **Phones:** the slim logo bar that hides on scroll down, and the fixed bottom nav.
+- **Phones:** the slim logo bar stays; once the page's large heading scrolls under it, the bar turns translucent and shows that heading small and centred (decorative; the heading stays in the page). Then the fixed bottom nav.
 
 ### Book Cover and Typographic Jacket (signature)
 Every book image sits in a 2:3 frame with a 4px radius and the cover shadow. With no artwork, the typographic jacket shows instead: a cloth tint by stable hash, a spine stripe, the title in Caslon and the author in small caps above a hairline, scaled to the cover's width. Covers never sit on the cloth band.
