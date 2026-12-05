@@ -254,3 +254,7 @@
 .bv-root .bv-club-shelves { margin: 0 0 12px; }
 .bv-root .bv-club-shelves .bv-club-label { margin-bottom: 4px; }
 .bv-root .bv-club-add { flex: none; margin-inline-start: auto; padding: 6px 14px; border-radius: var(--bv-radius-pill); background: var(--bv-soft); font-weight: 700; font-size: var(--bv-fs-helper); }
+
+/* The invite page: when the club next meets, quietly under the book (date only). */
+.bv-root .bv-club-join-meeting { margin: 0 0 24px; padding-inline: 16px; }
+.bv-root .bv-club-join-meeting .bv-club-label { margin-bottom: 4px; font-size: var(--bv-fs-helper); }
