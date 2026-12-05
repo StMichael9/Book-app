@@ -19,6 +19,8 @@ export const CLUB_TABS = [["discussion", "Discussion"], ["books", "Books"], ["me
 export const CLUB_TABS_LABEL = "Club sections";
 export const JUST_YOU = "Just you so far";
 export const newPosts = count => `${count} new`;
+// Read after the Clubs nav item and after a club's name when something is new there (the dot itself is decorative). Pending Michael's OK.
+export const HAS_NEW_LABEL = " · new";
 
 // Set up your club (owners and admins, until the three steps are done)
 export const SET_UP_YOUR_CLUB = "Set up your club";

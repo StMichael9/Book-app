@@ -402,6 +402,8 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
   }
   @media (max-width: 260px) { .bv-root .bv-mobile-nav a { font-size: 0.625rem; line-height: 1.1; } .bv-root .bv-mobile-nav svg { width: 18px; height: 18px; } }
   .bv-root .bv-mobile-nav svg { width: 21px; height: 21px; }
+  .bv-root .bv-mobile-nav a { position: relative; }
+  .bv-root .bv-mobile-nav .bv-new-dot { position: absolute; top: 6px; left: calc(50% + 7px); margin: 0; }
   .bv-root:has(input:not([type="checkbox"]):not([type="radio"]):focus) .bv-mobile-nav { display: none; }
   .bv-root :is(a, button, input, select) { scroll-margin-bottom: 90px; }
   .bv-root .bv-section { padding-top: 25px; padding-bottom: 25px; }
@@ -573,3 +575,6 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 .bv-root .bv-dead-link { display: grid; justify-items: center; gap: 12px; max-width: 480px; margin: 56px auto; padding: 24px 12px; text-align: center; }
 .bv-root .bv-dead-link h1 { margin: 12px 0 0; font: 400 var(--bv-fs-section)/1.2 var(--bv-display); }
 .bv-root .bv-dead-link p { margin: 0 0 12px; line-height: 1.55; }
+
+/* "Something new" dot: the Clubs nav item and a club's row. Small, rust, never a count. */
+.bv-root .bv-new-dot { display: inline-block; width: 7px; height: 7px; margin-inline-start: 6px; border-radius: 50%; background: var(--bv-rust); vertical-align: 0.35em; flex: none; }

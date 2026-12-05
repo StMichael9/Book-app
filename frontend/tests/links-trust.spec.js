@@ -125,8 +125,11 @@ test("Home asks for the clubs only when Reading now has a book, and after the ho
   // Wait for Home's own data, not a particular heading: what an empty Home renders is not this test's concern.
   await Promise.all([page.waitForResponse(response => new URL(response.url()).pathname.endsWith("/me/home")), page.goto("/home")]);
   await page.waitForLoadState("networkidle");
-  expect(app.requests.filter(request => request.path === "/me/clubs")).toHaveLength(0);
-  app.currentReads = [reading(50, 1, "Middlemarch")];
+  // Home itself asks for nothing here. The Clubs nav dot (has_new) may ask once per session, at idle, after Home's own data.
+  const empty = app.requests.map(request => request.path);
+  expect(empty.filter(path => path === "/me/clubs").length).toBeLessThanOrEqual(1);
+  if (empty.includes("/me/clubs")) expect(empty.indexOf("/me/clubs")).toBeGreaterThan(empty.indexOf("/me/home"));
+  app.currentReads = [reading(50, 1, "Middlemarch")]; app.requests.length = 0;
   await page.goto("/home");
   await expect(page.getByRole("link", { name: "With Tuesday Readers" })).toBeVisible({ timeout: 15000 }); // the clubs load at idle priority (up to 2s by design); busy CI runners can stretch that
   const paths = app.requests.map(request => request.path);
