@@ -60,3 +60,17 @@
 .bv-root .bv-landing-block--text { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 899px) { .bv-root .bv-landing-hero .bv-landing-shot { justify-self: center; } }
 @media (max-width: 359px) { .bv-root .bv-landing-shot { margin-inline: -16px; width: calc(100% + 32px); } }
+
+/* Refresh A (mock 7, approved by Michael 6 Dec 2026): a steadier desktop rhythm. Every picture section is an equal text-and-picture
+   pair with its picture centred in its half; sections sit at one even spacing with a hairline between them; the scan section,
+   which has no picture of its own (the hero carries it), is a centred band. Layout only: copy and order are unchanged. */
+@media (min-width: 900px) {
+  .bv-root .bv-landing-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-bottom: 64px; }
+  .bv-root .bv-landing-hero .bv-landing-shot { justify-self: center; }
+  .bv-root .bv-landing-block, .bv-root .bv-landing-block--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; padding-block: 64px; border-top: 1px solid var(--bv-line); }
+  .bv-root .bv-landing-block .bv-landing-shot { justify-self: center; }
+  .bv-root .bv-landing-block--text { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .bv-root .bv-landing-block--text .bv-landing-text { justify-items: center; max-width: 52ch; }
+  .bv-root .bv-landing-paid { border-top: 1px solid var(--bv-line); padding-top: 64px; }
+  .bv-root .bv-landing-faq, .bv-root .bv-landing-final { padding-top: 64px; }
+}
