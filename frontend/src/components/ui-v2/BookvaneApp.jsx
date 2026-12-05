@@ -99,26 +99,28 @@ function HeaderSearch() {
 }
 
 // On a phone the top bar hides when you scroll down and returns when you scroll up. With reduced motion it stays put.
-function useHideOnScroll() {
-  const [hidden, setHidden] = useState(false);
+// Phones (refresh H, mock 8, approved by Michael 6 Dec 2026): the bar stays, and once the page's large heading has scrolled under it the
+// bar turns translucent and shows that heading small and centred, as iOS does. Returns the heading's words, or "" while it is in view.
+// The small title is decorative (the heading itself stays in the page), and the location resets it.
+function useCollapsedTitle(pathname) {
+  const [title, setTitle] = useState("");
   useEffect(() => {
-    const phone = window.matchMedia("(max-width: 700px)"), still = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let last = window.scrollY, waiting = false;
-    const onScroll = () => {
-      if (waiting) return;
-      waiting = true;
-      requestAnimationFrame(() => {
-        waiting = false;
-        const y = Math.max(0, window.scrollY), moved = y - last;
-        if (!phone.matches || still.matches || y < 56) { setHidden(false); last = y; }
-        else if (moved > 8) { setHidden(true); last = y; }
-        else if (moved < -8) { setHidden(false); last = y; }
-      });
+    const phone = window.matchMedia("(max-width: 700px)");
+    let waiting = false;
+    const check = () => {
+      waiting = false;
+      const heading = phone.matches ? document.querySelector("main h1") : null;
+      const under = heading && heading.getBoundingClientRect().bottom < 56;
+      const words = under ? heading.textContent.trim() : "";
+      setTitle(current => (current === words ? current : words));
     };
+    const onScroll = () => { if (!waiting) { waiting = true; requestAnimationFrame(check); } };
+    check();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  return hidden;
+    phone.addEventListener?.("change", check);
+    return () => { window.removeEventListener("scroll", onScroll); phone.removeEventListener?.("change", check); };
+  }, [pathname]);
+  return title;
 }
 // Signed-out visitors get the plain person icon; the avatar belongs to a signed-in reader (the header follows the same rule).
 function YouIcon() { return useAuth().isAuthenticated ? <MyAvatar size={22} /> : <User aria-hidden="true" />; }
@@ -126,7 +128,7 @@ function YouIcon() { return useAuth().isAuthenticated ? <MyAvatar size={22} /> :
 function Header() {
   const auth = useAuth();
   const signedIn = useSignedIn();
-  const hidden = useHideOnScroll();
+  const location0 = useLocation(), collapsed = useCollapsedTitle(location0.pathname);
   const warm = usePageWarmers();
   const warmProps = to => ({ onPointerEnter: () => warm(to), onFocus: () => warm(to), onTouchStart: () => warm(to) });
   const location = useLocation();
@@ -159,7 +161,8 @@ function Header() {
     return () => { active = false; observer.disconnect(); root.style.removeProperty("--bv-mobile-nav-clearance"); };
   }, [publicLanding]);
   if (loanLink) return <header className="bv-header"><div className="bv-container bv-header-inner"><Brand /></div></header>;
-  return <><header className={`bv-header${hidden ? " is-hidden" : ""}`}><div className="bv-container bv-header-inner"><Brand />
+  return <><header className={`bv-header${collapsed ? " is-collapsed" : ""}`}><div className="bv-container bv-header-inner"><Brand />
+    <span className="bv-header-title" aria-hidden="true">{collapsed}</span>
     <nav className="bv-desktop-nav" aria-label="Main navigation">{signedIn && <Link className={home ? "bv-active" : ""} aria-current={home ? "page" : undefined} to="/home" {...warmProps("/home")}>Home</Link>}<Link className={discover && !publicLanding ? "bv-active" : ""} aria-current={discover && !publicLanding ? "page" : undefined} to="/browse" {...warmProps("/browse")}>Discover</Link>{!publicLanding && <Link className={library ? "bv-active" : ""} aria-current={library ? "page" : undefined} to="/my-books" {...warmProps("/my-books")}>My Books</Link>}{signedIn && <Link className={clubs ? "bv-active" : ""} aria-current={clubs ? "page" : undefined} to="/clubs" {...warmProps("/clubs")}>{NAV_CLUBS}{newMark}</Link>}</nav>
     <div className={`bv-header-actions${signedIn ? "" : " bv-header-actions--guest"}`}>{/* Discover has its own search box, so the header leaves it out there. */}{!authScreen && !["/", "/browse"].includes(location.pathname) && <HeaderSearch />}{signedIn && !authScreen && <ScanButton />}
       {!authScreen && (auth.isLoading && auth.sessionError ? <span className="bv-header-check" role="status">Account unavailable</span> : signedIn ? <Link className="bv-header-avatar" to="/profile" aria-label="Your profile"><HeaderAvatar /></Link> : auth.isLoading ? <span className="bv-header-check" role="status">{auth.sessionError ? "Account unavailable" : "Checking account…"}</span> : <><TextLink to="/login">Sign in</TextLink><ActionLink variant="secondary" to={publicLanding ? `/register?src=${location.pathname === "/switch" ? "switch" : "landing"}` : "/register"}>Join free</ActionLink></>)}
