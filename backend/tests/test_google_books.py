@@ -88,11 +88,35 @@ def test_a_volume_without_a_google_books_link_or_text_is_not_used(google):
     from services import google_books
     google.items = [volume(link="https://evil.example/books?id=1")]
     assert google_books.description_for(ISBN, None, None) is None
-    google.items = [volume(link="http://books.google.com/x")]
-    google_books.clear_cache()
-    assert google_books.description_for(ISBN, None, None) is None
     google.items = [volume(description="   ")]
     google_books.clear_cache()
+    assert google_books.description_for(ISBN, None, None) is None
+
+
+@pytest.mark.parametrize("given,expected", [
+    ("http://books.google.com/books?id=abc&source=gbs_api", "https://books.google.com/books?id=abc&source=gbs_api"),
+    ("HTTP://Books.Google.COM/books?id=abc", "https://Books.Google.COM/books?id=abc"),
+    ("http://play.google.com/store/books/details?id=abc#frag", "https://play.google.com/store/books/details?id=abc#frag"),
+    ("http://books.google.co.uk/books?id=abc", "https://books.google.co.uk/books?id=abc"),
+    ("https://books.google.com/books?id=abc", "https://books.google.com/books?id=abc"),
+])
+def test_an_http_google_link_is_upgraded_to_https(google, given, expected):
+    from services import google_books
+    assert google_books._google_link(given) == expected
+    google.items = [volume(link=given)]
+    assert google_books.description_for(ISBN, None, None) == {"text": MARK, "link": expected}
+
+
+@pytest.mark.parametrize("link", [
+    "http://evil.example/books?id=abc", "http://notgoogle.com/x",
+    "http://books.google.com@evil.example/x", "http://evil.example/?u=books.google.com",
+    "javascript:alert(1)", "ftp://books.google.com/x", "//books.google.com/x", "books.google.com/x", "data:text/html,x",
+    "", None, 5,
+])
+def test_other_hosts_and_schemes_are_still_refused(google, link):
+    from services import google_books
+    assert google_books._google_link(link) is None
+    google.items = [volume(link=link)]
     assert google_books.description_for(ISBN, None, None) is None
 
 

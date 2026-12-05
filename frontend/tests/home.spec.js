@@ -31,6 +31,7 @@ const test = base.extend({
       if (path === "/books") return reply(200, { items: TITLES.map((title, index) => book(index + 1, title)), total: 47248, page: 1, size: 20 });
       if (path === "/events") return route.fulfill({ status: 204, body: "" });
       if (path === "/health") return reply(200, { status: "ok" });
+      if (path === "/me/loans") return reply(200, { items: state.loans || [] });
       if (path === "/auth/refresh") return reply(200, {});
       if (path === "/me/profile") return reply(200, { display_name: state.name, bio: null, initials: "R", handle: null, profile_public: false, show_prompt: false, reading_since: 2026 });
       if (path === "/me/reading-capabilities") return reply(200, { enabled: true, writable: !state.readOnly, contract_version: 1, features: { reading_actions: true, library_import: true } });
@@ -914,4 +915,34 @@ test("with a few picks the results box ends just under the cards, and Start read
     const last = await picks.last().getByRole("button", { name: /^Start reading/ }).boundingBox(), results = await page.locator(".bv-results").boundingBox();
     expect(results.y + results.height - (last.y + last.height), `${width}px space under the last button`).toBeLessThanOrEqual(48);
   }
+});
+
+const lentLoan = (id, title) => ({ id: 900 + id, direction: "lent", entry_id: 100 + id, book_id: id, title, authors: [], person_name: "Sam", due_on: null, overdue: false });
+
+test("Can't decide? More {genre} offers a matching book even when Up next already shows every book on a small shelf", async ({ page, app }) => {
+  app.entries = shelf(3, () => 400);
+  app.facets = { length: [], subject: [{ value: 7, label: "Fantasy", count: 3 }] };
+  await page.goto("/home");
+  await expect(page.locator(".bv-up-next .bv-upshelf-item")).toHaveCount(3);
+  const pills = page.getByRole("group", { name: "Help me choose" });
+  await pills.getByRole("button", { name: "More Fantasy" }).click();
+  await expect(page.locator(".bv-picks .bv-next-card").first()).toBeVisible();
+  await expect(page.getByText("Nothing on your shelf matches that.")).toHaveCount(0);
+});
+
+test("a book that is lent out is left out of the suggested Up next and offers no Start reading when pinned", async ({ page, app }) => {
+  app.entries = shelf(8, () => 400);
+  app.loans = [lentLoan(1, TITLES[0])];
+  await page.goto("/home");
+  const upNext = page.locator(".bv-up-next");
+  await expect(upNext.locator(".bv-upshelf-item")).toHaveCount(5);
+  await expect(upNext.getByRole("link", { name: TITLES[0], exact: true })).toHaveCount(0);
+  await expect(upNext.getByRole("button", { name: `Start reading ${TITLES[0]}` })).toHaveCount(0);
+  app.pins = [pin(1), pin(2)];
+  await page.reload();
+  const pinned = page.locator(".bv-up-next .bv-upshelf-item");
+  await expect(pinned).toHaveCount(2);
+  await expect(pinned.first()).toContainText(TITLES[0]);
+  await expect(pinned.first().getByRole("button")).toHaveCount(0);
+  await expect(pinned.nth(1).getByRole("button", { name: `Start reading ${TITLES[1]}` })).toBeVisible();
 });

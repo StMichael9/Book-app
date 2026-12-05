@@ -7,7 +7,8 @@ import { useAuth } from "../../hooks/AuthContext.jsx";
 import { BookCover, Button } from "../ui-v2/primitives.jsx";
 import DeadLink from "../ui-v2/DeadLink.jsx";
 import { authorLabel, useDocumentTitle, useRequest } from "../ui-v2/data.js";
-import { clubColor, codeOf, members as memberCount, named } from "./clubFormat.js";
+import { clubColor, codeOf, meetingWhen, members as memberCount, named } from "./clubFormat.js";
+import { NEXT_MEETING } from "./clubCopy.js";
 import "../../styles/ui-v2/clubs.css";
 
 // The invite page keeps out of search results for as long as it is open.
@@ -20,7 +21,8 @@ function useNoIndex() {
   }, []);
 }
 
-// /c/:token. Public: someone with the link sees the club's name, size and (when the server sends it) who invited them and what it is reading.
+// /c/:token (a typed code lands here too). Public: someone with the link sees the club's name, colour, size, who invited them, what it is
+// reading and when it next meets (when the server sends them).
 // Signed in they can join; signed out they are sent to sign up and come back here.
 export default function JoinClubPage() {
   useNoIndex();
@@ -31,7 +33,7 @@ export default function JoinClubPage() {
   useDocumentTitle(preview.data ? `Join ${preview.data.name}` : "Join a club");
   if (preview.error) return preview.error.status === 404 ? <DeadLink title="This invite link isn’t working." to={auth.isAuthenticated ? "/clubs" : "/"} label={auth.isAuthenticated ? "Your clubs" : "Go to Bookvane"}>It may have expired or been stopped. Ask the person who sent it for a new link.</DeadLink> : <section className="bv-container bv-club-join"><p className="bv-field-error" role="alert">This invitation couldn’t load. <button type="button" className="bv-club-link-button" onClick={preview.retry}>Try again</button></p></section>;
   if (!preview.data) return <section className="bv-container bv-club-join" aria-busy="true"><p className="bv-muted" role="status">Opening invitation…</p></section>;
-  const club = preview.data, book = club.current_book, owner = club.owner_name;
+  const club = preview.data, book = club.current_book, owner = club.owner_name, when = club.next_meeting ? meetingWhen(club.next_meeting.starts_at) : "";
   const here = `/c/${token}`, returnTo = encodeURIComponent(here);
   const isFull = club.full || full;
   async function join() {
@@ -54,6 +56,8 @@ export default function JoinClubPage() {
       <div className="bv-club-cover"><BookCover book={{ title: book.title, cover_image_url: book.cover_image_url, authors: named(book.authors) }} size="small" decorative /></div>
       <div><p className="bv-club-label">Now reading</p><p className="bv-club-title">{book.title}</p>{book.authors?.length > 0 && <p className="bv-club-author">{authorLabel({ authors: named(book.authors) })}</p>}</div>
     </div>}
+    {/* When the club next meets (the date only: a stranger never sees the place or the link). */}
+    {when && <div className="bv-club-join-meeting"><p className="bv-club-label">{NEXT_MEETING}</p><p className="bv-club-when">{when}</p></div>}
     {isFull ? <div className="bv-club-full"><p><strong>This club is full right now.</strong></p>{owner && <p>Ask {owner} to make room.</p>}</div>
       : auth.isLoading ? <div className="bv-club-join-actions" aria-busy="true" />
         : auth.isAuthenticated ? <div className="bv-club-join-actions">

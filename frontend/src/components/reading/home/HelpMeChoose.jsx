@@ -104,7 +104,9 @@ export default function HelpMeChoose({ shelf, oldest, readOnly, exclude = NONE }
   }, [ask, oldestUsed]);
   if (!usable.length) return null;
   // Taken out of the fetched picks here, not in the request, so Up next's books never cost another /me/library call.
-  const picks = results && excluded.size ? results.filter(card => !excluded.has(card.entry_id)) : results;
+  // When Up next already shows every matching book (a small shelf), they are offered here anyway rather than "nothing matches".
+  const outside = results && excluded.size ? results.filter(card => !excluded.has(card.entry_id)) : results;
+  const picks = outside && !outside.length && results.length ? results : outside;
   const perTry = compact ? PICKS_PER_TRY_PHONE : PICKS_PER_TRY;
   // The cards already on screen stay (dimmed) until the new ones arrive, so the page never collapses and grows back.
   const choose = key => { if (key === activeKey) return; setHeld(pills.find(item => item.key === key)?.next ? 0 : Math.round(box.current?.getBoundingClientRect().height || 0)); setActive(key); setLoading(true); setTurn(0); setFailed(false); };

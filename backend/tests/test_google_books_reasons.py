@@ -123,7 +123,13 @@ def test_volumes_without_description_text_are_logged_as_no_description(google, l
     assert messages(lines) == ["google description: no_description"]
 
 
-@pytest.mark.parametrize("link", ["http://books.google.com/books?id=abc", "https://evil.example/x", None])
+def test_an_http_google_link_is_now_a_hit_not_a_bad_link(google, lines):  # noqa: F811
+    google.items = [volume(link="http://books.google.com/books?id=abc")]
+    assert lookup() == {"text": MARK, "link": "https://books.google.com/books?id=abc"}
+    assert messages(lines) == ["google description: hit"]
+
+
+@pytest.mark.parametrize("link", ["http://evil.example/books?id=abc", "javascript:alert(1)", "https://evil.example/x", None])
 def test_text_without_a_valid_google_link_is_logged_as_bad_link(google, lines, link):  # noqa: F811
     item = volume(link=link)
     if link is None:

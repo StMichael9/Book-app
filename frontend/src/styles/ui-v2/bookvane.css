@@ -394,7 +394,16 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
   .bv-root .bv-mobile-nav { display: flex; position: fixed; bottom: 0; inset-inline: 0; z-index: 10; min-height: 70px; padding: 8px 18px max(8px,env(safe-area-inset-bottom)); border-top: 1px solid var(--bv-line); background: var(--bv-paper); justify-content: space-around; gap: 16px; }
   .bv-root .bv-mobile-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 68px; min-height: 50px; font-size: var(--bv-fs-small); color: var(--bv-muted); }
   .bv-root .bv-mobile-nav .bv-active { color: var(--bv-green); font-weight: 700; }
+  /* On a very narrow screen (200% zoom on a phone) the items share the width equally, with no fixed minimum, so the bar never scrolls sideways. */
+  @media (max-width: 400px) {
+    .bv-root .bv-mobile-nav { padding-inline: 4px; gap: 0; justify-content: stretch; }
+    .bv-root .bv-mobile-nav > a { flex: 1 1 0; }
+    .bv-root .bv-mobile-nav a { min-width: 0; min-height: 44px; padding-inline: 0; text-align: center; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 260px) { .bv-root .bv-mobile-nav a { font-size: 0.625rem; line-height: 1.1; } .bv-root .bv-mobile-nav svg { width: 18px; height: 18px; } }
   .bv-root .bv-mobile-nav svg { width: 21px; height: 21px; }
+  .bv-root .bv-mobile-nav a { position: relative; }
+  .bv-root .bv-mobile-nav .bv-new-dot { position: absolute; top: 6px; left: calc(50% + 7px); margin: 0; }
   .bv-root:has(input:not([type="checkbox"]):not([type="radio"]):focus) .bv-mobile-nav { display: none; }
   .bv-root :is(a, button, input, select) { scroll-margin-bottom: 90px; }
   .bv-root .bv-section { padding-top: 25px; padding-bottom: 25px; }
@@ -566,3 +575,6 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 .bv-root .bv-dead-link { display: grid; justify-items: center; gap: 12px; max-width: 480px; margin: 56px auto; padding: 24px 12px; text-align: center; }
 .bv-root .bv-dead-link h1 { margin: 12px 0 0; font: 400 var(--bv-fs-section)/1.2 var(--bv-display); }
 .bv-root .bv-dead-link p { margin: 0 0 12px; line-height: 1.55; }
+
+/* "Something new" dot: the Clubs nav item and a club's row. Small, rust, never a count. */
+.bv-root .bv-new-dot { display: inline-block; width: 7px; height: 7px; margin-inline-start: 6px; border-radius: 50%; background: var(--bv-rust); vertical-align: 0.35em; flex: none; }
