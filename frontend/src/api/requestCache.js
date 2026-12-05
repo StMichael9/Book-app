@@ -7,6 +7,13 @@ const EARLY_MAX_AGE = 60 * 1000;
 const entries = new Map();
 const inFlight = new Map();
 let epoch = 0; // bumped by every clear, so an answer to a pre-clear request is never stored
+let privateEpoch = 0; // bumped by every write of the reader's own data, so a private answer asked for before it is never stored
+
+// Answers that carry nothing of the reader's own: the genre list, an invite preview and a guest's Discover. Every other key may hold
+// the reader's data (shelf, home, clubs, profile, or a book or author answer marked with their shelf state when signed in) and is
+// dropped when one of their writes succeeds.
+const PUBLIC_PREFIXES = ["genres:", "club-invite:", "browse:public:"];
+const isPublic = key => PUBLIC_PREFIXES.some(prefix => String(key).startsWith(prefix));
 
 export const requestCacheEpoch = () => epoch;
 
@@ -30,6 +37,14 @@ export function clearRequestCache() {
   inFlight.clear();
 }
 
+// A write of the reader's own data succeeded: every private answer, kept or still on its way, is forgotten, so going back to a
+// page never paints the shelf (or anything else of theirs) as it was before the change. Only the answers listed above stay.
+export function dropPrivateRequests() {
+  privateEpoch += 1;
+  for (const key of [...entries.keys()]) if (!isPublic(key)) entries.delete(key);
+  for (const key of [...inFlight.keys()]) if (!isPublic(key)) inFlight.delete(key);
+}
+
 export function requestCacheSize() {
   return entries.size;
 }
@@ -37,14 +52,14 @@ export function requestCacheSize() {
 // One request per key at a time, shared by the page and by prefetching: whichever asks first starts it, and the answer
 // is stored for the next visit unless the cache was cleared (logout, session change) in the meantime.
 function track(key, load, early = false) {
-  const startedIn = epoch;
+  const startedIn = epoch, privateStartedIn = privateEpoch;
   const pending = Promise.resolve().then(load);
   inFlight.set(key, pending);
   const settle = data => {
     if (inFlight.get(key) === pending) inFlight.delete(key);
     return data;
   };
-  pending.then(data => { settle(); if (epoch === startedIn) writeRequestCache(key, data, early); }, () => { settle(); });
+  pending.then(data => { settle(); if (epoch === startedIn && (isPublic(key) || privateEpoch === privateStartedIn)) writeRequestCache(key, data, early); }, () => { settle(); });
   return pending;
 }
 
