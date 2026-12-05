@@ -646,11 +646,13 @@ def test_robots_keep_crawlers_off_the_club_pages(world):
 
 # --- the clubs redesign: finish and start next, richer lists, what is new, owner-set size (T78C) ---------------------------------------------------------
 
-TODAY = NOW.date()
+def today():
+    # Read at use, not at import: a run that crosses midnight UTC must compare against the same day the server used.
+    return datetime.now(timezone.utc).date()
 
 
 def days(n):
-    return str(TODAY + timedelta(days=n))
+    return str(today() + timedelta(days=n))
 
 
 def counting(world, app_modules, who, path, method="get", **kwargs):
@@ -793,7 +795,7 @@ def test_advance_is_safe_to_repeat(world):
     path = f"/clubs/{club_id}/books/{now_id}/advance"
     world.as_(owner)
     first = world.client.post(path, json={"next_club_book_id": next_id})
-    world.db.execute(text("UPDATE club_books SET ends_on = :d WHERE id = :i"), {"d": TODAY - timedelta(days=1), "i": now_id})      # the first call's date must not be redone
+    world.db.execute(text("UPDATE club_books SET ends_on = :d WHERE id = :i"), {"d": today() - timedelta(days=1), "i": now_id})      # the first call's date must not be redone
     world.db.commit()
     again = world.client.post(path, json={"next_club_book_id": next_id})                                     # a double click or a retry
     assert first.status_code == again.status_code == 200
@@ -975,15 +977,15 @@ def test_checkpoint_due_soon_means_the_next_unreached_checkpoint_is_due_within_t
         world.db.commit()
 
     assert flags() is True                                                                               # due in 2 days
-    due(TODAY + timedelta(days=3))
+    due(today() + timedelta(days=3))
     assert flags() is True
-    due(TODAY + timedelta(days=4))
+    due(today() + timedelta(days=4))
     assert flags() is False
-    due(TODAY - timedelta(days=2))
+    due(today() - timedelta(days=2))
     assert flags() is True                                                                               # overdue and not reached
     due(None)
     assert flags() is False                                                                              # no date, nothing is due
-    due(TODAY + timedelta(days=1))
+    due(today() + timedelta(days=1))
     world.read(ann, book, pages=120)                                                                     # the early one is reached: the next is 10 days away
     assert flags() is False
     world.read(ann, book, pages=250)
