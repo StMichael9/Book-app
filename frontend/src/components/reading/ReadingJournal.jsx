@@ -21,6 +21,23 @@ export function ForeEdge({ attempt }) {
   return <div className="bv-trackbar" aria-hidden="true">{percent != null && <span className="bv-trackbar-fill" style={{ width: `${percent}%` }} />}</div>;
 }
 
+// The page line (refresh B, mock 4, approved 6 Dec 2026): the pages the reader reached, one mark per day, on a line from p. 1 to the
+// last page. Drawn from the workspace's progress_days, so it costs no request. Decorative: the list under it says the same in words.
+export function PageLine({ attempt, days }) {
+  const total = attempt?.total_pages || null;
+  if (!total || !Array.isArray(days)) return null;
+  const marks = days.filter(day => day?.day && day.last_value != null)
+    .map(day => ({ day: day.day.slice(0, 10), page: day.unit === "percent" ? Math.round(day.last_value * total / 100) : day.last_value }))
+    .filter(mark => mark.page > 0 && mark.page <= total).slice(0, 8).reverse();
+  if (!marks.length) return null;
+  const now = marks[marks.length - 1], at = page => `${Math.min(100, Math.max(0, page / total * 100))}%`;
+  return <div className="bv-pageline" aria-hidden="true">
+    <div className="bv-pageline-track"><span className="bv-pageline-fill" style={{ width: at(now.page) }} />
+      {marks.map((mark, index) => <span key={mark.day} className={`bv-pageline-mark${index === marks.length - 1 ? " is-now" : ""}`} style={{ left: at(mark.page) }}><i /><b>p. {mark.page}</b><small>{formatDay(mark.day, { journal: true })}</small></span>)}</div>
+    <div className="bv-pageline-ends"><span>p. 1</span><span>p. {total}</span></div>
+  </div>;
+}
+
 // "Page 52 of 360 · 14%" on the left, "started 13 Nov" on the right. The page total itself is corrected under About this book.
 export function ProgressLine({ attempt }) {
   if (!attempt) return null;
@@ -159,6 +176,7 @@ export default function ReadingJournal({ entry, attempt, entryId, workspace, vis
   return <section className="bv-journal" aria-labelledby="bv-journal-title" hidden={!visible}>
     <h2 id="bv-journal-title">Your reading</h2>
     <ReactionRow entry={entry} attempt={attempt} readOnly={readOnly} minVersion={minVersion} onSaved={onSaved} />
+    {attempt?.state === "reading" && <PageLine attempt={attempt} days={workspace?.progress_days} />}
     {history.error ? <EmptyState error title="Your history couldn’t load." action={<Button onClick={history.retry}>Try again</Button>}>Your records haven’t changed.</EmptyState> : null}
     {lines.length > 0 && <ul className="bv-journal-list">{lines.map(line => <li key={line.key} className={line.key.startsWith("day-") ? "bv-journal-day" : undefined}>
       {open(line) ? editor : <>
