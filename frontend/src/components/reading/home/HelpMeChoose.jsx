@@ -72,7 +72,7 @@ async function fetchPicks(pill, oldest) {
 
 // `exclude` is the entry ids Up next is showing. Pass a memoised array: a list rebuilt on every render would make this redo its work each time.
 const NONE = [];
-export default function HelpMeChoose({ shelf, oldest, readOnly, exclude = NONE }) {
+export default function HelpMeChoose({ shelf, oldest, readOnly, exclude = NONE, arrive = "" }) {
   const library = useUserBooks();
   // A facet names its subject; it is shown only if that subject is one of the genres, under the genre's own label.
   const { labelOf: genreLabel } = useGenres();
@@ -114,7 +114,7 @@ export default function HelpMeChoose({ shelf, oldest, readOnly, exclude = NONE }
   const pages = picks?.length ? Math.ceil(picks.length / perTry) : 0;
   const shown = picks ? picks.slice((turn % Math.max(pages, 1)) * perTry, (turn % Math.max(pages, 1)) * perTry + perTry) : [];
   const start = card => { setPending(card.entry_id); command.run(() => startReading(card.entry_id), () => go(`/my-books/${card.entry_id}`)); };
-  return <section className="bv-choose" aria-labelledby="bv-choose-title">
+  return <section className={`bv-choose ${arrive}`.trim()} aria-labelledby="bv-choose-title">
     <div className="bv-choose-head"><h2 id="bv-choose-title">Can’t decide?</h2><p className="bv-muted">{pill?.next ? "Books you don’t have yet" : "Pick from your own shelf"}</p></div>
     <div className="bv-pills" role="group" aria-label="Help me choose">
       {usable.map(item => <button key={item.key} type="button" className="bv-pill" aria-pressed={activeKey === item.key} onClick={() => choose(item.key)}>{item.text}</button>)}
