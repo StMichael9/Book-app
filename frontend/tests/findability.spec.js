@@ -226,7 +226,7 @@ test.describe("the /switch links", () => {
     app.guest = true;
     await page.goto("/browse");
     await expect(page.locator("article.bv-book-card").first()).toBeVisible();
-    const note = "Want it, or already own it? Choose a shelf for this book.";
+    const note = "Tap the mark to save a book to Want to read."; // approved by Michael 6 Dec 2026 for Discover
     await expect(page.getByText(note, { exact: true })).toHaveCount(1);
     await expect(page.locator('article.bv-book-card [data-shelf="want"]').first()).toHaveAccessibleDescription(note);
     // Discover's cards carry only the Want to read mark (refresh F); I own it lives on the book page.
