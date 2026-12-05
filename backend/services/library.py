@@ -78,7 +78,7 @@ def legacy_write_guard(db: Session, user_id, book_id):
 
 def _summary_options():
     # The book, its authors and its alternate titles ride in the same statement as the entries (a round trip costs ~60 ms).
-    book = joinedload(UserBook.book).load_only(Book.id, Book.title, Book.cover_image_url, Book.page_count, Book.isbn13)
+    book = joinedload(UserBook.book).load_only(Book.id, Book.title, Book.cover_image_url, Book.cover_color, Book.page_count, Book.isbn13)
     return (book.joinedload(Book.authors).load_only(Author.id, Author.name), joinedload(UserBook.book).joinedload(Book.title_aliases),
             joinedload(UserBook.open_loans))       # T75: an entry's open loan(s) ride in the same statement
 
@@ -95,7 +95,7 @@ def entry_dto(entry, state=None, *, detail=False):
     values = dict(
         id=entry.id, book_id=entry.book_id,
         book=None if book is None else dict(id=book.id, title=book.title,
-            cover_image_url=book.cover_image_url, page_count=book.page_count, isbn13=book.isbn13, english_title=book.english_title,
+            cover_image_url=book.cover_image_url, cover_color=book.cover_color, page_count=book.page_count, isbn13=book.isbn13, english_title=book.english_title,
             authors=[dict(id=author.id, name=author.name) for author in book.authors]),
         private_title=entry.private_title, private_author=entry.private_author,
         private_description=entry.private_description, private_catalogue=entry.private_catalogue,

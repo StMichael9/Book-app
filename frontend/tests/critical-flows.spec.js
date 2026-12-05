@@ -279,11 +279,13 @@ for (const moveFocus of [false, true]) test(`M6 delayed book focus preserves key
 });
 
 for (const filter of ["shelf_status=want", "exclude_owned=true"]) test(`M6 legacy filtered discovery reflects committed shelf writes: ${filter}`, async ({ page, app }) => {
+  // Discover cards carry only the Want to read mark (refresh F, mock 6, approved 6 Dec 2026); book 1 starts on Want to read.
   await page.goto(`/browse?${filter}`);
-  await page.getByRole("button", { name: "I own it: Add Test-only Fantasy to Owned", exact: true }).click();
-  await expect(page.getByRole("link", { name: "Test-only Fantasy", exact: true })).toHaveCount(0);
-  expect(app.saved.find(entry => entry.book_id === 1).status).toBe("owned");
+  await page.getByRole("button", { name: "Remove Test-only Fantasy from Want to read", exact: true }).click();
+  await expect.poll(() => app.saved.find(entry => entry.book_id === 1)?.status ?? null).not.toBe("want");
   await expect.poll(() => app.requests.filter(request => request.path === "/books").length).toBeGreaterThanOrEqual(2);
+  // Only the Want filter loses the book; hiding owned books still shows it.
+  await expect(page.getByRole("link", { name: "Test-only Fantasy", exact: true })).toHaveCount(filter === "shelf_status=want" ? 0 : 1);
 });
 
 test("failed preference load cannot overwrite saved preferences; retry restores them", async ({ page, app }) => {
@@ -599,4 +601,19 @@ test("foundations screenshots: landing, browse, book page, login", async ({ page
   await shootMatrix(page, "login", async () => { await page.goto("/login"); await expect(page.locator("h1")).toBeVisible(); });
   app.authenticated = true;
   await shootMatrix(page, "book", async () => { await page.goto("/book/1"); await expect(page.locator("#bv-book-title")).toBeVisible(); });
+});
+
+test("Discover cards carry one save mark: Want to read on the cover, pressed when saved; no I own it on the card", async ({ page, app }) => {
+  await page.goto("/browse");
+  const cards = page.locator("article.bv-book-card");
+  await expect(cards.first()).toBeVisible();
+  await expect(cards.first().locator(".bv-save-mark")).toHaveCount(1);
+  await expect(page.locator('article.bv-book-card [data-shelf="owned"]')).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Remove Test-only Fantasy from Want to read", exact: true })).toHaveAttribute("aria-pressed", "true");
+  const other = cards.filter({ hasNot: page.getByRole("link", { name: "Test-only Fantasy", exact: true }) }).first().locator(".bv-save-mark");
+  await expect(other).toHaveAttribute("aria-pressed", "false");
+  const before = app.saved.length;
+  await other.click();
+  await expect.poll(() => app.saved.length).toBeGreaterThan(before);
+  await expect(other).toHaveAttribute("aria-pressed", "true");
 });

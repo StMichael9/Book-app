@@ -113,6 +113,7 @@ class LibraryBook(BaseModel):
     id: int
     title: str
     cover_image_url: str | None
+    cover_color: str | None = None
     authors: list[dict[str, str | int]]
     page_count: int | None
     isbn13: str | None = None

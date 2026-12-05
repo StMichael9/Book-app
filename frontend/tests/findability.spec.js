@@ -222,14 +222,15 @@ test.describe("the /switch links", () => {
     await expect(page.getByRole("navigation", { name: "Footer" }).getByRole("link", { name: "Contact", exact: true })).toHaveAttribute("href", "mailto:support@bookvane.me");
   });
 
-  test("signed out, Discover says the shelf note once and every card's shelf buttons point at it", async ({ page, app }) => {
+  test("signed out, Discover says the shelf note once and every card's save mark points at it", async ({ page, app }) => {
     app.guest = true;
     await page.goto("/browse");
     await expect(page.locator("article.bv-book-card").first()).toBeVisible();
     const note = "Want it, or already own it? Choose a shelf for this book.";
     await expect(page.getByText(note, { exact: true })).toHaveCount(1);
     await expect(page.locator('article.bv-book-card [data-shelf="want"]').first()).toHaveAccessibleDescription(note);
-    await expect(page.locator('article.bv-book-card [data-shelf="owned"]').first()).toHaveAccessibleDescription(note);
+    // Discover's cards carry only the Want to read mark (refresh F); I own it lives on the book page.
+    await expect(page.locator('article.bv-book-card [data-shelf="owned"]')).toHaveCount(0);
   });
 
   test("Discover shows its link to /switch to signed-out visitors only", async ({ page, app }) => {
