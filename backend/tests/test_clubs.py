@@ -868,7 +868,7 @@ def test_my_clubs_uses_the_same_number_of_statements_for_one_club_and_for_ten(wo
     assert len(items) == 10 and many == one
     assert all(i["new_posts"] == 1 and i["checkpoint_due_soon"] and i["next_checkpoint"]["value"] == 100 and i["my_progress"]["value"] == 30 for i in items)
     assert all(i["current_book"]["title"] for i in items)
-    assert one <= 7                                                                                      # clubs, new posts, other activity, progress and checkpoints, plus the sign-in lookup
+    assert one <= 8                                                                                      # clubs, new posts, other activity, progress, checkpoints, recent covers, plus the sign-in lookup
 
 
 # C. what is new, worked out when the page is read
@@ -1240,3 +1240,20 @@ def test_has_new_adds_no_statement_per_club(world, app_modules):
     world.add_member(single, reader)
     one, _ = counting(world, app_modules, world.person("Lonely"), "/me/clubs")
     assert many <= 8
+
+
+# --- recent_covers: the fan of finished books behind a club's card -----------------------------------------------------------
+
+def test_my_clubs_lists_the_two_newest_finished_covers_and_none_for_a_new_club(world):
+    owner = world.person("Owner")
+    club_id, empty_id = world.club(owner), world.club(owner)
+    world.as_(owner)
+    for n, month in ((1, "2026-01-01"), (2, "2026-03-01"), (3, "2026-02-01")):
+        book = world.book(f"Past {n}")
+        book.cover_image_url = f"https://covers.openlibrary.org/b/id/{900 + n}-L.jpg"
+        world.db.commit()
+        assert world.client.post(f"/clubs/{club_id}/books", json={"book_id": book.id, "status": "past", "ends_on": month}).status_code == 201
+    items = {i["id"]: i for i in world.client.get("/me/clubs").json()["items"]}
+    assert items[club_id]["recent_covers"] == ["https://covers.openlibrary.org/b/id/902-L.jpg",
+                                               "https://covers.openlibrary.org/b/id/903-L.jpg"]
+    assert items[empty_id]["recent_covers"] == []
