@@ -7,6 +7,7 @@ import { bookshopAffiliateUrl } from "../../api/affiliate.js";
 import { trackEvent } from "./events.js";
 import { useReader } from "./readerState.js";
 import { authorLabel, bookSummary, englishTitle, prefetchBook, queueBook } from "./data.js";
+import { coverTransition } from "./coverTransition.js";
 import { coverFallback, coverSrc } from "../../api/coverUrl.js";
 import AddToList from "../profile/AddToList.jsx";
 import AuthorLinks from "./AuthorLinks.jsx";
@@ -233,7 +234,7 @@ export function ShelfActions({ book, compact = false, hideError = false, mark = 
 }
 
 export function BookCard({ book, priority, buyUrl, preview = false, saveMark = false }) {
-  const location = useLocation();
+  const location = useLocation(), navigate = useNavigate();
   const state = { browseFrom: location.pathname === "/browse" ? location.pathname + location.search : "/browse", book: bookSummary(book) };
   const card = useRef(null);
   useEffect(() => {
@@ -246,8 +247,8 @@ export function BookCard({ book, priority, buyUrl, preview = false, saveMark = f
   const warm = () => prefetchBook(book.id);
   return <article className="bv-book-card" ref={card} onPointerEnter={warm} onTouchStart={warm} onFocus={warm}>
     {/* The title link is the keyboard stop; the cover stays a pointer shortcut. */}
-    <Link className="bv-book-link" to={`/book/${book.id}`} state={state} tabIndex={-1} aria-label={`View ${book.title}`}><BookCover book={book} priority={priority} /></Link>
-    <h3><Link to={`/book/${book.id}`} state={state}>{book.title || "Untitled book"}</Link></h3>
+    <Link className="bv-book-link" to={`/book/${book.id}`} state={state} tabIndex={-1} aria-label={`View ${book.title}`} onClick={event => coverTransition(event, navigate, `/book/${book.id}`, state)}><BookCover book={book} priority={priority} /></Link>
+    <h3><Link to={`/book/${book.id}`} state={state} onClick={event => coverTransition(event, navigate, `/book/${book.id}`, state)}>{book.title || "Untitled book"}</Link></h3>
     <EnglishTitle book={book} />
     <p className="bv-author"><AuthorLinks authors={book.authors} /></p>
     {!preview && <ShelfActions book={book} compact mark={saveMark} />}
