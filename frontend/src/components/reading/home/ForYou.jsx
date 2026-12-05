@@ -5,7 +5,8 @@ import { getForYou } from "../../../api/taste.js";
 import { useAuth } from "../../../hooks/AuthContext.jsx";
 import { useHasGenrePreferences } from "../../onboarding/useGenrePreferences.js";
 import { useRequest } from "../../ui-v2/data.js";
-import { BookCover, ClothBlank } from "../../ui-v2/primitives.jsx";
+import { BookCover } from "../../ui-v2/primitives.jsx";
+import { useArrival } from "./useArrival.js";
 import "../../../styles/ui-v2/for-you.css";
 
 
@@ -32,11 +33,12 @@ export function OnboardingNudge() {
 export function ForYouRow() {
   const auth = useAuth();
   const request = useRequest(() => getForYou(20), `for-you:${auth.sessionGeneration}`);
-  if (request.error || (!request.loading && (!request.data?.has_preferences || !request.data.items?.length))) return null;
-  return <section className="bv-for-you" aria-labelledby="bv-for-you-title">
+  const arrive = useArrival(Boolean(request.data));
+  // Nothing at all until the books are here: no heading and no row of blank covers.
+  if (request.loading || request.error || !request.data?.has_preferences || !request.data.items?.length) return null;
+  return <section className={`bv-for-you ${arrive}`.trim()} aria-labelledby="bv-for-you-title">
     <h2 id="bv-for-you-title">For you</h2>
-    <ul className="bv-for-you-strip">{request.loading ? Array.from({ length: 5 }, (_, index) => <li key={index} className="bv-for-you-card" aria-hidden="true"><div className="bv-cover bv-cover--loading" style={{ aspectRatio: "2 / 3" }}><ClothBlank index={index} /></div></li>)
-      : request.data.items.map(({ book, reason }) => {
+    <ul className="bv-for-you-strip">{request.data.items.map(({ book, reason }) => {
         const line = reasonLine(reason);
         return <li key={book.id} className="bv-for-you-card"><Link to={`/book/${book.id}`}>
           <BookCover book={{ ...book, cover_image_url: book.cover_image_url ?? book.cover_url }} size="small" decorative />

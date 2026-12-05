@@ -22,7 +22,7 @@ function ShelfItem({ card, n, label, onStart, pending, disabled, lent }) {
 }
 
 // The reader's pinned list (or the shelf's suggestions) with Start on each book; Edit reorders and unpins without dragging.
-export default function UpNext({ pins, suggested, canEdit, readOnly, onPinsChanged, lent }) {
+export default function UpNext({ pins, suggested, canEdit, readOnly, onPinsChanged, lent, arrive = "" }) {
   const go = useNavigate(), command = useReadingCommand("Up next couldn’t start that book. Please try again.");
   const edit = useReadingCommand("Up next couldn’t be updated. Your pins are unchanged.");
   const [editing, setEditing] = useState(false), [pending, setPending] = useState(null);
@@ -40,7 +40,7 @@ export default function UpNext({ pins, suggested, canEdit, readOnly, onPinsChang
   const move = (index, step) => { const next = [...pins]; [next[index], next[index + step]] = [next[index + step], next[index]]; save(next, `${pins[index].title} moved ${step < 0 ? "up" : "down"}`); };
   const unpin = index => save(pins.filter((_, at) => at !== index), `${pins[index].title} unpinned`);
   const done = () => { setEditing(false); editButton.current?.focus(); };
-  return <section className="bv-up-next" aria-labelledby="bv-up-next-title">
+  return <section className={`bv-up-next ${arrive}`.trim()} aria-labelledby="bv-up-next-title">
     <div className="bv-section-head"><div><h2 id="bv-up-next-title">Up next</h2><p className="bv-muted">{pinned ? `Pinned by you · ${pins.length} of ${MAX_PINS}` : "Suggested from your shelf"}</p></div>
       {pinned && canEdit && !readOnly && (editing ? <Button variant="quiet" onClick={done}>Done</Button> : <Button ref={editButton} variant="quiet" onClick={() => setEditing(true)}>Edit</Button>)}</div>
     {editing && pinned ? <>
