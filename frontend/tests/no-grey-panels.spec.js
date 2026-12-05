@@ -132,7 +132,7 @@ for (const name of ["light", "dark"]) test(`the book page at 390, 320 and 200% t
     if (zoom) await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
     await expect(page.locator(".bv-detail-art .bv-cover--ready")).toHaveCount(1);
     const frame = await page.locator(".bv-detail-art .bv-cover").boundingBox();
-    expect(Math.abs(frame.width - 120)).toBeLessThanOrEqual(1);
+    expect(Math.abs(frame.width - 176)).toBeLessThanOrEqual(1); // the phone cover is 176px since mock 1 (approved 6 Dec 2026)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(await greyBehindCovers(page)).toEqual([]);
   }

@@ -186,6 +186,9 @@ export function BrowsePage() {
 // Books the reader signed in from: their history holds the book twice around the sign-in, so Back uses the link instead.
 const signedInFrom = new Set();
 
+// A book's cover colour, only when it is a plain "#rrggbb" (anything else is ignored, so a bad value never reaches the style).
+const tintOf = book => (typeof book?.cover_color === "string" && /^#[0-9a-f]{6}$/i.test(book.cover_color) ? book.cover_color : null);
+
 export function BookPage() {
   const { bookId } = useParams();
   const { labelFor } = useGenres();
@@ -246,7 +249,8 @@ export function BookPage() {
         <div className="bv-book-head"><PageHeading title="Loading your book…" /><div className="bv-skeleton bv-skeleton--title" /></div>
         <div className="bv-book-about"><section className="bv-description" aria-busy="true"><h2>About this book</h2><div className="bv-description-pending" aria-hidden="true"><div className="bv-skeleton bv-skeleton--line" /><div className="bv-skeleton bv-skeleton--line" /><div className="bv-skeleton bv-skeleton--line bv-skeleton--short" /></div></section></div>
       </div></div> : (request.error && !request.data) || !book ? <div key="error" ref={trackError}><EmptyState error title={request.error?.status === 404 ? "This book couldn’t be found." : "This book couldn’t load."} action={<><Button onClick={() => { restoreHeadingFocus.current = true; request.retry(); }}>Try again</Button><ActionLink to="/browse" variant="secondary">Discover books</ActionLink></>}>Try again or explore another title.</EmptyState></div> : <>
-    <article className="bv-detail" aria-labelledby="bv-book-title" ref={trackArticle}>
+    {/* The header band takes a muted tint of the cover's own colour (cover_color, refresh C, mock 1); none when the book has no colour. */}
+    <article className={`bv-detail${tintOf(book) ? " bv-detail--tinted" : ""}`} style={tintOf(book) ? { "--bv-book-tint": tintOf(book) } : undefined} aria-labelledby="bv-book-title" ref={trackArticle}>
       <div className="bv-detail-art"><BookCover book={book} priority size="large" /></div>
       <div className="bv-detail-body">
         <div className="bv-book-head">
