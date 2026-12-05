@@ -542,7 +542,8 @@ test("a shelf pill asks the library a bounded number of times and then stops", a
   app.requests.length = 0;
   await pills.getByRole("button", { name: "More Fantasy" }).click();
   await expect(page.locator(".bv-picks .bv-next-card").first()).toBeVisible();
-  const library = () => app.requests.filter(request => request.path === "/me/library").length;
+  // My Books' first page, asked for ahead once Home settles (instant page switch), is not one of the pill's requests.
+  const library = () => app.requests.filter(request => request.path === "/me/library" && !(isShelfRequest(request) && request.query.get("limit") !== "100")).length;
   const settled = library();
   // "More Fantasy" reads Want to read and what you own: at most two requests per source.
   expect(settled).toBeLessThanOrEqual(4);

@@ -1,3 +1,5 @@
+import { clearRequestCache, dropPrivateRequests } from "./requestCache.js";
+
 const isDev = typeof import.meta !== "undefined" && import.meta.env?.DEV;
 
 const DEFAULT_API_BASE_URL = isDev
@@ -34,6 +36,8 @@ export async function checkService() {
   }
   return !serviceDown;
 }
+// POSTs that only read or only record a visit, so they do not count as changes to the reader's data.
+const NOT_WRITES = new Set(["/me/library/lookup", "/events", "/books/resolve"]);
 let sessionChanges = 0;
 let sessionEpoch = 0;
 let speculativeCalls = 0;
@@ -113,6 +117,12 @@ export async function apiRequest(path, options = {}) {
     throw error;
   }
   if (!quiet) setServiceDown([502, 503, 504].includes(response.status));
+  // A 401 means the session behind every kept answer is in doubt: nothing cached may be shown again until it is asked for afresh.
+  // Early (speculative) requests are exempt: they expect a 401 after a quiet spell, and the account check that follows decides.
+  if (response.status === 401 && !speculative) clearRequestCache();
+  // A write of the reader's own data (GET and the read-only lookup aside) makes every private answer kept so far out of date.
+  const method = String(requestOptions.method || "GET").toUpperCase();
+  if (response.ok && method !== "GET" && method !== "HEAD" && !NOT_WRITES.has(path.split("?")[0]) && !path.startsWith("/auth/")) dropPrivateRequests();
 
   if (response.status === 401 && !skipRefresh && path !== "/auth/refresh" && sessionChanges === 0 && epoch === sessionEpoch) {
     let refreshed = false;

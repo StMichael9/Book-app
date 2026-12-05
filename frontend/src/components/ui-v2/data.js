@@ -56,7 +56,7 @@ export function useRequest(load, key, enabled = true) {
   const loadCurrent = useEffectEvent(load);
   const [attempt, setAttempt] = useState(0);
   const token = `${key}:${attempt}`;
-  const [state, setState] = useState({ token: null, data: null, error: null });
+  const [state, setState] = useState({ token: null, key: null, data: null, error: null });
   useEffect(() => {
     if (!enabled) return undefined;
     let active = true;
@@ -64,13 +64,16 @@ export function useRequest(load, key, enabled = true) {
     // The first read also takes an answer that was started with the account check (api/earlyStart.js), once, instead of asking again.
     const pending = (attempt === 0 ? earlyAnswer(key) : undefined) ?? sharedRequest(key, () => loadCurrent());
     pending.then(
-      (data) => { if (active) setState({ token, data, error: null }); },
-      (error) => { if (active) setState({ token, data: null, error }); },
+      (data) => { if (active) setState({ token, key, data, error: null }); },
+      (error) => { if (active) setState({ token, key, data: null, error }); },
     );
     return () => { active = false; };
   }, [token, enabled, key, attempt]);
   const current = state.token === token;
-  const stale = current ? null : readRequestCache(key);
+  // A retry of the same key keeps this page's own last answer on screen while it asks again. It never falls back to an empty page
+  // just because a write dropped the shared kept answer (api/requestCache.js), and it is only ever this page's own data.
+  const own = !current && state.key === key && state.data != null ? { data: state.data } : null;
+  const stale = current ? null : own ?? readRequestCache(key);
   return {
     data: current ? state.data : stale?.data ?? null,
     loading: enabled ? !(current || stale) : !stale,
