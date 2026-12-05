@@ -31,6 +31,9 @@ def fingerprint(values):
     return hashlib.sha256(json.dumps(values, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
 
 
+HOME_CURRENT_READS = 9
+
+
 class ReadingService(LibraryService):
     def _entry(self, user_id, entry_id):
         entry = self.db.scalar(select(UserBook).where(UserBook.user_id == user_id, UserBook.id == entry_id)
@@ -364,6 +367,7 @@ class ReadingService(LibraryService):
         return AttemptPage(items=[AttemptView.model_validate(row) for row in rows[:limit]],
             next_cursor=rows[limit - 1].id if len(rows) > limit else None)
 
+    # Home shows every current read up to this many (three rows of three on desktop, a swipe row on phones); beyond it, "See all".
     def home(self, user_id):
         def count(state):
             return (select(func.count()).select_from(ReadingAttempt).join(UserBook, ReadingAttempt.user_book_id == UserBook.id)
@@ -372,7 +376,7 @@ class ReadingService(LibraryService):
         # (no rows to carry the counts) needs a second.
         rows = self.db.execute(select(UserBook, ReadingAttempt, count("reading"), count("paused")).join(ReadingAttempt)
             .where(UserBook.user_id == user_id, ReadingAttempt.state == "reading")
-            .options(*_summary_options()).order_by(ReadingAttempt.updated_at.desc(), ReadingAttempt.id.desc()).limit(3)).unique().all()
+            .options(*_summary_options()).order_by(ReadingAttempt.updated_at.desc(), ReadingAttempt.id.desc()).limit(HOME_CURRENT_READS)).unique().all()
         if rows:
             reading_count, paused_count = rows[0][2], rows[0][3]
         else:
