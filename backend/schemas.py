@@ -34,6 +34,7 @@ class BookSchema(BaseModel):
     description: str | None = None
     published_year: int | None = None
     cover_image_url: str | None = None
+    cover_color: str | None = None
     page_count: int | None = None
     isbn13: str | None = None
     english_title: str | None = None

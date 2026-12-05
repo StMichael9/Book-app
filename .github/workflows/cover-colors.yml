@@ -1,0 +1,48 @@
+name: Cover colours
+
+# Works out the main cover colour of listed books that have none yet (books.cover_color), reading the small covers from our
+# covers Worker. Capped per run to stay inside the free daily Worker limit; run again for the rest. Prints counts only.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "How many books this run (blank = 50,000)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bookvane-cover-colors
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment: catalogue-production
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      CATALOGUE_DATABASE_URL: ${{ secrets.CATALOGUE_DATABASE_URL }}
+      COVERS_WORKER_URL: ${{ vars.COVERS_WORKER_URL }}
+      LIMIT: ${{ inputs.limit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt pillow
+      - name: Fill covers
+        run: |
+          args=()
+          if [[ -n "$LIMIT" ]]; then
+            [[ "$LIMIT" =~ ^[0-9]{1,6}$ ]] || exit 1
+            args+=(--limit "$LIMIT")
+          fi
+          python -m data.cover_colors "${args[@]}"

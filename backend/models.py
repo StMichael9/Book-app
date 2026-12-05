@@ -155,6 +155,8 @@ class Book(Base):
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     published_year: Mapped[int | None] = mapped_column(Integer, nullable=True)
     cover_image_url: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # The cover's main colour as "#rrggbb", worked out once by data/cover_colors.py; the book page tints its header with it.
+    cover_color: Mapped[str | None] = mapped_column(String(7), nullable=True)
     source_id: Mapped[str | None] = mapped_column(String(100), nullable=True, unique=True, index=True)
     page_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
     isbn13: Mapped[str | None] = mapped_column(String(13), nullable=True, index=True)
