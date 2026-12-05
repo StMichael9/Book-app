@@ -338,11 +338,11 @@ test("at 1280 Home is dense: three reads across, five Up next across, Can't deci
   const tops = selector => page.locator(selector).evaluateAll(list => list.map(node => Math.round(node.getBoundingClientRect().top)));
   expect(new Set(await tops(".bv-now-card")).size).toBe(1);
   expect(new Set(await tops(".bv-upshelf-item")).size).toBe(1);
-  // Cards are the sheet colour with a 14px radius; the bar is a slim 4px and no wider than its card's text column.
+  // Cards are the sheet colour with a 14px radius; the bar is the 12px fore-edge (mocks 3 revised and 8, approved 6 Dec 2026), no wider than its card's text column.
   for (const card of await cards.all()) {
     await expect(card).toHaveCSS("border-top-left-radius", "14px");
     const bar = await card.locator(".bv-reading-meter").boundingBox(), body = await card.locator(".bv-now-body").boundingBox();
-    expect(bar.height).toBeLessThanOrEqual(4);
+    expect(Math.abs(bar.height - 12)).toBeLessThanOrEqual(0.5);
     expect(bar.width).toBeLessThanOrEqual(body.width + 0.5);
   }
   // Each section spans the content width: nothing leaves more than 120px empty at its right.
@@ -945,4 +945,32 @@ test("a book that is lent out is left out of the suggested Up next and offers no
   await expect(pinned.first()).toContainText(TITLES[0]);
   await expect(pinned.first().getByRole("button")).toHaveCount(0);
   await expect(pinned.nth(1).getByRole("button", { name: `Start reading ${TITLES[1]}` })).toBeVisible();
+});
+
+// ---- Refresh G: Reading now for any number of books (mock 3 revised on desktop, mock 8 on phones; approved 6 Dec 2026) ----
+
+test("at 1440 one book is a wide card, three share a row, five wrap three across; each card keeps its own Update progress", async ({ page, app }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  const titles = ["Middlemarch", "Circe", "Kindred", "Beloved", "Gilead"];
+  const across = async () => page.locator(".bv-now-grid").evaluate(node => getComputedStyle(node).gridTemplateColumns.split(" ").length);
+  for (const [count, expected, kind] of [[1, 1, "one"], [3, 3, "few"], [5, 3, "many"]]) {
+    app.currentReads = titles.slice(0, count).map((title, index) => reading(index + 1, title, 40 + index, 300));
+    await page.goto("/home");
+    await expect(page.locator(".bv-now-card")).toHaveCount(count);
+    await expect(page.locator(".bv-now-grid")).toHaveClass(new RegExp(`bv-now-grid--${kind}`));
+    expect(await across()).toBe(expected);
+    await expect(page.getByRole("button", { name: /^Update progress for / })).toHaveCount(count);
+  }
+});
+
+test("a reading card takes a wash of its cover colour only when cover_color is a plain #rrggbb", async ({ page, app }) => {
+  const tinted = reading(1, "Middlemarch", 87, 320), plain = reading(2, "Circe", 20, 300), bad = reading(3, "Kindred", 5, 200);
+  tinted.entry.book.cover_color = "#2f9e9b"; bad.entry.book.cover_color = "teal";
+  app.currentReads = [tinted, plain, bad];
+  await page.goto("/home");
+  const cards = page.locator(".bv-now-card");
+  await expect(cards).toHaveCount(3);
+  await expect(cards.nth(0)).toHaveClass(/has-tint/);
+  await expect(cards.nth(1)).not.toHaveClass(/has-tint/);
+  await expect(cards.nth(2)).not.toHaveClass(/has-tint/);
 });
