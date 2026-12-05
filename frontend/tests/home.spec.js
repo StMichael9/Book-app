@@ -1000,11 +1000,11 @@ test("Reading now loading shows one soft placeholder card, never a row of blank 
   const home = held();
   await page.route("**/test-api/me/home*", async route => { await home.gate; await route.fallback(); });
   await page.goto("/home");
-  await expect(page.locator(".bv-now-card--placeholder")).toHaveCount(1);
+  await expect(page.locator(".bv-loading-card")).toHaveCount(1);
   await expect(page.getByRole("status", { name: "Loading books" })).toBeVisible();
   await expect(page.locator(".bv-reading-now .bv-skeleton--cover")).toHaveCount(0);
   await expect(page.locator(".bv-up-next, .bv-choose, .bv-for-you")).toHaveCount(0);
   home.release();
-  await expect(page.locator(".bv-now-card--placeholder")).toHaveCount(0);
+  await expect(page.locator(".bv-loading-card")).toHaveCount(0);
   await expect(page.locator(".bv-now-card").first()).toContainText("Middlemarch");
 });

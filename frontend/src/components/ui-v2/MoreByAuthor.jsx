@@ -2,7 +2,8 @@ import { Link, useLocation } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { getAuthorBooks } from "../../api/books.js";
 import { useAuth } from "../../hooks/AuthContext.jsx";
-import { BookCover, ClothBlank } from "./primitives.jsx";
+import { BookCover } from "./primitives.jsx";
+import { useArrival } from "../reading/home/useArrival.js";
 import { bookSummary, useRequest } from "./data.js";
 import "../../styles/ui-v2/book-page.css";
 
@@ -16,18 +17,18 @@ export default function MoreByAuthor({ book }) {
   const author = (book?.authors || []).find(item => Number.isSafeInteger(item?.id) && item.id > 0 && item.name);
   const scope = auth.isAuthenticated ? "in" : "out";
   const request = useRequest(() => getAuthorBooks(author.id, 1), `more-by:${scope}:${auth.sessionGeneration}:${author?.id}`, Boolean(author) && !auth.isLoading);
-  if (!author || request.error) return null;
+  // Below the fold: nothing until the books are here, then a short fade (no blank row of covers; Michael, 6 Dec 2026).
+  const arrive = useArrival(Boolean(request.data));
+  if (!author || request.error || request.loading) return null;
   const others = (request.data?.items || []).filter(item => item.id !== book.id).slice(0, SHOWN);
   if (!request.loading && others.length < 2) return null;
   const from = location.pathname + location.search;
-  return <section className="bv-more-by" aria-labelledby="bv-more-by-title">
+  return <section className={`bv-more-by ${arrive}`.trim()} aria-labelledby="bv-more-by-title">
     <div className="bv-more-by-head">
       <h2 id="bv-more-by-title">More by {author.name}</h2>
       <Link className="bv-more-by-all" to={`/author/${author.id}`}><span>See all</span><ChevronRight aria-hidden="true" /></Link>
     </div>
-    {request.loading
-      ? <div className="bv-more-by-grid" role="status" aria-label="Loading books" aria-busy="true">{Array.from({ length: SHOWN }, (_, index) => <div key={index} aria-hidden="true"><div className="bv-skeleton bv-skeleton--cover"><ClothBlank index={index} /></div><div className="bv-skeleton bv-skeleton--title" /></div>)}</div>
-      : <ul className="bv-more-by-grid">{others.map(item => <li key={item.id}>
+    {<ul className="bv-more-by-grid">{others.map(item => <li key={item.id}>
         <Link className="bv-book-link" to={`/book/${item.id}`} state={{ browseFrom: from, book: bookSummary(item) }} tabIndex={-1} aria-label={`View ${item.title}`}><BookCover book={item} /></Link>
         <h3><Link to={`/book/${item.id}`} state={{ browseFrom: from, book: bookSummary(item) }}>{item.title || "Untitled book"}</Link></h3>
       </li>)}</ul>}

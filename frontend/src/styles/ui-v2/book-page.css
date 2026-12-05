@@ -119,3 +119,5 @@
   ::view-transition-group(bv-book-cover) { animation-duration: 600ms; animation-timing-function: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 20%, 1.051 23.6%, 1.054 26.2%, 1.035 31.3%, 1.003 39.5%, .992 45.5%, 1.001 62%, 1); }
 }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+/* Signed in, "Open or start your reading", "View My Books" and Share share one row: a 20px gap between them (tester F3, 6 Dec 2026). */
+.bv-root .bv-book-actions > :is(.bv-open-link, .bv-text-link) { margin-inline-end: 20px; }

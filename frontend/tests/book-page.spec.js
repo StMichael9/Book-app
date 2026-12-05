@@ -168,18 +168,18 @@ test("More by is hidden with fewer than 2 other books, with no author id, and wh
   await expect(moreBy(page)).toHaveCount(0);
 });
 
-test("while the other books load, More by shows cover skeletons in the same grid", async ({ page, app }) => {
+test("while the other books load, More by draws nothing (no heading, no blank covers), then arrives with a short fade", async ({ page, app }) => {
   await setup(page, app);
   await page.setViewportSize({ width: 1440, height: 900 });
   let release; const held = new Promise(done => { release = done; });
   await page.route(/\/test-api\/authors\/7\/books/, async route => { await held; return route.fallback(); });
   await page.goto("/book/1");
-  await expect(moreBy(page).locator(".bv-skeleton--cover")).toHaveCount(5);
-  const before = await moreBy(page).locator(".bv-more-by-grid").boundingBox();
+  await expect(page.locator("#bv-book-title")).toBeVisible();
+  await expect(page.locator(".bv-more-by")).toHaveCount(0);
+  await expect(page.locator(".bv-skeleton--cover")).toHaveCount(0);
   release();
   await expect(moreBy(page).locator("li")).toHaveCount(5);
-  const after = await moreBy(page).locator(".bv-more-by-grid").boundingBox();
-  expect(Math.abs(before.x - after.x)).toBeLessThanOrEqual(1); expect(Math.abs(before.width - after.width)).toBeLessThanOrEqual(1);
+  await expect(page.locator(".bv-more-by")).toHaveClass(/bv-arrive/);
 });
 
 for (const name of ["light", "dark"]) test(`no sideways scroll at 390, 320 and 200% text; phones centre the cover above the head (mock 1), the two shelf buttons in two columns, Add to list on its own line; ${name}`, async ({ page, app }) => {

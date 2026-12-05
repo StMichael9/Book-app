@@ -64,6 +64,11 @@ const test = base.extend({
         if (state.conflictNext) { state.conflictNext = false; entry = { ...entry, version: entry.version + 1, is_wanted: false }; state.entries.set(id, entry); }
         if (entry && body.expected_version !== entry.version) return reply(409, { detail: { code: "entry_changed", message: "Your library changed on another page. Review its current state and try again.", current: entry } });
         entry = { ...(entry || row(id, false, false)), ...body, version: entry ? entry.version + 1 : 1 };
+        // As the API does: an unsave that leaves nothing on the shelf (and no reading) removes the entry and says so.
+        if (!entry.is_owned && !entry.is_wanted && !entry.reading_state) {
+          state.entries.delete(id);
+          return reply(200, { id: null, entry_id: null, book_id: id, is_owned: false, is_wanted: false, version: null, reading_state: null, removed: true });
+        }
         state.entries.set(id, entry); return reply(200, entry);
       }
       const workspace = path.match(/^\/me\/library\/(\d+)\/reading$/);
@@ -902,4 +907,20 @@ test("on a phone the list rows stay as they were, with no date", async ({ page, 
   await expect(page.locator(".bv-library-row")).toHaveCount(3);
   await expect(page.locator(".bv-library-row").first().locator(".bv-row-finished")).toBeHidden();
   await expect(page.locator(".bv-row-finished:visible")).toHaveCount(0);
+});
+
+test("unsaving the last shelf turns Want to read off, and saving again starts fresh (no stale version, no 409)", async ({ page, app }) => {
+  app.entries.set(1, row(1, false, true));
+  await page.goto("/book/1");
+  const remove = page.getByRole("button", { name: "Remove Library fixture 01 from Want to read", exact: true });
+  await expect(remove).toHaveAttribute("aria-pressed", "true");
+  await remove.click();
+  const add = page.getByRole("button", { name: "Add Library fixture 01 to Want to read", exact: true });
+  await expect(add).toHaveAttribute("aria-pressed", "false");
+  expect(app.entries.has(1)).toBe(false);
+  await add.click();
+  await expect(page.getByRole("button", { name: "Remove Library fixture 01 from Want to read", exact: true })).toHaveAttribute("aria-pressed", "true");
+  const puts = app.requests.filter(request => request.path === "/me/library/books/1" && request.method === "PUT");
+  expect(puts).toHaveLength(2);
+  expect(puts[1].body.expected_version).toBeUndefined();
 });

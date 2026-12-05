@@ -591,3 +591,15 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 .bv-root .bv-save-mark:focus-visible { outline: 3px solid var(--bv-green); outline-offset: 2px; }
 .bv-root .bv-shelf-controls--mark .bv-field-error { margin: 0; padding: 6px 10px; border-radius: var(--bv-radius-field); background: var(--bv-sheet); box-shadow: var(--bv-shadow-sheet); font-size: var(--bv-fs-small); }
 @media (hover: hover) { .bv-root .bv-save-mark:not(:disabled):hover { background: var(--bv-sheet); } .bv-root .bv-save-mark.is-on:not(:disabled):hover { background: var(--bv-green); filter: brightness(1.08); } }
+
+/* No blank rows (Michael, 6 Dec 2026). A skeleton grid shows its first row only; a loading page shows one soft card. */
+.bv-root .bv-skeleton-row { grid-template-rows: auto; grid-auto-rows: 0; row-gap: 0; overflow: hidden; }
+.bv-root .bv-skeleton-row > * { min-height: 0; overflow: hidden; }
+.bv-root .bv-loading-card { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; align-items: center; max-width: 520px; padding: 16px; background: var(--bv-sheet); border-radius: 14px; box-shadow: var(--bv-shadow-sheet); }
+.bv-root .bv-loading-card .bv-cover { aspect-ratio: 2 / 3; }
+.bv-root .bv-loading-card .bv-skeleton--title { width: 70%; margin: 0 0 12px; }
+.bv-root .bv-loading-card .bv-skeleton--line { width: 45%; }
+/* A section that waited for its data fades in once (none with reduced motion). */
+.bv-root .bv-arrive { animation: bv-arrive 200ms ease-out; }
+@keyframes bv-arrive { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .bv-root .bv-arrive { animation: none; } }

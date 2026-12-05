@@ -266,7 +266,15 @@ export function BookGrid({ books, bookshop = false, preview = false }) {
 
 // A page's real heading with skeletons where its data will go, for the moments before the page itself can render.
 export function PageFrame({ title }) {
-  return <section className="bv-container" aria-busy="true"><PageHeading title={title} /><BookSkeletons count={3} /></section>;
+  return <section className="bv-container" aria-busy="true"><PageHeading title={title} /><LoadingCard /></section>;
+}
+
+// One soft card in the shape of a book row (one cover's cloth, two soft lines), for a page whose content is on its way. Michael's rule
+// (6 Dec 2026): no blank rows; cloth for a single cover still loading is fine. "Loading books" is said to screen readers.
+export function LoadingCard() {
+  return <div role="status" aria-label="Loading books" aria-busy="true"><span className="bv-sr-only">Loading books…</span>
+    <div className="bv-loading-card" aria-hidden="true"><div className="bv-cover bv-cover--loading"><ClothBlank /></div>
+      <div className="bv-loading-card-lines"><div className="bv-skeleton bv-skeleton--title" /><div className="bv-skeleton bv-skeleton--line" /></div></div></div>;
 }
 
 // A plain cloth cover with no words, for a book still on its way. Loading places use it instead of an empty outline, so a
@@ -276,10 +284,12 @@ export function ClothBlank({ index = 0 }) {
   return <div className={`bv-jacket bv-jacket--${BLANK_TONES[index % BLANK_TONES.length]} bv-jacket--blank`} aria-hidden="true" />;
 }
 
-export function BookSkeletons({ count = 5 }) {
+// Where the books are the page itself (Discover, My Books, an author, onboarding), one row of covers stands in while they load:
+// the grid shows its first row only, however many columns the screen has, never a wall of blank covers.
+export function BookSkeletons({ count = 6 }) {
   return <div role="status" aria-label="Loading books" aria-busy="true">
     <span className="bv-sr-only">Loading books…</span>
-    <div className="bv-book-grid" aria-hidden="true">{Array.from({ length: count }, (_, index) => <div key={index}>
+    <div className="bv-book-grid bv-skeleton-row" aria-hidden="true">{Array.from({ length: count }, (_, index) => <div key={index}>
       <div className="bv-skeleton bv-skeleton--cover"><ClothBlank index={index} /></div><div className="bv-skeleton bv-skeleton--title" />
       <div className="bv-skeleton bv-skeleton--author" /><div className="bv-skeleton bv-skeleton--action" />
     </div>)}</div>
