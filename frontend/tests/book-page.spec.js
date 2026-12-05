@@ -256,7 +256,8 @@ test("a book with a cover colour gets the tinted header band; the colour comes f
   expect(await article.evaluate(node => getComputedStyle(node, "::before").backgroundImage)).toContain("gradient");
 });
 
-for (const [label, value] of [["no colour yet (null)", null], ["no cover_color field", undefined], ["a value that isn't #rrggbb", "red; background: url(x)"]]) {
+for (const [label, value] of [["no colour yet (null)", null], ["no cover_color field", undefined], ["a value that isn't #rrggbb", "red; background: url(x)"],
+  ["the backend's none (\"\")", ""], ["a near-white cover ground (#eee8e3)", "#eee8e3"], ["a grey (#888888)", "#888888"], ["a near-black (#111111)", "#111111"]]) {
   test(`plain paper with ${label}`, async ({ page, app }) => {
     app.coverColor = value;
     await page.goto("/book/1");

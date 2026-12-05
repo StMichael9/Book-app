@@ -115,6 +115,19 @@ test("on a phone the top bar is a slim logo bar that stays on scroll and shows t
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
 });
 
+test("a guest's phone bar keeps its wordmark and Join free when scrolled, with no centred title over them", async ({ page, app }) => {
+  app.authenticated = false;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/browse");
+  await expect(page.locator(".bv-book-card").first()).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 900));
+  const header = page.locator(".bv-header");
+  await expect(header).toHaveClass(/is-collapsed/);
+  await expect(header).toHaveClass(/bv-header--guest/);
+  await expect(header.locator(".bv-header-title")).toBeHidden();
+  expect(await header.locator(".bv-brand > span").evaluate(node => getComputedStyle(node).opacity)).toBe("1");
+});
+
 test("with reduced motion the phone top bar does not hide", async ({ page, app: _app }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 375, height: 812 });

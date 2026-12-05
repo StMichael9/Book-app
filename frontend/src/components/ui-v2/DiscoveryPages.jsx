@@ -1,4 +1,5 @@
 import LoanBlock from "../lending/LoanBlock.jsx";
+import { usableTint } from "./coverTint.js";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { trackEvent } from "./events.js";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
@@ -187,7 +188,7 @@ export function BrowsePage() {
 const signedInFrom = new Set();
 
 // A book's cover colour, only when it is a plain "#rrggbb" (anything else is ignored, so a bad value never reaches the style).
-const tintOf = book => (typeof book?.cover_color === "string" && /^#[0-9a-f]{6}$/i.test(book.cover_color) ? book.cover_color : null);
+const tintOf = book => usableTint(book?.cover_color);
 
 export function BookPage() {
   const { bookId } = useParams();
