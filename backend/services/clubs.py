@@ -241,6 +241,7 @@ def my_clubs(db: Session, user: User) -> list[dict]:
     other_activity = _clubs_with_other_activity(db, user.id)
     today = _now().date()
     meeting_at = club_meetings.next_meeting_at(db, [r.id for r in rows])
+    covers = _recent_covers(db, [r.id for r in rows])
     items = []
     for r in rows:
         own = progress.get(r.book_id) if r.club_book_id else None
@@ -251,8 +252,27 @@ def my_clubs(db: Session, user: User) -> list[dict]:
                       "next_checkpoint": {k: next_cp[k] for k in ("unit", "value", "due_on", "label")} if next_cp else None,
                       "my_progress": _my_progress(own) if own is not None else None,
                       "new_posts": new_posts.get(r.id, 0), "has_new": new_posts.get(r.id, 0) > 0 or r.id in other_activity,
-                      "checkpoint_due_soon": _due_soon(next_cp, today), "next_meeting_at": meeting_at.get(r.id)})
+                      "checkpoint_due_soon": _due_soon(next_cp, today), "next_meeting_at": meeting_at.get(r.id),
+                      "recent_covers": covers.get(r.id, [])})
     return items
+
+
+RECENT_COVERS = 2
+
+
+def _recent_covers(db: Session, club_ids: list[int]) -> dict[int, list[str]]:
+    """The covers of each club's last few finished books (newest first), for the fan behind the club's card: one statement."""
+    if not club_ids:
+        return {}
+    ranked = (select(ClubBook.club_id, Book.cover_image_url,
+                     func.row_number().over(partition_by=ClubBook.club_id,
+                                            order_by=(ClubBook.ends_on.desc().nulls_last(), ClubBook.id.desc())).label("n"))
+              .join(Book, Book.id == ClubBook.book_id)
+              .where(ClubBook.club_id.in_(club_ids), ClubBook.status == "past", Book.cover_image_url.is_not(None)).subquery())
+    out: dict[int, list[str]] = {}
+    for club_id, cover, _ in db.execute(select(ranked).where(ranked.c.n <= RECENT_COVERS).order_by(ranked.c.club_id, ranked.c.n)):
+        out.setdefault(club_id, []).append(cover)
+    return out
 
 
 def detail(db: Session, club_id: int, user: User, touch: bool = True) -> dict:
