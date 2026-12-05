@@ -193,6 +193,8 @@ export const FROM_YOUR_SHELVES = "From your shelves";
 export const WANT_TO_READ = "Want to read";
 export const OWNED = "Owned";
 export const ADD = "Add";
+// The club menu (owners and admins): books the club read before it came to Bookvane. Michael approved, 5 Dec 2026.
+export const ADD_PAST_BOOKS = "Add past books";
 export const CHOOSE_WHO_RUNS = "Choose who runs the club after you.";
 export const LEAVE_AND_HAND_OVER = "Leave and hand over";
 export const MAKE_OWNER = "Make owner";

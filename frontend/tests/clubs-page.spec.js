@@ -438,6 +438,23 @@ test.describe("Books tab", () => {
     expect(await items(page)).toEqual(["Remove from history"]);
   });
 
+  // ---- Add past books (club menu, owners and admins) ----
+
+  test("Add past books lives in the club menu: one tap adds the book as past, the sheet closes and Read together shows it", async ({ page, app }) => {
+    await page.goto("/clubs/5");
+    const list = await menu(page);
+    await list.getByRole("menuitem", { name: "Add past books" }).click();
+    const sheet = page.getByRole("dialog", { name: "Add past books" });
+    await sheet.getByLabel("Search books").fill("remains");
+    await sheet.getByRole("button", { name: /The Remains of the Day/ }).click();
+    await expect(sheet).toHaveCount(0);
+    expect(sent(app, "POST", "/clubs/5/books").map(request => request.body)).toEqual([{ book_id: 4, status: "past" }]);
+    await expect(page).toHaveURL(/tab=books/);
+    await expect(page.getByLabel("Read together").getByRole("link", { name: "The Remains of the Day" })).toBeVisible();
+    // No page button: the Books tab still has one primary action, Add a book.
+    await expect(page.getByRole("button", { name: "Add past books" })).toHaveCount(0);
+  });
+
   // ---- Add a book ----
 
   test("Add a book with the club reading nothing: search, then Read it now (the default) and Add to club; the reading plan opens filled in", async ({ page, app }) => {
@@ -858,14 +875,14 @@ test.describe("the club menu", () => {
   test("owner: Edit club, Reading plan, Reported posts (n), Delete club; nothing about sharing, inviting or leaving", async ({ page, app: _app }) => {
     await page.goto("/clubs/5");
     await menu(page);
-    await expect.poll(() => items(page)).toEqual(["Edit club", "Reading plan", "Reported posts (2)", "Delete club"]);
+    await expect.poll(() => items(page)).toEqual(["Edit club", "Reading plan", "Add past books", "Reported posts (2)", "Delete club"]);
   });
 
   test("admin: the same without Delete club", async ({ page, app }) => {
     app.myRole = "admin";
     await page.goto("/clubs/5");
     await menu(page);
-    await expect.poll(() => items(page)).toEqual(["Edit club", "Reading plan", "Reported posts (2)"]);
+    await expect.poll(() => items(page)).toEqual(["Edit club", "Reading plan", "Add past books", "Reported posts (2)"]);
   });
 
   test("members have no menu in the header at all", async ({ page, app }) => {
@@ -879,7 +896,7 @@ test.describe("the club menu", () => {
     app.books = app.books.filter(book => book.status !== "current");
     await page.goto("/clubs/5");
     await menu(page);
-    await expect.poll(() => items(page)).toEqual(["Edit club", "Reported posts (2)", "Delete club"]);
+    await expect.poll(() => items(page)).toEqual(["Edit club", "Add past books", "Reported posts (2)", "Delete club"]);
   });
 
   test("Delete club (owner) asks with the full warning; Cancel does nothing, and confirming deletes and goes to /clubs", async ({ page, app }) => {

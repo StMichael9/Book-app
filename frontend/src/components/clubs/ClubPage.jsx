@@ -21,7 +21,7 @@ import Suggestions from "./Suggestions.jsx";
 import ThisWeek from "./ThisWeek.jsx";
 import { useUpdatePage } from "./useUpdatePage.jsx";
 import { clubColor, meetingDay, members as memberCount, named, nextCheckpoint, pageOf } from "./clubFormat.js";
-import { CANCEL, CLUB_TABS, CLUB_TABS_LABEL, DELETE_CLUB, DELETE_CLUB_TEXT, EDIT_CLUB, EDIT_MEETING, PLAN_THE_MEETING, JUST_YOU, LEAVE_CLUB, LEAVE_TEXT, POSTS_OPEN_WHEN_BOOK, READING_PLAN, newPosts, deleteClubTitle, leaveTitle, reportedPosts } from "./clubCopy.js";
+import { ADD_PAST_BOOKS, CANCEL, CLUB_TABS, CLUB_TABS_LABEL, DELETE_CLUB, DELETE_CLUB_TEXT, EDIT_CLUB, EDIT_MEETING, PLAN_THE_MEETING, JUST_YOU, LEAVE_CLUB, LEAVE_TEXT, POSTS_OPEN_WHEN_BOOK, READING_PLAN, newPosts, deleteClubTitle, leaveTitle, reportedPosts } from "./clubCopy.js";
 import "../../styles/ui-v2/clubs.css";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
@@ -86,6 +86,7 @@ export default function ClubPage({ notFound }) {
     { label: EDIT_CLUB, onSelect: () => setSheet("edit") },
     ...(data.next_meeting === null || meeting ? [{ label: meeting ? EDIT_MEETING : PLAN_THE_MEETING, onSelect: () => setSheet("meeting") }] : []),
     ...(current ? [{ label: READING_PLAN, onSelect: () => setSheet("plan") }] : []),
+    { label: ADD_PAST_BOOKS, onSelect: () => setSheet("past") },
     { label: reportedPosts(reports.data?.items?.length ?? 0), onSelect: () => setSheet("reports") },
     ...(owner ? [{ label: DELETE_CLUB, danger: true, onSelect: () => setSheet("delete") }] : []),
   ] : [];
@@ -112,6 +113,7 @@ export default function ClubPage({ notFound }) {
     </TabPanel>
     {sheet === "invite" && <InviteSheet open onClose={() => { close(); refresh(); }} clubId={id} left={left} />}
     {sheet === "edit" && <ClubFormSheet open club={data} onClose={close} onSaved={() => { close(); refresh(); }} />}
+    {sheet === "past" && <AddBookSheet open past onClose={close} clubId={id} onAdded={() => { close(); changeTab("books"); refresh(); }} />}
     {sheet === "book" && <AddBookSheet open onClose={close} clubId={id} hasCurrent={Boolean(current)} onAdded={added => { setNewPlan(added.now ? added.id : null); setSheet(added.now ? "plan-new" : null); refresh(); }} />}
     {sheet === "plan" && current && <ReadingPlanSheet clubId={id} book={current} onClose={close} onChanged={refresh} />}
     {sheet === "plan-new" && data.books.some(item => item.id === newPlan) && <ReadingPlanSheet clubId={id} book={data.books.find(item => item.id === newPlan)} fresh onClose={close} onChanged={refresh} />}

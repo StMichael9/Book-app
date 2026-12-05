@@ -5,7 +5,7 @@ import { getBookSuggestions } from "../../api/suggest.js";
 import { getLibraryPage } from "../../api/reading.js";
 import { BookCover, Button, NativeDialog } from "../ui-v2/primitives.jsx";
 import { localToday } from "../reading/localToday.js";
-import { ADD_A_BOOK, ADD_TO_CLUB, ADD, CHOOSE_WHO_RUNS, FROM_YOUR_SHELVES, LEAVE_AND_HAND_OVER, INVITE_CODE, OWNED, SUGGEST_A_BOOK, WANT_TO_READ, CLUB_SIZE, LINK_COPIED, READ_IT_NEXT, READ_IT_NOW, SAVE, SHARE_INVITE_LINK, SIZE_CHOICES, SIZE_HELP, START_HELP, STOP_THIS_LINK, inviteLine } from "./clubCopy.js";
+import { ADD_A_BOOK, ADD_PAST_BOOKS, ADD_TO_CLUB, ADD, CHOOSE_WHO_RUNS, FROM_YOUR_SHELVES, LEAVE_AND_HAND_OVER, INVITE_CODE, OWNED, SUGGEST_A_BOOK, WANT_TO_READ, CLUB_SIZE, LINK_COPIED, READ_IT_NEXT, READ_IT_NOW, SAVE, SHARE_INVITE_LINK, SIZE_CHOICES, SIZE_HELP, START_HELP, STOP_THIS_LINK, inviteLine } from "./clubCopy.js";
 import { CLUB_COLORS, clubColor, codeOf, shortDate } from "./clubFormat.js";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
@@ -157,7 +157,8 @@ export function HandOverLeaveSheet({ title, members, pending, error, onClose, on
 
 // Add a book, in two steps: find it, then one question: read it now (only when the club isn't reading anything) or read it next.
 // After "Read it now" the parent opens the reading plan, filled in for you.
-export function AddBookSheet({ open, onClose, clubId, hasCurrent, onAdded, suggest = false }) {
+// `past`: a book the club has already read (a club moving to Bookvane). One tap adds it to Read together, with no date.
+export function AddBookSheet({ open, onClose, clubId, hasCurrent, onAdded, suggest = false, past = false }) {
   const [query, setQuery] = useState(""), [results, setResults] = useState([]), [picked, setPicked] = useState(null), [when, setWhen] = useState(hasCurrent ? "next" : "now");
   const [pending, setPending] = useState(false), [error, setError] = useState("");
   const latest = useRef(0);
@@ -192,14 +193,20 @@ export function AddBookSheet({ open, onClose, clubId, hasCurrent, onAdded, sugge
     return () => { gone = true; };
   }, []);
   async function pick(book) {
-    if (!suggest) { setPicked(book); return; }
+    if (!suggest && !past) { setPicked(book); return; }
     if (pending) return;
+    if (past) {
+      setPending(true); setError("");
+      try { await addClubBook(clubId, { book_id: book.id, status: "past" }); onAdded({ past: true }); }
+      catch (failure) { setError(codeOf(failure) === "too_many_books" ? "This club has as many books as it can hold." : SAVE_FAILED); setPending(false); }
+      return;
+    }
     setPending(true); setError("");
     try { await suggestBook(clubId, book.id); onAdded({ suggested: true }); } catch { setError(SAVE_FAILED); setPending(false); }
   }
   const shown = query.trim().length >= 2 ? results : [];
   const authorOf = book => (typeof book.authors?.[0] === "string" ? book.authors[0] : book.authors?.[0]?.name);
-  return <NativeDialog open={open} onClose={() => { if (!pending) onClose(); }} title={picked ? picked.title : suggest ? SUGGEST_A_BOOK : ADD_A_BOOK} className="bv-club-sheet">
+  return <NativeDialog open={open} onClose={() => { if (!pending) onClose(); }} title={picked ? picked.title : past ? ADD_PAST_BOOKS : suggest ? SUGGEST_A_BOOK : ADD_A_BOOK} className="bv-club-sheet">
     {!picked ? <>
       <div className="bv-field"><label htmlFor="bv-club-find">Search books</label><input id="bv-club-find" type="search" placeholder="Search by title or author" value={query} maxLength={200} autoComplete="off" onChange={event => setQuery(event.target.value)} /></div>
       {query.trim().length < 2 && shelves.length > 0 && <section className="bv-club-shelves" aria-labelledby="bv-club-shelves-h"><h3 id="bv-club-shelves-h" className="bv-club-label">{FROM_YOUR_SHELVES}</h3>
