@@ -62,3 +62,31 @@ test.describe("phone", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 });
+
+// ---- Refresh E: a fan of the club's covers on a wash of its colour (mock 5, approved 6 Dec 2026) ----
+
+test.describe("club fans", () => {
+  test.use({ viewport: { width: 1440, height: 1000 } });
+
+  test("now reading in front and up to two books read together behind, from recent_covers; no thick coloured edge", async ({ page, app }) => {
+    app.clubs[0].recent_covers = ["/c/a.jpg", "/c/b.jpg", "/c/c.jpg"];
+    await page.goto("/clubs");
+    const fan = row(page).locator(".bv-club-fan");
+    await expect(fan).toHaveAttribute("aria-hidden", "true");
+    await expect(fan.locator(".is-front")).toHaveCount(1);
+    await expect(fan.locator(".is-behind")).toHaveCount(2);
+    expect(await row(page).evaluate(node => getComputedStyle(node).borderLeftWidth)).toBe("0px");
+    expect(await row(page).evaluate(node => getComputedStyle(node).backgroundImage)).toContain("gradient");
+  });
+
+  test("no past books: the fan holds only the current cover; no covers at all: no fan", async ({ page, app }) => {
+    app.clubs[0].recent_covers = [];
+    await page.goto("/clubs");
+    await expect(row(page).locator(".bv-club-fan .is-front")).toHaveCount(1);
+    await expect(row(page).locator(".bv-club-fan .is-behind")).toHaveCount(0);
+    app.clubs[0].current_book = null;
+    await page.goto("/clubs");
+    await expect(row(page)).toBeVisible();
+    await expect(row(page).locator(".bv-club-fan")).toHaveCount(0);
+  });
+});
