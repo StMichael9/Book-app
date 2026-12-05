@@ -974,3 +974,37 @@ test("a reading card takes a wash of its cover colour only when cover_color is a
   await expect(cards.nth(1)).not.toHaveClass(/has-tint/);
   await expect(cards.nth(2)).not.toHaveClass(/has-tint/);
 });
+
+// ---- Home's secondary sections arrive when their data does; no blank rows (Michael, 6 Dec 2026) ----
+
+const held = () => { let release; const gate = new Promise(done => { release = done; }); return { gate, release }; };
+
+test("For you draws nothing while it loads (no heading, no blank covers), then arrives with a short fade", async ({ page, app }) => {
+  app.currentReads = [reading(1, "Middlemarch", 87, 320)];
+  const forYou = held();
+  await page.route("**/test-api/me/for-you*", async route => { await forYou.gate;
+    await route.fulfill({ json: { has_preferences: true, items: [{ book: { id: 31, title: "For You Book", authors: [{ id: 1, name: "Some Author" }], cover_image_url: null }, reason: null }] } }); });
+  await page.goto("/home");
+  await expect(page.locator(".bv-now-card").first()).toBeVisible();
+  await page.waitForTimeout(800);
+  await expect(page.getByRole("heading", { name: "For you", exact: true })).toHaveCount(0);
+  await expect(page.locator(".bv-for-you-card")).toHaveCount(0);
+  forYou.release();
+  await expect(page.getByRole("heading", { name: "For you", exact: true })).toBeVisible();
+  await expect(page.locator(".bv-for-you")).toHaveClass(/bv-arrive/);
+  await expect(page.locator(".bv-for-you-card")).toHaveCount(1);
+});
+
+test("Reading now loading shows one soft placeholder card, never a row of blank covers", async ({ page, app }) => {
+  app.currentReads = [reading(1, "Middlemarch", 87, 320)];
+  const home = held();
+  await page.route("**/test-api/me/home*", async route => { await home.gate; await route.fallback(); });
+  await page.goto("/home");
+  await expect(page.locator(".bv-now-card--placeholder")).toHaveCount(1);
+  await expect(page.getByRole("status", { name: "Loading books" })).toBeVisible();
+  await expect(page.locator(".bv-reading-now .bv-skeleton--cover")).toHaveCount(0);
+  await expect(page.locator(".bv-up-next, .bv-choose, .bv-for-you")).toHaveCount(0);
+  home.release();
+  await expect(page.locator(".bv-now-card--placeholder")).toHaveCount(0);
+  await expect(page.locator(".bv-now-card").first()).toContainText("Middlemarch");
+});
