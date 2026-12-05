@@ -213,3 +213,10 @@
   .bv-root .bv-header, .bv-root .bv-header-title, .bv-root .bv-header .bv-brand > span { transition: none; }
   .bv-root .bv-dialog[open] { animation: none; }
 }
+
+/* Post-release fixes (6 Dec 2026). A guest's bar holds Sign in and Join free on the right, so it keeps the wordmark and shows no
+   centred title (they would collide); it still turns translucent once the heading is under it. */
+@media (max-width: 700px) {
+  .bv-root .bv-header--guest .bv-header-title { display: none; }
+  .bv-root .bv-header--guest.is-collapsed .bv-brand > span { opacity: 1; }
+}
