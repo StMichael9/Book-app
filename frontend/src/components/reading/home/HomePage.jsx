@@ -46,7 +46,9 @@ function ReadingCard({ read, onSaved, onFinished, readOnly, clubs }) {
   const percent = progress && (progress.max ? Math.min(100, Math.round(100 * progress.value / progress.max)) : null);
   const started = shortDate(attempt.started_on);
   const [open, setOpen] = useState(false);
-  return <article className="bv-now-card">
+  // A soft wash of the cover's own colour across the card's top (refresh G, mock 8); none without a plain #rrggbb.
+  const tint = typeof book.cover_color === "string" && /^#[0-9a-f]{6}$/i.test(book.cover_color) ? book.cover_color : null;
+  return <article className={`bv-now-card${tint ? " has-tint" : ""}`} style={tint ? { "--bv-book-tint": tint } : undefined}>
     <BookCover book={book} priority />
     <div className="bv-now-body">
       <h3><Link to={`/my-books/${entry.id}`} state={{ entry }}>{book.title}</Link></h3>
@@ -138,7 +140,8 @@ export default function ReadingHomePage() {
       <div className="bv-section-head"><h2 id="bv-now-title">Reading now</h2>{!request.loading && !request.error && readingCount > reads.length && <TextLink to="/my-books?status=reading">See all current reads ({readingCount})</TextLink>}</div>
       {request.loading ? <BookSkeletons count={2} /> : request.error ? <EmptyState error title="Your reading couldn’t load." action={<Button onClick={request.retry}>Try again</Button>}>Your books haven’t changed.</EmptyState>
         : cards.length ? <>
-          <ul className={`bv-now-grid${narrow ? " bv-now-swipe" : ""}`} ref={swipe} onScroll={narrow ? scrolled : undefined}>{cards.map(card => <li key={(card.finished || card.read).entry.id}
+          {/* Desktop (refresh G, mock 3 revised): one book is a wide card, two or three share a row, four or more wrap three across. */}
+          <ul className={`bv-now-grid bv-now-grid--${cards.length === 1 ? "one" : cards.length <= 3 ? "few" : "many"}${narrow ? " bv-now-swipe" : ""}`} style={{ "--bv-now-count": cards.length }} ref={swipe} onScroll={narrow ? scrolled : undefined}>{cards.map(card => <li key={(card.finished || card.read).entry.id}
             onFocus={narrow ? event => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" }) : undefined}>{card.finished
             ? <FinishedCard finished={card.finished} readOnly={library.readOnly} onSaved={result => library.rememberEntries([result.entry])} />
             : <ReadingCard read={card.read} readOnly={library.readOnly} clubs={clubs} onSaved={saved(card.read)} onFinished={finished(card.read, card.index)} />}</li>)}</ul>

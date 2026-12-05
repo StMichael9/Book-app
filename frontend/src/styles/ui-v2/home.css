@@ -156,3 +156,40 @@
   /* At normal text size the label fits on one line; at 200% text it may wrap rather than push the card sideways. */
   .bv-root .bv-button.bv-soft-action { white-space: normal; }
 }
+
+/* Refresh G (mock 3 revised for desktop, mock 8 for phones; approved by Michael 6 Dec 2026). Each book being read keeps its own
+   card, cover first, its own fore-edge progress and its own Update progress. */
+.bv-root .bv-now-card { position: relative; overflow: hidden; }
+.bv-root .bv-now-card > * { position: relative; }
+.bv-root .bv-now-card.has-tint::before { content: ""; position: absolute; inset: 0 0 50% 0; pointer-events: none; background: linear-gradient(to bottom, color-mix(in oklab, var(--bv-book-tint) 22%, var(--bv-sheet)), var(--bv-sheet)); }
+.bv-root .bv-now-card .bv-cover { box-shadow: var(--bv-shadow-cover); }
+/* The progress is the book's fore-edge: fine page lines, the part read inked. */
+.bv-root .bv-now-body .bv-reading-meter { height: 12px; border-radius: 3px; background: repeating-linear-gradient(to right, var(--bv-sheet) 0 2px, var(--bv-line) 2px 3px); box-shadow: inset 0 0 0 1px var(--bv-line); }
+.bv-root .bv-now-body .bv-reading-meter::-webkit-progress-bar { background: repeating-linear-gradient(to right, var(--bv-sheet) 0 2px, var(--bv-line) 2px 3px); }
+.bv-root .bv-now-body .bv-reading-meter::-webkit-progress-value { background: repeating-linear-gradient(to right, var(--bv-green) 0 2px, color-mix(in oklab, var(--bv-green) 70%, var(--bv-paper)) 2px 3px); }
+.bv-root .bv-now-body .bv-reading-meter::-moz-progress-bar { background: repeating-linear-gradient(to right, var(--bv-green) 0 2px, color-mix(in oklab, var(--bv-green) 70%, var(--bv-paper)) 2px 3px); }
+@media (min-width: 701px) {
+  .bv-root .bv-now-grid--one { grid-template-columns: minmax(0, 1fr); }
+  .bv-root .bv-now-grid--one .bv-now-card { grid-template-columns: 180px minmax(0, 1fr); gap: 34px; align-items: center; padding: 28px; }
+  .bv-root .bv-now-grid--one .bv-now-body h3 { font-size: var(--bv-fs-section); }
+  .bv-root .bv-now-grid--one .bv-reading-meter { max-width: 520px; }
+}
+/* Two or three in a row and four or more three across from 1100px; a tablet keeps the two-across grid. */
+@media (min-width: 1100px) {
+  .bv-root .bv-now-grid--few { grid-template-columns: repeat(var(--bv-now-count), minmax(0, 1fr)); }
+  .bv-root .bv-now-grid--many { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bv-root :is(.bv-now-grid--few, .bv-now-grid--many) .bv-now-card { grid-template-columns: 116px minmax(0, 1fr); gap: 20px; align-items: center; padding: 22px; }
+}
+/* Phones: large rounded cards that snap one by one, the next peeking in; the button runs the card's width at 44px. */
+@media (max-width: 700px) {
+  .bv-root .bv-now-swipe .bv-now-card { border-radius: 22px; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 16px; box-shadow: 0 1px 2px #0000000f, 0 8px 24px #3a2a1414; }
+  .bv-root[data-theme="dark"] .bv-now-swipe .bv-now-card { box-shadow: var(--bv-shadow-sheet); }
+  .bv-root .bv-now-swipe .bv-now-body .bv-soft-action { width: 100%; min-height: 44px; padding-inline: 10px; white-space: nowrap; }
+  .bv-root .bv-now-dots i { width: 7px; height: 7px; background: color-mix(in oklab, var(--bv-ink) 25%, transparent); }
+  .bv-root .bv-now-dots i.on { background: var(--bv-ink); }
+}
+/* The narrowest phones (320px) keep the earlier, tighter card so the button's words stay on one line inside it. */
+@media (max-width: 360px) {
+  .bv-root .bv-now-swipe .bv-now-card { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
+  .bv-root .bv-now-swipe .bv-now-body .bv-soft-action { width: auto; padding-inline: revert-layer; white-space: normal; }
+}

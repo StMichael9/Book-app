@@ -130,12 +130,14 @@ const SHELF_NOTES = {
   v3: "Want to read and Owned are separate. Changing one keeps the other.",
   legacy: "Want it, or already own it? Choose a shelf for this book.",
 };
+// Discover's grid, where each card has only the save mark (approved by Michael 6 Dec 2026). The book page keeps its own line.
+const MARK_NOTE = "Tap the mark to save a book to Want to read.";
 const ShelfNoteContext = createContext(null);
 
-export function ShelfNote({ children }) {
+export function ShelfNote({ children, mark = false }) {
   const { mode } = useUserBooks();
   const id = useId();
-  const text = SHELF_NOTES[mode];
+  const text = mark ? MARK_NOTE : SHELF_NOTES[mode];
   return <ShelfNoteContext.Provider value={text ? id : null}>{text && <p id={id} className="bv-sr-only">{text}</p>}{children}</ShelfNoteContext.Provider>;
 }
 
