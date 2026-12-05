@@ -1,4 +1,4 @@
-import { expect, sent, test } from "./support/clubsFixture.js";
+import { expect, test } from "./support/clubsFixture.js";
 
 // Unread dots (clubs next step 2): a dot on the Clubs nav item when any club has_new, and on that club's row. Browser fixtures only.
 const desktopClubs = page => page.locator(".bv-desktop-nav").getByRole("link", { name: /^Clubs/ });
@@ -41,10 +41,12 @@ test.describe("desktop", () => {
     await row(page).click();
     await expect(page).toHaveURL(/\/clubs\/5$/);
     app.clubs[0].has_new = false; // the server marks the club seen when it is opened
-    const before = sent(app, "GET", "/me/clubs").length;
-    await page.goBack();
+    // Wait for the very request that leaving the club makes, not for a count within a time window.
+    const asked = page.waitForResponse(response => { const url = new URL(response.url()); return url.pathname.endsWith("/me/clubs") && response.request().method() === "GET"; }, { timeout: 30000 });
+    await desktopClubs(page).click();
+    await expect(page).toHaveURL(/\/clubs$/);
+    expect((await (await asked).json()).items[0].has_new).toBe(false);
     await expect(row(page)).toBeVisible();
-    await expect.poll(() => sent(app, "GET", "/me/clubs").length).toBeGreaterThan(before);
     await expect(desktopClubs(page).locator(".bv-new-dot")).toHaveCount(0, { timeout: 15000 });
   });
 });
