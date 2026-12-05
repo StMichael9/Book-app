@@ -139,7 +139,9 @@ export function ShelfNote({ children }) {
   return <ShelfNoteContext.Provider value={text ? id : null}>{text && <p id={id} className="bv-sr-only">{text}</p>}{children}</ShelfNoteContext.Provider>;
 }
 
-export function ShelfActions({ book, compact = false, hideError = false }) {
+// `mark`: Discover's one quiet save mark on the cover (refresh F, mock 6, approved by Michael 6 Dec 2026). Want to read only, drawn as a
+// round icon toggle; its name, pressed state, saving state and errors are the same as the button's. I own it stays on the book page.
+export function ShelfActions({ book, compact = false, hideError = false, mark = false }) {
   const location = useLocation();
   const navigate = useNavigate();
   const auth = useAuth();
@@ -198,14 +200,17 @@ export function ShelfActions({ book, compact = false, hideError = false }) {
     return () => setQuietToast(false);
   }, [why, setQuietToast]);
   function closeWhy() { setWhy(null); requestAnimationFrame(() => controls.current?.querySelector('[data-shelf="want"]')?.focus()); }
-  return <div ref={controls} className={`bv-shelf-controls ${compact ? "bv-shelf-controls--compact" : ""}`}>
+  return <div ref={controls} className={`bv-shelf-controls ${compact ? "bv-shelf-controls--compact" : ""}${mark ? " bv-shelf-controls--mark" : ""}`}>
     <div className="bv-shelf-actions" role="group" aria-label={`Shelf for ${book.title}`}>
-      {["want", "owned"].map((value) => {
+      {(mark ? ["want"] : ["want", "owned"]).map((value) => {
         const selected = known && (library.mode === "v3" ? entry?.[value === "owned" ? "is_owned" : "is_wanted"] : status === value);
         const Icon = selected ? Check : value === "want" ? Bookmark : BookOpen;
         // One wording everywhere: "Want to read" and "I own it" on the buttons, "Owned" once chosen. Narrow cards stack them.
         const visible = busy && pending === value ? (slow ? "Still saving…" : "Saving…") : value === "want" ? "Want to read" : selected ? "Owned" : "I own it";
         const action = `${selected ? "Remove" : "Add"} ${book.title} ${selected ? "from" : "to"} ${value === "owned" ? "Owned" : "Want to read"}`;
+        if (mark) return <button key={value} type="button" className={`bv-save-mark${selected ? " is-on" : ""}`} data-shelf={value} disabled={busy || blocked}
+          aria-pressed={Boolean(selected)} aria-describedby={noteHidden ? pageNote || undefined : helperId} aria-busy={busy || undefined} aria-label={action} title={visible}
+          onClick={() => saveToShelf(value)}><Bookmark aria-hidden="true" fill={selected ? "currentColor" : "none"} /></button>;
         return <Button key={value}
           variant={selected ? "saved" : compact || value === "owned" ? "secondary" : "primary"}
           data-shelf={value} disabled={busy || blocked} aria-pressed={Boolean(selected)} aria-describedby={noteHidden ? pageNote || undefined : helperId}
@@ -227,7 +232,7 @@ export function ShelfActions({ book, compact = false, hideError = false }) {
   </div>;
 }
 
-export function BookCard({ book, priority, buyUrl, preview = false }) {
+export function BookCard({ book, priority, buyUrl, preview = false, saveMark = false }) {
   const location = useLocation();
   const state = { browseFrom: location.pathname === "/browse" ? location.pathname + location.search : "/browse", book: bookSummary(book) };
   const card = useRef(null);
@@ -245,7 +250,7 @@ export function BookCard({ book, priority, buyUrl, preview = false }) {
     <h3><Link to={`/book/${book.id}`} state={state}>{book.title || "Untitled book"}</Link></h3>
     <EnglishTitle book={book} />
     <p className="bv-author"><AuthorLinks authors={book.authors} /></p>
-    {!preview && <ShelfActions book={book} compact />}
+    {!preview && <ShelfActions book={book} compact mark={saveMark} />}
     {buyUrl && <a className="bv-buy-link" href={buyUrl} target="_blank" rel="noopener noreferrer sponsored" onClick={() => trackEvent("get_copy_click", { placement: "want_card" })}>Find on Bookshop <ArrowRight aria-hidden="true" /></a>}
   </article>;
 }

@@ -27,7 +27,7 @@ const test = base.extend({
       if (path === "/me/library/lookup") return reply(200, { items: body.book_ids.map(id => ({ book_id: id, entry_id: state.wanted.has(id) ? 500 + id : null, is_owned: false, is_wanted: state.wanted.has(id), version: state.wanted.has(id) ? 1 : null })) });
       if (path === "/books") { const items = state.browseItems || LEGUIN.slice(0, 20); return reply(200, { items, total: items.length, page: 1, size: 20 }); }
       const one = path.match(/^\/books\/(\d+)$/);
-      if (one) return reply(200, { ...(state.coverBooks || LEGUIN)[Number(one[1]) - 1], tags: [{ id: genreId("fantasy"), name: "fantasy" }] });
+      if (one) return reply(200, { ...(state.coverBooks || LEGUIN)[Number(one[1]) - 1], tags: [{ id: genreId("fantasy"), name: "fantasy" }], ...(state.coverColor !== undefined ? { cover_color: state.coverColor } : {}) });
       if (/\/description$/.test(path)) return reply(404, { detail: "Not found" });
       const author = path.match(/^\/authors\/(\d+)$/);
       if (author) return AUTHORS[author[1]] ? reply(200, { ...AUTHORS[author[1]], bio: "Ignored bio.", photo_url: "https://covers.openlibrary.org/a/id/1-M.jpg" }) : reply(404, { detail: "Not found" });
@@ -182,7 +182,7 @@ test("while the other books load, More by shows cover skeletons in the same grid
   expect(Math.abs(before.x - after.x)).toBeLessThanOrEqual(1); expect(Math.abs(before.width - after.width)).toBeLessThanOrEqual(1);
 });
 
-for (const name of ["light", "dark"]) test(`no sideways scroll at 390, 320 and 200% text; phones put the cover beside the head, the two shelf buttons in two columns, Add to list on its own line; ${name}`, async ({ page, app }) => {
+for (const name of ["light", "dark"]) test(`no sideways scroll at 390, 320 and 200% text; phones centre the cover above the head (mock 1), the two shelf buttons in two columns, Add to list on its own line; ${name}`, async ({ page, app }) => {
   await theme(page, name);
   await setup(page, app);
   for (const [width, zoom] of [[390, false], [320, false], [390, true]]) {
@@ -193,9 +193,10 @@ for (const name of ["light", "dark"]) test(`no sideways scroll at 390, 320 and 2
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (zoom) continue;
     const art = await page.locator(".bv-detail-art .bv-cover").boundingBox(), head = await page.locator(".bv-book-head").boundingBox();
-    expect(Math.abs(art.width - 120)).toBeLessThanOrEqual(1);
-    expect(head.x).toBeGreaterThanOrEqual(art.x + art.width);              // beside the cover
-    expect(Math.abs(head.y - art.y)).toBeLessThanOrEqual(2);
+    // Mock 1 (approved by Michael 6 Dec 2026): a 176px cover, centred, with the head under it.
+    expect(Math.abs(art.width - 176)).toBeLessThanOrEqual(1);
+    expect(Math.abs(art.x + art.width / 2 - width / 2)).toBeLessThanOrEqual(2);
+    expect(head.y).toBeGreaterThanOrEqual(art.y + art.height);
     const want = await page.locator("[data-shelf=want]").boundingBox(), own = await page.locator("[data-shelf=owned]").boundingBox(), add = await page.getByRole("button", { name: "Add to list" }).boundingBox();
     expect(Math.abs(want.y - own.y)).toBeLessThanOrEqual(1); expect(want.x + want.width).toBeLessThanOrEqual(own.x);
     expect(add.y).toBeGreaterThan(want.y + want.height - 1);
@@ -243,3 +244,24 @@ test("the Open link goes to start or open the reading, and shows only when readi
   await expect(page.locator(".bv-detail")).toBeVisible();
   await expect(page.getByRole("link", { name: "Open or start your reading" })).toHaveCount(0);
 });
+
+// ---- Refresh C: the cover leads and the header takes the cover's colour (mock 1, approved 6 Dec 2026) ----
+
+test("a book with a cover colour gets the tinted header band; the colour comes from cover_color", async ({ page, app }) => {
+  app.coverColor = "#c8a46e";
+  await page.goto("/book/1");
+  const article = page.locator("article.bv-detail");
+  await expect(article).toHaveClass(/bv-detail--tinted/);
+  expect(await article.evaluate(node => node.style.getPropertyValue("--bv-book-tint"))).toBe("#c8a46e");
+  expect(await article.evaluate(node => getComputedStyle(node, "::before").backgroundImage)).toContain("gradient");
+});
+
+for (const [label, value] of [["no colour yet (null)", null], ["no cover_color field", undefined], ["a value that isn't #rrggbb", "red; background: url(x)"]]) {
+  test(`plain paper with ${label}`, async ({ page, app }) => {
+    app.coverColor = value;
+    await page.goto("/book/1");
+    await expect(page.locator("#bv-book-title")).toBeVisible();
+    await expect(page.locator("article.bv-detail")).not.toHaveClass(/bv-detail--tinted/);
+    expect(await page.locator("article.bv-detail").evaluate(node => node.getAttribute("style"))).toBeNull();
+  });
+}

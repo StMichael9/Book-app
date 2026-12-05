@@ -83,3 +83,26 @@
 .bv-root .bv-copy-link--pill { padding: 0 20px; border: 1px solid var(--bv-control); border-radius: var(--bv-radius-pill); }
 .bv-root .bv-copy-note { margin: 8px 0 0; font-size: var(--bv-fs-helper); color: var(--bv-muted); }
 .bv-root .bv-workspace-about .bv-copy-block { margin-top: 14px; }
+
+/* Refresh C (mock 1, approved by Michael 6 Dec 2026). The cover leads: a soft spine on its left edge and a lifted shadow. When the
+   book has a cover colour, a band behind the header carries a muted tint of it (26% into paper, 30% in dark), fading out before
+   About this book, so text always sits on paper. Without a colour the page is plain paper, as before. */
+.bv-root .bv-detail { position: relative; }
+.bv-root .bv-detail--tinted::before { content: ""; position: absolute; z-index: -1; top: -96px; left: 50%; width: 100vw; transform: translateX(-50%); height: calc(100% - 40px); max-height: 640px;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--bv-book-tint) 26%, var(--bv-paper)) 0%, color-mix(in oklab, var(--bv-book-tint) 14%, var(--bv-paper)) 62%, var(--bv-paper) 100%); pointer-events: none; }
+.bv-root[data-theme="dark"] .bv-detail--tinted::before { background: linear-gradient(to bottom, color-mix(in oklab, var(--bv-book-tint) 30%, var(--bv-paper)) 0%, color-mix(in oklab, var(--bv-book-tint) 16%, var(--bv-paper)) 62%, var(--bv-paper) 100%); }
+.bv-root main:has(.bv-detail--tinted) { isolation: isolate; overflow-x: clip; }
+.bv-root .bv-detail-art .bv-cover { border-radius: 3px 6px 6px 3px; box-shadow: 0 1px 2px #3a2a1418, 0 10px 28px #3a2a1426, 0 28px 60px #3a2a1414; }
+.bv-root .bv-detail-art .bv-cover::after { content: ""; position: absolute; z-index: 2; inset: 0 auto 0 0; width: 14px; pointer-events: none; background: linear-gradient(to right, #0000002e, #ffffff1f 35%, #00000014 60%, transparent); }
+.bv-root[data-theme="dark"] .bv-detail-art .bv-cover { box-shadow: 0 1px 2px #0004, 0 12px 32px #0007; }
+@media (min-width: 701px) { .bv-root .bv-detail { align-items: center; } .bv-root .bv-detail-art { align-self: start; } }
+/* A phone: the cover centred (176px), then the title, the author, the facts and the two shelf buttons, centred under it. */
+@media (max-width: 700px) {
+  .bv-root .bv-detail { grid-template-columns: minmax(0, 1fr); grid-template-areas: "art" "head" "actions" "about"; justify-items: stretch; }
+  .bv-root .bv-detail-art { justify-self: center; padding-top: 8px; }
+  .bv-root .bv-detail-art .bv-cover { width: 176px; }
+  .bv-root .bv-book-head { text-align: center; padding-top: 20px; }
+  .bv-root .bv-book-head .bv-book-metadata { justify-content: center; }
+  .bv-root .bv-book-actions .bv-shelf-controls { justify-content: center; }
+  .bv-root .bv-detail--tinted::before { top: -72px; max-height: 560px; }
+}

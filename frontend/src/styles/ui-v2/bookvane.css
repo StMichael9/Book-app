@@ -578,3 +578,16 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 
 /* "Something new" dot: the Clubs nav item and a club's row. Small, rust, never a count. */
 .bv-root .bv-new-dot { display: inline-block; width: 7px; height: 7px; margin-inline-start: 6px; border-radius: 50%; background: var(--bv-rust); vertical-align: 0.35em; flex: none; }
+
+/* Refresh F (mock 6, approved by Michael 6 Dec 2026): Discover's one save mark, a round Want to read toggle on the cover's corner. */
+.bv-root .bv-book-card { position: relative; }
+.bv-root .bv-shelf-controls--mark { position: absolute; top: 8px; right: 8px; z-index: 2; display: grid; justify-items: end; gap: 6px; max-width: calc(100% - 16px); }
+.bv-root .bv-save-mark { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: color-mix(in oklab, var(--bv-sheet) 90%, transparent); color: var(--bv-green); box-shadow: 0 1px 3px #0003, 0 4px 10px #3a2a1418; }
+.bv-root .bv-save-mark svg { width: 20px; height: 20px; }
+.bv-root .bv-save-mark.is-on { background: var(--bv-green); color: var(--bv-on-green); }
+.bv-root .bv-save-mark:disabled { cursor: default; opacity: .7; }
+.bv-root .bv-save-mark[aria-busy="true"] { opacity: .6; }
+.bv-root .bv-save-mark:focus-visible { outline: 3px solid var(--bv-green); outline-offset: 2px; }
+.bv-root .bv-shelf-controls--mark .bv-field-error { margin: 0; padding: 6px 10px; border-radius: var(--bv-radius-field); background: var(--bv-sheet); box-shadow: var(--bv-shadow-sheet); font-size: var(--bv-fs-small); }
+@media (hover: hover) { .bv-root .bv-save-mark:not(:disabled):hover { background: var(--bv-sheet); } .bv-root .bv-save-mark.is-on:not(:disabled):hover { background: var(--bv-green); filter: brightness(1.08); } }
