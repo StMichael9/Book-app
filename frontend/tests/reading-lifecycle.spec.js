@@ -163,6 +163,8 @@ const test = base.extend({
       if (path === "/events") return route.fulfill({ status: 204, body: "" }); // the once-per-session visit count, sent only to signed-out visitors
       if (path === "/me/loans" && route.request().method() === "GET") return route.fulfill({ status: 200, json: { items: [] } }); // My Books and Home ask for open loans; none here
       if (path === "/me/clubs") return route.fulfill({ status: 200, json: { items: [] } });
+      if (path === "/me/for-you") return route.fulfill({ status: 200, json: { items: [], has_preferences: false } });
+      if (path === "/me/preferences" && method === "GET") return route.fulfill({ status: 200, json: [] });
       state.errors.push(`Unhandled request ${method} ${path}`);
       return reply(500, {});
     });
@@ -252,7 +254,7 @@ test("UI refactor catalogue and private library titles open personal workspaces"
 test("UI current-state facets keep past readings inside the book without overlap badges", async ({ page, app }) => {
   await page.goto("/my-books?status=finished");
   await expect(page.getByText("Earlier readings are kept in each book’s Reading history.", { exact: true })).toBeVisible();
-  await expect(page.getByText("No books match these filters", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "No finished books yet.", exact: true })).toBeVisible();
   await expect(page.locator(".bv-personal-book")).toHaveCount(0);
   await page.getByRole("button", { name: /^Reading/ }).click();
   await expect(page.locator(".bv-personal-book-state").first()).toContainText("Reading");

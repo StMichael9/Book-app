@@ -18,7 +18,7 @@ const test = base.extend({
       if (!url.pathname.startsWith("/test-api/")) return route.continue();
       const path = url.pathname.slice("/test-api".length);
       const body = ["POST", "PUT", "PATCH"].includes(method) ? route.request().postDataJSON() : null;
-      state.requests.push({ path, method, body });
+      state.requests.push({ path, method, body, query: url.searchParams });
       const reply = (status, json) => route.fulfill({ status, json });
       if (path === "/events") return route.fulfill({ status: 204, body: "" });
       if (path === "/auth/refresh") return reply(200, {});
@@ -45,6 +45,8 @@ const test = base.extend({
       if (path === "/me/up-next" || path === "/me/stats") return reply(404, { detail: "Not found" }); // Home's optional blocks: pins and the year at a glance
       if (path === "/me/loans" && route.request().method() === "GET") return route.fulfill({ status: 200, json: { items: [] } }); // My Books and Home ask for open loans; none here
       if (path === "/me/clubs") return route.fulfill({ status: 200, json: { items: [] } });
+      if (path === "/me/preferences") return reply(200, []);
+      if (path === "/me/for-you") return reply(200, { items: [], has_preferences: false });
       state.errors.push(`Unhandled request ${method} ${path}`); return reply(500, {});
     });
     await installGenres(page, state);
@@ -61,11 +63,13 @@ test("an account with no books gets a first-run Home with a few books to pick, i
   const cards = page.locator(".bv-first-run .bv-book-card");
   await expect(cards).toHaveCount(10);
   await expect(cards.first().getByRole("heading")).not.toHaveText("Ὀδύσσεια");
-  await expect(page.getByRole("link", { name: "Tell us what you like (optional)" })).toHaveAttribute("href", "/preferences");
+  await expect(page.getByRole("region", { name: "Tell us what you like" }).getByRole("link", { name: "Start" })).toHaveAttribute("href", "/welcome");
   const pickTop = (await page.getByRole("heading", { name: "Pick a few books", exact: true }).boundingBox()).y;
-  expect((await page.getByRole("link", { name: "Tell us what you like (optional)" }).boundingBox()).y).toBeLessThan(pickTop);
+  expect((await page.getByRole("region", { name: "Tell us what you like" }).boundingBox()).y).toBeLessThan(pickTop);
   await expect(page.getByRole("main").getByRole("link", { name: /Import from Goodreads or StoryGraph/ })).toHaveCount(0);
   expect(app.requests.some(request => request.path.startsWith("/me/library/books/"))).toBe(false);
+  // The picks ask for the 3-recent-to-1-older mix.
+  expect(app.requests.find(request => request.path === "/books")?.query.get("sort")).toBe("mix");
 });
 
 test("the import path shows only when library import is on", async ({ page, app }) => {

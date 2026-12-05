@@ -160,6 +160,13 @@ test("M6 genuine Start conflict has truthful copy and explicit idempotent retry"
   expect(attempts[1].path).toBe(first.path);
 });
 
+test("a signed-in reader on Discover asks for the same mix as guests", async ({ page, app }) => {
+  await page.goto("/browse");
+  await expect.poll(() => app.requests.filter(request => request.path === "/books" && !request.query.get("book")).length).toBeGreaterThan(0);
+  const sorts = app.requests.filter(request => request.path === "/books" && !request.query.get("book")).map(request => request.query.get("sort"));
+  expect(sorts.every(sort => sort === "mix")).toBe(true);
+});
+
 test("V3 discovery batches visible state and never loads the complete shelf", async ({ page, app }) => {
   await page.goto("/browse");
   await expect(page.getByRole("button", { name: "Remove Library fixture 01 from Want to read", exact: true })).toBeEnabled();
@@ -196,6 +203,28 @@ test("Own and Want coexist, removing one preserves the other and survives reload
   expect(app.entries.get(1).is_owned).toBe(true);
   expect(app.entries.get(1).is_wanted).toBe(false);
   expect(app.requests.some(request => request.path.endsWith("/status"))).toBe(false);
+});
+
+test("a slow save shows on the clicked button only, says Still saving after 3 s, then stops with an error and re-checks", async ({ page, app }) => {
+  await page.clock.install();
+  app.holdFlag = new Promise(() => {});
+  await page.goto("/book/1");
+  await page.getByRole("button", { name: "I own it: Add Library fixture 01 to Owned", exact: true }).click();
+  const owned = page.locator('[data-shelf="owned"]'), want = page.locator('[data-shelf="want"]');
+  await expect(owned).toHaveText("Saving…");
+  await expect(want).toHaveText("Want to read");
+  await expect(want).toBeDisabled();
+  await page.clock.fastForward(3100);
+  await expect(owned).toHaveText("Still saving…");
+  const lookupsBefore = app.requests.filter(request => request.path === "/me/library/lookup").length;
+  app.holdFlag = null;
+  await page.clock.fastForward(12_500);
+  await expect(page.getByRole("alert")).toContainText("Saving took too long. Please try again.");
+  await expect(owned).toHaveText("I own it");
+  await expect(owned).toBeEnabled();
+  await expect.poll(() => app.requests.filter(request => request.path === "/me/library/lookup").length).toBeGreaterThan(lookupsBefore);
+  await owned.click();
+  await expect(page.getByRole("button", { name: "Remove Library fixture 01 from Owned", exact: true })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("failed and malformed lookups block writes and offer a real retry", async ({ page, app }) => {
@@ -458,10 +487,14 @@ test("a cursor the server rejects reloads the list from the start", async ({ pag
   await expect(page.locator(".bv-book-card")).toHaveCount(30);
 });
 
-test("an empty shelf says so once and offers the way back", async ({ page, app }) => {
+test("an empty shelf says what it is for and offers the way back", async ({ page, app }) => {
   app.entries.set(1, row(1, true, false));
   await page.goto("/my-books?status=want");
-  await expect(page.getByText("No books match these filters", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Nothing on your Want to read shelf.", exact: true })).toBeVisible();
+  await expect(page.getByText("No books match these filters", { exact: true })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Discover books", exact: true })).toHaveAttribute("href", "/browse");
+  await page.goto("/my-books?status=finished");
+  await expect(page.getByRole("heading", { name: "No finished books yet.", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Show all books", exact: true }).click();
   await expect(page.locator(".bv-book-card")).toHaveCount(1);
 });

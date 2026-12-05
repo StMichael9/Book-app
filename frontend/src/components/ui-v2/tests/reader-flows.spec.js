@@ -83,6 +83,7 @@ const test = base.extend({
       // A book page asks for the author's other books (More by); these fixtures have none.
       if (/^\/authors\/\d+\/books$/.test(path)) return route.fulfill({ status: 200, json: { items: [], total: 0, page: 1, size: 24, pages: 1 } });
       if (path === "/me/clubs") return reply(200, { items: [] });
+      if (path === "/me/for-you") return route.fulfill({ status: 200, json: { items: [], has_preferences: false } });
       state.errors.push(`Unhandled request: ${method} ${path}`); return reply(500, {});
     });
     await installGenres(page, {}, { batch: false });
@@ -153,6 +154,7 @@ test("save confirmation waits for the API and shelf moves update the shared libr
   app.authenticated = true; let release; app.holdSave = new Promise((resolve) => { release = resolve; });
   await page.goto("/book/1"); const want = page.getByRole("button", { name: "Add Pride and Prejudice to Want to read" }); await expect(want).toBeEnabled(); await want.click();
   await expect(want).toHaveText("Saving…"); await expect(want).toHaveAttribute("aria-pressed", "false"); expect(app.saved).toHaveLength(0);
+  await expect(page.locator('[data-shelf="owned"]')).toHaveText("I own it"); await expect(page.locator('[data-shelf="owned"]')).toBeDisabled();
   release(); app.holdSave = null; await expect(page.getByRole("button", { name: "Remove Pride and Prejudice from Want to read" })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Add Pride and Prejudice to Owned" }).click(); await expect(page.getByRole("button", { name: "Remove Pride and Prejudice from Owned" })).toHaveAttribute("aria-pressed", "true");
   expect(app.saved).toHaveLength(1); expect(app.saved[0].status).toBe("owned"); await page.goto("/my-books?status=owned");

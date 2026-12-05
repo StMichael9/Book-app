@@ -182,13 +182,13 @@ test("Pause and Finish book are never disabled by the box", async ({ page, app }
   release();
 });
 
-test("the ••• menu holds Want to read, I own it, Add to list and Pin to Up next", async ({ page, app: _app }) => {
+test("the ••• menu holds Want to read, I own it and Add to list; a book being read is not offered Pin to Up next", async ({ page, app: _app }) => {
   await page.goto("/my-books/101");
   await page.getByRole("button", { name: "More actions for Piranesi" }).click();
   const menu = page.getByRole("menu", { name: "More actions for Piranesi" });
   await expect(menu.getByRole("menuitemcheckbox")).toHaveText(["Want to read", "I own it"]);
   await expect(menu.getByRole("menuitemcheckbox", { name: "I own it" })).toHaveAttribute("aria-checked", "true");
-  await expect(menu.getByRole("menuitem")).toHaveText(["Add to list", "Pin to Up next"]);
+  await expect(menu.getByRole("menuitem")).toHaveText(["Add to list"]);
 });
 
 test("the page shows no ISO date, never says private, and shows one date format", async ({ page, app }) => {

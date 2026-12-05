@@ -19,15 +19,18 @@ export function LoanSheet({ mode, loan, book, entryId, bookId, onClose, onSaved,
   const direction = loan?.direction || mode, copy = COPY[direction];
   const [name, setName] = useState(loan?.person_name || ""), [due, setDue] = useState(loan?.due_on || "");
   const [pending, setPending] = useState(false), [error, setError] = useState(""), [saved, setSaved] = useState(null);
-  const requestId = useRef(crypto.randomUUID()), nameField = useRef(null);
+  const requestId = useRef(crypto.randomUUID()), nameField = useRef(null), dueField = useRef(null);
+  const [nameError, setNameError] = useState(""), [dueError, setDueError] = useState("");
   // The dialog opens on its close button; the first field is where a reader starts.
   useEffect(() => { nameField.current?.focus(); }, []);
   const editing = Boolean(loan), title = editing ? "Edit" : copy.title;
   async function submit(event) {
     event.preventDefault();
     const person = name.trim();
-    if (!person || pending) return;
-    setPending(true); setError("");
+    if (pending) return;
+    // An empty name sends nothing: the field says so and takes focus.
+    if (!person) { setNameError("Add a name."); nameField.current?.focus(); return; }
+    setPending(true); setError(""); setDueError("");
     try {
       if (editing) {
         const body = {};
@@ -41,7 +44,11 @@ export function LoanSheet({ mode, loan, book, entryId, bookId, onClose, onSaved,
         ...(entryId ? { entry_id: entryId } : { book_id: bookId }) });
       await onSaved(created);
       if (direction === "lent") setSaved(created); else onClose();
-    } catch (failure) { setError(errorText(failure, "Please try again.")); } finally { setPending(false); }
+    } catch (failure) {
+      // A due date before the start is the date field's own problem, not a general failure.
+      if (failure?.status === 422 && failure.detail?.code === "due_before_start") { setDueError("Pick a date after today."); dueField.current?.focus(); }
+      else setError(errorText(failure, "Please try again."));
+    } finally { setPending(false); }
   }
   if (saved) return <NativeDialog open onClose={onClose} title={title} className="bv-lend-sheet">
     <BookLine book={book} />
@@ -52,11 +59,14 @@ export function LoanSheet({ mode, loan, book, entryId, bookId, onClose, onSaved,
     <BookLine book={book} />
     <form onSubmit={submit} noValidate>
       <div className="bv-field"><label htmlFor="bv-loan-name">{copy.who}</label>
-        <input id="bv-loan-name" value={name} maxLength={80} autoComplete="off" ref={nameField} onChange={event => setName(event.target.value)} aria-describedby={direction === "lent" ? "bv-loan-private" : undefined} /></div>
-      <div className="bv-field"><label htmlFor="bv-loan-due">{copy.due}</label><input id="bv-loan-due" type="date" value={due} onChange={event => setDue(event.target.value)} /></div>
+        <input id="bv-loan-name" value={name} maxLength={80} autoComplete="off" ref={nameField} onChange={event => { setName(event.target.value); setNameError(""); }} aria-invalid={nameError ? "true" : undefined}
+          aria-describedby={[nameError && "bv-loan-name-error", direction === "lent" && "bv-loan-private"].filter(Boolean).join(" ") || undefined} />
+        {nameError && <p id="bv-loan-name-error" className="bv-field-error">{nameError}</p>}</div>
+      <div className="bv-field"><label htmlFor="bv-loan-due">{copy.due}</label><input id="bv-loan-due" type="date" value={due} ref={dueField} onChange={event => { setDue(event.target.value); setDueError(""); }} aria-invalid={dueError ? "true" : undefined} aria-describedby={dueError ? "bv-loan-due-error" : undefined} />
+        {dueError && <p id="bv-loan-due-error" className="bv-field-error">{dueError}</p>}</div>
       {direction === "lent" && <p id="bv-loan-private" className="bv-help">Only you can see this name.</p>}
       {error && <p role="alert" className="bv-field-error">{error}</p>}
-      <div className="bv-dialog-actions bv-loan-foot"><Button variant="secondary" onClick={onClose} disabled={pending}>Cancel</Button><Button type="submit" disabled={pending || !name.trim()}>{editing ? "Save" : copy.save}</Button></div>
+      <div className="bv-dialog-actions bv-loan-foot"><Button variant="secondary" onClick={onClose} disabled={pending}>Cancel</Button><Button type="submit" disabled={pending}>{editing ? "Save" : copy.save}</Button></div>
     </form>
   </NativeDialog>;
 }

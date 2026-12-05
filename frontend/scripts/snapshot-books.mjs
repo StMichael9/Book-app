@@ -3,7 +3,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
-const SOURCE = "https://api.bookvane.me/books?size=30";
+// sort=mix: 3 recent books for every older one, the same order a signed-out reader sees on Discover.
+const SOURCE = "https://api.bookvane.me/books?sort=mix&size=30";
 const OUTPUT = fileURLToPath(new URL("../src/data/book-snapshot.json", import.meta.url));
 
 const isId = value => Number.isSafeInteger(value) && value > 0;
@@ -51,21 +52,28 @@ try {
     const base64 = Buffer.from(await download.arrayBuffer()).toString("base64");
     const webp = await page.evaluate(async ({ base64, width, limit }) => {
       const bitmap = await createImageBitmap(await (await fetch(`data:application/octet-stream;base64,${base64}`)).blob());
-      const scale = Math.min(1, width / bitmap.width);
-      const canvas = new OffscreenCanvas(Math.round(bitmap.width * scale), Math.round(bitmap.height * scale));
-      const context = canvas.getContext("2d");
-      context.imageSmoothingQuality = "high";
-      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-      let out;
-      for (const quality of [0.82, 0.74, 0.66, 0.58, 0.5, 0.42, 0.34]) {
-        out = await canvas.convertToBlob({ type: "image/webp", quality });
-        if (out.size <= limit) break;
+      // Lower the quality first, then the width (down to about 70%), until the file fits. If nothing fits, return null.
+      let out = null;
+      for (const target of [width, width * 0.9, width * 0.8, width * 0.7]) {
+        const scale = Math.min(1, target / bitmap.width);
+        const canvas = new OffscreenCanvas(Math.round(bitmap.width * scale), Math.round(bitmap.height * scale));
+        const context = canvas.getContext("2d");
+        context.imageSmoothingQuality = "high";
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        for (const quality of [0.82, 0.74, 0.66, 0.58, 0.5]) {
+          const blob = await canvas.convertToBlob({ type: "image/webp", quality });
+          if (blob.size <= limit) { out = blob; break; }
+        }
+        if (out) break;
       }
+      if (!out) return null;
       const bytes = new Uint8Array(await out.arrayBuffer());
       let binary = "";
       for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
       return btoa(binary);
     }, { base64, width: COVER_WIDTH, limit: COVER_BYTES });
+    // Fail loudly: tests/instant-paint.spec.js allows at most 30 KB per cover, so a cover that cannot fit stops the whole rebuild.
+    if (!webp) throw new Error(`Cover for ${book.id} (${book.title}) could not be made smaller than ${COVER_BYTES} bytes`);
     await writeFile(new URL(`${book.id}.webp`, COVER_DIR), Buffer.from(webp, "base64"));
     book.cover_image_url = `/covers/snapshot/${book.id}.webp`;
     hosted += 1;

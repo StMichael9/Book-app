@@ -94,7 +94,8 @@ def lookup(request: Request, data: LibraryLookup, current_user: User = Depends(r
 @limiter.limit("60/minute")
 def ensure_entry(request: Request, book_id: int, data: FlagUpdate,
                  current_user: User = Depends(writing_user), db: Session = Depends(get_db)):
-    return LibraryService(db).ensure(current_user.id, book_id, data)
+    result = LibraryService(db).ensure(current_user.id, book_id, data)
+    return JSONResponse(result) if isinstance(result, dict) else result       # an unsaved book: the book with no entry ("removed")
 
 
 @router.get("/library/private-matches")
@@ -152,4 +153,5 @@ def entry_detail(request: Request, entry_id: int, current_user: User = Depends(r
 @limiter.limit("60/minute")
 def update_entry(request: Request, entry_id: int, data: EntryUpdate,
                  current_user: User = Depends(writing_user), db: Session = Depends(get_db)):
-    return LibraryService(db).update(current_user.id, entry_id, data)
+    result = LibraryService(db).update(current_user.id, entry_id, data)
+    return JSONResponse(result) if isinstance(result, dict) else result

@@ -162,17 +162,17 @@ test("?q= searches by title in both lists (sent as book=) and fills the search b
   }
 });
 
-test("with no search, Discover and the landing page ask for the popular order", async ({ page, app }) => {
+test("with no search, Discover and the landing page ask guests for the mix order", async ({ page, app }) => {
   await page.goto("/browse");
   await expect(titles(page).first()).toBeVisible();
-  expect(app.requests.filter(request => request.path === "/books").every(request => request.params.sort === "popular")).toBe(true);
+  expect(app.requests.filter(request => request.path === "/books").every(request => request.params.sort === "mix")).toBe(true);
   expect(app.requests.filter(request => request.path === "/books/more")).toHaveLength(0);
   app.requests.length = 0;
   // The landing page (#254) shows no catalogue of its own; any book list it asks for is Discover's idle prefetch, whose
   // timing depends on the machine. So: wait until the page is quiet, then check that whatever it asked for was the popular order.
   await page.goto("/");
   await page.waitForLoadState("networkidle");
-  expect(app.requests.filter(request => request.path === "/books").every(request => request.params.sort === "popular")).toBe(true);
+  expect(app.requests.filter(request => request.path === "/books").every(request => request.params.sort === "mix")).toBe(true);
 });
 
 test("a search sends no popular sort of its own; the server ranks it", async ({ page, app }) => {

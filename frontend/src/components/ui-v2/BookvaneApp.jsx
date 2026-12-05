@@ -18,6 +18,7 @@ import SearchSuggest from "./SearchSuggest.jsx";
 import { likelySignedIn } from "../../api/bookCache.js";
 import { checkService, isServiceDown } from "../../api/client.js";
 import { usePageWarmers } from "./pagePrefetch.js";
+import WelcomePage from "../onboarding/WelcomePage.jsx";
 import ReadingLifePage from "../reading/life/ReadingLifePage.jsx";
 import RouteErrorBoundary from "./RouteErrorBoundary.jsx";
 import { useUserBooks } from "../../hooks/UserBooksContext.jsx";
@@ -35,6 +36,8 @@ import JoinClubPage from "../clubs/JoinClubPage.jsx";
 import ScanButton from "./ScanButton.jsx";
 import ScanProvider from "./ScanProvider.jsx";
 import { NAV_CLUBS } from "./findabilityCopy.js";
+import { useClubsHaveNew } from "../clubs/WithClub.jsx";
+import { HAS_NEW_LABEL } from "../clubs/clubCopy.js";
 import { useMenuFit } from "./useMenuFit.js";
 import "../../styles/ui-v2/bookvane.css";
 import "../../styles/ui-v2/refinement.css";
@@ -56,9 +59,22 @@ function useSignedIn() {
   return auth.isAuthenticated || (auth.isLoading && hint);
 }
 
-function Brand() {
+// The Bookvane mark, drawn inline so it follows the app's theme: ink is currentColor and the ribbon is rust (one colour in dark).
+// The full mark (with the page lines) is for the desktop header; the small mark drops them and reads better at 25px and below.
+const B_SHAPE = "M22 30 38.4 37.3v54L22 84z", B_SLANT = "matrix(1 -.24 0 1 0 9.6)", B_RIBBON = "M48 43h10.5v17L53.25 55.5 48 60z";
+const B_BOWLS = "h21c10.5 0 17 6.5 17 14 0 6-3.5 10-8.5 11.5C79 65.5 85 71.5 85 79c0 8-6.5 13-18 13H{x}zM45 43h15c4.5 0 7 4 7 9s-2.5 9-7 9H45zM45 66h18.5c5.5 0 9 4 9 10s-3.5 10-9 10H45z";
+function BrandMark({ small = false }) {
+  const x = small ? 37 : 41;
+  return <svg className={`bv-brand-mark bv-brand-mark--${small ? "small" : "full"}`} viewBox={small ? "19.5 28 67 67" : "14 16 78 78"} aria-hidden="true" focusable="false">
+    <path fill="currentColor" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" d={B_SHAPE} />
+    {!small && <path fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" d="M26 29.05 60 20.9M37 32.6 66 25.6" />}
+    <g transform={B_SLANT}><path fill="currentColor" fillRule="evenodd" d={`M${x} 38${B_BOWLS.replace("{x}", x)}`} /><path className="bv-brand-ribbon" d={B_RIBBON} /></g>
+  </svg>;
+}
+
+function Brand({ footer = false }) {
   const signedIn = useSignedIn();
-  return <Link className="bv-brand" to={signedIn ? "/home" : "/"} aria-label="Bookvane home"><img src="/bookvane-logo.png" alt="" width="35" height="35" /><span>Bookvane</span></Link>;
+  return <Link className="bv-brand" to={signedIn ? "/home" : "/"} aria-label="Bookvane home">{!footer && <BrandMark />}<BrandMark small /><span>Bookvane</span></Link>;
 }
 
 // The reader's own avatar, for the header and the You tab. It follows the profile once that has loaded.
@@ -117,6 +133,9 @@ function Header() {
   const library = location.pathname.startsWith("/my-books");
   const clubs = location.pathname === "/clubs" || location.pathname.startsWith("/clubs/");
   const home = location.pathname === "/home";
+  const clubsNew = useClubsHaveNew(signedIn);
+  // A quiet dot on Clubs when something is new in one of the reader's clubs; the hidden words carry it for screen readers.
+  const newMark = clubsNew ? <><span className="bv-new-dot" aria-hidden="true" /><span className="bv-sr-only">{HAS_NEW_LABEL}</span></> : null;
   const account = location.pathname === "/profile" || location.pathname.startsWith("/profile/") || location.pathname === "/settings";
   const authScreen = ["/login", "/register", "/forgot-password", "/reset-password"].includes(location.pathname);
   const publicLanding = ["/", "/switch"].includes(location.pathname) && !auth.isAuthenticated;
@@ -140,12 +159,12 @@ function Header() {
   }, [publicLanding]);
   if (loanLink) return <header className="bv-header"><div className="bv-container bv-header-inner"><Brand /></div></header>;
   return <><header className={`bv-header${hidden ? " is-hidden" : ""}`}><div className="bv-container bv-header-inner"><Brand />
-    <nav className="bv-desktop-nav" aria-label="Main navigation">{signedIn && <Link className={home ? "bv-active" : ""} aria-current={home ? "page" : undefined} to="/home" {...warmProps("/home")}>Home</Link>}<Link className={discover && !publicLanding ? "bv-active" : ""} aria-current={discover && !publicLanding ? "page" : undefined} to="/browse" {...warmProps("/browse")}>Discover</Link>{!publicLanding && <Link className={library ? "bv-active" : ""} aria-current={library ? "page" : undefined} to="/my-books" {...warmProps("/my-books")}>My Books</Link>}{signedIn && <Link className={clubs ? "bv-active" : ""} aria-current={clubs ? "page" : undefined} to="/clubs" {...warmProps("/clubs")}>{NAV_CLUBS}</Link>}</nav>
+    <nav className="bv-desktop-nav" aria-label="Main navigation">{signedIn && <Link className={home ? "bv-active" : ""} aria-current={home ? "page" : undefined} to="/home" {...warmProps("/home")}>Home</Link>}<Link className={discover && !publicLanding ? "bv-active" : ""} aria-current={discover && !publicLanding ? "page" : undefined} to="/browse" {...warmProps("/browse")}>Discover</Link>{!publicLanding && <Link className={library ? "bv-active" : ""} aria-current={library ? "page" : undefined} to="/my-books" {...warmProps("/my-books")}>My Books</Link>}{signedIn && <Link className={clubs ? "bv-active" : ""} aria-current={clubs ? "page" : undefined} to="/clubs" {...warmProps("/clubs")}>{NAV_CLUBS}{newMark}</Link>}</nav>
     <div className={`bv-header-actions${signedIn ? "" : " bv-header-actions--guest"}`}>{/* Discover has its own search box, so the header leaves it out there. */}{!authScreen && !["/", "/browse"].includes(location.pathname) && <HeaderSearch />}{signedIn && !authScreen && <ScanButton />}
       {!authScreen && (auth.isLoading && auth.sessionError ? <span className="bv-header-check" role="status">Account unavailable</span> : signedIn ? <Link className="bv-header-avatar" to="/profile" aria-label="Your profile"><HeaderAvatar /></Link> : auth.isLoading ? <span className="bv-header-check" role="status">{auth.sessionError ? "Account unavailable" : "Checking account…"}</span> : <><TextLink to="/login">Sign in</TextLink><ActionLink variant="secondary" to={publicLanding ? `/register?src=${location.pathname === "/switch" ? "switch" : "landing"}` : "/register"}>Join free</ActionLink></>)}
     </div>
   </div></header>{!publicLanding && <nav ref={mobileNav} className={`bv-mobile-nav${signedIn ? " bv-mobile-nav--reading" : ""}`} aria-label="Mobile navigation">
-    {[...(signedIn ? [["/home", "Home", House, home]] : []), ["/browse", "Discover", Search, discover], ["/my-books", "My Books", BookOpen, library], ...(signedIn ? [["/clubs", NAV_CLUBS, Users, clubs]] : []), ["/profile", "You", YouIcon, account]].map(([to, label, Icon, active]) => <Link key={to} to={to} className={active ? "bv-active" : ""} aria-current={active ? "page" : undefined} {...warmProps(to)}><Icon aria-hidden="true" /><span>{label}</span></Link>)}
+    {[...(signedIn ? [["/home", "Home", House, home]] : []), ["/browse", "Discover", Search, discover], ["/my-books", "My Books", BookOpen, library], ...(signedIn ? [["/clubs", NAV_CLUBS, Users, clubs]] : []), ["/profile", "You", YouIcon, account]].map(([to, label, Icon, active]) => <Link key={to} to={to} className={active ? "bv-active" : ""} aria-current={active ? "page" : undefined} {...warmProps(to)}><Icon aria-hidden="true" /><span>{label}</span>{to === "/clubs" && newMark}</Link>)}
     <i className="bv-nav-probe" aria-hidden="true" />
   </nav>}</>;
 }
@@ -163,7 +182,7 @@ function LandingRoute() {
 }
 
 function Footer() {
-  return <footer className="bv-footer"><div className="bv-container bv-footer-inner"><Brand /><nav className="bv-footer-links" aria-label="Footer"><TextLink to="/switch">Import from Goodreads or StoryGraph</TextLink><TextLink to="/privacy">Privacy</TextLink><a className="bv-text-link" href="mailto:support@bookvane.me">Contact</a></nav></div></footer>;
+  return <footer className="bv-footer"><div className="bv-container bv-footer-inner"><Brand footer /><nav className="bv-footer-links" aria-label="Footer"><TextLink to="/switch">Import from Goodreads or StoryGraph</TextLink><TextLink to="/privacy">Privacy</TextLink><a className="bv-text-link" href="mailto:support@bookvane.me">Contact</a></nav></div></footer>;
 }
 
 function useServiceDown() {
@@ -252,7 +271,7 @@ function RouteEffects() {
       heading?.setAttribute("tabindex", "-1"); heading?.focus({ preventScroll: true });
     }
     first.current = false;
-    const titles = { "/": "Your personal reading home", "/browse": "Discover", "/switch": "Move from Goodreads or StoryGraph to Bookvane", "/home": "Your reading home", "/my-books": "My Books", "/my-books/private": "Add a book", "/preferences": "Favourite genres", "/login": "Sign in", "/register": "Create account", "/settings": "Settings", "/forgot-password": "Password recovery", "/reset-password": "Reset password", "/profile": "Your profile", "/clubs": "Your clubs", "/admin": "Admin" };
+    const titles = { "/": "Your personal reading home", "/browse": "Discover", "/switch": "Move from Goodreads or StoryGraph to Bookvane", "/home": "Your reading home", "/my-books": "My Books", "/my-books/private": "Add a book", "/preferences": "Favourite genres", "/welcome": "Welcome", "/login": "Sign in", "/register": "Create account", "/settings": "Settings", "/forgot-password": "Password recovery", "/reset-password": "Reset password", "/profile": "Your profile", "/clubs": "Your clubs", "/admin": "Admin" };
     // A book's own page sets its title (and the rest of its head) from the book once it has loaded.
     if (!location.pathname.startsWith("/book/")) document.title = `${titles[location.pathname] || ({ "/my-data": "Your reading data", "/reading-life": "Your reading life", "/privacy": "Privacy", "/my-books/import": "Bring your library" })[location.pathname] || (location.pathname.startsWith("/clubs/") ? "Club" : location.pathname.startsWith("/c/") ? "Join a club" : location.pathname.startsWith("/my-books/") ? "Your reading" : location.pathname.startsWith("/profile/") ? "Your list" : location.pathname.startsWith("/u/") ? "Reader profile" : "Page not found")} · Bookvane`;
     // One canonical address per page, always on bookvane.me (the Render hostname serves the same pages).
@@ -315,6 +334,7 @@ function Shell() {
         <Route path="/clubs/:clubId" element={<RequireAccount><ClubPage key={location.pathname} notFound={notFound} /></RequireAccount>} />
         <Route path="/c/:token" element={<JoinClubPage key={location.pathname} notFound={notFound} />} />
         <Route path="/my-books/:entryId" element={<RequireAccount title="Your reading"><ReadingGate title="Your reading"><ReadingWorkspacePage key={location.pathname} /></ReadingGate></RequireAccount>} />
+        <Route path="/welcome" element={<RequireAccount><WelcomePage /></RequireAccount>} />
         <Route path="/preferences" element={<RequireAccount><PreferencesPage /></RequireAccount>} />
         <Route path="/onboarding" element={<Navigate replace to="/preferences" />} /><Route path="/discover" element={<Navigate replace to="/browse" />} /><Route path="/account" element={<Navigate replace to="/settings" />} /><Route path="/settings" element={<RequireAccount><SettingsPage /></RequireAccount>} />
         <Route path="/profile" element={<RequireAccount><ProfileHubPage /></RequireAccount>} /><Route path="/profile/lists/:id" element={<RequireAccount><ProfileListPage key={location.pathname} /></RequireAccount>} />

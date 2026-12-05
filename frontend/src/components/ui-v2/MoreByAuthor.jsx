@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { getAuthorBooks } from "../../api/books.js";
 import { useAuth } from "../../hooks/AuthContext.jsx";
-import { BookCover } from "./primitives.jsx";
+import { BookCover, ClothBlank } from "./primitives.jsx";
 import { bookSummary, useRequest } from "./data.js";
 import "../../styles/ui-v2/book-page.css";
 
@@ -26,7 +26,7 @@ export default function MoreByAuthor({ book }) {
       <Link className="bv-more-by-all" to={`/author/${author.id}`}><span>See all</span><ChevronRight aria-hidden="true" /></Link>
     </div>
     {request.loading
-      ? <div className="bv-more-by-grid" role="status" aria-label="Loading books" aria-busy="true">{Array.from({ length: SHOWN }, (_, index) => <div key={index} aria-hidden="true"><div className="bv-skeleton bv-skeleton--cover" /><div className="bv-skeleton bv-skeleton--title" /></div>)}</div>
+      ? <div className="bv-more-by-grid" role="status" aria-label="Loading books" aria-busy="true">{Array.from({ length: SHOWN }, (_, index) => <div key={index} aria-hidden="true"><div className="bv-skeleton bv-skeleton--cover"><ClothBlank index={index} /></div><div className="bv-skeleton bv-skeleton--title" /></div>)}</div>
       : <ul className="bv-more-by-grid">{others.map(item => <li key={item.id}>
         <Link className="bv-book-link" to={`/book/${item.id}`} state={{ browseFrom: from, book: bookSummary(item) }} tabIndex={-1} aria-label={`View ${item.title}`}><BookCover book={item} /></Link>
         <h3><Link to={`/book/${item.id}`} state={{ browseFrom: from, book: bookSummary(item) }}>{item.title || "Untitled book"}</Link></h3>

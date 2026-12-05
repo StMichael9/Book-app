@@ -19,6 +19,8 @@ export const CLUB_TABS = [["discussion", "Discussion"], ["books", "Books"], ["me
 export const CLUB_TABS_LABEL = "Club sections";
 export const JUST_YOU = "Just you so far";
 export const newPosts = count => `${count} new`;
+// Read after the Clubs nav item and after a club's name when something is new there (the dot itself is decorative). Pending Michael's OK.
+export const HAS_NEW_LABEL = " · new";
 
 // Set up your club (owners and admins, until the three steps are done)
 export const SET_UP_YOUR_CLUB = "Set up your club";
@@ -179,3 +181,20 @@ export const TIME = "Time";
 export const WHERE = "Where";
 export const QUESTIONS_OPTIONAL = "Questions (optional)";
 export const SAVE_MEETING = "Save meeting";
+
+// Join by code or QR, "From your shelves", and handing the club over (Michael approved, 26 Nov 2026)
+export const JOIN_A_CLUB = "Join a club";
+export const INVITE_CODE = "Invite code";
+export const JOIN = "Join";
+export const SCAN_A_QR_CODE = "Scan a QR code";
+export const JOIN_HELP = "Or open the invite link you were sent.";
+export const WRONG_CODE = "That code doesn’t match a club. Check it with the person who invited you.";
+export const FROM_YOUR_SHELVES = "From your shelves";
+export const WANT_TO_READ = "Want to read";
+export const OWNED = "Owned";
+export const ADD = "Add";
+export const CHOOSE_WHO_RUNS = "Choose who runs the club after you.";
+export const LEAVE_AND_HAND_OVER = "Leave and hand over";
+export const MAKE_OWNER = "Make owner";
+export const makeOwnerTitle = name => `Make ${name} the owner?`;
+export const MAKE_OWNER_TEXT = "You’ll stay in the club as an admin.";

@@ -5,9 +5,17 @@
 const OPEN_LIBRARY_COVER = /^https:\/\/(covers\.openlibrary\.org\/b\/[a-z0-9]+\/[^/?#]+)-[SML](\.jpg)(?:\?[^#]*)?$/i;
 const WIDTH = { small: 120, medium: 360, large: 600 };
 
+// When VITE_COVERS_BASE is set, covers come from our own copy (the covers Worker in front of R2), which answers stored covers
+// at once and redirects to the wsrv.nl copy for any it has not stored yet.
+const COVERS_BASE = (import.meta.env?.VITE_COVERS_BASE || "").replace(/\/+$/, "");
+const OPEN_LIBRARY_KEY = /^covers\.openlibrary\.org\/b\/([a-z]{2,8})\/([A-Za-z0-9_-]{1,64})$/i;
+
 export function coverSrc(url, size = "medium") {
   const match = typeof url === "string" ? OPEN_LIBRARY_COVER.exec(url) : null;
   if (!match) return url;
+  const width = WIDTH[size] || WIDTH.medium;
+  const key = COVERS_BASE ? OPEN_LIBRARY_KEY.exec(match[1]) : null;
+  if (key) return `${COVERS_BASE}/b/${key[1].toLowerCase()}/${key[2]}/${width}.webp`;
   const source = encodeURIComponent(`${match[1]}-L${match[2]}`);
   return `https://wsrv.nl/?url=${source}&w=${WIDTH[size] || WIDTH.medium}&we&output=webp&q=80`;
 }

@@ -79,6 +79,7 @@ const test = base.extend({
       if (/^\/authors\/\d+\/books$/.test(path)) return route.fulfill({ status: 200, json: { items: [], total: 0, page: 1, size: 24, pages: 1 } });
       if (path === "/me/loans" && route.request().method() === "GET") return route.fulfill({ status: 200, json: { items: [] } }); // My Books and Home ask for open loans; none here
       if (path === "/me/clubs") return route.fulfill({ status: 200, json: { items: [] } });
+      if (path === "/me/for-you") return route.fulfill({ status: 200, json: { items: [], has_preferences: false } });
       state.errors.push(`Unhandled ${method} ${path}`);
       return reply(404, { detail: "Not found" });
     });

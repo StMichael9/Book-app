@@ -68,6 +68,15 @@ class User(Base):
         cascade="all, delete-orphan"
     )
 
+class UserTaste(Base):
+    """A book a reader tapped in onboarding: a private signal for recommendations. Never a shelf entry, never shown to anyone."""
+    __tablename__ = 'user_taste'
+
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    book_id: Mapped[int] = mapped_column(Integer, ForeignKey("books.id", ondelete="CASCADE"), primary_key=True, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
 class UserPreference(Base):
     __tablename__ = 'user_preferences'
     __table_args__ = (UniqueConstraint('user_id', 'tag_id', name='uq_user_tag_pref'),)
@@ -380,6 +389,7 @@ class ClubBook(Base):
     starts_on: Mapped[date | None] = mapped_column(Date)
     ends_on: Mapped[date | None] = mapped_column(Date)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    created_by: Mapped[uuid.UUID | None] = mapped_column(UUID, ForeignKey("users.id", ondelete="SET NULL"))   # who added it or closed the vote
 
 
 class ClubCheckpoint(Base):
@@ -447,6 +457,8 @@ class ClubMeeting(Base):
     questions: Mapped[list[str]] = mapped_column(ARRAY(Text), nullable=False, default=list, server_default=text("'{}'"))
     created_by: Mapped[uuid.UUID | None] = mapped_column(UUID, ForeignKey("users.id", ondelete="SET NULL"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))        # set when the meeting is edited (not on creation)
+    updated_by: Mapped[uuid.UUID | None] = mapped_column(UUID, ForeignKey("users.id", ondelete="SET NULL"))
 
 
 class ClubMeetingRsvp(Base):

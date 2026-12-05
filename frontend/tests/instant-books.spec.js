@@ -6,13 +6,8 @@ import { test as base, expect } from "@playwright/test";
 // Browser-only fixtures: every API request is intercepted and no hosted service is contacted.
 const snapshot = JSON.parse(readFileSync(fileURLToPath(new URL("../src/data/book-snapshot.json", import.meta.url)), "utf8"));
 const WHITELIST = ["id", "title", "subtitle", "authors", "cover_image_url", "published_year", "page_count", "english_title"];
-const CACHE_KEY = /^bookvane:books:v1:[^:]+:(anon|member):(landing|browse)$/;
 
-// The guest Discover order, which the snapshot must paint in the same way the live data will.
-const plainTitle = title => Boolean(title) && /^[ -~‘’“”–—]+$/.test(title);
-const rank = book => (book.cover_image_url ? 0 : 2) + (plainTitle(book.title) ? 0 : 1);
-const impression = items => items.map((book, index) => ({ book, index })).sort((a, b) => rank(a.book) - rank(b.book) || a.index - b.index).map(({ book }) => book);
-const firstSnapshot = impression(snapshot.items.slice(0, 20))[0]; // the first card Discover paints from the snapshot
+const snapshotTitles = snapshot.items.map(book => book.title);
 
 const liveBooks = (label, count = 40) => Array.from({ length: count }, (_, index) => ({
   id: 9001 + index, title: `Live ${label} ${index + 1}`, subtitle: null, authors: [{ id: 5, name: "Live Author" }],
@@ -55,10 +50,16 @@ const hold = app => { let release; app.holdBooks = new Promise(done => { release
 const cardTitle = (page, title) => page.getByRole("heading", { level: 3, name: title, exact: true });
 const stored = page => page.evaluate(() => Object.fromEntries(Object.keys(localStorage).map(key => [key, localStorage.getItem(key)])));
 const cacheKeys = async page => Object.keys(await stored(page)).filter(key => key.startsWith("bookvane:books:"));
+// Every book title a card ever showed, in order, so a book that paints and is then swapped out can't go unnoticed.
+const watchTitles = page => page.addInitScript(() => {
+  window.__seen = [];
+  new MutationObserver(() => { for (const node of document.querySelectorAll("h3")) if (node.textContent && !window.__seen.includes(node.textContent)) window.__seen.push(node.textContent); }).observe(document, { childList: true, subtree: true, characterData: true });
+});
+const seen = page => page.evaluate(() => window.__seen);
 
 test("snapshot shape: 1 to 30 books with only the card fields", () => {
   expect(Object.keys(snapshot).sort()).toEqual(["generatedAt", "items", "source", "total"]);
-  expect(snapshot.source).toBe("https://api.bookvane.me/books?size=30");
+  expect(snapshot.source).toBe("https://api.bookvane.me/books?sort=mix&size=30");
   expect(Number.isInteger(snapshot.total) && snapshot.total >= snapshot.items.length).toBe(true);
   expect(snapshot.items.length).toBeGreaterThanOrEqual(1);
   expect(snapshot.items.length).toBeLessThanOrEqual(30);
@@ -72,54 +73,45 @@ test("snapshot shape: 1 to 30 books with only the card fields", () => {
   }
 });
 
-test("first paint shows the snapshot while the API is slow, then live books replace it in place", async ({ page, app }) => {
+test("with /books held, Discover shows skeletons and no book; the live list then renders once, with nothing shown before it", async ({ page, app }) => {
+  await watchTitles(page);
   const release = hold(app);
   await page.goto("/browse");
-  await expect(cardTitle(page, firstSnapshot.title)).toBeVisible();
-  await expect(page.getByRole("status", { name: "Loading books" })).toHaveCount(0);
+  await expect(page.getByRole("status", { name: "Loading books" })).toBeVisible();
+  await expect(page.locator(".bv-skeleton--cover").first()).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3 })).toHaveCount(0);
+  expect(await seen(page)).toEqual([]);
   release();
   await expect(cardTitle(page, "Live One 1")).toBeVisible();
-  await expect(cardTitle(page, firstSnapshot.title)).toHaveCount(0);
+  await expect(page.getByRole("status", { name: "Loading books" })).toHaveCount(0);
+  const titles = await seen(page);
+  expect(titles.length).toBeGreaterThan(0);
+  expect(titles.every(title => /^Live One \d+$/.test(title))).toBe(true);
+  expect(titles.some(title => snapshotTitles.includes(title))).toBe(false);
 });
 
-test("snapshot books stay and the page works when the API fails", async ({ page, app }) => {
+test("when the API fails, Discover shows its error state and never the snapshot books", async ({ page, app }) => {
+  await watchTitles(page);
   app.booksStatus = 503;
   await page.goto("/browse");
-  await expect(cardTitle(page, firstSnapshot.title)).toBeVisible();
-  await expect(page.getByText("The books are taking a moment.")).toHaveCount(0);
+  await expect(page.getByText("The books couldn’t load.")).toBeVisible();
+  expect((await seen(page)).some(title => snapshotTitles.includes(title))).toBe(false);
 });
 
-test("a return visit shows the cached books instantly, then live data replaces them", async ({ page, app }) => {
+test("a return visit shows skeletons too: no book list is stored or read from this browser", async ({ page, app }) => {
   await page.goto("/browse");
   await expect(cardTitle(page, "Live One 1")).toBeVisible();
-  await expect.poll(() => cacheKeys(page)).toEqual([expect.stringMatching(CACHE_KEY)]);
+  expect(await cacheKeys(page)).toEqual([]);
   app.label = "Two";
   const release = hold(app);
   await page.reload();
-  await expect(cardTitle(page, "Live One 1")).toBeVisible();
-  await expect(page.getByRole("status", { name: "Loading books" })).toHaveCount(0);
-  release();
-  await expect(cardTitle(page, "Live Two 1")).toBeVisible();
+  await expect(page.getByRole("status", { name: "Loading books" })).toBeVisible();
   await expect(cardTitle(page, "Live One 1")).toHaveCount(0);
-});
-
-test("Discover's first unfiltered page is instant from the snapshot and from the cache", async ({ page, app }) => {
-  const release = hold(app);
-  await page.goto("/browse");
-  await expect(cardTitle(page, impression(snapshot.items.slice(0, 20))[0].title)).toBeVisible();
-  await expect(page.getByRole("status", { name: "Loading books" })).toHaveCount(0);
   release();
-  await expect(cardTitle(page, "Live One 1")).toBeVisible();
-  app.label = "Two";
-  const again = hold(app);
-  await page.reload();
-  await expect(cardTitle(page, "Live One 1")).toBeVisible();
-  again();
   await expect(cardTitle(page, "Live Two 1")).toBeVisible();
-  expect(await cacheKeys(page)).toEqual([expect.stringMatching(/:browse$/)]);
 });
 
-test("filtered, searched and later pages never use the snapshot or the cache", async ({ page, app }) => {
+test("filtered, searched and later pages also show skeletons, never earlier books", async ({ page, app }) => {
   await page.goto("/browse");
   await expect(cardTitle(page, "Live One 1")).toBeVisible();
   app.label = "Two";
@@ -128,29 +120,28 @@ test("filtered, searched and later pages never use the snapshot or the cache", a
     await page.goto(`/browse${query}`);
     await expect(page.getByRole("status", { name: "Loading books" })).toBeVisible();
     await expect(cardTitle(page, "Live One 1")).toHaveCount(0);
-    await expect(cardTitle(page, impression(snapshot.items.slice(0, 20))[0].title)).toHaveCount(0);
     release();
     await expect(page.getByRole("status", { name: "Loading books" })).toHaveCount(0);
   }
 });
 
-test("the cache is gone after logout", async ({ page, app }) => {
-  app.authenticated = true;
-  await page.goto("/browse");
-  await expect(cardTitle(page, "Live Member One 1")).toBeVisible();
-  expect(await cacheKeys(page)).toEqual([expect.stringMatching(/:member:browse$/)]);
-  hold(app);
-  await page.getByRole("link", { name: "Your profile", exact: true }).click();
-  await page.getByRole("link", { name: "Settings", exact: true }).click();
-  await page.getByRole("button", { name: "Sign out", exact: true }).click();
-  await expect(page).toHaveURL(/\/$/);
-  await expect.poll(() => cacheKeys(page)).toEqual([]);
-  await page.goto("/browse");
-  await expect(cardTitle(page, firstSnapshot.title)).toBeVisible();
-  await expect(cardTitle(page, "Live Member One 1")).toHaveCount(0);
+test("the landing page asks for no book list and shows none", async ({ page, app }) => {
+  const release = hold(app);
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3 })).toHaveCount(0);
+  release();
+  expect(app.requests.filter(request => request.path === "/books")).toEqual([]);
 });
 
-test("no account, library or reading data is ever written to storage", async ({ page, app }) => {
+test("the sign-in page keeps three fixed snapshot covers and asks for no books", async ({ page, app }) => {
+  await page.goto("/login");
+  await expect(page.locator(".bv-auth-shelf .bv-hero-cover")).toHaveCount(3);
+  expect(app.requests.filter(request => request.path === "/books")).toEqual([]);
+});
+
+test("copies an older build left in storage are cleared on sign-out, and nothing is written", async ({ page, app }) => {
+  await page.addInitScript(() => localStorage.setItem("bookvane:books:v1:old-build:member:browse", "{}"));
   app.authenticated = true;
   await page.goto("/browse");
   await expect(cardTitle(page, "Live Member One 1")).toBeVisible();
@@ -159,50 +150,12 @@ test("no account, library or reading data is ever written to storage", async ({ 
   const local = await stored(page);
   const session = await page.evaluate(() => Object.fromEntries(Object.keys(sessionStorage).map(key => [key, sessionStorage.getItem(key)])));
   for (const values of [local, session]) expect(JSON.stringify(values)).not.toContain("SECRET-SHELF-MARKER");
-  const entries = Object.entries(local).filter(([key]) => key.startsWith("bookvane:books:"));
-  expect(entries.length).toBeGreaterThan(0);
-  for (const [, value] of entries) {
-    const { data } = JSON.parse(value);
-    expect(Object.keys(data).sort()).toEqual(["items", "page", "size", "total"]);
-    for (const book of data.items) expect(Object.keys(book).every(key => WHITELIST.includes(key))).toBe(true);
-  }
-});
-
-test("a new build id ignores the old cache", async ({ page, app }) => {
-  const stale = { savedAt: Date.now(), data: { items: liveBooks("Old Build", 8), total: 8, page: 1, size: 30 } };
-  await page.addInitScript(value => localStorage.setItem("bookvane:books:v1:some-old-build:anon:browse", value), JSON.stringify(stale));
-  const release = hold(app);
-  await page.goto("/browse");
-  await expect(cardTitle(page, firstSnapshot.title)).toBeVisible();
-  await expect(cardTitle(page, "Live Old Build 1")).toHaveCount(0);
-  release();
-  await expect(cardTitle(page, "Live One 1")).toBeVisible();
-});
-
-test("a cache older than 24 hours is ignored", async ({ page, app }) => {
-  await page.goto("/browse");
-  await expect(cardTitle(page, "Live One 1")).toBeVisible();
-  await expect.poll(() => cacheKeys(page)).toHaveLength(1);
-  await page.evaluate(() => {
-    const key = Object.keys(localStorage).find(name => name.startsWith("bookvane:books:"));
-    const entry = JSON.parse(localStorage.getItem(key));
-    localStorage.setItem(key, JSON.stringify({ ...entry, savedAt: Date.now() - 25 * 60 * 60 * 1000 }));
-  });
-  app.label = "Two";
-  const release = hold(app);
-  await page.reload();
-  await expect(cardTitle(page, firstSnapshot.title)).toBeVisible();
-  await expect(cardTitle(page, "Live One 1")).toHaveCount(0);
-  release();
-  await expect(cardTitle(page, "Live Two 1")).toBeVisible();
-});
-
-test("an oversized response is shown but never stored", async ({ page, app }) => {
-  app.titleSize = 12000;
-  await page.goto("/browse");
-  await expect(page.getByRole("heading", { level: 3 }).first()).toBeVisible();
-  await expect(page.getByRole("heading", { level: 3, name: /^Live One 1x+$/ })).toBeVisible();
-  expect(await cacheKeys(page)).toEqual([]);
+  hold(app);
+  await page.getByRole("link", { name: "Your profile", exact: true }).click();
+  await page.getByRole("link", { name: "Settings", exact: true }).click();
+  await page.getByRole("button", { name: "Sign out", exact: true }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect.poll(() => cacheKeys(page)).toEqual([]);
 });
 
 test("blocked storage never breaks the page", async ({ page, app }) => {
@@ -220,4 +173,13 @@ test("blocked storage never breaks the page", async ({ page, app }) => {
   await page.goto("/browse");
   await expect(cardTitle(page, "Live One 1")).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("one genre shows once as the selected chip and once as the heading, with no repeated pill, and Clear stays", async ({ page, app: _app }) => {
+  await page.goto("/browse?tag=fantasy");
+  await expect(page.getByRole("radio", { name: "Fantasy" })).toBeChecked();
+  await expect(page.getByRole("heading", { level: 2, name: "Fantasy", exact: true })).toBeVisible();
+  const applied = page.getByLabel("Applied filters");
+  await expect(applied.getByText("Fantasy", { exact: true })).toHaveCount(0);
+  await expect(applied.getByRole("button", { name: "Clear search & filters" })).toBeVisible();
 });

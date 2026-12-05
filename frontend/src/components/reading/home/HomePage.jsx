@@ -15,6 +15,7 @@ import FirstRunHome from "../FirstRunHome.jsx";
 import { SlowReadingNotice } from "../ReadingCards.jsx";
 import HelpMeChoose from "./HelpMeChoose.jsx";
 import ProgressBox from "../ProgressBox.jsx";
+import { ForYouRow, OnboardingNudge } from "./ForYou.jsx";
 import UpNext from "./UpNext.jsx";
 import WithClub, { clubWithBook, useAfterIdle, useMyClubs } from "../../clubs/WithClub.jsx";
 import { greetingFor, MAX_PINS, progressOf, shortDate, suggestions, useCompact, useNarrow, UP_NEXT_SHOWN, UP_NEXT_SHOWN_COMPACT } from "./homeLogic.js";
@@ -80,6 +81,8 @@ function FinishedCard({ finished, readOnly, onSaved }) {
 export default function ReadingHomePage() {
   const auth = useAuth(), library = useUserBooks(), { profile } = useProfile() || {};
   const loans = useOpenLoans(library.readingActions && !library.readOnly, `${auth.sessionGeneration}:${library.revision}`);
+  // Books lent out right now: not suggested in Up next, and a pinned one loses its Start reading button.
+  const lent = useMemo(() => new Set(loans.loans.filter(loan => loan.direction === "lent").map(loan => loan.entry_id)), [loans.loans]);
   const key = `${auth.sessionGeneration}:${library.revision}`;
   const keys = homeKeys(key);
   const request = useRequest(getReadingHome, keys.home);
@@ -99,7 +102,7 @@ export default function ReadingHomePage() {
   const clubs = useMyClubs(useAfterIdle(Boolean(request.data?.current_reads?.length)));
   // The books Up next is showing, which "Can't decide?" leaves out. Memoised: a list rebuilt every render would keep redoing that work.
   const pinsNow = override.key === key && override.pins !== undefined ? override.pins : pinned.data, shelfItems = shelf.data?.items;
-  const upNextIds = useMemo(() => (Array.isArray(pinsNow) && pinsNow.length ? pinsNow.slice(0, MAX_PINS) : shelfItems ? suggestions(shelfItems, compact ? UP_NEXT_SHOWN_COMPACT : UP_NEXT_SHOWN) : []).map(card => card.entry_id), [pinsNow, shelfItems, compact]);
+  const upNextIds = useMemo(() => (Array.isArray(pinsNow) && pinsNow.length ? pinsNow.slice(0, MAX_PINS) : shelfItems ? suggestions(shelfItems, compact ? UP_NEXT_SHOWN_COMPACT : UP_NEXT_SHOWN, lent) : []).map(card => card.entry_id), [pinsNow, shelfItems, compact, lent]);
   if (firstRun) return <FirstRunHome />;
   if (quiet && shelf.loading) return <section className="bv-container"><BookSkeletons count={3} /></section>;
 
@@ -128,6 +131,7 @@ export default function ReadingHomePage() {
   };
   return <section className="bv-container bv-reading-home bv-home">
     <div className="bv-home-greeting"><h1>{greetingFor(profile?.display_name)}</h1>{readingCount > 0 && <p className="bv-muted">You’re reading {books(readingCount)}</p>}</div>
+    <OnboardingNudge />
     {library.readOnly && <p role="status" className="bv-notice">Your library is available to read. Changes are temporarily paused.</p>}
     <SlowReadingNotice loading={request.loading} />
     <section className="bv-reading-now" aria-labelledby="bv-now-title">
@@ -143,8 +147,9 @@ export default function ReadingHomePage() {
     </section>
     {library.readingActions && !library.readOnly && <OnLoanHome loans={loans.loans} onChanged={loans.reload} />}
     {ready && <>
-      <UpNext pins={pins} suggested={shelf.data ? suggestions(shelf.data.items, compact ? UP_NEXT_SHOWN_COMPACT : UP_NEXT_SHOWN) : []} canEdit={Array.isArray(pins)} readOnly={library.readOnly}
+      <UpNext pins={pins} suggested={shelf.data ? suggestions(shelf.data.items, compact ? UP_NEXT_SHOWN_COMPACT : UP_NEXT_SHOWN, lent) : []} lent={lent} canEdit={Array.isArray(pins)} readOnly={library.readOnly}
         onPinsChanged={result => setOverride({ ...current, pins: Array.isArray(result) ? result : [] })} />
+      <ForYouRow />
       {!shelf.loading && <HelpMeChoose shelf={shelf.data} exclude={upNextIds} oldest={stats.data?.shelf?.oldest_waiting} readOnly={library.readOnly} />}
     </>}
   </section>;

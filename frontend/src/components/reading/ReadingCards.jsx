@@ -43,7 +43,7 @@ export function LibraryEntryRow({ entry, readingActions, navigationState, onOpen
     <p className="bv-row-author"><AuthorLinks authors={book.authors} /></p>
     <p className="bv-row-shelf">{labels.join(" · ")}{entry.loan && <>{labels.length > 0 && " · "}<LoanTag loan={entry.loan} inline /></>}</p>
     {finished ? <p className="bv-row-finished">Finished {finished}</p> : <span className="bv-row-finished" aria-hidden="true" />}
-    {moreMenu && entry.book_id && <BookMenu bookId={entry.book_id} title={book.title} />}
+    {moreMenu && entry.book_id && <BookMenu bookId={entry.book_id} title={book.title} readingState={entry.reading_state} />}
   </li>;
 }
 
@@ -58,7 +58,7 @@ export function LibraryEntryCard({ entry, priority, readingActions, buyUrl, navi
   const reason = entry.save_note?.trim(), line = reason || entry.snippet;
   return <article className="bv-book-card bv-personal-book">
     {/* A sibling of the cover's link, never inside it. Private books have no catalogue book to list or pin, so no button. */}
-    {moreMenu && entry.book_id && <BookMenu bookId={entry.book_id} title={book.title} />}
+    {moreMenu && entry.book_id && <BookMenu bookId={entry.book_id} title={book.title} readingState={entry.reading_state} />}
     {destination ? <Link className="bv-book-link" to={destination} state={navigationState} onClick={onOpen} tabIndex={-1} aria-label={`Open ${book.title}`}><BookCover book={book} priority={priority} /></Link> : <BookCover book={book} priority={priority} />}
     <h3>{destination ? <Link to={destination} state={navigationState} onClick={onOpen} aria-describedby={line ? noteId : undefined}>{book.title}</Link> : book.title}</h3>
     <EnglishTitle book={book} />

@@ -1,4 +1,5 @@
 """M4 decision support uses only the guarded disposable database fixture."""
+import contextlib
 import uuid
 
 import pytest
@@ -177,6 +178,95 @@ def test_disabled_empty_account_cannot_call_next_read_directly(client, reader, a
 
 
 def test_large_catalogue_query_and_factual_length_reasons(client, reader, app_modules, db_session):
+    with explained_on_failure(db_session, app_modules):
+        _large_catalogue(client, reader, app_modules, db_session)
+
+
+@contextlib.contextmanager
+def explained_on_failure(db_session, app_modules):
+    """Time every statement; if the test fails (CI hit the 15 s limit), print the slowest ones with EXPLAIN (ANALYZE, BUFFERS) so the
+    log shows whether the request or this test's own setup was slow."""
+    from time import perf_counter
+    seen, started = [], []
+    engines = {db_session.get_bind(), app_modules["database"].read_engine}      # requests may read through another engine
+
+    running = []
+
+    def before(_c, _cur, statement, parameters, _ctx, _many):
+        started.append(perf_counter())
+        running[:] = [(statement, parameters)]
+
+    def after(_c, _cur, statement, parameters, _ctx, _many):
+        seen.append((perf_counter() - started[-1], statement, parameters))
+
+    def detach():
+        for engine in engines:
+            for name, fn in (("before_cursor_execute", before), ("after_cursor_execute", after)):
+                if event.contains(engine, name, fn):
+                    event.remove(engine, name, fn)
+
+    import threading
+    from time import sleep
+    stop = threading.Event()
+    watched = []
+
+    def watch():
+        """While a statement runs long, ask PostgreSQL (on another connection) what it is doing and what, if anything, blocks it."""
+        from sqlalchemy import create_engine
+        probe = create_engine(engine_url, isolation_level="AUTOCOMMIT")
+        try:
+            with probe.connect() as connection:
+                while not stop.wait(3):
+                    if started and len(started) > len(seen) and perf_counter() - started[-1] > 4:
+                        rows = connection.execute(text(
+                            "SELECT pid, state, wait_event_type, wait_event, now() - query_start AS running, pg_blocking_pids(pid) AS blocked_by, "
+                            "left(regexp_replace(query, '\s+', ' ', 'g'), 90) AS query FROM pg_stat_activity "
+                            "WHERE datname = current_database() AND pid <> pg_backend_pid() AND state <> 'idle' ORDER BY query_start")).all()
+                        watched.append([tuple(row) for row in rows])
+        finally:
+            probe.dispose()
+
+    engine_url = db_session.get_bind().url
+    threading.Thread(target=watch, daemon=True).start()
+
+    for engine in engines:
+        event.listen(engine, "before_cursor_execute", before)
+        event.listen(engine, "after_cursor_execute", after)
+    try:
+        yield
+    except BaseException:
+        stop.set()
+        detach()
+        for snapshot in watched[:2]:
+            print("\nWHAT POSTGRESQL WAS DOING WHILE A STATEMENT RAN LONG (pid, state, wait type, wait event, running, blocked by, query):")
+            for row in snapshot:
+                print("  ", row)
+        if len(started) > len(seen) and running:      # the statement that was cut off by the timeout never finished
+            seen.append((perf_counter() - started[-1], *running[0]))
+        print("\nSLOWEST STATEMENTS (seconds):")
+        for seconds, statement, _p in sorted(seen, key=lambda item: -item[0])[:6]:
+            print(f"  {seconds:7.3f}  {' '.join(statement.split())[:110]}")
+        try:
+            db_session.rollback()
+            # The request ran in this session's transaction, which had just ANALYZEd: explain here, after ANALYZE again, with the
+            # limit lifted, so the plan is the one that timed out (fresh statistics), not the one other connections see.
+            db_session.execute(text("SET statement_timeout = '120s'"))
+            db_session.execute(text("ANALYZE books, book_tags, book_authors"))      # exactly what the test ran before the request
+            db_session.execute(text("SET max_parallel_workers_per_gather = 0"))   # a transaction that has written cannot run parallel plans
+            for seconds, statement, parameters in sorted(seen, key=lambda item: -item[0])[:2]:
+                if statement.lstrip().upper().startswith(("WITH", "SELECT")) and seconds > 1:
+                    print(f"\nEXPLAIN (ANALYZE, BUFFERS) for the {seconds:.1f}s statement:")
+                    for line in db_session.connection().exec_driver_sql("EXPLAIN (ANALYZE, BUFFERS) " + statement, parameters).scalars():
+                        print("  ", line)
+        except Exception as exc:  # noqa: BLE001 - diagnostics must never hide the real failure
+            print("could not explain:", type(exc).__name__)
+        raise
+    finally:
+        stop.set()
+        detach()
+
+
+def _large_catalogue(client, reader, app_modules, db_session):
     from time import perf_counter
     models = app_modules["models"]
     tag_ids = db_session.scalars(select(models.Tag.id).where(models.Tag.type == models.TagType.genre)).all()

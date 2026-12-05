@@ -13,7 +13,6 @@ import SaveContinuation from "./SaveContinuation.jsx";
 import { useAuth } from "../../hooks/AuthContext.jsx";
 import { SWITCH_DISCOVER } from "./findabilityCopy.js";
 import { useReader } from "./readerState.js";
-import { useInstantBooks } from "./instantBooks.js";
 import GetACopyBlock from "./GetACopyBlock.jsx";
 import AuthorLinks from "./AuthorLinks.jsx";
 import MoreByAuthor from "./MoreByAuthor.jsx";
@@ -26,7 +25,7 @@ import { useGenres } from "./useGenres.js";
 import { useBookSeo } from "./bookSeo.js";
 import { browseKey, browseRequestParams, browseScope, readBrowseQuery } from "./browseQuery.js";
 import PinToUpNext from "../reading/home/PinToUpNext.jsx";
-import { ActionLink, BookCard, BookCover, BookSkeletons, Button, EmptyState, EnglishTitle, NativeDialog, PageHeading, ShelfActions, ShelfNote, TextLink } from "./primitives.jsx";
+import { ActionLink, BookCard, BookCover, BookSkeletons, Button, ClothBlank, EmptyState, EnglishTitle, NativeDialog, PageHeading, ShelfActions, ShelfNote, TextLink } from "./primitives.jsx";
 import { useParams } from "react-router-dom";
 
 function GuestNoResults({ search }) {
@@ -79,9 +78,8 @@ export function BrowsePage() {
   const shelfRevision = shelf || exclude ? library.revision : 0;
   const scope = browseScope(auth.isAuthenticated, auth.sessionGeneration, reader.preferencesVersion, shelfRevision);
   const { searching } = browse;
-  const live = useRequest(async () => catalogueResponse(await getBooks(browseRequestParams(browse, scope))), browseKey(scope, queryKey, reader.preferencesVersion), !auth.isLoading);
-  // Only the plain first page (no search, filters or paging) may start from the snapshot or this browser's last copy.
-  const request = useInstantBooks({ view: "browse", eligible: queryKey === "", auth, live });
+  // The list is drawn once, from live data. Until it arrives the grid shows cover-shaped skeletons, never books that would then swap.
+  const request = useRequest(async () => catalogueResponse(await getBooks(browseRequestParams(browse, scope))), browseKey(scope, queryKey, reader.preferencesVersion), !auth.isLoading);
   // Guests browsing without a search get the landing's first-impression order within each page.
   // Signed-in readers keep server order, which puts their preferred subjects first.
   const items = !auth.isAuthenticated && !searching ? firstImpressionOrder(request.data?.items || []) : request.data?.items || [];
@@ -167,7 +165,7 @@ export function BrowsePage() {
     <GenrePicker compact scrollRow includeAny anyLabel="All genres" label="Browse genres" className="bv-chip-row" value={tags.length === 1 ? tags[0] : ""} onChange={key => update(next => { next.delete("tag"); if (key) next.append("tag", key); })} />
     {!auth.isAuthenticated && !auth.isLoading && <p className="bv-find-switch"><TextLink to="/switch">{SWITCH_DISCOVER}</TextLink></p>}
     {(book || author || query || tags.length || exclude || shelf) ? <div className="bv-applied-filters" aria-label="Applied filters">
-      {query && <span>Search: {query}</span>}{book && <span>Title: {book}</span>}{author && <span>Author: {author}</span>}{tags.map((slug) => labelFor(slug) && <span key={slug}>{labelFor(slug)}</span>)}
+      {query && <span>Search: {query}</span>}{book && <span>Title: {book}</span>}{author && <span>Author: {author}</span>}{/* One genre is already the selected chip above, so it isn't repeated as a pill. */}{tags.length !== 1 && tags.map((slug) => labelFor(slug) && <span key={slug}>{labelFor(slug)}</span>)}
       {tags.length > 1 && <span>Match all genres</span>}{exclude && <span>Books you own hidden</span>}{shelf && <span>{shelf === "owned" ? "Owned" : "Want to read"} only</span>}
       <Button variant="quiet" onClick={() => { setDraft(""); setParams({}); }}>Clear search & filters</Button>
     </div> : null}
@@ -243,7 +241,7 @@ export function BookPage() {
       event.preventDefault(); navigate(-1);
     }}><ArrowLeft aria-hidden="true" />Back</TextLink></div>
     {!book && request.loading ? <div key="loading" className="bv-detail" ref={trackLoading}>
-      <div className="bv-detail-art"><div className="bv-skeleton bv-skeleton--cover bv-detail-cover-placeholder" /></div>
+      <div className="bv-detail-art"><div className="bv-skeleton bv-skeleton--cover bv-detail-cover-placeholder"><ClothBlank /></div></div>
       <div className="bv-detail-body">
         <div className="bv-book-head"><PageHeading title="Loading your book…" /><div className="bv-skeleton bv-skeleton--title" /></div>
         <div className="bv-book-about"><section className="bv-description" aria-busy="true"><h2>About this book</h2><div className="bv-description-pending" aria-hidden="true"><div className="bv-skeleton bv-skeleton--line" /><div className="bv-skeleton bv-skeleton--line" /><div className="bv-skeleton bv-skeleton--line bv-skeleton--short" /></div></section></div>

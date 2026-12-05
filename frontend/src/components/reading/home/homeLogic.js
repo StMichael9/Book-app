@@ -51,8 +51,9 @@ export const cardFromPin = pin => ({ ...pin, authors: pin.authors || [], label: 
 export const coverBook = card => ({ title: card.title, cover_image_url: card.cover_url, authors: card.authors.map(name => ({ name })) });
 
 // "Suggested from your shelf": books you own and haven't started first, then Want to read, oldest saved first within each.
-export function suggestions(items, count = UP_NEXT_SHOWN) {
-  const open = items.filter(entry => startable(entry) && (entry.is_owned || entry.is_wanted)).reverse();
+// A book that is lent out right now (`lent`: its entry ids) isn't offered.
+export function suggestions(items, count = UP_NEXT_SHOWN, lent = null) {
+  const open = items.filter(entry => startable(entry) && (entry.is_owned || entry.is_wanted) && !lent?.has(entry.id)).reverse();
   return [...open.filter(entry => entry.is_owned), ...open.filter(entry => !entry.is_owned)].slice(0, count).map(cardFromEntry);
 }
 

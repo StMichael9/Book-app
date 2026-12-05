@@ -134,8 +134,10 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 .bv-root .bv-header { background: var(--bv-paper); }
 .bv-root .bv-header-inner { min-height: 84px; display: flex; align-items: center; gap: 36px; }
 .bv-root .bv-brand { display: inline-flex; align-items: center; gap: 9px; font: 400 1.75rem/1.2 var(--bv-display); letter-spacing: -0.01em; flex-shrink: 0; padding-block: 5px; margin-block: -5px; min-height: 44px; }
-.bv-root .bv-brand img { width: 35px; height: 35px; object-fit: contain; }
-.bv-root[data-theme="dark"] .bv-brand img { background: var(--bv-cloth-ink-light); border-radius: 4px; }
+.bv-root .bv-brand-mark { display: block; flex: none; width: 32px; height: 32px; }
+.bv-root .bv-brand-mark--small { display: none; }
+.bv-root .bv-brand-ribbon { fill: var(--bv-rust); }
+.bv-root[data-theme="dark"] .bv-brand-ribbon { fill: currentColor; }
 .bv-root .bv-desktop-nav { display: flex; gap: 8px; align-self: stretch; align-items: center; font-weight: 600; }
 /* The menu has no underline: the current page sits in a soft pill with a hairline ring (so it holds in light mode); hover gives the others the same fill. */
 .bv-root .bv-desktop-nav a { min-height: 44px; display: flex; align-items: center; padding: 8px 14px; border-radius: var(--bv-radius-pill); }
@@ -148,7 +150,7 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 .bv-root .bv-footer { border-top: 1px solid var(--bv-line); margin-top: 40px; padding: 25px 0 28px; color: var(--bv-muted); font-size: var(--bv-fs-helper); }
 .bv-root .bv-footer-inner { display: flex; gap: 20px; align-items: center; justify-content: space-between; }
 .bv-root .bv-footer .bv-brand { color: var(--bv-ink); font-size: 1.375rem; }
-.bv-root .bv-footer .bv-brand img { width: 27px; height: 27px; }
+.bv-root .bv-footer .bv-brand-mark--small { display: block; width: 25px; height: 25px; }
 
 .bv-root .bv-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding-top: 50px; padding-bottom: 44px; }
 .bv-root .bv-hero h1 { font-size: var(--bv-fs-display); line-height: 1.05; margin-bottom: 24px; }
@@ -212,9 +214,7 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 .bv-root .bv-cover { container-type: inline-size; position: relative; }
 .bv-root .bv-cover img { position: relative; transition: opacity 150ms ease-out; }
 .bv-root .bv-cover--loading img { opacity: 0; position: absolute; inset: 0; }
-/* The jacket under loading artwork waits a beat, so a cover that arrives quickly never flashes its title text. */
-.bv-root .bv-cover--loading .bv-jacket { animation: bv-jacket-in 160ms ease-out 180ms both; }
-@keyframes bv-jacket-in { from { opacity: 0; } to { opacity: 1; } }
+/* The cloth jacket shows from the first frame while artwork loads, and the artwork fades in over it: a cover is never blank. */
 .bv-root .bv-cover--loading img[data-arrived] { opacity: 1; }
 .bv-root .bv-cover--loading:has(img[data-arrived]) .bv-jacket { opacity: 0; animation: none; }
 .bv-root .bv-jacket { position: relative; height: 100%; display: flex; flex-direction: column; gap: 6cqi; padding: 12cqi 10cqi 10cqi 16cqi; overflow: hidden; background: var(--bv-jacket-bg); color: var(--bv-jacket-ink); box-shadow: inset 5cqi 0 0 color-mix(in srgb, var(--bv-jacket-ink) 14%, transparent); }
@@ -350,9 +350,10 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 .bv-root .bv-empty { text-align: center; max-width: 480px; margin: 30px auto; padding: 40px 12px; min-height: 320px; }
 .bv-root .bv-empty-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .bv-root .bv-empty .bv-muted { line-height: 1.55; }
-/* Text-line skeletons are a quiet line-coloured bar; a cover-shaped one is an outline only. */
+/* Text-line skeletons are a quiet line-coloured bar; a cover-shaped one holds a plain cloth jacket (its frame stays transparent). */
 .bv-root .bv-skeleton { background: var(--bv-line); border-radius: 4px; }
-.bv-root .bv-skeleton--cover { aspect-ratio: 2/3; background: transparent; box-shadow: inset 0 0 0 1px var(--bv-line); }
+.bv-root .bv-skeleton--cover { aspect-ratio: 2/3; background: transparent; box-shadow: inset 0 0 0 1px var(--bv-line); overflow: hidden; container-type: inline-size; position: relative; }
+.bv-root .bv-jacket--blank { height: 100%; }
 .bv-root .bv-skeleton--title { width: 80%; height: 20px; margin-top: 14px; }
 .bv-root .bv-skeleton--line { width: 100%; height: 16px; margin-top: 12px; }
 .bv-root .bv-skeleton--short { width: 60%; }
@@ -382,7 +383,9 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
   .bv-root .bv-container { padding-inline: 20px; }
   .bv-root .bv-header-inner { min-height: 69px; gap: 12px; }
   .bv-root .bv-brand { font-size: 1.375rem; gap: 7px; }
-  .bv-root .bv-brand img { width: 29px; height: 29px; }
+  .bv-root .bv-brand-mark { width: 27px; height: 27px; }
+  .bv-root .bv-brand-mark--full { display: none; }
+  .bv-root .bv-brand-mark--small { display: block; }
   .bv-root .bv-desktop-nav, .bv-root .bv-desktop-label { display: none; }
   .bv-root .bv-header-actions { gap: 4px; }
   .bv-root .bv-header-actions .bv-button { font-size: var(--bv-fs-helper); padding: 9px 12px; }
@@ -391,7 +394,16 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
   .bv-root .bv-mobile-nav { display: flex; position: fixed; bottom: 0; inset-inline: 0; z-index: 10; min-height: 70px; padding: 8px 18px max(8px,env(safe-area-inset-bottom)); border-top: 1px solid var(--bv-line); background: var(--bv-paper); justify-content: space-around; gap: 16px; }
   .bv-root .bv-mobile-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 68px; min-height: 50px; font-size: var(--bv-fs-small); color: var(--bv-muted); }
   .bv-root .bv-mobile-nav .bv-active { color: var(--bv-green); font-weight: 700; }
+  /* On a very narrow screen (200% zoom on a phone) the items share the width equally, with no fixed minimum, so the bar never scrolls sideways. */
+  @media (max-width: 400px) {
+    .bv-root .bv-mobile-nav { padding-inline: 4px; gap: 0; justify-content: stretch; }
+    .bv-root .bv-mobile-nav > a { flex: 1 1 0; }
+    .bv-root .bv-mobile-nav a { min-width: 0; min-height: 44px; padding-inline: 0; text-align: center; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 260px) { .bv-root .bv-mobile-nav a { font-size: 0.625rem; line-height: 1.1; } .bv-root .bv-mobile-nav svg { width: 18px; height: 18px; } }
   .bv-root .bv-mobile-nav svg { width: 21px; height: 21px; }
+  .bv-root .bv-mobile-nav a { position: relative; }
+  .bv-root .bv-mobile-nav .bv-new-dot { position: absolute; top: 6px; left: calc(50% + 7px); margin: 0; }
   .bv-root:has(input:not([type="checkbox"]):not([type="radio"]):focus) .bv-mobile-nav { display: none; }
   .bv-root :is(a, button, input, select) { scroll-margin-bottom: 90px; }
   .bv-root .bv-section { padding-top: 25px; padding-bottom: 25px; }
@@ -485,13 +497,13 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
   .bv-root .bv-footer { margin-top: 30px; padding: 20px 0; }
   .bv-root .bv-footer-inner { flex-wrap: wrap; gap: 9px; font-size: var(--bv-fs-helper); }
   .bv-root .bv-footer .bv-brand { font-size: var(--bv-fs-title); }
-  .bv-root .bv-footer .bv-brand img { width: 24px; height: 24px; }
+  .bv-root .bv-footer .bv-brand-mark--small { width: 22px; height: 22px; }
   .bv-root .bv-toast:not(:empty) { bottom: calc(86px + env(safe-area-inset-bottom)); width: max-content; font-size: var(--bv-fs-helper); padding: 11px 16px; }
 }
 @media (max-width: 350px) {
   .bv-root .bv-container { padding-inline: 16px; }
   .bv-root .bv-brand { font-size: 1.375rem; }
-  .bv-root .bv-brand img { width: 25px; height: 25px; }
+  .bv-root .bv-brand-mark { width: 25px; height: 25px; }
   .bv-root .bv-header-actions .bv-button { font-size: var(--bv-fs-helper); padding-inline: 9px; }
   .bv-root .bv-hero-covers { min-height: 150px; gap: 9px; }
   .bv-root .bv-book-grid { gap: 22px 12px; }
@@ -563,3 +575,6 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 .bv-root .bv-dead-link { display: grid; justify-items: center; gap: 12px; max-width: 480px; margin: 56px auto; padding: 24px 12px; text-align: center; }
 .bv-root .bv-dead-link h1 { margin: 12px 0 0; font: 400 var(--bv-fs-section)/1.2 var(--bv-display); }
 .bv-root .bv-dead-link p { margin: 0 0 12px; line-height: 1.55; }
+
+/* "Something new" dot: the Clubs nav item and a club's row. Small, rust, never a count. */
+.bv-root .bv-new-dot { display: inline-block; width: 7px; height: 7px; margin-inline-start: 6px; border-radius: 50%; background: var(--bv-rust); vertical-align: 0.35em; flex: none; }

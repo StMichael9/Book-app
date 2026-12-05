@@ -9,6 +9,7 @@ const CASES = [
   ["To Kill a Mockingbird", "To kill a mockingbird.", false],
   ["Harry Potter and the Half-Blood Prince", "Harry Potter and the Half-Blood Prince - Gryffindor Edition", false],
   ["Harry Potter and the Order of the Phoenix", "Harry Potter", false],
+  ["Harry Potter and the Deathly Hallows", "Harry Potter & the Deathly Hallows", false],
   ["Война и мир", "War and Peace", true],
 ];
 const bookOf = (id, title, english) => ({ id, title, subtitle: null, authors: [{ id: 7, name: "A Writer" }], tags: [], cover_image_url: null, page_count: 200, published_year: 1970, english_title: english, description: "A story." });

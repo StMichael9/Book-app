@@ -1,0 +1,19 @@
+/* /welcome: two quiet steps. One main button in the footer bar; Skip stays top right. */
+.bv-root .bv-welcome { max-width: 720px; display: flex; flex-direction: column; flex: 1; padding-bottom: 0; }
+.bv-root .bv-welcome-top { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; }
+.bv-root .bv-welcome-step { font-size: var(--bv-fs-helper); color: var(--bv-muted); }
+.bv-root .bv-welcome-body { flex: 1; padding: 8px 0 24px; }
+.bv-root .bv-welcome-body h1 { font-family: var(--bv-display); font-weight: 400; font-size: var(--bv-fs-section); line-height: 1.1; margin: 12px 0 8px; outline: none; }
+.bv-root .bv-welcome-help { color: var(--bv-muted); margin: 0 0 20px; }
+.bv-root .bv-welcome-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 700px) { .bv-root .bv-welcome-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 900px) { .bv-root .bv-welcome-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.bv-root .bv-welcome-tile { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 6px; cursor: pointer; color: inherit; }
+.bv-root .bv-welcome-tile.is-on { outline: 3px solid var(--bv-green); outline-offset: 2px; }
+.bv-root .bv-welcome-tile:focus-visible { outline: 3px solid var(--bv-green); outline-offset: 2px; }
+.bv-root .bv-welcome-tick { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--bv-green); color: var(--bv-on-green); display: grid; place-items: center; font-size: .85rem; line-height: 1; }
+.bv-root .bv-welcome-foot { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0 calc(18px + env(safe-area-inset-bottom)); background: var(--bv-paper); border-top: 1px solid var(--bv-line); }
+.bv-root .bv-welcome-count { font-size: var(--bv-fs-helper); color: var(--bv-muted); }
+.bv-root .bv-welcome-main { flex: 1; max-width: 320px; margin-left: auto; }
+/* On a phone the tab bar is fixed at the bottom (70px), so the step's button bar rests above it. */
+@media (max-width: 700px) { .bv-root .bv-welcome-foot { bottom: 70px; } .bv-root .bv-welcome { padding-bottom: 8px; } }
