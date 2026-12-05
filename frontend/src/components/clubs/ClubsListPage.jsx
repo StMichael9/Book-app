@@ -15,9 +15,15 @@ import "../../styles/ui-v2/clubs.css";
 // (current_book, next_checkpoint, my_progress), so a card makes no request of its own.
 function ClubCard({ club }) {
   const book = club.current_book, next = club.next_checkpoint;
+  // A small fan of the club's covers (refresh E, mock 5, approved by Michael 6 Dec 2026): now reading in front, up to two books read
+  // together behind (recent_covers, newest first). Decorative: the card's words say what the club is reading.
+  const past = (Array.isArray(club.recent_covers) ? club.recent_covers : []).filter(url => typeof url === "string" && url && url !== book?.cover).slice(0, 2);
   const myPage = pageOf(club.my_progress, book?.page_count);
   return <li><Link className="bv-club-card" to={`/clubs/${club.id}`} style={{ "--club": clubColor(club) }}>
-    {book && <span className="bv-club-cover is-small"><BookCover book={{ title: book.title, cover_image_url: book.cover, authors: [] }} size="small" decorative /></span>}
+    {(book || past.length > 0) && <span className="bv-club-fan" aria-hidden="true">
+      {book && <span className="bv-club-cover is-front"><BookCover book={{ title: book.title, cover_image_url: book.cover, authors: [] }} size="small" decorative /></span>}
+      {past.map((url, index) => <span key={url} className={`bv-club-cover is-behind is-behind-${index + 1}`}><BookCover book={{ title: "", cover_image_url: url, authors: [] }} size="small" decorative /></span>)}
+    </span>}
     <span className="bv-club-card-text"><strong className="bv-club-card-name">{club.name}{club.new_posts > 0 && <span className="bv-club-new"> · {newPosts(club.new_posts)}</span>}
       {club.has_new && <><span className="bv-new-dot" aria-hidden="true" />{!(club.new_posts > 0) && <span className="bv-sr-only">{HAS_NEW_LABEL}</span>}</>}</strong>
       <span className="bv-club-card-line">{memberCount(club.member_count)}{book ? ` · Now reading ${book.title}` : ""}</span>

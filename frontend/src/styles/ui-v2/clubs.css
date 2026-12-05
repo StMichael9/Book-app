@@ -258,3 +258,16 @@
 /* The invite page: when the club next meets, quietly under the book (date only). */
 .bv-root .bv-club-join-meeting { margin: 0 0 24px; padding-inline: 16px; }
 .bv-root .bv-club-join-meeting .bv-club-label { margin-bottom: 4px; font-size: var(--bv-fs-helper); }
+
+/* Refresh E (mock 5, approved by Michael 6 Dec 2026): the club's colour is a soft wash behind a small fan of its covers, instead of
+   a thick coloured left edge. Now reading sits in front; up to two books read together lean behind it. */
+.bv-root .bv-club-card { border-left: 0; padding-left: 0; overflow: hidden; align-items: center;
+  background: linear-gradient(to right, color-mix(in oklab, var(--club, var(--bv-green)) 20%, var(--bv-sheet)) 0 132px, var(--bv-sheet) 132px); }
+.bv-root .bv-club-card:not(:has(.bv-club-fan)) { padding-left: 18px; background: var(--bv-sheet); }
+.bv-root .bv-club-fan { position: relative; flex: none; width: 116px; height: 104px; margin-left: 12px; }
+.bv-root .bv-club-fan .bv-club-cover { position: absolute; bottom: 0; width: 56px; }
+.bv-root .bv-club-fan .bv-club-cover .bv-cover { box-shadow: var(--bv-shadow-cover); }
+.bv-root .bv-club-fan .is-front { left: 44px; width: 64px; z-index: 3; }
+.bv-root .bv-club-fan .is-behind-1 { left: 22px; z-index: 2; transform: rotate(-6deg); transform-origin: bottom center; filter: saturate(.85); }
+.bv-root .bv-club-fan .is-behind-2 { left: 2px; z-index: 1; transform: rotate(-12deg); transform-origin: bottom center; filter: saturate(.7); }
+.bv-root .bv-club-fan:not(:has(.is-front)) .is-behind-1 { left: 44px; transform: none; width: 64px; filter: none; }
