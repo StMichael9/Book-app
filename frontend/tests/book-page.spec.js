@@ -265,3 +265,44 @@ for (const [label, value] of [["no colour yet (null)", null], ["no cover_color f
     expect(await page.locator("article.bv-detail").evaluate(node => node.getAttribute("style"))).toBeNull();
   });
 }
+
+// ---- Refresh D: the cover moves from the card to the book page (mock 2, approved 6 Dec 2026) ----
+
+const spyTransitions = page => page.addInitScript(() => {
+  window.__vt = 0;
+  const real = document.startViewTransition?.bind(document);
+  if (real) document.startViewTransition = callback => { window.__vt += 1; return real(callback); };
+});
+
+test("a Discover card opens its book page through one view transition, and the book page shows its cover", async ({ page, app }) => {
+  await setup(page, app);
+  await spyTransitions(page);
+  await page.goto("/browse");
+  await page.locator("article.bv-book-card .bv-book-link").first().click();
+  await expect(page).toHaveURL(/\/book\/\d+$/);
+  await expect(page.locator("#bv-book-title")).toBeVisible();
+  await expect(page.locator(".bv-detail-art .bv-cover")).toBeVisible();
+  expect(await page.evaluate(() => window.__vt)).toBe(1);
+  // Once it has finished, nothing keeps the transition name.
+  await expect.poll(() => page.evaluate(() => document.documentElement.classList.contains("bv-vt-cover"))).toBe(false);
+});
+
+test("with reduced motion the card link works without any view transition", async ({ page, app }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await setup(page, app);
+  await spyTransitions(page);
+  await page.goto("/browse");
+  await page.locator("article.bv-book-card h3 a").first().click();
+  await expect(page).toHaveURL(/\/book\/\d+$/);
+  await expect(page.locator("#bv-book-title")).toBeVisible();
+  expect(await page.evaluate(() => window.__vt)).toBe(0);
+});
+
+test("without View Transitions in the browser the card link is a plain link", async ({ page, app }) => {
+  await setup(page, app);
+  await page.addInitScript(() => { delete Document.prototype.startViewTransition; document.startViewTransition = undefined; });
+  await page.goto("/browse");
+  await page.locator("article.bv-book-card h3 a").first().click();
+  await expect(page).toHaveURL(/\/book\/\d+$/);
+  await expect(page.locator("#bv-book-title")).toBeVisible();
+});
