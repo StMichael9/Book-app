@@ -1,0 +1,21 @@
+/* Building-block tokens (UI pattern, step 2). Imported before bookvane.css; existing colour and --bv-fs-* tokens are not changed here. */
+:root {
+  /* Spacing, 4px scale */
+  --bv-space-1: 4px; --bv-space-2: 8px; --bv-space-3: 12px; --bv-space-4: 16px; --bv-space-5: 20px;
+  --bv-space-6: 24px; --bv-space-8: 32px; --bv-space-10: 40px; --bv-space-12: 48px; --bv-space-16: 64px;
+
+  /* Rhythm (named): phone values here, desktop from 900px */
+  --bv-gap-section: 48px; --bv-gap-head: 16px; --bv-gap-item: 16px; --bv-page-x: 20px;
+
+  /* Radius */
+  --bv-r-cover: 4px; --bv-r-surface: 16px; --bv-r-pill: 999px;
+
+  /* Motion: the only system. Two timings, one curve. */
+  --bv-dur-quick: 150ms; --bv-dur-move: 300ms; --bv-ease: cubic-bezier(.2, .8, .2, 1);
+
+  /* Hit size */
+  --bv-hit: 44px;
+}
+@media (min-width: 900px) {
+  :root { --bv-gap-section: 64px; --bv-gap-item: 24px; --bv-page-x: 40px; }
+}
