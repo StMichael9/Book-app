@@ -159,9 +159,15 @@ export default function ReadingJournal({ entry, attempt, entryId, workspace, vis
   }
   // Days with saved progress, from the workspace's `progress_days` (T55): {day, unit, first_value, last_value}, newest first.
   // Missing or empty means no lines ("14 Nov · Page 14 to 52").
+  // Walked oldest to newest: a day starts where the one before it ended (its own first value on the first day, or after a change of unit),
+  // so a day with a single save still shows its movement. A day where nothing moved against the one before says nothing.
   const days = workspace?.progress_days;
-  for (const { day: on, unit, first_value: from, last_value: to } of Array.isArray(days) ? days : []) {
-    if (from == null || to == null || !on || from === to) continue; // a day with no movement says nothing
+  let before = null;
+  const walked = (Array.isArray(days) ? days : []).filter(item => item?.day && item.first_value != null && item.last_value != null).sort((a, b) => a.day.localeCompare(b.day));
+  for (const { day: on, unit, first_value, last_value: to } of walked) {
+    const from = before && before.unit === unit ? before.value : first_value;
+    before = { unit, value: to };
+    if (from === to) continue;
     const mark = value => unit === "percent" ? `${value}%` : value;
     add(`day-${on}`, on, unit === "percent" ? `${mark(from)} to ${mark(to)}` : `Page ${from} to ${to}`);
   }
