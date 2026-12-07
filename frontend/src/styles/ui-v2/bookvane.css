@@ -78,7 +78,7 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 .bv-root .bv-lead { font-size: var(--bv-fs-card); line-height: 1.55; max-width: 500px; }
 .bv-root .bv-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .bv-root .bv-skip { position: fixed; top: -100px; left: 12px; padding: 12px; background: var(--bv-green); color: var(--bv-on-green); z-index: 100; }
-.bv-root .bv-skip:focus { top: 12px; }
+.bv-root .bv-skip:focus-visible { top: 12px; }
 .bv-root .bv-reading-form { max-width: 38rem; margin: 24px 0; }
 .bv-root .bv-reading-form fieldset { border-radius: var(--bv-radius-sheet); padding: 20px; display: grid; gap: 14px; box-shadow: var(--bv-shadow-sheet); }
 .bv-root .bv-reading-history { list-style: none; padding: 0; }

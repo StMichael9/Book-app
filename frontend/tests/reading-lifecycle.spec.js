@@ -913,3 +913,38 @@ test("Yes, finished from the box also moves focus to the finish moment", async (
   await page.waitForTimeout(400);
   await expect(saved).toBeFocused();
 });
+
+// Michael, 7 Dec: "Skip to content" stayed on screen at the top of a reading page after plain mouse use.
+const skipShown = page => page.evaluate(() => document.querySelector(".bv-skip").getBoundingClientRect().bottom > 0);
+
+test("the skip link never shows after mouse use, even when something moves focus onto it, and Tab from the top still shows it", async ({ page, app }) => {
+  app.dataControls = true; app.attempt.started_on = "2026-11-10";
+  await page.goto("/my-books/101");
+  await expect(page.getByRole("heading", { name: "Reading fixture 101", level: 1 })).toBeVisible();
+  expect(await skipShown(page)).toBe(false);
+  await pageBox(page).click(); await pageBox(page).fill("50%");
+  await page.getByRole("button", { name: "Save page", exact: true }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Saved 50%" })).toBeVisible();
+  expect(await skipShown(page)).toBe(false);
+  await page.getByRole("button", { name: /^Edit: Started/ }).click();
+  await page.locator(".bv-journal").getByRole("button", { name: "Close", exact: true }).click();
+  expect(await skipShown(page)).toBe(false);
+  await openFold(page);
+  await page.getByRole("button", { name: "Remove from My Books", exact: true }).click();
+  await page.getByRole("button", { name: "Keep it", exact: true }).click();
+  expect(await skipShown(page)).toBe(false);
+  // Any programmatic focus on the link after a mouse click must stay hidden.
+  await page.evaluate(() => document.querySelector(".bv-skip").focus());
+  await expect(page.locator(".bv-skip")).toBeFocused();
+  expect(await skipShown(page)).toBe(false);
+  await page.getByRole("link", { name: "Discover" }).first().click();
+  await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
+  expect(await skipShown(page)).toBe(false);
+  // With the keyboard, Tab from the top shows it.
+  await page.goto("/my-books/101");
+  await expect(page.getByRole("heading", { name: "Reading fixture 101", level: 1 })).toBeVisible();
+  await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0); });
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  expect(await skipShown(page)).toBe(true);
+});
