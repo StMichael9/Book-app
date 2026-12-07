@@ -1,8 +1,68 @@
 {
-  "generatedAt": "2026-12-03T04:58:05.319Z",
+  "generatedAt": "2026-12-07T16:58:50.693Z",
   "source": "https://api.bookvane.me/books?sort=mix&size=30",
-  "total": 14241,
+  "total": 17650,
   "items": [
+    {
+      "id": 72146,
+      "title": "Atomic Habits",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 58795,
+          "name": "James Clear"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/72146.webp",
+      "published_year": 2016,
+      "page_count": 322,
+      "english_title": null
+    },
+    {
+      "id": 71845,
+      "title": "The Subtle Art of Not Giving a Fuck",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 57999,
+          "name": "Mark Manson"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/71845.webp",
+      "published_year": 2016,
+      "page_count": 224,
+      "english_title": null
+    },
+    {
+      "id": 75538,
+      "title": "Control Your Mind and Master Your Feelings",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 57674,
+          "name": "Eric Robertson"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/75538.webp",
+      "published_year": 2019,
+      "page_count": 231,
+      "english_title": null
+    },
+    {
+      "id": 75984,
+      "title": "It Starts with Us",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 23767,
+          "name": "Colleen Hoover"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/75984.webp",
+      "published_year": 2022,
+      "page_count": 344,
+      "english_title": null
+    },
     {
       "id": 51770,
       "title": "The Psychology of Money",
@@ -17,66 +77,6 @@
       "published_year": 2020,
       "page_count": 288,
       "english_title": "Psychology of Money"
-    },
-    {
-      "id": 34453,
-      "title": "Haunting Adeline",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 32636,
-          "name": "H. D. Carlton"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/34453.webp",
-      "published_year": 2021,
-      "page_count": 624,
-      "english_title": null
-    },
-    {
-      "id": 23630,
-      "title": "Red, White & Royal Blue",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 22160,
-          "name": "Casey McQuiston"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/23630.webp",
-      "published_year": 2019,
-      "page_count": 421,
-      "english_title": "Red, White and Royal Blue"
-    },
-    {
-      "id": 34391,
-      "title": "Hunting Adeline",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 32636,
-          "name": "H. D. Carlton"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/34391.webp",
-      "published_year": 2021,
-      "page_count": 531,
-      "english_title": null
-    },
-    {
-      "id": 2117,
-      "title": "The Hate U Give",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 1432,
-          "name": "Angie Thomas"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/2117.webp",
-      "published_year": 2017,
-      "page_count": 453,
-      "english_title": null
     },
     {
       "id": 21323,
@@ -94,78 +94,78 @@
       "english_title": "48 Laws of Power"
     },
     {
-      "id": 48338,
-      "title": "Can We Be Strangers Again?",
+      "id": 75329,
+      "title": "Twisted Love",
       "subtitle": null,
       "authors": [
         {
-          "id": 45626,
-          "name": "Shrijeet Shandilya"
+          "id": 60089,
+          "name": "Ana Huang"
         }
       ],
-      "cover_image_url": "/covers/snapshot/48338.webp",
-      "published_year": 2024,
-      "page_count": 232,
-      "english_title": null
-    },
-    {
-      "id": 14627,
-      "title": "One Of Us Is Lying",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 14497,
-          "name": "Karen M. McManus"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/14627.webp",
-      "published_year": 2017,
-      "page_count": 44,
-      "english_title": "Penguin Readers Level 6"
-    },
-    {
-      "id": 27785,
-      "title": "Culpa mía",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 26007,
-          "name": "Mercedes Ron"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/27785.webp",
-      "published_year": 2017,
-      "page_count": 416,
-      "english_title": "My Fault"
-    },
-    {
-      "id": 28900,
-      "title": "You've Reached Sam",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 26788,
-          "name": "Dustin Thao"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/28900.webp",
+      "cover_image_url": "/covers/snapshot/75329.webp",
       "published_year": 2021,
-      "page_count": 296,
+      "page_count": 358,
       "english_title": null
     },
     {
-      "id": 51769,
-      "title": "Ego is the Enemy",
+      "id": 34453,
+      "title": "Haunting Adeline",
       "subtitle": null,
       "authors": [
         {
-          "id": 49157,
-          "name": "Ryan Holiday"
+          "id": 32636,
+          "name": "H. D. Carlton"
         }
       ],
-      "cover_image_url": "/covers/snapshot/51769.webp",
-      "published_year": 2016,
-      "page_count": 238,
+      "cover_image_url": "/covers/snapshot/34453.webp",
+      "published_year": 2021,
+      "page_count": 624,
+      "english_title": null
+    },
+    {
+      "id": 75201,
+      "title": "The Love Hypothesis",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 42638,
+          "name": "Ali Hazelwood"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/75201.webp",
+      "published_year": 2021,
+      "page_count": 398,
+      "english_title": null
+    },
+    {
+      "id": 76137,
+      "title": "Icebreaker",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 44754,
+          "name": "Hannah Grace"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/76137.webp",
+      "published_year": 2020,
+      "page_count": 448,
+      "english_title": null
+    },
+    {
+      "id": 72184,
+      "title": "Can’t Hurt Me",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 58811,
+          "name": "David Goggins"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/72184.webp",
+      "published_year": 2018,
+      "page_count": 364,
       "english_title": null
     },
     {
@@ -184,83 +184,79 @@
       "english_title": "Rich Dad Poor Dad"
     },
     {
-      "id": 14620,
-      "title": "Silver Eyes",
+      "id": 73956,
+      "title": "A Good Girl's Guide to Murder",
       "subtitle": null,
       "authors": [
         {
-          "id": 14722,
-          "name": "Kira Breed-Wrisley"
-        },
-        {
-          "id": 14588,
-          "name": "Scott Cawthon"
+          "id": 44701,
+          "name": "Holly Jackson"
         }
       ],
-      "cover_image_url": "/covers/snapshot/14620.webp",
-      "published_year": 2016,
-      "page_count": 400,
-      "english_title": null
-    },
-    {
-      "id": 29219,
-      "title": "Once Upon a Broken Heart",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 27787,
-          "name": "Stephanie Garber"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/29219.webp",
-      "published_year": 2021,
-      "page_count": 408,
-      "english_title": null
-    },
-    {
-      "id": 51776,
-      "title": "The personal MBA",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 48509,
-          "name": "Josh Kaufman"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/51776.webp",
-      "published_year": 2020,
-      "page_count": 496,
-      "english_title": "Personal MBA"
-    },
-    {
-      "id": 29375,
-      "title": "The Maddest Obsession",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 28080,
-          "name": "Danielle Lori"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/29375.webp",
+      "cover_image_url": "/covers/snapshot/73956.webp",
       "published_year": 2019,
-      "page_count": 331,
+      "page_count": 432,
       "english_title": null
     },
     {
-      "id": 14700,
-      "title": "Turtles All the Way Down",
+      "id": 72262,
+      "title": "The Silent Patient",
       "subtitle": null,
       "authors": [
         {
-          "id": 1255,
-          "name": "John Green"
+          "id": 42992,
+          "name": "Alex Michaelides"
         }
       ],
-      "cover_image_url": "/covers/snapshot/14700.webp",
-      "published_year": 2017,
-      "page_count": 286,
-      "english_title": "Turtles All the Way down Pb 12-Copy FD W/ Riser"
+      "cover_image_url": "/covers/snapshot/72262.webp",
+      "published_year": 2018,
+      "page_count": 352,
+      "english_title": null
+    },
+    {
+      "id": 75530,
+      "title": "Read People Like a Book",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 57764,
+          "name": "Patrick King"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/75530.webp",
+      "published_year": 2020,
+      "page_count": 276,
+      "english_title": null
+    },
+    {
+      "id": 72059,
+      "title": "The Cruel Prince",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 11275,
+          "name": "Holly Black"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/72059.webp",
+      "published_year": 2018,
+      "page_count": 378,
+      "english_title": null
+    },
+    {
+      "id": 76002,
+      "title": "Twisted Lies",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 60089,
+          "name": "Ana Huang"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/76002.webp",
+      "published_year": 2022,
+      "page_count": 576,
+      "english_title": null
     },
     {
       "id": 1900,
@@ -278,83 +274,79 @@
       "english_title": "Harry Potter and the Sorcerer's Stone"
     },
     {
-      "id": 15920,
-      "title": "Five Feet Apart",
+      "id": 72219,
+      "title": "The Seven Husbands of Evelyn Hugo",
       "subtitle": null,
       "authors": [
         {
-          "id": 15651,
-          "name": "Rachael Lippincott"
+          "id": 58623,
+          "name": "Taylor Jenkins Reid"
         }
       ],
-      "cover_image_url": "/covers/snapshot/15920.webp",
-      "published_year": 2018,
-      "page_count": 281,
-      "english_title": null
-    },
-    {
-      "id": 15919,
-      "title": "The Sun is Also a Star",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 14984,
-          "name": "Nicola Yoon"
-        },
-        {
-          "id": 15120,
-          "name": "KARINE SUHARD - GUIE"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/15919.webp",
-      "published_year": 2016,
-      "page_count": 384,
-      "english_title": "Sun Is Also a Star"
-    },
-    {
-      "id": 23450,
-      "title": "If We Were Villains",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 22129,
-          "name": "M. L. Rio"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/23450.webp",
+      "cover_image_url": "/covers/snapshot/72219.webp",
       "published_year": 2017,
-      "page_count": 358,
+      "page_count": 400,
       "english_title": null
     },
     {
-      "id": 51777,
-      "title": "Piranesi",
+      "id": 23630,
+      "title": "Red, White & Royal Blue",
       "subtitle": null,
       "authors": [
         {
-          "id": 48510,
-          "name": "Susanna Clarke"
+          "id": 22160,
+          "name": "Casey McQuiston"
         }
       ],
-      "cover_image_url": "/covers/snapshot/51777.webp",
-      "published_year": 2020,
-      "page_count": 272,
-      "english_title": null
-    },
-    {
-      "id": 23783,
-      "title": "Gideon the Ninth",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 22386,
-          "name": "Tamsyn Muir"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/23783.webp",
+      "cover_image_url": "/covers/snapshot/23630.webp",
       "published_year": 2019,
-      "page_count": 448,
-      "english_title": "Gideon the Ninth : Act One"
+      "page_count": 421,
+      "english_title": "Red, White and Royal Blue"
+    },
+    {
+      "id": 72934,
+      "title": "The Laws of human nature",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 20273,
+          "name": "Robert Greene"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/72934.webp",
+      "published_year": 2018,
+      "page_count": 617,
+      "english_title": null
+    },
+    {
+      "id": 75647,
+      "title": "Twisted Games",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 60089,
+          "name": "Ana Huang"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/75647.webp",
+      "published_year": 2021,
+      "page_count": 454,
+      "english_title": null
+    },
+    {
+      "id": 71925,
+      "title": "Deep Work",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 57960,
+          "name": "Cal Newport"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/71925.webp",
+      "published_year": 2016,
+      "page_count": 302,
+      "english_title": null
     },
     {
       "id": 30010,
@@ -372,79 +364,83 @@
       "english_title": "Game of Thrones"
     },
     {
-      "id": 37032,
-      "title": "Brutal Prince",
+      "id": 73434,
+      "title": "Verity",
       "subtitle": null,
       "authors": [
         {
-          "id": 34556,
-          "name": "Sophie Lark"
+          "id": 23767,
+          "name": "Colleen Hoover"
         }
       ],
-      "cover_image_url": "/covers/snapshot/37032.webp",
+      "cover_image_url": "/covers/snapshot/73434.webp",
+      "published_year": 2018,
+      "page_count": 352,
+      "english_title": null
+    },
+    {
+      "id": 72541,
+      "title": "Ikigai",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 58297,
+          "name": "Francesc Miralles"
+        },
+        {
+          "id": 58531,
+          "name": "Héctor García"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/72541.webp",
+      "published_year": 2016,
+      "page_count": 208,
+      "english_title": null
+    },
+    {
+      "id": 75533,
+      "title": "A Gentle Reminder",
+      "subtitle": null,
+      "authors": [
+        {
+          "id": 60184,
+          "name": "Bianca Sparacino"
+        }
+      ],
+      "cover_image_url": "/covers/snapshot/75533.webp",
       "published_year": 2020,
-      "page_count": 304,
+      "page_count": 146,
       "english_title": null
     },
     {
-      "id": 13797,
-      "title": "Glass Sword",
+      "id": 34391,
+      "title": "Hunting Adeline",
       "subtitle": null,
       "authors": [
         {
-          "id": 1388,
-          "name": "Victoria Aveyard"
+          "id": 32636,
+          "name": "H. D. Carlton"
         }
       ],
-      "cover_image_url": "/covers/snapshot/13797.webp",
-      "published_year": 2016,
-      "page_count": 444,
-      "english_title": "Glass Sword (Red Queen)"
-    },
-    {
-      "id": 37266,
-      "title": "The Locked Door",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 34864,
-          "name": "Freida McFadden"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/37266.webp",
+      "cover_image_url": "/covers/snapshot/34391.webp",
       "published_year": 2021,
-      "page_count": 312,
-      "english_title": "Locked Door"
-    },
-    {
-      "id": 23292,
-      "title": "The Butterfly Garden",
-      "subtitle": null,
-      "authors": [
-        {
-          "id": 22289,
-          "name": "Dot Hutchison"
-        }
-      ],
-      "cover_image_url": "/covers/snapshot/23292.webp",
-      "published_year": 2016,
-      "page_count": 276,
+      "page_count": 531,
       "english_title": null
     },
     {
-      "id": 13816,
-      "title": "The Wild Robot",
+      "id": 75913,
+      "title": "Twisted Hate",
       "subtitle": null,
       "authors": [
         {
-          "id": 13313,
-          "name": "Peter Brown"
+          "id": 60089,
+          "name": "Ana Huang"
         }
       ],
-      "cover_image_url": "/covers/snapshot/13816.webp",
-      "published_year": 2016,
-      "page_count": 288,
-      "english_title": "Wild Robot"
+      "cover_image_url": "/covers/snapshot/75913.webp",
+      "published_year": 2022,
+      "page_count": 520,
+      "english_title": null
     },
     {
       "id": 1925,
