@@ -30,6 +30,7 @@ class ClubUpdate(BaseModel):
     description: str | None = Field(default=None, max_length=500)
     color: str | None = COLOR
     member_limit: int | None = Field(default=None, ge=2, le=25)
+    vote_closes_at: AwareDatetime | None = None             # null clears it; the range is checked by the service (422 invalid_vote_deadline)
 
     @model_validator(mode="after")
     def name_not_null(self):
@@ -367,6 +368,20 @@ def post_edit(request: Request, club_id: int, post_id: int, data: PostEdit, user
     return clubs.edit_post(db, club_id, user, post_id, data.body)
 
 
+@router.post("/clubs/{club_id}/posts/{post_id}/pin")
+@limiter.limit("30/minute")
+def post_pin(request: Request, response: Response, club_id: int, post_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    _no_store(response)
+    return clubs.pin_post(db, club_id, user, post_id)
+
+
+@router.delete("/clubs/{club_id}/posts/{post_id}/pin", status_code=204)
+@limiter.limit("30/minute")
+def post_unpin(request: Request, club_id: int, post_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    clubs.unpin_post(db, club_id, user, post_id)
+    return Response(status_code=204)
+
+
 @router.delete("/clubs/{club_id}/posts/{post_id}", status_code=204)
 @limiter.limit("30/minute")
 def post_delete(request: Request, club_id: int, post_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
@@ -394,6 +409,27 @@ def post_review(request: Request, club_id: int, post_id: int, data: Review, user
 
 
 # --- meetings and RSVPs -------------------------------------------------------------------------------------------------------------
+
+class RepeatRequest(BaseModel):
+    model_config = STRICT
+    tz: str = Field(min_length=1, max_length=64)
+
+
+@router.get("/clubs/{club_id}/meetings")
+@limiter.limit("90/minute")
+def meetings_list(request: Request, response: Response, club_id: int, when: Literal["past"] = Query(...), user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Meetings that are over, newest first (at most 12). The upcoming one is `next_meeting` on the club."""
+    _no_store(response)
+    return {"items": club_meetings.past_meetings(db, club_id, user)}
+
+
+@router.post("/clubs/{club_id}/meetings/{meeting_id}/repeat", status_code=201)
+@limiter.limit("30/minute")
+def meeting_repeat(request: Request, response: Response, club_id: int, meeting_id: int, data: RepeatRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Same time next month, in the given IANA zone. Owners and admins."""
+    _no_store(response)
+    return club_meetings.repeat_meeting(db, club_id, user, meeting_id, data.tz)
+
 
 @router.post("/clubs/{club_id}/meetings", status_code=201)
 @limiter.limit("30/minute")

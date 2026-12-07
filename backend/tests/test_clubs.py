@@ -1137,6 +1137,7 @@ def test_only_moderators_can_add_past_books_and_the_dates_are_checked(world):
 # --- has_new: something made by someone else since the reader last opened the club (or joined it) ---------------------------------
 
 def seen_long_ago(world, club_id, user):
+    world.db.execute(text("UPDATE club_members SET joined_at = :j WHERE club_id = :c"), {"j": NOW - timedelta(days=4), "c": club_id})      # everyone joined before: a new member is its own case
     world.db.execute(text("UPDATE club_members SET last_seen_at = :t WHERE club_id = :c AND user_id = :u"),
                      {"t": NOW - timedelta(days=3), "c": club_id, "u": user.id})
     world.db.commit()

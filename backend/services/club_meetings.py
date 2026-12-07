@@ -8,15 +8,17 @@
 """
 from __future__ import annotations
 
+import calendar
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import HTTPException
-from sqlalchemy import case, delete, exists, func, select, text
+from sqlalchemy import Date, case, cast, delete, exists, func, or_, select, text, update
 from sqlalchemy.dialects.postgresql import aggregate_order_by, insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from models import (Author, Book, Club, ClubBook, ClubMeeting, ClubMeetingRsvp, ClubSuggestion, ClubVote, User, book_authors)
+from models import (Author, Book, Club, ClubBook, ClubMember, ClubMeeting, ClubMeetingRsvp, ClubSuggestion, ClubVote, User, book_authors)
 from services import clubs
 from services.clubs import MAX_BOOKS, MODS, fail, member_of, moderator
 
@@ -46,10 +48,33 @@ def _view(row) -> dict:
             "counts": {"going": row.going, "maybe": row.maybe, "no": row.no}, "my_rsvp": row.mine}
 
 
-def next_meeting(db: Session, club_id: int, user_id) -> dict | None:
+def next_meeting(db: Session, club_id: int, user_id, checkpoints: list | None = None) -> dict | None:
     row = db.execute(_query(user_id).where(ClubMeeting.club_id == club_id, ClubMeeting.starts_at >= _cutoff())
                      .order_by(ClubMeeting.starts_at, ClubMeeting.id).limit(1)).first()
-    return _view(row) if row else None
+    return {**_view(row), "read_to": read_to(checkpoints or [], row[0].starts_at)} if row else None
+
+
+def read_to(checkpoints: list, starts_at: datetime) -> dict | None:
+    """Where the current book should be read to by the meeting: the furthest checkpoint due on or before its date, else the last one when none is
+    dated, else None. Worked out from the checkpoints the club page already loaded."""
+    if not checkpoints:
+        return None
+    dated = [cp for cp in checkpoints if cp["due_on"] is not None]
+    pool = [cp for cp in dated if cp["due_on"] <= starts_at.astimezone(timezone.utc).date()] if dated else checkpoints
+    best = max(pool, key=lambda cp: (cp["value"], cp["id"]), default=None)
+    return {"unit": best["unit"], "value": best["value"], "label": best["label"]} if best else None
+
+
+def past_meetings(db: Session, club_id: int, user: User, limit: int = 12) -> list[dict]:
+    """The last meetings (newest first) that are over, each with the title of the club book whose dates held it: one statement."""
+    member_of(db, club_id, user)
+    day = cast(func.timezone("UTC", ClubMeeting.starts_at), Date)
+    title = (select(Book.title).join(ClubBook, ClubBook.book_id == Book.id)
+             .where(ClubBook.club_id == club_id, ClubBook.starts_on <= day, or_(ClubBook.ends_on.is_(None), ClubBook.ends_on >= day))
+             .order_by(ClubBook.starts_on.desc(), ClubBook.id.desc()).limit(1).scalar_subquery())
+    rows = db.execute(_query(user.id).add_columns(title.label("book_title")).where(ClubMeeting.club_id == club_id, ClubMeeting.starts_at < _cutoff())
+                      .order_by(ClubMeeting.starts_at.desc(), ClubMeeting.id.desc()).limit(limit)).all()
+    return [{**_view(row), "book_title": row.book_title} for row in rows]
 
 
 def next_meeting_at(db: Session, club_ids: list) -> dict:
@@ -109,6 +134,42 @@ def create_meeting(db: Session, club_id: int, user: User, data: dict) -> dict:
         raise fail(409, "meeting_exists")
     row = ClubMeeting(club_id=club_id, starts_at=data["starts_at"], place=data.get("place") or None, link=data.get("link") or None,
                       questions=data.get("questions") or [], created_by=user.id)
+    db.add(row)
+    db.commit()
+    return _view(db.execute(_query(user.id).where(ClubMeeting.id == row.id)).first())
+
+
+def _month_later(starts_at: datetime, tz: ZoneInfo) -> datetime:
+    """The same wall-clock time one calendar month on, in `tz` (the day clamped to the month's end), back in UTC."""
+    local = starts_at.astimezone(tz)
+    year, month = local.year + local.month // 12, local.month % 12 + 1
+    day = min(local.day, calendar.monthrange(year, month)[1])
+    return datetime(year, month, day, local.hour, local.minute, local.second, local.microsecond, tzinfo=tz).astimezone(timezone.utc)
+
+
+def repeat_meeting(db: Session, club_id: int, user: User, meeting_id: int, tz_name: str) -> dict:
+    """Same time next month for a meeting that has started: the place and link carry over, the questions do not."""
+    moderator(db, club_id, user)
+    try:
+        tz = ZoneInfo(tz_name)
+    except (ZoneInfoNotFoundError, ValueError, OSError):
+        raise fail(422, "invalid_tz") from None
+    _lock_club(db, club_id)
+    source = _meeting(db, club_id, meeting_id)
+    now = clubs._now()
+    if source.starts_at > now:
+        db.rollback()
+        raise fail(409, "meeting_not_started")
+    if db.scalar(select(ClubMeeting.id).where(ClubMeeting.club_id == club_id, ClubMeeting.id != source.id, ClubMeeting.starts_at > now).limit(1)) is not None:
+        db.rollback()
+        raise fail(409, "meeting_exists")
+    starts_at = _month_later(source.starts_at, tz)
+    try:
+        _check_start(starts_at)
+    except HTTPException:
+        db.rollback()
+        raise
+    row = ClubMeeting(club_id=club_id, starts_at=starts_at, place=source.place, link=source.link, questions=[], created_by=user.id)
     db.add(row)
     db.commit()
     return _view(db.execute(_query(user.id).where(ClubMeeting.id == row.id)).first())
@@ -182,6 +243,8 @@ def ics(db: Session, club_id: int, user: User, meeting_id: int) -> str:
         lines.append(f"LOCATION:{_escape(meeting.place or meeting.link)}")
     if description:
         lines.append(f"DESCRIPTION:{_escape(chr(10).join(description))}")
+    for trigger in ("-P1D", "-PT2H"):
+        lines += ["BEGIN:VALARM", f"TRIGGER:{trigger}", "ACTION:DISPLAY", f"DESCRIPTION:{_escape(name)}", "END:VALARM"]
     lines += ["END:VEVENT", "END:VCALENDAR"]
     return "\r\n".join(_fold(line) for line in lines) + "\r\n"
 
@@ -204,7 +267,10 @@ def _rows(db: Session, club_id: int, user_id, only_id: int | None = None) -> lis
 
 
 def list_suggestions(db: Session, club_id: int, user: User) -> list[dict]:
-    member_of(db, club_id, user)
+    row = db.execute(select(Club.vote_closes_at).join(ClubMember, ClubMember.club_id == Club.id).where(Club.id == club_id, ClubMember.user_id == user.id)).first()
+    if row is None:
+        raise HTTPException(404, detail="Club not found")               # the same 404 as every club read
+    close_if_due(db, club_id, row[0])
     return _rows(db, club_id, user.id)
 
 
@@ -264,30 +330,63 @@ def set_vote(db: Session, club_id: int, user: User, suggestion_id: int, on: bool
     return {"votes": db.scalar(select(func.count()).select_from(ClubVote).where(ClubVote.suggestion_id == suggestion_id)) or 0, "my_vote": on}
 
 
-def close_vote(db: Session, club_id: int, user: User) -> dict:
+def _close(db: Session, club_id: int, closed_by) -> dict:
     """The top suggestion (a tie goes to the oldest) joins the shelf as the upcoming book, or as the current one if there is none; every vote is
-    cleared and the other suggestions stay for the next round. One transaction under a lock on the club."""
-    moderator(db, club_id, user)
-    _lock_club(db, club_id)
+    cleared and the other suggestions stay for the next round, and the vote deadline is cleared. The caller holds the club lock and commits;
+    a 409 here means nothing was added."""
     votes = select(func.count()).where(ClubVote.suggestion_id == ClubSuggestion.id).correlate(ClubSuggestion).scalar_subquery().label("votes")
     top = db.execute(select(ClubSuggestion, Book.title, votes).join(Book, Book.id == ClubSuggestion.book_id).where(ClubSuggestion.club_id == club_id)
                      .order_by(votes.desc(), ClubSuggestion.created_at, ClubSuggestion.id).limit(1)).first()
     if top is None:
-        db.rollback()
         raise fail(409, "no_suggestions")
     if (db.scalar(select(func.count()).select_from(ClubBook).where(ClubBook.club_id == club_id)) or 0) >= MAX_BOOKS:
-        db.rollback()
         raise fail(409, "club_shelf_full")
     suggestion, title, count = top
     has_current = db.scalar(select(ClubBook.id).where(ClubBook.club_id == club_id, ClubBook.status == "current").limit(1)) is not None
-    shelf = ClubBook(club_id=club_id, book_id=suggestion.book_id, status="upcoming" if has_current else "current", created_by=user.id)
+    shelf = ClubBook(club_id=club_id, book_id=suggestion.book_id, status="upcoming" if has_current else "current", created_by=closed_by)
     db.add(shelf)
     db.execute(delete(ClubVote).where(ClubVote.suggestion_id.in_(select(ClubSuggestion.id).where(ClubSuggestion.club_id == club_id))))
     db.execute(delete(ClubSuggestion).where(ClubSuggestion.id == suggestion.id))
+    db.execute(update(Club).where(Club.id == club_id).values(vote_closes_at=None))
+    db.flush()
+    return {"club_book": {"id": shelf.id, "book_id": shelf.book_id, "status": shelf.status, "starts_on": shelf.starts_on, "ends_on": shelf.ends_on},
+            "title": title, "votes": count}
+
+
+def close_vote(db: Session, club_id: int, user: User) -> dict:
+    """An organiser closes the vote now. One transaction under a lock on the club."""
+    moderator(db, club_id, user)
+    _lock_club(db, club_id)
     try:
+        result = _close(db, club_id, user.id)
         db.commit()
+    except HTTPException:
+        db.rollback()
+        raise
     except IntegrityError:
         db.rollback()
         raise fail(409, "club_shelf_full") from None
-    return {"club_book": {"id": shelf.id, "book_id": shelf.book_id, "status": shelf.status, "starts_on": shelf.starts_on, "ends_on": shelf.ends_on},
-            "title": title, "votes": count}
+    return result
+
+
+def close_if_due(db: Session, club_id: int, closes_at=...) -> bool:
+    """Closes the vote when its deadline has passed, inside whichever request first looks (no job runs it). `closes_at` is the deadline the caller
+    already read; the lock is taken and the deadline read again, so two viewers close it once. No role check and nothing for the viewer to see: with
+    no suggestions or a full shelf nothing is added and the deadline is just cleared."""
+    if closes_at is ... :
+        closes_at = db.scalar(select(Club.vote_closes_at).where(Club.id == club_id))
+    if closes_at is None or closes_at > clubs._now():
+        return False
+    closes_at = db.scalar(select(Club.vote_closes_at).where(Club.id == club_id).with_for_update().execution_options(populate_existing=True))
+    if closes_at is None or closes_at > clubs._now():
+        db.rollback()
+        return False
+    try:
+        _close(db, club_id, None)
+    except (HTTPException, IntegrityError) as exc:
+        if isinstance(exc, IntegrityError):
+            db.rollback()
+            _lock_club(db, club_id)
+        db.execute(update(Club).where(Club.id == club_id).values(vote_closes_at=None))
+    db.commit()
+    return True
