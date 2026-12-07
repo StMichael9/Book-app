@@ -335,6 +335,7 @@ class Club(Base):
     visibility: Mapped[str] = mapped_column(String(10), nullable=False, default="invite", server_default="invite")
     color: Mapped[str | None] = mapped_column(String(12))
     member_limit: Mapped[int] = mapped_column(Integer, nullable=False, default=25, server_default="25")      # the owner's size limit, 2 to 25
+    vote_closes_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))      # the book vote closes itself on the first view after this
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
 
@@ -408,6 +409,8 @@ class ClubCheckpoint(Base):
     value: Mapped[int] = mapped_column(Integer, nullable=False)
     due_on: Mapped[date | None] = mapped_column(Date)
     label: Mapped[str | None] = mapped_column(String(80))
+    created_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), server_default=func.now())      # NULL on rows from before this existed
+    created_by: Mapped[uuid.UUID | None] = mapped_column(UUID, ForeignKey("users.id", ondelete="SET NULL"))
 
 
 class ClubPost(Base):
@@ -418,6 +421,7 @@ class ClubPost(Base):
         CheckConstraint("(anchor_unit IS NULL AND anchor_value IS NULL) OR (anchor_unit IN ('pages', 'percent') AND anchor_value >= 0 "
                         "AND (anchor_unit = 'pages' OR anchor_value <= 100))", name="ck_club_post_anchor"),
         Index("ix_club_posts_book_id", "club_book_id", "id"),
+        Index("uq_club_posts_one_pin", "club_book_id", unique=True, postgresql_where=text("pinned_at IS NOT NULL")),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
@@ -430,6 +434,8 @@ class ClubPost(Base):
     edited_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     hidden_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))      # set when 3 members reported it, until a moderator reviews
+    pinned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))      # one pinned post per club book
+    pinned_by: Mapped[uuid.UUID | None] = mapped_column(UUID, ForeignKey("users.id", ondelete="SET NULL"))
 
 
 class ClubReport(Base):
