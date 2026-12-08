@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getInviteByCode } from "../../api/clubs.js";
-import { Button, NativeDialog } from "../ui-v2/primitives.jsx";
+import { Button, Sheet, TextField } from "../blocks/index.js";
 import { useCamera } from "../reading/scan/useCamera.js";
 import { cleanCode, inviteTokenOf } from "./clubFormat.js";
 import { INVITE_CODE, JOIN, JOIN_A_CLUB, JOIN_HELP, SCAN_A_QR_CODE, WRONG_CODE } from "./clubCopy.js";
@@ -27,15 +27,12 @@ export default function JoinSheet({ onClose }) {
     went.current = true; navigate(`/c/${token}`);
   };
   const { video, camera } = useCamera(scanning, scanned, "qr");
-  return <NativeDialog open onClose={() => { if (!pending) onClose(); }} title={JOIN_A_CLUB} className="bv-club-sheet">
-    <form onSubmit={join} noValidate aria-busy={pending}>
-      <div className="bv-field"><label htmlFor="bv-club-code">{INVITE_CODE}</label>
-        <input id="bv-club-code" className="bv-club-code-input" value={code} maxLength={20} autoComplete="off" autoCapitalize="characters" spellCheck="false" aria-invalid={error ? "true" : undefined} onChange={event => { setCode(event.target.value.toUpperCase()); setError(""); }} /></div>
-      {error && <p className="bv-field-error" role="alert">{error}</p>}
-      <div className="bv-form-actions"><Button type="submit" disabled={pending || !cleanCode(code)}>{JOIN}</Button></div>
+  return <Sheet open onClose={() => { if (!pending) onClose(); }} title={JOIN_A_CLUB} primary={{ label: JOIN, busy: pending, props: { type: "submit", form: "bv-club-join-form", disabled: !cleanCode(code) } }}>
+    <form id="bv-club-join-form" onSubmit={join} noValidate aria-busy={pending} className="bvb-sheet-form">
+      <TextField label={INVITE_CODE} id="bv-club-code" className="bvb-code-field" value={code} maxLength={20} autoComplete="off" autoCapitalize="characters" spellCheck="false" aria-invalid={error ? "true" : undefined} onChange={event => { setCode(event.target.value.toUpperCase()); setError(""); }} />
+      {error && <p className="bvb-field-error" role="alert">{error}</p>}
     </form>
-    {scanning && camera !== "refused" && camera !== "none" && <div className={`bv-scan-camera bv-club-qr-camera is-${camera}`}><video ref={video} muted playsInline aria-hidden="true" /></div>}
-    <div className="bv-club-actions"><Button variant="secondary" disabled={scanning} onClick={() => { setError(""); setScanning(true); }}>{SCAN_A_QR_CODE}</Button></div>
-    <p className="bv-club-help">{JOIN_HELP}</p>
-  </NativeDialog>;
+    {scanning && camera !== "refused" && camera !== "none" && <div className={`bv-scan-camera bvb-qr-camera is-${camera}`}><video ref={video} muted playsInline aria-hidden="true" /></div>}
+    <div className="bvb-sheet-form"><div><Button kind="secondary" disabled={scanning} onClick={() => { setError(""); setScanning(true); }}>{SCAN_A_QR_CODE}</Button></div><p className="bvb-shape-sub">{JOIN_HELP}</p></div>
+  </Sheet>;
 }

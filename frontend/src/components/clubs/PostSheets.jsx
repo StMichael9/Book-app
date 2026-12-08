@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { createPost, editPost, reportPost } from "../../api/clubs.js";
-import { Button, NativeDialog } from "../ui-v2/primitives.jsx";
-import ClubSwitch from "./ClubSwitch.jsx";
+import { ListRow, ListRows, Sheet, TextField } from "../blocks/index.js";
 import { codeOf, positionLabel } from "./clubFormat.js";
 import { CANCEL, EDIT_POST, NO_SPOILERS, POST, POST_PLACEHOLDER, REACHED_A_PAGE, REPORT, REPORT_PRIVACY, REPORT_THIS_POST, SAVE, SPOILERS_HELP, SPOILERS_UP_TO_PAGE, WHY_OPTIONAL, WRITE_A_POST, YOUR_POST, reachedAPageAt, spoilersFixed } from "./clubCopy.js";
 
@@ -20,17 +19,14 @@ export function WritePostSheet({ clubId, book, myPage, onClose, onPosted }) {
     try { await createPost(clubId, book.id, { body, ...anchor }); onPosted(); }
     catch (failure) { setError(codeOf(failure) === "anchor_ahead_of_progress" ? (myPage != null ? reachedAPageAt(myPage) : REACHED_A_PAGE) : "Your post couldn’t be saved. Please try again."); setPending(false); }
   }
-  return <NativeDialog open onClose={() => { if (!pending) onClose(); }} title={WRITE_A_POST} className="bv-club-sheet">
-    <form onSubmit={submit} noValidate aria-busy={pending}>
-      <div className="bv-field"><label htmlFor="bv-club-post-text">{YOUR_POST}</label><textarea id="bv-club-post-text" rows={4} maxLength={2000} placeholder={POST_PLACEHOLDER} value={text} onChange={event => { setText(event.target.value); setError(""); }} /></div>
-      <div className="bv-field"><label htmlFor="bv-club-post-page">{SPOILERS_UP_TO_PAGE}</label>
-        <input id="bv-club-post-page" inputMode="numeric" autoComplete="off" disabled={free} aria-describedby="bv-club-post-help" aria-invalid={error ? "true" : undefined} value={free ? "" : page} onChange={event => { setPage(event.target.value.replace(/\D/g, "").slice(0, 6)); setError(""); }} />
-        <small id="bv-club-post-help" className="bv-club-help">{SPOILERS_HELP}</small></div>
-      <ClubSwitch checked={free} onChange={setFree}>{NO_SPOILERS}</ClubSwitch>
-      {error && <p className="bv-field-error" role="alert">{error}</p>}
-      <div className="bv-form-actions"><Button type="submit" disabled={pending || !text.trim()}>{POST}</Button></div>
+  return <Sheet open onClose={() => { if (!pending) onClose(); }} title={WRITE_A_POST} primary={{ label: POST, busy: pending, props: { type: "submit", form: "bv-club-post-form", disabled: !text.trim() } }}>
+    <form id="bv-club-post-form" onSubmit={submit} noValidate aria-busy={pending} className="bvb-sheet-form">
+      <TextField label={YOUR_POST} id="bv-club-post-text" multiline rows={4} maxLength={2000} placeholder={POST_PLACEHOLDER} value={text} onChange={event => { setText(event.target.value); setError(""); }} />
+      <TextField label={SPOILERS_UP_TO_PAGE} id="bv-club-post-page" helper={SPOILERS_HELP} inputMode="numeric" autoComplete="off" disabled={free} aria-invalid={error ? "true" : undefined} value={free ? "" : page} onChange={event => { setPage(event.target.value.replace(/\D/g, "").slice(0, 6)); setError(""); }} />
+      <ListRows><ListRow title={NO_SPOILERS} toggle={{ checked: free, onChange: setFree }} /></ListRows>
+      {error && <p className="bvb-field-error" role="alert">{error}</p>}
     </form>
-  </NativeDialog>;
+  </Sheet>;
 }
 
 // Edit post: the text only. The spoiler page stays as it was, shown as a fixed line.
@@ -43,14 +39,13 @@ export function EditPostSheet({ clubId, post, onClose, onSaved }) {
     setPending(true); setError("");
     try { await editPost(clubId, post.id, body); onSaved(); } catch { setError(SAVE_FAILED); setPending(false); }
   }
-  return <NativeDialog open onClose={() => { if (!pending) onClose(); }} title={EDIT_POST} className="bv-club-sheet">
-    <form onSubmit={submit} noValidate aria-busy={pending}>
-      <div className="bv-field"><label htmlFor="bv-club-edit-text">{YOUR_POST}</label><textarea id="bv-club-edit-text" rows={4} maxLength={2000} value={text} onChange={event => { setText(event.target.value); setError(""); }} /></div>
-      {post.anchor && <p className="bv-club-fixed">{spoilersFixed(positionLabel(post.anchor.unit, post.anchor.value))}</p>}
-      {error && <p className="bv-field-error" role="alert">{error}</p>}
-      <div className="bv-form-actions"><Button type="submit" disabled={pending || !text.trim()}>{SAVE}</Button><Button variant="quiet" disabled={pending} onClick={onClose}>{CANCEL}</Button></div>
+  return <Sheet open onClose={() => { if (!pending) onClose(); }} title={EDIT_POST} cancelLabel={CANCEL} primary={{ label: SAVE, busy: pending, props: { type: "submit", form: "bv-club-edit-form", disabled: !text.trim() } }}>
+    <form id="bv-club-edit-form" onSubmit={submit} noValidate aria-busy={pending} className="bvb-sheet-form">
+      <TextField label={YOUR_POST} id="bv-club-edit-text" multiline rows={4} maxLength={2000} value={text} onChange={event => { setText(event.target.value); setError(""); }} />
+      {post.anchor && <p className="bvb-shape-sub">{spoilersFixed(positionLabel(post.anchor.unit, post.anchor.value))}</p>}
+      {error && <p className="bvb-field-error" role="alert">{error}</p>}
     </form>
-  </NativeDialog>;
+  </Sheet>;
 }
 
 // Report this post: who sees reports, and an optional reason.
@@ -62,12 +57,11 @@ export function ReportSheet({ clubId, post, onClose, onReported }) {
     setPending(true); setError("");
     try { await reportPost(clubId, post.id, reason.trim()); onReported(); } catch { setError(SAVE_FAILED); setPending(false); }
   }
-  return <NativeDialog open onClose={() => { if (!pending) onClose(); }} title={REPORT_THIS_POST} className="bv-club-sheet">
-    <form onSubmit={submit} noValidate aria-busy={pending}>
-      <p className="bv-club-confirm">{REPORT_PRIVACY}</p>
-      <div className="bv-field"><label htmlFor="bv-club-report-why">{WHY_OPTIONAL}</label><input id="bv-club-report-why" maxLength={200} autoComplete="off" value={reason} onChange={event => setReason(event.target.value)} /></div>
-      {error && <p className="bv-field-error" role="alert">{error}</p>}
-      <div className="bv-form-actions"><Button type="submit" disabled={pending}>{REPORT}</Button><Button variant="quiet" disabled={pending} onClick={onClose}>{CANCEL}</Button></div>
+  return <Sheet open onClose={() => { if (!pending) onClose(); }} title={REPORT_THIS_POST} cancelLabel={CANCEL} primary={{ label: REPORT, busy: pending, props: { type: "submit", form: "bv-club-report-form" } }}>
+    <form id="bv-club-report-form" onSubmit={submit} noValidate aria-busy={pending} className="bvb-sheet-form">
+      <p className="bvb-sheet-text">{REPORT_PRIVACY}</p>
+      <TextField label={WHY_OPTIONAL} id="bv-club-report-why" maxLength={200} autoComplete="off" value={reason} onChange={event => setReason(event.target.value)} />
+      {error && <p className="bvb-field-error" role="alert">{error}</p>}
     </form>
-  </NativeDialog>;
+  </Sheet>;
 }

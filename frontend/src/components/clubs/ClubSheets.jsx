@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { Check } from "lucide-react";
 import { addClubBook, createClub, createInvite, getInviteByCode, listInvites, revokeInvite, suggestBook, updateClub } from "../../api/clubs.js";
 import { getBookSuggestions } from "../../api/suggest.js";
 import { getLibraryPage } from "../../api/reading.js";
-import { BookCover, Button, NativeDialog } from "../ui-v2/primitives.jsx";
+import { Button, ChipChoiceGroup, Cover, ListRow, ListRows, Sheet, TextField } from "../blocks/index.js";
 import { localToday } from "../reading/localToday.js";
 import { ADD_A_BOOK, ADD_PAST_BOOKS, ADD_TO_CLUB, ADD, CHOOSE_WHO_RUNS, FROM_YOUR_SHELVES, LEAVE_AND_HAND_OVER, INVITE_CODE, OWNED, SUGGEST_A_BOOK, WANT_TO_READ, CLUB_SIZE, LINK_COPIED, READ_IT_NEXT, READ_IT_NOW, SAVE, SHARE_INVITE_LINK, SIZE_CHOICES, SIZE_HELP, START_HELP, STOP_THIS_LINK, inviteLine } from "./clubCopy.js";
+import "../../styles/ui-v2/club-bits.css";
 import { CLUB_COLORS, clubColor, codeOf, shortDate } from "./clubFormat.js";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
@@ -13,11 +13,10 @@ const SAVE_FAILED = "That couldn’t be saved. Please try again.";
 // Leave club and Remove from club ask first: these are the two things that need a new invite to undo.
 // `text` may be a sentence with a link in it; `danger` makes the confirm button the red one, for things that can't be undone.
 export function ConfirmSheet({ title, text, confirmLabel, cancelLabel = "Cancel", danger = false, onConfirm, onClose, pending = false, error = "" }) {
-  return <NativeDialog open onClose={() => { if (!pending) onClose(); }} title={title} className="bv-club-sheet">
-    {text && <p className="bv-club-confirm">{text}</p>}
-    {error && <p className="bv-field-error" role="alert">{error}</p>}
-    <div className="bv-form-actions"><Button variant={danger ? "danger" : "primary"} onClick={onConfirm} disabled={pending}>{confirmLabel}</Button><Button variant="quiet" onClick={onClose} disabled={pending}>{cancelLabel}</Button></div>
-  </NativeDialog>;
+  return <Sheet open onClose={() => { if (!pending) onClose(); }} title={title} cancelLabel={cancelLabel} primary={{ label: confirmLabel, danger, busy: pending, props: { onClick: onConfirm } }}>
+    {text && <p className="bvb-sheet-text">{text}</p>}
+    {error && <p className="bvb-field-error" role="alert">{error}</p>}
+  </Sheet>;
 }
 
 // Start a club (a name, nothing else: the description and colour come later in Edit club) or edit one (name, description, colour).
@@ -39,20 +38,16 @@ export function ClubFormSheet({ open, onClose, club, onSaved }) {
       setPending(false);
     }
   }
-  return <NativeDialog open={open} onClose={() => { if (!pending) onClose(); }} title={editing ? "Edit club" : "Start a club"} className="bv-club-sheet">
-    <form onSubmit={submit} noValidate aria-busy={pending}>
-      <div className="bv-field"><label htmlFor="bv-club-name">Club name</label><input id="bv-club-name" value={name} maxLength={80} autoComplete="off" onChange={event => { setName(event.target.value); setError(""); }} /></div>
-      {!editing && <p className="bv-club-help">{START_HELP}</p>}
+  return <Sheet open={open} onClose={() => { if (!pending) onClose(); }} title={editing ? "Edit club" : "Start a club"} primary={{ label: pending ? "Saving…" : editing ? "Save" : "Create club", busy: pending, props: { type: "submit", form: "bv-club-form" } }}>
+    <form id="bv-club-form" onSubmit={submit} noValidate aria-busy={pending} className="bvb-sheet-form">
+      <TextField label="Club name" id="bv-club-name" value={name} maxLength={80} autoComplete="off" onChange={event => { setName(event.target.value); setError(""); }} />
+      {!editing && <p className="bvb-shape-sub">{START_HELP}</p>}
       {editing && <>
-        <div className="bv-field"><label htmlFor="bv-club-about">What’s it about? (optional)</label><textarea id="bv-club-about" rows={3} maxLength={500} value={about} onChange={event => setAbout(event.target.value)} /></div>
-        <fieldset className="bv-club-swatches"><legend>Colour</legend>
-          {CLUB_COLORS.map(([value, text]) => <label key={value} className="bv-club-swatch" style={{ "--swatch": value }}>
-            <input type="radio" name="bv-club-color" value={value} checked={color === value} onChange={() => setColor(value)} /><span aria-hidden="true">{color === value && <Check />}</span><span className="bv-sr-only">{text}</span></label>)}
-        </fieldset></>}
-      {error && <p className="bv-field-error" role="alert">{error}</p>}
-      <div className="bv-form-actions"><Button type="submit" disabled={pending}>{pending ? "Saving…" : editing ? "Save" : "Create club"}</Button></div>
+        <TextField label="What’s it about? (optional)" id="bv-club-about" multiline rows={3} maxLength={500} value={about} onChange={event => setAbout(event.target.value)} />
+        <ChipChoiceGroup label="Colour" name="club-color" value={color} onChange={setColor} options={CLUB_COLORS.map(([value, text]) => ({ value, label: text }))} /></>}
+      {error && <p className="bvb-field-error" role="alert">{error}</p>}
     </form>
-  </NativeDialog>;
+  </Sheet>;
 }
 
 // Club size (owners): 10, 15, 20 or 25 places, never fewer than the members already in the club. Only offered when the server sends member_limit.
@@ -64,16 +59,13 @@ export function ClubSizeSheet({ club, onClose, onSaved }) {
     setPending(true); setError("");
     try { await updateClub(club.id, { member_limit: size }); onSaved(); } catch { setError(SAVE_FAILED); setPending(false); }
   }
-  return <NativeDialog open onClose={() => { if (!pending) onClose(); }} title={CLUB_SIZE} className="bv-club-sheet">
-    <form onSubmit={save} noValidate aria-busy={pending}>
-      <div className="bv-club-choice" role="radiogroup" aria-label={CLUB_SIZE}>
-        {SIZE_CHOICES.map(choice => <label key={choice}><input type="radio" name="bv-club-size" value={choice} disabled={choice < club.member_count} checked={size === choice} onChange={() => setSize(choice)} /><span>{choice}</span></label>)}
-      </div>
-      <p className="bv-club-help">{SIZE_HELP}</p>
-      {error && <p className="bv-field-error" role="alert">{error}</p>}
-      <div className="bv-form-actions"><Button type="submit" disabled={pending || size === club.member_limit}>{SAVE}</Button></div>
+  return <Sheet open onClose={() => { if (!pending) onClose(); }} title={CLUB_SIZE} primary={{ label: SAVE, busy: pending, props: { type: "submit", form: "bv-club-size-form", disabled: size === club.member_limit } }}>
+    <form id="bv-club-size-form" onSubmit={save} noValidate aria-busy={pending} className="bvb-sheet-form">
+      <ChipChoiceGroup label={CLUB_SIZE} name="club-size" value={String(size)} onChange={value => setSize(Number(value))} options={SIZE_CHOICES.map(choice => ({ value: String(choice), label: String(choice), disabled: choice < club.member_count }))} />
+      <p className="bvb-shape-sub">{SIZE_HELP}</p>
+      {error && <p className="bvb-field-error" role="alert">{error}</p>}
     </form>
-  </NativeDialog>;
+  </Sheet>;
 }
 
 // Invite people: one button makes the link and shares it (the phone's share sheet, else it is copied), then says when it stops working and how many
@@ -125,18 +117,17 @@ export function InviteSheet({ open, onClose, clubId, left }) {
     setPending(false);
   }
   const places = invite?.max_uses != null ? invite.max_uses : left;
-  return <NativeDialog open={open} onClose={onClose} title="Invite people" className="bv-club-sheet">
-    <div className="bv-club-invite">
-      {invite && qr && <div className="bv-club-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: qr }} />}
-      {invite?.code && <div className="bv-club-code-block"><p className="bv-club-code-label">{INVITE_CODE}</p><p className="bv-club-code">{invite.code}</p></div>}
-      <Button onClick={share} disabled={pending}>{SHARE_INVITE_LINK}</Button>
-      <p className="bv-club-note" role="status">{copied ? LINK_COPIED : ""}</p>
-      {invite && <p className="bv-club-help">{inviteLine(shortDate(String(invite.expires_at).slice(0, 10)), places)}</p>}
-      {shown && invite && <input className="bv-club-link" readOnly value={invite.url} aria-label="Invite link" onFocus={event => event.target.select()} />}
-      {invite && <Button variant="quiet" onClick={stop} disabled={pending}>{STOP_THIS_LINK}</Button>}
-      {error && <p className="bv-field-error" role="alert">{error}</p>}
+  return <Sheet open={open} onClose={onClose} title="Invite people" primary={{ label: SHARE_INVITE_LINK, busy: pending, props: { onClick: share } }}>
+    <div className="bvb-sheet-form">
+      {invite && qr && <div className="bvb-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: qr }} />}
+      {invite?.code && <div><p className="bvb-shape-sub">{INVITE_CODE}</p><p className="bvb-code">{invite.code}</p></div>}
+      <p className="bvb-shape-sub" role="status">{copied ? LINK_COPIED : ""}</p>
+      {invite && <p className="bvb-shape-sub">{inviteLine(shortDate(String(invite.expires_at).slice(0, 10)), places)}</p>}
+      {shown && invite && <TextField label="Invite link" labelHidden readOnly value={invite.url} aria-label="Invite link" onFocus={event => event.target.select()} />}
+      {invite && <div><Button kind="text" onClick={stop} disabled={pending}>{STOP_THIS_LINK}</Button></div>}
+      {error && <p className="bvb-field-error" role="alert">{error}</p>}
     </div>
-  </NativeDialog>;
+  </Sheet>;
 }
 
 // Suggest mode (`suggest`): picking a result posts it as a suggestion for the vote and closes the sheet; nothing is added to the club. The results list is
@@ -145,14 +136,11 @@ export function InviteSheet({ open, onClose, clubId, left }) {
 export function HandOverLeaveSheet({ title, members, pending, error, onClose, onConfirm }) {
   const [chosen, setChosen] = useState("");
   const others = [...members].filter(member => !member.me).sort((a, b) => (b.role === "admin") - (a.role === "admin"));
-  return <NativeDialog open onClose={() => { if (!pending) onClose(); }} title={title} className="bv-club-sheet">
-    <p className="bv-club-confirm">{CHOOSE_WHO_RUNS}</p>
-    <div className="bv-club-choice" role="radiogroup" aria-label={CHOOSE_WHO_RUNS}>
-      {others.map(member => <label key={member.user_id}><input type="radio" name="bv-club-successor" value={member.user_id} checked={chosen === member.user_id} onChange={() => setChosen(member.user_id)} /><span>{member.name}</span></label>)}
-    </div>
-    {error && <p className="bv-field-error" role="alert">{error}</p>}
-    <div className="bv-form-actions"><Button disabled={pending || !chosen} onClick={() => onConfirm(chosen)}>{LEAVE_AND_HAND_OVER}</Button><Button variant="quiet" onClick={onClose} disabled={pending}>Cancel</Button></div>
-  </NativeDialog>;
+  return <Sheet open onClose={() => { if (!pending) onClose(); }} title={title} primary={{ label: LEAVE_AND_HAND_OVER, busy: pending, props: { disabled: !chosen, onClick: () => onConfirm(others.find(member => String(member.user_id) === chosen)?.user_id) } }}>
+    <p className="bvb-sheet-text">{CHOOSE_WHO_RUNS}</p>
+    <ChipChoiceGroup label={CHOOSE_WHO_RUNS} name="club-successor" value={String(chosen)} onChange={setChosen} options={others.map(member => ({ value: String(member.user_id), label: member.name }))} />
+    {error && <p className="bvb-field-error" role="alert">{error}</p>}
+  </Sheet>;
 }
 
 // Add a book, in two steps: find it, then one question: read it now (only when the club isn't reading anything) or read it next.
@@ -206,21 +194,16 @@ export function AddBookSheet({ open, onClose, clubId, hasCurrent, onAdded, sugge
   }
   const shown = query.trim().length >= 2 ? results : [];
   const authorOf = book => (typeof book.authors?.[0] === "string" ? book.authors[0] : book.authors?.[0]?.name);
-  return <NativeDialog open={open} onClose={() => { if (!pending) onClose(); }} title={picked ? picked.title : past ? ADD_PAST_BOOKS : suggest ? SUGGEST_A_BOOK : ADD_A_BOOK} className="bv-club-sheet">
-    {!picked ? <>
-      <div className="bv-field"><label htmlFor="bv-club-find">Search books</label><input id="bv-club-find" type="search" placeholder="Search by title or author" value={query} maxLength={200} autoComplete="off" onChange={event => setQuery(event.target.value)} /></div>
-      {query.trim().length < 2 && shelves.length > 0 && <section className="bv-club-shelves" aria-labelledby="bv-club-shelves-h"><h3 id="bv-club-shelves-h" className="bv-club-label">{FROM_YOUR_SHELVES}</h3>
-        <ul className="bv-club-results">{shelves.map(({ shelf, book }) => <li key={book.id}><button type="button" disabled={pending} onClick={() => pick(book)}>
-          <span className="bv-club-result-cover"><BookCover book={{ title: book.title, cover_image_url: book.cover_image_url, authors: [] }} size="small" decorative /></span><span className="bv-club-result-text"><strong>{book.title}</strong><small>{[authorOf(book), shelf].filter(Boolean).join(" · ")}</small></span><span className="bv-club-add" aria-hidden="true">{ADD}</span></button></li>)}</ul></section>}
-      {shown.length > 0 && <ul className="bv-club-results" aria-label="Books">{shown.map(book => <li key={book.id}><button type="button" disabled={pending} onClick={() => pick(book)}>
-        <span className="bv-club-result-cover"><BookCover book={{ title: book.title, cover_image_url: book.cover_image_url ?? book.cover_url ?? null, authors: (book.authors || []).map(author => typeof author === "string" ? { name: author } : author) }} size="small" decorative /></span><span className="bv-club-result-text"><strong>{book.title}</strong>{authorOf(book) && <small>{authorOf(book)}</small>}</span></button></li>)}</ul>}
-    </> : <>
-      <div className="bv-club-choice" role="radiogroup">
-        {!hasCurrent && <label><input type="radio" name="bv-club-when" checked={when === "now"} onChange={() => setWhen("now")} /><span>{READ_IT_NOW}</span></label>}
-        <label><input type="radio" name="bv-club-when" checked={hasCurrent || when === "next"} onChange={() => setWhen("next")} /><span>{READ_IT_NEXT}</span></label>
-      </div>
-      <div className="bv-form-actions"><Button disabled={pending} onClick={add}>{ADD_TO_CLUB}</Button></div>
-    </>}
-    {error && <p className="bv-field-error" role="alert">{error}</p>}
-  </NativeDialog>;
+  const result = (book, extra) => <ListRow key={book.id} lead={<Cover book={{ title: book.title, cover_image_url: book.cover_image_url ?? book.cover_url ?? null, authors: [] }} size="xs" />} title={book.title}
+    detail={[authorOf(book), extra].filter(Boolean).join(" · ")} onClick={() => !pending && pick(book)} {...(extra ? { value: ADD } : {})} />;
+  return <Sheet open={open} onClose={() => { if (!pending) onClose(); }} title={picked ? picked.title : past ? ADD_PAST_BOOKS : suggest ? SUGGEST_A_BOOK : ADD_A_BOOK} width="list" primary={picked ? { label: ADD_TO_CLUB, busy: pending, props: { onClick: add } } : undefined}>
+    {!picked ? <div className="bvb-sheet-form">
+      <TextField label="Search books" id="bv-club-find" type="search" placeholder="Search by title or author" value={query} maxLength={200} autoComplete="off" onChange={event => setQuery(event.target.value)} />
+      {query.trim().length < 2 && shelves.length > 0 && <section aria-labelledby="bv-club-shelves-h"><h3 id="bv-club-shelves-h" className="bvb-shape-h3">{FROM_YOUR_SHELVES}</h3>
+        <ListRows>{shelves.map(({ shelf, book }) => result(book, shelf))}</ListRows></section>}
+      {shown.length > 0 && <ListRows aria-label="Books">{shown.map(book => result(book))}</ListRows>}
+    </div> : <ChipChoiceGroup label={picked.title} name="club-when" value={hasCurrent || when !== "now" ? "next" : "now"} onChange={setWhen}
+      options={[...(!hasCurrent ? [{ value: "now", label: READ_IT_NOW }] : []), { value: "next", label: READ_IT_NEXT }]} />}
+    {error && <p className="bvb-field-error" role="alert">{error}</p>}
+  </Sheet>;
 }
