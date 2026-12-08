@@ -1,35 +1,66 @@
-import { useRef, useState } from "react";
-import { ArrowDown, ArrowUp } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { useMemo, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { putUpNext } from "../../../api/home.js";
 import { useReadingCommand } from "../../../hooks/useReadingCommand.js";
-import { BookCover, Button } from "../../ui-v2/primitives.jsx";
+import { BookCard, Button, ButtonLink, Chip, ChipRow, Cover, Empty, ListRow, ListRows, Loading, Menu, Sheet } from "../../blocks/index.js";
+import { useGenres } from "../../ui-v2/useGenres.js";
 import AuthorLinks from "../../ui-v2/AuthorLinks.jsx";
-import { MAX_PINS, coverBook, startReading } from "./homeLogic.js";
+import { ForYouShelf, useForYou } from "./ForYou.jsx";
+import { shelfChips, usePicks } from "./shelfPicks.js";
+import { MAX_PINS, SHELF_SHOWN, cardFromPin, coverBook, startReading } from "./homeLogic.js";
 
-// One shelf item: its number (decorative), the cover, the title, the author, the Owned / Want to read line, then Start reading. The same item is a column of a
-// five-across shelf on a desktop and a scrolling row of covers on a phone; the layout is CSS.
-function ShelfItem({ card, n, label, onStart, pending, disabled, lent }) {
-  return <li className="bv-upshelf-item">
-    <span className="bv-upshelf-n" aria-hidden="true">{n}</span>
-    <div className="bv-upshelf-cover"><BookCover book={coverBook(card)} decorative /></div>
-    {/* Only the title opens the book, so a click near Start reading or on the cover never opens it by accident. */}
-    <h3><Link to={`/my-books/${card.entry_id}`}>{card.title}</Link></h3>
-    <p className="bv-author" title={card.authors.join(", ") || undefined}><AuthorLinks names={card.authors} ids={card.author_ids} /></p>
-    {label && <p className="bv-next-label">{label}</p>}
-    {!lent && <Button variant="quiet" className="bv-soft-action" disabled={disabled} aria-label={`Start reading ${card.title}`} onClick={() => onStart(card)}>{pending ? "Opening…" : "Start reading"}</Button>}
-  </li>;
+const LOOKUP_FAILED = "We couldn’t look that up just now.";
+const NO_MATCH = "Nothing on your shelf matches that.";
+
+// One shelf tile: the BookCard everywhere. The list chip numbers its books and gives only the first a Start reading; the other chips open the book.
+function Tile({ card, rank, start, onStart, pending, disabled }) {
+  const action = start ? <Button kind="text" size="compact" disabled={disabled} aria-label={`Start reading ${card.title}`} onClick={() => onStart(card)}>{pending ? "Opening…" : "Start reading"}</Button> : undefined;
+  return <li><BookCard book={coverBook(card)} to={`/my-books/${card.entry_id}`} rank={rank} action={action} authors={<AuthorLinks names={card.authors} ids={card.author_ids} />} /></li>;
 }
 
-// The reader's pinned list (or the shelf's suggestions) with Start on each book; Edit reorders and unpins without dragging.
-export default function UpNext({ pins, suggested, canEdit, readOnly, onPinsChanged, lent, arrive = "" }) {
+// Edit pins: a Sheet of rows, each with a ⋯ for Move up, Move down and Unpin, and one "Done". Every change is saved at once.
+function EditPins({ open, pins, pending, error, onMove, onUnpin, onDone, live }) {
+  return <Sheet open={open} onClose={onDone} title="Up next" width="list" bare>
+    <ListRows>{pins.map((pin, index) => {
+      const items = [
+        ...(index > 0 ? [{ id: "up", label: "Move up", onSelect: () => !pending && onMove(index, -1) }] : []),
+        ...(index < pins.length - 1 ? [{ id: "down", label: "Move down", onSelect: () => !pending && onMove(index, 1) }] : []),
+        { id: "unpin", label: "Unpin", onSelect: () => !pending && onUnpin(index) },
+      ];
+      return <ListRow key={pin.entry_id} lead={<Cover book={coverBook(pin)} size="xs" />} title={pin.title} detail={pin.authors.join(", ") || undefined} full
+        action={<Menu clear label={`Options for ${pin.title}`} title={pin.title} items={items} />} />;
+    })}</ListRows>
+    {error && <p className="bv-home-error" role="alert">{error}</p>}
+    <p className="bv-sr-only" role="status" ref={live} />
+    <div className="bvb-sheet-actions"><Button kind="primary" onClick={onDone}>Done</Button></div>
+  </Sheet>;
+}
+
+// One Up next shelf. Chips change what it shows: the reader's list (Pinned, or Suggested from the shelf), For you, and the shelf chips
+// (Something short, Something I own, More {genre}, Waiting longest). The tiles are the same whatever the chip.
+export default function UpNext({ pins, suggested, canEdit, readOnly, onPinsChanged, lent, shelf, oldest, exclude, arrive = "" }) {
   const go = useNavigate(), command = useReadingCommand("Up next couldn’t start that book. Please try again.");
   const edit = useReadingCommand("Up next couldn’t be updated. Your pins are unchanged.");
-  const [editing, setEditing] = useState(false), [pending, setPending] = useState(null);
-  const editButton = useRef(null), live = useRef(null);
+  const { labelOf: genreLabel } = useGenres();
+  const forYou = useForYou(true);
+  const [editing, setEditing] = useState(false), [pending, setPending] = useState(null), [chosen, setChosen] = useState(null);
+  const live = useRef(null);
   const pinned = Array.isArray(pins) && pins.length > 0;
-  const cards = pinned ? pins.map(pin => ({ ...pin, authors: pin.authors || [], label: pin.owned ? "Owned" : "Want to read", pinned: true })) : suggested;
-  if (!cards.length) return null;
+  const listCards = pinned ? pins.map(cardFromPin) : suggested;
+  const excluded = useMemo(() => new Set(exclude), [exclude]);
+  const shelfOnes = shelfChips(shelf, genreLabel, excluded);
+  const forYouChip = !forYou.loading && forYou.data && (forYou.data.has_preferences === false || forYou.data.items?.length > 0);
+  const chips = [
+    ...(listCards.length ? [{ key: "list", text: pinned ? "Pinned" : "Suggested" }] : []),
+    ...(forYouChip ? [{ key: "foryou", text: "For you" }] : []),
+    ...shelfOnes,
+  ];
+  const activeKey = chips.some(chip => chip.key === chosen) ? chosen : chips[0]?.key ?? null;
+  const shelfChip = shelfOnes.find(chip => chip.key === activeKey) || null;
+  const { picks, loading, failed, retry } = usePicks(shelfChip, oldest);
+  // For you is answered before the chips show, so the chip row never gains a chip a moment after it first drew.
+  if (forYou.loading || !chips.length) return null;
+
   function start(card) {
     setPending(card.entry_id);
     command.run(() => startReading(card.entry_id), () => go(`/my-books/${card.entry_id}`));
@@ -39,21 +70,34 @@ export default function UpNext({ pins, suggested, canEdit, readOnly, onPinsChang
   }
   const move = (index, step) => { const next = [...pins]; [next[index], next[index + step]] = [next[index + step], next[index]]; save(next, `${pins[index].title} moved ${step < 0 ? "up" : "down"}`); };
   const unpin = index => save(pins.filter((_, at) => at !== index), `${pins[index].title} unpinned`);
-  const done = () => { setEditing(false); editButton.current?.focus(); };
-  return <section className={`bv-up-next ${arrive}`.trim()} aria-labelledby="bv-up-next-title">
-    <div className="bv-section-head"><div><h2 id="bv-up-next-title">Up next</h2><p className="bv-muted">{pinned ? `Pinned by you · ${pins.length} of ${MAX_PINS}` : "Suggested from your shelf"}</p></div>
-      {pinned && canEdit && !readOnly && (editing ? <Button variant="quiet" onClick={done}>Done</Button> : <Button ref={editButton} variant="quiet" onClick={() => setEditing(true)}>Edit</Button>)}</div>
-    {editing && pinned ? <>
-      <ol className="bv-pin-list">{pins.map((pin, index) => <li key={pin.entry_id}>
-        <span className="bv-pin-title">{pin.title}</span>
-        <span className="bv-pin-actions">
-          <Button variant="quiet" className="bv-icon-button" aria-label={`Move ${pin.title} up`} disabled={index === 0 || edit.pending} onClick={() => move(index, -1)}><ArrowUp aria-hidden="true" /></Button>
-          <Button variant="quiet" className="bv-icon-button" aria-label={`Move ${pin.title} down`} disabled={index === pins.length - 1 || edit.pending} onClick={() => move(index, 1)}><ArrowDown aria-hidden="true" /></Button>
-          <Button variant="quiet" aria-label={`Unpin ${pin.title}`} disabled={edit.pending} onClick={() => unpin(index)}>Unpin</Button>
-        </span></li>)}</ol>
-      {edit.error && <p className="bv-field-error" role="alert">{edit.error}</p>}
-      <p className="bv-sr-only" role="status" ref={live} />
-    </> : <ol className="bv-upshelf">{cards.slice(0, MAX_PINS).map((card, index) => <ShelfItem key={card.entry_id} n={index + 1} card={card} label={card.pinned ? `${card.label} · Pinned` : card.label} onStart={start} pending={pending === card.entry_id} disabled={readOnly || command.pending} lent={lent?.has(card.entry_id)} />)}</ol>}
-    {command.error && <p className="bv-field-error" role="alert">{command.error}</p>}
+
+  // Taken out of the fetched picks here, not in the request, so the list's books never cost another /me/library call. When the list already holds every
+  // matching book (a small shelf), they are offered here anyway rather than "nothing matches".
+  const outside = picks && excluded.size ? picks.filter(card => !excluded.has(card.entry_id)) : picks;
+  const shown = (outside && !outside.length && picks.length ? picks : outside)?.slice(0, SHELF_SHOWN) || [];
+  const helpLine = activeKey === "list" ? (pinned ? `Pinned by you · ${pins.length} of ${MAX_PINS}` : "Suggested from your shelf")
+    : shelfChip && picks && !loading && !failed && shown.length ? `${shown.length} ${shown.length === 1 ? shelfChip.about.replace(/\bbooks\b/, "book") : shelfChip.about}` : null;
+
+  let body;
+  if (activeKey === "list") body = <ul className="bv-home-shelf">{listCards.slice(0, MAX_PINS).map((card, index) =>
+    <Tile key={card.entry_id} card={card} rank={index + 1} start={index === 0 && !lent?.has(card.entry_id)} onStart={start} pending={pending === card.entry_id} disabled={readOnly || command.pending} />)}</ul>;
+  else if (activeKey === "foryou") body = forYou.data?.has_preferences === false
+    ? <Empty title="Tell us what you like" action={<ButtonLink to="/welcome" kind="secondary" size="compact">Start</ButtonLink>}>Get better picks in under a minute.</Empty>
+    : <ForYouShelf items={forYou.data.items} shown={SHELF_SHOWN} />;
+  else if (picks === null) body = <Loading covers={4} />;
+  else if (failed) body = <Empty error title={LOOKUP_FAILED} onRetry={retry}>Your books haven’t changed.</Empty>;
+  else if (!shown.length) body = <Empty title={NO_MATCH} />;
+  else body = <ul className={`bv-home-shelf${loading ? " is-busy" : ""}`}>{shown.map(card => <Tile key={card.entry_id} card={card} />)}</ul>;
+
+  return <section className={`bv-home-section ${arrive}`.trim()} aria-labelledby="bv-up-next-title">
+    <div className="bv-home-head"><h2 id="bv-up-next-title">Up next</h2>
+      {activeKey === "list" && pinned && canEdit && !readOnly && <Button kind="text" onClick={() => setEditing(true)}>Edit</Button>}</div>
+    <ChipRow label="What Up next shows">{chips.map(chip => <Chip key={chip.key} selected={activeKey === chip.key} onClick={() => setChosen(chip.key)}>{chip.text}</Chip>)}</ChipRow>
+    <div className="bv-home-shelfbox" aria-live="polite" aria-busy={(shelfChip && loading) || undefined}>
+      {body}
+      {helpLine && <p className="bv-home-help">{helpLine}</p>}
+    </div>
+    {command.error && <p className="bv-home-error" role="alert">{command.error}</p>}
+    {pinned && <EditPins open={editing} pins={pins.map(cardFromPin)} pending={edit.pending} error={edit.error} onMove={move} onUnpin={unpin} onDone={() => setEditing(false)} live={live} />}
   </section>;
 }

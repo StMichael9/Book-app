@@ -2,15 +2,17 @@ import { useEffect, useId, useRef, useState } from "react";
 import { updateReadingAttempt } from "../../api/reading.js";
 import { useReadingCommand } from "../../hooks/useReadingCommand.js";
 import { Button } from "../ui-v2/primitives.jsx";
+import { SheetActions, TextField } from "../blocks/index.js";
+import { progressOf } from "./home/homeLogic.js";
 import { localToday } from "./localToday.js";
 import "../../styles/ui-v2/reading-page.css";
 import { SEND_PROGRESS_DAY, UNREADABLE, isLast, pageOf, parseProgress, savedLine } from "./progressInput.js";
 
 // One box for "where am I": type a page or a percent, then Save. It works on Home's Reading now cards and at the top of a book's
 // page (where the button says "Save page" and a green tick confirms it). It saves progress only; thoughts live in Notes.
-// Nothing opens over the page and nothing locks.
+// Nothing opens over the page and nothing locks. In Home's Update progress sheet (`sheet`) the same box is a labelled field with the sheet's one action bar.
 const CONFIRM_MS = 4000;
-export default function ProgressBox({ entry, attempt, title, onPage = false, minVersion = 0, readOnly = false, onSaved, onFinished, onNotYet }) {
+export default function ProgressBox({ entry, attempt, title, onPage = false, sheet = false, minVersion = 0, readOnly = false, onSaved, onFinished, onNotYet, onCancel }) {
   const id = useId();
   const [value, setValue] = useState(""), [total, setTotal] = useState("");
   const [asking, setAsking] = useState(false), [error, setError] = useState(""), [status, setStatus] = useState(""), [prompt, setPrompt] = useState(false);
@@ -65,6 +67,23 @@ export default function ProgressBox({ entry, attempt, title, onPage = false, min
     const today = localToday();
     const ended_on = attempt.started_on && attempt.started_on > today ? attempt.started_on : today;
     finish.run(() => updateReadingAttempt(attempt.id, { expected_version: version, state: "finished", ended_on }), result => { setPrompt(false); onFinished?.(result); });
+  }
+  if (sheet) {
+    const now = progressOf(attempt), where = now && (now.percent ? now.label : `p. ${now.value}${now.max ? ` of ${now.max}` : ""}`);
+    return <form className="bv-sheet-form" onSubmit={submit} noValidate aria-busy={command.pending}>
+      {where && <p className="bv-sheet-sub">{where}</p>}
+      {prompt ? <div role="group" aria-label="Finished the book?"><p className="bv-sheet-sub">Finished the book?</p>
+        {finish.error && <p role="alert" className="bv-home-error">{finish.error}</p>}
+        <SheetActions primary={{ label: "Yes, finished", busy: finish.pending, props: { onClick: yes } }} cancelLabel="Not yet" onCancel={() => { setPrompt(false); onNotYet?.(); }} /></div>
+        : <>
+          <TextField id={`${id}-value`} ref={field} label="Page or %" type="text" inputMode="decimal" autoComplete="off" value={value} disabled={readOnly}
+            helper={hint || undefined} error={error || undefined} onChange={event => { setValue(event.target.value); setError(""); }} />
+          {asking && <TextField ref={totalField} label="How many pages in your copy?" type="text" inputMode="numeric" autoComplete="off" value={total} onChange={event => setTotal(event.target.value)} />}
+          {command.error && <p role="alert" className="bv-home-error">{command.error}</p>}
+          <SheetActions primary={{ label: "Save page", busy: command.pending, props: { type: "submit", disabled: readOnly } }} onCancel={onCancel} />
+        </>}
+      <p role="status" className="bv-progress-status bv-sr-only">{status}</p>
+    </form>;
   }
   const statusLine = <p role="status" className="bv-progress-status" key={onPage ? savedAt : undefined}>{status && onPage ? <><span aria-hidden="true">✓ </span>{status}</> : status}</p>;
   return <form className={`bv-progress-box${onPage ? " bv-progress-box--page" : ""}`} onSubmit={submit} noValidate aria-busy={command.pending}>

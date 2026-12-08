@@ -1,3 +1,4 @@
+import "../../styles/ui-v2/next-read.css";
 import { useEffect, useRef, useState } from "react";
 import AuthorLinks from "../ui-v2/AuthorLinks.jsx";
 import { useNavigate } from "react-router-dom";

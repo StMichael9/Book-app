@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { updateLoan } from "../../api/loans.js";
 import { BookCover, Button } from "../ui-v2/primitives.jsx";
+import { Button as BlockButton, Cover, ListRow, ListRows } from "../blocks/index.js";
 import { errorText } from "../ui-v2/data.js";
 import { ON_LOAN_EMPTY } from "../ui-v2/findabilityCopy.js";
 import { useLoanShare } from "./loanShare.jsx";
@@ -41,11 +42,31 @@ function List({ loans, onChanged, label }) {
   </>;
 }
 
-// Home: only when something is overdue, and only the overdue loans.
+// One overdue loan as a list row: cover, title, who and when with Overdue in rust, and one compact text button.
+function HomeRow({ loan, onChanged, onError, sharing }) {
+  const [busy, setBusy] = useState(false);
+  async function act() {
+    setBusy(true);
+    try {
+      if (loan.direction === "lent") await sharing.share(loan, "remind", loan.title); else await updateLoan(loan.id, { ended: true });
+      onChanged();
+    } catch (failure) { onError(errorText(failure, "Please try again.")); } finally { setBusy(false); }
+  }
+  return <ListRow full lead={<Cover book={bookOf(loan)} size="xs" />} title={<Link to={`/my-books/${loan.entry_id}`}>{loan.title}</Link>}
+    detail={<>{dueLine(loan)} · <span className="bv-home-late">Overdue</span></>}
+    action={<BlockButton kind="text" size="compact" busy={busy} onClick={act}>{loan.direction === "lent" ? `Remind ${loan.person_name}` : "Given back"}</BlockButton>} />;
+}
+
+// Home: only when something is overdue, and only the overdue loans. With nothing overdue there is no section at all.
 export function OnLoanHome({ loans, onChanged }) {
+  const sharing = useLoanShare(), [error, setError] = useState("");
   const overdue = loans.filter(loan => loan.overdue);
   if (!overdue.length) return null;
-  return <section className="bv-onloan" aria-labelledby="bv-onloan-title"><h2 id="bv-onloan-title">On loan</h2><List loans={overdue} onChanged={onChanged} label="Overdue loans" /></section>;
+  return <section className="bv-home-section" aria-labelledby="bv-onloan-title"><div className="bv-home-head"><h2 id="bv-onloan-title">On loan</h2></div>
+    <ListRows aria-label="Overdue loans">{overdue.map(loan => <HomeRow key={loan.id} loan={loan} sharing={sharing} onChanged={() => { setError(""); onChanged(); }} onError={setError} />)}</ListRows>
+    {error && <p role="alert" className="bv-home-error">{error}</p>}
+    {sharing.sheet}
+  </section>;
 }
 
 // My Books: every open loan, in place of the paged list.
