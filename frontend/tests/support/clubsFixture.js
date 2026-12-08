@@ -162,7 +162,7 @@ export const test = base.extend({
         if (state.failBookDelete) return reply(500, { detail: "down" });
         state.books = state.books.filter(item => item.id !== Number(path.split("/").at(-1))); return nothing();
       }
-      if (/^\/clubs\/5\/books\/\d+\/posts$/.test(path) && method === "GET") return url.searchParams.get("before") ? reply(200, { items: state.older || [], next_before: null }) : reply(200, { items: state.posts, next_before: state.older ? 28 : null });
+      if (/^\/clubs\/5\/books\/\d+\/posts$/.test(path) && method === "GET") return url.searchParams.get("before") ? reply(200, { items: state.older || [], next_before: null }) : reply(200, { items: state.posts, next_before: state.older ? 28 : null, ...(state.pinned !== undefined ? { pinned: state.pinned } : {}) });
       if (/^\/clubs\/5\/books\/\d+\/posts$/.test(path) && method === "POST") {
         if (state.aheadError) return reply(422, { detail: { code: "anchor_ahead_of_progress" } });
         return reply(201, { id: 40, body: body.body, author: { name: "Rae", initials: "R", patron: false }, mine: true, anchor: body.anchor_unit && body.anchor_value ? { unit: body.anchor_unit, value: body.anchor_value } : null, created_at: "2026-11-22T10:00:00Z", edited_at: null });

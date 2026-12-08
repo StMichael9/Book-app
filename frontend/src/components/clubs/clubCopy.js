@@ -200,3 +200,6 @@ export const LEAVE_AND_HAND_OVER = "Leave and hand over";
 export const MAKE_OWNER = "Make owner";
 export const makeOwnerTitle = name => `Make ${name} the owner?`;
 export const MAKE_OWNER_TEXT = "You’ll stay in the club as an admin.";
+
+// A post an organiser pinned (approved by Michael, 8 Dec 2026).
+export const PINNED = "Pinned";

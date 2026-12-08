@@ -44,7 +44,7 @@ export function ClubFormSheet({ open, onClose, club, onSaved }) {
       {!editing && <p className="bvb-shape-sub">{START_HELP}</p>}
       {editing && <>
         <TextField label="What’s it about? (optional)" id="bv-club-about" multiline rows={3} maxLength={500} value={about} onChange={event => setAbout(event.target.value)} />
-        <ChipChoiceGroup label="Colour" name="club-color" value={color} onChange={setColor} options={CLUB_COLORS.map(([value, text]) => ({ value, label: text }))} /></>}
+        <ChipChoiceGroup label="Colour" name="club-color" value={color} onChange={setColor} options={CLUB_COLORS.map(([value, text]) => ({ value, label: <><span className="bvb-dot" style={{ "--dot": value }} aria-hidden="true" />{text}</> }))} /></>}
       {error && <p className="bvb-field-error" role="alert">{error}</p>}
     </form>
   </Sheet>;

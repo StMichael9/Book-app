@@ -12,7 +12,7 @@ export function RowIcon({ icon: Icon }) { return <span className="bvb-row-icon" 
 export function ListRow({ lead, title, detail, to, onClick, chevron = false, value, action, toggle, error, danger = false, full = false, after = null }) {
   const id = useId();
   if (import.meta.env?.DEV && [chevron, value != null, action != null, toggle != null].filter(Boolean).length > 1) console.error("A list row has one trailing element: a chevron, a button, a value or a switch.");
-  const text = <span className="bvb-row-text"><span id={`${id}-title`} className={`bvb-row-title${danger ? " is-danger" : ""}`}>{title}</span>{detail && <span id={`${id}-detail`} className={`bvb-row-detail${full ? " bvb-row-detail--full" : ""}`}>{detail}</span>}</span>;
+  const text = <span className="bvb-row-text"><span id={`${id}-title`} className={`bvb-row-title${danger ? " is-danger" : ""}${full ? " is-wrap" : ""}`}>{title}</span>{detail && <span id={`${id}-detail`} className={`bvb-row-detail${full ? " bvb-row-detail--full" : ""}`}>{detail}</span>}</span>;
   const leading = lead && <span className="bvb-row-lead">{lead}</span>;
   const trail = chevron ? <span className="bvb-row-trail" aria-hidden="true"><ChevronRight /></span> : value != null ? <span className="bvb-row-trail bvb-row-value">{value}</span> : null;
   if (toggle) return <li className="bvb-row"><div className="bvb-row-main bvb-row-static">{leading}{text}<span className="bvb-row-trail"><Switch checked={toggle.checked} busy={toggle.busy} onChange={toggle.onChange} labelledBy={`${id}-title`} describedBy={error ? `${id}-error` : detail ? `${id}-detail` : undefined} /></span></div>

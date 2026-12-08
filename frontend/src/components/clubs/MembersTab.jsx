@@ -23,7 +23,7 @@ export default function MembersTab({ club, list, pageCount, mod, owner, sharing,
     const ok = await onToggleSharing(value);
     setNote(ok ? (value ? SHARING_ON : SHARING_OFF) : "That couldn’t be saved. Please try again.");
   }
-  return <section aria-label="Members" className="bvb-shape">
+  return <section aria-label="Members" className="bvb-tabgap">
     {owner && limited && full && <div><p className="bvb-shape-sub"><b>{CLUB_FULL}</b>{!(adjustable && club.member_limit < SIZE_MAX) && ` ${CLUB_FULL_TEXT}`}</p>{adjustable && club.member_limit < SIZE_MAX && <Button kind="secondary" onClick={() => setSizing(true)}>{ADD_PLACES}</Button>}</div>}
     {mod && limited && <p className="bvb-shape-sub">{placesUsed(club.member_count, cap)}{owner && adjustable && <> <Button kind="text" size="compact" onClick={() => setSizing(true)}>{CHANGE}</Button></>}</p>}
     <ListRows>
