@@ -203,3 +203,6 @@ export const MAKE_OWNER_TEXT = "You’ll stay in the club as an admin.";
 
 // A post an organiser pinned (approved by Michael, 8 Dec 2026).
 export const PINNED = "Pinned";
+
+// When the vote for the next book ends (approved in the club mock, 8 Dec 2026). `date` is the short date, as in the meeting line.
+export const voteCloses = date => `Vote closes ${date}`;

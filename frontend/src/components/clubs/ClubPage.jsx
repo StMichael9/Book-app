@@ -86,7 +86,7 @@ export default function ClubPage({ notFound }) {
     .map(item => ({ title: item.title, cover_image_url: item.cover_image_url, authors: named(item.authors) }));
   const planMeeting = mod && data.next_meeting === null && <section aria-labelledby="bv-club-nomeeting-h"><h2 id="bv-club-nomeeting-h" className="bvb-shape-h3 bvb-shape-sechead">{NEXT_MEETING}</h2><Button kind="text" onClick={() => setSheet("meeting")}>{PLAN_THE_MEETING}</Button></section>;
   const meetingBlock = meeting ? <MeetingCard key={meeting.id} clubId={id} meeting={meeting} onAnswered={people.retry} /> : planMeeting || null;
-  const vote = <Suggestions clubId={id} mod={mod} onChanged={refresh} />;
+  const vote = <Suggestions clubId={id} mod={mod} closes={data.vote_closes_at || null} onChanged={refresh} />;
   const tabItems = CLUB_TABS.map(([key, text]) => ({ id: key, label: text, ...(key === "discussion" && data.new_posts > 0 ? { count: newPosts(data.new_posts) } : {}) }));
   const panel = key => key === "discussion" ? (current ? <DiscussionTab clubId={id} book={current} myPage={myPage} isMod={mod} refreshKey={version} onChanged={refresh} onUpdatePage={update.open} questions={meeting?.questions || []} /> : <p className="bvb-shape-sub">{POSTS_OPEN_WHEN_BOOK}</p>)
     : key === "books" ? <BooksTab clubId={id} books={data.books} current={book} next={next} mod={mod} onAddBook={() => setSheet("book")} onEditPlan={() => setSheet("plan")} onChanged={refresh} choose={wide ? null : vote} />
