@@ -25,7 +25,7 @@ from database import settings
 from models import (
     Author, Book, BookTitleAlias, ImportedLibraryRecord, ReadingAttempt, ReadingNote, Tag, TagType, UserBook, book_authors, book_tags,
 )
-from data.taxonomy import GENRE_KEYS, genre_for_label
+from data.taxonomy import GENRE_KEYS, genre_for_label, tag_label
 from services.catalogue_resolver import surname
 
 SORTS = ("added", "added_oldest", "title", "author", "finished", "updated")

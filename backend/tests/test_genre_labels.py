@@ -7,7 +7,7 @@ import pytest
 from sqlalchemy import select, text
 
 from data.taxonomy import GENRES, genre_label, tag_label
-from test_for_you import prefer, row, world  # noqa: F401  (the For you fixture)
+from test_for_you import prefer, row, world as for_you_world  # noqa: F401  (the For you fixture)
 
 UNDERSCORE_KEY = re.compile(r"^[a-z]+(?:_[a-z]+)+$")
 
@@ -24,13 +24,11 @@ def test_tag_label_uses_the_genre_label_else_makes_the_stored_name_readable():
     assert not any(UNDERSCORE_KEY.match(tag_label(key)) for key, _, _ in GENRES)
 
 
-@pytest.fixture(autouse=True)
-def _remove_made_genre_tags(request):
-    """Genre tags this test had to create (the seed has only a few) go again, with whatever pointed at them, so other tests see the same tags."""
-    yield
-    if "world" not in request.fixturenames:
-        return
-    w = request.getfixturevalue("world")
+@pytest.fixture()
+def world(for_you_world):
+    """The For you world, plus: genre tags a test had to create (the seed has only a few) go again, with whatever pointed at them."""
+    w = for_you_world
+    yield w
     ids = getattr(w, "made_tags", [])
     if ids:
         w.db.rollback()
