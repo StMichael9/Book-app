@@ -11,7 +11,7 @@
   --bv-r-cover: 4px; --bv-r-surface: 16px; --bv-r-pill: 999px;
 
   /* Motion: the only system. Two timings, one curve. */
-  --bv-dur-quick: 150ms; --bv-dur-move: 300ms; --bv-ease: cubic-bezier(.2, .8, .2, 1);
+  --bv-dur-quick: 150ms; --bv-dur-move: 300ms; --bv-dur-breathe: 1.2s; --bv-ease: cubic-bezier(.2, .8, .2, 1);
 
   /* Hit size */
   --bv-hit: 44px;

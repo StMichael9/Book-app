@@ -30,5 +30,5 @@ export default function BlocksGalleryPage({ notFound }) {
   useEffect(() => { if (denied) document.title = "Page not found · Bookvane"; }, [denied]);
   if (denied) return notFound;
   if (status !== 200) return <section className="bv-container" aria-busy="true" />;
-  return <section className="bv-container bvb-root" data-testid="blocks-gallery"><h1>Blocks</h1><p className="bvb-gallery-note">Admin-only gallery of the twelve building blocks, in light and dark. Not shown to readers.</p><Gallery /></section>;
+  return <section className="bv-container bvb-root" data-testid="blocks-gallery"><h1>Blocks</h1><p className="bvb-gallery-note">Admin-only gallery of the thirteen building blocks, in light and dark. Not shown to readers.</p><Gallery /></section>;
 }

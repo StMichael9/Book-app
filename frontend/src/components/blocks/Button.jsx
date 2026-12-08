@@ -10,9 +10,10 @@ function check({ kind, tone, confirm, ...props }) {
   if (tone === "danger" && kind === "icon") console.error("Danger is for text or secondary buttons.");
 }
 
-export function Button({ kind = "secondary", size = "default", tone, busy = false, onBand = false, full = false, clear = false, confirm = false, className = "", children, disabled, ...props }) {
+// Busy keeps keyboard focus (aria-disabled, clicks ignored); only a truly disabled button is `disabled`.
+export function Button({ kind = "secondary", size = "default", tone, busy = false, onBand = false, full = false, clear = false, confirm = false, className = "", children, disabled, onClick, ...props }) {
   check({ kind, tone, confirm, ...props });
-  return <button type="button" className={buttonClass({ kind, size, tone, onBand, full, clear, className })} disabled={disabled || busy} aria-busy={busy || undefined} {...props}>{children}</button>;
+  return <button type="button" className={buttonClass({ kind, size, tone, onBand, full, clear, className })} disabled={disabled} aria-disabled={busy || undefined} aria-busy={busy || undefined} onClick={busy ? undefined : onClick} {...props}>{children}</button>;
 }
 
 // The same four kinds as a link, for something that navigates.

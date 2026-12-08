@@ -11,6 +11,6 @@ export function Chip({ selected = false, count, children, className = "", ...pro
 export function ChipChoiceGroup({ label, name, value, onChange, options }) {
   const id = useId();
   return <div className="bvb-chips" role="radiogroup" aria-label={label}>{options.map(option => <label key={option.value} className="bvb-chip bvb-tap">
-    <input type="radio" name={`${id}-${name}`} value={option.value} checked={value === option.value} onChange={() => onChange(option.value)} disabled={option.disabled} />
+    <input type="radio" className="bvb-chip-input" name={`${id}-${name}`} value={option.value} checked={value === option.value} onChange={() => onChange(option.value)} disabled={option.disabled} />
     {option.label}{option.count ? <small>{option.count}</small> : null}</label>)}</div>;
 }

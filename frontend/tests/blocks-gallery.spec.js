@@ -173,6 +173,35 @@ test("motion: the three utilities move, and reduced motion keeps opacity only", 
   await page.mouse.up();
 });
 
+test("blocks sit right: avatar discs overlap a quarter, the save mark is inside its cover, and a card's title sits close over its author", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page);
+  const stack = page.getByRole("img", { name: "7 members" }).first();
+  const discs = await stack.locator(".bvb-avatar").evaluateAll(nodes => nodes.map(node => { const rect = node.getBoundingClientRect(); return { left: rect.left, right: rect.right, width: rect.width }; }));
+  expect(discs.length).toBe(5);
+  for (let index = 1; index < discs.length; index += 1) expect(discs[index - 1].right - discs[index].left).toBeCloseTo(discs[index].width * 0.25, 0);
+  const mark = page.getByRole("button", { name: "Want to read: Fourth Wing" }).first();
+  const boxes = await mark.evaluate(node => { const cover = node.closest(".bvb-cover").getBoundingClientRect(), box = node.getBoundingClientRect(), after = getComputedStyle(node, "::after"); return { cover: { right: cover.right, bottom: cover.bottom, left: cover.left, top: cover.top }, box: { right: box.right, bottom: box.bottom, left: box.left, top: box.top, width: box.width }, hit: Number.parseFloat(after.width) }; });
+  expect(boxes.box.left).toBeGreaterThanOrEqual(boxes.cover.left); expect(boxes.box.top).toBeGreaterThanOrEqual(boxes.cover.top);
+  expect(boxes.cover.right - boxes.box.right).toBeCloseTo(4, 0); expect(boxes.cover.bottom - boxes.box.bottom).toBeCloseTo(4, 0);
+  expect(boxes.box.width).toBe(36); expect(boxes.hit).toBe(44);
+  const gap = await page.locator(".bvb-card--tile").first().evaluate(card => card.querySelector(".bvb-card-author").getBoundingClientRect().top - card.querySelector(".bvb-card-title").getBoundingClientRect().bottom);
+  expect(gap).toBeCloseTo(4, 0);
+});
+
+test("a busy button or switch keeps keyboard focus and ignores clicks; Loading is a status without aria-busy", async ({ page }) => {
+  await open(page);
+  const busy = page.getByRole("button", { name: "Saving…" }).first();
+  await expect(busy).toHaveAttribute("aria-disabled", "true"); expect(await busy.evaluate(node => node.disabled)).toBe(false);
+  await busy.focus(); await expect(busy).toBeFocused();
+  const paused = page.getByRole("switch", { name: "Tips are paused" }).first();
+  await paused.focus(); await expect(paused).toBeFocused(); await paused.click({ force: true });
+  await expect(paused).toHaveAttribute("aria-checked", "true");
+  await expect(page.getByRole("status").first()).not.toHaveAttribute("aria-busy", /.+/);
+  expect(await page.getByRole("radio", { name: "Long" }).first().evaluate(node => node.disabled)).toBe(true);
+  expect(await page.getByRole("radio", { name: "Long" }).first().evaluate(node => getComputedStyle(node).opacity)).toBe("0");
+});
+
 test("blocks.css and tokens.css use tokens only: no hex, no raw px beyond 0 and 1px", () => {
   const css = readFileSync(new URL("../src/styles/ui-v2/blocks.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   const lines = css.split("\n").filter(line => !line.trim().startsWith("@media"));
