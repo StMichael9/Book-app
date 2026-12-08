@@ -1,10 +1,8 @@
 import { useState } from "react";
-import { Plus } from "lucide-react";
 import { closeVote, getSuggestions, removeSuggestion, setVote } from "../../api/clubs.js";
 import { useAuth } from "../../hooks/AuthContext.jsx";
-import { BookCover } from "../ui-v2/primitives.jsx";
 import { useRequest } from "../ui-v2/data.js";
-import ClubMenu from "./ClubMenu.jsx";
+import { Button, Cover, ListRow, ListRows, Menu } from "../blocks/index.js";
 import { AddBookSheet, ConfirmSheet } from "./ClubSheets.jsx";
 import { CANCEL, CHOOSE_NEXT_BOOK, CLOSE_THE_VOTE, REMOVE, SUGGEST_A_BOOK, VOTE, VOTED, chosenLine, votesOf } from "./clubCopy.js";
 
@@ -36,18 +34,15 @@ export default function Suggestions({ clubId, mod, onChanged }) {
     catch { setError(SAVE_FAILED); }
     setBusy(false);
   }
-  return <section className="bv-club-choose" aria-labelledby="bv-club-choose-h">
-    <div className="bv-club-choose-head"><h2 id="bv-club-choose-h" className="bv-club-label">{CHOOSE_NEXT_BOOK}</h2>
-      <button type="button" className="bv-club-pill" onClick={() => setSheet("suggest")}><Plus aria-hidden="true" />{SUGGEST_A_BOOK}</button></div>
-    {chosen && <p className="bv-club-note" role="status">{chosenLine(chosen.title, chosen.votes)}</p>}
-    {items.length > 0 && <ul className="bv-club-suggestions">{items.map(item => <li key={item.id} className="bv-club-suggestion">
-      <span className="bv-club-sug-cover"><BookCover book={{ title: item.book.title, cover_image_url: item.book.cover_image_url, authors: [] }} size="small" decorative /></span>
-      <span className="bv-club-sug-text"><strong>{item.book.title}</strong><small>{[authorOf(item.book), votesOf(item.votes)].filter(Boolean).join(" · ")}</small></span>
-      <button type="button" className={`bv-club-vote${item.my_vote ? " is-on" : ""}`} aria-pressed={item.my_vote} aria-label={`${item.my_vote ? VOTED : VOTE}: ${item.book.title}`} onClick={() => vote(item)}>{item.my_vote ? VOTED : VOTE}</button>
-      {(item.mine || mod) && <ClubMenu label={`More actions for ${item.book.title}`} items={[{ label: REMOVE, danger: true, onSelect: () => remove(item) }]} />}
-    </li>)}</ul>}
-    {error && <p className="bv-field-error" role="alert">{error}</p>}
-    {mod && items.length > 0 && <button type="button" className="bv-club-link-button" onClick={() => setSheet("close")}>{CLOSE_THE_VOTE}</button>}
+  return <section aria-labelledby="bv-club-choose-h">
+    <h2 id="bv-club-choose-h" className="bvb-shape-h3 bvb-shape-sechead">{CHOOSE_NEXT_BOOK}</h2>
+    {chosen && <p className="bvb-shape-sub" role="status">{chosenLine(chosen.title, chosen.votes)}</p>}
+    {items.length > 0 && <ListRows>{items.map(item => <ListRow key={item.id} lead={<Cover book={{ title: item.book.title, cover_image_url: item.book.cover_image_url, authors: [] }} size="xs" />} title={item.book.title}
+      detail={[authorOf(item.book), votesOf(item.votes)].filter(Boolean).join(" · ")}
+      action={<span className="bvb-stack"><Button kind={item.my_vote ? "secondary" : "text"} size="compact" aria-pressed={item.my_vote} aria-label={`${item.my_vote ? VOTED : VOTE}: ${item.book.title}`} onClick={() => vote(item)}>{item.my_vote ? VOTED : VOTE}</Button>
+        {(item.mine || mod) && <Menu label={`Options for ${item.book.title}`} items={[{ id: "remove", label: REMOVE, danger: true, onSelect: () => remove(item) }]} />}</span>} />)}</ListRows>}
+    {error && <p className="bvb-field-error" role="alert">{error}</p>}
+    <div className="bvb-stack"><Button kind="text" onClick={() => setSheet("suggest")}>{SUGGEST_A_BOOK}</Button>{mod && items.length > 0 && <Button kind="text" onClick={() => setSheet("close")}>{CLOSE_THE_VOTE}</Button>}</div>
     {sheet === "suggest" && <AddBookSheet open suggest onClose={() => setSheet(null)} clubId={clubId} onAdded={() => { setSheet(null); setChosen(null); reload(); }} />}
     {sheet === "close" && <ConfirmSheet title={CLOSE_THE_VOTE} confirmLabel={CLOSE_THE_VOTE} cancelLabel={CANCEL} pending={busy} error={error} onClose={() => { setSheet(null); setError(""); }} onConfirm={close} />}
   </section>;

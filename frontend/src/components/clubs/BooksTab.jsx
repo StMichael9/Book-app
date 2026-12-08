@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { advanceClubBook, deleteClubBook, updateClubBook } from "../../api/clubs.js";
-import { BookCover, Button, GetACopy } from "../ui-v2/primitives.jsx";
+import { GetACopy } from "../ui-v2/primitives.jsx";
 import { authorLabel } from "../ui-v2/data.js";
-import ClubMenu from "./ClubMenu.jsx";
+import { Button, Cover, ListRow, ListRows, Menu } from "../blocks/index.js";
 import { ConfirmSheet } from "./ClubSheets.jsx";
 import { monthShort, named, positionLabel, shortDate } from "./clubFormat.js";
 import { ADD_A_BOOK, CANCEL, EDIT_READING_PLAN, FINISH_AND_START, FINISH_CONFIRM, FINISH_THIS_BOOK, NOW_READING, NO_DATE_YET, READ_TOGETHER, REMOVE_BOOK, REMOVE_BOOK_TEXT, REMOVE_FROM_HISTORY, START_READING_NOW, UP_NEXT, byDate, endDate, finishFirstText, finishFirstTitle, finishText, finishTitle, fromDate, removeBookTitle } from "./clubCopy.js";
@@ -15,23 +15,21 @@ function PlanLine({ book, next }) {
   const items = [...(book.checkpoints || []).map(point => ({ key: `c${point.id}`, text: byDate(positionLabel(point.unit, point.value), point.due_on ? shortDate(point.due_on) : ""), next: next?.id === point.id })),
     ...(book.ends_on ? [{ key: "end", text: endDate(shortDate(book.ends_on)) }] : [])];
   if (!items.length) return null;
-  return <p className="bv-club-plan">{items.map((item, index) => <span key={item.key}>{index > 0 && " · "}{item.next ? <b>{item.text}</b> : item.text}</span>)}</p>;
+  return <span className="bvb-line">{items.map((item, index) => <span key={item.key}>{index > 0 && " · "}{item.next ? <b>{item.text}</b> : item.text}</span>)}</span>;
 }
 
-// One book: its cover on the page, the title (a link to the book's page, for everyone), the author, the line that goes with it, and, for owners and
-// admins, one "…" holding what they can do with it.
+// One book: its cover at xs, the title (a link to the book's page, for everyone), the line that goes with it, and, for owners and admins, one ⋯ menu.
 function BookRow({ book, large = false, menu, children }) {
   const authors = named(book.authors);
-  return <li className={`bv-club-book${large ? " is-large" : ""}`}>
-    <div className={`bv-club-cover${large ? "" : " is-small"}`}><BookCover book={{ title: book.title, cover_image_url: book.cover_image_url, authors }} size="small" decorative /></div>
-    <div className="bv-club-book-text"><p className="bv-club-title"><Link to={`/book/${book.book_id}`}>{book.title}</Link></p>{large && authors.length > 0 && <p className="bv-club-author">{authorLabel({ authors })}</p>}{children}</div>
-    {menu && <ClubMenu label={`More actions for ${book.title}`} items={menu} />}
-  </li>;
+  return <ListRow full lead={<Cover book={{ title: book.title, cover_image_url: book.cover_image_url, authors }} size="xs" />} title={<Link to={`/book/${book.book_id}`}>{book.title}</Link>}
+    detail={<>{large && authors.length > 0 && <span className="bvb-line">{authorLabel({ authors })}</span>}{children}</>}
+    action={menu ? <Menu label={`Options for ${book.title}`} items={menu} /> : <span />} />;
 }
 
 const newestFirst = (a, b) => (b.ends_on || b.starts_on || "").localeCompare(a.ends_on || a.starts_on || "") || b.id - a.id;
+const Head = ({ id, children }) => <h2 id={id} className="bvb-shape-h3 bvb-shape-sechead">{children}</h2>;
 
-// The Books tab: Add a book (owners and admins), Now reading with its plan, Up next, and Read together (the club's history, newest first).
+// The Books tab: Add a book (owners and admins), Now reading with its plan, Up next, the vote (on phones), and Read together (the club's history, newest first).
 export default function BooksTab({ clubId, books, current, next, mod, onAddBook, onEditPlan, onChanged, choose = null }) {
   const upcoming = books.filter(book => book.status === "upcoming"), past = books.filter(book => book.status === "past").sort(newestFirst);
   const [ask, setAsk] = useState(null), [pending, setPending] = useState(false), [error, setError] = useState("");
@@ -45,20 +43,20 @@ export default function BooksTab({ clubId, books, current, next, mod, onAddBook,
   const finish = () => run(() => advanceClubBook(clubId, current.id, upcoming[0]?.id));
   const startNow = book => run(() => (current ? advanceClubBook(clubId, current.id, book.id) : patch(book, { status: "current" })));
   const remove = () => run(() => deleteClubBook(clubId, ask.book.id));
-  const startMenu = book => (current ? { label: START_READING_NOW, onSelect: () => setAsk({ kind: "start", book }) } : { label: START_READING_NOW, onSelect: () => startNow(book) });
-  return <section className="bv-club-books-tab" aria-label="Books">
-    {mod && <Button className="bv-club-primary" onClick={onAddBook}>{ADD_A_BOOK}</Button>}
-    {!ask && error && <p className="bv-field-error" role="alert">{error}</p>}
-    {current && <section aria-labelledby="bv-club-now-h"><h2 id="bv-club-now-h" className="bv-club-label">{NOW_READING}</h2>
-      <ul className="bv-club-booklist"><BookRow book={current} large menu={mod ? [{ label: EDIT_READING_PLAN, onSelect: onEditPlan }, { label: FINISH_THIS_BOOK, onSelect: () => setAsk({ kind: "finish", book: current }) }, { label: REMOVE_BOOK, danger: true, onSelect: () => setAsk({ kind: "remove", book: current, label: REMOVE_BOOK }) }] : undefined}>
-        <PlanLine book={current} next={next} /></BookRow></ul></section>}
-    {upcoming.length > 0 && <section aria-labelledby="bv-club-up-h"><h2 id="bv-club-up-h" className="bv-club-label">{UP_NEXT}</h2>
-      <ul className="bv-club-booklist">{upcoming.map(book => <BookRow key={book.id} book={book} menu={mod ? [startMenu(book), { label: REMOVE_BOOK, danger: true, onSelect: () => setAsk({ kind: "remove", book, label: REMOVE_BOOK }) }] : undefined}>
-        <p className="bv-club-author">{book.starts_on ? fromDate(shortDate(book.starts_on)) : NO_DATE_YET}</p>{!mod && <GetACopy book={{ title: book.title, authors: named(book.authors) }} disclosure={false} />}</BookRow>)}</ul></section>}
+  const startMenu = book => (current ? { id: "start", label: START_READING_NOW, onSelect: () => setAsk({ kind: "start", book }) } : { id: "start", label: START_READING_NOW, onSelect: () => startNow(book) });
+  return <section aria-label="Books" className="bvb-shape">
+    {mod && <div><Button kind="primary" onClick={onAddBook}>{ADD_A_BOOK}</Button></div>}
+    {!ask && error && <p className="bvb-field-error" role="alert">{error}</p>}
+    {current && <section aria-labelledby="bv-club-now-h"><Head id="bv-club-now-h">{NOW_READING}</Head>
+      <ListRows><BookRow book={current} large menu={mod ? [{ id: "plan", label: EDIT_READING_PLAN, onSelect: onEditPlan }, { id: "finish", label: FINISH_THIS_BOOK, onSelect: () => setAsk({ kind: "finish", book: current }) }, { id: "remove", label: REMOVE_BOOK, danger: true, onSelect: () => setAsk({ kind: "remove", book: current, label: REMOVE_BOOK }) }] : undefined}>
+        <PlanLine book={current} next={next} /></BookRow></ListRows></section>}
+    {upcoming.length > 0 && <section aria-labelledby="bv-club-up-h"><Head id="bv-club-up-h">{UP_NEXT}</Head>
+      <ListRows>{upcoming.map(book => <BookRow key={book.id} book={book} menu={mod ? [startMenu(book), { id: "remove", label: REMOVE_BOOK, danger: true, onSelect: () => setAsk({ kind: "remove", book, label: REMOVE_BOOK }) }] : undefined}>
+        <span className="bvb-line">{book.starts_on ? fromDate(shortDate(book.starts_on)) : NO_DATE_YET}</span>{!mod && <GetACopy book={{ title: book.title, authors: named(book.authors) }} disclosure={false} />}</BookRow>)}</ListRows></section>}
     {choose}
-    {past.length > 0 && <section aria-labelledby="bv-club-past-h"><h2 id="bv-club-past-h" className="bv-club-label">{READ_TOGETHER}</h2>
-      <ul className="bv-club-booklist">{past.map(book => <BookRow key={book.id} book={book} menu={mod ? [{ label: REMOVE_FROM_HISTORY, danger: true, onSelect: () => setAsk({ kind: "remove", book, label: REMOVE_FROM_HISTORY }) }] : undefined}>
-        <p className="bv-club-author">{monthShort(book.ends_on || book.starts_on)}</p></BookRow>)}</ul></section>}
+    {past.length > 0 && <section aria-labelledby="bv-club-past-h"><Head id="bv-club-past-h">{READ_TOGETHER}</Head>
+      <ListRows>{past.map(book => <BookRow key={book.id} book={book} menu={mod ? [{ id: "remove", label: REMOVE_FROM_HISTORY, danger: true, onSelect: () => setAsk({ kind: "remove", book, label: REMOVE_FROM_HISTORY }) }] : undefined}>
+        <span className="bvb-line">{monthShort(book.ends_on || book.starts_on)}</span></BookRow>)}</ListRows></section>}
     {ask?.kind === "finish" && <ConfirmSheet title={finishTitle(ask.book.title)} text={finishText(upcoming[0]?.title)} confirmLabel={FINISH_CONFIRM} cancelLabel={CANCEL} pending={pending} error={error} onClose={close} onConfirm={finish} />}
     {ask?.kind === "start" && <ConfirmSheet title={finishFirstTitle(current.title)} text={finishFirstText(current.title, ask.book.title)} confirmLabel={FINISH_AND_START} cancelLabel={CANCEL} pending={pending} error={error} onClose={close} onConfirm={() => startNow(ask.book)} />}
     {ask?.kind === "remove" && <ConfirmSheet title={removeBookTitle(ask.book.title)} text={REMOVE_BOOK_TEXT} confirmLabel={ask.label} cancelLabel={CANCEL} danger pending={pending} error={error} onClose={close} onConfirm={remove} />}
