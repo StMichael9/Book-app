@@ -12,7 +12,7 @@ export function fillClub(app) {
   app.meeting = { id: 21, starts_at: "2026-12-10T19:00:00Z", place: null, link: "https://example.com/call", questions: ["What does the House want from him?"], counts: { going: 4, maybe: 1, no: 0 }, my_rsvp: "going" };
   app.rsvps = ["going", "going", "maybe", "going", "going", null, null, null];
   app.suggestions = [suggestion(61, "Never Let Me Go", "Kazuo Ishiguro", 4, true), suggestion(62, "Circe", "Madeline Miller", 2), suggestion(63, "The Bee Sting", "Paul Murray", 1)];
-  app.suggestionsClose = "2026-12-19";
+  app.voteCloses = "2026-12-19T12:00:00Z";
   app.newPosts = 2; app.pinned = PINNED; app.posts = [PINNED, ...app.posts];
 }
 const PAGES = [["club", "/clubs/5", "Tuesday Readers", fillClub], ["club-empty", "/clubs/5", "Tuesday Readers", null], ["clubs-list", "/clubs", "Your clubs", null]];

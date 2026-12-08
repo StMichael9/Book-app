@@ -4,14 +4,15 @@ import { useAuth } from "../../hooks/AuthContext.jsx";
 import { useRequest } from "../ui-v2/data.js";
 import { Button, Cover, ListRow, ListRows, Menu } from "../blocks/index.js";
 import { AddBookSheet, ConfirmSheet } from "./ClubSheets.jsx";
-import { CANCEL, CHOOSE_NEXT_BOOK, CLOSE_THE_VOTE, REMOVE, SUGGEST_A_BOOK, VOTE, VOTED, chosenLine, votesOf } from "./clubCopy.js";
+import { meetingShort } from "./clubFormat.js";
+import { CANCEL, CHOOSE_NEXT_BOOK, CLOSE_THE_VOTE, REMOVE, SUGGEST_A_BOOK, VOTE, VOTED, chosenLine, voteCloses, votesOf } from "./clubCopy.js";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
 const authorOf = book => { const first = book?.authors?.[0]; return typeof first === "string" ? first : first?.name || ""; };
 
 // Choose the next book: members suggest books and vote (a toggle, as many as they like); owners and admins close the vote, and the top book becomes
 // Up next. If the club can't be asked, the card simply isn't there.
-export default function Suggestions({ clubId, mod, onChanged }) {
+export default function Suggestions({ clubId, mod, closes = null, onChanged }) {
   const auth = useAuth();
   const [version, setVersion] = useState(0), [sheet, setSheet] = useState(null), [busy, setBusy] = useState(false), [error, setError] = useState(""), [chosen, setChosen] = useState(null), [local, setLocal] = useState({});
   const request = useRequest(() => getSuggestions(clubId), `club-suggestions:${clubId}:${auth.sessionGeneration}:${version}`);
@@ -36,6 +37,7 @@ export default function Suggestions({ clubId, mod, onChanged }) {
   }
   return <section aria-labelledby="bv-club-choose-h">
     <h2 id="bv-club-choose-h" className="bvb-shape-h3 bvb-shape-sechead">{CHOOSE_NEXT_BOOK}</h2>
+    {closes && items.length > 0 && <p className="bvb-shape-sub">{voteCloses(meetingShort(closes))}</p>}
     {chosen && <p className="bvb-shape-sub" role="status">{chosenLine(chosen.title, chosen.votes)}</p>}
     {items.length > 0 && <ListRows>{items.map(item => <ListRow key={item.id} lead={<Cover book={{ title: item.book.title, cover_image_url: item.book.cover_image_url, authors: [] }} size="xs" />} title={item.book.title}
       detail={[authorOf(item.book), votesOf(item.votes)].filter(Boolean).join(" · ")}
