@@ -26,3 +26,4 @@
 .bv-root .bv-club-compose { display: flex; align-items: center; gap: var(--bv-space-3); margin-bottom: calc(var(--bv-space-2) - var(--bv-gap-head)); }
 .bv-root .bv-club-compose-field { flex: 1; min-width: 0; min-height: var(--bv-size-control); padding: 0 var(--bv-space-5); border: 1px solid var(--bv-field-border); border-radius: var(--bv-r-pill); background: var(--bv-raised); color: var(--bv-muted); font: var(--bv-fs-body)/1.4 var(--bv-body); text-align: start; cursor: pointer; transition: border-color var(--bv-dur-quick) var(--bv-ease); }
 @media (hover: hover) { .bv-root .bv-club-compose-field:hover { border-color: var(--bv-green); } }
+.bv-root .bv-club-questions { margin-top: calc(var(--bv-space-8) - var(--bv-gap-head)); }

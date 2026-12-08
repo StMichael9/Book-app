@@ -42,7 +42,7 @@ export default function Suggestions({ clubId, mod, closes = null, onChanged }) {
     {items.length > 0 && <ListRows>{items.map(item => <ListRow key={item.id} lead={<Cover book={{ title: item.book.title, cover_image_url: item.book.cover_image_url, authors: [] }} size="xs" />} title={item.book.title}
       detail={[authorOf(item.book), votesOf(item.votes)].filter(Boolean).join(" · ")}
       action={<span className="bvb-stack"><Button kind={item.my_vote ? "secondary" : "text"} size="compact" aria-pressed={item.my_vote} aria-label={`${item.my_vote ? VOTED : VOTE}: ${item.book.title}`} onClick={() => vote(item)}>{item.my_vote ? VOTED : VOTE}</Button>
-        {(item.mine || mod) && <Menu label={`Options for ${item.book.title}`} items={[{ id: "remove", label: REMOVE, danger: true, onSelect: () => remove(item) }]} />}</span>} />)}</ListRows>}
+        {(item.mine || mod) && <Menu clear label={`Options for ${item.book.title}`} items={[{ id: "remove", label: REMOVE, danger: true, onSelect: () => remove(item) }]} />}</span>} />)}</ListRows>}
     {error && <p className="bvb-field-error" role="alert">{error}</p>}
     <div className="bvb-stack"><Button kind="text" onClick={() => setSheet("suggest")}>{SUGGEST_A_BOOK}</Button>{mod && items.length > 0 && <Button kind="text" onClick={() => setSheet("close")}>{CLOSE_THE_VOTE}</Button>}</div>
     {sheet === "suggest" && <AddBookSheet open suggest onClose={() => setSheet(null)} clubId={clubId} onAdded={() => { setSheet(null); setChosen(null); reload(); }} />}

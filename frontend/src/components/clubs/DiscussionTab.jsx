@@ -29,7 +29,7 @@ function Post({ post, index, clubId, isMod, pinned = false, onChanged, onReporte
     {sheet === "remove" && <ConfirmSheet title={removePostTitle(post.author.name)} text={CANT_UNDO} confirmLabel={REMOVE_POST} cancelLabel={CANCEL} danger pending={busy} error={error} onClose={() => { setSheet(null); setError(""); }} onConfirm={remove} />}
   </>;
   return <ListRow full lead={<Avatar name={name} colour={colourAt(index)} size="m" />} title={<>{name} <span className="bvb-shape-meta">{meta}</span></>} detail={<>{pinned && <span className="bvb-shape-pin"><Pin aria-hidden="true" />{PINNED}</span>}{post.body}</>}
-    action={<Menu label={`Options for the post by ${name}`} items={items} />} after={sheets} />;
+    action={<Menu clear label={`Options for the post by ${name}`} items={items} />} after={sheets} />;
 }
 
 // The lowest point at which the posts further on open.
@@ -59,7 +59,7 @@ export default function DiscussionTab({ clubId, book, myPage, myName = "", isMod
     <div><div className="bv-club-compose"><Avatar name={myName || YOU} colour={colourAt(0)} size="m" />
       <button ref={compose} type="button" className="bv-club-compose-field" aria-label={WRITE_A_POST} onClick={() => { setNote(""); setWriting(true); }}>{POST_PLACEHOLDER}</button></div>
       <p className="bvb-shape-sub" role="status">{note}</p></div>
-    {questions.length > 0 && <section aria-labelledby="bv-club-questions-h"><h2 id="bv-club-questions-h" className="bvb-shape-h3 bvb-shape-sechead">{FOR_THE_MEETING}</h2>
+    {questions.length > 0 && <section className="bv-club-questions" aria-labelledby="bv-club-questions-h"><h2 id="bv-club-questions-h" className="bvb-shape-h3 bvb-shape-sechead">{FOR_THE_MEETING}</h2>
       <ListRows>{questions.map((question, index) => <ListRow key={index} title={question} full />)}</ListRows></section>}
     {request.error ? <p className="bvb-field-error" role="alert">The discussion couldn’t load. <Button kind="text" size="compact" onClick={request.retry}>Try again</Button></p> : <>
       {posts.length > 0 || pinned ? <ListRows aria-busy={request.loading}>{pinned && <Post key={`pin-${pinned.id}`} pinned index={0} post={pinned} clubId={clubId} isMod={isMod} onChanged={refresh} onReported={() => setNote(REPORTED)} />}{posts.map((post, index) => <Post key={post.id} index={index + 1} post={post} clubId={clubId} isMod={isMod} onChanged={refresh} onReported={() => setNote(REPORTED)} />)}</ListRows>

@@ -23,7 +23,8 @@ export function MenuPanel({ items }) {
   return <div className="bvb-popover bvb-popover--static" role="menu" aria-label="Menu"><MenuItems items={items} onPick={() => {}} /></div>;
 }
 
-export function Menu({ label, items, title }) {
+// `clear`: the trigger is the clear Icon button, for menus on a row (the page-level menu stays soft).
+export function Menu({ label, items, title, clear = false }) {
   const [open, setOpen] = useState(false);
   const phone = useIsPhone();
   const trigger = useRef(null), panel = useRef(null), id = useId();
@@ -46,7 +47,7 @@ export function Menu({ label, items, title }) {
     if (next !== undefined) { event.preventDefault(); entries[next]?.focus(); }
   };
   return <div className="bvb-menu" onKeyDown={keys}>
-    <Button ref={trigger} kind="icon" aria-label={label} aria-haspopup="menu" aria-expanded={open} aria-controls={popover ? id : undefined} onClick={() => setOpen(value => !value)}><MoreHorizontal aria-hidden="true" /></Button>
+    <Button ref={trigger} kind="icon" clear={clear} aria-label={label} aria-haspopup="menu" aria-expanded={open} aria-controls={popover ? id : undefined} onClick={() => setOpen(value => !value)}><MoreHorizontal aria-hidden="true" /></Button>
     {popover && <div ref={panel} id={id} className="bvb-popover bvb-reveal bvb-reveal--rise" role="menu" aria-label={label}><MenuItems items={items} onPick={pick} /></div>}
     {phone && <Sheet open={open} onClose={() => setOpen(false)} title={title || label} width="list">
       <ListRows>{ordered(items).map(item => <ListRow key={item.id} title={item.label} danger={item.danger} onClick={() => pick(item)} />)}</ListRows>
