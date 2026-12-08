@@ -236,7 +236,7 @@ Libre Caslon Display carries headings and book titles at large, generous sizes w
 - Every value comes from a token; every piece is one shared block.
 
 ### Named Rules
-**The Locked System Rule.** Pages are made only of the 13 blocks in the 5 shapes below. Every spacing, radius, size and timing is a `--bv-*` token, never a literal. `npm run lint:design` checks this, and a file's count of literal values may only go down. Screenshot tests guard each block and shape. A visual baseline changes only when Michael adds the `update-baselines` label to a pull request. No agent adds that label.
+**The Locked System Rule.** Pages are made only of the 13 blocks in the 5 shapes below. Every spacing, radius, size and timing is a `--bv-*` token, never a literal. Only `tokens.css` and the theme blocks of `bookvane.css` may give a custom property a literal value. `npm run lint:design` checks this, and a file's count of literal values may only go down. Screenshot tests guard each block and shape. A visual baseline changes only when Michael adds the `update-baselines` label to a pull request. No agent adds that label.
 
 **The One Action Rule.** One primary button per screen. Everything else is a secondary or text button, or sits behind the ⋯ menu or a tab. No crowded pages.
 
