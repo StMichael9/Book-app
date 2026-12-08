@@ -245,12 +245,26 @@ test("a progress day reads \"Page 41 to 64\", with the word to and no arrow", as
 });
 
 test("a progress day with no movement shows no line", async ({ page, app }) => {
-  app.progressDays = [{ day: "2026-11-14", unit: "pages", first_value: 52, last_value: 52 }, { day: "2026-11-12", unit: "pages", first_value: 20, last_value: 35 }];
+  // The 14th ends where the 12th ended, so nothing moved.
+  app.progressDays = [{ day: "2026-11-14", unit: "pages", first_value: 35, last_value: 35 }, { day: "2026-11-12", unit: "pages", first_value: 20, last_value: 35 }];
   await page.goto("/my-books/101");
   await expect(page.locator(".bv-journal-day")).toHaveCount(1);
   await expect(page.locator(".bv-journal-day")).toContainText("Page 20 to 35");
-  await expect(page.getByText("Page 52 to 52")).toHaveCount(0);
+  await expect(page.getByText("Page 35 to 35")).toHaveCount(0);
   await expect(page.locator(".bv-journal-day")).not.toContainText("→");
+});
+
+test("a day with a single save shows its movement from the day before, a same-day range is kept, and a no-move day is skipped", async ({ page, app }) => {
+  // Newest first, as the API sends them. The 12th is a range (10 to 30); the 13th, 14th and 16th are one save each; the 15th did not move.
+  app.progressDays = [{ day: "2026-11-16", unit: "pages", first_value: 90, last_value: 90 }, { day: "2026-11-15", unit: "pages", first_value: 60, last_value: 60 },
+    { day: "2026-11-14", unit: "pages", first_value: 60, last_value: 60 }, { day: "2026-11-13", unit: "pages", first_value: 45, last_value: 45 }, { day: "2026-11-12", unit: "pages", first_value: 10, last_value: 30 }];
+  await page.goto("/my-books/101");
+  const lines = page.locator(".bv-journal-day");
+  await expect(lines).toHaveCount(4);
+  await expect(lines.nth(0)).toContainText("Page 60 to 90");
+  await expect(lines.nth(1)).toContainText("Page 45 to 60");
+  await expect(lines.nth(2)).toContainText("Page 30 to 45");
+  await expect(lines.nth(3)).toContainText("Page 10 to 30");
 });
 
 test("progress days show one line each in the journal, newest first; a missing or empty list shows nothing", async ({ page, app }) => {
