@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { deletePost, getPosts } from "../../api/clubs.js";
 import { useRequest } from "../ui-v2/data.js";
 import { Avatar, Button, ListRow, ListRows, Menu, RowIcon } from "../blocks/index.js";
@@ -7,7 +7,7 @@ import { ConfirmSheet } from "./ClubSheets.jsx";
 import { EditPostSheet, ReportSheet, WritePostSheet } from "./PostSheets.jsx";
 import { ago, positionLabel } from "./clubFormat.js";
 import { colourAt } from "./clubPeople.js";
-import { PINNED, CANCEL, CANT_UNDO, DELETE_POST, DELETE_POST_TITLE, EDIT_POST, FOR_THE_MEETING, NO_POSTS, NO_SPOILERS_META, OLDER_POSTS, REMOVE_POST, REPORTED, REPORT_POST, UPDATE_MY_PAGE, WRITE_A_POST, YOU, removePostTitle, unlockAt, upTo } from "./clubCopy.js";
+import { POST_PLACEHOLDER, PINNED, CANCEL, CANT_UNDO, DELETE_POST, DELETE_POST_TITLE, EDIT_POST, FOR_THE_MEETING, NO_POSTS, NO_SPOILERS_META, OLDER_POSTS, REMOVE_POST, REPORTED, REPORT_POST, UPDATE_MY_PAGE, WRITE_A_POST, YOU, removePostTitle, unlockAt, upTo } from "./clubCopy.js";
 
 // One post, as an avatar row with its full text: who, how far it is up to (or "no spoilers"), when, and its own ⋯ menu: your posts can be edited or
 // deleted; other people's reported, and removed too by owners and admins. Room is left under the row for reactions and replies later.
@@ -39,7 +39,7 @@ const lowestUnlock = locked => {
 };
 
 // Discussion: Write a post (secondary), then the posts on pages you have reached, and the ones further on as a single line with a way to unlock them.
-export default function DiscussionTab({ clubId, book, myPage, isMod, refreshKey, onChanged, onUpdatePage, questions = [] }) {
+export default function DiscussionTab({ clubId, book, myPage, myName = "", isMod, refreshKey, onChanged, onUpdatePage, questions = [] }) {
   const request = useRequest(() => getPosts(clubId, book.id), `club-posts:${clubId}:${book.id}:${refreshKey}`);
   const [more, setMore] = useState(null), [loadingMore, setLoadingMore] = useState(false), [writing, setWriting] = useState(false), [note, setNote] = useState(""), [error, setError] = useState("");
   const items = [...(request.data?.items || []), ...(more?.items || [])];
@@ -53,17 +53,21 @@ export default function DiscussionTab({ clubId, book, myPage, isMod, refreshKey,
     setLoadingMore(false);
   }
   const refresh = () => { setMore(null); onChanged(); };
+  const compose = useRef(null);
+  const closeWriter = () => { setWriting(false); requestAnimationFrame(() => compose.current?.focus()); };
   return <section aria-label="Discussion" className="bvb-tabgap">
+    <div><div className="bv-club-compose"><Avatar name={myName || YOU} colour={colourAt(0)} size="m" />
+      <button ref={compose} type="button" className="bv-club-compose-field" aria-label={WRITE_A_POST} onClick={() => { setNote(""); setWriting(true); }}>{POST_PLACEHOLDER}</button></div>
+      <p className="bvb-shape-sub" role="status">{note}</p></div>
     {questions.length > 0 && <section aria-labelledby="bv-club-questions-h"><h2 id="bv-club-questions-h" className="bvb-shape-h3 bvb-shape-sechead">{FOR_THE_MEETING}</h2>
       <ListRows>{questions.map((question, index) => <ListRow key={index} title={question} full />)}</ListRows></section>}
-    <div><Button kind="secondary" onClick={() => { setNote(""); setWriting(true); }}>{WRITE_A_POST}</Button><p className="bvb-shape-sub" role="status">{note}</p></div>
     {request.error ? <p className="bvb-field-error" role="alert">The discussion couldn’t load. <Button kind="text" size="compact" onClick={request.retry}>Try again</Button></p> : <>
       {posts.length > 0 || pinned ? <ListRows aria-busy={request.loading}>{pinned && <Post key={`pin-${pinned.id}`} pinned index={0} post={pinned} clubId={clubId} isMod={isMod} onChanged={refresh} onReported={() => setNote(REPORTED)} />}{posts.map((post, index) => <Post key={post.id} index={index + 1} post={post} clubId={clubId} isMod={isMod} onChanged={refresh} onReported={() => setNote(REPORTED)} />)}</ListRows>
         : !request.loading && locked.length === 0 && <p className="bvb-shape-sub">{NO_POSTS}</p>}
-      {locked.length > 0 && <ListRows><ListRow lead={<RowIcon icon={Lock} />} title={unlockAt(locked.length, lowestUnlock(locked))} action={<Button kind="text" size="compact" onClick={onUpdatePage}>{UPDATE_MY_PAGE}</Button>} /></ListRows>}
+      {locked.length > 0 && <ListRows><ListRow full lead={<RowIcon icon={Lock} />} title={unlockAt(locked.length, lowestUnlock(locked))} action={<Button kind="text" size="compact" onClick={onUpdatePage}>{UPDATE_MY_PAGE}</Button>} /></ListRows>}
     </>}
     {error && <p className="bvb-field-error" role="alert">{error}</p>}
     {next && <Button kind="secondary" busy={loadingMore} onClick={showOlder}>{loadingMore ? "Loading…" : OLDER_POSTS}</Button>}
-    {writing && <WritePostSheet clubId={clubId} book={book} myPage={myPage} onClose={() => setWriting(false)} onPosted={() => { setWriting(false); refresh(); }} />}
+    {writing && <WritePostSheet clubId={clubId} book={book} myPage={myPage} onClose={closeWriter} onPosted={() => { closeWriter(); refresh(); }} />}
   </section>;
 }

@@ -22,3 +22,7 @@
 .bv-root .bvb-check input:focus-visible + .bvb-check-box { outline: calc(var(--bv-space-1) * .75) solid var(--bv-rust); outline-offset: calc(var(--bv-space-1) * .75); }
 .bv-root .bvb-club-aside:empty { display: none; }
 @media (min-width: 900px) { .bv-root .bvb-club-grid:has(> .bvb-club-aside:empty) { grid-template-columns: minmax(0, 1fr); } }
+/* The compose prompt (Discussion): your avatar and a button drawn like a text field, so it reads as a place to write. It opens the Write a post sheet. */
+.bv-root .bv-club-compose { display: flex; align-items: center; gap: var(--bv-space-3); margin-bottom: calc(var(--bv-space-2) - var(--bv-gap-head)); }
+.bv-root .bv-club-compose-field { flex: 1; min-width: 0; min-height: var(--bv-size-control); padding: 0 var(--bv-space-5); border: 1px solid var(--bv-field-border); border-radius: var(--bv-r-pill); background: var(--bv-raised); color: var(--bv-muted); font: var(--bv-fs-body)/1.4 var(--bv-body); text-align: start; cursor: pointer; transition: border-color var(--bv-dur-quick) var(--bv-ease); }
+@media (hover: hover) { .bv-root .bv-club-compose-field:hover { border-color: var(--bv-green); } }
