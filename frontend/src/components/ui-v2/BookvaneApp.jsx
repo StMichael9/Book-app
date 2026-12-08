@@ -39,6 +39,7 @@ import { NAV_CLUBS } from "./findabilityCopy.js";
 import { useClubsHaveNew } from "../clubs/WithClub.jsx";
 import { HAS_NEW_LABEL } from "../clubs/clubCopy.js";
 import { useMenuFit } from "./useMenuFit.js";
+import "../../styles/ui-v2/tokens.css";
 import "../../styles/ui-v2/bookvane.css";
 import "../../styles/ui-v2/refinement.css";
 import { usePagePreload } from "./pagePreload.js";
@@ -49,6 +50,8 @@ import "../../styles/ui-v2/profile.css";
 const loadLibraryImportPage = () => import("../reading/imports/LibraryImportPage.jsx");
 const LibraryImportPage = lazy(loadLibraryImportPage);
 const AdminPage = lazy(() => import("./AdminPage.jsx"));
+const BlocksGalleryPage = lazy(() => import("../blocks/BlocksGalleryPage.jsx"));
+const ShapesPage = lazy(() => import("../blocks/ShapesPage.jsx"));
 // Once the page is idle, fetch the one split-off route so opening it later never waits on a download.
 const preloadRoutes = () => { loadLibraryImportPage().catch(() => {}); };
 
@@ -334,6 +337,8 @@ function Shell() {
         <Route path="/my-data" element={<RequireAccount><ReadingGate><ReadingDataPage key={location.pathname} /></ReadingGate></RequireAccount>} />
         <Route path="/privacy" element={<ReadingPrivacyPage />} />
         <Route path="/admin" element={<Suspense fallback={<section className="bv-container" aria-busy="true" />}><AdminPage notFound={notFound} /></Suspense>} />
+        <Route path="/admin/blocks" element={<Suspense fallback={<section className="bv-container" aria-busy="true" />}><BlocksGalleryPage notFound={notFound} /></Suspense>} />
+        <Route path="/admin/blocks/shapes" element={<Suspense fallback={<section className="bv-container" aria-busy="true" />}><ShapesPage notFound={notFound} /></Suspense>} />
         <Route path="/my-books/private" element={<RequireAccount><ReadingGate><PrivateBookPage key={`${auth.sessionGeneration}:${location.key}`} /></ReadingGate></RequireAccount>} />
         <Route path="/my-books/start/:bookId" element={<RequireAccount><ReadingGate><StartReadingPage key={location.pathname} /></ReadingGate></RequireAccount>} />
         <Route path="/clubs" element={<RequireAccount title="Your clubs"><ClubsListPage /></RequireAccount>} />

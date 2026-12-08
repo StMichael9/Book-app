@@ -68,7 +68,7 @@ test.describe("Clubs in the menu", () => {
     const menu = page.getByRole("navigation", { name: "Mobile navigation" });
     await page.goto("/clubs");
     await expect(menu.getByRole("link")).toHaveCount(5);
-    expect(await labels(menu)).toEqual(["Home", "Discover", "My Books", NAV_CLUBS, "You"]);
+    await expect.poll(() => labels(menu)).toEqual(["Home", "Discover", "My Books", NAV_CLUBS, "You"]);
     await expect(menu.getByRole("link", { name: NAV_CLUBS })).toHaveAttribute("aria-current", "page");
     await expect(menu.getByRole("link", { name: "My Books" })).not.toHaveAttribute("aria-current", "page");
     await page.goto("/clubs/5");
@@ -84,7 +84,7 @@ test.describe("Clubs in the menu", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/clubs");
     const nav = page.getByRole("navigation", { name: "Main navigation" });
-    expect(await labels(nav)).toEqual(["Home", "Discover", "My Books", NAV_CLUBS]);
+    await expect.poll(() => labels(nav)).toEqual(["Home", "Discover", "My Books", NAV_CLUBS]);      // retried: the header may still be rendering
     await expect(nav.getByRole("link", { name: NAV_CLUBS })).toHaveAttribute("aria-current", "page");
   });
 

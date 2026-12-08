@@ -17,6 +17,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
 from models import Author, Book, Tag, TagType, UserBook, UserPreference, UserTaste, book_authors, book_tags
+from data.taxonomy import genre_label
 from services import catalogue_cache
 from services.search import MIX_MODERN_PER_CLASSIC, MODERN_YEARS, classic_floor, derivative_rank, interleave, not_a_poorer_copy
 
@@ -163,7 +164,7 @@ def for_you(db: Session, user_id, limit: int = 20) -> ForYouResult:
     for r in chosen:
         people = [ForYouAuthor(**a) for a in (r.authors or [])]
         if r.kind == "genre" and r.tag_name:
-            reason = ForYouReason(kind="genre", tag={"key": r.tag_name.casefold(), "label": r.tag_name})
+            reason = ForYouReason(kind="genre", tag={"key": r.tag_name.casefold(), "label": genre_label(r.tag_name) or r.tag_name})
         elif r.kind == "author" and r.ref is not None and any(p.id == r.ref for p in people):
             reason = ForYouReason(kind="author", author=next(p for p in people if p.id == r.ref))
         elif r.kind == "taste":

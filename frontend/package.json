@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
+    "lint:design": "node scripts/check-design-values.mjs",
     "snapshot:books": "node scripts/snapshot-books.mjs",
     "test": "playwright test",
     "test:mobile": "playwright test --config playwright.mobile.config.js",

@@ -25,7 +25,7 @@ from database import settings
 from models import (
     Author, Book, BookTitleAlias, ImportedLibraryRecord, ReadingAttempt, ReadingNote, Tag, TagType, UserBook, book_authors, book_tags,
 )
-from data.taxonomy import GENRE_KEYS, genre_for_label
+from data.taxonomy import GENRE_KEYS, genre_for_label, tag_label
 from services.catalogue_resolver import surname
 
 SORTS = ("added", "added_oldest", "title", "author", "finished", "updated")
@@ -252,7 +252,7 @@ class LibraryView:
                 if not self.passes(row, f, skip=group):
                     continue
                 if group == "subject":
-                    options = {tag_id: tag_names.get(tag_id, str(tag_id)) for tag_id in row.subjects}
+                    options = {tag_id: tag_label(tag_names.get(tag_id, str(tag_id))) for tag_id in row.subjects}
                 elif group == "author":
                     options = row.author_labels
                 elif group == "year_finished":
