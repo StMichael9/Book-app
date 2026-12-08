@@ -94,8 +94,10 @@ jobs:
       # (frontend/design-debt.json) may only shrink: on a PR the count is compared with the file on the base branch.
       - name: Fetch the base branch
         if: github.event_name == 'pull_request'
-        run: git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+        run: git fetch --no-tags --depth=1 origin "$BASE_REF"
         working-directory: .
+        env:
+          BASE_REF: ${{ github.base_ref }}
       - name: Design values
         run: npm run lint:design
         env:
@@ -115,6 +117,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm ci
+      - name: The image tag matches @playwright/test
+        run: |
+          want=$(node -p "require('./package.json').devDependencies['@playwright/test']")
+          case "$IMAGE" in *":v$want-"*) ;; *) echo "Image $IMAGE does not match @playwright/test $want"; exit 1 ;; esac
+        env:
+          IMAGE: ${{ job.container.image }}
       - name: Visual tests
         run: npx playwright test -c playwright.visual.config.js --reporter=line,html
         env:

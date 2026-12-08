@@ -51,7 +51,21 @@ const literals = value => {
 // A violation is { line, value, fix }.
 export function checkDeclaration(property, rawValue, line) {
   const prop = property.trim().toLowerCase(), found = [], value = literals(rawValue);
-  if (prop.startsWith("--")) return found;
+  if (prop.startsWith("--")) {
+    // A custom property may hold a literal only in tokens.css and the token blocks of bookvane.css. Anywhere else it is judged by the
+    // kind of value its name suggests, or by the colour, size and time rules together when the name does not say.
+    const name = prop.slice(2), seen = new Set(), add = list => { for (const item of list) if (!seen.has(item.value)) { seen.add(item.value); found.push(item); } };
+    const colourName = /colou?r|(^|-)bg(-|$)|background|(^|-)ink(-|$)|tint|border|shadow|fill|stroke/.test(name);
+    const sizeName = /gap|space|spacing|pad|margin|inset|offset|radius|font|leading|line-height|(^|-)(top|left|right|bottom)(-|$)/.test(name);
+    const motionName = /dur|duration|delay|ease|easing|speed|transition|animation/.test(name);
+    const dimensionName = /width|height|size|(^|-)(w|h)(-|$)/.test(name);
+    const as = (target, text) => checkDeclaration(target, text, line);
+    if (colourName) add(as("color", rawValue));
+    if (sizeName) add(as(/radius/.test(name) ? "border-radius" : /font|leading|line-height/.test(name) ? "font-size" : "padding", rawValue));
+    if (motionName) add(as("transition", rawValue));
+    if (!colourName && !sizeName && !motionName) { add(as("color", rawValue)); if (!dimensionName) add(as("padding", rawValue)); add(as("transition", rawValue)); }
+    return found;
+  }
   if (COLOUR_PROPS.test(prop)) {
     const colour = HEX.exec(value)?.[0] || COLOUR_FUNCTION.exec(value)?.[0];
     if (colour) found.push({ line, value: colour, fix: "a colour token (var(--bv-ink), --bv-green, --bv-soft, --bv-line …); mix with color-mix(in srgb, var(--bv-…) n%, transparent)" });
@@ -78,21 +92,24 @@ export function checkDeclaration(property, rawValue, line) {
 }
 
 // ---- CSS ----
-export function scanCss(text, { skipCustomProperties = false } = {}) {
+export function scanCss(text, { tokenBlocks = false } = {}) {
   const found = [], clean = text.replace(/\/\*[\s\S]*?\*\//g, match => match.replace(/[^\n]/g, " "));
   let line = 1, start = 0, startLine = 1;
+  const headers = [], isTokenBlock = header => /^(:root|\.bv-root)$/.test(header) || header.includes("[data-theme");
   for (let i = 0; i <= clean.length; i += 1) {
     const char = clean[i];
     if (char === "\n") line += 1;
     if (char !== "{" && char !== "}" && char !== ";" && i !== clean.length) continue;
     const chunk = clean.slice(start, i), colon = chunk.indexOf(":");
+    if (char === "{") headers.push(chunk.trim().replace(/\s+/g, " "));
     if (char !== "{" && colon > 0 && !chunk.trim().startsWith("@")) {
       const property = chunk.slice(0, colon).trim();
-      if (/^[-\w]+$/.test(property) && !(skipCustomProperties && property.startsWith("--"))) {
+      if (/^[-\w]+$/.test(property) && !(tokenBlocks && property.startsWith("--") && isTokenBlock(headers[headers.length - 1] || ""))) {
         const lead = chunk.slice(0, chunk.length - chunk.trimStart().length), lineOf = startLine + (lead.match(/\n/g) || []).length;
         found.push(...checkDeclaration(property, chunk.slice(colon + 1), lineOf));
       }
     }
+    if (char === "}") headers.pop();
     start = i + 1; startLine = line;
   }
   return found;
@@ -139,7 +156,7 @@ export function scanAll(root = ROOT) {
   for (const path of walk(join(root, "src"))) {
     const rel = posix(relative(root, path));
     let list = null;
-    if (/\.css$/.test(path) && rel.startsWith("src/styles/") && !rel.endsWith("/tokens.css")) list = scanCss(readFileSync(path, "utf8"), { skipCustomProperties: rel.endsWith("/bookvane.css") });
+    if (/\.css$/.test(path) && rel.startsWith("src/styles/") && !rel.endsWith("/tokens.css")) list = scanCss(readFileSync(path, "utf8"), { tokenBlocks: rel.endsWith("/bookvane.css") });
     else if (/\.(js|jsx)$/.test(path) && !/\.(spec|test)\./.test(path)) list = scanJs(readFileSync(path, "utf8"));
     if (list?.length) result.set(rel, list);
   }
@@ -149,9 +166,14 @@ export function scanAll(root = ROOT) {
 // ---- Debt ----
 const readJson = text => { const data = JSON.parse(text); if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("design-debt.json must be an object of file: count"); return data; };
 
+// The base branch's debt file. Only a file that truly does not exist on the base (the PR that adds it) may fall back to the branch's own;
+// any other failure (no such branch ref, an unreadable or invalid file) fails the check.
 function baseDebt(baseRef) {
   if (!baseRef) return null;
-  try { return readJson(execFileSync("git", ["show", `origin/${baseRef}:frontend/${DEBT_FILE}`], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })); } catch { return null; }
+  const git = args => execFileSync("git", args, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  try { git(["rev-parse", "--verify", "--quiet", `origin/${baseRef}^{commit}`]); } catch { throw new Error(`cannot read origin/${baseRef}: fetch the base branch first`); }
+  try { git(["cat-file", "-e", `origin/${baseRef}:frontend/${DEBT_FILE}`]); } catch { return null; }
+  return readJson(git(["show", `origin/${baseRef}:frontend/${DEBT_FILE}`]));
 }
 
 export function compare({ counts, head, base }) {
@@ -180,7 +202,8 @@ function main() {
   }
   const head = existsSync(debtPath) ? readJson(readFileSync(debtPath, "utf8")) : {};
   const baseRef = process.env.BASE_REF || (args.find(arg => arg.startsWith("--base="))?.slice(7)) || "";
-  const base = baseDebt(baseRef);
+  let base;
+  try { base = baseDebt(baseRef); } catch (error) { console.error(`lint:design: ${error.message}`); process.exit(1); }
   const problems = compare({ counts, head, base });
   const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
   console.log(`lint:design: ${Object.keys(counts).length} files with ${total} violations on the debt list${base ? ` (compared with ${baseRef})` : baseRef ? ` (no ${DEBT_FILE} on ${baseRef}; compared with this branch)` : ""}.`);

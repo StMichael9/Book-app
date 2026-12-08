@@ -6,7 +6,9 @@ const values = css => scanCss(css).map(item => item.value);
 
 test("tokens, 0, 1px and 2px, percentages and calc built from tokens are allowed", () => {
   expect(values(".a { padding: 0 var(--bv-space-4); margin: 0; gap: calc(var(--bv-space-2) + 1px); border: 1px solid var(--bv-line); outline-offset: 2px; border-radius: 50%; color: var(--bv-green); background: transparent; transition: opacity var(--bv-dur-quick) var(--bv-ease); letter-spacing: -0.01em; font: 400 var(--bv-fs-body)/1.5 var(--bv-body); }")).toEqual([]);
-  expect(values(":root { --bv-x: #fff; --bv-y: 13px; }")).toEqual([]);
+  // Custom properties may hold literals only in tokens.css and the token blocks of bookvane.css.
+  expect(scanCss(":root { --bv-x: #fff; --bv-y: 13px; } .bv-root[data-theme=\"dark\"] { --bv-paper: #16130f; }", { tokenBlocks: true })).toEqual([]);
+  expect(values(".a { --bv-jacket-bg: var(--bv-soft); --bv-book-tint: var(--tint); }")).toEqual([]);
 });
 
 test("raw colours, off-token sizes, durations and easings are violations, with the token to use", () => {
@@ -15,6 +17,12 @@ test("raw colours, off-token sizes, durations and easings are violations, with t
   expect(checkDeclaration("padding", "16px", 1)[0].fix).toContain("--bv-space-4");
   expect(checkDeclaration("transition", "opacity 150ms", 1)[0].fix).toContain("--bv-dur-quick");
   expect(checkDeclaration("padding", "10px", 1)[0].fix).toContain("off the 4px scale");
+});
+
+test("a custom property outside the token blocks cannot hide a raw value", () => {
+  expect(values(".a { --my-gap: 13px; --card-bg: #fff; --fade-time: 200ms; --pad: 1.5rem; --spin-ease: ease-in; --avatar-size: 68px; --mystery: 13px; }")).toEqual(["13px", "#fff", "200ms", "1.5rem", "ease-in", "13px"]);
+  expect(values(":root { --my-gap: 13px; }")).toEqual(["13px"]);
+  expect(scanCss(".a { --my-gap: 13px; }", { tokenBlocks: true }).map(item => item.value)).toEqual(["13px"]);
 });
 
 test("inline styles and Tailwind arbitrary values count; dynamic values and custom properties do not", () => {

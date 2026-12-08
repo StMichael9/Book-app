@@ -29,8 +29,6 @@ jobs:
     defaults:
       run:
         working-directory: frontend
-    outputs:
-      branch: ${{ github.event.pull_request.head.ref }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,12 +39,14 @@ jobs:
         env:
           CI: "true"
       - name: Commit the baselines to the PR branch
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tests/visual/__screenshots__
-          if git diff --cached --quiet; then echo "Baselines are already current."; else git commit -m "Update visual baselines (approved with the update-baselines label)"; git push origin "HEAD:${{ github.event.pull_request.head.ref }}"; fi
+          if git diff --cached --quiet; then echo "Baselines are already current."; else git commit -m "Update visual baselines (approved with the update-baselines label)"; git push origin "HEAD:$HEAD_REF"; fi
       - name: Compare against the new baselines
         run: npx playwright test -c playwright.visual.config.js --reporter=line
         env:
@@ -60,10 +60,15 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Remove the label
-        run: gh pr edit "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --remove-label update-baselines
+        # `gh pr edit` reads Projects, which GITHUB_TOKEN may not; the labels endpoint needs only pull-requests: write.
+        run: gh api -X DELETE "repos/$REPO/issues/$PR_NUMBER/labels/update-baselines" || true
         env:
           GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
       - name: Start CI on the new head
-        run: gh workflow run ci.yml --repo "${{ github.repository }}" --ref "${{ github.event.pull_request.head.ref }}"
+        run: gh workflow run ci.yml --repo "$REPO" --ref "$HEAD_REF"
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}

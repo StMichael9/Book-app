@@ -18,9 +18,10 @@
   "src/styles/ui-v2/reading-page.css": 89,
   "src/styles/ui-v2/reading-workspace.css": 82,
   "src/styles/ui-v2/refinement.css": 131,
-  "src/styles/ui-v2/scan-sheet.css": 58,
+  "src/styles/ui-v2/scan-sheet.css": 63,
   "src/styles/ui-v2/search-suggest.css": 7,
   "src/styles/ui-v2/switch.css": 32,
   "src/styles/ui-v2/thumbs.css": 13,
-  "src/styles/ui-v2/welcome.css": 17
+  "src/styles/ui-v2/welcome.css": 17,
+  "src/styles/variables.css": 18
 }

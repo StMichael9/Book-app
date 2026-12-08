@@ -237,3 +237,18 @@ test("gallery section screenshots", async ({ page }) => {
     for (const section of await page.locator("section.bvb-gallery-section").all()) await section.screenshot({ path: `${process.env.BLOCKS_SECTIONS}/${width}-${theme}-${await section.getAttribute("id")}.png` });
   }
 });
+
+test("page shapes screenshots", async ({ page }) => {
+  test.skip(!process.env.BLOCKS_SHOTS, "Set BLOCKS_SHOTS=<folder> to write the two review screenshots.");
+  mkdirSync(process.env.BLOCKS_SHOTS, { recursive: true });
+  for (const [theme, width, height] of [["dark", 390, 844], ["light", 1440, 1000]]) {
+    await page.emulateMedia({ colorScheme: theme });
+    await page.addInitScript(value => localStorage.setItem("bookvane-theme", value), theme);
+    await page.setViewportSize({ width, height });
+    await page.goto("/admin/blocks/shapes");
+    await expect(page.getByRole("heading", { name: "Page shapes", level: 1 })).toBeVisible(); await stillShots(page);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: `${process.env.BLOCKS_SHOTS}/shapes-${width}-${theme}.png`, fullPage: true });
+  }
+});
