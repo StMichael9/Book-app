@@ -45,6 +45,7 @@ GENRES: tuple[tuple[str, str, str], ...] = (
     ("art_music", "Art & music", "nonfiction"),
 )
 GENRE_KEYS = tuple(key for key, _, _ in GENRES)
+GENRE_LABELS = {key: label for key, label, _ in GENRES}
 assert len(GENRES) == 28 and len(set(GENRE_KEYS)) == 28
 
 # Exact aliases: Open Library subject strings (case, punctuation, hyphens and underscores are ignored when matching).
@@ -319,6 +320,23 @@ def genres_for_subjects(subjects, mapping: dict[str, str] | None = None) -> list
         score = {genre: value for genre, value in score.items() if genre in solid}
     order = {key: index for index, key in enumerate(GENRE_KEYS)}
     return [genre for genre, _ in sorted(score.items(), key=lambda item: (-item[1], order.get(item[0], 99)))][:MAX_GENRES_PER_BOOK]
+
+
+def genre_label(key: str | None) -> str | None:
+    """The reader-facing label of a genre key ("science_fiction" -> "Science fiction"), else None."""
+    return GENRE_LABELS.get(key) if key else None
+
+
+def tag_label(name: str | None) -> str:
+    """What a reader sees for a tag: the genre's label, otherwise the stored name made readable (underscores to spaces, first letter capital).
+    Display only: the stored name stays the key everything filters by."""
+    if not name:
+        return ""
+    label = genre_label(name)
+    if label:
+        return label
+    text = name.replace("_", " ").strip()
+    return text[:1].upper() + text[1:]
 
 
 def genre_for_label(label: str) -> str | None:

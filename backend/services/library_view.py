@@ -252,7 +252,7 @@ class LibraryView:
                 if not self.passes(row, f, skip=group):
                     continue
                 if group == "subject":
-                    options = {tag_id: tag_names.get(tag_id, str(tag_id)) for tag_id in row.subjects}
+                    options = {tag_id: tag_label(tag_names.get(tag_id, str(tag_id))) for tag_id in row.subjects}
                 elif group == "author":
                     options = row.author_labels
                 elif group == "year_finished":

@@ -89,6 +89,8 @@ def test_interest_coverage_and_preferences_do_not_infer_moods(client, reader, se
     baseline = choose(client)
     assert all(item["count"] > 0 and item["type"] in {"genre", "topic", "form", "audience"} for item in baseline["interests"])
     assert theme.id not in [item["id"] for item in baseline["interests"]]
+    assert {item["name"]: item["label"] for item in baseline["interests"]}["fantasy"] == "Fantasy"      # a readable label next to the stored name
+    assert not any("_" in item["label"] for item in baseline["interests"])
     selected = choose(client, interest_id=fantasy.id)
     for choice in selected["items"]:
         assert choice["reasons"][0] == {"code": "interest", "value": "fantasy"}

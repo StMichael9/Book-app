@@ -95,7 +95,7 @@ def test_every_year_figure_on_a_known_library(life):
         {"books": 1, "pages": 100}, {"books": 2, "pages": 800}, {"books": 1, "pages": 0}, {"books": 1, "pages": 200},
         {"books": 1, "pages": 300})
     assert months == expected
-    assert s["top_subjects"] == [{"name": "fantasy", "count": 3}, {"name": "horror", "count": 3}]
+    assert s["top_subjects"] == [{"name": "fantasy", "label": "Fantasy", "count": 3}, {"name": "horror", "label": "Horror", "count": 3}]
     assert s["length_mix"] == {"short": 2, "medium": 2, "long": 1, "unknown": 1}
     assert (s["authors_new"], s["authors_returning"]) == (3, 1)  # Ann Author finished in 2025 too; Bo, Cy, Di are new
     assert (s["all_time"]["books"], s["all_time"]["pages"]) == (8, 2150)

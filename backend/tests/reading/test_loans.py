@@ -11,7 +11,11 @@ from sqlalchemy import delete, event, select, text
 
 from test_lifecycle import entry, owner  # noqa: F401
 
-TODAY = datetime.now(timezone.utc).date()
+
+def today():
+    """Read when each test asks (not once at import), so a run that crosses midnight UTC still compares with the server's own date."""
+    return datetime.now(timezone.utc).date()
+
 
 
 def make(client, saved, **fields):
@@ -61,11 +65,11 @@ def sign_in_as(l, user):
 # --- the log -----------------------------------------------------------------------------------------------------------
 
 def test_lend_a_book_and_see_it_in_the_list(lending):
-    response = make(lending.client, lending.saved, due_on=str(TODAY + timedelta(days=14)))
+    response = make(lending.client, lending.saved, due_on=str(today() + timedelta(days=14)))
     assert response.status_code == 201, response.text
     loan = response.json()
     assert (loan["direction"], loan["person_name"], loan["started_on"], loan["overdue"], loan["said_back"], loan["has_link"]) == (
-        "lent", "Sam", str(TODAY), False, False, False)
+        "lent", "Sam", str(today()), False, False, False)
     assert loan["entry_id"] == lending.saved["id"] and loan["ended_on"] is None
     listed = lending.client.get("/me/loans").json()["items"]
     assert [item["id"] for item in listed] == [loan["id"]] and listed[0]["title"]
@@ -103,7 +107,7 @@ def test_one_open_loan_per_entry_and_direction_and_closed_loans_stay_as_history(
     assert again.status_code == 409 and again.json()["detail"]["code"] == "loan_already_open"
     assert make(lending.client, lending.saved, direction="borrowed", person_name="Ana").status_code == 201      # the other direction is separate
     closed = lending.client.patch(f"/me/loans/{first['id']}", json={"ended": True})
-    assert closed.status_code == 200 and closed.json()["ended_on"] == str(TODAY)
+    assert closed.status_code == 200 and closed.json()["ended_on"] == str(today())
     second = make(lending.client, lending.saved, person_name="Jo")
     assert second.status_code == 201
     history = lending.client.get("/me/loans?state=closed").json()["items"]
@@ -134,20 +138,20 @@ def test_the_same_request_is_idempotent_and_a_changed_request_conflicts(lending)
 
 
 def test_validation_of_names_and_dates(lending):
-    for bad in ({"person_name": ""}, {"person_name": "   "}, {"person_name": "x" * 81}, {"due_on": str(TODAY - timedelta(days=1))},
-                {"started_on": str(TODAY + timedelta(days=1))}, {"direction": "gave"}, {"extra": 1}):
+    for bad in ({"person_name": ""}, {"person_name": "   "}, {"person_name": "x" * 81}, {"due_on": str(today() - timedelta(days=1))},
+                {"started_on": str(today() + timedelta(days=1))}, {"direction": "gave"}, {"extra": 1}):
         assert make(lending.client, lending.saved, **bad).status_code == 422, bad
     assert make(lending.client, lending.saved, person_name="x" * 80).status_code == 201
-    assert make(lending.client, lending.saved, started_on=str(TODAY - timedelta(days=3)), due_on=str(TODAY - timedelta(days=3)),
+    assert make(lending.client, lending.saved, started_on=str(today() - timedelta(days=3)), due_on=str(today() - timedelta(days=3)),
                 direction="borrowed").status_code == 201
 
 
 def test_patch_rename_due_date_close_and_the_closed_loan_is_final(lending):
     loan = make(lending.client, lending.saved).json()
-    renamed = lending.client.patch(f"/me/loans/{loan['id']}", json={"person_name": "  Samuel ", "due_on": str(TODAY + timedelta(days=3))})
-    assert renamed.json()["person_name"] == "Samuel" and renamed.json()["due_on"] == str(TODAY + timedelta(days=3))
+    renamed = lending.client.patch(f"/me/loans/{loan['id']}", json={"person_name": "  Samuel ", "due_on": str(today() + timedelta(days=3))})
+    assert renamed.json()["person_name"] == "Samuel" and renamed.json()["due_on"] == str(today() + timedelta(days=3))
     assert lending.client.patch(f"/me/loans/{loan['id']}", json={"due_on": None}).json()["due_on"] is None
-    assert lending.client.patch(f"/me/loans/{loan['id']}", json={"due_on": str(TODAY - timedelta(days=9))}).status_code == 422
+    assert lending.client.patch(f"/me/loans/{loan['id']}", json={"due_on": str(today() - timedelta(days=9))}).status_code == 422
     assert lending.client.patch(f"/me/loans/{loan['id']}", json={"ended": False}).status_code == 422
     assert lending.client.patch(f"/me/loans/{loan['id']}", json={"person_name": None}).status_code == 422
     assert lending.client.patch(f"/me/loans/{loan['id']}", json={"ended": True}).status_code == 200
@@ -157,14 +161,14 @@ def test_patch_rename_due_date_close_and_the_closed_loan_is_final(lending):
 
 
 def test_overdue_is_calculated_from_the_due_date_and_only_while_open(lending):
-    past = str(TODAY - timedelta(days=2))
-    started = str(TODAY - timedelta(days=10))
+    past = str(today() - timedelta(days=2))
+    started = str(today() - timedelta(days=10))
     loan = make(lending.client, lending.saved, started_on=started, due_on=past).json()
     assert loan["overdue"] is True
-    lending.db.execute(text("UPDATE loans SET due_on = :d WHERE id = :i"), {"d": TODAY, "i": loan["id"]})
+    lending.db.execute(text("UPDATE loans SET due_on = :d WHERE id = :i"), {"d": today(), "i": loan["id"]})
     lending.db.commit()
     assert lending.client.get("/me/loans").json()["items"][0]["overdue"] is False         # due today is not yet overdue
-    lending.db.execute(text("UPDATE loans SET due_on = :d WHERE id = :i"), {"d": TODAY - timedelta(days=1), "i": loan["id"]})
+    lending.db.execute(text("UPDATE loans SET due_on = :d WHERE id = :i"), {"d": today() - timedelta(days=1), "i": loan["id"]})
     lending.db.commit()
     assert lending.client.get("/me/loans").json()["items"][0]["overdue"] is True
     lending.client.patch(f"/me/loans/{loan['id']}", json={"ended": True})
@@ -177,8 +181,8 @@ def test_the_list_puts_overdue_first_then_by_due_date(lending):
     for book in other_books:
         saved = lending.client.put(f"/me/library/books/{book.id}", json={"is_owned": True}).json()
         ids.append(saved)
-    far = make(lending.client, lending.saved, due_on=str(TODAY + timedelta(days=30))).json()
-    overdue = make(lending.client, ids[0], started_on=str(TODAY - timedelta(days=9)), due_on=str(TODAY - timedelta(days=1))).json()
+    far = make(lending.client, lending.saved, due_on=str(today() + timedelta(days=30))).json()
+    overdue = make(lending.client, ids[0], started_on=str(today() - timedelta(days=9)), due_on=str(today() - timedelta(days=1))).json()
     none = make(lending.client, ids[1]).json()
     order = [item["id"] for item in lending.client.get("/me/loans?state=open").json()["items"]]
     assert order == [overdue["id"], far["id"], none["id"]]
@@ -226,13 +230,13 @@ def test_the_public_page_shows_one_book_and_the_lenders_first_name_and_nothing_e
     lending.db.execute(text("UPDATE users SET display_name = 'Ada Lovelace', handle = :h, bio = 'my private bio' WHERE id = :i"),
                        {"h": handle, "i": lending.owner.id})
     lending.db.commit()
-    loan = make(lending.client, lending.saved, person_name="Sam Secretname", due_on=str(TODAY + timedelta(days=7))).json()
+    loan = make(lending.client, lending.saved, person_name="Sam Secretname", due_on=str(today() + timedelta(days=7))).json()
     token = token_of(lending, loan)
     response = lending.client.get(f"/loans/{token}")
     assert response.status_code == 200
     body = response.json()
     assert set(body) == {"state", "title", "authors", "cover_url", "lender_first_name", "started_on", "due_on", "said_back"}
-    assert body["lender_first_name"] == "Ada" and body["state"] == "open" and body["due_on"] == str(TODAY + timedelta(days=7))
+    assert body["lender_first_name"] == "Ada" and body["state"] == "open" and body["due_on"] == str(today() + timedelta(days=7))
     assert body["title"] and body["said_back"] is False
     raw = response.text
     for secret in ("Secretname", "Sam", "Lovelace", handle, "private bio", lending.owner.email, str(lending.owner.id), loan["id"], token):
@@ -296,7 +300,7 @@ def test_a_returned_loans_page_says_closed_then_goes_after_30_days(lending):
     lending.client.patch(f"/me/loans/{loan['id']}", json={"ended": True})
     assert lending.client.get(f"/loans/{token}").json()["state"] == "closed"
     lending.db.execute(text("UPDATE loans SET started_on = :s, ended_on = :e WHERE id = :i"),
-                       {"s": TODAY - timedelta(days=60), "e": TODAY - timedelta(days=31), "i": loan["id"]})
+                       {"s": today() - timedelta(days=60), "e": today() - timedelta(days=31), "i": loan["id"]})
     lending.db.commit()
     assert lending.client.get(f"/loans/{token}").status_code == 404
 
@@ -322,7 +326,7 @@ def test_a_private_entry_can_be_lent_and_its_page_uses_its_own_title(lending):
 # --- loans ride along with entries -------------------------------------------------------------------------------------------------
 
 def test_entries_carry_the_open_loan_in_the_entry_payloads(lending):
-    lent = make(lending.client, lending.saved, due_on=str(TODAY + timedelta(days=5))).json()
+    lent = make(lending.client, lending.saved, due_on=str(today() + timedelta(days=5))).json()
     make(lending.client, lending.saved, direction="borrowed", person_name="Ana")
     detail = lending.client.get(f"/me/library/{lending.saved['id']}").json()
     assert detail["loan"]["id"] == lent["id"] and detail["loan"]["direction"] == "lent"                 # lent comes first
@@ -478,7 +482,7 @@ def test_loans_can_be_filtered_to_one_entry_and_limited_most_recent_first(lendin
         loan = make(lending.client, lending.saved, person_name=f"P{n}").json()
         lending.client.patch(f"/me/loans/{loan['id']}", json={"ended": True})
         lending.db.execute(text("UPDATE loans SET started_on = :s, ended_on = :e WHERE id = :i"),
-                           {"s": TODAY - timedelta(days=30), "e": TODAY - timedelta(days=20 - n), "i": loan["id"]})
+                           {"s": today() - timedelta(days=30), "e": today() - timedelta(days=20 - n), "i": loan["id"]})
         ids.append(loan["id"])
     lending.db.commit()
     other = [b for b in lending.books.values() if b.id != lending.saved["book_id"]][0]
