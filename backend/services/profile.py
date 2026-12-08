@@ -16,6 +16,7 @@ from sqlalchemy.dialects.postgresql import aggregate_order_by
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from data.taxonomy import tag_label
 from models import (
     Author, Book, ReadingAttempt, ReadingList, ReadingListItem, Tag, TagType, User, UserBook,
     book_authors, book_tags,
@@ -199,7 +200,7 @@ def year_stats(db: Session, user_id, year: int) -> dict:
         .where(finished, Tag.type == TagType.genre).group_by(Tag.name).order_by(func.count().desc(), Tag.name).limit(3)).all()
     top = max(by_month)
     return {"year": year, "books_finished": sum(by_month), "pages_read": pages_read, "by_month": by_month,
-            "top_genres": [{"name": name, "count": count} for name, count in genres],
+            "top_genres": [{"name": name, "label": tag_label(name), "count": count} for name, count in genres],
             "biggest_month": by_month.index(top) + 1 if top else None}
 
 

@@ -13,6 +13,7 @@ from datetime import date, timezone
 from sqlalchemy import exists, func, select
 from sqlalchemy.orm import Session
 
+from data.taxonomy import tag_label
 from models import Author, Book, ReadingAttempt, ReadingProgressDay, Tag, TagType, UserBook, book_authors, book_tags
 from services.library_view import LENGTHS, length_of
 
@@ -142,7 +143,7 @@ def rereads_of(attempts: list[Attempt]) -> set[str]:
 
 def top_subjects(attempts: list[Attempt], tags: dict[int, list[str]]) -> list[dict]:
     subjects = Counter(name for a in attempts for name in set(tags.get(a.book_id, ())))
-    return [{"name": name, "count": count} for name, count in sorted(subjects.items(), key=lambda item: (-item[1], item[0]))[:5]]
+    return [{"name": name, "label": tag_label(name), "count": count} for name, count in sorted(subjects.items(), key=lambda item: (-item[1], item[0]))[:5]]
 
 
 def figures(attempts: list[Attempt], tags: dict[int, list[str]], year: int, gains: dict[date, int] | None = None) -> dict:
