@@ -23,7 +23,7 @@ function BookRow({ book, large = false, menu, children }) {
   const authors = named(book.authors);
   return <ListRow full lead={<Cover book={{ title: book.title, cover_image_url: book.cover_image_url, authors }} size="xs" />} title={<Link to={`/book/${book.book_id}`}>{book.title}</Link>}
     detail={<>{large && authors.length > 0 && <span className="bvb-line">{authorLabel({ authors })}</span>}{children}</>}
-    action={menu ? <Menu label={`Options for ${book.title}`} items={menu} /> : <span />} />;
+    action={menu ? <Menu clear label={`Options for ${book.title}`} items={menu} /> : <span />} />;
 }
 
 const newestFirst = (a, b) => (b.ends_on || b.starts_on || "").localeCompare(a.ends_on || a.starts_on || "") || b.id - a.id;
