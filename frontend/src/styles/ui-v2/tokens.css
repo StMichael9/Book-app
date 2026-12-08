@@ -15,7 +15,15 @@
 
   /* Hit size */
   --bv-hit: 44px;
+
+  /* Block sizes (from the approved walkthrough): covers, controls, rows, sheets, avatars */
+  --bv-cover-xs: var(--bv-hit); --bv-cover-s: 72px; --bv-cover-m: 112px; --bv-cover-l: 176px;
+  --bv-size-control: var(--bv-space-12); --bv-size-control-compact: var(--bv-space-10); --bv-row-min: 56px;
+  --bv-sheet-form: 480px; --bv-sheet-list: 640px; --bv-menu-w: 220px; --bv-mark: 36px; --bv-grabber-h: 5px;
+  --bv-avatar-s: var(--bv-space-6); --bv-avatar-m: var(--bv-space-8); --bv-avatar-l: var(--bv-space-10); --bv-avatar-xl: 72px;
+  --bv-switch-w: 52px; --bv-switch-h: var(--bv-space-8); --bv-knob: var(--bv-space-6);
+  --bv-ring: 2px;
 }
 @media (min-width: 900px) {
-  :root { --bv-gap-section: 64px; --bv-gap-item: 24px; --bv-page-x: 40px; }
+  :root { --bv-gap-section: 64px; --bv-gap-item: 24px; --bv-page-x: 40px; --bv-cover-l: 260px; }
 }

@@ -27,8 +27,8 @@ export function TextLink({ children, to, ...props }) {
   return <Link className="bv-text-link" to={to} {...props}>{children}</Link>;
 }
 
-export function EmptyState({ title, children, action, error = false, icon: Icon = Search }) {
-  return <section className="bv-empty" aria-label={title}>
+export function EmptyState({ title, children, action, error = false, icon: Icon = Search, className = "" }) {
+  return <section className={className ? `bv-empty ${className}` : "bv-empty"} aria-label={title}>
     <div className="bv-medallion"><Icon aria-hidden="true" /></div>
     <h2>{title}</h2>
     <div className="bv-muted" {...(error ? { role: "alert" } : {})}>{children}</div>

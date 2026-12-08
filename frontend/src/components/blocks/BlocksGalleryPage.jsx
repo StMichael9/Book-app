@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../../hooks/AuthContext.jsx";
 import { getAdminOverview } from "../../api/admin.js";
+import Gallery from "./Gallery.jsx";
+import "../../styles/ui-v2/blocks.css";
 
-// Admin-only gallery of the building blocks. The blocks themselves arrive with the approved mock; this is the gated, lazy, noindex shell.
+// Admin-only gallery of the building blocks: gated like /admin, lazy-loaded (readers never download it) and noindex.
 function useNoindex() {
   useEffect(() => {
     let node = document.head.querySelector('meta[name="robots"]');
@@ -27,5 +29,6 @@ export default function BlocksGalleryPage({ notFound }) {
   const denied = !auth.isLoading && (!auth.isAuthenticated || [401, 403, 404].includes(status));
   useEffect(() => { if (denied) document.title = "Page not found · Bookvane"; }, [denied]);
   if (denied) return notFound;
-  return <section className="bv-container" data-testid="blocks-gallery"><h1>Blocks</h1></section>;
+  if (status !== 200) return <section className="bv-container" aria-busy="true" />;
+  return <section className="bv-container bvb-root" data-testid="blocks-gallery"><h1>Blocks</h1><p className="bvb-gallery-note">Admin-only gallery of the twelve building blocks, in light and dark. Not shown to readers.</p><Gallery /></section>;
 }
