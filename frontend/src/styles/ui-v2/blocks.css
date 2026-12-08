@@ -16,7 +16,8 @@
 .bv-root .bvb-move { animation: bvb-enter var(--bv-dur-move) var(--bv-ease) both; }
 /* Reduced motion: opacity only, at quick; no movement or scale; nothing breathes. */
 @media (prefers-reduced-motion: reduce) {
-  .bv-root :is(.bvb-tap, .bvb-reveal, .bvb-move, .bvb-switch-knob, .bvb-switch, .bvb-sheet, .bvb-edge > span) { animation-duration: var(--bv-dur-quick) !important; animation-name: bvb-fade !important; transition-property: opacity, background-color, color, box-shadow !important; transition-duration: var(--bv-dur-quick) !important; }
+  .bv-root :is(.bvb-reveal, .bvb-move, .bvb-sheet) { animation-duration: var(--bv-dur-quick) !important; animation-name: bvb-fade !important; }
+  .bv-root :is(.bvb-reveal, .bvb-move, .bvb-sheet, .bvb-tap, .bvb-switch, .bvb-switch-knob, .bvb-edge > span) { transition-property: opacity, background-color, color, box-shadow !important; transition-duration: var(--bv-dur-quick) !important; }
   .bv-root .bvb-tap:active:not(:disabled, [aria-disabled="true"]) { transform: none; }
   .bv-root .bvb-bar { animation: none !important; }
 }
@@ -230,7 +231,6 @@
 .bv-root .bvb-switch[aria-checked="true"] .bvb-switch-knob { transform: translateX(calc(var(--bv-switch-w) - var(--bv-switch-h))); background: var(--bv-on-green); }
 .bv-root .bvb-switch:is(:disabled, [aria-disabled="true"]) { opacity: .6; cursor: default; }
 .bv-root .bvb-row-error { padding: 0 0 var(--bv-space-2); margin: 0; }
-@media (prefers-reduced-motion: reduce) { .bv-root .bvb-root .bvb-switch-knob { transition-property: opacity, background-color !important; } }
 
 /* ---- Gallery (admin-only) ---- */
 .bv-root .bvb-gallery { padding-bottom: var(--bv-gap-section); }
