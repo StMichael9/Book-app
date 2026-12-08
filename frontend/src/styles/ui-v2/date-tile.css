@@ -1,0 +1,4 @@
+/* The meeting date tile: the day number is the main figure (the section size), the weekday a small line above it. Tokens only. */
+.bv-root .bvb-datetile { display: grid; place-items: center; align-content: center; width: var(--bv-row-min); height: var(--bv-row-min); border-radius: var(--bv-r-surface); background: var(--bv-soft); color: var(--bv-ink); line-height: 1; }
+.bv-root .bvb-datetile small { font: 600 var(--bv-fs-small)/1 var(--bv-body); color: var(--bv-muted); }
+.bv-root .bvb-datetile b { font: 400 var(--bv-fs-title)/1 var(--bv-display); font-size: calc(var(--bv-fs-title) * 1.5); font-variant-numeric: lining-nums; }
