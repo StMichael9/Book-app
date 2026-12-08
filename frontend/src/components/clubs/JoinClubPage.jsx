@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { getInvitePreview, joinClub } from "../../api/clubs.js";
 import { ensureLibraryBook } from "../../api/reading.js";
 import { useAuth } from "../../hooks/AuthContext.jsx";
+import { Check } from "lucide-react";
 import { Button, ButtonLink, Cover, ListRow, ListRows, Loading } from "../blocks/index.js";
 import ClubHero from "./ClubHero.jsx";
 import "../../styles/ui-v2/club-bits.css";
@@ -62,7 +63,7 @@ export default function JoinClubPage() {
         : auth.isLoading ? <div aria-busy="true" />
           : auth.isAuthenticated ? <div className="bvb-stack bvb-stack--col">
             <Button kind="primary" full busy={pending} onClick={join}>{pending ? "Joining…" : "Join the club"}</Button>
-            {book && <ListRows><ListRow title={`Add ${book.title} to my shelf`} toggle={{ checked: addBook, onChange: setAddBook }} /></ListRows>}
+            {book && <label className="bvb-check"><input type="checkbox" checked={addBook} onChange={event => setAddBook(event.target.checked)} /><span className="bvb-check-box" aria-hidden="true"><Check /></span><span>Add {book.title} to my shelf</span></label>}
             {error && <p className="bvb-field-error" role="alert">{error}</p>}
           </div> : <div className="bvb-stack bvb-stack--col">
             <ButtonLink kind="primary" full to={`/register?ref=club&returnTo=${returnTo}`}>Sign up to join</ButtonLink>

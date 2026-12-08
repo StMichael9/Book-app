@@ -32,7 +32,7 @@ export function useUpdatePage({ book, onChanged }) {
     } catch { setError(SAVE_FAILED); }
     setOpening(false);
   }
-  const dialog = box && book ? <Sheet open onClose={() => setBox(null)} title={UPDATE_MY_PAGE}>
+  const dialog = box && book ? <Sheet bare open onClose={() => setBox(null)} title={UPDATE_MY_PAGE}>
     <ProgressBox entry={box.entry} attempt={box.attempt} title={book.title} onSaved={result => { library.readingChanged(result?.entry); onChanged(); }} />
   </Sheet> : null;
   return { open, opening, error, dialog };
