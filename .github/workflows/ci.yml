@@ -7,6 +7,8 @@ on:
     branches: [v3, main]
   push:
     branches: [v3]
+  # The baseline workflow starts this by hand (a push made with GITHUB_TOKEN starts no checks on the new head).
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
@@ -88,6 +90,45 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run lint
+      # Colours, spacing, radius, type, durations and easings may only come from the design tokens. Files on the debt list
+      # (frontend/design-debt.json) may only shrink: on a PR the count is compared with the file on the base branch.
+      - name: Fetch the base branch
+        if: github.event_name == 'pull_request'
+        run: git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+        working-directory: .
+      - name: Design values
+        run: npm run lint:design
+        env:
+          BASE_REF: ${{ github.event_name == 'pull_request' && github.base_ref || '' }}
+
+  # Screenshot tests of the building blocks and the five page shapes. Baselines are made only on this Linux image, never on a laptop:
+  # Michael adds the `update-baselines` label to a PR, which runs .github/workflows/update-visual-baselines.yml. The image tag must stay
+  # equal to the @playwright/test version in frontend/package.json.
+  frontend-visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - name: Visual tests
+        run: npx playwright test -c playwright.visual.config.js --reporter=line,html
+        env:
+          CI: "true"
+          PLAYWRIGHT_HTML_OPEN: never
+      - name: Upload the diffs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diffs
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+          retention-days: 7
 
   frontend:
     runs-on: ubuntu-latest

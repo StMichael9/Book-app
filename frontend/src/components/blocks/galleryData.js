@@ -12,3 +12,13 @@ export const BOOKS = {
 export const PEOPLE = [{ name: "Sam", colour: "ink" }, { name: "Kamara", colour: "rust" }, { name: "Amara", colour: "sage" }, { name: "Jo", colour: "plum" }, { name: "Dee", colour: "mustard" }];
 export const CLUB = "Thursday Book Club";
 export const SPACING = [4, 8, 12, 16, 20, 24, 32, 40, 48, 64];
+
+// Sample data for the page shapes.
+export const SHAPE_BOOKS = [
+  { id: 11, title: "Out of the Dark", authors: [{ id: 1, name: "Gregg Hurwitz" }], cover_image_url: null },
+  { id: 12, title: "Into the Fire", authors: [{ id: 1, name: "Gregg Hurwitz" }], cover_image_url: null },
+  { id: 13, title: "Things Fall Apart", authors: [{ id: 6, name: "Chinua Achebe" }], cover_image_url: null },
+  { id: 14, title: "Circe", authors: [{ id: 7, name: "Madeline Miller" }], cover_image_url: null },
+  { id: 15, title: "Red Queen", authors: [{ id: 8, name: "Victoria Aveyard" }], cover_image_url: null },
+  { id: 16, title: "The Psychology of Money", authors: [{ id: 9, name: "Morgan Housel" }], cover_image_url: null },
+];

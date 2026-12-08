@@ -1,0 +1,23 @@
+/* The five page shapes, as the admin gallery shows them (/admin/blocks/shapes). Tokens only. */
+.bv-root .bvb-shape { display: grid; gap: var(--bv-gap-section); width: min(100%, 42rem); }
+.bv-root .bvb-shape--sheets { gap: var(--bv-gap-item); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); width: 100%; align-items: start; }
+.bv-root .bvb-shape-head { display: grid; gap: var(--bv-space-3); justify-items: start; }
+.bv-root .bvb-shape-title { font: 400 var(--bv-fs-page)/1.08 var(--bv-display); letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+.bv-root .bvb-shape-h3 { font: 400 var(--bv-fs-section)/1.1 var(--bv-display); letter-spacing: -0.01em; margin: 0; }
+.bv-root .bvb-shape-sub { margin: 0; color: var(--bv-muted); font-size: var(--bv-fs-body); line-height: 1.5; }
+.bv-root .bvb-shape-help, .bv-root .bvb-shape-body { margin: 0 0 var(--bv-gap-head); line-height: 1.5; }
+.bv-root .bvb-shape-author { margin: 0; font-size: var(--bv-fs-body); }
+.bv-root .bvb-shape-facts { margin: 0 0 var(--bv-space-3); font-size: var(--bv-fs-helper); color: var(--bv-muted); }
+.bv-root .bvb-shape-bookhead { display: grid; gap: var(--bv-space-5); justify-items: start; }
+.bv-root .bvb-shape-bookinfo { display: grid; gap: var(--bv-space-1); justify-items: start; }
+.bv-root .bvb-shape-sechead { display: flex; align-items: center; justify-content: space-between; gap: var(--bv-space-4); margin-bottom: var(--bv-gap-head); }
+.bv-root .bvb-shape-sechead .bvb-shape-sub { margin-top: var(--bv-space-1); }
+.bv-root .bvb-strip { display: grid; grid-auto-flow: column; grid-auto-columns: var(--bv-cover-m); gap: var(--bv-gap-item); overflow-x: auto; align-items: start; scrollbar-width: none; }
+.bv-root .bvb-strip--wide { grid-auto-columns: min(100%, 22rem); }
+.bv-root .bvb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--bv-cover-m), 1fr)); gap: var(--bv-gap-item); align-items: start; }
+.bv-root .bvb-shape-toolrow { display: flex; align-items: center; justify-content: space-between; gap: var(--bv-space-3); margin-bottom: var(--bv-gap-head); }
+.bv-root .bvb-shape-gap { margin-top: var(--bv-space-4); margin-bottom: var(--bv-gap-head); }
+.bv-root .bvb-shape-out { display: flex; align-items: center; justify-content: space-between; gap: var(--bv-space-4); color: var(--bv-muted); }
+@media (min-width: 900px) {
+  .bv-root .bvb-shape-bookhead { grid-template-columns: var(--bv-cover-l) minmax(0, 1fr); gap: var(--bv-space-8); align-items: end; }
+}

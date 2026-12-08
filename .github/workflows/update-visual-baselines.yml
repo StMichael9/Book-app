@@ -1,0 +1,69 @@
+name: Update visual baselines
+
+# Michael adds the `update-baselines` label to a PR to approve a visual change. This workflow then rewrites the screenshot baselines on the
+# pinned Linux Playwright image (never on a laptop), commits them to the PR branch, runs the comparison itself, removes the label (so each
+# re-add is a fresh approval) and starts CI by hand (a push made with GITHUB_TOKEN starts no checks on the new head).
+# Agents never add the label: it is the approval.
+on:
+  pull_request:
+    types: [labeled]
+
+# contents: write pushes the PNGs. actions: write lets the last step start ci.yml. pull-requests: write is only for removing the label.
+permissions:
+  contents: write
+  actions: write
+  pull-requests: write
+
+concurrency:
+  group: update-baselines-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  baselines:
+    # Only the named label, and only a branch of this repository (a fork's code must never run with write access).
+    if: github.event.label.name == 'update-baselines' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+    defaults:
+      run:
+        working-directory: frontend
+    outputs:
+      branch: ${{ github.event.pull_request.head.ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+      - run: npm ci
+      - name: Rewrite the baselines (visual specs only)
+        run: npx playwright test -c playwright.visual.config.js --update-snapshots --reporter=line
+        env:
+          CI: "true"
+      - name: Commit the baselines to the PR branch
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/visual/__screenshots__
+          if git diff --cached --quiet; then echo "Baselines are already current."; else git commit -m "Update visual baselines (approved with the update-baselines label)"; git push origin "HEAD:${{ github.event.pull_request.head.ref }}"; fi
+      - name: Compare against the new baselines
+        run: npx playwright test -c playwright.visual.config.js --reporter=line
+        env:
+          CI: "true"
+
+  finish:
+    needs: baselines
+    # Runs whether the baselines passed or not, so the label never stays on.
+    if: always() && needs.baselines.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Remove the label
+        run: gh pr edit "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --remove-label update-baselines
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Start CI on the new head
+        run: gh workflow run ci.yml --repo "${{ github.repository }}" --ref "${{ github.event.pull_request.head.ref }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
