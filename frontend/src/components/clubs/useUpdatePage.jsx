@@ -3,7 +3,7 @@ import { ensureLibraryBook, getReadingWorkspace, lookupLibraryBooks } from "../.
 import { useUserBooks } from "../../hooks/UserBooksContext.jsx";
 import ProgressBox from "../reading/ProgressBox.jsx";
 import { startReading } from "../reading/home/homeLogic.js";
-import { NativeDialog } from "../ui-v2/primitives.jsx";
+import { Sheet } from "../blocks/index.js";
 import { UPDATE_MY_PAGE } from "./clubCopy.js";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
@@ -32,8 +32,8 @@ export function useUpdatePage({ book, onChanged }) {
     } catch { setError(SAVE_FAILED); }
     setOpening(false);
   }
-  const dialog = box && book ? <NativeDialog open onClose={() => setBox(null)} title={UPDATE_MY_PAGE} className="bv-club-sheet">
+  const dialog = box && book ? <Sheet open onClose={() => setBox(null)} title={UPDATE_MY_PAGE}>
     <ProgressBox entry={box.entry} attempt={box.attempt} title={book.title} onSaved={result => { library.readingChanged(result?.entry); onChanged(); }} />
-  </NativeDialog> : null;
+  </Sheet> : null;
   return { open, opening, error, dialog };
 }

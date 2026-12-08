@@ -22,7 +22,7 @@ import { useWide } from "./useWide.js";
 import { clubPeople } from "./clubPeople.js";
 import { clubColor, meetingDay, members as memberCount, named, nextCheckpoint, pageOf } from "./clubFormat.js";
 import { NEXT_MEETING, ADD_PAST_BOOKS, CANCEL, CLUB_TABS, CLUB_TABS_LABEL, DELETE_CLUB, DELETE_CLUB_TEXT, EDIT_CLUB, EDIT_MEETING, INVITE_PEOPLE, PLAN_THE_MEETING, JUST_YOU, LEAVE_CLUB, LEAVE_TEXT, POSTS_OPEN_WHEN_BOOK, READING_PLAN, newPosts, deleteClubTitle, leaveTitle, reportedPosts } from "./clubCopy.js";
-import "../../styles/ui-v2/clubs.css";
+import "../../styles/ui-v2/club-bits.css";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
 

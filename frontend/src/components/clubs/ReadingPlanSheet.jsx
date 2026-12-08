@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { addCheckpoint, deleteCheckpoint, updateClubBook } from "../../api/clubs.js";
-import { Button, NativeDialog } from "../ui-v2/primitives.jsx";
+import { ChipChoiceGroup, ListRow, ListRows, Sheet, TextField } from "../blocks/index.js";
 import { localToday } from "../reading/localToday.js";
 import { addDays, positionLabel, shortDate, splitPlan } from "./clubFormat.js";
 import { CANCEL, FINISH_BY, PLAN_HELP, READING_PLAN, SAVE_PLAN, SKIP, SPLIT_INTO, parts as partsLabel, part, endBy, toPage } from "./clubCopy.js";
@@ -30,13 +30,12 @@ export default function ReadingPlanSheet({ clubId, book, fresh = false, onClose,
     }
   }
   const leave = () => { onChanged(); onClose(); };
-  return <NativeDialog open onClose={() => { if (!pending) leave(); }} title={READING_PLAN} className="bv-club-sheet">
-    <div className="bv-field"><label htmlFor="bv-plan-finish">{FINISH_BY}</label><input id="bv-plan-finish" type="date" min={today} value={finish} onChange={event => setFinish(event.target.value)} /></div>
-    <div className="bv-field"><label htmlFor="bv-plan-parts">{SPLIT_INTO}</label>
-      <select id="bv-plan-parts" value={count} onChange={event => setCount(Number(event.target.value))}>{Array.from({ length: 8 }, (_, index) => index + 1).map(number => <option key={number} value={number}>{partsLabel(number)}</option>)}</select>
-      <small className="bv-club-help">{PLAN_HELP}</small></div>
-    <ol className="bv-club-plan-preview" aria-label={READING_PLAN}>{rows.map(row => <li key={row.number}><span>{part(row.number)}</span><span>{row.last ? endBy(shortDate(row.due_on)) : toPage(positionLabel(row.unit, row.value), shortDate(row.due_on))}</span></li>)}</ol>
-    {error && <p className="bv-field-error" role="alert">{error}</p>}
-    <div className="bv-form-actions"><Button disabled={pending || !finish} onClick={save}>{SAVE_PLAN}</Button><Button variant="quiet" disabled={pending} onClick={leave}>{fresh ? SKIP : CANCEL}</Button></div>
-  </NativeDialog>;
+  return <Sheet open onClose={() => { if (!pending) leave(); }} title={READING_PLAN} cancelLabel={fresh ? SKIP : CANCEL} primary={{ label: SAVE_PLAN, busy: pending, props: { disabled: !finish, onClick: save } }}>
+    <div className="bvb-sheet-form">
+      <TextField label={FINISH_BY} id="bv-plan-finish" type="date" min={today} value={finish} onChange={event => setFinish(event.target.value)} />
+      <div><p className="bvb-field-label">{SPLIT_INTO}</p><ChipChoiceGroup label={SPLIT_INTO} name="plan-parts" value={String(count)} onChange={value => setCount(Number(value))} options={Array.from({ length: 8 }, (_, index) => ({ value: String(index + 1), label: partsLabel(index + 1) }))} /><p className="bvb-shape-sub">{PLAN_HELP}</p></div>
+      <ListRows aria-label={READING_PLAN}>{rows.map(row => <ListRow key={row.number} title={part(row.number)} value={row.last ? endBy(shortDate(row.due_on)) : toPage(positionLabel(row.unit, row.value), shortDate(row.due_on))} />)}</ListRows>
+      {error && <p className="bvb-field-error" role="alert">{error}</p>}
+    </div>
+  </Sheet>;
 }
