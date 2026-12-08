@@ -422,6 +422,7 @@ class ClubPost(Base):
                         "AND (anchor_unit = 'pages' OR anchor_value <= 100))", name="ck_club_post_anchor"),
         Index("ix_club_posts_book_id", "club_book_id", "id"),
         Index("uq_club_posts_one_pin", "club_book_id", unique=True, postgresql_where=text("pinned_at IS NOT NULL")),
+        Index("ix_club_posts_parent", "parent_id", "id"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
@@ -436,6 +437,7 @@ class ClubPost(Base):
     hidden_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))      # set when 3 members reported it, until a moderator reviews
     pinned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))      # one pinned post per club book
     pinned_by: Mapped[uuid.UUID | None] = mapped_column(UUID, ForeignKey("users.id", ondelete="SET NULL"))
+    parent_id: Mapped[int | None] = mapped_column(Integer, ForeignKey("club_posts.id", ondelete="CASCADE"))      # set on a reply (one level only)
 
 
 class ClubReport(Base):
