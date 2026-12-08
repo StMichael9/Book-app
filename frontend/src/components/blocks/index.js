@@ -1,3 +1,4 @@
+import "../../styles/ui-v2/blocks.css";
 export { Cover } from "./Cover.jsx";
 export { BookCard, BookEdge } from "./BookCard.jsx";
 export { ListRow, ListRows, RowIcon } from "./ListRow.jsx";
