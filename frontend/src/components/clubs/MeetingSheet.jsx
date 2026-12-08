@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createMeeting, updateMeeting } from "../../api/clubs.js";
 import { Sheet, TextField } from "../blocks/index.js";
 import { isoOf } from "./clubFormat.js";
-import { DATE, PLAN_THE_MEETING, QUESTIONS_OPTIONAL, SAVE_MEETING, TIME, WHERE } from "./clubCopy.js";
+import { DATE, EDIT_MEETING, PLAN_THE_MEETING, QUESTIONS_OPTIONAL, SAVE_MEETING, TIME, WHERE } from "./clubCopy.js";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
 const clock = date => `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
@@ -24,7 +24,7 @@ export default function MeetingSheet({ clubId, meeting, onClose, onSaved }) {
     try { const saved = meeting ? await updateMeeting(clubId, meeting.id, data) : await createMeeting(clubId, data); onSaved(saved); }
     catch { setError(SAVE_FAILED); setPending(false); }
   }
-  return <Sheet open onClose={() => { if (!pending) onClose(); }} title={PLAN_THE_MEETING} primary={{ label: SAVE_MEETING, busy: pending, props: { type: "submit", form: "bv-club-meeting-form", disabled: !date || !time } }}>
+  return <Sheet open onClose={() => { if (!pending) onClose(); }} title={meeting ? EDIT_MEETING : PLAN_THE_MEETING} primary={{ label: SAVE_MEETING, busy: pending, props: { type: "submit", form: "bv-club-meeting-form", disabled: !date || !time } }}>
     <form id="bv-club-meeting-form" onSubmit={submit} noValidate aria-busy={pending} className="bvb-sheet-form">
       <TextField label={DATE} id="bv-club-meeting-date" type="date" value={date} onChange={event => { setDate(event.target.value); setError(""); }} />
       <TextField label={TIME} id="bv-club-meeting-time" type="time" value={time} onChange={event => { setTime(event.target.value); setError(""); }} />

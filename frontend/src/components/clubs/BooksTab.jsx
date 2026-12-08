@@ -27,9 +27,9 @@ function BookRow({ book, large = false, menu, children }) {
 }
 
 const newestFirst = (a, b) => (b.ends_on || b.starts_on || "").localeCompare(a.ends_on || a.starts_on || "") || b.id - a.id;
-const Head = ({ id, children }) => <h2 id={id} className="bvb-shape-h3 bvb-shape-sechead">{children}</h2>;
+const Head = ({ id, action, children }) => <div className="bvb-shape-sechead"><h2 id={id} className="bvb-shape-h3">{children}</h2>{action || null}</div>;
 
-// The Books tab: Add a book (owners and admins), Now reading with its plan, Up next, the vote (on phones), and Read together (the club's history, newest first).
+// The Books tab: Now reading with its plan, the vote (on phones), Up next (with Add a book for owners and admins in its heading line), and Read together (the club's history, newest first).
 export default function BooksTab({ clubId, books, current, next, mod, onAddBook, onEditPlan, onChanged, choose = null }) {
   const upcoming = books.filter(book => book.status === "upcoming"), past = books.filter(book => book.status === "past").sort(newestFirst);
   const [ask, setAsk] = useState(null), [pending, setPending] = useState(false), [error, setError] = useState("");
@@ -45,15 +45,14 @@ export default function BooksTab({ clubId, books, current, next, mod, onAddBook,
   const remove = () => run(() => deleteClubBook(clubId, ask.book.id));
   const startMenu = book => (current ? { id: "start", label: START_READING_NOW, onSelect: () => setAsk({ kind: "start", book }) } : { id: "start", label: START_READING_NOW, onSelect: () => startNow(book) });
   return <section aria-label="Books" className="bvb-shape">
-    {mod && <div><Button kind="primary" onClick={onAddBook}>{ADD_A_BOOK}</Button></div>}
     {!ask && error && <p className="bvb-field-error" role="alert">{error}</p>}
     {current && <section aria-labelledby="bv-club-now-h"><Head id="bv-club-now-h">{NOW_READING}</Head>
       <ListRows><BookRow book={current} large menu={mod ? [{ id: "plan", label: EDIT_READING_PLAN, onSelect: onEditPlan }, { id: "finish", label: FINISH_THIS_BOOK, onSelect: () => setAsk({ kind: "finish", book: current }) }, { id: "remove", label: REMOVE_BOOK, danger: true, onSelect: () => setAsk({ kind: "remove", book: current, label: REMOVE_BOOK }) }] : undefined}>
         <PlanLine book={current} next={next} /></BookRow></ListRows></section>}
-    {upcoming.length > 0 && <section aria-labelledby="bv-club-up-h"><Head id="bv-club-up-h">{UP_NEXT}</Head>
-      <ListRows>{upcoming.map(book => <BookRow key={book.id} book={book} menu={mod ? [startMenu(book), { id: "remove", label: REMOVE_BOOK, danger: true, onSelect: () => setAsk({ kind: "remove", book, label: REMOVE_BOOK }) }] : undefined}>
-        <span className="bvb-line">{book.starts_on ? fromDate(shortDate(book.starts_on)) : NO_DATE_YET}</span>{!mod && <GetACopy book={{ title: book.title, authors: named(book.authors) }} disclosure={false} />}</BookRow>)}</ListRows></section>}
     {choose}
+    {(upcoming.length > 0 || mod) && <section aria-labelledby="bv-club-up-h"><Head id="bv-club-up-h" action={mod && <Button kind="text" size="compact" onClick={onAddBook}>{ADD_A_BOOK}</Button>}>{UP_NEXT}</Head>
+      {upcoming.length > 0 && <ListRows>{upcoming.map(book => <BookRow key={book.id} book={book} menu={mod ? [startMenu(book), { id: "remove", label: REMOVE_BOOK, danger: true, onSelect: () => setAsk({ kind: "remove", book, label: REMOVE_BOOK }) }] : undefined}>
+        <span className="bvb-line">{book.starts_on ? fromDate(shortDate(book.starts_on)) : NO_DATE_YET}</span>{!mod && <GetACopy book={{ title: book.title, authors: named(book.authors) }} disclosure={false} />}</BookRow>)}</ListRows>}</section>}
     {past.length > 0 && <section aria-labelledby="bv-club-past-h"><Head id="bv-club-past-h">{READ_TOGETHER}</Head>
       <ListRows>{past.map(book => <BookRow key={book.id} book={book} menu={mod ? [{ id: "remove", label: REMOVE_FROM_HISTORY, danger: true, onSelect: () => setAsk({ kind: "remove", book, label: REMOVE_FROM_HISTORY }) }] : undefined}>
         <span className="bvb-line">{monthShort(book.ends_on || book.starts_on)}</span></BookRow>)}</ListRows></section>}

@@ -4,10 +4,10 @@ import { useNavigate } from "react-router-dom";
 import { listClubs } from "../../api/clubs.js";
 import { useAuth } from "../../hooks/AuthContext.jsx";
 import { useRequest } from "../ui-v2/data.js";
-import { Button, Cover, Empty, ListRow, ListRows, Loading, Menu } from "../blocks/index.js";
+import { Button, Cover, Empty, ListRow, ListRows, Loading } from "../blocks/index.js";
 import { ClubFormSheet } from "./ClubSheets.jsx";
 import JoinSheet from "./JoinSheet.jsx";
-import { HAS_NEW_LABEL, JOIN_A_CLUB, cardPlace, newPosts, readTo } from "./clubCopy.js";
+import { HAS_NEW_LABEL, JOIN_A_CLUB, START_A_CLUB, cardPlace, newPosts, readTo } from "./clubCopy.js";
 import { dayDate, members as memberCount, meetingShort, pageOf, positionLabel } from "./clubFormat.js";
 import "../../styles/ui-v2/shapes.css";
 import "../../styles/ui-v2/club-bits.css";
@@ -31,14 +31,13 @@ export default function ClubsListPage() {
   const [starting, setStarting] = useState(false), [joining, setJoining] = useState(false);
   const request = useRequest(() => listClubs(), `clubs:${auth.sessionGeneration}`);
   const clubs = request.data?.items || [];
-  const start = <Button kind="primary" onClick={() => setStarting(true)}>Start a club</Button>;
   return <section className="bv-container bvb-root"><div className="bvb-shape">
     <div className="bvb-shape-sechead"><h1 className="bvb-shape-title">Your clubs</h1>
-      <div className="bvb-stack">{clubs.length > 0 && start}<Menu label="Options for Your clubs" items={[{ id: "join", label: JOIN_A_CLUB, onSelect: () => setJoining(true) }]} /></div></div>
+      <div className="bvb-stack"><Button kind="primary" onClick={() => setStarting(true)}>{START_A_CLUB}</Button><Button kind="text" onClick={() => setJoining(true)}>{JOIN_A_CLUB}</Button></div></div>
     {request.loading ? <Loading lines={3} label="Opening your clubs…" />
       : request.error ? <Empty error icon={Users} title="Your clubs couldn’t load." onRetry={request.retry}>Nothing has changed.</Empty>
         : clubs.length ? <ListRows>{clubs.map(club => <ClubRow key={club.id} club={club} />)}</ListRows>
-          : <Empty icon={Users} title="Read together with friends." action={<Button kind="secondary" size="compact" onClick={() => setStarting(true)}>Start a club</Button>}>Clubs are private and invite-only.</Empty>}
+          : <Empty icon={Users} title="Read together with friends.">Clubs are private and invite-only.</Empty>}
   </div>
     {joining && <JoinSheet onClose={() => setJoining(false)} />}
     {starting && <ClubFormSheet open onClose={() => setStarting(false)} onSaved={saved => { setStarting(false); request.retry(); navigate(`/clubs/${saved.id}`, { state: { highlightInvite: true } }); }} />}

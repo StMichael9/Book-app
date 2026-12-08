@@ -4,7 +4,7 @@ import { getInviteByCode } from "../../api/clubs.js";
 import { Button, Sheet, TextField } from "../blocks/index.js";
 import { useCamera } from "../reading/scan/useCamera.js";
 import { cleanCode, inviteTokenOf } from "./clubFormat.js";
-import { INVITE_CODE, JOIN, JOIN_A_CLUB, JOIN_HELP, SCAN_A_QR_CODE, WRONG_CODE } from "./clubCopy.js";
+import { CAMERA_BLOCKED, CAMERA_OFF, INVITE_CODE, JOIN, JOIN_A_CLUB, JOIN_HELP, SCAN_A_QR_CODE, WRONG_CODE } from "./clubCopy.js";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
 
@@ -33,6 +33,7 @@ export default function JoinSheet({ onClose }) {
       {error && <p className="bvb-field-error" role="alert">{error}</p>}
     </form>
     {scanning && camera !== "refused" && camera !== "none" && <div className={`bv-scan-camera bvb-qr-camera is-${camera}`}><video ref={video} muted playsInline aria-hidden="true" /></div>}
+    {scanning && (camera === "refused" || camera === "none") && <p className="bvb-shape-sub" role="status">{camera === "refused" ? CAMERA_BLOCKED : CAMERA_OFF}</p>}
     <div className="bvb-sheet-form"><div><Button kind="secondary" disabled={scanning} onClick={() => { setError(""); setScanning(true); }}>{SCAN_A_QR_CODE}</Button></div><p className="bvb-shape-sub">{JOIN_HELP}</p></div>
   </Sheet>;
 }

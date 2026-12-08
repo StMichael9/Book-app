@@ -1,14 +1,15 @@
 import { useState } from "react";
-import { createPost, editPost, reportPost } from "../../api/clubs.js";
-import { ListRow, ListRows, Sheet, TextField } from "../blocks/index.js";
+import { createPost, createReply, editPost, reportPost } from "../../api/clubs.js";
+import { ChipChoiceGroup, Sheet, TextField } from "../blocks/index.js";
 import { codeOf, positionLabel } from "./clubFormat.js";
-import { CANCEL, EDIT_POST, NO_SPOILERS, POST, POST_PLACEHOLDER, REACHED_A_PAGE, REPORT, REPORT_PRIVACY, REPORT_THIS_POST, SAVE, SPOILERS_HELP, SPOILERS_UP_TO_PAGE, WHY_OPTIONAL, WRITE_A_POST, YOUR_POST, reachedAPageAt, spoilersFixed } from "./clubCopy.js";
+import { CANCEL, EDIT_POST, NO_SPOILERS, REPLY, replyTo as replyToLabel, POST, POST_PLACEHOLDER, REACHED_A_PAGE, REPORT, REPORT_PRIVACY, REPORT_THIS_POST, SAVE, SPOILERS_HELP, SPOILERS_UP_TO_PAGE, WHY_OPTIONAL, WRITE_A_POST, YOUR_POST, reachedAPageAt, spoilersFixed } from "./clubCopy.js";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
 
-// Write a post. "Spoilers up to page" starts at your own page: members who haven't read that far see the post locked. "No spoilers" shows it to everyone
-// (the page field greys out). The server reads page 0 as no anchor; leaving the page empty lets it use your own page.
-export function WritePostSheet({ clubId, book, myPage, onClose, onPosted }) {
+// Write a post, or (with `replyTo`) a reply. A post is "No spoilers" or "Spoilers up to page": the page field shows only for the second and starts at your own
+// page, and members who haven't read that far see the post locked. The server reads page 0 as no anchor; an empty page lets it use your own page. A reply has
+// no spoiler choice: it takes its post's part.
+export function WritePostSheet({ clubId, book, myPage, replyTo = null, onClose, onPosted }) {
   const [text, setText] = useState(""), [page, setPage] = useState(myPage != null ? String(myPage) : ""), [free, setFree] = useState(false), [pending, setPending] = useState(false), [error, setError] = useState("");
   async function submit(event) {
     event.preventDefault();
@@ -16,14 +17,15 @@ export function WritePostSheet({ clubId, book, myPage, onClose, onPosted }) {
     if (!body || pending) return;
     const anchor = free ? { anchor_unit: "pages", anchor_value: 0 } : Number.isInteger(value) && value > 0 ? { anchor_unit: "pages", anchor_value: value } : {};
     setPending(true); setError("");
-    try { await createPost(clubId, book.id, { body, ...anchor }); onPosted(); }
+    try { onPosted(replyTo ? await createReply(clubId, replyTo.id, body) : await createPost(clubId, book.id, { body, ...anchor })); }
     catch (failure) { setError(codeOf(failure) === "anchor_ahead_of_progress" ? (myPage != null ? reachedAPageAt(myPage) : REACHED_A_PAGE) : "Your post couldn’t be saved. Please try again."); setPending(false); }
   }
-  return <Sheet open onClose={() => { if (!pending) onClose(); }} title={WRITE_A_POST} primary={{ label: POST, busy: pending, props: { type: "submit", form: "bv-club-post-form", disabled: !text.trim() } }}>
+  return <Sheet open onClose={() => { if (!pending) onClose(); }} title={replyTo ? REPLY : WRITE_A_POST} primary={{ label: POST, busy: pending, props: { type: "submit", form: "bv-club-post-form", disabled: !text.trim() } }}>
     <form id="bv-club-post-form" onSubmit={submit} noValidate aria-busy={pending} className="bvb-sheet-form">
-      <TextField label={YOUR_POST} id="bv-club-post-text" multiline rows={4} maxLength={2000} placeholder={POST_PLACEHOLDER} value={text} onChange={event => { setText(event.target.value); setError(""); }} />
-      <TextField label={SPOILERS_UP_TO_PAGE} id="bv-club-post-page" helper={SPOILERS_HELP} inputMode="numeric" autoComplete="off" disabled={free} aria-invalid={error ? "true" : undefined} value={free ? "" : page} onChange={event => { setPage(event.target.value.replace(/\D/g, "").slice(0, 6)); setError(""); }} />
-      <ListRows><ListRow title={NO_SPOILERS} toggle={{ checked: free, onChange: setFree }} /></ListRows>
+      <TextField label={replyTo ? replyToLabel(replyTo.name) : YOUR_POST} id="bv-club-post-text" multiline rows={4} maxLength={2000} placeholder={replyTo ? undefined : POST_PLACEHOLDER} value={text} onChange={event => { setText(event.target.value); setError(""); }} />
+      {!replyTo && <ChipChoiceGroup label={WRITE_A_POST} name="post-spoilers" value={free ? "none" : "page"} onChange={value => { setFree(value === "none"); setError(""); }}
+        options={[{ value: "none", label: NO_SPOILERS }, { value: "page", label: SPOILERS_UP_TO_PAGE }]} />}
+      {!replyTo && !free && <TextField label={SPOILERS_UP_TO_PAGE} labelHidden id="bv-club-post-page" helper={SPOILERS_HELP} inputMode="numeric" autoComplete="off" aria-invalid={error ? "true" : undefined} value={page} onChange={event => { setPage(event.target.value.replace(/\D/g, "").slice(0, 6)); setError(""); }} />}
       {error && <p className="bvb-field-error" role="alert">{error}</p>}
     </form>
   </Sheet>;

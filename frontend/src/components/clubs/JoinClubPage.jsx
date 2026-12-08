@@ -62,8 +62,8 @@ export default function JoinClubPage() {
       {isFull ? <div><p><strong>This club is full right now.</strong></p>{owner && <p>Ask {owner} to make room.</p>}</div>
         : auth.isLoading ? <div aria-busy="true" />
           : auth.isAuthenticated ? <div className="bvb-stack bvb-stack--col">
-            <Button kind="primary" full busy={pending} onClick={join}>{pending ? "Joining…" : "Join the club"}</Button>
             {book && <label className="bvb-check"><input type="checkbox" checked={addBook} onChange={event => setAddBook(event.target.checked)} /><span className="bvb-check-box" aria-hidden="true"><Check /></span><span>Add {book.title} to my shelf</span></label>}
+            <Button kind="primary" full busy={pending} onClick={join}>{pending ? "Joining…" : "Join the club"}</Button>
             {error && <p className="bvb-field-error" role="alert">{error}</p>}
           </div> : <div className="bvb-stack bvb-stack--col">
             <ButtonLink kind="primary" full to={`/register?ref=club&returnTo=${returnTo}`}>Sign up to join</ButtonLink>

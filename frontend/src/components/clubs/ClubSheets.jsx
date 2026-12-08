@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { addClubBook, createClub, createInvite, getInviteByCode, listInvites, revokeInvite, suggestBook, updateClub } from "../../api/clubs.js";
 import { getBookSuggestions } from "../../api/suggest.js";
 import { getLibraryPage } from "../../api/reading.js";
-import { Button, ChipChoiceGroup, Cover, ListRow, ListRows, Sheet, TextField } from "../blocks/index.js";
+import { ChevronLeft } from "lucide-react";
+import { Avatar, Button, ChipChoiceGroup, Cover, Empty, ListRow, ListRows, Sheet, TextField } from "../blocks/index.js";
+import { colourFor } from "./clubPeople.js";
 import { localToday } from "../reading/localToday.js";
-import { ADD_A_BOOK, ADD_PAST_BOOKS, ADD_TO_CLUB, ADD, CHOOSE_WHO_RUNS, FROM_YOUR_SHELVES, LEAVE_AND_HAND_OVER, INVITE_CODE, OWNED, SUGGEST_A_BOOK, WANT_TO_READ, CLUB_SIZE, LINK_COPIED, READ_IT_NEXT, READ_IT_NOW, SAVE, SHARE_INVITE_LINK, SIZE_CHOICES, SIZE_HELP, START_HELP, STOP_THIS_LINK, inviteLine } from "./clubCopy.js";
+import { BACK, ADD_A_BOOK, ADD_PAST_BOOKS, ADD_TO_CLUB, ADD, CHOOSE_WHO_RUNS, FROM_YOUR_SHELVES, LEAVE_AND_HAND_OVER, ROLE_ADMIN, INVITE_CODE, OWNED, SUGGEST_A_BOOK, WANT_TO_READ, CLUB_SIZE, LINK_COPIED, READ_IT_NEXT, READ_IT_NOW, SAVE, SHARE_INVITE_LINK, SIZE_CHOICES, SIZE_HELP, START_HELP, STOP_THIS_LINK, inviteLine } from "./clubCopy.js";
 import "../../styles/ui-v2/club-bits.css";
 import { CLUB_COLORS, clubColor, codeOf, shortDate } from "./clubFormat.js";
 
@@ -44,7 +46,7 @@ export function ClubFormSheet({ open, onClose, club, onSaved }) {
       {!editing && <p className="bvb-shape-sub">{START_HELP}</p>}
       {editing && <>
         <TextField label="What’s it about? (optional)" id="bv-club-about" multiline rows={3} maxLength={500} value={about} onChange={event => setAbout(event.target.value)} />
-        <ChipChoiceGroup label="Colour" name="club-color" value={color} onChange={setColor} options={CLUB_COLORS.map(([value, text]) => ({ value, label: <><span className="bvb-dot" style={{ "--dot": value }} aria-hidden="true" />{text}</> }))} /></>}
+        <div className="bvb-swatches"><p className="bvb-field-label">Colour</p><ChipChoiceGroup label="Colour" name="club-color" value={color} onChange={setColor} options={CLUB_COLORS.map(([value, text]) => ({ value, label: <><span className="bvb-swatch" style={{ "--dot": value }} aria-hidden="true" /><span className="bv-sr-only">{text}</span></> }))} /></div></>}
       {error && <p className="bvb-field-error" role="alert">{error}</p>}
     </form>
   </Sheet>;
@@ -136,18 +138,19 @@ export function InviteSheet({ open, onClose, clubId, left }) {
 export function HandOverLeaveSheet({ title, members, pending, error, onClose, onConfirm }) {
   const [chosen, setChosen] = useState("");
   const others = [...members].filter(member => !member.me).sort((a, b) => (b.role === "admin") - (a.role === "admin"));
-  return <Sheet open onClose={() => { if (!pending) onClose(); }} title={title} primary={{ label: LEAVE_AND_HAND_OVER, busy: pending, props: { disabled: !chosen, onClick: () => onConfirm(others.find(member => String(member.user_id) === chosen)?.user_id) } }}>
+  return <Sheet open width="list" onClose={() => { if (!pending) onClose(); }} title={title} primary={{ label: LEAVE_AND_HAND_OVER, busy: pending, props: { disabled: !chosen, onClick: () => onConfirm(others.find(member => String(member.user_id) === chosen)?.user_id) } }}>
     <p className="bvb-sheet-text">{CHOOSE_WHO_RUNS}</p>
-    <ChipChoiceGroup label={CHOOSE_WHO_RUNS} name="club-successor" value={String(chosen)} onChange={setChosen} options={others.map(member => ({ value: String(member.user_id), label: member.name }))} />
+    <ListRows aria-label={CHOOSE_WHO_RUNS}>{others.map(member => <ListRow key={member.user_id} lead={<Avatar name={member.name} colour={colourFor(member.name)} size="m" />} title={member.name} detail={member.role === "admin" ? ROLE_ADMIN : undefined}
+      selected={chosen === String(member.user_id)} onClick={() => setChosen(String(member.user_id))} />)}</ListRows>
     {error && <p className="bvb-field-error" role="alert">{error}</p>}
   </Sheet>;
 }
 
-// Add a book, in two steps: find it, then one question: read it now (only when the club isn't reading anything) or read it next.
-// After "Read it now" the parent opens the reading plan, filled in for you.
+// Add a book: find it, then, only when the club isn't reading anything yet, one question: read it now or read it next (with a Back to the results). When the club
+// already has a book, the only place a new one can go is Up next, so there is no question. After "Read it now" the parent opens the reading plan, filled in for you.
 // `past`: a book the club has already read (a club moving to Bookvane). One tap adds it to Read together, with no date.
 export function AddBookSheet({ open, onClose, clubId, hasCurrent, onAdded, suggest = false, past = false }) {
-  const [query, setQuery] = useState(""), [results, setResults] = useState([]), [picked, setPicked] = useState(null), [when, setWhen] = useState(hasCurrent ? "next" : "now");
+  const [query, setQuery] = useState(""), [results, setResults] = useState([]), [settled, setSettled] = useState(""), [picked, setPicked] = useState(null), [when, setWhen] = useState("now");
   const [pending, setPending] = useState(false), [error, setError] = useState("");
   const latest = useRef(0);
   useEffect(() => {
@@ -155,18 +158,18 @@ export function AddBookSheet({ open, onClose, clubId, hasCurrent, onAdded, sugge
     const id = ++latest.current;
     if (text.length < 2) return undefined;
     const timer = setTimeout(() => {
-      getBookSuggestions(text).then(items => { if (id === latest.current) setResults(Array.isArray(items) ? items.filter(item => Number.isSafeInteger(item?.id) && item.title) : []); }, () => { if (id === latest.current) setResults([]); });
+      getBookSuggestions(text).then(items => { if (id === latest.current) { setResults(Array.isArray(items) ? items.filter(item => Number.isSafeInteger(item?.id) && item.title) : []); setSettled(text); } }, () => { if (id === latest.current) { setResults([]); setSettled(text); } });
     }, 200);
     return () => clearTimeout(timer);
   }, [query]);
-  async function add() {
+  const failure = failed => setError(codeOf(failed) === "too_many_books" ? "This club has as many books as it can hold." : SAVE_FAILED);
+  async function add(book, now) {
     if (pending) return;
-    const now = when === "now" && !hasCurrent;
     setPending(true); setError("");
     try {
-      const added = await addClubBook(clubId, { book_id: picked.id, status: now ? "current" : "upcoming", ...(now ? { starts_on: localToday() } : {}) });
+      const added = await addClubBook(clubId, { book_id: book.id, status: now ? "current" : "upcoming", ...(now ? { starts_on: localToday() } : {}) });
       onAdded({ id: added.id, now });
-    } catch (failure) { setError(codeOf(failure) === "too_many_books" ? "This club has as many books as it can hold." : SAVE_FAILED); setPending(false); }
+    } catch (failed) { failure(failed); setPending(false); }
   }
   // From your shelves: before anything is typed, up to five Want to read and up to five Owned books of the reader's own.
   const [shelves, setShelves] = useState([]);
@@ -181,29 +184,34 @@ export function AddBookSheet({ open, onClose, clubId, hasCurrent, onAdded, sugge
     return () => { gone = true; };
   }, []);
   async function pick(book) {
-    if (!suggest && !past) { setPicked(book); return; }
     if (pending) return;
     if (past) {
       setPending(true); setError("");
-      try { await addClubBook(clubId, { book_id: book.id, status: "past" }); onAdded({ past: true }); }
-      catch (failure) { setError(codeOf(failure) === "too_many_books" ? "This club has as many books as it can hold." : SAVE_FAILED); setPending(false); }
+      try { await addClubBook(clubId, { book_id: book.id, status: "past" }); onAdded({ past: true }); } catch (failed) { failure(failed); setPending(false); }
       return;
     }
-    setPending(true); setError("");
-    try { await suggestBook(clubId, book.id); onAdded({ suggested: true }); } catch { setError(SAVE_FAILED); setPending(false); }
+    if (suggest) {
+      setPending(true); setError("");
+      try { await suggestBook(clubId, book.id); onAdded({ suggested: true }); } catch { setError(SAVE_FAILED); setPending(false); }
+      return;
+    }
+    if (hasCurrent) { add(book, false); return; }
+    setPicked(book); setWhen("now");
   }
-  const shown = query.trim().length >= 2 ? results : [];
+  const text = query.trim(), shown = text.length >= 2 ? results : [], none = text.length >= 2 && settled === text && results.length === 0;
   const authorOf = book => (typeof book.authors?.[0] === "string" ? book.authors[0] : book.authors?.[0]?.name);
   const result = (book, extra) => <ListRow key={book.id} lead={<Cover book={{ title: book.title, cover_image_url: book.cover_image_url ?? book.cover_url ?? null, authors: [] }} size="xs" />} title={book.title}
-    detail={[authorOf(book), extra].filter(Boolean).join(" · ")} onClick={() => !pending && pick(book)} {...(extra ? { value: ADD } : {})} />;
-  return <Sheet open={open} onClose={() => { if (!pending) onClose(); }} title={picked ? picked.title : past ? ADD_PAST_BOOKS : suggest ? SUGGEST_A_BOOK : ADD_A_BOOK} width="list" primary={picked ? { label: ADD_TO_CLUB, busy: pending, props: { onClick: add } } : undefined}>
+    detail={[authorOf(book), extra].filter(Boolean).join(" · ")} onClick={() => pick(book)} {...(extra ? { value: ADD } : {})} />;
+  return <Sheet open={open} onClose={() => { if (!pending) onClose(); }} title={picked ? picked.title : past ? ADD_PAST_BOOKS : suggest ? SUGGEST_A_BOOK : ADD_A_BOOK} width="list" primary={picked ? { label: ADD_TO_CLUB, busy: pending, props: { onClick: () => add(picked, when === "now") } } : undefined}>
     {!picked ? <div className="bvb-sheet-form">
       <TextField label="Search books" id="bv-club-find" type="search" placeholder="Search by title or author" value={query} maxLength={200} autoComplete="off" onChange={event => setQuery(event.target.value)} />
-      {query.trim().length < 2 && shelves.length > 0 && <section aria-labelledby="bv-club-shelves-h"><h3 id="bv-club-shelves-h" className="bvb-shape-h3">{FROM_YOUR_SHELVES}</h3>
+      {text.length < 2 && shelves.length > 0 && <section aria-labelledby="bv-club-shelves-h"><h3 id="bv-club-shelves-h" className="bvb-shape-h3">{FROM_YOUR_SHELVES}</h3>
         <ListRows>{shelves.map(({ shelf, book }) => result(book, shelf))}</ListRows></section>}
       {shown.length > 0 && <ListRows aria-label="Books">{shown.map(book => result(book))}</ListRows>}
-    </div> : <ChipChoiceGroup label={picked.title} name="club-when" value={hasCurrent || when !== "now" ? "next" : "now"} onChange={setWhen}
-      options={[...(!hasCurrent ? [{ value: "now", label: READ_IT_NOW }] : []), { value: "next", label: READ_IT_NEXT }]} />}
+      {none && <Empty title="No books found." />}
+    </div> : <div className="bvb-sheet-form">
+      <div><Button kind="text" onClick={() => setPicked(null)}><ChevronLeft aria-hidden="true" />{BACK}</Button></div>
+      <ChipChoiceGroup label={picked.title} name="club-when" value={when} onChange={setWhen} options={[{ value: "now", label: READ_IT_NOW }, { value: "next", label: READ_IT_NEXT }]} /></div>}
     {error && <p className="bvb-field-error" role="alert">{error}</p>}
   </Sheet>;
 }

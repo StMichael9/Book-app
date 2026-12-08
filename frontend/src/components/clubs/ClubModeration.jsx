@@ -20,7 +20,7 @@ export function ReportedSheet({ clubId, items, onClose, onChanged }) {
     {items.length === 0 ? <p className="bvb-sheet-text">{NOTHING_TO_REVIEW}</p> : <div className="bvb-sheet-form">
       <ListRows>{items.map(post => <ListRow key={post.id} full title={<>{post.author} <span className="bvb-shape-meta">{reportedTimes(post.report_count)}</span></>}
         detail={<><span className="bvb-line">{post.body}</span>{(post.reasons || []).map((reason, index) => <span key={index} className="bvb-line">“{reason}”</span>)}</>}
-        action={<span className="bvb-stack"><Button kind="secondary" size="compact" disabled={busy === post.id} onClick={() => review(post, "restore")}>{KEEP_IT}</Button><Button kind="secondary" size="compact" tone="danger" disabled={busy === post.id} onClick={() => review(post, "delete")}>{REMOVE_IT}</Button></span>} />)}</ListRows>
+        action={<span />} after={<div className="bvb-stack bvb-post-after"><Button kind="secondary" size="compact" disabled={busy === post.id} onClick={() => review(post, "restore")}>{KEEP_IT}</Button><Button kind="secondary" size="compact" tone="danger" disabled={busy === post.id} onClick={() => review(post, "delete")}>{REMOVE_IT}</Button></div>} />)}</ListRows>
       <p className="bvb-shape-sub">{REPORTED_HELP}</p></div>}
     {error && <p className="bvb-field-error" role="alert">{error}</p>}
   </Sheet>;
@@ -36,16 +36,15 @@ export function MemberSheet({ club, member, pageCount, owner, onClose, onChanged
   }
   const role = to => async () => { if (await act(() => setMemberRole(club.id, member.user_id, to))) { onChanged(); onClose(); } };
   return <>
-    <Sheet open={!confirming && !handing} onClose={onClose} title={member.name}>
+    <Sheet open={!confirming && !handing} onClose={onClose} title={member.name} width="list">
       <div className="bvb-sheet-form">
-        <p className="bvb-sheet-text">{[member.role === "admin" ? ROLE_ADMIN : ROLE_MEMBER, progressText(member, pageCount)].filter(Boolean).join(" · ")}</p>
-        {member.joined_at && <p className="bvb-sheet-text">{joined(shortDate(member.joined_at.slice(0, 10)))}</p>}
-        <div className="bvb-stack bvb-stack--col">
-          {owner && member.role === "member" && <Button kind="secondary" busy={busy} onClick={role("admin")}>{MAKE_ADMIN}</Button>}
-          {owner && member.role === "admin" && <Button kind="secondary" busy={busy} onClick={role("member")}>{MAKE_MEMBER}</Button>}
-          {owner && <Button kind="secondary" busy={busy} onClick={() => setHanding(true)}>{MAKE_OWNER}</Button>}
-          <Button kind="text" tone="danger" busy={busy} onClick={() => setConfirming(true)}>{REMOVE_FROM_CLUB}</Button>
-        </div>
+        <p className="bvb-sheet-text">{[member.role === "admin" ? ROLE_ADMIN : ROLE_MEMBER, progressText(member, pageCount)].filter(Boolean).join(" · ")}{member.joined_at ? ` · ${joined(shortDate(member.joined_at.slice(0, 10)))}` : ""}</p>
+        <ListRows>
+          {owner && member.role === "member" && <ListRow title={MAKE_ADMIN} chevron onClick={role("admin")} />}
+          {owner && member.role === "admin" && <ListRow title={MAKE_MEMBER} chevron onClick={role("member")} />}
+          {owner && <ListRow title={MAKE_OWNER} chevron onClick={() => setHanding(true)} />}
+          <ListRow title={REMOVE_FROM_CLUB} danger onClick={() => setConfirming(true)} />
+        </ListRows>
         {error && <p className="bvb-field-error" role="alert">{error}</p>}
       </div>
     </Sheet>

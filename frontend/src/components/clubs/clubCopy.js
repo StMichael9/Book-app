@@ -17,6 +17,7 @@ export const NO_BOOK_CHOSEN = "No book chosen yet.";
 export const UPDATE_MY_PAGE = "Update my page";
 export const CLUB_TABS = [["discussion", "Discussion"], ["books", "Books"], ["members", "Members"]];
 export const CLUB_TABS_LABEL = "Club sections";
+export const MEMBERS = "Members";
 export const JUST_YOU = "Just you so far";
 export const newPosts = count => `${count} new`;
 // Read after the Clubs nav item and after a club's name when something is new there (the dot itself is decorative). Pending Michael's OK.
@@ -201,8 +202,26 @@ export const MAKE_OWNER = "Make owner";
 export const makeOwnerTitle = name => `Make ${name} the owner?`;
 export const MAKE_OWNER_TEXT = "You’ll stay in the club as an admin.";
 
-// A post an organiser pinned (approved by Michael, 8 Dec 2026).
-export const PINNED = "Pinned";
+// The club redesign (approved by Michael, 8 Dec 2026): replies, the pinned announcement, part headings, and the line under the fore-edge.
+export const REPLY = "Reply";
+export const replyTo = name => `Reply to ${name}`;
+export const repliesOf = count => (count === 1 ? "1 reply" : `${count} replies`);
+export const pinnedBy = (name, role) => (role === "owner" || role === "admin" ? `Pinned by ${name} · ${role}` : `Pinned by ${name}`);
+export const partRange = (number, from, to) => `Part ${number} · p. ${from}–${to}`;
+export const pastIt = count => (count === 1 ? "1 member is past it" : `${count} members are past it`);
+export const whereClub = title => `Where the club is in ${title}`;
+export const placeAria = (name, place) => `${name}, ${place}`;
+// The sheet that updates your page, and the members sheet (the brief of 8 Dec 2026).
+export const PAGE_OR_PERCENT = "Page or %";
+export const SAVE_PAGE = "Save page";
+export const pagesOf = (title, count) => (count ? `${title} · ${count} pages` : title);
+export const BACK = "Back";
+export const removeBookLabel = title => `Remove ${title}`;
+// Scanning an invite code: the camera messages book scanning already uses, without its "type the ISBN" half (the code field is right above).
+export const CAMERA_BLOCKED = "Your browser has blocked the camera. Allow it in your browser’s settings for bookvane.me.";
+export const CAMERA_OFF = "Camera’s off.";
+// Join and club labels used in more than one place.
+export const START_A_CLUB = "Start a club";
 
 // When the vote for the next book ends (approved in the club mock, 8 Dec 2026). `date` is the short date, as in the meeting line.
 export const voteCloses = date => `Vote closes ${date}`;

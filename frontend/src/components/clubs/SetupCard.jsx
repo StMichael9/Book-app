@@ -16,6 +16,6 @@ export default function SetupCard({ club, current, onChooseBook, onMakePlan, onI
     <h2 id="bv-club-setup-h" className="bvb-shape-h3">{SET_UP_YOUR_CLUB}</h2>
     <ListRows>{steps.map(step => step === first
       ? <ListRow key={step.key} title={step.action} detail={step.title} chevron onClick={step.run} />
-      : <ListRow key={step.key} lead={step.done ? <RowIcon icon={Check} /> : undefined} title={step.title} />)}</ListRows>
+      : <ListRow key={step.key} lead={step.done ? <RowIcon icon={Check} /> : undefined} title={step.title} action={<span />} />)}</ListRows>
   </section>;
 }

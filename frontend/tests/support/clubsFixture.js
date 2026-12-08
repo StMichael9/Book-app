@@ -43,12 +43,12 @@ export const test = base.extend({
       previewStatus: 200, joinStatus: 200 };
     const members = () => Array.from({ length: state.count }, (_, index) => {
       const mine = index === (state.myRole === "owner" ? 0 : 1), base = index === 0 ? "owner" : index === 2 && state.myRole !== "admin" ? "admin" : mine ? state.myRole : "member";
-      const role = state.roles[uid(index)] || base, shares = mine ? state.shared : index < 3;
-      const progress = mine ? state.myProgress : index === 1 ? { state: "reading", unit: "pages", value: 260 } : index === 2 ? { state: "reading", unit: "pages", value: 180 } : null;
+      const role = state.roles[uid(index)] || base, shares = mine ? state.shared : index < (state.sharing ?? 3);
+      const progress = mine ? state.myProgress : index === 1 ? { state: "reading", unit: "pages", value: 260 } : index === 2 ? { state: "reading", unit: "pages", value: 180 } : (state.sharing ?? 3) > 3 ? { state: "reading", unit: "pages", value: 1 + (index * 97) % 880 } : null;
       return { user_id: uid(index), name: NAMES[index % NAMES.length], initials: NAMES[index % NAMES.length][0], role, joined_at: "2026-11-01T00:00:00Z", patron: false, me: mine, shares_progress: shares, progress: mine || shares ? progress : null, ...(state.rsvps ? { rsvp: state.rsvps[index] || null } : {}) };
     });
     const detail = (id = 5) => ({ new_posts: state.newPosts || 0, ...(state.voteCloses ? { vote_closes_at: state.voteCloses } : {}), id, name: id === 6 ? state.newName : "Tuesday Readers", description: null, color: "#3f6b52", created_at: "2026-11-01T00:00:00Z", me: { role: state.myRole, share_progress: state.shared },
-      member_count: state.count, club_plus: state.plus, ...(state.limit ? { member_limit: state.limit, effective_cap: state.limit } : {}), ...(state.meeting !== undefined ? { next_meeting: state.meeting } : {}), cap: { free_limit: 25, full: state.count >= (state.limit || 25) && !state.plus }, books: id === 6 ? [] : state.books });
+      member_count: state.count, club_plus: state.plus, ...(state.limit ? { member_limit: state.limit, effective_cap: state.limit } : {}), ...(state.summary ? { progress_summary: state.summary } : {}), ...(state.meeting !== undefined ? { next_meeting: state.meeting } : {}), cap: { free_limit: 25, full: state.count >= (state.limit || 25) && !state.plus }, books: id === 6 ? [] : state.books });
     const entry = () => ({ id: 900, book_id: 1, book: BOOKS[0], is_owned: false, is_wanted: true, version: 1 + state.patchCount, reading_state: state.attempt ? "reading" : null, private_title: null, private_author: null, created_at: "2026-01-01T00:00:00Z", updated_at: "2026-01-01T00:00:00Z" });
     page.on("pageerror", error => state.errors.push(error.message));
     await page.route("**/*", async route => {
@@ -149,6 +149,20 @@ export const test = base.extend({
         const done = state.books.find(item => item.id === Number(path.split("/")[4])), following = body?.next_club_book_id ? state.books.find(item => item.id === body.next_club_book_id) : null;
         if (done) done.status = "past"; if (following) following.status = "current";
         return reply(200, { id: 5 });
+      }
+      // The atomic plan save (the server contract of 8 Dec 2026): one PUT replaces the end date and every checkpoint, or nothing changes.
+      if (/^\/clubs\/5\/books\/\d+\/plan$/.test(path) && method === "PUT") {
+        if (state.failPlan) return reply(500, { detail: "down" });
+        const target = state.books.find(item => item.id === Number(path.split("/")[4]));
+        target.ends_on = body.ends_on; target.checkpoints = body.checkpoints.map((point, index) => ({ id: 200 + index, label: null, ...point }));
+        return reply(200, target);
+      }
+      // Replies (one level): the first three come with the post; GET pages the rest; POST adds one.
+      if (/^\/clubs\/5\/posts\/\d+\/replies$/.test(path) && method === "GET") return reply(200, { items: (state.replyStore || {})[path.split("/")[4]] || [], next_before: null });
+      if (/^\/clubs\/5\/posts\/\d+\/replies$/.test(path) && method === "POST") {
+        const created = { id: 900 + Object.values(state.replyStore || {}).flat().length, body: body.body, author: { name: "Rae", initials: "R", patron: false, role: "owner" }, mine: true, created_at: "2026-11-22T11:00:00Z", edited_at: null };
+        state.replyStore = { ...state.replyStore, [path.split("/")[4]]: [...((state.replyStore || {})[path.split("/")[4]] || []), created] };
+        return reply(201, created);
       }
       if (/^\/clubs\/5\/books\/\d+$/.test(path) && method === "PATCH") {
         state.patchBookCalls = (state.patchBookCalls || 0) + 1;

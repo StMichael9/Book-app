@@ -13,7 +13,6 @@
 .bv-root .bvb-club-setup .bvb-shape-h3 { margin-bottom: var(--bv-space-2); }
 .bv-root .bvb-tabgap { display: grid; gap: var(--bv-gap-head); }
 .bv-root .bvb-row-title.is-wrap { white-space: normal; overflow: visible; }
-.bv-root .bvb-dot { display: inline-block; width: var(--bv-space-3); height: var(--bv-space-3); border-radius: 50%; background: var(--dot); margin-inline-end: var(--bv-space-2); }
 .bv-root .bvb-check { position: relative; display: flex; align-items: center; gap: var(--bv-space-3); min-height: var(--bv-hit); cursor: pointer; }
 .bv-root .bvb-check input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .bv-root .bvb-check-box { flex: none; display: grid; place-items: center; width: var(--bv-space-6); height: var(--bv-space-6); border: 2px solid var(--bv-field-border); border-radius: var(--bv-r-cover); background: var(--bv-raised); color: transparent; }
@@ -27,3 +26,49 @@
 .bv-root .bv-club-compose-field { flex: 1; min-width: 0; min-height: var(--bv-size-control); padding: 0 var(--bv-space-5); border: 1px solid var(--bv-field-border); border-radius: var(--bv-r-pill); background: var(--bv-raised); color: var(--bv-muted); font: var(--bv-fs-body)/1.4 var(--bv-body); text-align: start; cursor: pointer; transition: border-color var(--bv-dur-quick) var(--bv-ease); }
 @media (hover: hover) { .bv-root .bv-club-compose-field:hover { border-color: var(--bv-green); } }
 .bv-root .bv-club-questions { margin-top: calc(var(--bv-space-8) - var(--bv-gap-head)); }
+/* The club page (8 Dec 2026 redesign): the hero, Now reading, the discussion's parts, the pinned announcement, posts and replies, the colour swatches. Tokens only. */
+.bv-root .bvb-club-hero { grid-template-columns: minmax(0, 1fr); }
+.bv-root .bvb-club-hero > * { min-width: 0; }
+.bv-root .bvb-club-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bv-space-2) var(--bv-space-3); min-width: 0; }
+.bv-root .bvb-club-line .bvb-club-name { flex-basis: 100%; font-size: var(--bv-fs-section); line-height: 1.1; overflow-wrap: anywhere; }
+.bv-root .bvb-now { display: grid; gap: var(--bv-space-4); min-width: 0; }
+.bv-root .bvb-now-book { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--bv-space-5); align-items: end; }
+.bv-root .bvb-now-cover { display: block; }
+.bv-root .bvb-now-title { font: 400 var(--bv-fs-section)/1.1 var(--bv-display); letter-spacing: -0.01em; margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
+.bv-root .bvb-now-title a { color: inherit; }
+.bv-root .bvb-now-author { margin: var(--bv-space-1) 0 0; color: var(--bv-muted); }
+.bv-root .bvb-now-where { display: grid; gap: var(--bv-space-1); }
+.bv-root .bvb-now-line, .bv-root .bvb-now-muted { margin: 0; }
+.bv-root .bvb-now-muted { color: var(--bv-muted); font-size: var(--bv-fs-helper); line-height: 1.45; }
+@media (min-width: 900px) {
+  .bv-root .bvb-now { max-width: 38rem; }
+  .bv-root .bvb-now-cover .bvb-cover { --bvb-cover-w: calc(var(--bv-cover-m) * 4 / 3); }
+  .bv-root .bvb-now .bvb-now-action { width: auto; justify-self: start; }
+}
+.bv-root .bvb-part { display: grid; gap: var(--bv-space-1); margin-top: var(--bv-space-4); }
+.bv-root .bvb-part-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--bv-space-3); margin: 0; font: 700 var(--bv-fs-helper)/1.3 var(--bv-body); color: var(--bv-muted); }
+.bv-root .bvb-part-head em { font-style: normal; font-weight: 600; color: var(--bv-green); }
+.bv-root .bvb-announce { display: grid; gap: var(--bv-space-1); padding: var(--bv-space-4) var(--bv-space-4) var(--bv-space-1); background: var(--bv-sheet); border-radius: var(--bv-r-surface); box-shadow: var(--bv-shadow-sheet); }
+.bv-root .bvb-announce-head { display: flex; align-items: center; justify-content: space-between; gap: var(--bv-space-3); }
+.bv-root .bvb-announce-body { margin: 0; font: 400 calc(var(--bv-fs-title) * 1.12)/1.35 var(--bv-display); overflow-wrap: anywhere; }
+.bv-root .bvb-post-after { padding-inline-start: calc(var(--bv-avatar-m) + var(--bv-space-4)); min-width: 0; }
+.bv-root .bvb-announce .bvb-post-after { padding-inline-start: 0; }
+.bv-root .bvb-post-after:empty { display: none; }
+.bv-root .bvb-post-actions { display: flex; flex-wrap: wrap; gap: var(--bv-space-1); margin-inline-start: calc(var(--bv-space-2) * -1); }
+.bv-root .bvb-thread { display: grid; gap: var(--bv-space-1); padding-bottom: var(--bv-space-2); }
+.bv-root .bvb-thread .bv-club-compose { margin: 0; padding-block: var(--bv-space-2); }
+.bv-root .bvb-swatches { display: grid; gap: var(--bv-space-1); }
+.bv-root .bvb-swatches .bvb-chip { width: var(--bv-size-control-compact); padding: 0; justify-content: center; background: none; }
+.bv-root .bvb-swatches .bvb-chip:has(input:checked) { background: none; box-shadow: inset 0 0 0 var(--bv-ring) var(--bv-ink); }
+.bv-root .bvb-swatches .bvb-chip:has(input:focus-visible) { outline: calc(var(--bv-space-1) * .75) solid var(--bv-rust); outline-offset: calc(var(--bv-space-1) * .75); }
+.bv-root .bvb-swatch { width: var(--bv-space-6); height: var(--bv-space-6); border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 1px var(--bv-line); }
+/* The club hero is not sticky (that is the Book shape's); it sits above the page so its menu opens over the columns. */
+@media (min-width: 900px) { .bv-root .bvb-club .bvb-club-hero { position: relative; top: auto; z-index: 1; grid-column: auto; } }
+/* Nothing in the club page sets the width of its column: a tab row that scrolls sideways must not stretch the page (the 320px scroll). */
+.bv-root .bvb-club, .bv-root .bvb-club-main, .bv-root .bvb-club-aside { grid-template-columns: minmax(0, 1fr); }
+.bv-root .bvb-club > *, .bv-root .bvb-club-main > *, .bv-root .bvb-club-aside > *, .bv-root .bvb-club-grid > * { min-width: 0; }
+/* At 350px and under the page padding is 16 (not 20), so what bleeds to the screen edge bleeds by 16. */
+@media (max-width: 350px) {
+  .bv-root .bvb-club .bvb-club-hero { margin-inline: calc(var(--bv-space-4) * -1); padding-inline: var(--bv-space-4); }
+  .bv-root .bvb-club .bvb-chips { margin-inline: calc(var(--bv-space-4) * -1); padding-inline: var(--bv-space-4); }
+}

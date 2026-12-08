@@ -1,6 +1,7 @@
 import "../../styles/ui-v2/blocks.css";
 export { Cover } from "./Cover.jsx";
 export { BookCard, BookEdge } from "./BookCard.jsx";
+export { ClubEdge } from "./ClubEdge.jsx";
 export { ListRow, ListRows, RowIcon } from "./ListRow.jsx";
 export { Button, ButtonLink } from "./Button.jsx";
 export { Switch } from "./Switch.jsx";

@@ -13,15 +13,15 @@ import ReadingPlanSheet from "./ReadingPlanSheet.jsx";
 import DiscussionTab from "./DiscussionTab.jsx";
 import MeetingCard from "./MeetingCard.jsx";
 import MeetingSheet from "./MeetingSheet.jsx";
-import MembersTab from "./MembersTab.jsx";
+import MembersTab, { MemberList } from "./MembersTab.jsx";
 import SetupCard from "./SetupCard.jsx";
 import Suggestions from "./Suggestions.jsx";
-import ThisWeek from "./ThisWeek.jsx";
+import NowReading from "./NowReading.jsx";
 import { useUpdatePage } from "./useUpdatePage.jsx";
 import { useWide } from "./useWide.js";
 import { clubPeople } from "./clubPeople.js";
-import { clubColor, meetingDay, members as memberCount, named, nextCheckpoint, pageOf } from "./clubFormat.js";
-import { NEXT_MEETING, ADD_PAST_BOOKS, CANCEL, CLUB_TABS, CLUB_TABS_LABEL, DELETE_CLUB, DELETE_CLUB_TEXT, EDIT_CLUB, EDIT_MEETING, INVITE_PEOPLE, PLAN_THE_MEETING, JUST_YOU, LEAVE_CLUB, LEAVE_TEXT, POSTS_OPEN_WHEN_BOOK, READING_PLAN, newPosts, deleteClubTitle, leaveTitle, reportedPosts } from "./clubCopy.js";
+import { checkpointPage, clubColor, meetingDay, members as memberCount, named, nextCheckpoint, pageOf } from "./clubFormat.js";
+import { NEXT_MEETING, ADD_PAST_BOOKS, CANCEL, CLUB_TABS, CLUB_TABS_LABEL, DELETE_CLUB, DELETE_CLUB_TEXT, EDIT_CLUB, EDIT_MEETING, INVITE_PEOPLE, MEMBERS, PLAN_THE_MEETING, JUST_YOU, LEAVE_CLUB, LEAVE_TEXT, POSTS_OPEN_WHEN_BOOK, READING_PLAN, newPosts, deleteClubTitle, leaveTitle, reportedPosts } from "./clubCopy.js";
 import "../../styles/ui-v2/club-bits.css";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
@@ -82,25 +82,22 @@ export default function ClubPage({ notFound }) {
     ...(!owner || data.member_count > 1 ? [{ id: "leave", label: LEAVE_CLUB, danger: true, onSelect: () => setSheet("leave") }] : []),
     ...(owner ? [{ id: "delete", label: DELETE_CLUB, danger: true, onSelect: () => setSheet("delete") }] : []),
   ];
-  const covers = [book, ...data.books.filter(item => item.id !== current?.id).sort((a, b) => (b.ends_on || b.starts_on || "").localeCompare(a.ends_on || a.starts_on || "") || b.id - a.id)].filter(Boolean)
-    .map(item => ({ title: item.title, cover_image_url: item.cover_image_url, authors: named(item.authors) }));
   const planMeeting = mod && data.next_meeting === null && <section aria-labelledby="bv-club-nomeeting-h"><h2 id="bv-club-nomeeting-h" className="bvb-shape-h3 bvb-shape-sechead">{NEXT_MEETING}</h2><Button kind="text" onClick={() => setSheet("meeting")}>{PLAN_THE_MEETING}</Button></section>;
   const meetingBlock = meeting ? <MeetingCard key={meeting.id} clubId={id} meeting={meeting} onAnswered={people.retry} /> : planMeeting || null;
   const vote = <Suggestions clubId={id} mod={mod} closes={data.vote_closes_at || null} onChanged={refresh} />;
   const tabItems = CLUB_TABS.map(([key, text]) => ({ id: key, label: text, ...(key === "discussion" && data.new_posts > 0 ? { count: newPosts(data.new_posts) } : {}) }));
-  const panel = key => key === "discussion" ? (current ? <DiscussionTab clubId={id} book={current} myPage={myPage} myName={me?.name} isMod={mod} refreshKey={version} onChanged={refresh} onUpdatePage={update.open} questions={meeting?.questions || []} /> : <p className="bvb-shape-sub">{POSTS_OPEN_WHEN_BOOK}</p>)
+  const panel = key => key === "discussion" ? (current ? <DiscussionTab clubId={id} book={current} myPage={myPage} myName={me?.name} isMod={mod} refreshKey={version} onChanged={refresh} target={checkpointPage(next, current.page_count)} questions={meeting?.questions || []} /> : <p className="bvb-shape-sub">{POSTS_OPEN_WHEN_BOOK}</p>)
     : key === "books" ? <BooksTab clubId={id} books={data.books} current={book} next={next} mod={mod} onAddBook={() => setSheet("book")} onEditPlan={() => setSheet("plan")} onChanged={refresh} choose={wide ? null : vote} />
       : <MembersTab club={data} list={list} pageCount={current?.page_count} mod={mod} owner={owner} sharing={sharing} onToggleSharing={toggleSharing} onChanged={refresh} />;
-  const top = <>
-    {mod && <SetupCard club={data} current={current} onChooseBook={() => setSheet("book")} onMakePlan={() => setSheet("plan")} onInvite={() => setSheet("invite")} />}
-    {(book || !mod) && <ThisWeek book={book} people={list} next={next} myPage={myPage} mine={me?.progress} onShelf={onShelf} update={update} onShelfChanged={shelf.retry} meetingDay={meeting ? meetingDay(meeting.starts_at) : ""} />}
-    {!wide && meetingBlock}
-    <Tabs label={CLUB_TABS_LABEL} tabs={tabItems} value={tab} onChange={changeTab}>{panel}</Tabs>
-  </>;
+  const setup = mod && <SetupCard club={data} current={current} onChooseBook={() => setSheet("book")} onMakePlan={() => setSheet("plan")} onInvite={() => setSheet("invite")} />;
+  const now = (book || !mod) && <NowReading book={book} people={list} summary={data.progress_summary || null} next={next} myPage={myPage} mine={me?.progress} myName={me?.name || ""} onShelf={onShelf} update={update} onShelfChanged={shelf.retry} meetingDay={meeting ? meetingDay(meeting.starts_at) : ""} />;
+  const tabs = <Tabs label={CLUB_TABS_LABEL} tabs={tabItems} value={tab} onChange={changeTab}>{panel}</Tabs>;
+  const members = <div><h2 className="bvb-shape-h3 bvb-shape-sechead">{MEMBERS}</h2><MemberList club={data} list={list} pageCount={current?.page_count} mod={mod} owner={owner} onChanged={refresh} /></div>;
   return <section className="bv-container bvb-root">
     <div className="bvb-shape bvb-club">
-      <ClubHero name={data.name} colour={clubColor(data)} covers={covers} people={clubPeople(list)} total={data.member_count} countText={data.member_count === 1 ? JUST_YOU : memberCount(data.member_count)} menu={{ label: `Options for ${data.name}`, items }} />
-      {wide ? <div className="bvb-club-grid"><div className="bvb-club-main">{top}</div><aside className="bvb-club-aside">{meetingBlock}{vote}</aside></div> : <div className="bvb-club-main">{top}</div>}
+      <ClubHero name={data.name} colour={clubColor(data)} people={clubPeople(list)} total={data.member_count} countText={data.member_count === 1 ? JUST_YOU : memberCount(data.member_count)} menu={{ label: `Options for ${data.name}`, items }}>{!wide && now}</ClubHero>
+      {wide ? <div className="bvb-club-grid"><div className="bvb-club-main">{setup}{now}{tabs}</div><aside className="bvb-club-aside">{meetingBlock}{vote}{members}</aside></div>
+        : <div className="bvb-club-main">{setup}{meetingBlock}{tabs}</div>}
     </div>
     {sheet === "invite" && <InviteSheet open onClose={() => { close(); refresh(); }} clubId={id} left={left} />}
     {sheet === "edit" && <ClubFormSheet open club={data} onClose={close} onSaved={() => { close(); refresh(); }} />}

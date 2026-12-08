@@ -266,3 +266,15 @@
 .bv-root .bvb-frame.bvb-band { background: var(--bv-band); color: var(--bv-on-band); }
 .bv-root .bvb-gap { margin-top: var(--bv-space-4); }
 .bv-root .bvb-gallery-h3 { font: 400 var(--bv-fs-title)/1.25 var(--bv-display); margin: 0; }
+
+/* ---- The shared fore-edge (club page): who is where above the book's edge ---- */
+.bv-root .bvb-clubedge { display: grid; gap: var(--bv-space-1); min-width: 0; }
+.bv-root .bvb-clubedge-lane { position: relative; height: var(--bv-avatar-s); }
+.bv-root .bvb-clubedge-cluster { position: absolute; top: 0; transform: translateX(calc(var(--bv-avatar-s) / -2)); }
+.bv-root .bvb-clubedge-cluster > * + * { margin-inline-start: calc(var(--bv-avatar-s) * -.25); }
+.bv-root .bvb-clubedge-me { position: absolute; top: 0; z-index: 2; transform: translateX(calc(var(--bv-avatar-s) / -2)); }
+.bv-root .bvb-clubedge-me .bvb-avatar { box-shadow: 0 0 0 var(--bv-ring) var(--bv-paper), 0 0 0 calc(var(--bv-ring) * 2) var(--bv-green); }
+.bv-root .bvb-clubedge-who { display: inline-flex; }
+.bv-root .bvb-clubedge-hist { display: flex; align-items: flex-end; gap: 1px; height: var(--bv-space-6); }
+.bv-root .bvb-clubedge-hist i { flex: 1; min-width: 0; border-radius: 1px 1px 0 0; background: color-mix(in oklab, var(--bv-ink) 28%, transparent); }
+.bv-root .bvb-clubedge-ticks { display: flex; justify-content: space-between; font-size: var(--bv-fs-helper); color: var(--bv-muted); font-variant-numeric: tabular-nums; }
