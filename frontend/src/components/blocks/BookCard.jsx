@@ -16,7 +16,7 @@ export function BookCard({ book, kind = "tile", compact = false, to, action, met
   const wide = kind === "wide", size = wide || compact ? "s" : "m";
   const coverLinks = to && !action;
   const cover = <Cover book={book} size={size} priority={priority} mark={mark} />;
-  const heading = <h3 className="bvb-card-title">{to ? <Link to={to}>{book.title}</Link> : book.title}</h3>;
+  const heading = <h3 className="bvb-card-title">{rank != null && <span className="bv-sr-only">{rank}. </span>}{to ? <Link to={to}>{book.title}</Link> : book.title}</h3>;
   // A rank (Up next) sits beside the title, never over the cover, so it cannot cover the jacket's text.
   const title = rank != null ? <div className="bvb-card-titlerow"><span className="bvb-rank" aria-hidden="true">{rank}</span>{heading}</div> : heading;
   const author = <p className="bvb-card-author">{authorLabel(book)}</p>;
