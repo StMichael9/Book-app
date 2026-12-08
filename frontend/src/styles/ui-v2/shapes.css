@@ -21,3 +21,41 @@
 @media (min-width: 900px) {
   .bv-root .bvb-shape-bookhead { grid-template-columns: var(--bv-cover-l) minmax(0, 1fr); gap: var(--bv-space-8); align-items: end; }
 }
+
+/* Book and Club shapes: the bar, the hero wash, and the desktop columns. */
+.bv-root .bvb-shape-section { margin-top: var(--bv-gap-section); }
+.bv-root .bvb-shape-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--bv-space-3); }
+.bv-root .bvb-shape-back svg { width: var(--bv-space-5); height: var(--bv-space-5); }
+.bv-root .bvb-book-hero { --bvb-wash: var(--bv-soft); display: grid; gap: var(--bv-space-5); padding: var(--bv-space-3) var(--bv-page-x) var(--bv-space-8); margin-inline: calc(var(--bv-page-x) * -1); background: linear-gradient(to bottom, color-mix(in oklab, var(--bvb-wash) 24%, var(--bv-paper)), var(--bv-paper)); }
+.bv-root .bvb-book-id, .bv-root .bvb-club-id { display: grid; gap: var(--bv-space-4); justify-items: center; text-align: center; }
+.bv-root .bvb-book-name { display: grid; gap: var(--bv-space-1); justify-items: center; }
+.bv-root .bvb-shape-state { margin: 0; color: var(--bv-muted); font-size: var(--bv-fs-helper); }
+.bv-root .bvb-book-main { display: grid; gap: var(--bv-gap-section); }
+.bv-root .bvb-shape-pline { display: flex; justify-content: space-between; gap: var(--bv-space-4); margin: var(--bv-space-2) 0 var(--bv-space-4); font-size: var(--bv-fs-helper); color: var(--bv-muted); font-variant-numeric: tabular-nums; }
+.bv-root .bvb-shape-pline b { color: var(--bv-ink); }
+.bv-root .bvb-shape-save { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--bv-space-3); align-items: end; margin-bottom: var(--bv-space-2); }
+.bv-root .bvb-shape-meta { font-weight: 400; font-size: var(--bv-fs-helper); color: var(--bv-muted); }
+.bv-root .bvb-shape-pin { display: flex; align-items: center; gap: var(--bv-space-1); color: var(--bv-rust); font-weight: 600; font-size: var(--bv-fs-helper); }
+.bv-root .bvb-shape-pin svg { width: var(--bv-space-4); height: var(--bv-space-4); }
+.bv-root .bvb-fan { display: flex; justify-content: center; padding-inline-start: var(--bv-space-6); }
+.bv-root .bvb-fan > .bvb-cover + .bvb-cover { margin-inline-start: calc(var(--bv-cover-s) * -.3); }
+.bv-root .bvb-fan-0 { z-index: 3; } .bv-root .bvb-fan-1 { z-index: 2; margin-top: var(--bv-space-2); } .bv-root .bvb-fan-2 { z-index: 1; margin-top: var(--bv-space-4); }
+.bv-root .bvb-datetile { display: grid; place-items: center; width: var(--bv-size-control); height: var(--bv-size-control); border-radius: var(--bv-r-surface); background: var(--bv-soft); line-height: 1.1; }
+.bv-root .bvb-datetile small { font-size: var(--bv-fs-small); color: var(--bv-muted); }
+.bv-root .bvb-datetile b { font: 400 var(--bv-fs-title)/1 var(--bv-display); }
+.bv-root .bvb-club-main { display: grid; gap: var(--bv-gap-section); }
+.bv-root .bvb-club-aside { display: grid; gap: var(--bv-gap-section); align-content: start; }
+.bv-root .bvb-only-desk { display: none; }
+.bv-root .bvb-shape-wide { width: 100%; }
+@media (min-width: 900px) {
+  .bv-root .bvb-book, .bv-root .bvb-club { width: 100%; }
+  .bv-root .bvb-book-hero { margin-inline: 0; padding-inline: 0; border-radius: var(--bv-r-surface); padding: var(--bv-space-4) var(--bv-space-6) var(--bv-space-10); }
+  .bv-root .bvb-book { grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr); gap: var(--bv-space-10); align-items: start; }
+  .bv-root .bvb-book-hero { position: sticky; top: var(--bv-space-6); grid-column: 1; }
+  .bv-root .bvb-book-id { justify-items: start; text-align: start; } .bv-root .bvb-book-name { justify-items: start; }
+  .bv-root .bvb-book-main { grid-column: 2; }
+  .bv-root .bvb-club-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); gap: var(--bv-space-10); align-items: start; }
+  .bv-root .bvb-only-phone { display: none; } .bv-root .bvb-only-desk { display: grid; }
+  .bv-root .bvb-shape-wide { width: auto; }
+  .bv-root .bvb-club-id { justify-items: start; text-align: start; } .bv-root .bvb-fan { justify-content: start; padding-inline-start: 0; }
+}

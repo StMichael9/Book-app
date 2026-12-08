@@ -22,3 +22,7 @@ export const SHAPE_BOOKS = [
   { id: 15, title: "Red Queen", authors: [{ id: 8, name: "Victoria Aveyard" }], cover_image_url: null },
   { id: 16, title: "The Psychology of Money", authors: [{ id: 9, name: "Morgan Housel" }], cover_image_url: null },
 ];
+
+// Fixture colours for the book hero and the club hero (a cover_color and a club colour).
+export const BOOK_COLOUR = "#7a1f1f";
+export const CLUB_COLOUR = "#2f4a6b";
