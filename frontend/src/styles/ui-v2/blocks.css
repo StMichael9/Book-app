@@ -272,7 +272,8 @@
 .bv-root .bvb-clubedge-lane { position: relative; height: var(--bv-avatar-s); }
 .bv-root .bvb-clubedge-cluster { position: absolute; top: 0; transform: translateX(calc(var(--bv-avatar-s) / -2)); }
 .bv-root .bvb-clubedge-cluster > * + * { margin-inline-start: calc(var(--bv-avatar-s) * -.25); }
-.bv-root .bvb-clubedge-cluster.is-before-me { transform: translateX(calc(-100% - var(--bv-avatar-s) / 2 - var(--bv-ring) * 2)); }
+.bv-root .bvb-clubedge-cluster.is-before-me { transform: translateX(calc(-100% - var(--bv-avatar-s) / 2 - var(--bv-ring) * 2 - var(--bv-space-1))); }
+.bv-root .bvb-clubedge-cluster.is-after-me { transform: translateX(calc(var(--bv-avatar-s) / 2 + var(--bv-ring) * 2 + var(--bv-space-1))); }
 .bv-root .bvb-clubedge-me { position: absolute; top: 0; z-index: 2; transform: translateX(calc(var(--bv-avatar-s) / -2)); }
 .bv-root .bvb-clubedge-me .bvb-avatar { box-shadow: 0 0 0 var(--bv-ring) var(--bv-paper), 0 0 0 calc(var(--bv-ring) * 2) var(--bv-green); }
 .bv-root .bvb-clubedge-who { display: inline-flex; }
