@@ -22,8 +22,13 @@ const attempt = { id: attemptId, state: "reading", started_on: "2026-10-01", end
 
 const test = base.extend({
   app: [async ({ page, baseURL }, provide) => {
-    const state = { authenticated: false, delay: 450, hold: {}, requests: [] };
-    const wait = async key => { await new Promise(done => setTimeout(done, state.delay)); if (state.hold[key]) await state.hold[key]; };
+    // `waiting` counts requests still inside their delay, so a test can let earlier ones land before it sets a hold that would catch them.
+    const state = { authenticated: false, delay: 450, hold: {}, requests: [], waiting: {} };
+    const wait = async key => {
+      state.waiting[key] = (state.waiting[key] || 0) + 1;
+      try { await new Promise(done => setTimeout(done, state.delay)); if (state.hold[key]) await state.hold[key]; }
+      finally { state.waiting[key] -= 1; }
+    };
     await page.route("**/*", async route => {
       const url = new URL(route.request().url());
       if (url.origin === "https://covers.openlibrary.org") return route.abort();
@@ -188,6 +193,8 @@ test("revisiting My Books is instant from the cache", async ({ page, app }) => {
   await expect(page.getByRole("heading", { level: 3, name: "Nav Book 1", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Home", exact: true }).first().click();
   await expect(page.getByRole("heading", { level: 1, name: /^(Home|Good (morning|afternoon|evening), .+)$/ })).toBeVisible();
+  // The first visit's own refresh of the shelf may still be in its delay; the hold below would catch it and nothing would be kept.
+  await expect.poll(() => app.waiting.library || 0).toBe(0);
   let release; app.hold.library = new Promise(done => { release = () => { app.hold.library = null; done(); }; });
   await page.getByRole("link", { name: "My Books", exact: true }).first().click();
   await expect(page.getByRole("heading", { level: 3, name: "Nav Book 1", exact: true })).toBeVisible();
