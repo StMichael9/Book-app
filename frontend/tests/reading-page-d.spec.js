@@ -184,7 +184,7 @@ for (const theme of ["light", "dark"]) for (const where of ["home"]) test(`after
     await openHome(page); await home(page).fill("100%");
     await page.getByRole("button", { name: "Save page", exact: true }).click();
     await page.getByRole("button", { name: "Yes, finished", exact: true }).click();
-    scope = page.locator(".bv-now-card.is-finished");
+    scope = page.locator(".bv-home-finished");
   }
   await scope.getByRole("button", { name: "Loved it", exact: true }).click();
   const loved = scope.getByRole("button", { name: "Loved it", exact: true });
