@@ -1,9 +1,9 @@
 /* The reading page (/my-books/:entryId), rebuilt on the blocks (8 Dec 2026): a bar, a hero over the cover's own colour, the progress and its
    one primary, then Notes, Your reading and About. Tokens only; the blocks carry the buttons, rows, fields, chips, menu and sheets. */
 
-.bv-root .bvr-page { --bvr-wash: var(--bv-soft); position: relative; overflow-x: clip; padding-bottom: var(--bv-gap-section); }
+.bv-root .bvr-page { --bvr-wash: var(--bv-soft); position: relative; padding-bottom: var(--bv-gap-section); }
 .bv-root .bvr-hero { position: relative; z-index: 2; isolation: isolate; display: grid; gap: var(--bv-space-5); padding: var(--bv-space-3) 0 var(--bv-space-8); }
-.bv-root :is(.bvr-hero, .bvr-bar)::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--bv-space-3) * -1) -100vw 0; background: linear-gradient(to bottom, color-mix(in oklab, var(--bvr-wash) 24%, var(--bv-paper)), var(--bv-paper)); }
+.bv-root :is(.bvr-hero, .bvr-bar)::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--bv-space-3) * -1) calc(50% - 50vw) 0; background: linear-gradient(to bottom, color-mix(in oklab, var(--bvr-wash) 24%, var(--bv-paper)), var(--bv-paper)); }
 .bv-root .bvr-bar::before { content: none; }
 .bv-root .bvr-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--bv-space-3); }
 .bv-root .bvr-back svg { width: var(--bv-space-5); height: var(--bv-space-5); }
@@ -112,3 +112,6 @@
 .bv-root .bvr-fields { display: grid; gap: var(--bv-space-4); border: 0; padding: 0; margin: 0; min-width: 0; }
 .bv-root .bvr-manage { display: grid; gap: var(--bv-space-1); justify-items: start; margin-inline-start: calc(var(--bv-space-2) * -1); }
 .bv-root .bvr-start .bvb-btn--text[aria-pressed="true"] svg { width: var(--bv-space-4); height: var(--bv-space-4); }
+
+/* The wash runs to the edges of the screen, so the page clips what pokes past it sideways. */
+.bv-root:has(.bvr-page) { overflow-x: clip; }

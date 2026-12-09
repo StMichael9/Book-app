@@ -536,7 +536,7 @@ test.describe("live reading dates use the reader's local calendar day", () => {
     Object.assign(app.attempt, { state: "finished", started_on: "2026-09-01", ended_on: "2026-10-01" });
     app.entries.get(101).reading_state = "finished";
     await page.goto("/my-books/101");
-    await page.getByRole("button", { name: "Read it again", exact: true }).click();
+    await (await item(page, "Read it again")).click();
     await page.getByRole("button", { name: "Start a new reading", exact: true }).click();
     await expect.poll(() => liveWrites(app).length).toBe(1);
     expect(liveWrites(app)[0]).toMatchObject({ method: "PUT", body: { entry_id: 101, state: "reading", started_on: "2026-10-22" } });
@@ -581,7 +581,7 @@ test.describe("live reading dates use the reader's local calendar day", () => {
     Object.assign(app.attempt, { state: "finished", started_on: "2026-09-01", ended_on: "2026-10-01" });
     app.entries.get(101).reading_state = "finished";
     await page.goto("/my-books/101");
-    await page.getByRole("button", { name: "Mark as reading", exact: true }).click();
+    await (await item(page, "Mark as reading")).click();
     await expect.poll(() => liveWrites(app).length).toBe(1);
     expect(liveWrites(app)[0].body).toMatchObject({ state: "reading" });
     expect(liveWrites(app)[0].body).not.toHaveProperty("started_on");
@@ -656,6 +656,13 @@ test("foundations screenshots: My Books, workspace, home", async ({ page, app })
 
 // The reading page, Direction D: what is kept from the old workspace tests, in the new layout. The page's box, finished prompt,
 // journal and menu are covered in reading-page-d.spec.js.
+
+// "Read it again" and "Mark as reading" are items of the page's ⋯ menu (above Remove from My Books); this opens it and returns the item.
+const item = async (page, name) => {
+  const trigger = page.locator('.bvr-bar').getByRole('button', { name: /^Options for/ });
+  if (await trigger.count() && (await trigger.getAttribute('aria-expanded')) !== 'true') await trigger.click();
+  return page.getByRole('menuitem', { name, exact: true });
+};
 const pageBox = page => page.getByRole("textbox", { name: /^Page or %/ });
 
 for (const theme of ["light", "dark"]) test(`the reading page is book-first and fits every width; ${theme}`, async ({ page, app }) => {
@@ -738,7 +745,8 @@ test("a thought renders as plain text, edits from its row's menu and keeps a fai
   await page.getByRole("button", { name: "Add note", exact: true }).click();
   await expect(page.locator(".bv-notes li")).toContainText(thought);
   expect(await page.evaluate(() => window.noteExecuted)).toBeUndefined();
-  expect(app.attempt.note).toBe(thought);
+  expect(app.attempt.note).toMatch(/^40% · \d{1,2} [A-Z][a-z]{2}\n/);
+  expect(app.attempt.note).toContain(thought);
   await page.getByRole("button", { name: /^Options for note: <img/ }).click();
   await page.getByRole("menuitem", { name: "Edit" }).click();
   const field = page.getByLabel("Edit note", { exact: true });
@@ -752,7 +760,7 @@ test("a thought renders as plain text, edits from its row's menu and keeps a fai
   app.contextFails = false;
   await dialog.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.locator(".bv-notes li")).toContainText("A changed thought");
-  expect(app.attempt.note).toBe("A changed thought");
+  expect(app.attempt.note).toMatch(/\nA changed thought$/);
 });
 
 test("the save reason is a journal line and edits in place, apart from the reading's note", async ({ page, app }) => {

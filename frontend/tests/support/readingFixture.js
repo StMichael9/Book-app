@@ -11,10 +11,12 @@ export const NOTES = [
   "Evan becoming more of a father figure: who he needs to be for Joey, and what Jack was for him.",
   "A fourth thought, so See all has something to show.",
 ];
+// Each note keeps its page and day as the first line of its paragraph (see readingNotes.js).
+export const NOTE_METAS = ["p. 350 · 1 Dec", "p. 360 · 4 Dec", "p. 370 · 6 Dec", "p. 380 · 7 Dec"];
 const DAYS = [[26, "2026-11-26", 274], [28, "2026-11-28", 313], [1, "2026-12-01", 350], [4, "2026-12-04", 360], [7, "2026-12-07", 380]]
   .map(([, day, last], index, all) => ({ day, unit: "pages", first_value: index ? all[index - 1][2] : 240, last_value: last }));
 const attempt = (changes = {}) => ({ id: "a1", state: "reading", started_on: "2026-11-13", ended_on: null, progress_unit: "pages", progress_value: 380, total_pages: 406,
-  note: NOTES.join("\n\n"), reaction: null, updated_at: "2026-12-07T10:00:00Z", ...changes });
+  note: NOTES.map((text, index) => `${NOTE_METAS[index]}\n${text}`).join("\n\n"), reaction: null, updated_at: "2026-12-07T10:00:00Z", ...changes });
 const entry = (changes = {}) => ({ id: 101, book_id: 1, book: BOOK, is_owned: true, is_wanted: false, version: 3, reading_state: "reading", private_title: null, private_author: null,
   save_note: null, created_at: "2026-10-01T00:00:00Z", updated_at: "2026-12-07T10:00:00Z", ...changes });
 

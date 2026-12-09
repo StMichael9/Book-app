@@ -186,6 +186,8 @@ export function ReadingWorkspacePage() {
   const menuItems = entry ? [pin.item, ...lending.items,
     entry.book_id && { id: "list", label: "Add to a list", onSelect: () => setListOpen(true) },
     attempt && { id: "dates", label: "Edit dates and page count", onSelect: () => openDraft("progress", attempt) },
+    terminal && { id: "reread", label: "Read it again", onSelect: () => { if (!blocked) setReread({ entry, editionId }); } },
+    terminal && { id: "mark", label: "Mark as reading", onSelect: () => { if (!blocked) markAsReading(); } },
     library.privacyControls && { id: "remove", label: "Remove from My Books", danger: true, onSelect: () => setRemoval({ entry }) }].filter(Boolean) : [];
   const word = attempt ? STATE_WORD[attempt.state] : entry?.is_wanted ? "Want to read" : "Not started";
   const tint = usableTint(book?.cover_color ?? seed?.book?.cover_color);
@@ -225,9 +227,6 @@ export function ReadingWorkspacePage() {
         {terminal && <div className="bvr-progress-area">
           <ReadingReaction key={attempt.id} entry={entry} attempt={attempt} readOnly={library.readOnly} minVersion={minVersion} onSaved={accept} headingRef={moment ? finishHeading : undefined} />
           {moment?.state === "finished" && library.nextRead && <UpNextCard key={`${auth.sessionGeneration}:${entryId}`} currentEntryId={entry.id} enabled />}
-          {!library.readOnly && <div className="bvr-quiet" role="group" aria-label="Reading actions">
-            <Button kind="text" disabled={blocked} onClick={() => setReread({ entry, editionId })}>Read it again</Button></div>}
-          {!library.readOnly && <p className="bvr-undo">{moment ? `${moment.state === "dnf" ? "Stopped" : "Finished"} by mistake?` : "Still reading it?"} <Button kind="text" disabled={blocked} onClick={markAsReading}>Mark as reading</Button></p>}
         </div>}
         {command.error && <p role="alert" className="bvr-notice">{command.error} <Button kind="text" onClick={request.retry}>Reload current reading</Button></p>}
         {request.error && <p role="alert" className="bvr-notice">Your reading couldn’t refresh. <Button kind="text" onClick={request.retry}>Try again</Button></p>}
