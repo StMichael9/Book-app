@@ -26,7 +26,9 @@
 .bv-root .bv-mybooks-band .bvb-tabs { margin-inline: calc(var(--bv-page-x) * -1); padding-inline: var(--bv-page-x); }
 
 /* Under the band: the search field, then one line of controls. On a desktop they share one line. */
-.bv-root .bv-mybooks-body { padding-block: var(--bv-space-4) var(--bv-gap-section); }
+/* Specific enough to beat the generic container padding: the search field sits clear of the band. */
+.bv-root .bv-mybooks .bv-mybooks-body { padding-block: var(--bv-space-5) var(--bv-gap-section); }
+@media (min-width: 901px) { .bv-root .bv-mybooks .bv-mybooks-body { padding-block-start: var(--bv-space-6); } }
 .bv-root .bv-mybooks-find { display: grid; gap: var(--bv-space-3); }
 .bv-root .bv-mybooks-find form { min-width: 0; }
 .bv-root .bv-mybooks-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--bv-space-3); }
@@ -82,8 +84,10 @@
 .bv-root .bv-mybooks-showing { margin: 0; font-size: var(--bv-fs-helper); color: var(--bv-muted); }
 .bv-root .bv-mybooks-switch { margin: var(--bv-gap-section) 0 0; }
 
-/* The Sort and filters sheet: groups with a small heading each. The groups scroll inside the sheet; the action bar stays in view. */
-.bv-root .bv-mybooks-filters { display: grid; gap: var(--bv-space-6); max-height: 60svh; overflow-y: auto; padding: var(--bv-space-2); margin: calc(var(--bv-space-2) * -1); }
+/* The Sort and filters sheet: groups with a small heading each. The action bar stays in view. */
+.bv-root .bv-mybooks-filters { display: grid; gap: var(--bv-space-6); padding: var(--bv-space-2); margin: calc(var(--bv-space-2) * -1); }
+/* On a phone the sheet itself scrolls and its action bar stays pinned; on a desktop the groups scroll above the bar. */
+@media (min-width: 701px) { .bv-root .bv-mybooks-filters { max-height: 60svh; overflow-y: auto; } }
 .bv-root .bv-mybooks-grouphead { margin: 0 0 var(--bv-space-2); font: 600 var(--bv-fs-helper)/1.4 var(--bv-body); color: var(--bv-ink); }
 .bv-root .bv-mybooks-filters section > .bvb-btn { margin-top: var(--bv-space-1); }
 

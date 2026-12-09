@@ -112,7 +112,7 @@ for (const [theme, width, height] of VARIANTS) {
   });
 
   test(`my books, filters on with their chips ${suffix}`, async ({ page }) => {
-    await open(page, `/my-books?length=short&subject=${genreId("fantasy")}&owned=1&status=finished`);
+    await open(page, `/my-books?length=short&subject=${genreId("fantasy")}&status=finished`);
     await expect(page.getByRole("group", { name: "Active filters" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Remove Short" })).toBeVisible();
     await shoot(page, "filters-on", width, theme);
@@ -125,6 +125,16 @@ for (const [theme, width, height] of VARIANTS) {
     await expect(sheet).toBeVisible();
     await page.waitForTimeout(400);
     await shoot(page, "sheet", width, theme, sheet);
+  });
+
+  test(`my books, the Sort and filters sheet scrolled to Author ${suffix}`, async ({ page }) => {
+    await open(page);
+    await page.getByRole("button", { name: "Sort and filters" }).click();
+    const sheet = page.getByRole("dialog", { name: "Sort and filters" });
+    await expect(sheet).toBeVisible();
+    await sheet.getByRole("button", { name: "All authors" }).scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    await shoot(page, "sheet-author", width, theme, sheet);
   });
 
   test(`my books, the author finder ${suffix}`, async ({ page }) => {

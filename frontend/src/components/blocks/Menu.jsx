@@ -54,7 +54,7 @@ export function Menu({ label, items, title, clear = false, onBand = false }) {
   return <div className="bvb-menu" onKeyDown={keys}>
     <Button ref={trigger} kind="icon" clear={clear} onBand={onBand} aria-label={label} aria-haspopup="menu" aria-expanded={open} aria-controls={popover ? id : undefined} onClick={() => setOpen(value => !value)}><MoreHorizontal aria-hidden="true" /></Button>
     {popover && <div ref={panel} id={id} className={`bvb-popover bvb-reveal bvb-reveal--rise${wide ? " bvb-popover--detail" : ""}`} role="menu" aria-label={label}><MenuItems items={items} onPick={pick} /></div>}
-    {phone && <Sheet open={open} onClose={() => setOpen(false)} title={title || label} width="list">
+    {phone && <Sheet open={open} onClose={() => setOpen(false)} title={title || label} width="form">
       <ListRows>{ordered(items).map(item => <ListRow key={item.id} full={Boolean(item.detail)} lead={item.icon && <RowIcon icon={item.icon} />} title={item.label} detail={item.detail} danger={item.danger} onClick={() => pick(item)} />)}</ListRows>
     </Sheet>}
   </div>;

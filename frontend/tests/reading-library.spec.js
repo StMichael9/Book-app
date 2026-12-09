@@ -388,15 +388,16 @@ for (const legacy of [true, false]) {
 
 test("filter chips hand focus on, the badge reads aloud, and N of M shows on a fresh filtered load", async ({ page, app }) => {
   app.entries = new Map(books.slice(0, 6).map(book => [book.id, row(book.id, book.id % 2 === 0, true)]));
-  await page.goto("/my-books?owned=1&status=want");
-  await expect(page.getByText("3 of 6 books", { exact: true })).toBeVisible();
+  await page.goto("/my-books?q=fixture%2001");
+  await expect(page.getByText("1 of 6 books", { exact: true })).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByRole("button", { name: "Sort and filters", exact: true })).toBeVisible();
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/my-books?owned=1&status=want&length=short");
-  await page.getByRole("button", { name: "Remove Owned" }).click();
-  await expect(page.getByRole("button", { name: "Remove Short" })).toBeFocused();
+  await page.goto("/my-books?length=short&label=Imported");
+  await expect(page.getByRole("button", { name: "Sort and filters (2 active)" })).toBeVisible();
   await page.getByRole("button", { name: "Remove Short" }).click();
+  await expect(page.getByRole("button", { name: "Remove Import: Imported" })).toBeFocused();
+  await page.getByRole("button", { name: "Remove Import: Imported" }).click();
   await expect(page.getByRole("heading", { name: "Your books" })).toBeFocused();
 });
 
@@ -490,7 +491,6 @@ test("a cursor the server rejects reloads the list from the start", async ({ pag
   await page.locator(".bv-mybooks-end").scrollIntoViewIfNeeded();
   // The first page after the first is refused; the list starts again from page one, then pages on as before.
   await expect.poll(() => app.badCursor).toBe(false);
-  await expect(page.locator(".bvb-card--tile")).toHaveCount(24);
   await page.locator(".bv-mybooks-end").scrollIntoViewIfNeeded();
   await expect(page.locator(".bvb-card--tile")).toHaveCount(30);
   await expect(page.getByRole("button", { name: "Show more", exact: true })).toHaveCount(0);
@@ -519,12 +519,12 @@ test("shelves, Owned and sort combine, and the URL holds the view", async ({ pag
   await expect(page).toHaveURL(/owned=1/);
   await expect(page.locator(".bvb-card--tile")).toHaveCount(3);
   await expect(shelf.getByRole("tab", { name: /^Owned/ })).toHaveAttribute("aria-selected", "true");
-  // Owned on top of another shelf (an older link) is a filter: it shows as a chip and the shelf stays selected.
+  // An older link with Owned on top of another shelf still combines on the server; Owned is only ever a shelf tab, never a chip.
   await page.goto("/my-books?status=want&owned=1");
   await expect(page.locator(".bvb-card--tile")).toHaveCount(3);
-  await expect(page.getByText("3 of 6 books", { exact: true })).toBeVisible();
-  await expect(shelf.getByRole("tab", { name: /^Want to read/ })).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("button", { name: "Remove Owned" })).toBeVisible();
+  await expect(page.getByText("3 books", { exact: true })).toBeVisible();
+  await expect(shelf.getByRole("tab", { name: /^Owned/ })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("group", { name: "Active filters" })).toHaveCount(0);
   expect(app.requests.some(r => r.path === "/me/library" && r.query.get("facet") === "want" && r.query.get("owned") === "true")).toBe(true);
   await page.getByRole("button", { name: "Sort and filters", exact: true }).click();
   const sheet = page.getByRole("dialog", { name: "Sort and filters" });

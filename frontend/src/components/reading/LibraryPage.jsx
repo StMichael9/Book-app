@@ -91,10 +91,10 @@ export default function LibraryPage() {
   if (request.data && request.data !== held) setHeld(request.data);
   const page = request.data || held;
   const refreshing = request.loading && Boolean(held);
-  // The Owned shelf is the Owned flag on its own; the flag with another shelf is a filter, shown as a chip.
-  const ownedShelf = state.owned && state.shelf === "all";
+  // Owned is a shelf of its own (the tab), never a filter chip.
+  const ownedShelf = state.owned;
   const filterCount = activeFilterCount(state);
-  const narrowed = Boolean(state.q || state.label || filterCount || (state.owned && !ownedShelf));
+  const narrowed = Boolean(state.q || state.label || filterCount);
   // The size of the whole library, for "N of M": one small unfiltered request, only while something narrows the list.
   const everything = useRequest(() => loadLibraryPage(defaultLibraryState(), "", 1), `library-size:${auth.sessionGeneration}:${library.revision}`, narrowed);
   const unfiltered = everything.data?.counts?.all ?? null;
@@ -188,13 +188,12 @@ export default function LibraryPage() {
   }, [paramsText]);
   // What narrows the list shows as small chips under the controls: each one comes off with its ×. The search words are in the field itself.
   const chips = [
-    state.owned && !ownedShelf && ["owned", "Owned", () => apply({ ...state, owned: false })],
     ...FILTER_GROUPS.flatMap(group => state[group].map(value => [`${group}:${value}`, labelFor(group, value), () => toggle(group, value)])).filter(chip => chip[1]),
     state.label && ["label", `Import: ${state.label}`, () => apply({ ...state, label: "" })],
   ].filter(Boolean);
   const clearAll = () => { focusChip.current = -1; apply({ ...clearFilters(state), owned: ownedShelf }); setDraft(""); };
   const clearFilterSheet = () => apply({ ...state, subject: [], author: [], length: [], label: "", owned: ownedShelf });
-  const filtersOn = filterCount > 0 || Boolean(state.label) || (state.owned && !ownedShelf);
+  const filtersOn = chips.length > 0;
   const showCount = `Show ${books(total)}`;
   const menuItems = [...(canLend ? [scanItem] : []), ...(library.libraryImport && !library.readOnly ? [{ id: "import", label: "Import from Goodreads or StoryGraph", detail: "Bring your shelves, reading dates and notes", icon: Download, to: "/my-books/import" }] : [])];
   const cardProps = { readingActions: library.readingActions, navigationState: { libraryReturn: location.key }, onOpen: rememberView };
@@ -217,7 +216,7 @@ export default function LibraryPage() {
         <div className="bv-mybooks-controls">
           {page ? <p className="bv-mybooks-count" role="status">{narrowed && unfiltered != null && unfiltered >= total ? `${total} of ${books(unfiltered)}` : books(total)}</p> : <span />}
           <div className="bv-mybooks-tools">
-            <Button kind="secondary" size="compact" onClick={() => setSheet(true)}><SlidersHorizontal aria-hidden="true" />Sort and filters{filterCount > 0 && <><span className="bv-mybooks-badge" aria-hidden="true">{filterCount}</span><span className="bv-sr-only">{` (${filterCount} active)`}</span></>}</Button>
+            <Button kind="secondary" size="compact" onClick={() => setSheet(true)}><SlidersHorizontal aria-hidden="true" />Sort and filters{chips.length > 0 && <><span className="bv-mybooks-badge" aria-hidden="true">{chips.length}</span><span className="bv-sr-only">{` (${chips.length} active)`}</span></>}</Button>
             <div className="bv-mybooks-view" role="group" aria-label="View">
               {[["covers", "Covers", LayoutGrid], ["list", "List", List]].map(([id, label, Icon]) => <Button key={id} kind="icon" size="compact" clear aria-label={label} aria-pressed={view === id} onClick={() => changeView(id)}><Icon aria-hidden="true" /></Button>)}
             </div>

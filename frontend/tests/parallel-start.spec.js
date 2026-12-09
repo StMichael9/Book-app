@@ -118,7 +118,7 @@ test("Home: with the hint set, every page request starts before the account chec
 test("My Books: the library page starts with the account check and is requested once", async ({ page, app }) => {
   await withHint(page);
   await page.goto("/my-books");
-  await expect(page.locator(".bv-personal-book").first()).toBeVisible();
+  await expect(page.locator(".bvb-card--tile").first()).toBeVisible();
   const answered = refreshEnd(app);
   for (const path of ["/me/profile", "/me/reading-capabilities", "/me/library"]) {
     expect(app.calls(path).length, `${path} is requested once`).toBe(1);

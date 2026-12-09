@@ -135,7 +135,8 @@
 @media (hover: hover) { .bv-root .bvb-chip:hover:not([aria-pressed="true"], .bv-root :disabled, .bv-root :has(input:checked)) { background: color-mix(in srgb, var(--bv-soft), var(--bv-ink) 6%); } }
 
 /* ---- 6. Tabs ---- */
-.bv-root .bvb-tabs { display: flex; gap: var(--bv-space-2); overflow-x: auto; scrollbar-width: none; padding-block: var(--bv-space-1); margin-block: calc(var(--bv-space-1) * -1); }
+/* Positioned, so the hidden spaces inside the tabs stay inside the scroller instead of widening the page. */
+.bv-root .bvb-tabs { position: relative; display: flex; gap: var(--bv-space-2); overflow-x: auto; scrollbar-width: none; padding-block: var(--bv-space-1); margin-block: calc(var(--bv-space-1) * -1); }
 .bv-root .bvb-tabs::-webkit-scrollbar { display: none; }
 .bv-root .bvb-tab { flex: none; display: inline-flex; align-items: center; gap: var(--bv-space-1); min-height: var(--bv-hit); padding: 0 var(--bv-space-4); border: 0; border-radius: var(--bv-r-pill); background: var(--bv-soft); color: var(--bv-ink); font: 600 var(--bv-fs-body)/1.25 var(--bv-body); cursor: pointer; }
 .bv-root .bvb-tab[aria-selected="true"] { background: var(--bv-green); color: var(--bv-on-green); }
