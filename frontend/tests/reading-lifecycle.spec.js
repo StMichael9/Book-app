@@ -745,8 +745,7 @@ test("a thought renders as plain text, edits from its row's menu and keeps a fai
   await page.getByRole("button", { name: "Add note", exact: true }).click();
   await expect(page.locator(".bv-notes li")).toContainText(thought);
   expect(await page.evaluate(() => window.noteExecuted)).toBeUndefined();
-  expect(app.attempt.note).toMatch(/^40% · \d{1,2} [A-Z][a-z]{2}\n/);
-  expect(app.attempt.note).toContain(thought);
+  expect(app.attempt.note).toBe(thought);
   await page.getByRole("button", { name: /^Options for note: <img/ }).click();
   await page.getByRole("menuitem", { name: "Edit" }).click();
   const field = page.getByLabel("Edit note", { exact: true });
@@ -760,7 +759,7 @@ test("a thought renders as plain text, edits from its row's menu and keeps a fai
   app.contextFails = false;
   await dialog.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.locator(".bv-notes li")).toContainText("A changed thought");
-  expect(app.attempt.note).toMatch(/\nA changed thought$/);
+  expect(app.attempt.note).toBe("A changed thought");
 });
 
 test("the save reason is a journal line and edits in place, apart from the reading's note", async ({ page, app }) => {

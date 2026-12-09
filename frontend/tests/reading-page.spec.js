@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test, NOTES, NOTE_METAS, paused, notStarted, withClub } from "./support/readingFixture.js";
+import { test, NOTES, paused, notStarted, withClub } from "./support/readingFixture.js";
 
 // The reading page (/my-books/:entryId), rebuilt on the blocks (8 Dec 2026): the page box on the page, day ticks, notes by page, the finished
 // moment, the ⋯ menu. Every API call is mocked from the contract; `app` holds what the "server" has and what the app sent.
@@ -165,7 +165,6 @@ test("Notes: the heading line has See all, the line says only you see them, thre
   await expect(notes.getByText("Only you can see your notes.", { exact: true })).toBeVisible();
   await expect(notes.locator("li")).toHaveCount(3);
   await expect(notes.locator("li").first()).toContainText(NOTES[3]);
-  await expect(notes.locator("li").first().locator(".bvr-note-meta")).toHaveText(NOTE_METAS[3]);
   await notes.getByRole("button", { name: "See all", exact: true }).click();
   await expect(page.getByRole("dialog").locator("li")).toHaveCount(4);
 });
@@ -176,10 +175,9 @@ test("Write a thought about this book opens the note sheet; Add note appends and
   await page.getByRole("button", { name: "Write a thought about this book" }).click();
   await page.getByRole("textbox", { name: "Write a thought about this book" }).fill("The halls again.");
   await page.getByRole("button", { name: "Add note", exact: true }).click();
-  await expect.poll(() => last(app)).toEqual({ expected_version: 3, note: expect.stringMatching(/^First thought\.\n\np\. 380 · \d{1,2} [A-Z][a-z]{2}\nThe halls again\.$/) });
+  await expect.poll(() => last(app)).toEqual({ expected_version: 3, note: "First thought.\n\nThe halls again." });
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.locator(".bv-notes li").first()).toContainText("The halls again.");
-  await expect(page.locator(".bv-notes li").first().locator(".bvr-note-meta")).toHaveText(/^p\. 380 · \d{1,2} [A-Z][a-z]{2}$/);
   expect(last(app)).not.toHaveProperty("progress_value");
 });
 
