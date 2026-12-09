@@ -22,8 +22,8 @@ def book(id, title, *, popularity=None, quality=None, listed=True, complete=True
                    authors=frozenset(authors or ()))
 
 
-def plan_of(books, shelved=(), source_aliases=None, ol=None, popularity=None, describe=None, authors=None):
-    return cc.make_plan(books, set(shelved), source_aliases or {}, ol or {}, popularity or {}, describe, authors)
+def plan_of(books, shelved=(), source_aliases=None, ol=None, popularity=None, describe=None, authors=None, **options):
+    return cc.make_plan(books, set(shelved), source_aliases or {}, ol or {}, popularity or {}, describe, authors, **options)
 
 
 def deleted(plan, reason=None):
@@ -33,7 +33,7 @@ def deleted(plan, reason=None):
 # --- rule 1 -----------------------------------------------------------------------------------------------------------
 
 def test_hidden_low_quality_and_derivative_books_are_deleted_and_the_rest_kept():
-    books = [book(1, "Fine Book", popularity=5), book(2, "Hidden", listed=False), book(3, "Poor", quality=40, listed=False),
+    books = [book(1, "Fine Book", popularity=5), book(2, "Hidden", listed=False, author=None), book(3, "Poor", quality=40, listed=False, author=None),
              book(4, "Atomic Habits Journal"), book(5, "Summary of Fine Book"), book(6, "Study Guide: Fine"), book(7, "Workbook for X")]
     plan = plan_of(books)
     assert deleted(plan, "hidden") == {2} and deleted(plan, "low_quality") == {3}
@@ -110,7 +110,7 @@ def test_missing_popularity_is_filled_and_an_existing_score_is_not_replaced():
 
 
 def test_the_report_has_counts_samples_and_the_source_aliases_answer():
-    plan = plan_of([book(1, "Fine", popularity=1), book(2, "Hidden One", listed=False)])
+    plan = plan_of([book(1, "Fine", popularity=1), book(2, "Hidden One", listed=False, author=None)])
     text_ = cc.report(plan, 300.0, {"rows": 5, "mb": 72})
     assert "Books before: **2**" in text_ and "Hidden One" in text_ and "NOT safe to delete" in text_ and "72 MB" in text_
 
@@ -153,7 +153,7 @@ def _reader(db, models):
 
 def changes(**parts):
     return {"version": cc.CHANGES_VERSION, "deletes": [], "merges": [], "years": [], "popularity": [], "descriptions": [],
-            "author_merges": [], "unlist": [], **parts}
+            "author_merges": [], "unlist": [], "relist": [], **parts}
 
 
 def delete_entry(item, reason="hidden"):
@@ -375,3 +375,107 @@ def test_apply_unlists_by_quality_score_and_never_a_book_a_reader_holds(world):
     assert first["unlisted"] == 1
     assert db.get(models.Book, ids[0]).is_listed is False and db.get(models.Book, ids[0]).quality_score == 59
     assert db.get(models.Book, ids[1]).is_listed is True
+
+
+# --- T86: exclusions -----------------------------------------------------------------------------------------------------------
+
+def test_a_protected_book_is_never_deleted_but_is_still_filled_and_an_older_one_goes():
+    pop = [book(i, f"Pop {i}", popularity=float(i)) for i in range(1, 6)]               # median 3
+    new = book(900, "New Blank", description=None, popularity=1.0, source="/works/OL900W")
+    old = book(10, "Old Blank", description=None, popularity=1.0, source="/works/OL10W", author=2)
+    plan = plan_of(pop + [new, old], ol={"/works/OL900W": {"description": "Found it."}}, protect_from_id=900)
+    assert deleted(plan) == {10}
+    assert [d["id"] for d in plan.descriptions] == [900] and plan.facts["protected_saved"] == 1
+    assert "Protected (id ≥ 900): 1 books that would otherwise have been deleted" in cc.report(plan, 1.0)
+
+
+def test_a_protected_hidden_low_quality_or_derivative_book_stays_and_protection_is_off_by_default():
+    books = [book(5, "Hidden", listed=False, author=None), book(950, "Hidden New", listed=False, author=None), book(951, "Poor New", quality=10, listed=False, author=None),
+             book(952, "Summary of Something", popularity=9)]
+    assert deleted(plan_of(books, protect_from_id=900)) == {5}
+    assert deleted(plan_of(books)) == {5, 950, 951, 952}
+
+
+def test_a_protected_copy_can_be_kept_in_a_merge_but_is_never_folded_away():
+    kept = book(1, "Twin", popularity=9)
+    new_twin = book(901, "Twin", popularity=1)
+    old_twin = book(2, "Twin", popularity=2)
+    plan = plan_of([kept, new_twin, old_twin], protect_from_id=900)
+    assert [(m["keep"], [d["id"] for d in m["drops"]]) for m in plan.merges] == [(1, [2])]
+    better_new = book(902, "Other", popularity=9)
+    plan = plan_of([better_new, book(3, "Other", popularity=1)], protect_from_id=900)
+    assert [(m["keep"], [d["id"] for d in m["drops"]]) for m in plan.merges] == [(902, [3])]
+
+
+def test_the_last_copy_of_a_popular_work_is_kept_and_relisted_and_the_other_copy_goes():
+    median_makers = [book(i, f"Pop {i}", popularity=float(i), author=5) for i in range(1, 6)]    # median 3
+    books = median_makers + [book(20, "Jane Eyre", listed=False, popularity=50, author=9), book(21, "Jane Eyre", listed=False, popularity=7, author=9)]
+    plan = plan_of(books)
+    assert deleted(plan) == {21} and [r["id"] for r in plan.relist] == [20] and plan.relist[0]["why"] == "last_copy"
+    assert plan.facts["last_copy_kept"] == 1 and plan.facts["last_copy_relisted"] == 1 and plan.facts["delete_reasons"]["hidden"] == 1
+    text_ = cc.report(plan, 1.0)
+    assert "Kept as last copy of a work (not deleted): 1 (relisted: 1)" in text_ and "relisted: Jane Eyre (id 20)" in text_
+
+
+def test_an_unpopular_or_unlistable_last_copy_is_deleted_like_any_hidden_book():
+    makers = [book(i, f"Pop {i}", popularity=float(i), author=5) for i in range(1, 6)]
+    books = makers + [book(30, "Obscure", listed=False, popularity=1, author=9, description=None),
+                      book(31, "Poor Work", listed=False, quality=20, popularity=None, author=9)]
+    plan = plan_of(books)
+    assert deleted(plan) == {30, 31} and plan.relist == [] and plan.facts["last_copy_kept"] == 0
+
+
+def test_a_work_with_a_listed_copy_or_a_shelved_copy_or_a_derivative_copy_is_unchanged():
+    makers = [book(i, f"Pop {i}", popularity=float(i), author=5) for i in range(1, 6)]
+    listed = [book(40, "Has Listed", author=9), book(41, "Has Listed", listed=False, author=9)]
+    assert deleted(plan_of(makers + listed)) == {41}
+    shelved = [book(50, "Shelf", listed=False, author=9), book(51, "Shelf", listed=False, author=9)]
+    assert deleted(plan_of(makers + shelved, shelved={50})) == {51}
+    new = [book(60, "Fresh", listed=False, author=9), book(901, "Fresh", listed=False, author=9)]
+    assert deleted(plan_of(makers + new, protect_from_id=900)) == {60}                   # a protected copy is still there: nothing special
+    assert plan_of(makers + new, protect_from_id=900).relist == []
+
+
+def test_a_last_copy_without_the_cover_pages_or_year_is_not_relisted():
+    makers = [book(i, f"Pop {i}", popularity=float(i), author=5) for i in range(1, 6)]
+    bare = book(70, "Bare", listed=False, popularity=50, author=9)
+    bare.listable = False
+    plan = plan_of(makers + [bare])
+    assert plan.relist == [] and deleted(plan) == {70} and plan.facts["last_copy_kept"] == 0
+
+
+def test_skipping_the_unlisting_still_reports_the_candidates():
+    books = [book(1, "Principles of Anatomy and Physiology"), book(2, "The Hobbit")]
+    plan = plan_of(books)
+    assert [u["id"] for u in plan.unlist] == [1]                                        # off by default in the function
+    skipped = cc.make_plan(books, set(), {}, {}, {}, skip_unlist=True)
+    assert skipped.as_json()["unlist"] == [] and [u["id"] for u in skipped.unlist_candidates] == [1]
+    assert skipped.facts["unlist_candidates"] == 1
+    text_ = cc.report(skipped, 1.0)
+    assert "Not applied: textbook/reference candidates for review: 1" in text_ and "Principles of Anatomy and Physiology (title)" in text_
+
+
+def test_apply_relists_a_hidden_low_quality_copy_in_the_one_transaction_and_a_dry_run_rolls_back(world):
+    models, db = world.models, world.db
+    hidden = world.make("Last Copy", popularity=40)
+    hidden.quality_score = 20
+    bare = world.make("No Cover")
+    bare.quality_score, bare.cover_image_url = 20, None
+    db.commit()
+    entries = [{"id": b.id, "source_id": b.source_id, "title": b.title, "why": "last_copy"} for b in (hidden, bare)]
+    assert db.get(models.Book, hidden.id).is_listed is False
+    with pytest.raises(RuntimeError):                                                    # a failure after the relist rolls it back
+        cc.apply_changes(db.connection(), changes(relist=entries), max_mb=1)
+    db.rollback()
+    db.expire_all()
+    assert db.get(models.Book, hidden.id).is_listed is False
+    first = run(db, changes(relist=entries))
+    again = run(db, changes(relist=entries))
+    db.expire_all()
+    assert first["relisted"] == 1 and again.get("relisted", 0) == 0                      # the copy with no cover cannot be listed
+    assert db.get(models.Book, hidden.id).is_listed is True and db.get(models.Book, bare.id).is_listed is False
+
+
+def test_a_change_file_without_a_relist_list_still_applies(world):
+    old = {k: v for k, v in changes().items() if k != "unlist"}
+    assert run(world.db, old)["database_mb_after"] > 0

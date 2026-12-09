@@ -5,6 +5,7 @@ from fastapi import HTTPException
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy import any_, Integer, Text, and_, case, cast, false, func, literal, null, select, union_all
 
+from data.taxonomy import tag_label
 from models import Author, Book, ReadingAttempt, Tag, TagType, UserBook, UserPreference, book_authors, book_tags
 from reading_schemas import NextReadChoice, NextReadResult
 
@@ -88,8 +89,9 @@ class NextReadService:
             .group_by(Tag.id).order_by(*interest_order).limit(40)).mappings()]
         for item in interests:
             item["type"] = item["type"].value
+            item["label"] = tag_label(item["name"])
         if interest is not None and not any(item["id"] == interest.id for item in interests):
-            interests = interests[:39] + [{"id": interest.id, "name": interest.name, "type": interest.type.value, "count": 0}]
+            interests = interests[:39] + [{"id": interest.id, "name": interest.name, "label": tag_label(interest.name), "type": interest.type.value, "count": 0}]
         eligible = select(scope)
         if interest is not None:
             eligible = eligible.where(select(book_tags.c.book_id).where(
