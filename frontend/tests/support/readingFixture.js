@@ -11,16 +11,20 @@ export const NOTES = [
   "Evan becoming more of a father figure: who he needs to be for Joey, and what Jack was for him.",
   "A fourth thought, so See all has something to show.",
 ];
+// Each note is its own record with the page and day it was written at (the reading response carries `notes`; `note` is their joined text).
+const NOTE_AT = [[350, "2026-12-01"], [360, "2026-12-04"], [370, "2026-12-06"], [380, "2026-12-07"]];
+export const NOTE_METAS = ["p. 350 · 1 Dec", "p. 360 · 4 Dec", "p. 370 · 6 Dec", "p. 380 · 7 Dec"];
+export const notesFor = texts => texts.map((text, index) => ({ id: index + 1, text, written_at: `${NOTE_AT[index % 4][1]}T10:00:00Z`, edited_at: null, progress_unit: "pages", progress_value: NOTE_AT[index % 4][0] }));
 const DAYS = [[26, "2026-11-26", 274], [28, "2026-11-28", 313], [1, "2026-12-01", 350], [4, "2026-12-04", 360], [7, "2026-12-07", 380]]
   .map(([, day, last], index, all) => ({ day, unit: "pages", first_value: index ? all[index - 1][2] : 240, last_value: last }));
 const attempt = (changes = {}) => ({ id: "a1", state: "reading", started_on: "2026-11-13", ended_on: null, progress_unit: "pages", progress_value: 380, total_pages: 406,
-  note: NOTES.join("\n\n"), reaction: null, updated_at: "2026-12-07T10:00:00Z", ...changes });
+  note: NOTES.join("\n\n"), notes: notesFor(NOTES), reaction: null, updated_at: "2026-12-07T10:00:00Z", ...changes });
 const entry = (changes = {}) => ({ id: 101, book_id: 1, book: BOOK, is_owned: true, is_wanted: false, version: 3, reading_state: "reading", private_title: null, private_author: null,
   save_note: null, created_at: "2026-10-01T00:00:00Z", updated_at: "2026-12-07T10:00:00Z", ...changes });
 
 export const test = base.extend({
   app: [async ({ page, baseURL }, provide) => {
-    const state = { entry: entry(), attempt: attempt(), history: [], days: DAYS, loans: [], pins: [], clubs: [], requests: [], patches: [], errors: [], readOnly: false, hold: null,
+    const state = { entry: entry(), attempt: attempt(), history: [], days: DAYS, loans: [], pins: [], clubs: [], requests: [], patches: [], noteWrites: [], noteFails: false, errors: [], readOnly: false, hold: null,
       nextRead: true, editions: [], list: [{ id: 7, name: "Thrillers", book_count: 2, has_book: false, covers: [] }] };
     page.on("pageerror", error => state.errors.push(error.message));
     await page.route("**/*", async route => {
@@ -55,6 +59,24 @@ export const test = base.extend({
         return reply(200, { entry: state.entry, attempt: state.attempt });
       }
       if (path === "/me/library/102/reading") return reply(200, { entry: { ...entry({ id: 102, book_id: 2, reading_state: null, is_wanted: true }), book: NEXT }, current_attempt: null, editions: [], progress_days: [], imported_sources_count: 0 });
+      const joined = () => { state.attempt.note = state.attempt.notes.map(note => note.text).join("\n\n") || null; };
+      if (path === "/me/reading-attempts/a1/notes" && method === "POST") {
+        state.noteWrites.push({ method, path, body });
+        if (state.noteFails) return reply(500, { detail: "no" });
+        const made = { id: Math.max(0, ...state.attempt.notes.map(note => note.id)) + 1, text: body.text, written_at: "2026-12-08T09:00:00Z", edited_at: null, progress_unit: state.attempt.progress_unit, progress_value: state.attempt.progress_value };
+        state.attempt.notes.push(made); joined();
+        return reply(200, made);
+      }
+      const noteRoute = /^\/me\/reading-notes\/(\d+)$/.exec(path);
+      if (noteRoute && ["PATCH", "DELETE"].includes(method)) {
+        state.noteWrites.push({ method, path, body });
+        if (state.noteFails) return reply(500, { detail: "no" });
+        const found = state.attempt.notes.find(note => note.id === Number(noteRoute[1]));
+        if (method === "DELETE") state.attempt.notes = state.attempt.notes.filter(note => note !== found);
+        else found.text = body.text;
+        joined();
+        return method === "DELETE" ? route.fulfill({ status: 204, body: "" }) : reply(200, found);
+      }
       if (/^\/me\/reading-attempts\/[0-9a-f-]{36}$/.test(path) && method === "PUT") { state.started = body; return reply(200, { entry: { ...entry({ id: body.entry_id, book_id: 2, reading_state: "reading" }), book: NEXT }, attempt: attempt({ id: path.split("/").pop(), started_on: body.started_on, progress_value: null, note: null }) }); }
       if (path === "/me/library/101" && method === "PATCH") {
         const { expected_version: _version, ...changes } = body;

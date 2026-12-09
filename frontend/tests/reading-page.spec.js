@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { test, NOTES, paused, notStarted, withClub } from "./support/readingFixture.js";
+import { test, NOTES, NOTE_METAS, notesFor, paused, notStarted, withClub } from "./support/readingFixture.js";
 
 // The reading page (/my-books/:entryId), rebuilt on the blocks (8 Dec 2026): the page box on the page, day ticks, notes by page, the finished
 // moment, the ⋯ menu. Every API call is mocked from the contract; `app` holds what the "server" has and what the app sent.
@@ -158,43 +158,67 @@ test("a club book shows the club line and the club's read-to mark on the edge", 
   await expect(page.locator(".bvb-edge em")).toHaveCount(1);
 });
 
-test("Notes: the heading line has See all, the line says only you see them, three rows show newest first", async ({ page }) => {
+test("Notes: the heading line has See all, the line says only you see them, three rows show newest first, each with its page and day", async ({ page }) => {
   await page.goto("/my-books/101");
   const notes = page.locator(".bv-notes");
   await expect(notes.getByRole("heading", { name: "Notes", level: 2 })).toBeVisible();
   await expect(notes.getByText("Only you can see your notes.", { exact: true })).toBeVisible();
   await expect(notes.locator("li")).toHaveCount(3);
   await expect(notes.locator("li").first()).toContainText(NOTES[3]);
+  await expect(notes.locator("li .bvr-note-meta")).toHaveText([NOTE_METAS[3], NOTE_METAS[2], NOTE_METAS[1]]);
   await notes.getByRole("button", { name: "See all", exact: true }).click();
   await expect(page.getByRole("dialog").locator("li")).toHaveCount(4);
 });
 
-test("Write a thought about this book opens the note sheet; Add note appends and shows it as a row", async ({ page, app }) => {
-  app.attempt.note = "First thought.";
+test("a note moved from the old single text shows its day alone, or no line when it has neither", async ({ page, app }) => {
+  app.attempt.notes = [{ id: 1, text: "Old, no date.", written_at: null, edited_at: null, progress_unit: null, progress_value: null },
+    { id: 2, text: "Old, with a date.", written_at: "2026-11-20T10:00:00Z", edited_at: null, progress_unit: null, progress_value: null },
+    { id: 3, text: "A percent.", written_at: "2026-12-02T10:00:00Z", edited_at: null, progress_unit: "percent", progress_value: 40 }];
+  await page.goto("/my-books/101");
+  const rows = page.locator(".bv-notes li");
+  await expect(rows.nth(0).locator(".bvr-note-meta")).toHaveText("40% · 2 Dec");
+  await expect(rows.nth(1).locator(".bvr-note-meta")).toHaveText("20 Nov");
+  await expect(rows.nth(2).locator(".bvr-note-meta")).toHaveCount(0);
+});
+
+test("Write a thought about this book opens the note sheet; Add note creates one note and shows it with the page it was written at", async ({ page, app }) => {
   await page.goto("/my-books/101");
   await page.getByRole("button", { name: "Write a thought about this book" }).click();
   await page.getByRole("textbox", { name: "Write a thought about this book" }).fill("The halls again.");
   await page.getByRole("button", { name: "Add note", exact: true }).click();
-  await expect.poll(() => last(app)).toEqual({ expected_version: 3, note: "First thought.\n\nThe halls again." });
+  await expect.poll(() => app.noteWrites.at(-1)).toEqual({ method: "POST", path: "/me/reading-attempts/a1/notes", body: { request_id: expect.stringMatching(/^[0-9a-f-]{36}$/), text: "The halls again." } });
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.locator(".bv-notes li").first()).toContainText("The halls again.");
-  expect(last(app)).not.toHaveProperty("progress_value");
+  await expect(page.locator(".bv-notes li").first().locator(".bvr-note-meta")).toHaveText("p. 380 · 8 Dec");
+  expect(app.patches).toHaveLength(0);
 });
 
-test("a note's ⋯ edits it, and emptying it deletes it; Delete asks first", async ({ page, app }) => {
-  app.attempt.note = "One.\n\nTwo.\n\nThree.";
+test("a note's ⋯ edits that note, and emptying it deletes it; Delete asks first", async ({ page, app }) => {
+  app.attempt.notes = notesFor(["One.", "Two.", "Three."]);
   await page.goto("/my-books/101");
   await page.getByRole("button", { name: "Options for note: Two." }).click();
   await page.getByRole("menuitem", { name: "Edit" }).click();
   await page.getByLabel("Edit note", { exact: true }).fill("Two, changed.");
   await page.getByRole("button", { name: "Save", exact: true }).click();
-  await expect.poll(() => last(app)).toEqual({ expected_version: 3, note: "One.\n\nTwo, changed.\n\nThree." });
+  await expect.poll(() => app.noteWrites.at(-1)).toEqual({ method: "PATCH", path: "/me/reading-notes/2", body: { text: "Two, changed." } });
   await page.getByRole("button", { name: "Options for note: Three." }).click();
   await page.getByRole("menuitem", { name: "Delete" }).click();
   await expect(page.getByRole("heading", { name: "Delete this note?" })).toBeVisible();
   await page.getByRole("button", { name: "Delete", exact: true }).click();
-  await expect.poll(() => last(app)).toEqual({ expected_version: 4, note: "One.\n\nTwo, changed." });
+  await expect.poll(() => app.noteWrites.at(-1)).toEqual({ method: "DELETE", path: "/me/reading-notes/3", body: null });
   await expect(page.getByText("Three.")).toHaveCount(0);
+  await expect(page.locator(".bv-notes li")).toHaveCount(2);
+  expect(app.patches).toHaveLength(0);
+});
+
+test("a failed note save keeps the sheet and the words", async ({ page, app }) => {
+  app.noteFails = true;
+  await page.goto("/my-books/101");
+  await page.getByRole("button", { name: "Write a thought about this book" }).click();
+  await page.getByRole("textbox", { name: "Write a thought about this book" }).fill("Keep me.");
+  await page.getByRole("button", { name: "Add note", exact: true }).click();
+  await expect(page.getByRole("dialog").getByRole("alert")).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Write a thought about this book" })).toHaveValue("Keep me.");
 });
 
 test("Your reading shows each day as 'Page A to B', each compared with the day before, a day that did not move is skipped", async ({ page, app }) => {
@@ -306,6 +330,7 @@ test("the save sends the reader's local day as `on`", async ({ page, app }) => {
 
 test("keyboard order runs bar, menu, author, box, Save page, Finish, Pause, notes", async ({ page }) => {
   await page.goto("/my-books/101");
+  await expect(box(page)).toBeVisible();
   await page.getByRole("link", { name: "Back to My Books" }).focus();
   const order = [["button", "Options for Hellbent"], ["link", "Gregg Hurwitz"], ["textbox", "Page or %"], ["button", "Save page"], ["button", "Finish book"], ["button", "Pause reading"], ["button", "See all"]];
   for (const [role, name] of order) {

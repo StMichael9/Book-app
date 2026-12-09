@@ -230,7 +230,7 @@ export function ReadingWorkspacePage() {
         </div>}
         {command.error && <p role="alert" className="bvr-notice">{command.error} <Button kind="text" onClick={request.retry}>Reload current reading</Button></p>}
         {request.error && <p role="alert" className="bvr-notice">Your reading couldn’t refresh. <Button kind="text" onClick={request.retry}>Try again</Button></p>}
-        {attempt && <ReadingNotes key={attempt.id} entry={entry} attempt={attempt} readOnly={library.readOnly} minVersion={minVersion} onSaved={accept} />}
+        {attempt && <ReadingNotes key={attempt.id} attempt={attempt} readOnly={library.readOnly} onChanged={() => library.readingChanged()} />}
         <ReadingJournal entry={entry} attempt={attempt} entryId={entryId} workspace={workspace} visible={loaded} readOnly={library.readOnly} onEdit={onEdit} />
         {lending.node}
         <section className="bvr-section" aria-labelledby="bv-about-title"><div className="bvr-head"><h2 id="bv-about-title">About this book</h2></div>

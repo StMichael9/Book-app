@@ -130,6 +130,22 @@ const test = base.extend({
         Object.assign(current, body, { version: current.version + 1 });
         return reply(200, current);
       }
+      // One note at a time: created on the reading, edited and deleted by id. `note` stays their joined text, as the API sends it.
+      const noteRoute = /^\/me\/reading-notes\/(\d+)$/.exec(path);
+      if ((path === `/me/reading-attempts/${attemptId}/notes` && method === "POST") || (noteRoute && ["PATCH", "DELETE"].includes(method))) {
+        if (state.contextFails) return reply(503, { detail: "Temporary failure" });
+        if (!state.attempt.notes) state.attempt.notes = String(state.attempt.note || "").split("\n\n").filter(Boolean).map((text, index) => ({ id: index + 1, text, written_at: null, edited_at: null, progress_unit: null, progress_value: null }));
+        const joined = () => { state.attempt.note = state.attempt.notes.map(item => item.text).join("\n\n") || null; };
+        if (method === "POST") {
+          const made = { id: Math.max(0, ...state.attempt.notes.map(item => item.id)) + 1, text: body.text, written_at: "2026-10-22T10:00:00Z", edited_at: null, progress_unit: state.attempt.progress_unit, progress_value: state.attempt.progress_value };
+          state.attempt.notes.push(made); joined();
+          return reply(200, made);
+        }
+        const found = state.attempt.notes.find(item => item.id === Number(noteRoute[1]));
+        if (method === "DELETE") { state.attempt.notes = state.attempt.notes.filter(item => item !== found); joined(); return route.fulfill({ status: 204, body: "" }); }
+        found.text = body.text; joined();
+        return reply(200, found);
+      }
       if (path === `/me/reading-attempts/${attemptId}` && method === "PATCH") {
         if (state.holdSave) await state.holdSave;
         if (state.contextFails) return reply(503, { detail: "Temporary failure" });
