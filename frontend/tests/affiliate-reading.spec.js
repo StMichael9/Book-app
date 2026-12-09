@@ -61,8 +61,8 @@ test.use({ baseURL: process.env.PW_AFFILIATE_URL || "http://127.0.0.1:5190" });
 
 test("the reading page's About shows the same Get a copy link, without a heading, with the disclosure and the click events", async ({ page, app }) => {
   await page.goto("/my-books/101");
-  await page.getByText("About this book", { exact: true }).click();
-  const about = page.locator(".bv-workspace-about");
+  await page.getByRole("button", { name: "Details, editions, page count" }).click();
+  const about = page.locator(".bvr-about");
   await expect(about.getByRole("link", { name: /^Bookshop\.org/ })).toHaveAttribute("href", "https://bookshop.org/search?keywords=Piranesi%20Susanna%20Clarke&affiliate=130585");
   for (const link of [about.getByRole("link", { name: /^Bookshop\.org/ })]) {
     await expect(link).toHaveAttribute("target", "_blank");

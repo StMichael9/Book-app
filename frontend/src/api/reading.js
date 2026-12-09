@@ -36,3 +36,7 @@ export const getLibraryCsvExport = () => apiRequest("/me/library/export.csv", { 
 export const searchLibraryFacet = (group, params, signal) => apiRequest(`/me/library/facets/${group}?${params}`, { signal });
 // What do we know about this ISBN? Read-only: it never adds anything to the catalogue or to the reader's shelf.
 export const lookupIsbn = (isbn, signal) => apiRequest(`/me/catalogue/isbn/${encodeURIComponent(isbn)}`, { signal });
+// One note of a reading: created with a request id (so a retry is safe), then edited or deleted by its own id. The server records the page.
+export const createNote = (attemptId, requestId, text) => apiRequest(`/me/reading-attempts/${attemptId}/notes`, { method: "POST", body: JSON.stringify({ request_id: requestId, text }) });
+export const updateNote = (id, text) => apiRequest(`/me/reading-notes/${id}`, { method: "PATCH", body: JSON.stringify({ text }) });
+export const deleteNote = id => apiRequest(`/me/reading-notes/${id}`, { method: "DELETE" });

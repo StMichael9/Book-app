@@ -1,28 +1,15 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Ellipsis } from "lucide-react";
-import { deleteLoan, listLoans, revokeLoanShare, updateLoan } from "../../api/loans.js";
+import { deleteLoan, revokeLoanShare, updateLoan } from "../../api/loans.js";
 import { useUserBooks } from "../../hooks/UserBooksContext.jsx";
 import { Button, NativeDialog } from "../ui-v2/primitives.jsx";
 import { errorText } from "../ui-v2/data.js";
 import { LoanSheet } from "./LoanSheets.jsx";
+import { useLoans } from "./useLoans.js";
 import { useLoanShare } from "./loanShare.jsx";
 import { readShelfAfterLoan } from "./loanShelf.js";
 import { orderLoans, pastLine, sinceLine, who } from "./loanText.js";
 import "../../styles/ui-v2/lending.css";
-
-// The loans of one entry: the open ones and the last five closed. `entryId` is null for a book not on the shelf.
-function useLoans(entryId) {
-  const [state, setState] = useState({ entryId: null, open: [], past: [] }), [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    if (!entryId) return undefined;
-    let active = true;
-    Promise.all([listLoans({ entry_id: entryId, state: "open" }), listLoans({ entry_id: entryId, state: "closed", limit: 5 })])
-      .then(([open, past]) => { if (active) setState({ entryId, open: open.items || [], past: past.items || [] }); }, () => {});
-    return () => { active = false; };
-  }, [entryId, attempt]);
-  const current = state.entryId === entryId;
-  return { open: current ? state.open : [], past: current ? state.past : [], ready: !entryId || current, reload: useCallback(() => setAttempt(value => value + 1), []) };
-}
 
 // Typos and mistakes are fixed here: Edit changes the name or date, Delete removes the loan.
 function CorrectionMenu({ loan, onEdit, onDelete }) {

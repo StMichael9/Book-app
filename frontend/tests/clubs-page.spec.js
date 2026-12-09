@@ -750,17 +750,23 @@ test.describe("Members tab", () => {
     app.myProgress = { state: "reading", unit: "pages", value: 245 }; // Ana is on p. 260: 15 pages ahead, but one avatar covers about 60 pages at 390px
     await page.goto("/clubs/5");
     const edge = page.getByRole("region", { name: "Now reading" }).getByRole("group", { name: "Where the club is in Middlemarch" });
-    const apart = async (other, mineName) => { const a = await edge.getByRole("img", { name: other }).boundingBox(), m = await edge.getByRole("img", { name: mineName }).boundingBox(); return { a, m }; };
-    let { a, m } = await apart("Ana, p. 260", "You, p. 245");
-    expect(a.x).toBeGreaterThanOrEqual(m.x + m.width - 1); // ahead: after your marker
+    // Both avatars must be laid out before their boxes are read, and a resize re-clusters on the next frame, so the placement is
+    // polled until it holds rather than read once.
+    const box = async name => { const avatar = edge.getByRole("img", { name }); await expect(avatar).toBeVisible(); return avatar.boundingBox(); };
+    const placed = (other, mineName, where) => expect.poll(async () => {
+      const a = await box(other), m = await box(mineName);
+      if (!a || !m) return false;
+      if (where === "ahead") return a.x >= m.x + m.width - 1; // after your marker
+      if (where === "behind") return a.x + a.width <= m.x + 1; // before your marker
+      return a.x + a.width <= m.x + 1 || a.x >= m.x + m.width - 1; // not under it
+    }).toBe(true);
+    await placed("Ana, p. 260", "You, p. 245", "ahead");
     await page.setViewportSize({ width: 1440, height: 1000 });
-    ({ a, m } = await apart("Ana, p. 260", "You, p. 245"));
-    expect(a.x + a.width <= m.x + 1 || a.x >= m.x + m.width - 1).toBe(true); // still not under it
+    await placed("Ana, p. 260", "You, p. 245", "apart"); // still not under it
     app.myProgress = { state: "reading", unit: "pages", value: 190 }; // Sam is on p. 180: behind you
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/clubs/5");
-    ({ a, m } = await apart("Sam, p. 180", "You, p. 190"));
-    expect(a.x + a.width).toBeLessThanOrEqual(m.x + 1); // behind: before your marker
+    await placed("Sam, p. 180", "You, p. 190", "behind");
   });
 
   test("a club of 300 shows the five nearest your page, then See all 300, which opens a sheet with everyone sorted by page; the fore-edge is a density strip with only you marked", async ({ page, app }) => {

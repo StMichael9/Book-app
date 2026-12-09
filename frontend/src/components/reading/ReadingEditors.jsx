@@ -1,58 +1,47 @@
-import { useEffect, useRef, useState } from "react";
+import { useId, useState } from "react";
 import { updateLibraryEntry, updateReadingAttempt } from "../../api/reading.js";
 import { useReadingCommand } from "../../hooks/useReadingCommand.js";
-import { Button } from "../ui-v2/primitives.jsx";
+import { Button, Sheet, TextField } from "../blocks/index.js";
 import { draftFields } from "./readingDraftState.js";
 
+// The dates and page count (or the save reason) of one reading, in a sheet with one action bar. An unsaved draft is kept for the session.
 export default function ReadingEditor({ draft, historical, readOnly, canReopen, onChange, onSaved, onClose, onReload, onRemove }) {
   const command = useReadingCommand();
-  const heading = useRef(null);
+  const form = useId();
   const [fields, setFields] = useState(() => draft.values || draftFields(draft));
-  const isProgress = draft.kind === "progress", isReason = draft.kind === "save_note";
-  const title = isProgress ? "Edit dates" : isReason ? "Saved it" : "Note";
+  const isProgress = draft.kind === "progress";
+  const title = isProgress ? "Edit dates" : "Saved it";
   const terminal = ["finished", "dnf"].includes(draft.attempt?.state);
   const baseline = draftFields(draft);
   const dirty = Object.keys(fields).some(key => String(fields[key]) !== String(baseline[key]));
-  useEffect(() => { heading.current?.focus({ preventScroll: false }); }, []);
 
   function edit(name, value) {
     const next = { ...fields, [name]: value };
     setFields(next);
-    const baseline = draftFields(draft);
     // Native numeric inputs yield strings; an unchanged number is not a draft.
-    const dirty = Object.keys(next).some(key => String(next[key]) !== String(baseline[key]));
-    onChange(dirty ? { ...draft, values: next } : null);
+    onChange(Object.keys(next).some(key => String(next[key]) !== String(baseline[key])) ? { ...draft, values: next } : null);
   }
   function submit(event) {
     event.preventDefault();
     command.run(async () => {
-      if (isReason) return { entry: await updateLibraryEntry(draft.entry.id, { expected_version: draft.version, save_note: fields.text || null }) };
-      return updateReadingAttempt(draft.attempt.id, { expected_version: draft.version, ...(isProgress ? {
-        total_pages: fields.total === "" ? null : Number(fields.total), started_on: fields.started || null,
-        ...(terminal ? { ended_on: fields.ended || null } : {}),
-      } : { note: fields.text || null }) });
+      if (!isProgress) return { entry: await updateLibraryEntry(draft.entry.id, { expected_version: draft.version, save_note: fields.text || null }) };
+      return updateReadingAttempt(draft.attempt.id, { expected_version: draft.version, total_pages: fields.total === "" ? null : Number(fields.total), started_on: fields.started || null,
+        ...(terminal ? { ended_on: fields.ended || null } : {}) });
     }, onSaved);
   }
-  return <div className="bv-reading-draft bv-workspace-editor">
-    <form className="bv-field bv-reading-form" onSubmit={submit} aria-busy={command.pending}>
-      <h2 tabIndex={-1} ref={heading}>{historical && isProgress ? "Selected reading" : title}</h2>
-      {readOnly && !isProgress && !isReason && !fields.text && !fields.reaction && <p className="bv-help">No note or reaction is saved for this reading. Changes are temporarily paused.</p>}
-      <fieldset disabled={readOnly || command.pending}><legend className="bv-sr-only">{title}</legend>
+  return <Sheet open focusTitle onClose={() => { if (!command.pending) onClose(); }} title={historical && isProgress ? "Selected reading" : title} cancelLabel="Close"
+    primary={{ label: command.pending ? "Saving…" : "Save", busy: command.pending, props: { type: "submit", form, disabled: readOnly } }}>
+    <form id={form} className="bvr-sheet-body bv-reading-draft" onSubmit={submit} aria-busy={command.pending}>
+      <fieldset className="bvr-fields" disabled={readOnly || command.pending}>
         {isProgress ? <>
-          <label htmlFor="reading-total">Total pages (optional)</label><input id="reading-total" type="number" min="1" step="1" value={fields.total} onChange={event => edit("total", event.target.value)} />
-          <label htmlFor="reading-started">Started on (optional)</label><input id="reading-started" type="date" value={fields.started} onChange={event => edit("started", event.target.value)} />
-          {terminal && <><label htmlFor="reading-ended">Ended on (optional)</label><input id="reading-ended" type="date" value={fields.ended} onChange={event => edit("ended", event.target.value)} /></>}
-        </> : <>
-          <label htmlFor="reading-context">{isReason ? "Save reason (optional)" : "Note (optional)"}</label>
-          <textarea id="reading-context" rows={4} maxLength={isReason ? 500 : 2000} value={fields.text} onChange={event => edit("text", event.target.value)} />
-          <small className="bv-editor-caption">{fields.text.length} / {isReason ? 500 : 2000}</small>
-        </>}
-        {canReopen && <><Button variant="quiet" disabled={dirty} onClick={() => command.run(() => updateReadingAttempt(draft.attempt.id, { expected_version: draft.version, state: "reading" }), onSaved)}>Reopen selected reading</Button>{dirty && <p className="bv-help">Save your changes before reopening this reading.</p>}</>}
+          <TextField label="Total pages (optional)" type="number" min="1" step="1" value={fields.total} onChange={event => edit("total", event.target.value)} />
+          <TextField label="Started on (optional)" type="date" value={fields.started} onChange={event => edit("started", event.target.value)} />
+          {terminal && <TextField label="Ended on (optional)" type="date" value={fields.ended} onChange={event => edit("ended", event.target.value)} />}
+        </> : <TextField multiline rows={4} label="Save reason (optional)" maxLength={500} value={fields.text} onChange={event => edit("text", event.target.value)} counter={{ value: fields.text.length, max: 500 }} />}
       </fieldset>
-      {/* Save and Close share one row; Save stays outside the fieldset so Close works while changes are paused. */}
-      <div className="bv-form-actions bv-editor-actions"><Button type="submit" disabled={readOnly || command.pending}>{command.pending ? "Saving…" : isProgress ? "Save" : isReason ? "Save" : "Save"}</Button>
-        <Button variant="quiet" disabled={command.pending} onClick={onClose}>Close</Button>{onRemove && <Button variant="quiet" disabled={readOnly || command.pending} onClick={onRemove}>Delete this reading</Button>}</div>
-      {command.error && <div role="alert" className="bv-notice"><p>{command.error} Your draft is still here.</p><Button variant="quiet" disabled={command.pending} onClick={onReload}>Load saved version</Button><p className="bv-help">This replaces this draft with the saved version. Copy any text you want to keep first.</p></div>}
+      {canReopen && <div><Button kind="text" disabled={dirty || command.pending} onClick={() => command.run(() => updateReadingAttempt(draft.attempt.id, { expected_version: draft.version, state: "reading" }), onSaved)}>Reopen selected reading</Button>{dirty && <p className="bvr-sub">Save your changes before reopening this reading.</p>}</div>}
+      {onRemove && <div><Button kind="text" tone="danger" disabled={readOnly || command.pending} onClick={onRemove}>Delete this reading</Button></div>}
+      {command.error && <div role="alert" className="bvr-notice"><p>{command.error} Your draft is still here.</p><Button kind="text" disabled={command.pending} onClick={onReload}>Load saved version</Button><p className="bvr-sub">This replaces this draft with the saved version. Copy any text you want to keep first.</p></div>}
     </form>
-  </div>;
+  </Sheet>;
 }

@@ -3,7 +3,8 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { deleteReadingAttempt, forgetLibraryEntry, getLibraryCsvExport, getReadingAttempt, getReadingExport, getReadingWorkspace } from "../../api/reading.js";
 import { useUserBooks } from "../../hooks/UserBooksContext.jsx";
 import { useReadingCommand } from "../../hooks/useReadingCommand.js";
-import { Button, NativeDialog, PageHeading, TextLink } from "../ui-v2/primitives.jsx";
+import { Button, PageHeading, TextLink } from "../ui-v2/primitives.jsx";
+import { Sheet } from "../blocks/index.js";
 import { useReadingDrafts } from "./readingDraftState.js";
 
 export function ReadingRemovalDialog({ entry, attempt, onClose, onRemoved }) {
@@ -46,22 +47,23 @@ export function ReadingRemovalDialog({ entry, attempt, onClose, onRemoved }) {
       throw error;
     }
   }
-  return <NativeDialog open title={attempt ? "Delete this reading?" : "Forget this book?"} onClose={() => { if (!command.pending) onClose(); }}>
-    <p><strong>{title}</strong></p>{record && <p>{record}</p>}
-    <p>{attempt ? "Delete only this reading’s dates, progress, note and reaction. Your saved book, Want to read and Owned marks, save reason and other readings will stay." : "Remove this book from your library, including Want to read and Owned marks, save reason and every reading, note and reaction for it. Other readers’ libraries and your discovery subjects won’t change."}</p>
-    <p>This cannot be undone. A download you already saved will not be changed.</p>
-    <p>Unsaved drafts for {attempt ? "this reading" : "this book"} will be removed too.</p>
-    <div className="bv-form-actions"><Button variant="secondary" disabled={command.pending} onClick={onClose}>Keep it</Button><Button variant="danger" disabled={command.pending || library.readOnly} onClick={() => command.run(remove, saved => {
-      // Clear only after the existing command confirms removal (or verifies
-      // absence). Failures must preserve the same session's private drafts.
-      for (const key of Object.keys(memory.drafts)) {
-        if (key.startsWith(`${entry.id}:`) && (!attempt || key.endsWith(`:${attempt.id}`))) memory.change(key, null);
-      }
-      if (attempt) { library.readingChanged(saved); onRemoved(); }
-      else { library.readingRemoved(entry.book_id); go("/my-books", { replace: true }); }
-    })}>{command.pending ? "Removing…" : attempt ? "Delete this reading" : "Forget book and history"}</Button></div>
-    {command.error && <p role="alert">{command.error} Close this confirmation and reload the current book before reapplying a conflicting removal. Nothing is hidden until removal is confirmed by the server.</p>}
-  </NativeDialog>;
+  const confirm = () => command.run(remove, saved => {
+    // Clear only after the existing command confirms removal (or verifies
+    // absence). Failures must preserve the same session's private drafts.
+    for (const key of Object.keys(memory.drafts)) {
+      if (key.startsWith(`${entry.id}:`) && (!attempt || key.endsWith(`:${attempt.id}`))) memory.change(key, null);
+    }
+    if (attempt) { library.readingChanged(saved); onRemoved(); }
+    else { library.readingRemoved(entry.book_id); go("/my-books", { replace: true }); }
+  });
+  return <Sheet open title={attempt ? "Delete this reading?" : "Forget this book?"} onClose={() => { if (!command.pending) onClose(); }} cancelLabel="Keep it"
+    primary={{ label: command.pending ? "Removing…" : attempt ? "Delete this reading" : "Forget book and history", danger: true, busy: command.pending, props: { disabled: library.readOnly, onClick: confirm } }}>
+    <div className="bvr-sheet-body"><p><strong>{title}</strong></p>{record && <p>{record}</p>}
+      <p>{attempt ? "Delete only this reading’s dates, progress, note and reaction. Your saved book, Want to read and Owned marks, save reason and other readings will stay." : "Remove this book from your library, including Want to read and Owned marks, save reason and every reading, note and reaction for it. Other readers’ libraries and your discovery subjects won’t change."}</p>
+      <p>This cannot be undone. A download you already saved will not be changed.</p>
+      <p>Unsaved drafts for {attempt ? "this reading" : "this book"} will be removed too.</p>
+      {command.error && <p role="alert" className="bvr-error">{command.error} Close this confirmation and reload the current book before reapplying a conflicting removal. Nothing is hidden until removal is confirmed by the server.</p>}</div>
+  </Sheet>;
 }
 
 function saveFile(file, name) {

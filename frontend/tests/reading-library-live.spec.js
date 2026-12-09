@@ -26,6 +26,14 @@ async function submitReadingRegistration(page) {
 }
 
 // Real browser → FastAPI → isolated PostgreSQL. No API mocks or external services.
+
+// "Read it again" and "Mark as reading" are items of the page's ⋯ menu; this opens it and returns the item.
+const item = async (page, name) => {
+  const trigger = page.locator(".bvr-bar").getByRole("button", { name: /^Options for/ });
+  if (await trigger.count() && (await trigger.getAttribute("aria-expanded")) !== "true") await trigger.click();
+  return page.getByRole("menuitem", { name, exact: true });
+};
+
 test("M1 real registration, independent flags, persistence and two-account isolation", async ({ page, browser, baseURL }) => {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
@@ -84,7 +92,7 @@ test("M2 real lifecycle, progress, history, Home and phone navigation", async ({
   // Native optimistic concurrency deliberately refuses the latter as stale.
   await expect(page.getByRole("button", { name: "Remove Local library integration book from Want to read", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Open or start your reading", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Reading", exact: true })).toBeVisible();
+  await expect(page.locator(".bvr-state")).toHaveText("Reading");
   const api = "http://127.0.0.1:8005";
   const entry = (await (await page.request.get(`${api}/me/library`)).json()).items[0];
   expect(entry.is_owned).toBe(true); expect(entry.is_wanted).toBe(false);
@@ -114,14 +122,14 @@ test("M2 real lifecycle, progress, history, Home and phone navigation", async ({
   await page.reload();
   await page.getByRole("button", { name: "Resume reading", exact: true }).click();
   await page.getByRole("button", { name: "Finish book", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Finished", exact: true })).toBeVisible();
+  await expect(page.locator(".bvr-state")).toHaveText("Finished");
   await openReadingSection(page, "Manage this book");
   await page.getByRole("button", { name: "Undo finish", exact: true }).click();
   await page.getByRole("button", { name: "Stop reading this book", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Stopped", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Read it again", exact: true }).click();
+  await expect(page.locator(".bvr-state")).toHaveText("Stopped");
+  await (await item(page, "Read it again")).click();
   await page.getByRole("button", { name: "Start a new reading", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Reading", exact: true })).toBeVisible();
+  await expect(page.locator(".bvr-state")).toHaveText("Reading");
   const history = (await (await page.request.get(`${api}/me/library/${entry.id}/attempts`)).json()).items;
   expect(history).toHaveLength(2);
   expect(history.find(attempt => attempt.state === "dnf").progress_value).toBe(25);
@@ -158,7 +166,7 @@ test("M2 private missing book and historical dates stay private and optional", a
   await expect(page.getByRole("heading", { name: "読書の家", exact: true })).toBeVisible();
   await openReadingSection(page, "Manage this book");
   await page.getByRole("button", { name: "Log an earlier read I finished", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Finished", exact: true })).toBeVisible();
+  await expect(page.locator(".bvr-state")).toHaveText("Finished");
   const api = "http://127.0.0.1:8005";
   const entry = (await (await page.request.get(`${api}/me/library`)).json()).items[0];
   const history = (await (await page.request.get(`${api}/me/library/${entry.id}/attempts`)).json()).items;
@@ -205,23 +213,23 @@ test("M2 guest start intent survives registration without duplicating history on
   await submitReadingRegistration(page);
   await expect(page.getByRole("button", { name: "Try starting again", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Try starting again", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Reading", exact: true })).toBeVisible();
+  await expect(page.locator(".bvr-state")).toHaveText("Reading");
   const api = "http://127.0.0.1:8005";
   const entry = (await (await page.request.get(`${api}/me/library`)).json()).items[0];
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Reading", exact: true })).toBeVisible();
+  await expect(page.locator(".bvr-state")).toHaveText("Reading");
   expect((await (await page.request.get(`${api}/me/library/${entry.id}/attempts`)).json()).items).toHaveLength(1);
   await page.getByRole("button", { name: "Finish book", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Finished", exact: true })).toBeVisible();
+  await expect(page.locator(".bvr-state")).toHaveText("Finished");
   await page.goto("/my-books/start/1");
-  await expect(page.getByRole("heading", { name: "Finished", exact: true })).toBeVisible();
+  await expect(page.locator(".bvr-state")).toHaveText("Finished");
   expect((await (await page.request.get(`${api}/me/library/${entry.id}/attempts`)).json()).items).toHaveLength(1);
 });
 
 test("M3 real private context persists, stays separate across rereads and is owner-only", async ({ page, browser }) => {
   test.setTimeout(180_000);
   await registerReadingAccount(page, "m3-context@example.com", "/my-books/start/1");
-  await expect(page.getByRole("heading", { name: "Reading", exact: true })).toBeVisible();
+  await expect(page.locator(".bvr-state")).toHaveText("Reading");
   await openReadingSection(page, "My note");
   await page.getByRole("button", { name: "Why did you save it?", exact: true }).click();
   await page.getByLabel("Save reason (optional)", { exact: true }).fill("A trusted recommendation");
@@ -251,9 +259,9 @@ test("M3 real private context persists, stays separate across rereads and is own
   }
   await page.getByRole("button", { name: "Finish book", exact: true }).click();
   await openReadingSection(page, "Manage this book");
-  await page.getByRole("button", { name: "Read it again", exact: true }).click();
+  await (await item(page, "Read it again")).click();
   await page.getByRole("button", { name: "Start a new reading", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Reading", exact: true })).toBeVisible();
+  await expect(page.locator(".bvr-state")).toHaveText("Reading");
   const current = (await (await page.request.get(`${api}/me/library/${entry.id}/reading`)).json()).current_attempt;
   expect(current.id).not.toBe(first.id); expect(current.note).toBeNull(); expect(current.reaction).toBeNull();
   await openReadingSection(page, "Reading history");
@@ -261,7 +269,7 @@ test("M3 real private context persists, stays separate across rereads and is own
   await expect(page.getByLabel("Note (optional)", { exact: true })).toHaveValue(memory);
   await page.getByLabel("Note (optional)", { exact: true }).fill("Corrected first-read memory");
   await page.getByRole("button", { name: "Save note", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Reading", exact: true })).toBeVisible();
+  await expect(page.locator(".bvr-state")).toHaveText("Reading");
   await expect.poll(async () => (await (await page.request.get(`${api}/me/reading-attempts/${first.id}`)).json()).attempt.note).toBe("Corrected first-read memory");
   expect((await (await page.request.get(`${api}/me/reading-attempts/${current.id}`)).json()).attempt.note).toBeNull();
   const other = await browser.newContext();
@@ -339,7 +347,7 @@ test("M4 real finish keeps success through suggestion failure, starts private Wa
   expect(queued.status()).toBe(200);
   const queuedEntry = await queued.json();
   await page.getByRole("button", { name: "Start reading", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Reading", exact: true })).toBeVisible();
+  await expect(page.locator(".bvr-state")).toHaveText("Reading");
   await page.route("**/me/next-read*", route => route.fulfill({ status: 503, json: {} }), { times: 1 });
   await page.getByRole("button", { name: "Finish book", exact: true }).click();
   await expect(page.getByRole("heading", { name: /^You finished / })).toBeFocused();
@@ -349,7 +357,7 @@ test("M4 real finish keeps success through suggestion failure, starts private Wa
   await choices.getByRole("button", { name: "Try choices again", exact: true }).click();
   await expect(choices.getByRole("article")).toHaveCount(1);
   await expect(choices.getByRole("heading", { name: "M4 queued private reading", exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Finished", exact: true })).toBeVisible();
+  await expect(page.locator(".bvr-state")).toHaveText("Finished");
   await page.goto("/home");
   // Home folds Next Read into Can't decide? > Something new (catalogue first; the switch adds Want to read).
   await page.getByRole("button", { name: "Something new", exact: true }).click();
@@ -383,7 +391,7 @@ test("M4 real finish keeps success through suggestion failure, starts private Wa
   await page.getByRole("button", { name: "Something new", exact: true }).click();
   await expect(choices.getByRole("heading", { name: "Local library integration book", exact: true })).toBeVisible();
   await choices.getByRole("button", { name: "Start reading Local library integration book", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Reading", exact: true })).toBeVisible();
+  await expect(page.locator(".bvr-state")).toHaveText("Reading");
   const all = await (await page.request.get(`${api}/me/library`)).json();
   const catalogue = all.items.find(item => item.book_id === 1);
   expect(catalogue.is_owned).toBe(false); expect(catalogue.is_wanted).toBe(false);

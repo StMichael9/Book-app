@@ -7,7 +7,7 @@ import { Button } from "./Button.jsx";
 export function SheetActions({ primary, cancelLabel = "Cancel", onCancel }) {
   return <div className="bvb-sheet-actions">
     {primary && <Button kind="primary" tone={primary.danger ? "danger" : undefined} confirm={primary.danger} busy={primary.busy} {...primary.props}>{primary.label}</Button>}
-    <Button kind="text" onClick={onCancel}>{cancelLabel}</Button>
+    <Button kind="text" disabled={Boolean(primary?.busy)} onClick={onCancel}>{cancelLabel}</Button>
   </div>;
 }
 
