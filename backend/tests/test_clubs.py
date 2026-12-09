@@ -125,7 +125,7 @@ def test_create_list_and_detail_and_only_members_can_see_a_club(world):
     listed = world.client.get("/me/clubs").json()["items"]
     assert [(c["id"], c["role"], c["member_count"], c["current_book"]) for c in listed] == [(club_id, "owner", 1, None)]
     detail = world.client.get(f"/clubs/{club_id}").json()
-    assert detail["me"] == {"role": "owner", "share_progress": False} and detail["cap"] == {"free_limit": 25, "full": False} and detail["club_plus"] is False
+    assert detail["me"] == {"role": "owner", "share_progress": False, "progress": None} and detail["cap"] == {"free_limit": 25, "full": False} and detail["club_plus"] is False
     world.as_(outsider)
     for method, path in (("get", f"/clubs/{club_id}"), ("get", f"/clubs/{club_id}/members"), ("get", f"/clubs/{club_id}/invites"), ("get", f"/clubs/{club_id}/reports"),
                          ("patch", f"/clubs/{club_id}"), ("delete", f"/clubs/{club_id}"), ("post", f"/clubs/{club_id}/leave")):

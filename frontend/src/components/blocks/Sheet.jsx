@@ -11,10 +11,11 @@ export function SheetActions({ primary, cancelLabel = "Cancel", onCancel }) {
   </div>;
 }
 
-export function Sheet({ open, onClose, title, width = "form", primary, cancelLabel, children, focusTitle }) {
+// `bare`: no action bar of its own, for a sheet whose content already carries its buttons (one bar only, never two).
+export function Sheet({ open, onClose, title, width = "form", primary, cancelLabel, children, focusTitle, bare = false }) {
   return <NativeDialog open={open} onClose={onClose} title={title} focusTitle={focusTitle} className={`bvb-sheet bvb-sheet--${width}`}>
     {children}
-    <SheetActions primary={primary} cancelLabel={cancelLabel} onCancel={onClose} />
+    {!bare && <SheetActions primary={primary} cancelLabel={cancelLabel} onCancel={onClose} />}
   </NativeDialog>;
 }
 
