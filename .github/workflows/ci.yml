@@ -18,7 +18,58 @@ permissions:
   contents: read
 
 jobs:
+  # Decides which jobs a run needs. A v3 push, a hand-started run and any PR into main run everything. A PR into v3 runs only the
+  # side it touches: backend/ (plus frontend/index.html and frontend/public/, which backend tests read) runs backend and
+  # migration-check; frontend/ runs the lint, visual and Playwright jobs; anything else outside those folders (workflows, root
+  # files) runs everything, and Markdown alone runs nothing. A release PR (v3 into main) whose head commit already passed this
+  # workflow on its v3 push runs nothing: that run is the proof, and its link is in this job's summary.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+    outputs:
+      backend: ${{ steps.decide.outputs.backend }}
+      frontend: ${{ steps.decide.outputs.frontend }}
+    steps:
+      - id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          both() { echo "backend=$1" >> "$GITHUB_OUTPUT"; echo "frontend=$2" >> "$GITHUB_OUTPUT"; echo "$3" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          if [ "$EVENT" != "pull_request" ]; then both true true "Full run ($EVENT)."; exit 0; fi
+          if [ "$BASE" = "main" ]; then
+            if [ "$HEAD_REF" = "v3" ]; then
+              proof=$(gh api "repos/$REPO/actions/workflows/ci.yml/runs?event=push&branch=v3&head_sha=$HEAD_SHA&status=success" -q '.workflow_runs[0].html_url // empty')
+              if [ -n "$proof" ]; then both false false "Release PR: commit $HEAD_SHA already passed on its v3 push: $proof"; exit 0; fi
+            fi
+            both true true "PR into main: full run."; exit 0
+          fi
+          files=$(gh api "repos/$REPO/pulls/$PR/files" --paginate -q '.[].filename')
+          backend=false; frontend=false
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            case "$f" in
+              backend/*) backend=true ;;
+              frontend/index.html|frontend/public/*) backend=true; frontend=true ;;
+              frontend/*) frontend=true ;;
+              *.md) ;;
+              *) backend=true; frontend=true ;;
+            esac
+          done <<< "$files"
+          both "$backend" "$frontend" "PR into v3: backend=$backend, frontend=$frontend."
+
   backend:
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     services:
@@ -76,6 +127,8 @@ jobs:
           BOOKVANE_SKIP_WALL_CLOCK: "yes"
 
   frontend-lint:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -107,6 +160,8 @@ jobs:
   # Michael adds the `update-baselines` label to a PR, which runs .github/workflows/update-visual-baselines.yml. The image tag must stay
   # equal to the @playwright/test version in frontend/package.json.
   frontend-visual:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     container:
@@ -138,6 +193,8 @@ jobs:
           retention-days: 7
 
   frontend:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -172,6 +229,8 @@ jobs:
           retention-days: 7
 
   migration-check:
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
