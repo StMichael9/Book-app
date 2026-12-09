@@ -57,7 +57,7 @@ test("M1 real registration, independent flags, persistence and two-account isola
   await other.getByRole("button", { name: `Add ${book.title} to Want to read`, exact: true }).click();
   await expect(other.getByRole("button", { name: `Remove ${book.title} from Want to read`, exact: true })).toBeVisible();
   await page.goto(`${baseURL}/my-books`);
-  await expect(page.getByLabel("Search title or author")).toBeVisible();
+  await expect(page.getByRole("searchbox", { name: "Search your library" })).toBeVisible();
   await expect(page.getByRole("button", { name: `Remove ${book.title} from Owned`, exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

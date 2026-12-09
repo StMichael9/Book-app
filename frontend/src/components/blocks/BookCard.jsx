@@ -12,16 +12,17 @@ export function BookEdge({ value, label, ticks = [], readTo }) {
 
 // Block 2. Tile: cover, title (2 lines), author (1 line), an optional meta line and at most one action. Wide: a surface for Reading now,
 // with the fore-edge and one action. With no action, the cover and the title both open the book; with an action, only the title does.
-export function BookCard({ book, kind = "tile", compact = false, to, action, meta, progress, mark, rank, priority = false }) {
+// `linkProps`: router state and an onClick for the book's links (a list that remembers where the reader was). A tile shows `progress` too.
+export function BookCard({ book, kind = "tile", compact = false, to, action, meta, progress, mark, rank, priority = false, linkProps }) {
   const wide = kind === "wide", size = wide || compact ? "s" : "m";
   const coverLinks = to && !action;
   const cover = <Cover book={book} size={size} priority={priority} mark={mark} />;
-  const heading = <h3 className="bvb-card-title">{rank != null && <span className="bv-sr-only">{rank}. </span>}{to ? <Link to={to}>{book.title}</Link> : book.title}</h3>;
+  const heading = <h3 className="bvb-card-title">{rank != null && <span className="bv-sr-only">{rank}. </span>}{to ? <Link to={to} {...linkProps}>{book.title}</Link> : book.title}</h3>;
   // A rank (Up next) sits beside the title, never over the cover, so it cannot cover the jacket's text.
   const title = rank != null ? <div className="bvb-card-titlerow"><span className="bvb-rank" aria-hidden="true">{rank}</span>{heading}</div> : heading;
   const author = <p className="bvb-card-author">{authorLabel(book)}</p>;
   const lines = <>{meta && <p className="bvb-card-meta">{meta}</p>}{action && <div className="bvb-card-action">{action}</div>}</>;
-  const coverNode = coverLinks ? <Link className="bvb-card-cover" to={to} tabIndex={-1} aria-label={`Open ${book.title}`}>{cover}</Link> : cover;
+  const coverNode = coverLinks ? <Link className="bvb-card-cover" to={to} tabIndex={-1} aria-label={`Open ${book.title}`} {...linkProps}>{cover}</Link> : cover;
   if (wide) return <article className="bvb-card bvb-card--wide">{coverNode}<div className="bvb-card-body">{title}{author}{progress && <BookEdge {...progress} />}{lines}</div></article>;
-  return <article className={`bvb-card bvb-card--tile${compact ? " bvb-card--compact" : ""}`}>{coverNode}{title}{author}{lines}</article>;
+  return <article className={`bvb-card bvb-card--tile${compact ? " bvb-card--compact" : ""}`}>{coverNode}{title}{author}{progress && <BookEdge {...progress} />}{lines}</article>;
 }

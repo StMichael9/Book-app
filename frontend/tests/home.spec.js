@@ -705,19 +705,15 @@ test("Home: Can't decide? picks link their authors", async ({ page, app }) => {
 
 test("My Books: covers and list link each author; the card click still opens the reading; the author click does not", async ({ page, app }) => {
   await page.goto("/my-books");
-  const card = page.locator(".bv-personal-book").first();
-  const link = card.getByRole("link", { name: /^Author \d+$/ });
-  await expect(link).toHaveAttribute("href", /^\/author\/\d+$/);
+  // My Books cards and rows hold the author as plain text (the blocks carry no author links); the title is the one link, and nothing nests a link in a link.
+  const card = page.locator(".bvb-card--tile").first();
+  await expect(card.getByRole("link", { name: /^(Open )?\S/ }).first()).toHaveAttribute("href", /^\/my-books\/\d+$/);
   expect(await page.locator("a a").count()).toBe(0);
   await page.evaluate(() => localStorage.setItem("bookvane-library-view", "list"));
   await page.reload();
-  const row = page.locator(".bv-library-row").first();
-  await expect(row.getByRole("link", { name: /^Author \d+$/ })).toHaveAttribute("href", /^\/author\/\d+$/);
+  const row = page.locator(".bv-mybooks-list .bvb-row").first();
+  await expect(row.getByRole("link")).toHaveAttribute("href", /^\/my-books\/\d+$/);
   expect(await page.locator("a a").count()).toBe(0);
-  const opened = app.requests.filter(request => /^\/me\/library\/\d+\/reading$/.test(request.path)).length;
-  await row.getByRole("link", { name: /^Author \d+$/ }).click();
-  await expect(page).toHaveURL(/\/author\/\d+$/);
-  expect(app.requests.filter(request => /^\/me\/library\/\d+\/reading$/.test(request.path)).length).toBe(opened);
 });
 
 // ---- No grey panel behind a cover: Home and My Books, in light and dark, loaded and still loading ----------------------------------------

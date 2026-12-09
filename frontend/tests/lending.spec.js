@@ -203,19 +203,19 @@ test("Home shows On loan only when something is overdue, with Remind and Given b
 test("My Books has an On loan view: overdue first, then lent, then borrowed, from one request", async ({ page }) => {
   const state = await mock(page, { loans: [borrowed(), lent({ id: "l2", person_name: "Zed", due_on: "2027-02-01" }), lent({ id: "o1", person_name: "Old", overdue: true, due_on: "2026-11-01" })] });
   await page.goto("/my-books");
-  const tab = page.getByRole("button", { name: /^On loan/ });
+  const tab = page.getByRole("tab", { name: /^On loan/ });
   await expect(tab).toBeVisible();
   await tab.click();
   await expect(page).toHaveURL(/loan=1/);
-  const rows = page.getByRole("region", { name: "On loan" }).locator("li");
+  const rows = page.getByRole("region", { name: "On loan", exact: true }).locator("li");
   await expect(rows).toHaveCount(3);
   await expect(rows.nth(0)).toContainText("Lent to Old");
   await expect(rows.nth(1)).toContainText("Lent to Zed");
   await expect(rows.nth(2)).toContainText("Borrowed from Ana");
   expect(state.requests.filter(request => request.path === "/me/loans" && request.search.includes("entry_id"))).toHaveLength(0);
   expect(state.requests.filter(request => request.path.startsWith("/me/library/") && /^\/me\/library\/\d+$/.test(request.path))).toHaveLength(0);
-  await page.getByRole("button", { name: /^All/ }).click();
-  await expect(page.getByRole("region", { name: "On loan" })).toHaveCount(0);
+  await page.getByRole("tab", { name: /^All/ }).click();
+  await expect(page.getByRole("region", { name: "On loan", exact: true })).toHaveCount(0);
 });
 
 const publicLoan = (extra = {}) => ({ state: "open", title: "The Hobbit", authors: ["J.R.R. Tolkien"], cover_url: null, lender_first_name: "Rae", started_on: "2026-12-03", due_on: "2027-01-03", said_back: false, ...extra });

@@ -221,8 +221,8 @@ for (const theme of ["light", "dark"]) test(`Home and My Books have distinct tas
     await expect(desk.getByText("Page 12", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "See all current reads (8)", exact: true })).toHaveAttribute("href", "/my-books?status=reading");
     await expect(page.getByRole("search", { name: "Search your library" })).toHaveCount(0);
-    await expect(page.getByRole("group", { name: "Shelf" })).toHaveCount(0);
-    await expect(page.getByRole("link", { name: "Import books", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("tablist", { name: "Shelf" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Options for My Books", exact: true })).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Add a book", exact: true })).toHaveCount(0);
     const first = desk.getByRole("link", { name: "Reading fixture 101", exact: true });
     await expect(first).toBeVisible();
@@ -231,11 +231,11 @@ for (const theme of ["light", "dark"]) test(`Home and My Books have distinct tas
     await page.screenshot({ path: test.info().outputPath(`reading-desk-${theme}-${width}.png`), fullPage: true });
     await page.getByRole("navigation", { name: /Main navigation|Mobile navigation/ }).filter({ visible: true }).getByRole("link", { name: "My Books", exact: true }).click();
     await expect(page.getByRole("search", { name: "Search your library" })).toBeVisible();
-    await expect(page.getByRole("group", { name: "Shelf", exact: true })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Import books", exact: true })).toBeVisible();
+    await expect(page.getByRole("tablist", { name: "Shelf", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Options for My Books", exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "Add a book", exact: true })).toBeVisible();
     await expect(page.locator(".bv-current-book")).toHaveCount(0);
-    await expect(page.locator(".bv-personal-book")).toHaveCount(3);
+    await expect(page.locator(".bvb-card--tile")).toHaveCount(3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: test.info().outputPath(`collection-${theme}-${width}.png`), fullPage: true });
   }
@@ -257,9 +257,9 @@ test("UI current-state facets keep past readings inside the book without overlap
   await page.goto("/my-books?status=finished");
   await expect(page.getByText("Earlier readings are kept in each book’s Reading history.", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "No finished books yet.", exact: true })).toBeVisible();
-  await expect(page.locator(".bv-personal-book")).toHaveCount(0);
-  await page.getByRole("button", { name: /^Reading/ }).click();
-  await expect(page.locator(".bv-personal-book-state").first()).toContainText("Reading");
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(0);
+  await page.getByRole("tab", { name: /^Reading/ }).click();
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
   await expect(page.getByText(/Finished before|Stopped before|also appear in Reading/)).toHaveCount(0);
   expect(app.requests.filter(request => request.path === "/me/library").at(-1).body).toBeNull();
 });
@@ -435,12 +435,11 @@ for (const theme of ["light", "dark"]) {
     app.entries = new Map([makeEntry(101, "reading"), makeEntry(102, "paused"), makeEntry(103, "finished"),
       makeEntry(104, "dnf", true), makeEntry(105, null)].map(entry => [entry.id, entry]));
     await page.goto("/my-books");
-    const cards = page.locator(".bv-book-grid > *");
+    // A card shows what its shelf needs: a paused book says Paused; the rest show their author (progress and the finished month need data these entries do not carry).
+    const cards = page.locator(".bv-mybooks-grid > li");
     await expect(cards).toHaveCount(5);
-    for (const [index, label] of [[0, "Reading"], [1, "Paused"], [2, "Finished"], [3, "Stopped"]]) {
-      await expect(cards.nth(index).getByText(label, { exact: true })).toBeVisible();
-    }
-    await expect(cards.nth(4).getByText(/^(Reading|Paused|Finished|Stopped)$/)).toHaveCount(0);
+    await expect(cards.nth(1).getByText("Paused", { exact: true })).toBeVisible();
+    for (const index of [0, 2, 3, 4]) await expect(cards.nth(index).getByText(/^(Reading|Paused|Finished|Stopped)$/)).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(app.requests.some(request => request.path.endsWith("/attempts"))).toBe(false);
   });

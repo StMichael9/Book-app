@@ -157,16 +157,16 @@ test.fixme("switching a My Books tab shows the new results within 100 ms", async
   await expect(page.locator(".bv-book-card")).toHaveCount(4);
   await settled(page, app);
   app.slow = slow;
-  await page.getByRole("group", { name: "Shelf" }).getByRole("button", { name: /^Want to read/ }).click();
+  await page.getByRole("tablist", { name: "Shelf" }).getByRole("tab", { name: /^Want to read/ }).click();
   await expect(page.locator(".bv-book-card")).toHaveCount(1, { timeout: 100 });
 });
 
-test.fixme("Owned only shows the new results within 100 ms", async ({ page, app }) => {
+test.fixme("The Owned shelf shows the new results within 100 ms", async ({ page, app }) => {
   await page.goto("/my-books");
   await expect(page.locator(".bv-book-card")).toHaveCount(4);
   await settled(page, app);
   app.slow = slow;
-  await page.getByRole("switch", { name: /Owned only/ }).click();
+  await page.getByRole("tab", { name: /^Owned/ }).click();
   await expect(page.locator(".bv-book-card")).toHaveCount(3, { timeout: 100 });
 });
 

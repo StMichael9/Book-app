@@ -1,67 +1,70 @@
 import { useEffect, useState } from "react";
 import { searchLibraryFacet } from "../../../api/reading.js";
-import { libraryApiParams } from "./libraryQuery.js";
+import { Button, Chip, ChipChoiceGroup, ChipRow, ListRow, ListRows, TextField } from "../../blocks/index.js";
+import { SORTS, libraryApiParams } from "./libraryQuery.js";
 
 const TOP = 5;
-const GROUP_TITLES = { subject: "Genre", author: "Author", length: "Length" };
-const ALL_LABELS = { subject: "All genres", author: "All authors" };
-
-function Option({ checked, disabled, label, count, onChange }) {
-  return <label className={`bv-check${count === 0 && !checked ? " is-zero" : ""}`}>
-    <input type="checkbox" checked={checked} disabled={disabled && !checked} onChange={onChange} />
-    <span className="bv-check-label">{label}</span>{count !== undefined && <span className="bv-check-count">{count}</span>}
-  </label>;
-}
 
 // Find an author among all of them (a library can hold far more than the top few). Results replace the list while typing.
-function AuthorSearch({ state, onFound }) {
-  const [text, setText] = useState("");
+function useAuthorSearch(state, text) {
+  const [found, setFound] = useState(null);
   useEffect(() => {
     const needle = text.trim();
-    if (!needle) { onFound(null); return undefined; }
+    if (!needle) { setFound(null); return undefined; }
     const controller = new AbortController();
     const timer = setTimeout(() => {
       const params = libraryApiParams(state, { search: false });
       params.delete("q"); params.set("q", needle);
-      searchLibraryFacet("author", params, controller.signal).then(result => onFound(Array.isArray(result?.items) ? result.items : []), () => {});
+      searchLibraryFacet("author", params, controller.signal).then(result => setFound(Array.isArray(result?.items) ? result.items : []), () => {});
     }, 250);
     return () => { clearTimeout(timer); controller.abort(); };
     // The search re-runs when the text or the other filters change.
-  }, [text, state, onFound]);
-  return <input type="search" className="bv-facet-search" aria-label="Find an author" placeholder="Find an author…" value={text} maxLength={100} onChange={event => setText(event.target.value)} />;
+  }, [text, state]);
+  return found;
 }
 
-function Group({ group, options, state, labelFor, onToggle, search, found }) {
+function Heading({ id, children }) { return <h3 className="bv-mybooks-grouphead" id={id}>{children}</h3>; }
+
+// Chips with live counts from the last response. A chosen option stays on show even when it is not among the top few or the search results;
+// an option with no name to show (a subject that is not a genre) is left out, so its key is never shown.
+function Options({ group, options, state, labelFor, onToggle, label, limit = Infinity }) {
   const [expanded, setExpanded] = useState(false);
   const selected = state[group];
-  const list = found ?? options;
-  // A chosen option stays on show even when it isn't among the top few or the search results.
-  const chosenOnly = selected.filter(value => !list.some(item => String(item.value) === value));
-  // An option with no name to show is left out (a subject that isn't a genre): its key is never shown.
-  const rows = [...chosenOnly.map(value => ({ value, label: labelFor(group, value), count: undefined })), ...list].filter(item => item.label);
-  const shown = expanded || found ? rows : rows.filter((item, index) => index < TOP || selected.includes(String(item.value)));
-  const id = `bv-facet-${group}`;
-  // A group with nothing to choose (and no search box) draws no heading.
-  if (!shown.length && !search) return null;
-  return <fieldset className="bv-facet-group" aria-labelledby={id}>
-    <legend id={id}>{GROUP_TITLES[group]}</legend>
-    {search}
-    {shown.map(item => <Option key={item.value} label={item.label} count={item.count} checked={selected.includes(String(item.value))}
-      disabled={item.count === 0} onChange={() => onToggle(group, String(item.value), item.label)} />)}
-    {!found && rows.length > TOP && ALL_LABELS[group] && <button type="button" className="bv-facet-more" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>{expanded ? "Show fewer" : ALL_LABELS[group]}</button>}
-  </fieldset>;
+  const chosenOnly = selected.filter(value => !options.some(item => String(item.value) === value));
+  const rows = [...chosenOnly.map(value => ({ value, label: labelFor(group, value), count: undefined })), ...options].filter(item => item.label);
+  const shown = expanded ? rows : rows.filter((item, index) => index < limit || selected.includes(String(item.value)));
+  return <>
+    <ChipRow label={label}>{shown.map(item => <Chip key={item.value} selected={selected.includes(String(item.value))} count={item.count} disabled={item.count === 0 && !selected.includes(String(item.value))}
+      onClick={() => onToggle(group, String(item.value), item.label)}>{item.label}</Chip>)}</ChipRow>
+    {rows.length > limit && <Button kind="text" size="compact" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>{expanded ? "Show fewer" : "Show more"}</Button>}
+  </>;
 }
 
-// The groups, with live counts from the last response. Used in the desktop panel and the phone sheet.
-export default function LibraryFilters({ facets, state, labelFor, onToggle }) {
-  const [found, setFound] = useState(null);
+// The body of the Sort and filters sheet: Sort, Genre, Length and an Author row. Choosing changes the list at once.
+export default function LibraryFilters({ facets, state, labelFor, onToggle, onSort, onAuthors }) {
   const optionsOf = group => facets?.[group] || [];
   // Genres go by the app's one genre list: each option takes its name from there.
   const genres = optionsOf("subject").map(item => ({ ...item, label: labelFor("subject", String(item.value)) })).filter(item => item.label);
-  return <div className="bv-facets">
-    {genres.length > 0 && <Group group="subject" options={genres} state={state} labelFor={labelFor} onToggle={onToggle} />}
-    {(optionsOf("author").length > 0 || state.author.length > 0) && <Group group="author" options={optionsOf("author")} state={state} labelFor={labelFor} onToggle={onToggle} found={found}
-      search={<AuthorSearch state={state} onFound={setFound} />} />}
-    <Group group="length" options={optionsOf("length")} state={state} labelFor={labelFor} onToggle={onToggle} />
+  const lengths = optionsOf("length");
+  const authors = state.author.map(value => labelFor("author", value)).filter(Boolean);
+  return <div className="bv-mybooks-filters">
+    <section aria-labelledby="bv-filter-sort"><Heading id="bv-filter-sort">Sort</Heading>
+      <ChipChoiceGroup label="Sort your books" name="sort" value={state.sort} onChange={onSort} options={SORTS.map(([value, label]) => ({ value, label }))} /></section>
+    {(genres.length > 0 || state.subject.length > 0) && <section aria-labelledby="bv-filter-genre"><Heading id="bv-filter-genre">Genre</Heading>
+      <Options group="subject" label="Genre" options={genres} state={state} labelFor={labelFor} onToggle={onToggle} limit={TOP} /></section>}
+    {(lengths.length > 0 || state.length.length > 0) && <section aria-labelledby="bv-filter-length"><Heading id="bv-filter-length">Length</Heading>
+      <Options group="length" label="Length" options={lengths} state={state} labelFor={labelFor} onToggle={onToggle} /></section>}
+    <section aria-labelledby="bv-filter-author"><Heading id="bv-filter-author">Author</Heading>
+      <ListRows><ListRow title={authors.length ? authors.join(", ") : "All authors"} onClick={onAuthors} chevron /></ListRows></section>
+  </div>;
+}
+
+// The author finder: the one second layer. The field searches every author; the chosen ones stay on show.
+export function AuthorFinder({ facets, state, labelFor, onToggle }) {
+  const [text, setText] = useState("");
+  const found = useAuthorSearch(state, text);
+  return <div className="bv-mybooks-filters">
+    <TextField label="Find an author" labelHidden type="search" placeholder="Find an author…" value={text} maxLength={100} onChange={event => setText(event.target.value)} />
+    <Options group="author" label="Author" options={found ?? facets?.author ?? []} state={state} labelFor={labelFor} onToggle={onToggle} />
   </div>;
 }

@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { chooseFromMyBooksMenu, openMyBooksMenu } from "./support/myBooksMenu.js";
 import { installGenres } from "./support/genres.js";
 import { shootMatrix, shotsEnabled } from "./support/shots.js";
 import { test as base, expect } from "@playwright/test";
@@ -94,7 +95,7 @@ const test = base.extend({
 
 test("My Books entry and real local CSV parser preserve Unicode, quotes and embedded newlines", async ({ page, app }) => {
   await page.goto("/my-books");
-  await page.getByRole("link", { name: "Import books", exact: true }).click();
+  await chooseFromMyBooksMenu(page, /^Import from Goodreads or StoryGraph/);
   await expect(page.getByRole("heading", { name: "Import from Goodreads or StoryGraph", exact: true })).toBeVisible();
   const content = '\uFEFFtitle,author,review\r\n"夜の本, Part 2",É. Auteur,"A review\nwith ""quotes"""\r\nAnother Book,Another Author,=1+1\r\n';
   await page.getByLabel("Choose your export file", { exact: false }).setInputFiles({ name: "engineering.csv", mimeType: "text/csv", buffer: Buffer.from(content) });
@@ -160,7 +161,7 @@ test("feature off keeps V2/V3 My Books and blocks the direct import route", asyn
   await page.goto("/my-books/import");
   await expect(page).toHaveURL(/\/my-books$/);
   await expect(page.getByRole("heading", { name: "My Books", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Import books", exact: true })).toHaveCount(0);
+  await expect((await openMyBooksMenu(page)).getByText(/^Import from Goodreads or StoryGraph/)).toHaveCount(0);
   expect(app.requests.filter(request => request.path.startsWith(root))).toHaveLength(0);
 });
 
