@@ -25,6 +25,23 @@ def pytest_configure(config):
     config.addinivalue_line("markers", "perf: wall-clock performance test; CI runs `pytest -m \"not perf\"` (shared runners are too noisy), the laptop runs it")
 
 
+def pytest_collection_modifyitems(config, items):
+    # CI splits the suite over parallel jobs, each with its own throwaway Postgres: BACKEND_SHARD="1/2" keeps the tests whose id hashes
+    # to that slot. The hash is stable, so a test always lands in the same shard. Unset (the laptop), everything runs.
+    shard = os.getenv("BACKEND_SHARD")
+    if not shard:
+        return
+    import zlib
+
+    index, total = (int(part) for part in shard.split("/"))
+    keep, drop = [], []
+    for item in items:
+        (keep if zlib.crc32(item.nodeid.encode()) % total == index - 1 else drop).append(item)
+    if drop:
+        config.hook.pytest_deselected(items=drop)
+        items[:] = keep
+
+
 MIGRATION_TRIGGERS = (
     "bookvane_library_compatibility",
     "bookvane_import_entry_removal",

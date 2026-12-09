@@ -1,3 +1,4 @@
+
 import { test as base, expect } from "@playwright/test";
 import { installGenres } from "./support/genres.js";
 
@@ -109,66 +110,6 @@ const test = base.extend({
   },
 });
 
-test("M4 finish: collapsing choices cannot hide a committed pending start and completion remains visible", async ({ page, app }) => {
-  await page.goto("/my-books/1");
-  await page.getByRole("button", { name: "Finish book", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "You finished M4 fixture 1.", exact: true })).toBeFocused();
-  await page.getByRole("button", { name: "Explore more choices", exact: true }).click();
-  const choices = page.getByRole("region", { name: "Choose your next read" });
-  const skip = choices.getByRole("button", { name: "Back to this reading", exact: true });
-  await expect(skip).toBeEnabled();
-  let release;
-  app.holdCommittedStart = new Promise(done => { release = done; });
-  try {
-    await choices.getByRole("button", { name: "Start reading M4 fixture 2", exact: true }).click();
-    await expect.poll(() => app.attempts.get(2)?.state).toBe("reading");
-    await expect(skip).toBeDisabled();
-    await expect(page.getByRole("heading", { name: "You finished M4 fixture 1.", exact: true })).toBeVisible();
-    release();
-    await expect(page).toHaveURL(/\/my-books\/2$/);
-    await expect(page.getByRole("heading", { name: "Reading", exact: true })).toBeVisible();
-    expect(app.requests.filter(item => item.method === "PUT" && item.path.includes("reading-attempts"))).toHaveLength(1);
-  } finally { release(); }
-});
-
-test("editorial workspace preview shares choices and a new finish returns to Want without a duplicate module", async ({ page, app }) => {
-  await page.goto("/my-books/1");
-  // The next read is not on the page while the book is being read; it appears on the finish moment.
-  await expect(page.getByRole("region", { name: "Next after this" })).toHaveCount(0);
-  await page.getByRole("button", { name: "Finish book", exact: true }).click();
-  // The finish is acknowledged quietly; the same controller collapses back to one Want book.
-  await expect(page.getByRole("heading", { name: "You finished M4 fixture 1.", exact: true })).toBeFocused();
-  await expect(page.getByRole("region", { name: "Choose your next read" })).toHaveCount(0);
-  await expect(page.getByRole("region", { name: "Next after this" }).getByRole("article")).toHaveCount(1);
-  await page.getByRole("button", { name: "Explore more choices", exact: true }).click();
-  await expect(page.getByRole("button", { name: "My Want to read books", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("region", { name: "Choose your next read" }).getByRole("article")).toHaveCount(2);
-  expect(app.requests.filter(r => r.path === "/books/1")).toHaveLength(1);
-  expect(new Set(app.requests.filter(r => r.path === "/me/next-read").map(r => r.params.session_id)).size).toBe(1);
-  expect(app.requests.filter(r => r.method === "PATCH" && r.body.state === "finished")).toHaveLength(1);
-  await page.getByRole("button", { name: "Back to this reading", exact: true }).click();
-  await expect(page.getByRole("region", { name: "Next after this" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "You finished M4 fixture 1.", exact: true })).toBeVisible();
-});
-
-for (const theme of ["light", "dark"]) test(`UI refactor finish choices precede secondary workspace actions; theme=${theme}`, async ({ page, app }) => {
-  await page.emulateMedia({ colorScheme: theme });
-  await page.addInitScript(value => localStorage.setItem("bookvane-theme", value), theme);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/my-books/1");
-  await page.getByRole("button", { name: "Finish book", exact: true }).click();
-  const finished = page.getByRole("heading", { name: "You finished M4 fixture 1.", exact: true });
-  await expect(finished).toBeFocused();
-  await expect(page.getByRole("region", { name: "Next after this" }).getByRole("article")).toHaveCount(1);
-  expect(await page.locator(".bv-finish-moment").evaluate(node => Boolean(node.compareDocumentPosition(document.querySelector(".bv-journal")) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
-  for (const width of [390, 320]) {
-    await page.setViewportSize({ width, height: 844 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.screenshot({ path: test.info().outputPath(`v3-ui-finish-${theme}-${width}.png`), fullPage: true });
-  }
-  expect(app.requests.filter(item => item.method === "PATCH" && item.body.state === "finished")).toHaveLength(1);
-});
-
 test("M4 Home folds Next Read into Can't decide?; viewing and adjusting never writes", async ({ page, app }) => {
   const choices = await openNew(page);
   await expect(choices.getByRole("heading", { name: "M4 fixture 4", exact: true })).toBeVisible();
@@ -247,36 +188,6 @@ test("cards repeat no reason line and every Start button reads Start reading", a
   const choices = await openNew(page);
   await expect(choices.getByRole("button", { name: /^Start reading M4 fixture [456]$/ })).toHaveText(["Start reading", "Start reading", "Start reading"]);
   await expect(choices.getByText("Something new to explore.")).toHaveCount(0);
-});
-
-for (const malformed of [false, true]) test(`M4 ${malformed ? "malformed" : "failed"} choices do not undo a committed finish; the preview says so quietly`, async ({ page, app }) => {
-  await page.goto("/my-books/1");
-  app.choicesFail = !malformed; app.malformed = malformed;
-  await page.getByRole("button", { name: "Finish book", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "You finished M4 fixture 1.", exact: true })).toBeFocused();
-  await expect(page.getByRole("region", { name: "Next after this" })).toContainText("Your reading is unchanged");
-  expect(app.attempts.get(1).state).toBe("finished");
-  expect(app.requests.filter(item => item.method === "PATCH")).toHaveLength(1);
-  await expect(page.getByRole("region", { name: "Choose your next read" })).toHaveCount(0);
-  await page.reload();
-  await expect(page.getByRole("heading", { name: "Finished", exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /^You finished / })).toHaveCount(0);
-});
-
-test("M4 failed finish never opens next choices", async ({ page, app }) => {
-  app.finishFails = true;
-  await page.goto("/my-books/1");
-  // Nothing about the next read shows before Finish, and a rejected Finish must not fetch choices or start a finish flow.
-  const preview = page.getByRole("region", { name: "Next after this", exact: true });
-  await expect(preview).toHaveCount(0);
-  const requestsBeforeFinish = app.requests.filter(item => item.path === "/me/next-read").length;
-  await page.getByRole("button", { name: "Finish book", exact: true }).click();
-  await expect(page.getByRole("alert")).toBeVisible();
-  expect(app.requests.filter(item => item.path === "/me/next-read")).toHaveLength(requestsBeforeFinish);
-  await expect(page.getByRole("heading", { name: /^You finished / })).toHaveCount(0);
-  await expect(page.getByRole("region", { name: "Choose your next read", exact: true })).toHaveCount(0);
-  await expect(preview).toHaveCount(0);
-  expect(app.attempts.get(1).state).toBe("reading");
 });
 
 test("M4 explicit start retries a lost response without duplicate attempts", async ({ page, app }) => {

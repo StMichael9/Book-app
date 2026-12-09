@@ -1,128 +1,117 @@
-/* The reading page (Direction D): header, the one progress box, the fore-edge, the journal and one fold. Existing tokens only. */
-.bv-root .bv-reading-page { max-width: 720px; margin-inline: auto; padding-bottom: 48px; }
-.bv-root .bv-reading-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 8px; }
-.bv-root .bv-reading-titlerow { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.bv-root .bv-reading-titlerow h1 { min-width: 0; overflow-wrap: anywhere; }
-.bv-root .bv-reading-titlerow .bv-more { position: relative; top: auto; right: auto; opacity: 1; flex: none; }
-.bv-root .bv-reading-id { display: flex; gap: 24px; align-items: flex-start; margin: 8px 0 28px; }
-.bv-root .bv-reading-id > div { flex: 1; min-width: 0; }
-.bv-root .bv-reading-id .bv-cover { width: 120px; flex: none; box-shadow: var(--bv-shadow); }
-.bv-root .bv-reading-id h1 { font-size: var(--bv-fs-page); margin: 0 0 4px; }
-.bv-root .bv-reading-id .bv-detail-author { margin: 0 0 10px; color: var(--bv-muted); }
-.bv-root .bv-reading-chip { display: inline-block; margin: 0; padding: 4px 12px; border-radius: 20px; color: var(--bv-green); background: var(--bv-soft); font: 600 var(--bv-fs-helper)/1.4 var(--bv-body); }
-.bv-root .bv-more-blank { display: inline-block; width: 18px; height: 18px; flex: none; }
-.bv-root .bv-more-item svg { width: 18px; height: 18px; flex: none; }
-.bv-root .bv-more-item[role="menuitemcheckbox"] { gap: 8px; }
+/* The reading page (/my-books/:entryId), rebuilt on the blocks (8 Dec 2026): a bar, a hero over the cover's own colour, the progress and its
+   one primary, then Notes, Your reading and About. Tokens only; the blocks carry the buttons, rows, fields, chips, menu and sheets. */
 
-/* The progress bar: a solid green fill on a quiet track, 10px, fully rounded. */
-.bv-root .bv-trackbar { height: 10px; margin: 0 0 10px; border-radius: 999px; background: var(--bv-line); overflow: hidden; }
-.bv-root .bv-trackbar-fill { display: block; height: 100%; border-radius: 999px; background: var(--bv-green); }
-.bv-root .bv-progress-line { display: flex; justify-content: space-between; gap: 16px; margin: 0 0 20px; color: var(--bv-muted); font-size: var(--bv-fs-body); }
-.bv-root .bv-progress-line p { margin: 0; }
-.bv-root .bv-progress-line strong { color: var(--bv-ink); font-weight: 600; }
-.bv-root .bv-page-count { margin: 4px 0 12px; }
-.bv-root .bv-page-count .bv-inline-action { min-height: 44px; min-width: 0; padding: 0 2px; color: var(--bv-green); font-weight: 600; }
-.bv-root .bv-progress-total-edit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
-.bv-root .bv-progress-total-edit input { width: 7rem; }
+.bv-root .bvr-page { --bvr-wash: var(--bv-soft); position: relative; padding-bottom: var(--bv-gap-section); }
+.bv-root .bvr-hero { position: relative; z-index: 2; isolation: isolate; display: grid; gap: var(--bv-space-5); padding: var(--bv-space-3) 0 var(--bv-space-8); }
+.bv-root :is(.bvr-hero, .bvr-bar)::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--bv-space-3) * -1) calc(50% - 50vw) 0; background: linear-gradient(to bottom, color-mix(in oklab, var(--bvr-wash) 24%, var(--bv-paper)), var(--bv-paper)); }
+.bv-root .bvr-bar::before { content: none; }
+.bv-root .bvr-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--bv-space-3); }
+.bv-root .bvr-back svg { width: var(--bv-space-5); height: var(--bv-space-5); }
+.bv-root .bvr-id { display: grid; gap: var(--bv-space-4); justify-items: center; text-align: center; min-width: 0; }
+.bv-root .bvr-name { display: grid; gap: var(--bv-space-1); justify-items: center; min-width: 0; max-width: 100%; }
+.bv-root .bvr-name h1 { font: 400 var(--bv-fs-page)/1.08 var(--bv-display); letter-spacing: -0.01em; text-wrap: balance; margin: 0; overflow-wrap: anywhere; }
+.bv-root .bvr-name p { margin: 0; }
+.bv-root .bvr-author { color: var(--bv-muted); }
+.bv-root .bvr-state { margin-top: var(--bv-space-2); font-size: var(--bv-fs-helper); font-weight: 700; color: var(--bv-green); }
+.bv-root .bvr-main { display: grid; gap: var(--bv-gap-section); min-width: 0; align-content: start; }
+.bv-root .bvr-main > * { min-width: 0; }
+.bv-root .bvr-status { margin: 0; color: var(--bv-green); font-size: var(--bv-fs-helper); font-weight: 600; }
+.bv-root .bvr-status:empty { display: none; }
+.bv-root .bvr-notice { margin: 0; padding: var(--bv-space-3) var(--bv-space-4); border-radius: var(--bv-r-surface); background: var(--bv-soft); }
 
-/* The box. Its fields look like every other field in the app. */
-.bv-root .bv-progress-box input, .bv-root .bv-progress-total-edit input { font-size: var(--bv-fs-body); min-height: 48px; padding: 12px 16px; border: 1px solid var(--bv-field-border); background: var(--bv-raised); color: var(--bv-ink); border-radius: var(--bv-radius-input); min-width: 0; }
-.bv-root .bv-progress-box .bv-button { min-height: 48px; }
-.bv-root .bv-progress-box { margin: 0 0 14px; }
-.bv-root .bv-progress-row { display: flex; gap: 8px; align-items: stretch; }
-.bv-root .bv-progress-row input { flex: 1 1 auto; min-width: 0; }
-.bv-root .bv-progress-row .bv-button { flex: none; min-width: 84px; }
-.bv-root .bv-progress-box .bv-help { margin: 6px 0 0; }
-.bv-root .bv-progress-box .bv-field-error { margin: 8px 0 0; }
-.bv-root .bv-progress-total { margin-top: 10px; }
-.bv-root .bv-progress-status { margin: 8px 0 0; min-height: 0; color: var(--bv-green); font-size: var(--bv-fs-helper); font-weight: 600; }
-/* Kept rendered (not display:none) so screen readers announce the status when it appears. */
-.bv-root .bv-progress-status:empty { margin: 0; }
-.bv-root .bv-finished-prompt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; padding: 10px 12px; border-radius: var(--bv-radius-sheet); background: var(--bv-soft); }
-.bv-root .bv-finished-prompt span { font-weight: 600; }
-.bv-root .bv-now-body .bv-progress-box { margin: 10px 0 0; }
-/* On the book's page the field, Save page and the tick share the content column. */
-.bv-root .bv-progress-box--page .bv-progress-row { flex-wrap: wrap; align-items: center; gap: 12px; }
-.bv-root .bv-progress-box--page .bv-progress-row input { flex: 1 1 72px; }
-.bv-root .bv-progress-box--page .bv-progress-row .bv-button { min-width: 0; padding-inline: 26px; }
-.bv-root .bv-progress-box--page .bv-progress-status { margin: 0; flex: 0 1 auto; white-space: nowrap; }
-@media (prefers-reduced-motion: no-preference) { .bv-root .bv-progress-box--page .bv-progress-status:not(:empty) { animation: bv-tick-fade 4s ease-out forwards; } }
-@keyframes bv-tick-fade { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+/* Progress: the fore-edge, one tick for every day a page was saved, the line, the page box, two quiet actions. */
+.bv-root .bvr-progress { display: grid; gap: var(--bv-space-2); }
+.bv-root .bvr-days { position: relative; height: var(--bv-space-2); margin-top: calc(var(--bv-space-1) / -2); }
+.bv-root .bvr-days i { position: absolute; top: 0; width: 2px; height: var(--bv-space-2); border-radius: 1px; background: var(--bv-green); opacity: .55; }
+.bv-root .bvr-line { display: flex; justify-content: space-between; gap: var(--bv-space-4); margin: 0; font-size: var(--bv-fs-helper); color: var(--bv-muted); font-variant-numeric: tabular-nums; }
+.bv-root .bvr-line b { color: var(--bv-ink); font-weight: 600; }
+.bv-root .bvr-save { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--bv-space-3); align-items: start; margin-top: var(--bv-space-4); }
+.bv-root .bvr-save .bvb-btn { margin-top: calc(var(--bv-fs-helper) * 1.3 + var(--bv-space-2)); }
+.bv-root .bvr-save-wide { grid-column: 1 / -1; }
+.bv-root .bvr-save-status { margin: 0; min-height: var(--bv-space-5); font-size: var(--bv-fs-helper); font-weight: 600; color: var(--bv-green); }
+.bv-root .bvr-save-status { transition: opacity var(--bv-dur-move) var(--bv-ease); }
+.bv-root .bvr-save-status.is-fading { opacity: 0; }
+.bv-root .bvr-quiet { display: flex; flex-wrap: wrap; gap: var(--bv-space-1); margin-inline-start: calc(var(--bv-space-2) * -1); }
+.bv-root .bvr-confirm { display: grid; gap: var(--bv-space-2); padding: var(--bv-space-3) var(--bv-space-4); border-radius: var(--bv-r-surface); background: var(--bv-soft); }
+.bv-root .bvr-confirm p { margin: 0; font-weight: 600; }
+.bv-root .bvr-confirm div { display: flex; flex-wrap: wrap; gap: var(--bv-space-2); }
+.bv-root .bvr-start { display: grid; gap: var(--bv-space-2); justify-items: start; }
+.bv-root .bvr-start .bvb-btn--primary { width: 100%; }
 
-/* Finish book (outline pill) and Pause reading (a plain text link) on one row. */
-.bv-root .bv-reading-actions { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; margin: 0 0 36px; }
-.bv-root .bv-reading-actions .bv-button--secondary { flex: none; }
-.bv-root .bv-reading-actions .bv-reading-pause { flex: none; background: transparent; box-shadow: none; min-height: 44px; padding: 0 2px; color: var(--bv-ink); font-weight: 600; }
-.bv-root .bv-reading-actions .bv-workspace-undo { flex-basis: 100%; margin: 0; }
+/* Sections: a heading line (with See all as text in it), a quiet line, then rows. */
+.bv-root .bvr-section { display: grid; gap: var(--bv-gap-head); }
+.bv-root .bvr-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--bv-space-3); }
+.bv-root .bvr-head h2 { font: 400 var(--bv-fs-section)/1.1 var(--bv-display); letter-spacing: -0.01em; margin: 0; }
+.bv-root .bvr-sub { margin: calc(var(--bv-space-2) * -1) 0 0; font-size: var(--bv-fs-helper); color: var(--bv-muted); }
+.bv-root .bvr-prompt { display: flex; align-items: center; width: 100%; min-height: var(--bv-size-control); padding: 0 var(--bv-space-5); border: 1px solid var(--bv-field-border); border-radius: var(--bv-r-pill); background: var(--bv-raised); color: var(--bv-muted); font: var(--bv-fs-body)/1.4 var(--bv-body); text-align: start; cursor: text; }
+.bv-root .bvr-prompt:disabled { background: var(--bv-soft); cursor: default; }
+.bv-root .bvr-note-meta { display: block; font-size: var(--bv-fs-helper); font-weight: 700; color: var(--bv-muted); }
+.bv-root .bvr-note-text { display: block; font-weight: 400; white-space: pre-line; overflow-wrap: anywhere; }
+.bv-root .bvr-more { display: flex; justify-content: flex-start; margin-inline-start: calc(var(--bv-space-2) * -1); }
+.bv-root .bvr-pager { display: flex; flex-wrap: wrap; gap: var(--bv-space-2); }
 
-/* Notes: a field, Add note, then one card per paragraph. */
-.bv-root .bv-notes { border-top: 1px solid var(--bv-line); padding-top: 22px; margin-top: 8px; }
-.bv-root .bv-notes h2 { font-size: var(--bv-fs-section); margin: 0 0 14px; }
-.bv-root .bv-note-input { display: block; width: 100%; min-height: 96px; resize: none; box-sizing: border-box; font: inherit; font-size: var(--bv-fs-body); line-height: 1.45; padding: 12px 16px; border: 1px solid var(--bv-field-border); background: var(--bv-raised); color: var(--bv-ink); border-radius: var(--bv-radius-textarea); }
-.bv-root .bv-note-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin: 10px 0 0; }
-.bv-root .bv-note-actions .bv-button { min-height: 50px; padding-inline: 26px; }
-.bv-root .bv-note-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
-.bv-root .bv-note-card { position: relative; padding: 18px 20px; background: var(--bv-sheet); border-radius: 14px; border: 1px solid transparent; cursor: pointer; }
-.bv-root .bv-note-card:hover, .bv-root .bv-note-card:focus-visible { border-color: var(--bv-control); outline: none; }
-.bv-root .bv-note-card:focus-visible { outline: 2px solid var(--bv-control); outline-offset: 2px; }
-.bv-root .bv-note-card--static { cursor: default; }
-.bv-root .bv-note-card--editing { cursor: default; border-color: var(--bv-control); }
-.bv-root .bv-note-card--editing .bv-note-input { background: var(--bv-paper); }
-.bv-root .bv-note-hint { position: absolute; top: 12px; right: 16px; color: var(--bv-muted); font-size: var(--bv-fs-helper); font-weight: 600; opacity: 0; }
-.bv-root .bv-note-card:hover .bv-note-hint, .bv-root .bv-note-card:focus-visible .bv-note-hint { opacity: 1; }
-.bv-root .bv-note-meta { margin: 0 0 6px; color: var(--bv-muted); font-size: var(--bv-fs-helper); }
-.bv-root .bv-note-text { margin: 0; padding-right: 56px; white-space: pre-line; overflow-wrap: anywhere; }
+/* The finished state: "How was it?", then the next book on a sheet card. */
+.bv-root .bvr-done { display: grid; gap: var(--bv-space-4); }
+.bv-root .bvr-done h2 { font: 400 var(--bv-fs-section)/1.1 var(--bv-display); margin: 0; }
+.bv-root .bvr-next { display: grid; grid-template-columns: var(--bv-cover-s) minmax(0, 1fr); gap: var(--bv-space-4); padding: var(--bv-space-4); border-radius: var(--bv-r-surface); background: var(--bv-sheet); box-shadow: var(--bv-shadow-sheet); }
+.bv-root .bvr-next small { display: block; font-size: var(--bv-fs-helper); font-weight: 700; color: var(--bv-muted); }
+.bv-root .bvr-next h3 { font: 400 var(--bv-fs-title)/1.25 var(--bv-display); margin: 0; overflow-wrap: anywhere; }
+.bv-root .bvr-next h3 a { color: inherit; }
+.bv-root .bvr-next p { margin: 0; font-size: var(--bv-fs-helper); color: var(--bv-muted); }
+.bv-root .bvr-next .bvb-btn { justify-self: start; margin-inline-start: calc(var(--bv-space-2) * -1); }
+.bv-root .bvr-undo { display: flex; flex-wrap: wrap; align-items: center; margin: 0; color: var(--bv-muted); font-size: var(--bv-fs-body); }
 
-.bv-root .bv-journal { border-top: 1px solid var(--bv-line); padding-top: 22px; margin-top: 40px; }
-.bv-root .bv-journal h2 { font-size: var(--bv-fs-section); margin: 0 0 10px; }
-.bv-root .bv-journal-list { list-style: none; margin: 0; padding: 0; }
-.bv-root .bv-journal-list li { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--bv-line); }
-.bv-root .bv-journal-list time { color: var(--bv-muted); font-size: var(--bv-fs-helper); }
-.bv-root .bv-journal-text { white-space: pre-line; overflow-wrap: anywhere; }
-.bv-root .bv-journal-list li > .bv-reading-draft { grid-column: 1 / -1; }
-.bv-root .bv-journal-edit { min-height: 44px; min-width: 56px; justify-content: flex-end; color: var(--bv-muted); }
-/* About this book: one full-width row that opens in place. */
-.bv-root .bv-reading-fold { margin-top: 28px; }
-.bv-root .bv-reading-fold > summary { display: flex; align-items: center; gap: 16px; min-height: 58px; padding: 14px 20px; cursor: pointer; list-style: none; background: var(--bv-sheet); border-radius: 14px; color: var(--bv-muted); }
-.bv-root .bv-reading-fold > summary::-webkit-details-marker { display: none; }
-.bv-root .bv-reading-fold > summary:focus-visible { outline: 2px solid var(--bv-control); outline-offset: 2px; }
-.bv-root .bv-fold-title { color: var(--bv-ink); font-weight: 600; flex: none; }
-.bv-root .bv-fold-hint { flex: 1; min-width: 0; text-align: right; }
-.bv-root .bv-fold-chevron { flex: none; display: inline-block; margin-left: -8px; transition: transform 150ms ease-out; }
-.bv-root .bv-reading-fold[open] .bv-fold-chevron { transform: rotate(90deg); }
-@media (prefers-reduced-motion: reduce) { .bv-root .bv-fold-chevron { transition: none; } }
-.bv-root .bv-reading-fold > :not(summary) { margin-inline: 4px; }
-.bv-root .bv-reading-manage { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 14px; }
-@media (max-width: 700px) {
-  .bv-root .bv-reading-id { gap: 16px; }
-  .bv-root .bv-reading-id .bv-cover { width: 88px; }
-  .bv-root .bv-reading-actions { justify-content: space-between; }
-  .bv-root .bv-journal-list li { grid-template-columns: 4.5rem minmax(0, 1fr) auto; }
-  .bv-root .bv-fold-hint { text-align: left; }
-  .bv-root .bv-reading-fold > summary { flex-wrap: wrap; gap: 4px 16px; }
+/* Sheets: forms, the details, lending. */
+.bv-root .bvr-sheet-body { display: grid; gap: var(--bv-space-4); }
+.bv-root .bvr-sheet-body > * { margin: 0; }
+.bv-root .bvr-sheet-body .bvb-rows { margin-inline: calc(var(--bv-space-2) * -1); }
+.bv-root .bvr-book-line { display: flex; align-items: center; gap: var(--bv-space-4); min-width: 0; }
+.bv-root .bvr-book-line p { margin: 0; overflow-wrap: anywhere; color: var(--bv-muted); }
+.bv-root .bvr-error { margin: 0; color: var(--bv-danger); font-size: var(--bv-fs-helper); }
+.bv-root .bvr-about { display: grid; gap: var(--bv-space-3); }
+.bv-root .bvr-about p { margin: 0; }
+.bv-root .bvr-about .bv-book-subjects { color: var(--bv-green); font-size: var(--bv-fs-helper); font-weight: 600; }
+.bv-root .bvr-about .bv-reading-synopsis { line-height: 1.6; color: var(--bv-muted); }
+.bv-root .bvr-edition { display: grid; gap: var(--bv-space-2); }
+.bv-root .bvr-edition select { width: 100%; min-height: var(--bv-size-control); padding: 0 var(--bv-space-5); border: 1px solid var(--bv-field-border); border-radius: var(--bv-r-pill); background: var(--bv-raised); color: var(--bv-ink); font: var(--bv-fs-body)/1.4 var(--bv-body); }
+.bv-root .bvr-total { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--bv-space-3); }
+
+/* Lending, as rows on the page when a book is out or borrowed. */
+.bv-root .bvr-loan { display: grid; gap: var(--bv-space-2); }
+.bv-root .bvr-loan-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bv-space-2); }
+.bv-root .bvr-chip { display: inline-block; padding: 0 var(--bv-space-2); border-radius: var(--bv-r-pill); font-size: var(--bv-fs-helper); font-weight: 700; color: var(--bv-rust); background: color-mix(in srgb, var(--bv-rust) 14%, var(--bv-sheet)); }
+
+/* Loading and failure keep the page's own frame. */
+.bv-root .bvr-loading { display: grid; gap: var(--bv-space-5); justify-items: center; padding-top: var(--bv-space-6); }
+.bv-root .bvr-private { display: grid; gap: var(--bv-space-5); max-width: var(--bv-sheet-form); }
+.bv-root .bvr-private fieldset { display: grid; gap: var(--bv-space-4); border: 0; padding: 0; margin: 0; }
+.bv-root .bvr-private legend { padding: 0; margin-bottom: var(--bv-space-3); font: 400 var(--bv-fs-section)/1.1 var(--bv-display); }
+
+/* Desktop: a sticky column with the book, the bar across the top over the wash. */
+@media (min-width: 900px) {
+  .bv-root .bvr-page { display: grid; grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr); column-gap: var(--bv-space-10); align-items: start; }
+  .bv-root .bvr-hero { display: contents; }
+  .bv-root .bvr-hero::before { content: none; }
+  .bv-root .bvr-bar { grid-column: 1 / -1; position: relative; z-index: 2; isolation: isolate; padding: var(--bv-space-3) 0 var(--bv-space-8); }
+  .bv-root .bvr-bar::before { content: ""; }
+  .bv-root .bvr-id { position: sticky; top: var(--bv-space-6); grid-column: 1; justify-items: start; text-align: start; }
+  .bv-root .bvr-name { justify-items: start; }
+  .bv-root .bvr-main { grid-column: 2; }
+  .bv-root .bvr-loading, .bv-root .bvr-page > .bvb-empty { grid-column: 1 / -1; }
+  .bv-root .bvr-save .bvb-btn { justify-self: start; }
 }
+@media (max-width: 899px) { .bv-root .bvr-bar { position: relative; } }
 
-/* In the Home "Update progress" sheet, Save sits inside the page field at its right, so the row reads as one control. Still a 44px target; on the book page the button stays beside the field. */
-.bv-root .bv-progress-box:not(.bv-progress-box--page) .bv-progress-row { position: relative; display: block; }
-.bv-root .bv-progress-box:not(.bv-progress-box--page) .bv-progress-row input { width: 100%; padding-right: 108px; }
-.bv-root .bv-progress-box:not(.bv-progress-box--page) .bv-progress-row .bv-button { position: absolute; top: 2px; right: 2px; min-height: 44px; height: 44px; min-width: 88px; border-radius: var(--bv-radius-pill); }
+/* The add-a-book page, the opening page and a reading that couldn't load: one column under a bar. */
+.bv-root .bvr-single { display: grid; gap: var(--bv-gap-head); max-width: calc(var(--bv-sheet-form) + var(--bv-space-12)); margin-inline: auto; padding-bottom: var(--bv-gap-section); align-content: start; }
+.bv-root .bvr-title { font: 400 var(--bv-fs-page)/1.08 var(--bv-display); letter-spacing: -0.01em; margin: 0 0 var(--bv-space-2); }
+.bv-root .bvr-matches { font: 400 var(--bv-fs-title)/1.25 var(--bv-display); margin: 0 0 var(--bv-space-2); }
+.bv-root .bvr-notice p { margin: 0 0 var(--bv-space-3); }
+.bv-root .bvr-error-page { grid-column: 1 / -1; }
+.bv-root .bvr-progress-area, .bv-root .bvr-progress-form { display: grid; gap: var(--bv-space-3); }
+.bv-root .bvr-fields { display: grid; gap: var(--bv-space-4); border: 0; padding: 0; margin: 0; min-width: 0; }
+.bv-root .bvr-manage { display: grid; gap: var(--bv-space-1); justify-items: start; margin-inline-start: calc(var(--bv-space-2) * -1); }
+.bv-root .bvr-start .bvb-btn--text[aria-pressed="true"] svg { width: var(--bv-space-4); height: var(--bv-space-4); }
 
-/* Refresh B (mock 4, approved 6 Dec 2026). The progress bar is the book's fore-edge: fine page lines, the part read inked. */
-.bv-root .bv-trackbar { height: 14px; border-radius: 3px; background: repeating-linear-gradient(to right, var(--bv-sheet) 0 2px, var(--bv-line) 2px 3px); box-shadow: inset 0 0 0 1px var(--bv-line); }
-.bv-root .bv-trackbar-fill { border-radius: 3px 0 0 3px; background: repeating-linear-gradient(to right, var(--bv-green) 0 2px, color-mix(in oklab, var(--bv-green) 70%, var(--bv-paper)) 2px 3px); }
-/* The page line: a hairline from p. 1 to the last page, one mark per day read, the latest filled. */
-.bv-root .bv-pageline { margin: 8px 6px 28px; }
-.bv-root .bv-pageline-track { position: relative; height: 50px; }
-.bv-root .bv-pageline-track::before, .bv-root .bv-pageline-fill { content: ""; position: absolute; left: 0; top: 7px; height: 2px; background: var(--bv-line); }
-.bv-root .bv-pageline-track::before { right: 0; }
-.bv-root .bv-pageline-fill { background: var(--bv-green); }
-.bv-root .bv-pageline-mark { position: absolute; top: 0; transform: translateX(-50%); display: grid; justify-items: center; font-size: var(--bv-fs-small); color: var(--bv-muted); white-space: nowrap; }
-.bv-root .bv-pageline-mark i { width: 16px; height: 16px; border-radius: 50%; background: var(--bv-paper); border: 2px solid var(--bv-green); }
-.bv-root .bv-pageline-mark.is-now i { background: var(--bv-green); }
-.bv-root .bv-pageline-mark b { margin-top: 4px; color: var(--bv-ink); font-weight: 600; }
-.bv-root .bv-pageline-ends { display: flex; justify-content: space-between; font-size: var(--bv-fs-small); color: var(--bv-muted); }
-/* A phone keeps only the first and the latest mark, so labels never collide. */
-@media (max-width: 640px) { .bv-root .bv-pageline-mark:not(:nth-child(2)):not(.is-now) b, .bv-root .bv-pageline-mark:not(:nth-child(2)):not(.is-now) small { display: none; } }
-/* The cover leads (mock 4): 200px on a desktop, 112px on a phone (from 120 and 88). */
-@media (min-width: 900px) { .bv-root .bv-reading-id .bv-cover { width: 200px; } }
-@media (max-width: 640px) { .bv-root .bv-reading-id .bv-cover { width: 112px; } }
+/* The wash runs to the edges of the screen, so the page clips what pokes past it sideways. */
+.bv-root:has(.bvr-page) { overflow-x: clip; }
