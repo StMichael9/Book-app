@@ -1,148 +1,92 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
-import { getReadingHistory, updateReadingAttempt } from "../../api/reading.js";
+import { getReadingHistory } from "../../api/reading.js";
 import { useAuth } from "../../hooks/AuthContext.jsx";
 import { useUserBooks } from "../../hooks/UserBooksContext.jsx";
 import { useReadingCommand } from "../../hooks/useReadingCommand.js";
 import { useRequest } from "../ui-v2/data.js";
-import { Button, EmptyState } from "../ui-v2/primitives.jsx";
+import { BookEdge, Button, ListRow, ListRows, Menu, Sheet, TextField } from "../blocks/index.js";
+import { Empty } from "../blocks/index.js";
 import { currentProgress, pageOf, percentOf } from "./progressInput.js";
 import { formatDay } from "./readingDates.js";
-import { addNote, editNote, noteMeta, notesOf } from "./readingNotes.js";
-import { ReactionRow } from "./ThumbsPrompt.jsx";
+import { addNote, editNote, noteMeta, notesOf, removeNote } from "./readingNotes.js";
 
 const stateWord = { finished: "finished", dnf: "stopped", reading: "reading", paused: "paused" };
+const SHOWN = 3, SHOWN_DAYS = 5;
 
-// The progress bar: a solid green fill on a quiet track. Decorative; the text line under it carries the facts.
-export function ForeEdge({ attempt }) {
-  const progress = currentProgress(attempt);
-  const percent = progress ? percentOf(progress, attempt.total_pages) : null;
-  if (!attempt) return null;
-  return <div className="bv-trackbar" aria-hidden="true">{percent != null && <span className="bv-trackbar-fill" style={{ width: `${percent}%` }} />}</div>;
-}
-
-// The page line (refresh B, mock 4, approved 6 Dec 2026): the pages the reader reached, one mark per day, on a line from p. 1 to the
-// last page. Drawn from the workspace's progress_days, so it costs no request. Decorative: the list under it says the same in words.
-export function PageLine({ attempt, days }) {
-  const total = attempt?.total_pages || null;
-  if (!total || !Array.isArray(days)) return null;
-  const marks = days.filter(day => day?.day && day.last_value != null)
-    .map(day => ({ day: day.day.slice(0, 10), page: day.unit === "percent" ? Math.round(day.last_value * total / 100) : day.last_value }))
-    .filter(mark => mark.page > 0 && mark.page <= total).slice(0, 8).reverse();
-  if (!marks.length) return null;
-  const now = marks[marks.length - 1], at = page => `${Math.min(100, Math.max(0, page / total * 100))}%`;
-  return <div className="bv-pageline" aria-hidden="true">
-    <div className="bv-pageline-track"><span className="bv-pageline-fill" style={{ width: at(now.page) }} />
-      {marks.map((mark, index) => <span key={mark.day} className={`bv-pageline-mark${index === marks.length - 1 ? " is-now" : ""}`} style={{ left: at(mark.page) }}><i /><b>p. {mark.page}</b><small>{formatDay(mark.day, { journal: true })}</small></span>)}</div>
-    <div className="bv-pageline-ends"><span>p. 1</span><span>p. {total}</span></div>
-  </div>;
-}
-
-// "Page 52 of 360 · 14%" on the left, "started 13 Nov" on the right. The page total itself is corrected under About this book.
-export function ProgressLine({ attempt }) {
+// The fore-edge with your progress, one 2px tick under it for every distinct day with a saved page (no labels, decorative), and the line:
+// "p. 52 of 360 · 14%" on the left, "started 13 Nov" on the right. A club book also shows the club's read-to mark on the edge.
+export function ProgressArea({ attempt, days, title, readTo }) {
   if (!attempt) return null;
   const progress = currentProgress(attempt), total = attempt.total_pages || null;
   const percent = progress ? percentOf(progress, total) : null, page = progress ? pageOf(progress, total) : null;
   const started = formatDay(attempt.started_on);
+  const ticks = [...new Set((Array.isArray(days) ? days : []).filter(day => day?.day && day.last_value != null).map(day => {
+    const at = day.unit === "percent" ? day.last_value : total ? day.last_value / total * 100 : null;
+    return at == null ? null : Math.min(100, Math.max(0, Math.round(at * 10) / 10));
+  }).filter(at => at != null && at > 0))];
   const left = progress && (progress.unit === "pages"
-    ? <><strong>Page {progress.value}</strong>{total ? ` of ${total}` : ""}{percent != null ? ` · ${percent}%` : ""}</>
-    : <><strong>{progress.value}%</strong>{page != null ? `, about page ${page} of ${total}` : ""}</>);
-  if (!left && !started) return null;
-  return <div className="bv-progress-line"><p>{left || <span />}</p>{started && <p>started {started}</p>}</div>;
-}
-
-// The page total, corrected in place. It lives under About this book, so the number is no longer a bare link beside the bar.
-export function PageCountEdit({ entry, attempt, readOnly, onSaved }) {
-  const [editing, setEditing] = useState(false), [value, setValue] = useState("");
-  const command = useReadingCommand("Your progress couldn’t be saved. Please try again.");
-  const total = attempt?.total_pages || null;
-  if (!attempt || !total) return null;
-  function save(event) {
-    event.preventDefault();
-    const pages = Number(value);
-    if (!Number.isInteger(pages) || pages < 1) return;
-    command.run(() => updateReadingAttempt(attempt.id, { expected_version: entry.version, total_pages: pages }), result => { setEditing(false); onSaved?.(result); });
-  }
-  return <div className="bv-page-count">
-    <Button variant="quiet" className="bv-inline-action" disabled={readOnly} aria-label={`Edit the page total, ${total} pages`} onClick={() => { setValue(String(total)); setEditing(true); }}>{total} pages</Button>
-    {editing && <form className="bv-progress-total-edit" onSubmit={save}>
-      <label className="bv-sr-only" htmlFor="bv-page-total">Page total</label>
-      <input id="bv-page-total" type="text" inputMode="numeric" autoComplete="off" autoFocus value={value} onChange={event => setValue(event.target.value)} />
-      <Button type="submit" disabled={command.pending}>Save</Button><Button variant="quiet" onClick={() => setEditing(false)}>Cancel</Button>
-      {command.error && <p role="alert" className="bv-field-error">{command.error}</p>}
-    </form>}
+    ? <><b>p. {progress.value}</b>{total ? ` of ${total}` : ""}{percent != null ? ` · ${percent}%` : ""}</>
+    : <><b>{progress.value}%</b>{page != null ? `, about page ${page} of ${total}` : ""}</>);
+  return <div className="bvr-progress">
+    <BookEdge value={percent ?? 0} label={`Reading progress for ${title}`} readTo={readTo} />
+    {ticks.length > 0 && <div className="bvr-days" aria-hidden="true">{ticks.map(at => <i key={at} style={{ left: `${at}%` }} />)}</div>}
+    {(left || started) && <p className="bvr-line"><span>{left}</span>{started && <span>started {started}</span>}</p>}
   </div>;
 }
 
-// Notes show as one card each, newest first, drawn only from readingNotes.js. A card's "date · page" line shows only when that data exists.
 const firstWords = text => { const words = text.split(/\s+/).slice(0, 6).join(" "); return words.length > 48 ? `${words.slice(0, 48)}…` : words; };
 
-function NoteCard({ note, index, readOnly, saving, editing, onOpen, onSave, onCancel, error }) {
-  const [draft, setDraft] = useState(note.text), field = useRef(null);
-  useEffect(() => { if (editing) { const node = field.current; node?.focus(); node?.setSelectionRange(node.value.length, node.value.length); } }, [editing]);
+function NoteRow({ note, readOnly, onEdit, onDelete }) {
   const meta = noteMeta(note);
-  if (editing) return <li className="bv-note-card bv-note-card--editing">
-    {meta && <p className="bv-note-meta">{meta}</p>}
-    <label className="bv-sr-only" htmlFor={`bv-note-edit-${index}`}>Edit note</label>
-    <textarea ref={field} id={`bv-note-edit-${index}`} className="bv-note-input" rows={3} maxLength={4000} value={draft} onChange={event => setDraft(event.target.value)}
-      onKeyDown={event => { if (event.key === "Escape") { event.stopPropagation(); onCancel(); } }} />
-    {error && <p role="alert" className="bv-field-error">{error}</p>}
-    <div className="bv-note-actions"><Button variant="quiet" disabled={saving} onClick={onCancel}>Cancel</Button><Button disabled={saving} onClick={() => onSave(draft)}>{saving ? "Saving…" : "Save"}</Button></div>
-  </li>;
-  const body = <>{meta && <p className="bv-note-meta">{meta}</p>}<p className="bv-note-text">{note.text}</p></>;
-  // While changes are paused a note can be read but not opened, so it is not a button.
-  if (readOnly) return <li className="bv-note-card bv-note-card--static">{body}</li>;
-  return <li className="bv-note-card" role="button" tabIndex={0} aria-label={`Edit note: ${firstWords(note.text)}`}
-    onClick={onOpen} onKeyDown={event => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onOpen(); } }}>
-    <span className="bv-note-hint" aria-hidden="true">Edit ✎</span>
-    {body}
-  </li>;
+  const title = <>{meta && <span className="bvr-note-meta">{meta}</span>}<span className="bvr-note-text">{note.text}</span></>;
+  return <ListRow full title={title} action={readOnly ? undefined : <Menu clear label={`Options for note: ${firstWords(note.text)}`} title="Note" items={[{ id: "edit", label: "Edit", onSelect: onEdit }, { id: "delete", label: "Delete", danger: true, onSelect: onDelete }]} />} />;
 }
 
+// Notes are kept by page. A field-styled prompt opens the note editor; the three newest notes are rows, the rest are behind See all.
+// A saved note can be edited or deleted from its row's menu. A note's "page · day" shows only when that data was stored with it.
 export function ReadingNotes({ entry, attempt, readOnly, minVersion = 0, onSaved }) {
-  const [text, setText] = useState(""), [openIndex, setOpenIndex] = useState(null), [savedVersion, setSavedVersion] = useState(0);
+  const [sheet, setSheet] = useState(null), [text, setText] = useState(""), [savedVersion, setSavedVersion] = useState(0);
   const command = useReadingCommand("Your note couldn’t be saved. Please try again.");
-  const area = useRef(null), listRef = useRef(null);
+  const prompt = useRef(null);
   if (!attempt) return null;
   const notes = notesOf(attempt), version = Math.max(entry.version, savedVersion, minVersion);
-  const save = (write, done) => command.run(() => write(attempt, version), result => {
-    setSavedVersion(result.entry?.version ?? 0); done?.(); onSaved?.(result);
-  });
-  const grow = node => { if (node) { node.style.height = "auto"; node.style.height = `${node.scrollHeight}px`; } };
-  function add(event) {
-    event.preventDefault();
-    const thought = text.trim();
-    if (!thought) return;
-    save((current, v) => addNote(current, v, thought), () => { setText(""); requestAnimationFrame(() => grow(area.current)); });
-  }
-  // The cards run newest first.
-  const cards = [...notes].reverse();
-  function saveCard(id, draft) {
-    save((current, v) => editNote(current, v, id, draft), () => {
-      setOpenIndex(null);
-      requestAnimationFrame(() => listRef.current?.querySelector("[role='button']")?.focus());
-    });
-  }
-  return <section className="bv-notes" aria-labelledby="bv-notes-title">
-    <h2 id="bv-notes-title">Notes</h2>
-    <p className="bv-help">Only you can see your notes.</p>
-    <form className="bv-notes-form" onSubmit={add}>
-      <label className="bv-sr-only" htmlFor="bv-note-new">Write a thought about this book</label>
-      <textarea ref={area} id="bv-note-new" className="bv-note-input" rows={3} maxLength={2000} placeholder="Write a thought about this book" value={text} disabled={readOnly}
-        onChange={event => { setText(event.target.value); grow(event.target); }} />
-      {command.error && openIndex == null && <p role="alert" className="bv-field-error">{command.error}</p>}
-      <div className="bv-note-actions"><Button type="submit" disabled={readOnly || command.pending || !text.trim()}>Add note</Button></div>
-    </form>
-    {cards.length > 0 && <ul className="bv-note-list" ref={listRef}>{cards.map(note => <NoteCard key={`${note.id}:${note.text}`} note={note} index={note.id} readOnly={readOnly} saving={command.pending}
-      editing={openIndex === note.id} error={openIndex === note.id ? command.error : ""} onOpen={() => setOpenIndex(note.id)}
-      onCancel={() => setOpenIndex(null)} onSave={draft => saveCard(note.id, draft)} />)}</ul>}
+  const rows = [...notes].reverse();
+  const save = (write, done) => command.run(() => write(attempt, version), result => { setSavedVersion(result.entry?.version ?? 0); done?.(); onSaved?.(result); });
+  const close = () => { if (!command.pending) setSheet(null); };
+  const open = (next, value = "") => { setText(value); setSheet(next); };
+  const editing = sheet?.kind === "edit" ? notes.find(note => note.id === sheet.id) : null;
+  const list = items => <ListRows>{items.map(note => <NoteRow key={`${note.id}:${note.text}`} note={note} readOnly={readOnly}
+    onEdit={() => open({ kind: "edit", id: note.id }, note.text)} onDelete={() => setSheet({ kind: "delete", id: note.id })} />)}</ListRows>;
+  return <section className="bvr-section bv-notes" aria-labelledby="bv-notes-title">
+    <div className="bvr-head"><h2 id="bv-notes-title">Notes</h2>{rows.length > SHOWN && <Button kind="text" onClick={() => setSheet({ kind: "all" })}>See all</Button>}</div>
+    <p className="bvr-sub">Only you can see your notes.</p>
+    <button ref={prompt} type="button" className="bvr-prompt bvb-tap" id="bv-note-new" disabled={readOnly} onClick={() => open({ kind: "new" })}>Write a thought about this book</button>
+    {rows.length > 0 && list(rows.slice(0, SHOWN))}
+    {sheet?.kind === "all" && <Sheet open onClose={() => setSheet(null)} title="Notes" width="list" cancelLabel="Close">{list(rows)}</Sheet>}
+    {sheet?.kind === "new" && <Sheet open onClose={close} title="Note" primary={{ label: command.pending ? "Saving…" : "Add note", busy: command.pending, props: { type: "submit", form: "bvr-note-form", disabled: !text.trim() } }}>
+      <form id="bvr-note-form" className="bvr-sheet-body" onSubmit={event => { event.preventDefault(); const thought = text.trim(); if (thought) save((current, v) => addNote(current, v, thought), () => setSheet(null)); }}>
+        <TextField multiline label="Write a thought about this book" rows={4} maxLength={2000} value={text} onChange={event => setText(event.target.value)} counter={{ value: text.length, max: 2000 }} />
+        {command.error && <p role="alert" className="bvr-error">{command.error}</p>}
+      </form>
+    </Sheet>}
+    {editing && <Sheet open onClose={close} title="Note" primary={{ label: command.pending ? "Saving…" : "Save", busy: command.pending, props: { type: "submit", form: "bvr-note-form" } }}>
+      <form id="bvr-note-form" className="bvr-sheet-body" onSubmit={event => { event.preventDefault(); save((current, v) => editNote(current, v, editing.id, text), () => setSheet(null)); }}>
+        <TextField multiline label="Edit note" rows={4} maxLength={2000} value={text} onChange={event => setText(event.target.value)} counter={{ value: text.length, max: 2000 }} />
+        {command.error && <p role="alert" className="bvr-error">{command.error}</p>}
+      </form>
+    </Sheet>}
+    {sheet?.kind === "delete" && <Sheet open onClose={close} title="Delete this note?" primary={{ label: "Delete", danger: true, busy: command.pending, props: { onClick: () => save((current, v) => removeNote(current, v, sheet.id), () => setSheet(null)) } }}>
+      <p>This can’t be undone.</p>{command.error && <p role="alert" className="bvr-error">{command.error}</p>}
+    </Sheet>}
   </section>;
 }
 
-// Everything that happened, newest first, built from what is already saved. Each line has a quiet Edit that opens it in place.
-export default function ReadingJournal({ entry, attempt, entryId, workspace, visible, readOnly, onEdit, editor, editing, minVersion = 0, onSaved }) {
+// Everything that happened, newest first, built from what is already saved: five rows, then See all. A row that can be edited opens its editor.
+export default function ReadingJournal({ entry, attempt, entryId, workspace, visible, readOnly, onEdit }) {
   const auth = useAuth(), library = useUserBooks(), location = useLocation();
   const [params, setParams] = useSearchParams();
+  const [all, setAll] = useState(false);
   const cursor = params.get("history_cursor") || "";
   const history = useRequest(() => getReadingHistory(entryId, cursor), `history:${auth.sessionGeneration}:${entryId}:${cursor}:${library.revision}`, visible);
   function showHistory(next = "") {
@@ -157,10 +101,9 @@ export default function ReadingJournal({ entry, attempt, entryId, workspace, vis
     if (attempt.state === "paused") add("paused", attempt.updated_at, "Paused", { kind: "progress", attempt });
     if (attempt.started_on) add("started", attempt.started_on, "Started", { kind: "progress", attempt });
   }
-  // Days with saved progress, from the workspace's `progress_days` (T55): {day, unit, first_value, last_value}, newest first.
-  // Missing or empty means no lines ("14 Nov · Page 14 to 52").
-  // Walked oldest to newest: a day starts where the one before it ended (its own first value on the first day, or after a change of unit),
-  // so a day with a single save still shows its movement. A day where nothing moved against the one before says nothing.
+  // Days with saved progress, from the workspace's `progress_days`: {day, unit, first_value, last_value}. Walked oldest to newest: a day
+  // starts where the one before it ended (its own first value on the first day, or after a change of unit), so a day with a single save
+  // still shows its movement. A day where nothing moved against the one before says nothing.
   const days = workspace?.progress_days;
   let before = null;
   const walked = (Array.isArray(days) ? days : []).filter(item => item?.day && item.first_value != null && item.last_value != null).sort((a, b) => a.day.localeCompare(b.day));
@@ -178,19 +121,17 @@ export default function ReadingJournal({ entry, attempt, entryId, workspace, vis
     add(`past-${past.id}`, day, `Read before${year ? `: ${year}` : ""}, ${stateWord[past.state] || past.state}`, { kind: "progress", attempt: past });
   }
   lines.sort((a, b) => (b.day || "").localeCompare(a.day || "") || a.order - b.order);
-  const open = line => editing && line.edit && editing.kind === line.edit.kind && (line.edit.kind === "save_note" || editing.attempt?.id === line.edit.attempt?.id);
-  return <section className="bv-journal" aria-labelledby="bv-journal-title" hidden={!visible}>
-    <h2 id="bv-journal-title">Your reading</h2>
-    <ReactionRow entry={entry} attempt={attempt} readOnly={readOnly} minVersion={minVersion} onSaved={onSaved} />
-    {attempt?.state === "reading" && <PageLine attempt={attempt} days={workspace?.progress_days} />}
-    {history.error ? <EmptyState error title="Your history couldn’t load." action={<Button onClick={history.retry}>Try again</Button>}>Your records haven’t changed.</EmptyState> : null}
-    {lines.length > 0 && <ul className="bv-journal-list">{lines.map(line => <li key={line.key} className={line.key.startsWith("day-") ? "bv-journal-day" : undefined}>
-      {open(line) ? editor : <>
-        {line.day && <time dateTime={line.day}>{formatDay(line.day, { journal: true })}</time>}
-        <span className="bv-journal-text">{line.text}</span>
-        {line.edit && !readOnly && <Button variant="quiet" className="bv-journal-edit bv-inline-action" disabled={Boolean(editing)} aria-label={`Edit: ${line.text.slice(0, 60)}`} onClick={() => onEdit(line.edit.kind, line.edit.attempt)}>Edit</Button>}
-      </>}
-    </li>)}</ul>}
-    <div className="bv-form-actions">{cursor && <Button variant="secondary" onClick={() => showHistory()}>First readings</Button>}{history.data?.next_cursor && <Button variant="secondary" onClick={() => showHistory(history.data.next_cursor)}>Older readings</Button>}</div>
+  const more = lines.length > SHOWN_DAYS || Boolean(cursor) || Boolean(history.data?.next_cursor);
+  if (!lines.length && !history.error) return null;
+  const row = line => <ListRow key={line.key} full title={line.text} detail={line.day ? formatDay(line.day, { journal: true }) : undefined}
+    {...(line.edit && !readOnly ? { chevron: true, onClick: () => { setAll(false); onEdit(line.edit.kind, line.edit.attempt); } } : {})} />;
+  return <section className="bvr-section bv-journal" aria-labelledby="bv-journal-title" hidden={!visible}>
+    <div className="bvr-head"><h2 id="bv-journal-title">Your reading</h2>{more && <Button kind="text" onClick={() => setAll(true)}>See all</Button>}</div>
+    {history.error ? <Empty error title="Your history couldn’t load." onRetry={history.retry}>Your records haven’t changed.</Empty> : null}
+    {lines.length > 0 && <ListRows>{lines.slice(0, SHOWN_DAYS).map(row)}</ListRows>}
+    {all && <Sheet open onClose={() => setAll(false)} title="Your reading" width="list" cancelLabel="Close">
+      <ListRows>{lines.map(row)}</ListRows>
+      <div className="bvr-pager">{cursor && <Button kind="secondary" onClick={() => showHistory()}>First readings</Button>}{history.data?.next_cursor && <Button kind="secondary" onClick={() => showHistory(history.data.next_cursor)}>Older readings</Button>}</div>
+    </Sheet>}
   </section>;
 }
