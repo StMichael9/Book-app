@@ -140,7 +140,7 @@ test.describe("Scan button on a touch phone", () => {
 
   test("My Books, Home's first-run card and the header all open the same single sheet", async ({ page, app: _app }) => {
     await page.goto("/home");
-    await page.locator(".bv-start-shelf").getByRole("button", { name: /Scan books/ }).click();
+    await page.getByRole("region", { name: "Start your shelf" }).getByRole("button", { name: /Scan books/ }).click();
     await expect(page.getByRole("dialog", { name: SCAN_LABEL })).toHaveCount(1);
     await page.keyboard.press("Escape");
     await page.goto("/my-books");
@@ -213,7 +213,7 @@ test.describe("the /switch links", () => {
     app.readingExport = false;
     app.entries = [];
     await page.goto("/home");
-    await expect(page.locator(".bv-start-shelf").getByRole("link", { name: /^Import from Goodreads or StoryGraph/ })).toHaveAttribute("href", "/switch");
+    await expect(page.getByRole("region", { name: "Start your shelf" }).getByRole("link", { name: /^Import from Goodreads or StoryGraph/ })).toHaveAttribute("href", "/switch");
   });
 
   test("the footer links to Contact by email", async ({ page, app }) => {
@@ -265,7 +265,7 @@ for (const scheme of ["light", "dark"]) for (const [width, height] of [[320, 700
     await visit("/clubs", "clubs", () => expect(page.getByRole("main").getByRole("link", { name: /Tuesday Readers/ })).toBeVisible());
     await visit("/book/1", "book", () => expect(page.getByRole("heading", { name: "Middlemarch", level: 1 })).toBeVisible());
     app.entries = [];
-    await visit("/home", "home", () => expect(page.locator(".bv-start-shelf")).toBeVisible());
+    await visit("/home", "home", () => expect(page.getByRole("region", { name: "Start your shelf" })).toBeVisible());
     if (width < 700) {
       const menu = page.getByRole("navigation", { name: "Mobile navigation" });
       await expect(menu.getByRole("link")).toHaveCount(5);

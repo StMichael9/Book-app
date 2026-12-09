@@ -1,195 +1,90 @@
-/* Home: greeting, Reading now, Up next, Can't decide?, and the year at a glance. */
-.bv-root .bv-home { padding-bottom: 56px; }
-.bv-root .bv-home section { margin-top: 48px; }
-/* Section rhythm: the space between Home's sections is several times the space under a heading (14px), so each section
-   reads as its own block even when two open, unboxed sections (On loan, Up next) sit next to each other. */
-.bv-root .bv-home > section { margin-top: 72px; }
-@media (max-width: 700px) { .bv-root .bv-home > section { margin-top: 52px; } }
-.bv-root .bv-home-greeting { padding: 28px 0 0; }
-.bv-root .bv-home-greeting h1 { margin: 0; font-family: var(--bv-display); font-size: var(--bv-fs-page); line-height: 1.1; }
-.bv-root .bv-home-greeting p { margin: 6px 0 0; }
-.bv-root .bv-home h2 { margin: 0 0 14px; font-family: var(--bv-display); font-size: var(--bv-fs-section); line-height: 1.2; }
-.bv-root .bv-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
-.bv-root .bv-section-head h2 { margin: 0; }
-.bv-root .bv-section-head p { margin: 2px 0 0; font-size: var(--bv-fs-helper); }
+/* Home (rebuilt 8 Dec 2026): the cloth band with the greeting, the books being read resting on its lower edge, then sections on paper: On loan, one Up next
+   shelf with chips. The new-reader Home uses the same band and sections. Everything is built from the blocks; this file is only the page's own layout.
+   Tokens only (lint:design). */
 
-.bv-root .bv-next-card { display: flex; flex-direction: column; min-width: 0; text-align: left; }
-.bv-root .bv-next-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.bv-root .bv-next-body .bv-help { margin: 6px 0 0; }
-.bv-root .bv-next-card h3 a { color: inherit; text-decoration: none; }
-.bv-root .bv-next-card h3 a:hover { color: var(--bv-green); }
-.bv-root .bv-next-cover { position: relative; }
-.bv-root .bv-next-card h3 { margin: 10px 0 0; font: 400 var(--bv-fs-title)/1.25 var(--bv-display); font-synthesis: none; letter-spacing: -0.01em; }
-.bv-root .bv-next-card .bv-author { margin: 2px 0 0; font-size: var(--bv-fs-helper); }
-.bv-root .bv-next-label { margin: 6px 0 10px; color: var(--bv-muted); font-size: var(--bv-fs-helper); font-weight: 600; }
-.bv-root .bv-pin-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--bv-line); }
-.bv-root .bv-pin-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; border-bottom: 1px solid var(--bv-line); }
-.bv-root .bv-pin-title { font: 400 var(--bv-fs-card)/1.25 var(--bv-display); min-width: 0; overflow-wrap: anywhere; }
-.bv-root .bv-pin-actions { display: flex; align-items: center; gap: 4px; flex: none; }
+/* Home's own page padding is the token (20 phone, 40 desktop), so the scrollers can bleed to the screen edge by exactly that much, even at 320. */
+.bv-root .bv-home .bv-container { padding-inline: var(--bv-page-x); }
 
-.bv-root .bv-choose { padding: 24px; background: var(--bv-sheet); border-radius: var(--bv-radius-sheet); box-shadow: var(--bv-shadow-sheet); }
-.bv-root .bv-choose-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.bv-root .bv-choose-head h2 { margin: 0; }
-.bv-root .bv-choose-head p { margin: 0; }
-/* The pills are one row that scrolls sideways (no scrollbar) rather than wrapping. */
-.bv-root .bv-pills { display: flex; flex-wrap: nowrap; gap: 8px; margin: 16px 0; overflow-x: auto; scrollbar-width: none; }
+/* The band: the greeting and one muted line. The cards rest on its lower edge (`has-cards` leaves room for them). */
+.bv-root .bv-home-band { background: var(--bv-band); color: var(--bv-on-band); padding-block: var(--bv-space-2) var(--bv-space-10); }
+.bv-root .bv-home-band.has-cards { padding-bottom: calc(var(--bv-space-16) + var(--bv-space-8)); }
+.bv-root .bv-home-band h1 { margin: var(--bv-space-4) 0 0; font-size: var(--bv-fs-page); line-height: 1.08; color: inherit; }
+.bv-root .bv-home-sub { margin: var(--bv-space-2) 0 0; color: var(--bv-band-muted); }
+.bv-root .bv-home-band .bvb-btn--text { margin-inline-start: calc(var(--bv-space-2) * -1); }
+
+/* Reading now: wide cards on the band's lower edge. A phone swipes (snap, padding, dots); a desktop is two across and wraps. */
+.bv-root .bv-home .bv-home-lift { position: relative; margin-top: calc((var(--bv-space-16) + var(--bv-space-3)) * -1); }
+.bv-root .bv-home-now { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bv-space-5); }
+.bv-root .bv-home-now > li { min-width: 0; display: flex; }
+/* Cards in a row are as tall as the tallest, with the button pinned to the bottom so the buttons line up. */
+.bv-root .bv-home-now > li > .bvb-card, .bv-root .bv-home-now > li > .bv-home-finished { flex: 1; min-width: 0; }
+.bv-root .bv-home-now .bv-home-finished > .bvb-card { height: 100%; }
+.bv-root .bv-home-now .bvb-card--wide { align-items: stretch; }
+.bv-root .bv-home-now .bvb-card-body { display: flex; flex-direction: column; gap: var(--bv-space-1); }
+.bv-root .bv-home-now .bvb-card-action { margin-top: auto; padding-top: var(--bv-space-1); }
+/* A scroller is positioned so the visually hidden text inside its cards (rank, headings) stays inside it and never widens the page. */
+.bv-root :is(.bv-home-now, .bv-home-shelf) { position: relative; }
+.bv-root .bv-home-dots { display: flex; justify-content: center; gap: var(--bv-space-2); margin-top: var(--bv-space-3); }
+.bv-root .bv-home-dots i { width: var(--bv-space-2); height: var(--bv-space-2); border-radius: 50%; background: var(--bv-line); }
+.bv-root .bv-home-dots i.on { background: var(--bv-green); }
+@media (max-width: 700px) {
+  .bv-root .bv-home-now { display: flex; gap: var(--bv-space-3); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--bv-page-x); scrollbar-width: none; margin-inline: calc(var(--bv-page-x) * -1); padding: 0 var(--bv-page-x) var(--bv-space-1); }
+  .bv-root .bv-home-now::-webkit-scrollbar { display: none; }
+  .bv-root .bv-home-now > li { flex: 0 0 calc(100% - var(--bv-space-8)); scroll-snap-align: start; }
+  .bv-root .bv-home-now.is-one > li { flex-basis: 100%; }
+}
+.bv-root .bv-home-finished:focus-visible { border-radius: var(--bv-r-surface); }
+
+/* The sections on paper. More space above a heading than below it. */
+.bv-root .bv-home-body { padding-bottom: var(--bv-gap-section); }
+.bv-root .bv-home-section { margin-top: var(--bv-gap-section); }
+.bv-root .bv-home-head { display: flex; align-items: center; justify-content: space-between; gap: var(--bv-space-4); margin-bottom: var(--bv-gap-head); }
+.bv-root .bv-home-head h2 { margin: 0; font-size: var(--bv-fs-section); line-height: 1.1; }
+.bv-root .bv-home-section .bvb-chips { margin-bottom: var(--bv-gap-head); }
+.bv-root .bv-home-help { margin: var(--bv-space-3) 0 0; font-size: var(--bv-fs-helper); line-height: 1.45; color: var(--bv-muted); }
+.bv-root .bv-home-error { margin: var(--bv-space-3) 0 0; font-size: var(--bv-fs-helper); color: var(--bv-danger); }
+.bv-root .bv-home-late { color: var(--bv-rust); font-weight: 700; }
+.bv-root .bv-home-done { margin: var(--bv-gap-section) 0 0; }
+
+/* On loan on a phone: the button goes under the detail, still a compact text button. */
+@media (max-width: 700px) {
+  .bv-root .bv-home-loans .bvb-row-main { flex-wrap: wrap; row-gap: 0; }
+  .bv-root .bv-home-loans .bvb-row-trail { flex: 0 0 100%; padding-inline-start: calc(var(--bv-hit) + var(--bv-space-4) - var(--bv-space-2)); margin-top: calc(var(--bv-space-1) * -1); }
+}
+
+/* The shelf: one tile everywhere, in a sideways scroller. */
+.bv-root .bv-home-shelf { list-style: none; margin: 0; padding: 0 var(--bv-page-x) var(--bv-space-1); margin-inline: calc(var(--bv-page-x) * -1); display: flex; gap: var(--bv-gap-item); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; align-items: flex-start; }
+.bv-root .bv-home-shelf::-webkit-scrollbar { display: none; }
+.bv-root .bv-home-shelf > li { flex: none; }
+.bv-root .bv-home-shelf.is-busy { opacity: .5; transition: opacity var(--bv-dur-quick) var(--bv-ease); pointer-events: none; }
+.bv-root .bv-home-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--bv-gap-item) var(--bv-space-3); }
+/* From a tablet up the shelf still scrolls sideways, three tiles in view (six on a desktop), so a chip can show its whole result. */
+@media (min-width: 701px) {
+  .bv-root .bv-home-shelf { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--bv-gap-item)) / 3); margin-inline: 0; padding: 0 0 var(--bv-space-3); scrollbar-width: thin; }
+  .bv-root .bv-home-shelf::-webkit-scrollbar { display: initial; }
+  .bv-root .bv-home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bv-root :is(.bv-home-shelf, .bv-home-grid) .bvb-card--tile, .bv-root :is(.bv-home-shelf, .bv-home-grid) .bvb-card--tile .bvb-cover { --bvb-cover-w: 100%; }
+}
+@media (min-width: 900px) {
+  .bv-root .bv-home-shelf { grid-auto-columns: calc((100% - 5 * var(--bv-gap-item)) / 6); }
+  .bv-root .bv-home-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.bv-root .bv-home-grid .bvb-card--tile, .bv-root .bv-home-grid .bvb-card--tile .bvb-cover { --bvb-cover-w: 100%; }
+
+/* Start your shelf: one sheet-surface card of rows. */
+.bv-root .bv-home-card { background: var(--bv-sheet); border-radius: var(--bv-r-surface); box-shadow: var(--bv-shadow-sheet); padding: var(--bv-space-1) var(--bv-space-4); }
+
+/* The Update progress sheet: the book's page under its title, then the labelled field and the one action bar. */
+.bv-root .bv-sheet-form { display: grid; gap: var(--bv-space-4); }
+.bv-root .bv-sheet-sub { margin: calc(var(--bv-space-3) * -1) 0 0; color: var(--bv-muted); }
+
+/* Still used by Reading life and Admin until those pages are rebuilt. */
+.bv-root .bv-pills { display: flex; flex-wrap: nowrap; gap: var(--bv-space-2); margin: var(--bv-space-4) 0; overflow-x: auto; scrollbar-width: none; }
 .bv-root .bv-pills::-webkit-scrollbar { display: none; }
-.bv-root .bv-pill { flex: none; white-space: nowrap; appearance: none; min-height: 44px; padding: 0 16px; font: inherit; font-weight: 600; cursor: pointer; border: 2px solid transparent; background-clip: padding-box; border-radius: var(--bv-radius-pill); background-color: var(--bv-soft); color: var(--bv-ink); font-weight: 600; transition: background-color 150ms ease-out, color 150ms ease-out; }
+.bv-root .bv-pill { flex: none; white-space: nowrap; appearance: none; min-height: var(--bv-hit); padding: 0 var(--bv-space-4); font: inherit; font-weight: 600; cursor: pointer; border: 2px solid transparent; background-clip: padding-box; border-radius: var(--bv-r-pill); background-color: var(--bv-soft); color: var(--bv-ink); transition: background-color var(--bv-dur-quick) var(--bv-ease), color var(--bv-dur-quick) var(--bv-ease); }
 .bv-root .bv-pill[aria-pressed="true"] { background-color: var(--bv-green); color: var(--bv-on-green); }
 .bv-root .bv-pill:disabled { color: var(--bv-muted); opacity: .6; cursor: default; }
-.bv-root .bv-choose-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
-.bv-root .bv-choose-foot p { margin: 0; }
 
-.bv-root .bv-glance { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: end; }
-.bv-root .bv-glance .bv-figures { display: grid; grid-template-columns: repeat(3, auto); gap: 28px; margin: 0; }
-.bv-root .bv-glance .bv-figures div { display: flex; flex-direction: column-reverse; }
-.bv-root .bv-glance .bv-figures dt { color: var(--bv-muted); font-size: var(--bv-fs-helper); }
-.bv-root .bv-glance .bv-figures dd { margin: 0; font: 400 1.6rem/1.1 var(--bv-display); }
-.bv-root .bv-glance .bv-profile-year { margin: 0; }
-.bv-root .bv-year-glance > p { margin: 0; }
-
-/* The progress sheet: a centred dialog on a desktop, a bottom sheet on a phone. */
-.bv-root .bv-progress-sheet { width: min(420px, calc(100% - 40px)); }
-.bv-root .bv-progress-unit { display: inline-flex; margin-bottom: 8px; padding: 2px; background: var(--bv-soft); border-radius: var(--bv-radius-pill); }
-.bv-root .bv-progress-unit button { appearance: none; border: 0; min-height: 44px; min-width: 64px; padding: 0 16px; background: transparent; color: var(--bv-ink); border-radius: var(--bv-radius-pill); font: inherit; font-weight: 600; cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out; }
-.bv-root .bv-progress-unit button[aria-pressed="true"] { background: var(--bv-green); color: var(--bv-on-green); }
-.bv-root .bv-progress-save { width: 100%; justify-content: center; margin-top: 8px; }
-.bv-root .bv-progress-links { display: flex; justify-content: space-between; gap: 16px; margin-top: 16px; }
-
-@media (max-width: 900px) {
-  .bv-root .bv-glance { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .bv-root .bv-glance .bv-figures { grid-template-columns: repeat(3, auto); justify-content: start; gap: 24px; }
-}
-@media (max-width: 700px) {
-  .bv-root .bv-glance .bv-figures { grid-template-columns: repeat(3, auto); gap: 18px; }
-  .bv-root .bv-progress-sheet { width: 100%; max-width: none; margin: auto 0 0; padding: 12px 20px 20px; border-radius: 20px 20px 0 0; border-bottom: 0; }
-}
-
-.bv-root .bv-pin-action { margin: 4px 0 0; }
-.bv-root .bv-pin-action .bv-help { margin: 4px 0 0; }
-
-
-.bv-root .bv-adjust { margin-top: 14px; }
-.bv-root .bv-adjust summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
-.bv-root .bv-adjust-form { display: grid; gap: 8px; max-width: 360px; padding-top: 4px; }
-.bv-root .bv-adjust-form select, .bv-root .bv-adjust-form input[type="number"] { min-height: 44px; }
-.bv-root .bv-adjust-switch { display: flex; align-items: center; gap: 10px; min-height: 44px; }
-.bv-root .bv-adjust-actions { display: flex; align-items: center; gap: 16px; }
-.bv-root .bv-adjust-actions .bv-button[type="submit"] { flex: none; }
-
-/* Can't decide?: the results area keeps one card row of height, and old cards stay (dimmed) while new ones load. */
-/* The box holds the height it had while a new pill loads (inline, from HelpMeChoose); on first load it reserves one row of cards. */
-.bv-root .bv-results--first { min-height: 160px; }
-/* The foot keeps 48px only when it holds Try again, so reloading never shrinks the page; with a few picks and no button it adds no empty space. */
-.bv-root .bv-results .bv-choose-foot { min-height: 0; }
-.bv-root .bv-choose-foot:has(.bv-button), .bv-root .bv-next-panel .bv-choose-foot { min-height: 48px; }
-.bv-root .bv-picks--busy { opacity: .5; transition: opacity .15s; pointer-events: none; }
-.bv-root :is(.bv-next-card, .bv-upshelf-item) .bv-author { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.bv-root .bv-adjust-form { max-width: 560px; gap: 14px; }
-.bv-root .bv-adjust-group { margin: 0; padding: 0; border: 0; min-width: 0; }
-.bv-root .bv-adjust-group legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
-.bv-root .bv-adjust-choices { display: flex; flex-wrap: wrap; gap: 8px; }
-.bv-root .bv-choice { position: relative; display: inline-flex; }
-.bv-root .bv-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.bv-root .bv-choice span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 2px solid transparent; background-clip: padding-box; border-radius: var(--bv-radius-pill); background-color: var(--bv-soft); color: var(--bv-ink); font-weight: 600; transition: background-color 150ms ease-out, color 150ms ease-out; }
-.bv-root .bv-choice input:checked + span { background-color: var(--bv-green); color: var(--bv-on-green); }
-.bv-root .bv-choice input:focus-visible + span { outline: 3px solid var(--bv-green); outline-offset: 2px; }
-@media (max-width: 700px) { .bv-root .bv-results--first { min-height: 160px; } }
-/* A one-line "nothing matches" or error message needs no reserved card row. */
-.bv-root .bv-results.bv-results--quiet { min-height: 0; }
-
-/* Reading now: compact cards side by side, three across at 1280 and two on a tablet. A card is the sheet colour with a 14px radius and 16px padding: the
-   cover (84px) on the left; title, author, a slim 4px bar, the page line and Update progress on the right. */
-.bv-root .bv-now-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
-.bv-root .bv-now-card { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; align-items: start; padding: 16px; background: var(--bv-sheet); border-radius: 14px; box-shadow: var(--bv-shadow-sheet); }
-.bv-root .bv-now-card .bv-cover { width: 100%; }
-.bv-root .bv-now-body { min-width: 0; }
-.bv-root .bv-now-body h3 { margin: 0; font: 400 1.15rem/1.2 var(--bv-display); }
-.bv-root .bv-now-body .bv-author { margin: 2px 0 12px; font-size: var(--bv-fs-helper); }
-.bv-root .bv-now-body .bv-reading-meter { display: block; width: 100%; max-width: none; height: 4px; margin: 0; }
-.bv-root .bv-now-body .bv-muted { margin: 6px 0 12px; font-size: var(--bv-fs-helper); font-variant-numeric: tabular-nums; }
-.bv-root .bv-now-progress { grid-column: 1 / -1; min-width: 0; }
-.bv-root .bv-now-progress .bv-progress-box { margin: 0; }
-
-/* One style for every card action on Home: a soft quiet pill, 44px tall, never wrapping. */
-.bv-root .bv-button.bv-soft-action { min-height: 44px; padding: 0 16px; border-color: transparent; border-radius: var(--bv-radius-pill); background: var(--bv-soft); color: var(--bv-ink); font-weight: 700; white-space: nowrap; box-shadow: none; }
-
-/* Up next: a numbered shelf across the full width, five items on a desktop and four on a tablet. Each item: number, cover, title, author, shelf line, Start reading. */
-.bv-root .bv-upshelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
-.bv-root .bv-upshelf-item { display: grid; gap: 8px; align-content: start; justify-items: start; min-width: 0; }
-.bv-root .bv-upshelf-n { color: var(--bv-muted); font: 400 1.05rem/1 var(--bv-display); }
-.bv-root .bv-upshelf-cover { width: 140px; max-width: 100%; }
-.bv-root .bv-upshelf-cover .bv-cover { width: 100%; }
-.bv-root .bv-upshelf-item h3 { margin: 4px 0 0; font: 400 1rem/1.2 var(--bv-display); font-synthesis: none; }
-.bv-root .bv-upshelf-item h3 a { color: inherit; text-decoration: none; }
-.bv-root .bv-upshelf-item h3 a:hover { color: var(--bv-green); }
-.bv-root .bv-upshelf-item .bv-author { margin: 0; font-size: .82rem; }
-.bv-root .bv-upshelf-item .bv-next-label { margin: 0; font-size: .8rem; }
-
-/* Can't decide?: the picks are wide cards (cover, text and Start reading side by side), so even one pick fills the row. */
-.bv-root .bv-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
-.bv-root .bv-choose .bv-next-card { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px; border-radius: 12px; background: var(--bv-paper); }
-.bv-root .bv-choose .bv-next-cover .bv-cover { width: 100%; }
-.bv-root .bv-choose .bv-next-card h3 { margin: 0; font: 400 1.02rem/1.2 var(--bv-display); }
-.bv-root .bv-choose .bv-next-card .bv-author { margin: 2px 0 4px; }
-.bv-root .bv-choose .bv-next-label { margin: 0 0 8px; font-size: .8rem; }
-.bv-root .bv-choose .bv-next-card .bv-button { margin-top: 0; align-self: flex-start; }
-
-/* Tablet: Up next four across. Phone: the swipe uses the same card with a 76px cover; Up next is a sideways row of covers. */
-@media (max-width: 1099px) { .bv-root .bv-upshelf { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.bv-root .bv-now-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
-.bv-root .bv-now-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--bv-line); }
-.bv-root .bv-now-dots i.on { background: var(--bv-green); }
-@media (max-width: 700px) {
-  .bv-root .bv-now-swipe { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 0; scrollbar-width: none; }
-  .bv-root .bv-now-swipe::-webkit-scrollbar { display: none; }
-  .bv-root .bv-now-swipe > li { flex: 0 0 86%; min-width: 0; scroll-snap-align: start; }
-  .bv-root .bv-now-swipe > li:only-child { flex-basis: 100%; }
-  .bv-root .bv-now-card { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
-  .bv-root .bv-upshelf { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 4px; }
-  .bv-root .bv-upshelf::-webkit-scrollbar { display: none; }
-  .bv-root .bv-upshelf-item { flex: 0 0 120px; }
-  .bv-root .bv-upshelf-cover { width: 112px; }
-  .bv-root .bv-upshelf-item h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.4em; font-size: var(--bv-fs-helper); }
-  .bv-root .bv-upshelf-item .bv-author { -webkit-line-clamp: 1; }
-  .bv-root .bv-upshelf-item .bv-soft-action { padding-inline: 10px; font-size: var(--bv-fs-helper); }
-  /* At normal text size the label fits on one line; at 200% text it may wrap rather than push the card sideways. */
-  .bv-root .bv-button.bv-soft-action { white-space: normal; }
-}
-
-/* Refresh G (mock 3 revised for desktop, mock 8 for phones; approved by Michael 6 Dec 2026). Each book being read keeps its own
-   card, cover first, its own fore-edge progress and its own Update progress. */
-.bv-root .bv-now-card { position: relative; overflow: hidden; }
-.bv-root .bv-now-card > * { position: relative; }
-.bv-root .bv-now-card.has-tint::before { content: ""; position: absolute; inset: 0 0 50% 0; pointer-events: none; background: linear-gradient(to bottom, color-mix(in oklab, var(--bv-book-tint) 22%, var(--bv-sheet)), var(--bv-sheet)); }
-.bv-root .bv-now-card .bv-cover { box-shadow: var(--bv-shadow-cover); }
-/* The progress is the book's fore-edge: fine page lines, the part read inked. */
-.bv-root .bv-now-body .bv-reading-meter { height: 12px; border-radius: 3px; background: repeating-linear-gradient(to right, var(--bv-sheet) 0 2px, var(--bv-line) 2px 3px); box-shadow: inset 0 0 0 1px var(--bv-line); }
-.bv-root .bv-now-body .bv-reading-meter::-webkit-progress-bar { background: repeating-linear-gradient(to right, var(--bv-sheet) 0 2px, var(--bv-line) 2px 3px); }
-.bv-root .bv-now-body .bv-reading-meter::-webkit-progress-value { background: repeating-linear-gradient(to right, var(--bv-green) 0 2px, color-mix(in oklab, var(--bv-green) 70%, var(--bv-paper)) 2px 3px); }
-.bv-root .bv-now-body .bv-reading-meter::-moz-progress-bar { background: repeating-linear-gradient(to right, var(--bv-green) 0 2px, color-mix(in oklab, var(--bv-green) 70%, var(--bv-paper)) 2px 3px); }
-@media (min-width: 701px) {
-  .bv-root .bv-now-grid--one { grid-template-columns: minmax(0, 1fr); }
-  .bv-root .bv-now-grid--one .bv-now-card { grid-template-columns: 180px minmax(0, 1fr); gap: 34px; align-items: center; padding: 28px; }
-  .bv-root .bv-now-grid--one .bv-now-body h3 { font-size: var(--bv-fs-section); }
-  .bv-root .bv-now-grid--one .bv-reading-meter { max-width: 520px; }
-}
-/* Two or three in a row and four or more three across from 1100px; a tablet keeps the two-across grid. */
-@media (min-width: 1100px) {
-  .bv-root .bv-now-grid--few { grid-template-columns: repeat(var(--bv-now-count), minmax(0, 1fr)); }
-  .bv-root .bv-now-grid--many { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .bv-root :is(.bv-now-grid--few, .bv-now-grid--many) .bv-now-card { grid-template-columns: 116px minmax(0, 1fr); gap: 20px; align-items: center; padding: 22px; }
-}
-/* Phones: large rounded cards that snap one by one, the next peeking in; the button runs the card's width at 44px. */
-@media (max-width: 700px) {
-  .bv-root .bv-now-swipe .bv-now-card { border-radius: 22px; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 16px; box-shadow: 0 1px 2px #0000000f, 0 8px 24px #3a2a1414; }
-  .bv-root[data-theme="dark"] .bv-now-swipe .bv-now-card { box-shadow: var(--bv-shadow-sheet); }
-  .bv-root .bv-now-swipe .bv-now-body .bv-soft-action { width: 100%; min-height: 44px; padding-inline: 10px; white-space: nowrap; }
-  .bv-root .bv-now-dots i { width: 7px; height: 7px; background: color-mix(in oklab, var(--bv-ink) 25%, transparent); }
-  .bv-root .bv-now-dots i.on { background: var(--bv-ink); }
-}
-/* The narrowest phones (320px) keep the earlier, tighter card so the button's words stay on one line inside it. */
-@media (max-width: 360px) {
-  .bv-root .bv-now-swipe .bv-now-card { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
-  .bv-root .bv-now-swipe .bv-now-body .bv-soft-action { width: auto; padding-inline: revert-layer; white-space: normal; }
-}
+/* The book page's Pin to Up next button. */
+.bv-root .bv-pin-action { margin: var(--bv-space-1) 0 0; }
+.bv-root .bv-pin-action .bv-help { margin: var(--bv-space-1) 0 0; }

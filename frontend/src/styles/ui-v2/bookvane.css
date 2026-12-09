@@ -175,7 +175,7 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 .bv-root .bv-genre-card > span:last-child { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--bv-muted); font-size: var(--bv-fs-helper); }
 /* A green ring vanishes on a green surface (WCAG 2.4.7): controls inside a cloth band use the on-band ring, and the skip link (itself green)
    draws its ring inside its own edge. */
-.bv-root .bv-band :is(a, button, input, select, summary):focus-visible { outline-color: var(--bv-on-band); }
+.bv-root :is(.bv-band, .bv-header--band:not(.is-collapsed)) :is(a, button, input, select, summary):focus-visible { outline-color: var(--bv-on-band); }
 .bv-root .bv-skip:focus-visible { outline-color: var(--bv-on-green); outline-offset: -4px; }
 
 .bv-root .bv-page-heading { padding: 36px 0 22px; }
@@ -603,3 +603,15 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 .bv-root .bv-arrive { animation: bv-arrive 200ms ease-out; }
 @keyframes bv-arrive { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .bv-root .bv-arrive { animation: none; } }
+
+/* Home: the header sits on the cloth band (DESIGN.md), so the band starts at the top of the page. Only colours change; once the phone header collapses it is paper again. */
+.bv-root .bv-header--band:not(.is-collapsed) { background: var(--bv-band); color: var(--bv-on-band); }
+.bv-root .bv-header--band:not(.is-collapsed) .bv-brand-ribbon { fill: currentColor; }
+.bv-root .bv-header--band:not(.is-collapsed) .bv-desktop-nav a { color: var(--bv-band-muted); }
+.bv-root .bv-header--band:not(.is-collapsed) .bv-desktop-nav a:hover { background: color-mix(in srgb, var(--bv-on-band) 12%, transparent); }
+.bv-root .bv-header--band:not(.is-collapsed) .bv-desktop-nav .bv-active { background: color-mix(in srgb, var(--bv-on-band) 12%, transparent); box-shadow: none; color: var(--bv-on-band); }
+.bv-root .bv-header--band:not(.is-collapsed) .bv-header-search input { background: color-mix(in srgb, var(--bv-on-band) 12%, transparent); color: var(--bv-on-band); }
+.bv-root .bv-header--band:not(.is-collapsed) .bv-header-search :is(svg, input::placeholder) { color: var(--bv-band-muted); }
+.bv-root .bv-header--band:not(.is-collapsed) .bv-header-search input::placeholder { color: var(--bv-band-muted); opacity: 1; }
+.bv-root .bv-header--band:not(.is-collapsed) .bv-header-actions :is(a, button):not(.bv-header-avatar) { color: var(--bv-on-band); }
+.bv-root .bv-header--band:not(.is-collapsed) .bv-header-avatar .bv-avatar--empty { background: color-mix(in srgb, var(--bv-on-band) 12%, transparent); border-color: transparent; color: var(--bv-on-band); }

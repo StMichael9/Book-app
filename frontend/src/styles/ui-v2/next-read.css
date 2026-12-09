@@ -1,0 +1,33 @@
+/* "Something new" (Next Read) on the book page's finish moment: its filter form and its picks. Moved out of home.css when Home was rebuilt; Home no longer uses it. Tokens only. */
+.bv-root .bv-adjust { margin-top: var(--bv-space-3); }
+.bv-root .bv-adjust summary { min-height: var(--bv-hit); display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.bv-root .bv-adjust-form { display: grid; gap: var(--bv-space-3); max-width: 560px; padding-top: var(--bv-space-1); }
+.bv-root .bv-adjust-form :is(select, input[type="number"]) { min-height: var(--bv-hit); }
+.bv-root .bv-adjust-actions { display: flex; align-items: center; gap: var(--bv-space-4); }
+.bv-root .bv-adjust-actions .bv-button[type="submit"] { flex: none; }
+.bv-root .bv-adjust-group { margin: 0; padding: 0; border: 0; min-width: 0; }
+.bv-root .bv-adjust-group legend { padding: 0; margin-bottom: var(--bv-space-2); font-weight: 600; }
+.bv-root .bv-adjust-choices { display: flex; flex-wrap: wrap; gap: var(--bv-space-2); }
+.bv-root .bv-choice { position: relative; display: inline-flex; }
+.bv-root .bv-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bv-root .bv-choice span { display: inline-flex; align-items: center; min-height: var(--bv-hit); padding: 0 var(--bv-space-4); border: 2px solid transparent; background-clip: padding-box; border-radius: var(--bv-r-pill); background-color: var(--bv-soft); color: var(--bv-ink); font-weight: 600; transition: background-color var(--bv-dur-quick) var(--bv-ease), color var(--bv-dur-quick) var(--bv-ease); }
+.bv-root .bv-choice input:checked + span { background-color: var(--bv-green); color: var(--bv-on-green); }
+.bv-root .bv-choice input:focus-visible + span { outline: 3px solid var(--bv-green); outline-offset: 2px; }
+.bv-root .bv-choose-foot { display: flex; align-items: center; flex-wrap: wrap; gap: var(--bv-space-4); margin-top: var(--bv-space-3); }
+.bv-root .bv-choose-foot p { margin: 0; }
+.bv-root .bv-choose-foot:has(.bv-button), .bv-root .bv-next-panel .bv-choose-foot { min-height: var(--bv-size-control); }
+.bv-root .bv-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--bv-space-4); }
+.bv-root .bv-picks--busy { opacity: .5; transition: opacity var(--bv-dur-quick) var(--bv-ease); pointer-events: none; }
+
+/* The pick card the finish moment uses (PickCard): cover, title, author, shelf line and one soft Start button. */
+.bv-root .bv-next-card { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+.bv-root .bv-next-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.bv-root .bv-next-body .bv-help { margin: var(--bv-space-2) 0 0; }
+.bv-root .bv-next-cover { position: relative; }
+.bv-root .bv-next-card h3 { margin: var(--bv-space-3) 0 0; font: 400 var(--bv-fs-title)/1.25 var(--bv-display); font-synthesis: none; letter-spacing: -0.01em; }
+.bv-root .bv-next-card h3 a { color: inherit; text-decoration: none; }
+.bv-root .bv-next-card h3 a:hover { color: var(--bv-green); }
+.bv-root .bv-next-card .bv-author { margin: var(--bv-space-1) 0 0; font-size: var(--bv-fs-helper); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bv-root .bv-next-label { margin: var(--bv-space-2) 0 var(--bv-space-3); color: var(--bv-muted); font-size: var(--bv-fs-helper); font-weight: 600; }
+.bv-root .bv-button.bv-soft-action { min-height: var(--bv-hit); padding: 0 var(--bv-space-4); border-color: transparent; border-radius: var(--bv-r-pill); background: var(--bv-soft); color: var(--bv-ink); font-weight: 700; white-space: nowrap; box-shadow: none; }
+@media (max-width: 700px) { .bv-root .bv-button.bv-soft-action { white-space: normal; } }
