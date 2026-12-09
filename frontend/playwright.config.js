@@ -11,7 +11,10 @@ export default defineConfig({
   grepInvert: /visual review exports/,
   timeout: 60_000,
   expect: { timeout: process.env.CI ? 15_000 : 5_000 },
-  workers: 1,
+  // The laptop keeps one worker. CI runners have 4 CPUs: two workers per shard, and tests (not whole files) are spread over the
+  // shards so they come out even. No spec shares state between tests (no serial mode, beforeAll or module-level variables).
+  workers: process.env.CI ? 2 : 1,
+  fullyParallel: !!process.env.CI,
   use: {
     baseURL: "http://127.0.0.1:5189",
     browserName: "chromium",

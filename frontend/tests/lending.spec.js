@@ -80,7 +80,7 @@ test("an owned book offers both pills; lending, sharing, stop sharing and return
   await expect(message.getByRole("textbox")).toHaveValue("Hi Sam! Here’s the book I lent you: https://bookvane.me/l/secret-token");
   await message.getByRole("button", { name: "Copy message" }).click();
   await expect(message.getByRole("button", { name: "Copied" })).toBeVisible();
-  await message.getByRole("button", { name: "Close Send Sam a link" }).click();
+  await message.getByRole("button", { name: "Close", exact: true }).click();
   await expect(block(page).getByText("Lent to Sam", { exact: true })).toBeVisible();
   await expect(block(page).getByText("since 21 Nov · due back 3 Jan 2027")).toBeVisible();
   await expect(block(page).getByRole("button", { name: "Lend this book" })).toHaveCount(0);

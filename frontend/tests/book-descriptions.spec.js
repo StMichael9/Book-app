@@ -165,8 +165,8 @@ test("the reading page shows the save reason as a journal line when there is one
   await page.goto("/my-books/101");
   await expect(page.locator(".bv-journal")).toContainText("Saved it: Because a friend swore by it");
   await page.goto("/my-books/102");
-  await expect(page.getByRole("heading", { name: "Your reading", exact: true })).toBeVisible();
-  await expect(page.locator(".bv-journal")).not.toContainText("Saved it");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByText("Saved it")).toHaveCount(0);
 });
 
 test("a private book without a description shows no description line, and one with a description shows it", async ({ page, app }) => {
@@ -176,10 +176,9 @@ test("a private book without a description shows no description line, and one wi
   await page.goto("/my-books/300");
   await expect(page.getByRole("heading", { name: "My Private Book", level: 1 })).toBeVisible();
   await expect(page.getByText("No description")).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "About this book" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /description/i })).toHaveCount(0);
   await page.goto("/my-books/301");
-  await page.getByText("About this book", { exact: true }).click();
+  await page.getByRole("button", { name: "Details, editions, page count" }).click();
   await expect(page.getByText("Filled in by the server.")).toBeVisible();
   await expect(page.getByRole("button", { name: /description/i })).toHaveCount(0);
   expect(patches(app)).toHaveLength(0);
@@ -296,7 +295,7 @@ test("a private entry shows a Google description in full with the credit on its 
   app.entries.set(300, privateEntry());
   app.descriptions["entry:300"] = google;
   await page.goto("/my-books/300");
-  await page.getByText("About this book", { exact: true }).click();
+  await page.getByRole("button", { name: "Details, editions, page count" }).click();
   await expect(page.getByText("The very last words.")).toBeVisible();
   await expect(page.getByRole("button", { name: /show more/i })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Description from Google Books (opens in a new tab)" })).toHaveAttribute("href", "https://books.google.com/books?id=abc123");

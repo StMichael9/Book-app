@@ -74,23 +74,33 @@ const test = base.extend({
     expect(state.errors).toEqual([]);
   },
 });
+
+// "Read it again" and "Mark as reading" are items of the page's ⋯ menu (above Remove from My Books); this opens it and returns the item.
+const item = async (page, name) => {
+  const trigger = page.locator('.bvr-bar').getByRole('button', { name: /^Options for/ });
+  // Wait for the page to draw its Options button (a read-only page has none) before opening the menu.
+  await trigger.waitFor({ timeout: 10_000 }).catch(() => {});
+  if (await trigger.count() && (await trigger.getAttribute('aria-expanded')) !== 'true') await trigger.click();
+  // A popover menu on a desktop; on a phone the same items are rows in a sheet.
+  return page.getByRole('menuitem', { name, exact: true }).or(page.getByRole('dialog').getByRole('button', { name, exact: true }));
+};
 const writes = app => app.requests.filter(x => ['PUT','PATCH','DELETE'].includes(x.method));
 
 for (const width of [390, 1440]) test(`Mark as reading reopens the same record without creating a reread at ${width}px`, async ({ page, app }) => {
   await page.setViewportSize({ width, height: 900 });
   const before = structuredClone(app.attempts);
   await page.goto('/my-books/101');
-  await expect(page.getByRole('button', { name: 'Mark as reading', exact: true })).toBeVisible();
+  await expect((await item(page, 'Mark as reading'))).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: `/tmp/bookvane-current-status-finished-${width}.png`, fullPage: true });
-  const mark = page.getByRole('button', { name: 'Mark as reading', exact: true });
+  const mark = (await item(page, 'Mark as reading'));
   // A finished book has no primary action: undo is a quiet inline link, rereading a secondary choice.
-  await expect(mark).toHaveClass(/bv-button--quiet/);
-  await expect(page.getByRole('button', { name: 'Read it again', exact: true })).toHaveClass(/bv-button--secondary/);
-  await expect(page.getByRole('group', { name: 'Reading actions' }).locator('.bv-button--primary')).toHaveCount(0);
+  // Mark as reading lives in the Options menu now.
+  await expect((await item(page, 'Read it again'))).toBeVisible();
+  await expect(page.locator('.bvr-main .bvb-btn--primary')).toHaveCount(0);
   await mark.focus(); await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: 'Reading', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Reading', exact: true })).toBeFocused();
+  await expect(page.locator('.bvr-state')).toHaveText('Reading');
+  await expect(page.locator('.bvr-state')).toBeFocused();
   expect(writes(app)).toEqual([{ path: `/me/reading-attempts/${originalId}`, method: 'PATCH', body: { expected_version: 4, state: 'reading' } }]);
   expect(app.attempts).toHaveLength(2);
   expect(app.attempts[0]).toEqual({ ...before[0], state: 'reading', ended_on: null });
@@ -101,19 +111,22 @@ for (const width of [390, 1440]) test(`Mark as reading reopens the same record w
 
 test('reread requires explicit confirmation; Cancel and Escape make no writes and restore focus', async ({ page, app }) => {
   await page.goto('/my-books/101');
-  const trigger = page.getByRole('button', { name: 'Read it again', exact: true });
-  await trigger.focus(); await page.keyboard.press('Enter');
+  // Read it again is in the Options menu; closing its dialog hands focus back to the Options button.
+  const options = page.locator('.bvr-bar').getByRole('button', { name: /^Options for/ });
+  await (await item(page, 'Read it again')).click();
   await expect(page.getByRole('dialog', { name: 'Start a new reading?' })).toBeVisible();
   await page.getByRole('button', { name: 'Cancel', exact: true }).click();
-  await expect(trigger).toBeFocused();
+  await expect(page.getByRole('dialog', { name: 'Start a new reading?' })).toHaveCount(0);
+  await expect(options).toBeFocused();
   expect(writes(app)).toHaveLength(0);
-  await trigger.press('Enter'); await page.keyboard.press('Escape');
-  await expect(trigger).toBeFocused();
+  await (await item(page, 'Read it again')).click(); await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Start a new reading?' })).toHaveCount(0);
+  await expect(options).toBeFocused();
   expect(writes(app)).toHaveLength(0);
   const before = structuredClone(app.attempts);
-  await trigger.press('Enter');
+  await (await item(page, 'Read it again')).click();
   await page.getByRole('button', { name: 'Start a new reading', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Reading', exact: true })).toBeVisible();
+  await expect(page.locator('.bvr-state')).toHaveText('Reading');
   expect(writes(app)).toHaveLength(1);
   expect(writes(app)[0]).toMatchObject({ method: 'PUT', body: { entry_id: 101, expected_version: 4, state: 'reading' } });
   expect(app.attempts.slice(1)).toEqual(before);
@@ -128,19 +141,21 @@ test('mistaken active reread can be explicitly removed, then previous reading co
   app.entry.reading_state = 'reading';
   await page.setViewportSize({ width: 320, height: 750 });
   await page.goto('/my-books/101');
-  await page.locator('.bv-reading-fold > summary').click();
+  await page.getByRole('button', { name: 'Details, editions, page count' }).click();
   await page.getByRole('button', { name: 'Delete this reading', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Your saved book, Want to read and Owned marks, save reason and other readings will stay.');
   await page.getByRole('button', { name: 'Keep it', exact: true }).click();
   expect(writes(app)).toHaveLength(0);
+  // Keep it closes both sheets, so open About again.
+  await page.getByRole('button', { name: 'Details, editions, page count' }).click();
   await page.getByRole('button', { name: 'Delete this reading', exact: true }).click();
   // The final, irreversible confirmation is styled as destructive.
-  await expect(page.getByRole('dialog').getByRole('button', { name: 'Delete this reading', exact: true })).toHaveClass(/bv-button--danger/);
+  await expect(page.getByRole('dialog').getByRole('button', { name: 'Delete this reading', exact: true })).toHaveClass(/danger/);
   await page.getByRole('dialog').getByRole('button', { name: 'Delete this reading', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Mark as reading', exact: true })).toBeVisible();
+  await expect((await item(page, 'Mark as reading'))).toBeVisible();
   expect(app.attempts).toEqual(previous);
-  await page.getByRole('button', { name: 'Mark as reading', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Reading', exact: true })).toBeVisible();
+  await (await item(page, 'Mark as reading')).click();
+  await expect(page.locator('.bvr-state')).toHaveText('Reading');
   expect(writes(app).map(x=>[x.method,x.path])).toEqual([['DELETE',`/me/reading-attempts/${activeId}`],['PATCH',`/me/reading-attempts/${originalId}`]]);
   expect(app.attempts).toHaveLength(2);
   expect(app.attempts[1]).toEqual(previous[1]);
@@ -159,15 +174,16 @@ test('current Reading entry is absent from Finished while earlier finishes remai
   await page.getByRole('tab', { name: /^Reading/ }).click();
   await expect(page.locator('.bvb-card--tile')).toHaveCount(1);
   await expect(page.getByText(/Finished before|Stopped before|also appear in Reading/)).toHaveCount(0);
-    await page.getByRole('link', { name: 'A book with history', exact: true }).click();
-  await expect(page.locator('.bv-journal-list > li')).toHaveCount(3); // the reaction is its own row now, no longer a line here
-  await expect(page.locator('.bv-journal-list')).toContainText('Read before: 2020, finished');
+  await page.getByRole('link', { name: 'A book with history', exact: true }).click();
+  const journal = page.getByRole('region', { name: 'Your reading' });
+  await expect(journal.getByRole('listitem')).toHaveCount(3); // the reaction is its own row now, no longer a line here
+  await expect(journal).toContainText('Read before: 2020, finished');
   expect(writes(app)).toHaveLength(0);
 });
 
 test('failed or stale reread retains visible history and captured version rather than rebasing', async ({ page, app }) => {
   await page.goto('/my-books/101');
-  await page.getByRole('button', { name: 'Read it again', exact: true }).click();
+  await (await item(page, 'Read it again')).click();
   app.seenEntry = { ...app.entry }; // the app keeps the version it has seen
   app.entry.version++;
   await page.getByRole('button', { name: 'Start a new reading', exact: true }).click();
@@ -182,9 +198,9 @@ test('failed or stale reread retains visible history and captured version rather
 test('read-only workspace cannot reopen, reread or delete', async ({ page, app }) => {
   app.readOnly = true;
   await page.goto('/my-books/101');
-  await expect(page.getByRole('heading', { name: 'Finished', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Mark as reading', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Read it again', exact: true })).toHaveCount(0);
+  await expect(page.locator('.bvr-state')).toHaveText('Finished');
+  await expect((await item(page, 'Mark as reading'))).toHaveCount(0);
+  await expect((await item(page, 'Read it again'))).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Delete this reading' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: /^Edit:/ })).toHaveCount(0);
   expect(writes(app)).toHaveLength(0);
@@ -195,7 +211,7 @@ test('a historical finished record cannot be reopened while another reading is a
   app.attempts.unshift({ ...finished('active', 2026), state: 'reading', ended_on: null });
   app.entry.reading_state = 'reading';
   await page.goto('/my-books/101');
-  await page.getByRole('button', { name: /^Edit: Read before: 2025/ }).click();
+  await page.getByRole('button', { name: /Read before: 2025/ }).click();
   await expect(page.getByRole('heading', { name: 'Selected reading' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Reopen selected reading' })).toHaveCount(0);
   expect(writes(app)).toHaveLength(0);
@@ -205,9 +221,9 @@ test('failed Mark as reading retains the finished record, flags and full history
   app.failWrite = true;
   const before = structuredClone(app.attempts);
   await page.goto('/my-books/101');
-  await page.getByRole('button', { name: 'Mark as reading', exact: true }).click();
+  await (await item(page, 'Mark as reading')).click();
   await expect(page.getByRole('alert')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Finished', exact: true })).toBeVisible();
+  await expect(page.locator('.bvr-state')).toHaveText('Finished');
   expect(app.attempts).toEqual(before);
   expect(writes(app)).toHaveLength(1);
   expect(app.entry).toMatchObject({ is_owned: true, is_wanted: true, version: 4 });
@@ -217,7 +233,7 @@ test('pending reread cannot be dismissed or sent twice', async ({ page, app }) =
   let release;
   app.holdWrite = new Promise(resolve => { release = resolve; });
   await page.goto('/my-books/101');
-  await page.getByRole('button', { name: 'Read it again', exact: true }).click();
+  await (await item(page, 'Read it again')).click();
   await page.getByRole('button', { name: 'Start a new reading', exact: true }).click();
   await expect.poll(()=>writes(app).length).toBe(1);
   await page.keyboard.press('Escape');
@@ -237,18 +253,19 @@ for (const width of [390, 1440]) test(`same book Finish → Mark as reading upda
   const original = structuredClone(app.attempts);
   await page.goto('/my-books/101');
   await page.getByRole('button', { name: 'Finish book', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Finished', exact: true })).toBeVisible();
+  await expect(page.locator('.bvr-state')).toHaveText('Finished');
   await page.getByRole('link', { name: 'Back to My Books', exact: true }).click();
   await page.getByRole('tab', { name: /^Finished/ }).click();
   await expect(page.locator('.bvb-card--tile')).toHaveCount(1);
   await expect(page.getByRole('tab', { name: /^Finished/ })).toHaveText(/Finished\s*1/);
   await expect(page.getByRole('tab', { name: /^Reading/ })).toHaveText(/Reading\s*0/);
   await page.getByRole('link', { name: 'A book with history', exact: true }).click();
-  const mark = page.getByRole('button', { name: 'Mark as reading', exact: true });
-  await expect(mark).toHaveClass(/bv-button--quiet/);
+  const mark = (await item(page, 'Mark as reading'));
+  // Mark as reading lives in the Options menu now.
   await mark.focus(); await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: 'Reading', exact: true })).toBeFocused();
-  await expect(page.getByRole('button', { name: 'Mark as reading', exact: true })).toHaveCount(0);
+  await expect(page.locator('.bvr-state')).toBeFocused();
+  await expect((await item(page, 'Mark as reading'))).toHaveCount(0);
+  await page.keyboard.press('Escape'); // close the Options menu again
   await page.getByRole('link', { name: 'Back to My Books', exact: true }).click();
   await expect(page).toHaveURL(/status=finished/);
   await expect(page.getByRole('heading', { name: 'No finished books yet.', exact: true })).toBeVisible();
@@ -259,7 +276,7 @@ for (const width of [390, 1440]) test(`same book Finish → Mark as reading upda
   await expect(page.locator('.bvb-card--tile')).toHaveCount(1);
   await expect(page.getByText(/Finished before|Stopped before|also appear in Reading/)).toHaveCount(0);
   await page.getByRole('link', { name: 'A book with history', exact: true }).click();
-  await expect(page.locator('.bv-journal-list > li')).toHaveCount(2);
+  await expect(page.getByRole('region', { name: 'Your reading' }).getByRole('listitem')).toHaveCount(2);
   expect(app.attempts[0]).toEqual(original[0]);
   expect(app.attempts[1]).toEqual(original[1]);
   expect(app.entry).toMatchObject({ id: 101, is_owned: true, is_wanted: true });
@@ -278,10 +295,10 @@ test('latest stopped reading uses the same primary action without reviving Finis
   await expect(page.getByRole('tab', { name: /^Stopped/ })).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('tab', { name: /^Finished/ })).toHaveText(/Finished\s*0/);
   await page.getByRole('link', { name: 'A book with history', exact: true }).click();
-  const mark = page.getByRole('button', { name: 'Mark as reading', exact: true });
-  await expect(mark).toHaveClass(/bv-button--quiet/);
+  const mark = (await item(page, 'Mark as reading'));
+  // Mark as reading lives in the Options menu now.
   await mark.click();
-  await expect(page.getByRole('heading', { name: 'Reading', exact: true })).toBeVisible();
+  await expect(page.locator('.bvr-state')).toHaveText('Reading');
   expect(app.attempts).toHaveLength(2);
   expect(app.attempts[0]).toEqual({ ...original[0], state: 'reading', ended_on: null });
   expect(app.attempts[1]).toEqual(original[1]);
@@ -290,37 +307,33 @@ test('latest stopped reading uses the same primary action without reviving Finis
 
 test('stale Mark as reading does not retry or silently create a reread', async ({ page, app }) => {
   await page.goto('/my-books/101');
-  const mark = page.getByRole('button', { name: 'Mark as reading', exact: true });
+  const mark = (await item(page, 'Mark as reading'));
   await expect(mark).toBeVisible();
   app.seenEntry = { ...app.entry }; // the app keeps the version it has seen
   app.entry.version++;
   await mark.click();
   await expect(page.getByRole('alert')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Finished', exact: true })).toBeVisible();
+  await expect(page.locator('.bvr-state')).toHaveText('Finished');
   expect(app.attempts).toHaveLength(2);
   expect(app.attempts[0].state).toBe('finished');
   expect(writes(app)).toEqual([{ path: `/me/reading-attempts/${originalId}`, method: 'PATCH', body: { expected_version: 4, state: 'reading' } }]);
 });
 
-// Finish and Stop are single clicks; their moment offers an immediate undo on the same attempt.
-for (const [action, heading, prompt, open] of [
-  ['Finish book', 'You finished A book with history.', 'Finished by mistake?', null],
-  ['Stop reading this book', 'You stopped reading A book with history.', 'Stopped by mistake?', 'About this book'],
+// Finish and Stop are single clicks; the page's ⋯ menu then offers an immediate undo on the same attempt.
+for (const [action, heading, _prompt, open] of [
+  ['Finish book', 'How was it?', 'Finished by mistake?', null],
+  ['Stop reading this book', 'How was it?', 'Stopped by mistake?', 'About this book'],
 ]) test(`undo right after "${action}" returns the same attempt to reading without new records`, async ({ page, app }) => {
   app.attempts[0].state = 'reading'; app.attempts[0].ended_on = null;
   app.entry.reading_state = 'reading';
   const original = structuredClone(app.attempts);
   await page.goto('/my-books/101');
-  if (open) await page.locator('.bv-reading-fold > summary').click();
+  if (open) await page.getByRole('button', { name: 'Details, editions, page count' }).click();
   await page.getByRole('button', { name: action, exact: true }).click();
   await expect(page.getByRole('heading', { name: heading, exact: true })).toBeFocused();
-  const moment = page.locator('.bv-finish-moment');
-  await expect(moment).toContainText(prompt);
-  // While the moment shows, its undo is the only Mark as reading on the page.
-  await expect(page.getByRole('button', { name: 'Mark as reading', exact: true })).toHaveCount(1);
-  await moment.getByRole('button', { name: 'Mark as reading', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Reading', exact: true })).toBeFocused();
-  await expect(moment).toHaveCount(0);
+  await (await item(page, 'Mark as reading')).click();
+  await expect(page.locator('.bvr-state')).toBeFocused();
+  await expect(page.locator('.bvr-state')).toHaveText('Reading');
   expect(app.attempts).toHaveLength(2);
   expect(app.attempts[0].id).toBe(originalId);
   expect(app.attempts[0].state).toBe('reading');
@@ -337,13 +350,12 @@ test('a stale undo from the finish moment shows the conflict and keeps the finis
   app.entry.reading_state = 'reading';
   await page.goto('/my-books/101');
   await page.getByRole('button', { name: 'Finish book', exact: true }).click();
-  const moment = page.locator('.bv-finish-moment');
-  await expect(moment.getByRole('button', { name: 'Mark as reading', exact: true })).toBeEnabled();
+  await expect((await item(page, 'Mark as reading'))).toBeEnabled();
   app.seenEntry = { ...app.entry }; // the app keeps the version it has seen
   app.entry.version++;
-  await moment.getByRole('button', { name: 'Mark as reading', exact: true }).click();
+  await (await item(page, 'Mark as reading')).click();
   await expect(page.getByRole('alert')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Finished', exact: true })).toBeVisible();
+  await expect(page.locator('.bvr-state')).toHaveText('Finished');
   expect(app.attempts[0].state).toBe('finished');
   expect(writes(app).filter(write => write.method === 'PATCH' && write.body.state === 'reading')).toHaveLength(1);
 });

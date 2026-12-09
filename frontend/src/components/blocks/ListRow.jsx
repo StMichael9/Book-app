@@ -21,5 +21,7 @@ export function ListRow({ lead, title, detail, to, onClick, chevron = false, val
   if (action) return <li className="bvb-row"><div className="bvb-row-main bvb-row-static">{leading}{text}<span className="bvb-row-trail">{action}</span></div>{after}</li>;
   const body = <>{leading}{text}{trail}</>;
   if (to) return <li className="bvb-row"><Link className="bvb-row-main" to={to} {...linkProps}>{body}</Link>{after}</li>;
+  // A row that opens nothing is information, not a button.
+  if (!onClick) return <li className="bvb-row"><div className="bvb-row-main bvb-row-static">{body}</div>{after}</li>;
   return <li className="bvb-row"><button type="button" className="bvb-row-main bvb-tap" onClick={onClick} aria-pressed={selected === undefined ? undefined : selected}>{body}</button>{after}</li>;
 }

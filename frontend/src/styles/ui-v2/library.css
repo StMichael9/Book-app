@@ -114,3 +114,12 @@
   .bv-root .bv-more:focus-within, .bv-root .bv-more.is-open { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .bv-root .bv-more { transition: none; } }
+
+/* "More filters" on My Books (moved here from reading-workspace.css when the reading page was rebuilt): a control in the same family as the filter pills. */
+.bv-root .bv-reading-library .bv-filter-groups { align-items: center; gap: var(--bv-space-3); }
+.bv-root .bv-library-more > summary { list-style: none; display: inline-flex; align-items: center; gap: var(--bv-space-1); cursor: pointer; min-height: var(--bv-hit); padding: var(--bv-space-2) var(--bv-space-3); border: 1.5px solid var(--bv-control); border-radius: var(--bv-radius-pill); font-weight: 600; font-size: var(--bv-fs-body); }
+.bv-root .bv-library-more > summary::-webkit-details-marker { display: none; }
+.bv-root .bv-library-more > summary svg { width: 16px; height: 16px; transition: transform var(--bv-dur-quick) var(--bv-ease); }
+.bv-root .bv-library-more[open] > summary svg { transform: rotate(180deg); }
+.bv-root .bv-library-more[open] > summary { margin-bottom: var(--bv-space-2); }
+.bv-root .bv-library-more[open] { width: 100%; }
