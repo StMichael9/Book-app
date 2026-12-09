@@ -19,6 +19,8 @@ Rules (a book on any reader's shelf, club or list is never deleted):
      is kept, every book_authors link is repointed, and the old author key is kept as a source alias (type merged_author);
   8. flag textbooks and reference books (by title and description) as candidates for unlisting: quality_score is set just under
      the listing line, never for a book on a shelf, club or list. They are listed in the report for the owner to read first.
+  9. never the last copy of a work (every copy hidden or low quality, none listed): the best copy is kept and listed again when popular and listable (else the group goes);
+     --protect-from-id N never deletes or folds away a book with id >= N; --skip-unlist reports the textbook candidates but unlists none.
 Apply is idempotent: ids that are already gone, years already earlier and fields already filled are left alone.
 """
 from __future__ import annotations
@@ -74,6 +76,7 @@ class Book:
     first_author: int | None
     alias_keys: frozenset = frozenset()
     authors: frozenset = frozenset()      # every author id of the book (empty: only first_author is known)
+    listable: bool = True                 # has the cover, pages and year a listed book needs (only the quality score may be what hides it)
 
 
 @dataclass
@@ -85,12 +88,15 @@ class Plan:
     descriptions: list = field(default_factory=list)  # {id, source_id, title, text}
     author_merges: list = field(default_factory=list)  # {keep, keep_source, keep_name, drops: [{id, source_id, name}]}
     unlist: list = field(default_factory=list)        # {id, source_id, title, why}
+    relist: list = field(default_factory=list)        # {id, source_id, title, why: "last_copy"}
+    unlist_candidates: list = field(default_factory=list)   # the textbook/reference candidates, applied or not
+    last_copies: list = field(default_factory=list)   # {id, title, relisted}: the last copy of a work, kept instead of deleted
     facts: dict = field(default_factory=dict)
 
     def as_json(self) -> dict:
         return {"version": CHANGES_VERSION, "deletes": self.deletes, "merges": self.merges, "years": self.years,
                 "popularity": self.popularity, "descriptions": self.descriptions, "author_merges": self.author_merges,
-                "unlist": self.unlist, "facts": self.facts}
+                "unlist": self.unlist, "relist": self.relist, "facts": self.facts}
 
 
 def read_books(conn: Connection) -> list[Book]:
@@ -103,9 +109,10 @@ def read_books(conn: Connection) -> list[Book]:
     rows = conn.execute(text(
         "SELECT b.id, b.source_id, b.title, b.title_key, b.description, b.popularity, b.quality_score, coalesce(b.is_listed, false) AS listed, "
         "coalesce(b.is_complete, false) AS complete, b.published_year, "
+        "(b.cover_image_url IS NOT NULL AND btrim(b.cover_image_url) <> '' AND b.page_count > 0 AND b.published_year IS NOT NULL) AS listable, "
         "(SELECT min(ba.author_id) FROM book_authors ba WHERE ba.book_id = b.id) AS first_author FROM books b ORDER BY b.id")).all()
     return [Book(r.id, r.source_id, r.title, r.title_key, r.description, r.popularity, r.quality_score, r.listed, r.complete,
-                 r.published_year, r.first_author, frozenset(aliases.get(r.id, ())), frozenset(links.get(r.id, ()))) for r in rows]
+                 r.published_year, r.first_author, frozenset(aliases.get(r.id, ())), frozenset(links.get(r.id, ())), bool(r.listable)) for r in rows]
 
 
 def read_authors(conn: Connection) -> dict[int, dict]:
@@ -146,17 +153,33 @@ def _blank(value: str | None) -> bool:
 
 
 def make_plan(books: list[Book], shelved: set[int], source_aliases: dict[str, str], ol: dict[str, dict],
-              popularity: dict[str, float], describe=None, authors: dict[int, dict] | None = None) -> Plan:
+              popularity: dict[str, float], describe=None, authors: dict[int, dict] | None = None,
+              protect_from_id: int | None = None, skip_unlist: bool = False) -> Plan:
     """Everything in memory; `ol` maps a work key to {"description", "first_publish_year"} (the dump extractor's rows),
-    `popularity` maps a work key to its score, `describe(book) -> text | None` is an optional fallback for descriptions."""
+    `popularity` maps a work key to its score, `describe(book) -> text | None` is an optional fallback for descriptions.
+    `protect_from_id`: a book with that id or more is never deleted or folded into another (it is still filled, and can be the kept copy).
+    `skip_unlist`: the textbook candidates are worked out and reported, but nothing is unlisted."""
     plan = Plan()
     deleted: set[int] = set()
     reasons = Counter()
+    protected_saved: set[int] = set()       # books that a rule would have deleted, kept because of protect_from_id
+    last_copy_ids: set[int] = set()
 
-    def drop(book: Book, reason: str) -> None:
+    def protected(book: Book) -> bool:
+        return protect_from_id is not None and book.id >= protect_from_id
+
+    def drop(book: Book, reason: str) -> bool:
+        """Delete the book, unless it is protected; says whether it was deleted."""
+        if protected(book):
+            protected_saved.add(book.id)
+            return False
         deleted.add(book.id)
         reasons[reason] += 1
         plan.deletes.append({"id": book.id, "source_id": book.source_id, "title": book.title, "reason": reason})
+        return True
+
+    known = [b.popularity for b in books if b.is_listed and b.popularity is not None]
+    median = statistics.median(known) if known else None
 
     # 1. hidden, low quality, derivatives
     for book in books:
@@ -169,9 +192,26 @@ def make_plan(books: list[Book], shelved: set[int], source_aliases: dict[str, st
         elif is_derivative(book.title):
             drop(book, "derivative")
 
+    # 1b. never delete the last copy of a work: when every copy (same title key and first author) would go for being hidden or low quality
+    # and none is listed, the best copy stays (listed again when it is popular and has what a listed book needs, else kept unlisted).
+    why_dropped = {d["id"]: d["reason"] for d in plan.deletes}
+    works = defaultdict(list)
+    for book in books:
+        if book.title_key and book.first_author is not None:
+            works[(book.title_key, book.first_author)].append(book)
+    for copies in works.values():
+        if all(why_dropped.get(c.id) in ("hidden", "low_quality") for c in copies) and not any(c.is_listed for c in copies):
+            best = max(copies, key=best_copy_key)
+            if not (best.listable and median is not None and best.popularity is not None and best.popularity >= median):
+                continue                                    # not worth listing again: the group is deleted as before
+            deleted.discard(best.id)
+            reasons[why_dropped[best.id]] -= 1
+            plan.deletes = [d for d in plan.deletes if d["id"] != best.id]
+            last_copy_ids.add(best.id)
+            plan.relist.append({"id": best.id, "source_id": best.source_id, "title": best.title, "why": "last_copy"})
+            plan.last_copies.append({"id": best.id, "title": best.title, "relisted": True})
+
     # 2. no description
-    known = [b.popularity for b in books if b.is_listed and b.popularity is not None]
-    median = statistics.median(known) if known else None
     held = [b for b in books if b.id not in deleted]
     by_key = defaultdict(list)
     for book in held:
@@ -193,11 +233,15 @@ def make_plan(books: list[Book], shelved: set[int], source_aliases: dict[str, st
             english_sibling = any(other.id != book.id and not _blank(other.description)
                                   for key in book.alias_keys for other in by_key.get((key, book.first_author), ()))
         if english_sibling:
-            foreign += 1
-            drop(book, "foreign_edition_of_held_work")
+            if drop(book, "foreign_edition_of_held_work"):
+                foreign += 1
+            else:
+                kept_blank.append(book)
         elif book.popularity is None or (median is not None and book.popularity < median):
-            unpopular += 1
-            drop(book, "no_description_unpopular")
+            if book.id not in last_copy_ids and drop(book, "no_description_unpopular"):
+                unpopular += 1
+            else:
+                kept_blank.append(book)
         else:
             kept_blank.append(book)
     filled = missing = 0
@@ -282,7 +326,9 @@ def make_plan(books: list[Book], shelved: set[int], source_aliases: dict[str, st
         if len(members) < 2:
             continue
         ordered = sorted(members, key=best_copy_key, reverse=True)
-        keep, drops = ordered[0], ordered[1:]
+        keep, drops = ordered[0], [d for d in ordered[1:] if not protected(d)]
+        if not drops:
+            continue
         merged_away.update(d.id for d in drops)
         plan.merges.append({"keep": keep.id, "keep_source": keep.source_id, "keep_title": keep.title,
                             "drops": [{"id": d.id, "source_id": d.source_id, "title": d.title} for d in drops]})
@@ -293,7 +339,9 @@ def make_plan(books: list[Book], shelved: set[int], source_aliases: dict[str, st
             continue
         why = reference_reason(book.title, book.description)
         if why:
-            plan.unlist.append({"id": book.id, "source_id": book.source_id, "title": book.title, "why": why})
+            plan.unlist_candidates.append({"id": book.id, "source_id": book.source_id, "title": book.title, "why": why})
+    if not skip_unlist:
+        plan.unlist = list(plan.unlist_candidates)
 
     # 4 and 5 on the books that remain
     for book in books:
@@ -312,7 +360,9 @@ def make_plan(books: list[Book], shelved: set[int], source_aliases: dict[str, st
         "unpopular_no_description": unpopular, "description_median_popularity": median,
         "descriptions_found": filled, "descriptions_not_found": missing, "merge_groups": len(plan.merges),
         "merged_away": len(merged_away), "author_merge_groups": len(plan.author_merges),
-        "authors_merged_away": sum(len(m["drops"]) for m in plan.author_merges), "unlist_candidates": len(plan.unlist),
+        "authors_merged_away": sum(len(m["drops"]) for m in plan.author_merges), "unlist_candidates": len(plan.unlist_candidates),
+        "unlist_skipped": skip_unlist, "protect_from_id": protect_from_id, "protected_saved": len(protected_saved),
+        "last_copy_kept": len(plan.last_copies), "last_copy_relisted": len(plan.relist),
         "shelved_books": len(shelved),
         "shelved_but_would_have_been_deleted": sum(1 for b in books if b.id in shelved and (
             (b.quality_score is not None and b.quality_score < LOW_QUALITY) or not b.is_listed or is_derivative(b.title))),
@@ -331,9 +381,13 @@ def report(plan: Plan, size_before_mb: float | None, source_alias_stats: dict | 
         lines.append(f"- Database size now: {size_before_mb:.0f} MB. Space is only returned after the rows are vacuumed; "
                      "deleted rows are about 3 KB each in the tables and indexes, so expect roughly "
                      f"{(len(plan.deletes) + f['merged_away']) * 3 / 1024:.0f} MB back")
+    if f["protect_from_id"] is not None:
+        lines.append(f"- Protected (id ≥ {f['protect_from_id']}): {f['protected_saved']} books that would otherwise have been deleted")
     lines += ["", "## 1. Deleted (hidden, low quality, derivative)", ""]
     for reason in ("hidden", "low_quality", "derivative"):
         lines.append(f"- {reason}: {f['delete_reasons'].get(reason, 0)}")
+    lines += ["", f"- Kept as last copy of a work (not deleted): {f['last_copy_kept']} (relisted: {f['last_copy_relisted']})"]
+    lines += [f"  - relisted: {r['title']} (id {r['id']})" for r in plan.relist]
     lines += ["", "## 2. Books with no description", "",
               f"- Before: {f['no_description_before']}",
               f"- Deleted as a foreign-language edition of a work we hold in English: {f['foreign_edition']}",
@@ -341,7 +395,9 @@ def report(plan: Plan, size_before_mb: float | None, source_alias_stats: dict | 
               f"- Kept and filled from Open Library: {f['descriptions_found']}; kept, no description found: {f['descriptions_not_found']}",
               "", f"## 3. Duplicates merged: {f['merge_groups']} groups, {f['merged_away']} copies folded away", "",
               f"## 7. Author rows merged: {f['author_merge_groups']} people, {f['authors_merged_away']} duplicate rows folded in", "",
-              f"## 8. Textbook and reference books to unlist: {f['unlist_candidates']} (read the list below before approving)", "",
+              (f"## 8. Not applied: textbook/reference candidates for review: {f['unlist_candidates']} (nothing is unlisted in this run)"
+              if f["unlist_skipped"] else
+              f"## 8. Textbook and reference books to unlist: {f['unlist_candidates']} (read the list below before approving)"), "",
               f"## 4. First-publication year set earlier: {len(plan.years)}", "",
               f"## 5. Popularity filled: {len(plan.popularity)}", "", "## 6. catalogue_source_aliases", ""]
     if source_alias_stats:
@@ -358,7 +414,8 @@ def report(plan: Plan, size_before_mb: float | None, source_alias_stats: dict | 
     sample("merged (kept <- folded)", [f"{m['keep_title']} <- {len(m['drops'])}" for m in plan.merges])
     sample("authors merged (kept <- folded)", [f"{m['keep_name']} <- {', '.join(d['source_id'] or str(d['id']) for d in m['drops'])}"
                                               for m in plan.author_merges])
-    sample("unlist (textbook/reference)", [f"{u['title']} ({u['why']})" for u in plan.unlist])
+    sample("unlist (textbook/reference)" if not f["unlist_skipped"] else "not applied: textbook/reference candidates for review",
+           [f"{u['title']} ({u['why']})" for u in plan.unlist_candidates])
     sample("year earlier", [f"{y['title']} {y['from']}->{y['to']}" for y in plan.years])
     sample("popularity filled", [p["title"] for p in plan.popularity])
     return "\n".join(lines) + "\n"
@@ -469,6 +526,14 @@ def apply_changes(conn: Connection, changes: dict, max_mb: float = MAX_DATABASE_
             out["descriptions_set"] += conn.execute(text(
                 "UPDATE books SET description = :t WHERE id = :i AND (description IS NULL OR btrim(description) = '')"),
                 {"t": c["text"], "i": c["id"]}).rowcount
+    for chunk in _chunks(changes.get("relist", [])):
+        for c in chunk:
+            # The last copy of a work, listed again: its quality score is cleared (never set by us) and only when the book has the cover,
+            # pages and year a listed book needs, so it really appears. Same transaction as the rest.
+            out["relisted"] += conn.execute(text(
+                "UPDATE books SET quality_score = NULL WHERE id = :i AND source_id IS NOT DISTINCT FROM :s AND quality_score < 60 "
+                "AND cover_image_url IS NOT NULL AND btrim(cover_image_url) <> '' AND page_count > 0 AND published_year IS NOT NULL "
+                "AND (is_listed IS NOT TRUE)"), {"i": c["id"], "s": c["source_id"]}).rowcount
     for chunk in _chunks(changes.get("unlist", [])):
         for c in chunk:
             # Just under the listing line (quality 60); never a book a reader, club or list holds now.
@@ -524,6 +589,7 @@ def main() -> None:
     pl = sub.add_parser("plan"); pl.add_argument("--db", required=True); pl.add_argument("--shelved", required=True)
     pl.add_argument("--ol-jsonl"); pl.add_argument("--popularity-json"); pl.add_argument("--out", required=True)
     pl.add_argument("--report", required=True); pl.add_argument("--api-descriptions", type=int, default=0)
+    pl.add_argument("--protect-from-id", type=int, default=None); pl.add_argument("--skip-unlist", action="store_true")
     ap = sub.add_parser("apply"); ap.add_argument("--db", required=True); ap.add_argument("--changes", required=True)
     ap.add_argument("--max-mb", type=float, default=MAX_DATABASE_MB); ap.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
@@ -564,7 +630,7 @@ def main() -> None:
                 stats = conn.execute(text("SELECT count(*) AS rows, pg_total_relation_size('catalogue_source_aliases') / 1048576.0 AS mb "
                                           "FROM catalogue_source_aliases")).mappings().one()
             describe = _api_describer(args.api_descriptions) if args.api_descriptions else None
-            plan = make_plan(books, shelved, aliases, ol, scores, describe, author_rows)
+            plan = make_plan(books, shelved, aliases, ol, scores, describe, author_rows, args.protect_from_id, args.skip_unlist)
             json.dump(plan.as_json(), open(args.out, "w"))
             open(args.report, "w", encoding="utf-8").write(report(plan, float(size_mb), dict(stats)))
             print(json.dumps(plan.facts))
