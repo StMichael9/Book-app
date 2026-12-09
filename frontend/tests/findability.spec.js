@@ -262,7 +262,7 @@ for (const scheme of ["light", "dark"]) for (const [width, height] of [[320, 700
       if (shots && width !== 320) await page.screenshot({ path: `${shots}/${name}-${width}-${scheme}.png`, fullPage: true });
     };
     await visit("/my-books", "my-books", async () => { await expect(page.getByRole("button", { name: /^On loan/ })).toBeVisible(); await page.getByRole("button", { name: /^On loan/ }).click(); await expect(page.getByText(ON_LOAN_EMPTY)).toBeVisible(); });
-    await visit("/clubs", "clubs", () => expect(page.locator(".bv-club-card")).toBeVisible());
+    await visit("/clubs", "clubs", () => expect(page.getByRole("main").getByRole("link", { name: /Tuesday Readers/ })).toBeVisible());
     await visit("/book/1", "book", () => expect(page.getByRole("heading", { name: "Middlemarch", level: 1 })).toBeVisible());
     app.entries = [];
     await visit("/home", "home", () => expect(page.locator(".bv-start-shelf")).toBeVisible());
