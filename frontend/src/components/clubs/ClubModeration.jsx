@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { removeMember, reviewPost, setMemberRole, transferClub } from "../../api/clubs.js";
-import { Button, NativeDialog } from "../ui-v2/primitives.jsx";
+import { Button, ListRow, ListRows, Sheet } from "../blocks/index.js";
 import { ConfirmSheet } from "./ClubSheets.jsx";
 import { progressText, shortDate } from "./clubFormat.js";
 import { CANCEL, KEEP_IT, MAKE_ADMIN, MAKE_MEMBER, MAKE_OWNER, MAKE_OWNER_TEXT, NOTHING_TO_REVIEW, REMOVE, REMOVE_FROM_CLUB, REMOVE_IT, REMOVE_MEMBER_TEXT, REPORTED_HELP, REPORTED_POSTS, ROLE_ADMIN, ROLE_MEMBER, joined, makeOwnerTitle, removeMemberTitle, reportedTimes } from "./clubCopy.js";
@@ -16,17 +16,14 @@ export function ReportedSheet({ clubId, items, onClose, onChanged }) {
     try { await reviewPost(clubId, post.id, action); onChanged(); } catch { setError(SAVE_FAILED); }
     setBusy(0);
   }
-  return <NativeDialog open onClose={onClose} title={REPORTED_POSTS} className="bv-club-sheet">
-    {items.length === 0 ? <p className="bv-club-confirm">{NOTHING_TO_REVIEW}</p> : <>
-      <ul className="bv-club-reports">{items.map(post => <li key={post.id}>
-        <p><strong>{post.author}</strong> <span className="bv-muted">{reportedTimes(post.report_count)}</span></p>
-        <p className="bv-club-post-body">{post.body}</p>
-        {(post.reasons || []).map((reason, index) => <p key={index} className="bv-club-reason">“{reason}”</p>)}
-        <div className="bv-club-report-actions"><Button variant="secondary" disabled={busy === post.id} onClick={() => review(post, "restore")}>{KEEP_IT}</Button><Button variant="secondary" disabled={busy === post.id} onClick={() => review(post, "delete")}>{REMOVE_IT}</Button></div>
-      </li>)}</ul>
-      <p className="bv-club-help">{REPORTED_HELP}</p></>}
-    {error && <p className="bv-field-error" role="alert">{error}</p>}
-  </NativeDialog>;
+  return <Sheet open onClose={onClose} title={REPORTED_POSTS} width="list">
+    {items.length === 0 ? <p className="bvb-sheet-text">{NOTHING_TO_REVIEW}</p> : <div className="bvb-sheet-form">
+      <ListRows>{items.map(post => <ListRow key={post.id} full title={<>{post.author} <span className="bvb-shape-meta">{reportedTimes(post.report_count)}</span></>}
+        detail={<><span className="bvb-line">{post.body}</span>{(post.reasons || []).map((reason, index) => <span key={index} className="bvb-line">“{reason}”</span>)}</>}
+        action={<span />} after={<div className="bvb-stack bvb-post-after"><Button kind="secondary" size="compact" disabled={busy === post.id} onClick={() => review(post, "restore")}>{KEEP_IT}</Button><Button kind="secondary" size="compact" tone="danger" disabled={busy === post.id} onClick={() => review(post, "delete")}>{REMOVE_IT}</Button></div>} />)}</ListRows>
+      <p className="bvb-shape-sub">{REPORTED_HELP}</p></div>}
+    {error && <p className="bvb-field-error" role="alert">{error}</p>}
+  </Sheet>;
 }
 
 // A member's options for owners and admins: who they are and how far they are, then Make admin / Make member (owners only) and Remove from club (which asks first).
@@ -39,17 +36,18 @@ export function MemberSheet({ club, member, pageCount, owner, onClose, onChanged
   }
   const role = to => async () => { if (await act(() => setMemberRole(club.id, member.user_id, to))) { onChanged(); onClose(); } };
   return <>
-    <NativeDialog open={!confirming && !handing} onClose={onClose} title={member.name} className="bv-club-sheet">
-      <p className="bv-club-confirm">{[member.role === "admin" ? ROLE_ADMIN : ROLE_MEMBER, progressText(member, pageCount)].filter(Boolean).join(" · ")}</p>
-      {member.joined_at && <p className="bv-club-confirm">{joined(shortDate(member.joined_at.slice(0, 10)))}</p>}
-      <div className="bv-club-actions">
-        {owner && member.role === "member" && <Button variant="secondary" disabled={busy} onClick={role("admin")}>{MAKE_ADMIN}</Button>}
-        {owner && member.role === "admin" && <Button variant="secondary" disabled={busy} onClick={role("member")}>{MAKE_MEMBER}</Button>}
-        {owner && <Button variant="secondary" disabled={busy} onClick={() => setHanding(true)}>{MAKE_OWNER}</Button>}
-        <Button variant="quiet" className="bv-club-danger" disabled={busy} onClick={() => setConfirming(true)}>{REMOVE_FROM_CLUB}</Button>
+    <Sheet open={!confirming && !handing} onClose={onClose} title={member.name} width="list">
+      <div className="bvb-sheet-form">
+        <p className="bvb-sheet-text">{[member.role === "admin" ? ROLE_ADMIN : ROLE_MEMBER, progressText(member, pageCount)].filter(Boolean).join(" · ")}{member.joined_at ? ` · ${joined(shortDate(member.joined_at.slice(0, 10)))}` : ""}</p>
+        <ListRows>
+          {owner && member.role === "member" && <ListRow title={MAKE_ADMIN} chevron onClick={role("admin")} />}
+          {owner && member.role === "admin" && <ListRow title={MAKE_MEMBER} chevron onClick={role("member")} />}
+          {owner && <ListRow title={MAKE_OWNER} chevron onClick={() => setHanding(true)} />}
+          <ListRow title={REMOVE_FROM_CLUB} danger onClick={() => setConfirming(true)} />
+        </ListRows>
+        {error && <p className="bvb-field-error" role="alert">{error}</p>}
       </div>
-      {error && <p className="bv-field-error" role="alert">{error}</p>}
-    </NativeDialog>
+    </Sheet>
     {handing && <ConfirmSheet title={makeOwnerTitle(member.name)} text={MAKE_OWNER_TEXT} confirmLabel={MAKE_OWNER} cancelLabel={CANCEL} pending={busy} error={error} onClose={() => { setHanding(false); setError(""); }}
       onConfirm={async () => { if (await act(() => transferClub(club.id, member.user_id))) { onChanged(); onClose(); } }} />}
     {confirming && <ConfirmSheet title={removeMemberTitle(member.name)} text={REMOVE_MEMBER_TEXT} confirmLabel={REMOVE} cancelLabel={CANCEL} danger pending={busy} error={error} onClose={() => setConfirming(false)}

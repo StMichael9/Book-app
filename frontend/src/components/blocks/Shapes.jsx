@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChevronLeft, Lock, Pin } from "lucide-react";
 import { Avatar, AvatarStack, BookCard, BookEdge, Button, Chip, ChipChoiceGroup, ChipRow, Cover, ListRow, ListRows, Menu, RowIcon, SheetPanel, Tabs, TextField } from "./index.js";
 import { ADD_TO_CALENDAR, CHOOSE_NEXT_BOOK, EDIT_CLUB, INVITE_PEOPLE, LEAVE_CLUB, NEXT_MEETING, READING_PLAN, REPORTED_POSTS, RSVP_CHOICES, THIS_WEEK, UPDATE_MY_PAGE, VOTE, newPosts, nextPart, youreOn } from "../clubs/clubCopy.js";
+import DateTile from "../clubs/DateTile.jsx";
 import { BOOKS, BOOK_COLOUR, CLUB_COLOUR, PEOPLE, SHAPE_BOOKS } from "./galleryData.js";
 
 // The five approved page shapes (Book, Club, List, Settings, Sheet) as compositions of the blocks, with sample data. Each shape is a fixed
@@ -52,7 +53,7 @@ function ClubShape() {
   const [answer, setAnswer] = useState("going");
   const tabs = [{ id: "discussion", label: "Discussion", count: newPosts(2) }, { id: "books", label: "Books" }, { id: "members", label: "Members" }];
   const meeting = cls => <div className={cls}><Head title={NEXT_MEETING} />
-    <ListRows><ListRow lead={<span className="bvb-datetile"><small>Thu</small><b>11</b></span>} title="Thursday 11 December, 7pm" detail="Video call · 4 going · 1 maybe" /></ListRows>
+    <ListRows><ListRow lead={<DateTile weekday="Thu" day="11" />} title="Thursday 11 December, 7pm" detail="Video call · 4 going · 1 maybe" /></ListRows>
     <div className="bvb-shape-gap"><ChipChoiceGroup label="Your answer" name="rsvp" value={answer} onChange={setAnswer} options={RSVP_CHOICES.map(([value, label]) => ({ value, label }))} /></div>
     <Button kind="text">{ADD_TO_CALENDAR}</Button></div>;
   const vote = cls => <div className={cls}><Head title={CHOOSE_NEXT_BOOK}>Vote closes Fri 19 Dec</Head>

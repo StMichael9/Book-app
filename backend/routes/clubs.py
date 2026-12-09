@@ -96,6 +96,17 @@ class CheckpointCreate(BaseModel):
         return self
 
 
+class PlanSave(BaseModel):
+    model_config = STRICT
+    ends_on: date | None = None
+    checkpoints: list[CheckpointCreate] = Field(default_factory=list, max_length=clubs.MAX_CHECKPOINTS)
+
+
+class ReplyCreate(BaseModel):
+    model_config = STRICT
+    body: str = Field(min_length=1, max_length=2000)
+
+
 class PostCreate(BaseModel):
     model_config = STRICT
     body: str = Field(min_length=1, max_length=2000)
@@ -340,6 +351,14 @@ def checkpoint_add(request: Request, club_id: int, club_book_id: int, data: Chec
     return clubs.add_checkpoint(db, club_id, user, club_book_id, data.model_dump())
 
 
+@router.put("/clubs/{club_id}/books/{club_book_id}/plan")
+@limiter.limit("30/minute")
+def plan_save(request: Request, response: Response, club_id: int, club_book_id: int, data: PlanSave, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Owners and admins: replace the book's end date and all its checkpoints in one go (all or nothing)."""
+    _no_store(response)
+    return clubs.save_plan(db, club_id, user, club_book_id, data.model_dump())
+
+
 @router.delete("/clubs/{club_id}/books/{club_book_id}/checkpoints/{checkpoint_id}", status_code=204)
 @limiter.limit("30/minute")
 def checkpoint_delete(request: Request, club_id: int, club_book_id: int, checkpoint_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
@@ -366,6 +385,22 @@ def post_create(request: Request, response: Response, club_id: int, club_book_id
 @limiter.limit("30/minute")
 def post_edit(request: Request, club_id: int, post_id: int, data: PostEdit, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     return clubs.edit_post(db, club_id, user, post_id, data.body)
+
+
+@router.get("/clubs/{club_id}/posts/{post_id}/replies")
+@limiter.limit("90/minute")
+def replies_list(request: Request, response: Response, club_id: int, post_id: int, after: int | None = Query(None, ge=1),
+                 limit: int = Query(clubs.REPLY_PAGE, ge=1, le=100), user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """The replies of a post, oldest first; `after` is the id of the last one already shown."""
+    _no_store(response)
+    return clubs.list_replies(db, club_id, user, post_id, after, limit)
+
+
+@router.post("/clubs/{club_id}/posts/{post_id}/replies", status_code=201)
+@limiter.limit("30/minute")
+def reply_create(request: Request, response: Response, club_id: int, post_id: int, data: ReplyCreate, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    _no_store(response)
+    return clubs.create_reply(db, club_id, user, post_id, data.body)
 
 
 @router.post("/clubs/{club_id}/posts/{post_id}/pin")

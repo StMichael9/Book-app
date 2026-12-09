@@ -95,7 +95,7 @@ def test_every_year_figure_on_a_known_library(life):
         {"books": 1, "pages": 100}, {"books": 2, "pages": 800}, {"books": 1, "pages": 0}, {"books": 1, "pages": 200},
         {"books": 1, "pages": 300})
     assert months == expected
-    assert s["top_subjects"] == [{"name": "fantasy", "count": 3}, {"name": "horror", "count": 3}]
+    assert s["top_subjects"] == [{"name": "fantasy", "label": "Fantasy", "count": 3}, {"name": "horror", "label": "Horror", "count": 3}]
     assert s["length_mix"] == {"short": 2, "medium": 2, "long": 1, "unknown": 1}
     assert (s["authors_new"], s["authors_returning"]) == (3, 1)  # Ann Author finished in 2025 too; Bo, Cy, Di are new
     assert (s["all_time"]["books"], s["all_time"]["pages"]) == (8, 2150)
@@ -105,7 +105,7 @@ def test_the_previous_year_has_the_same_figures(life):
     p = life.stats(2026)["previous"]
     assert (p["books"], p["pages"], p["pages_unknown"], p["avg_length"], p["median_days"], p["stopped"]) == (1, 250, 0, 250, 12, 1)
     assert p["months"][5] == {"books": 1, "pages": 250} and sum(m["books"] for m in p["months"]) == 1
-    assert p["top_subjects"] == [{"name": "fantasy", "count": 1}]
+    assert p["top_subjects"] == [{"name": "fantasy", "label": "Fantasy", "count": 1}]
     assert p["length_mix"] == {"short": 0, "medium": 1, "long": 0, "unknown": 0}
     assert (p["authors_new"], p["authors_returning"]) == (1, 0)
     assert set(p) == set(life.stats(2026)) - {"previous", "all_time", "shelf", "year", "years_with_reading", "imported_years", "books_finished", "pages_read", "by_month",
@@ -268,7 +268,7 @@ def test_years_with_reading_and_imported_years(life):
 
 def test_all_time_top_subjects_cover_every_finish(life):
     top = life.stats(2026)["all_time"]["top_subjects"]
-    assert {item["name"] for item in top} >= {"fantasy", "horror"} and all(set(item) == {"name", "count"} for item in top)
+    assert {item["name"] for item in top} >= {"fantasy", "horror"} and all(set(item) == {"name", "label", "count"} for item in top)
 
 
 def test_another_readers_reads_never_count_here(life):

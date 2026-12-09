@@ -19,6 +19,16 @@ on:
         required: false
         default: "500"
         type: string
+      protect_from_id:
+        description: "Never delete or fold away a book with this id or more (empty = off)"
+        required: false
+        default: ""
+        type: string
+      skip_unlist:
+        description: "Report the textbook/reference candidates but unlist none"
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: read
@@ -54,6 +64,8 @@ jobs:
       IS_DEV: "false"
       CATALOGUE_USER_AGENT: ${{ vars.CATALOGUE_USER_AGENT }}
       API_DESCRIPTIONS: ${{ inputs.api_descriptions }}
+      PROTECT_FROM_ID: ${{ inputs.protect_from_id }}
+      SKIP_UNLIST: ${{ inputs.skip_unlist }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,7 +77,9 @@ jobs:
           cache-dependency-path: backend/requirements.txt
       - run: python -m pip install -r requirements.txt
       - name: Check inputs
-        run: '[[ "$API_DESCRIPTIONS" =~ ^[0-9]{1,5}$ ]] || exit 1'
+        run: |
+          [[ "$API_DESCRIPTIONS" =~ ^[0-9]{1,5}$ ]] || exit 1
+          [[ -z "$PROTECT_FROM_ID" || "$PROTECT_FROM_ID" =~ ^[0-9]{1,9}$ ]] || exit 1
       - name: Postgres 18 client tools
         run: |
           sudo apt-get install -y postgresql-common >/dev/null
@@ -104,9 +118,12 @@ jobs:
       - name: Plan the changes and write the report
         run: |
           mkdir -p /tmp/clean
+          extra=""
+          if [ -n "$PROTECT_FROM_ID" ]; then extra="$extra --protect-from-id $PROTECT_FROM_ID"; fi
+          if [ "$SKIP_UNLIST" = "true" ]; then extra="$extra --skip-unlist"; fi
           python -m data.catalogue_clean plan --db "$STAGE_URL" --shelved /tmp/shelved.json --ol-jsonl /tmp/ol.jsonl \
             --popularity-json /tmp/popularity.json --api-descriptions "$API_DESCRIPTIONS" \
-            --out /tmp/clean/changes.json --report /tmp/clean/report.md
+            --out /tmp/clean/changes.json --report /tmp/clean/report.md $extra
           cat /tmp/clean/report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
