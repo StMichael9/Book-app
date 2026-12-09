@@ -41,8 +41,8 @@ function Replies({ post, clubId, isMod, myName, onReported }) {
   async function load() {
     setFailed(false);
     try {
-      let all = [], before;
-      for (let round = 0; round < 20; round += 1) { const page = await getReplies(clubId, post.id, before); all = all.concat(page.items || []); if (!page.next_before) break; before = page.next_before; }
+      let all = [], after;
+      for (let round = 0; round < 20; round += 1) { const page = await getReplies(clubId, post.id, after); all = all.concat(page.items || []); if (!page.next_after) break; after = page.next_after; }
       setFull(merge(all)); setLocal([]);
     } catch { setFailed(true); }
   }

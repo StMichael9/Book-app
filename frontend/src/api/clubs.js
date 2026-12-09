@@ -34,8 +34,8 @@ export const saveClubPlan = (id, clubBookId, data) => apiRequest(`${club(id)}/bo
 export const getPosts = (id, clubBookId, before) => apiRequest(`${club(id)}/books/${Number(clubBookId)}/posts${before ? `?before=${Number(before)}` : ""}`);
 export const createPost = (id, clubBookId, data) => apiRequest(`${club(id)}/books/${Number(clubBookId)}/posts`, send("POST", data));
 export const deletePost = (id, postId) => apiRequest(`${club(id)}/posts/${Number(postId)}`, send("DELETE"));
-// Replies to a post (one level): the first three come with the post; GET pages the rest.
-export const getReplies = (id, postId, before) => apiRequest(`${club(id)}/posts/${Number(postId)}/replies${before ? `?before=${Number(before)}` : ""}`);
+// Replies to a post (one level): the first three come with the post; GET pages the rest, oldest first (`after` is the last id already seen; the answer has next_after).
+export const getReplies = (id, postId, after) => apiRequest(`${club(id)}/posts/${Number(postId)}/replies${after ? `?after=${Number(after)}` : ""}`);
 export const createReply = (id, postId, body) => apiRequest(`${club(id)}/posts/${Number(postId)}/replies`, send("POST", { body }));
 export const reportPost = (id, postId, reason) => apiRequest(`${club(id)}/posts/${Number(postId)}/report`, send("POST", reason ? { reason } : {}));
 export const editPost = (id, postId, body) => apiRequest(`${club(id)}/posts/${Number(postId)}`, send("PATCH", { body }));

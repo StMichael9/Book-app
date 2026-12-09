@@ -746,6 +746,37 @@ test.describe("Members tab", () => {
     await expect(page.getByRole("region", { name: "Now reading" }).getByText(/members are past it$/)).toBeVisible();
   });
 
+  test("the club detail's own progress and exact past_target are used when the server sends them", async ({ page, app }) => {
+    app.count = 300; app.sharing = 200; app.plus = true; app.meProgress = { state: "reading", unit: "pages", value: 200, total: 880 };
+    app.summary = { sharing: 200, bins: Array.from({ length: 48 }, () => 4), past_target: 99 };
+    await page.goto("/clubs/5");
+    const card = page.getByRole("region", { name: "Now reading" });
+    await expect(card.getByText("You’re on p. 200.", { exact: true })).toBeVisible(); // the members list says 212
+    await expect(card.getByText("99 members are past it")).toBeVisible();
+    await expect(card.getByRole("img", { name: "You, p. 200" })).toBeVisible();
+  });
+
+  test("replies: the first three come with the post, and the rest are fetched when the thread opens; a reply is added from its own sheet", async ({ page, app }) => {
+    const reply = (id, name, body) => ({ id, body, author: { name, initials: name[0], patron: false, role: null }, mine: false, anchor: null, created_at: `2026-11-20T1${id % 10}:00:00Z`, edited_at: null });
+    const all = [reply(61, "Ana", "First."), reply(62, "Sam", "Second."), reply(63, "Tom", "Third."), reply(64, "Jo", "Fourth."), reply(65, "Ida", "Fifth.")];
+    app.posts = [{ id: 30, body: "A post with replies.", author: { name: "Ana", initials: "A", patron: false, role: null }, mine: false, anchor: { unit: "pages", value: 205 }, created_at: "2026-11-20T10:00:00Z", edited_at: null, reply_count: 5, replies: all.slice(0, 3) }];
+    app.replyStore = { 30: all };
+    await page.goto("/clubs/5");
+    const panel = page.getByRole("region", { name: "Discussion" });
+    await expect(panel.getByText("First.")).toHaveCount(0); // collapsed
+    await panel.getByRole("button", { name: "5 replies" }).click();
+    await expect(panel.getByText("Fifth.")).toBeVisible();
+    expect(sent(app, "GET", "/clubs/5/posts/30/replies")).toHaveLength(1);
+    await panel.getByRole("button", { name: "Reply to Ana" }).click();
+    const sheet = page.getByRole("dialog", { name: "Reply" });
+    await expect(sheet.getByRole("radio")).toHaveCount(0); // a reply takes its post's part: no spoiler choice
+    await sheet.getByLabel("Reply to Ana").fill("Sixth.");
+    await sheet.getByRole("button", { name: "Post", exact: true }).click();
+    await expect(panel.getByText("Sixth.")).toBeVisible();
+    expect(sent(app, "POST", "/clubs/5/posts/30/replies")[0].body).toEqual({ body: "Sixth." });
+    await expect(panel.getByRole("button", { name: "6 replies" })).toBeVisible();
+  });
+
   test("the switch shares your progress, says Sharing on or off, and your row shows your page once it's on", async ({ page, app }) => {
     await page.goto("/clubs/5?tab=members");
     const panel = page.getByRole("region", { name: "Members" });

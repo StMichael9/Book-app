@@ -21,7 +21,7 @@ import { useUpdatePage } from "./useUpdatePage.jsx";
 import { useWide } from "./useWide.js";
 import { clubPeople } from "./clubPeople.js";
 import { checkpointPage, clubColor, meetingDay, members as memberCount, named, nextCheckpoint, pageOf } from "./clubFormat.js";
-import { NEXT_MEETING, ADD_PAST_BOOKS, CANCEL, CLUB_TABS, CLUB_TABS_LABEL, DELETE_CLUB, DELETE_CLUB_TEXT, EDIT_CLUB, EDIT_MEETING, INVITE_PEOPLE, MEMBERS, PLAN_THE_MEETING, JUST_YOU, LEAVE_CLUB, LEAVE_TEXT, POSTS_OPEN_WHEN_BOOK, READING_PLAN, newPosts, deleteClubTitle, leaveTitle, reportedPosts } from "./clubCopy.js";
+import { NEXT_MEETING, ADD_PAST_BOOKS, CANCEL, CLUB_TABS, CLUB_TABS_LABEL, DELETE_CLUB, DELETE_CLUB_TEXT, EDIT_CLUB, EDIT_MEETING, INVITE_PEOPLE, MEMBERS, PLAN_THE_MEETING, JUST_YOU, YOU, LEAVE_CLUB, LEAVE_TEXT, POSTS_OPEN_WHEN_BOOK, READING_PLAN, newPosts, deleteClubTitle, leaveTitle, reportedPosts } from "./clubCopy.js";
 import "../../styles/ui-v2/club-bits.css";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
@@ -50,7 +50,8 @@ export default function ClubPage({ notFound }) {
   if (club.error) return <section className="bv-container"><Empty page error title="This club couldn’t load." onRetry={club.retry}>Nothing has changed.</Empty></section>;
   if (!data) return <section className="bv-container" aria-busy="true"><Loading covers={1} lines={3} label="Opening club…" /></section>;
   const list = people.data?.items || [], me = list.find(member => member.me);
-  const myPage = pageOf(me?.progress, current?.page_count), next = current ? nextCheckpoint(current, myPage) : null;
+  const myProgress = data.me.progress ?? me?.progress ?? null; // the club detail sends your own progress (a big club's members list may not hold you)
+  const myPage = pageOf(myProgress, current?.page_count), next = current ? nextCheckpoint(current, myPage) : null;
   const onShelf = shelf.data ? Boolean(shelf.data.items?.some(item => item.book_id === current.book_id && item.entry_id != null)) : undefined;
   const sharing = shared ?? data.me.share_progress;
   const left = data.club_plus || data.effective_cap === null ? null : Math.max(0, (data.effective_cap ?? data.cap.free_limit) - data.member_count);
@@ -90,7 +91,7 @@ export default function ClubPage({ notFound }) {
     : key === "books" ? <BooksTab clubId={id} books={data.books} current={book} next={next} mod={mod} onAddBook={() => setSheet("book")} onEditPlan={() => setSheet("plan")} onChanged={refresh} choose={wide ? null : vote} />
       : <MembersTab club={data} list={list} pageCount={current?.page_count} mod={mod} owner={owner} sharing={sharing} onToggleSharing={toggleSharing} onChanged={refresh} />;
   const setup = mod && <SetupCard club={data} current={current} onChooseBook={() => setSheet("book")} onMakePlan={() => setSheet("plan")} onInvite={() => setSheet("invite")} />;
-  const now = (book || !mod) && <NowReading book={book} people={list} summary={data.progress_summary || null} next={next} myPage={myPage} mine={me?.progress} myName={me?.name || ""} onShelf={onShelf} update={update} onShelfChanged={shelf.retry} meetingDay={meeting ? meetingDay(meeting.starts_at) : ""} />;
+  const now = (book || !mod) && <NowReading book={book} people={list} summary={data.progress_summary || null} next={next} myPage={myPage} mine={myProgress} myName={me?.name || YOU} onShelf={onShelf} update={update} onShelfChanged={shelf.retry} meetingDay={meeting ? meetingDay(meeting.starts_at) : ""} />;
   const tabs = <Tabs label={CLUB_TABS_LABEL} tabs={tabItems} value={tab} onChange={changeTab}>{panel}</Tabs>;
   const members = <div><h2 className="bvb-shape-h3 bvb-shape-sechead">{MEMBERS}</h2><MemberList club={data} list={list} pageCount={current?.page_count} mod={mod} owner={owner} onChanged={refresh} /></div>;
   return <section className="bv-container bvb-root">

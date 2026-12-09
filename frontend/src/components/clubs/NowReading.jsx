@@ -22,7 +22,7 @@ export default function NowReading({ book, people, summary, next, myPage, mine, 
   const following = caughtUp ? points[points.findIndex(point => point.id === next.id) + 1] : null;
   const shelved = onShelf !== false, share = shareOf(mine, book.page_count);
   const sharing = people.filter(member => !member.me && member.shares_progress && shareOf(member.progress, book.page_count) != null);
-  const past = target == null ? 0 : summary ? summary.bins.reduce((sum, count, index) => sum + (index * book.page_count / summary.bins.length >= target ? count : 0), 0)
+  const past = target == null ? 0 : summary ? summary.past_target ?? summary.bins.reduce((sum, count, index) => sum + (index * book.page_count / summary.bins.length >= target ? count : 0), 0)
     : sharing.filter(member => { const page = pageOf(member.progress, book.page_count); return page != null && page >= target; }).length;
   async function addToShelf() {
     if (adding) return;
