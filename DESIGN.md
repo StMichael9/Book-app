@@ -494,6 +494,19 @@ No new reader strings without Michael's approval. No exclamation marks, and no "
 - **Field error:** name the fix ("Add a name.", "Pick a date after today."), never "Invalid".
 - **Confirm sheet:** the primary names the action ("Delete list"), never "OK" or "Yes". The secondary is "Cancel".
 
+## Testing the design
+
+Tests check what a reader sees and does, so a redesign changes tests only where the reader's experience changed.
+
+- **Find things the way a reader does.** Use role and accessible name (`getByRole("button", { name: "Options for Middlemarch" })`), a region by its heading, or a label. Use a block's class (`bvb-*`) only to check a block's own look. Never select by a page's private class (`bv-*`, `bvr-*`): those go when a page is rebuilt.
+- **Write for both layouts.** A Menu is a popover on a desktop and a Sheet of rows on a phone. Reach its items with `getByRole("menuitem").or(getByRole("dialog").getByRole("button"))`.
+- **Match only what is visible.** A cover blank keeps an `aria-hidden` copy of the title, so a text match takes `.filter({ visible: true })`.
+- **Wait for the page.** Before reading a menu, wait for its trigger (`waitFor`). Never branch on `count()` straight after `goto`.
+- **Tap the chip, not its hidden input.** A ChipChoiceGroup's radio is visually hidden, so click its `label.bvb-chip`.
+- **A rebuild is ready only on the full suite.** A rebuild pull request passes every frontend shard, not only its own page's specs. A test that expects the old page is updated in the same pull request. Where the old behaviour was broken, the page is fixed instead (fix or replace).
+- **Removed features take their tests with them.** Delete the test with a one-line note of what was dropped and who approved it. Don't leave it skipped.
+- **Screenshots.** Visual specs cover each block, shape and rebuilt page, at 390 and 1440, light and dark. Baselines change only with Michael's `update-baselines` label.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -514,3 +527,4 @@ No new reader strings without Michael's approval. No exclamation marks, and no "
 - **Don't** put the cloth band on book pages, Discover, the reading page, clubs or Settings.
 - **Don't** add eyebrow labels, streaks, confetti or bounce.
 - **Don't** add the `update-baselines` label unless you are Michael.
+- **Don't** select a page's private `bv-*` class in a test, or call a rebuild ready before the full frontend suite passes.
