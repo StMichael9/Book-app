@@ -676,8 +676,11 @@ test("foundations screenshots: My Books, workspace, home", async ({ page, app })
 // "Read it again" and "Mark as reading" are items of the page's ⋯ menu (above Remove from My Books); this opens it and returns the item.
 const item = async (page, name) => {
   const trigger = page.locator('.bvr-bar').getByRole('button', { name: /^Options for/ });
+  // Wait for the page to draw its Options button (a read-only page has none) before opening the menu.
+  await trigger.waitFor({ timeout: 10_000 }).catch(() => {});
   if (await trigger.count() && (await trigger.getAttribute('aria-expanded')) !== 'true') await trigger.click();
-  return page.getByRole('menuitem', { name, exact: true });
+  // A popover menu on a desktop; on a phone the same items are rows in a sheet.
+  return page.getByRole('menuitem', { name, exact: true }).or(page.getByRole('dialog').getByRole('button', { name, exact: true }));
 };
 const pageBox = page => page.getByRole("textbox", { name: /^Page or %/ });
 
