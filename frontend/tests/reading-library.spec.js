@@ -529,7 +529,9 @@ test("shelves, Owned and sort combine, and the URL holds the view", async ({ pag
   await page.getByRole("button", { name: "Sort and filters", exact: true }).click();
   const sheet = page.getByRole("dialog", { name: "Sort and filters" });
   await expect(sheet.getByRole("radio", { name: "Recently added" })).toBeChecked();
-  await sheet.getByRole("radio", { name: "Title" }).check({ force: true });
+  // Tap the visible chip (its label), as a reader does; a forced click on the hidden input can miss.
+  await sheet.locator("label.bvb-chip", { has: page.getByRole("radio", { name: "Title" }) }).click();
+  await expect(sheet.getByRole("radio", { name: "Title" })).toBeChecked();
   await expect(page).toHaveURL(/sort=title/);
   await expect.poll(() => app.requests.filter(r => r.path === "/me/library" && r.query.get("limit") !== "1").at(-1).query.get("sort")).toBe("title");
   await sheet.getByRole("button", { name: "Show 3 books", exact: true }).click();
