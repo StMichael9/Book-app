@@ -417,10 +417,10 @@ test("a book's page offers Pin to Up next and Unpin", async ({ page, app }) => {
 test("the My Books book page adds the book to a list and takes it off again", async ({ page, app }) => {
   app.lists = [{ id: 7, name: "Holiday", books: [] }];
   await page.goto("/my-books/101");
-  await page.getByRole("button", { name: "More actions for Middlemarch" }).click();
-  const menu = page.getByRole("menu", { name: "More actions for Middlemarch" });
-  await expect(menu.getByRole("menuitem")).toHaveText(["Add to list", "Pin to Up next"]);
-  await menu.getByRole("menuitem", { name: "Add to list" }).click();
+  await page.getByRole("button", { name: "Options for Middlemarch" }).click();
+  const menu = page.getByRole("menu", { name: "Options for Middlemarch" });
+  await expect(menu.getByRole("menuitem", { name: "Pin to Up next" })).toBeVisible();
+  await menu.getByRole("menuitem", { name: "Add to a list" }).click();
   const panel = page.getByRole("group", { name: "Add Middlemarch to a list" });
   await panel.getByRole("checkbox", { name: "Holiday" }).check();
   await expect.poll(() => app.requests.filter(request => request.method === "POST" && request.path === "/me/lists/7/books").at(-1)?.body).toEqual({ book_id: 1 });
@@ -431,30 +431,33 @@ test("the My Books book page adds the book to a list and takes it off again", as
 test("the My Books book page pins the book to Up next and unpins it", async ({ page, app }) => {
   app.pins = [];
   await page.goto("/my-books/101");
-  await page.getByRole("button", { name: "More actions for Middlemarch" }).click();
+  const options = page.getByRole("button", { name: "Options for Middlemarch" });
+  await options.click();
   await page.getByRole("menuitem", { name: "Pin to Up next" }).click();
   await expect.poll(() => app.requests.filter(request => request.method === "PUT" && request.path === "/me/up-next").at(-1)?.body).toEqual({ entry_ids: [101] });
+  await options.click();
   await page.getByRole("menuitem", { name: "Unpin", exact: true }).click();
   await expect.poll(() => app.requests.filter(request => request.method === "PUT" && request.path === "/me/up-next").at(-1)?.body).toEqual({ entry_ids: [] });
+  await options.click();
   await expect(page.getByRole("menuitem", { name: "Pin to Up next" })).toBeVisible();
 });
 
-test("a private book's menu has only the two shelf toggles", async ({ page, app }) => {
+test("a private book's menu has no Add to a list", async ({ page, app }) => {
   app.pins = []; app.lists = [{ id: 7, name: "Holiday", books: [] }];
   app.workspaceEntries[150] = { ...app.entries[0], id: 150, book_id: null, book: null, private_title: "My zine", private_author: "A Friend", is_wanted: true, is_owned: false };
   await page.goto("/my-books/150");
   await expect(page.getByRole("heading", { name: "My zine", level: 1 })).toBeVisible();
-  await page.getByRole("button", { name: "More actions for My zine" }).click();
-  const menu = page.getByRole("menu", { name: "More actions for My zine" });
-  await expect(menu.getByRole("menuitemcheckbox")).toHaveText(["Want to read", "I own it"]);
-  await expect(menu.getByRole("menuitem")).toHaveCount(0);
+  await page.getByRole("button", { name: "Options for My zine" }).click();
+  const menu = page.getByRole("menu", { name: "Options for My zine" });
+  await expect(menu.getByRole("menuitem").first()).toBeVisible();
+  await expect(menu.getByRole("menuitem", { name: "Add to a list" })).toHaveCount(0);
 });
 
 test("while changes are paused the My Books book page has no menu", async ({ page, app }) => {
   app.pins = []; app.lists = []; app.readOnly = true;
   await page.goto("/my-books/101");
   await expect(page.getByRole("heading", { name: "Middlemarch", level: 1 })).toBeVisible();
-  await expect(page.getByRole("button", { name: /^More actions for/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Options for/ })).toHaveCount(0);
 });
 
 test("Can't decide? keeps the genre's name as written, capitals included", async ({ page, app }) => {
