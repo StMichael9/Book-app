@@ -89,6 +89,8 @@ def test_interest_coverage_and_preferences_do_not_infer_moods(client, reader, se
     baseline = choose(client)
     assert all(item["count"] > 0 and item["type"] in {"genre", "topic", "form", "audience"} for item in baseline["interests"])
     assert theme.id not in [item["id"] for item in baseline["interests"]]
+    assert {item["name"]: item["label"] for item in baseline["interests"]}["fantasy"] == "Fantasy"      # a readable label next to the stored name
+    assert not any("_" in item["label"] for item in baseline["interests"])
     selected = choose(client, interest_id=fantasy.id)
     for choice in selected["items"]:
         assert choice["reasons"][0] == {"code": "interest", "value": "fantasy"}
@@ -284,7 +286,10 @@ def _large_catalogue(client, reader, app_modules, db_session):
     # This setting and ANALYZE touch only the guarded disposable test target.
     db_session.execute(text("SET LOCAL statement_timeout = '15s'"))
     # Fresh statistics for the 50,000 rows just inserted; without them the plan depends on autovacuum timing.
-    db_session.execute(text("ANALYZE books, book_tags, book_authors"))
+    # The query also reads user_books, reading_attempts, user_preferences and the tag/author tables. Those were never analysed here, so the first
+    # request planned against whatever autovacuum had (or had not) done by then; a bad guess is the one that ran into the 15 s limit and came back
+    # as service_unavailable. Analysing every table it reads makes the plan the same on every run.
+    db_session.execute(text("ANALYZE books, book_tags, book_authors, user_books, reading_attempts, user_preferences, tags, authors"))
     start = perf_counter()
     result = choose(client, source="catalogue", max_pages=150, session_id=str(uuid.uuid4()))
     elapsed = perf_counter() - start

@@ -1,53 +1,60 @@
 import { useState } from "react";
-import { ChevronRight } from "lucide-react";
-import { Button } from "../ui-v2/primitives.jsx";
-import ClubSwitch from "./ClubSwitch.jsx";
+import { Avatar, Button, ListRow, ListRows, Sheet } from "../blocks/index.js";
 import { MemberSheet } from "./ClubModeration.jsx";
 import { ClubSizeSheet } from "./ClubSheets.jsx";
-import { initialOf, progressText } from "./clubFormat.js";
-import { ADD_PLACES, CHANGE, CLUB_FULL, CLUB_FULL_TEXT, SIZE_MAX, INVITE_PEOPLE, LEAVE_CLUB, SHARE_HELP, SHARE_MY_PROGRESS, SHARING_OFF, SHARING_ON, YOU, placesUsed, rsvpWord, seeAll } from "./clubCopy.js";
+import { pageOf, progressText } from "./clubFormat.js";
+import { colourFor } from "./clubPeople.js";
+import { ADD_PLACES, CHANGE, CLUB_FULL, CLUB_FULL_TEXT, SIZE_MAX, SHARE_HELP, SHARE_MY_PROGRESS, SHARING_OFF, SHARING_ON, YOU, placesUsed, rsvpWord, seeAll } from "./clubCopy.js";
 
-const SHOWN = 6;
+const BIG = 12, SHOWN = 5;
 
 // What this reader may do to this member (the rules the server enforces): owners change roles and remove anyone but themselves; admins remove members.
 const canAct = (member, mod, owner) => mod && !member.me && member.role !== "owner" && (owner || member.role === "member");
 
-function Row({ member, pageCount, onOpen, children }) {
-  const right = [member.role !== "member" ? member.role : "", progressText(member, pageCount)].filter(Boolean).join(" · ");
-  const body = <>
-    <span className="bv-club-avatar" aria-hidden="true">{initialOf(member.me ? YOU : member.name)}</span>
-    <span className="bv-club-member-text"><strong>{member.me ? YOU : member.name}</strong>{member.rsvp && <span className="bv-club-rsvp">{rsvpWord(member.rsvp)}</span>}{children}</span>
-    <span className="bv-club-member-right">{right}</span>
-    {onOpen && <ChevronRight className="bv-club-chevron" aria-hidden="true" />}
+// Members nearest your page first (you first of all); those who don't share their page come last.
+function nearest(list, pageCount) {
+  const me = list.find(member => member.me), mine = me ? pageOf(me.progress, pageCount) : null;
+  const distance = member => { const page = member.shares_progress || member.me ? pageOf(member.progress, pageCount) : null; return page == null ? Infinity : mine == null ? 0 : Math.abs(page - mine); };
+  return [...list].sort((a, b) => (b.me ? 1 : 0) - (a.me ? 1 : 0) || distance(a) - distance(b));
+}
+const byPage = (list, pageCount) => [...list].sort((a, b) => (pageOf(a.shares_progress || a.me ? a.progress : null, pageCount) ?? Infinity) - (pageOf(b.shares_progress || b.me ? b.progress : null, pageCount) ?? Infinity));
+
+// The members as rows. Up to 12 are all shown; past that, the 5 nearest your page and "See all {n}", which opens a sheet with everyone, sorted by page. Tap a
+// member (owners and admins) for their options.
+export function MemberList({ club, list, pageCount, mod, owner, onChanged }) {
+  const [open, setOpen] = useState(null), [all, setAll] = useState(false);
+  const big = Math.max(club.member_count || 0, list.length) > BIG, ordered = nearest(list, pageCount), shown = big ? ordered.slice(0, SHOWN) : ordered;
+  const row = member => {
+    const name = member.me ? YOU : member.name;
+    const detail = [member.role !== "member" ? member.role : "", member.rsvp ? rsvpWord(member.rsvp) : "", progressText(member, pageCount)].filter(Boolean).join(" · ");
+    const lead = <Avatar name={name} colour={colourFor(member.name)} size="m" />;
+    return canAct(member, mod, owner) ? <ListRow key={member.user_id} lead={lead} title={name} detail={detail} chevron onClick={() => setOpen(member)} /> : <ListRow key={member.user_id} lead={lead} title={name} detail={detail} action={<span />} />;
+  };
+  return <>
+    <ListRows>{shown.map(row)}</ListRows>
+    {big && <div><Button kind="secondary" onClick={() => setAll(true)}>{seeAll(Math.max(club.member_count || 0, list.length))}</Button></div>}
+    {all && <Sheet open width="list" onClose={() => setAll(false)} title="Members"><ListRows>{byPage(list, pageCount).map(row)}</ListRows></Sheet>}
+    {open && <MemberSheet club={club} member={open} pageCount={pageCount} owner={owner} onClose={() => setOpen(null)} onChanged={onChanged} />}
   </>;
-  return <li>{onOpen ? <button type="button" className="bv-club-member is-tappable" onClick={onOpen}>{body}</button> : <div className="bv-club-member">{body}</div>}</li>;
 }
 
-// Members: your own row first, with the switch for sharing your progress; everyone's place as text; Invite people and the places count for owners and
-// admins (tap a member for their options); and Leave club at the bottom.
-export default function MembersTab({ club, list, pageCount, mod, owner, sharing, onToggleSharing, onInvite, onLeave, onChanged }) {
-  const [sizing, setSizing] = useState(false), [open, setOpen] = useState(null), [all, setAll] = useState(false), [note, setNote] = useState("");
-  const me = list.find(member => member.me), ordered = me ? [me, ...list.filter(member => !member.me)] : list;
+// Members: the switch for sharing your progress, then everyone's place as text; the places count for owners and admins. Invite people and Leave club live in the
+// ⋯ menu in the bar.
+export default function MembersTab({ club, list, pageCount, mod, owner, sharing, onToggleSharing, onChanged }) {
+  const [sizing, setSizing] = useState(false), [note, setNote] = useState("");
+  const me = list.find(member => member.me);
   const limited = !club.club_plus && club.effective_cap !== null, adjustable = club.member_limit != null, cap = club.effective_cap ?? club.cap.free_limit, full = club.effective_cap != null ? club.member_count >= club.effective_cap : club.cap.full;
-  const shown = all ? ordered : ordered.slice(0, SHOWN);
   async function toggle(value) {
     setNote("");
     const ok = await onToggleSharing(value);
     setNote(ok ? (value ? SHARING_ON : SHARING_OFF) : "That couldn’t be saved. Please try again.");
   }
-  return <section className="bv-club-members-tab" aria-label="Members">
-    {owner && limited && full && (adjustable && club.member_limit < SIZE_MAX
-      ? <div className="bv-club-full-card"><strong>{CLUB_FULL}</strong><Button variant="secondary" onClick={() => setSizing(true)}>{ADD_PLACES}</Button></div>
-      : <div className="bv-club-full-card"><strong>{CLUB_FULL}</strong><span>{CLUB_FULL_TEXT}</span></div>)}
-    {mod && <Button className="bv-club-invite-people" onClick={onInvite}>{INVITE_PEOPLE}</Button>}
-    {mod && limited && <p className="bv-club-places">{placesUsed(club.member_count, cap)}{owner && adjustable && <> <button type="button" className="bv-club-link-button" onClick={() => setSizing(true)}>{CHANGE}</button></>}</p>}
-    <ul className="bv-club-members">{shown.map(member => <Row key={member.user_id} member={member} pageCount={pageCount} onOpen={canAct(member, mod, owner) ? () => setOpen(member) : undefined}>
-      {member.me && <ClubSwitch checked={sharing} onChange={toggle}>{SHARE_MY_PROGRESS}</ClubSwitch>}</Row>)}</ul>
-    {!all && ordered.length > SHOWN && <Button variant="quiet" onClick={() => setAll(true)}>{seeAll(ordered.length)}</Button>}
-    <p className="bv-club-note" role="status">{note}</p>
-    <p className="bv-club-help">{SHARE_HELP}</p>
-    {(!owner || club.member_count > 1) && <Button variant="quiet" className="bv-club-leave" onClick={onLeave}>{LEAVE_CLUB}</Button>}
+  return <section aria-label="Members" className="bvb-tabgap">
+    {owner && limited && full && <div><p className="bvb-shape-sub"><b>{CLUB_FULL}</b>{!(adjustable && club.member_limit < SIZE_MAX) && ` ${CLUB_FULL_TEXT}`}</p>{adjustable && club.member_limit < SIZE_MAX && <Button kind="secondary" onClick={() => setSizing(true)}>{ADD_PLACES}</Button>}</div>}
+    {mod && limited && <p className="bvb-shape-sub">{placesUsed(club.member_count, cap)}{owner && adjustable && <> <Button kind="text" size="compact" onClick={() => setSizing(true)}>{CHANGE}</Button></>}</p>}
+    {me && <ListRows><ListRow title={SHARE_MY_PROGRESS} detail={SHARE_HELP} toggle={{ checked: sharing, onChange: toggle }} /></ListRows>}
+    <MemberList club={club} list={list} pageCount={pageCount} mod={mod} owner={owner} onChanged={onChanged} />
+    <p className="bvb-shape-sub" role="status">{note}</p>
     {sizing && <ClubSizeSheet club={club} onClose={() => setSizing(false)} onSaved={() => { setSizing(false); onChanged(); }} />}
-    {open && <MemberSheet club={club} member={open} pageCount={pageCount} owner={owner} onClose={() => setOpen(null)} onChanged={onChanged} />}
   </section>;
 }

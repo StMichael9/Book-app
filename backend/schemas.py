@@ -1,4 +1,5 @@
-from pydantic import BaseModel, ConfigDict, field_validator
+from pydantic import BaseModel, ConfigDict, computed_field, field_validator
+from data.taxonomy import tag_label
 from models import UserBookStatus
 
 MIN_COUNT_TO_DISPLAY = 5
@@ -15,6 +16,12 @@ class TagSchema(BaseModel):
     id: int
     name: str
     type: str
+
+    @computed_field
+    @property
+    def label(self) -> str:
+        """What a reader sees ("Science fiction"); `name` stays the stored key that filters use."""
+        return tag_label(self.name)
 
 
 class BookSuggestion(BaseModel):

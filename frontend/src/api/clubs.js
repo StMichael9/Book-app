@@ -28,12 +28,15 @@ export const addClubBook = (id, data) => apiRequest(`${club(id)}/books`, send("P
 export const deleteClubBook = (id, clubBookId) => apiRequest(`${club(id)}/books/${Number(clubBookId)}`, send("DELETE"));
 export const updateClubBook = (id, clubBookId, data) => apiRequest(`${club(id)}/books/${Number(clubBookId)}`, send("PATCH", data));
 export const advanceClubBook = (id, clubBookId, nextClubBookId) => apiRequest(`${club(id)}/books/${Number(clubBookId)}/advance`, send("POST", nextClubBookId != null ? { next_club_book_id: Number(nextClubBookId) } : {}));
-export const addCheckpoint = (id, clubBookId, data) => apiRequest(`${club(id)}/books/${Number(clubBookId)}/checkpoints`, send("POST", data));
-export const deleteCheckpoint = (id, clubBookId, checkpointId) => apiRequest(`${club(id)}/books/${Number(clubBookId)}/checkpoints/${Number(checkpointId)}`, send("DELETE"));
+// The reading plan is saved in one call: the end date and every checkpoint replace what was there, or nothing changes.
+export const saveClubPlan = (id, clubBookId, data) => apiRequest(`${club(id)}/books/${Number(clubBookId)}/plan`, send("PUT", data));
 
 export const getPosts = (id, clubBookId, before) => apiRequest(`${club(id)}/books/${Number(clubBookId)}/posts${before ? `?before=${Number(before)}` : ""}`);
 export const createPost = (id, clubBookId, data) => apiRequest(`${club(id)}/books/${Number(clubBookId)}/posts`, send("POST", data));
 export const deletePost = (id, postId) => apiRequest(`${club(id)}/posts/${Number(postId)}`, send("DELETE"));
+// Replies to a post (one level): the first three come with the post; GET pages the rest, oldest first (`after` is the last id already seen; the answer has next_after).
+export const getReplies = (id, postId, after) => apiRequest(`${club(id)}/posts/${Number(postId)}/replies${after ? `?after=${Number(after)}` : ""}`);
+export const createReply = (id, postId, body) => apiRequest(`${club(id)}/posts/${Number(postId)}/replies`, send("POST", { body }));
 export const reportPost = (id, postId, reason) => apiRequest(`${club(id)}/posts/${Number(postId)}/report`, send("POST", reason ? { reason } : {}));
 export const editPost = (id, postId, body) => apiRequest(`${club(id)}/posts/${Number(postId)}`, send("PATCH", { body }));
 export const getReports = id => apiRequest(`${club(id)}/reports`);

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { createMeeting, updateMeeting } from "../../api/clubs.js";
-import { Button, NativeDialog } from "../ui-v2/primitives.jsx";
+import { Sheet, TextField } from "../blocks/index.js";
 import { isoOf } from "./clubFormat.js";
-import { DATE, PLAN_THE_MEETING, QUESTIONS_OPTIONAL, SAVE_MEETING, TIME, WHERE } from "./clubCopy.js";
+import { DATE, EDIT_MEETING, PLAN_THE_MEETING, QUESTIONS_OPTIONAL, SAVE_MEETING, TIME, WHERE } from "./clubCopy.js";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
 const clock = date => `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
@@ -24,16 +24,13 @@ export default function MeetingSheet({ clubId, meeting, onClose, onSaved }) {
     try { const saved = meeting ? await updateMeeting(clubId, meeting.id, data) : await createMeeting(clubId, data); onSaved(saved); }
     catch { setError(SAVE_FAILED); setPending(false); }
   }
-  return <NativeDialog open onClose={() => { if (!pending) onClose(); }} title={PLAN_THE_MEETING} className="bv-club-sheet">
-    <form onSubmit={submit} noValidate aria-busy={pending}>
-      <div className="bv-club-duo">
-        <div className="bv-field"><label htmlFor="bv-club-meeting-date">{DATE}</label><input id="bv-club-meeting-date" type="date" value={date} onChange={event => { setDate(event.target.value); setError(""); }} /></div>
-        <div className="bv-field"><label htmlFor="bv-club-meeting-time">{TIME}</label><input id="bv-club-meeting-time" type="time" value={time} onChange={event => { setTime(event.target.value); setError(""); }} /></div>
-      </div>
-      <div className="bv-field"><label htmlFor="bv-club-meeting-where">{WHERE}</label><input id="bv-club-meeting-where" value={where} maxLength={500} autoComplete="off" onChange={event => setWhere(event.target.value)} /></div>
-      <div className="bv-field"><label htmlFor="bv-club-meeting-questions">{QUESTIONS_OPTIONAL}</label><textarea id="bv-club-meeting-questions" rows={4} value={questions} onChange={event => setQuestions(event.target.value)} /></div>
-      {error && <p className="bv-field-error" role="alert">{error}</p>}
-      <div className="bv-form-actions"><Button type="submit" disabled={pending || !date || !time}>{SAVE_MEETING}</Button></div>
+  return <Sheet open onClose={() => { if (!pending) onClose(); }} title={meeting ? EDIT_MEETING : PLAN_THE_MEETING} primary={{ label: SAVE_MEETING, busy: pending, props: { type: "submit", form: "bv-club-meeting-form", disabled: !date || !time } }}>
+    <form id="bv-club-meeting-form" onSubmit={submit} noValidate aria-busy={pending} className="bvb-sheet-form">
+      <TextField label={DATE} id="bv-club-meeting-date" type="date" value={date} onChange={event => { setDate(event.target.value); setError(""); }} />
+      <TextField label={TIME} id="bv-club-meeting-time" type="time" value={time} onChange={event => { setTime(event.target.value); setError(""); }} />
+      <TextField label={WHERE} id="bv-club-meeting-where" value={where} maxLength={500} autoComplete="off" onChange={event => setWhere(event.target.value)} />
+      <TextField label={QUESTIONS_OPTIONAL} id="bv-club-meeting-questions" multiline rows={4} value={questions} onChange={event => setQuestions(event.target.value)} />
+      {error && <p className="bvb-field-error" role="alert">{error}</p>}
     </form>
-  </NativeDialog>;
+  </Sheet>;
 }

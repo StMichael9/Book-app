@@ -40,9 +40,6 @@
 .bv-root .bvb-fan { display: flex; justify-content: center; padding-inline-start: var(--bv-space-6); }
 .bv-root .bvb-fan > .bvb-cover + .bvb-cover { margin-inline-start: calc(var(--bv-cover-s) * -.3); }
 .bv-root .bvb-fan-0 { z-index: 3; } .bv-root .bvb-fan-1 { z-index: 2; margin-top: var(--bv-space-2); } .bv-root .bvb-fan-2 { z-index: 1; margin-top: var(--bv-space-4); }
-.bv-root .bvb-datetile { display: grid; place-items: center; width: var(--bv-size-control); height: var(--bv-size-control); border-radius: var(--bv-r-surface); background: var(--bv-soft); line-height: 1.1; }
-.bv-root .bvb-datetile small { font-size: var(--bv-fs-small); color: var(--bv-muted); }
-.bv-root .bvb-datetile b { font: 400 var(--bv-fs-title)/1 var(--bv-display); }
 .bv-root .bvb-club-main { display: grid; gap: var(--bv-gap-section); }
 .bv-root .bvb-club-aside { display: grid; gap: var(--bv-gap-section); align-content: start; }
 .bv-root .bvb-only-desk { display: none; }

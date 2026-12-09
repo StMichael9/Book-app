@@ -247,7 +247,7 @@ def test_stats_count_rereads_private_entries_missing_pages_and_boundaries(world)
     stats = world.client.get("/me/stats?year=2026").json()
     assert stats["books_finished"] == 5 and stats["pages_read"] == 100 + 100 + 0 + 250 + 40
     assert stats["by_month"] == [1, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 1] and stats["biggest_month"] == 3
-    assert {"name": genre.name, "count": 2} in stats["top_genres"] and len(stats["top_genres"]) <= 3
+    assert {"name": genre.name, "label": genre.name, "count": 2} in stats["top_genres"] and len(stats["top_genres"]) <= 3
     assert stats["year"] == 2026
 
 

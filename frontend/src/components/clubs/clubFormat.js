@@ -106,3 +106,17 @@ export function inviteTokenOf(text, origin = typeof window === "undefined" ? "ht
     return /^\/c\/([A-Za-z0-9_-]+)\/?$/.exec(url.pathname)?.[1] || null;
   } catch { return null; }
 }
+
+// The reading plan as parts of the book: part 1 runs from page 1 to the first checkpoint, the last part ends on the final page. A club with no plan (or no
+// page count to place the checkpoints on) has none, and its discussion is one list.
+export function planParts(book) {
+  const total = book?.page_count;
+  if (!total) return [];
+  const ends = [...new Set((book.checkpoints || []).map(point => checkpointPage(point, total)).filter(page => page != null && page > 0 && page < total))].sort((a, b) => a - b);
+  if (!ends.length) return [];
+  ends.push(total);
+  return ends.map((to, index) => ({ number: index + 1, from: index === 0 ? 1 : ends[index - 1] + 1, to }));
+}
+export const partAt = (parts, page) => (page == null ? null : parts.find(part => page >= part.from && page <= part.to) || (page > (parts.at(-1)?.to ?? Infinity) ? parts.at(-1) : null));
+// The page a post's spoiler anchor (or a locked post's unlock point) stands for.
+export const anchorPage = (anchor, pageCount) => (!anchor ? null : anchor.unit === "pages" ? anchor.value : pageCount ? Math.round(anchor.value * pageCount / 100) : null);
