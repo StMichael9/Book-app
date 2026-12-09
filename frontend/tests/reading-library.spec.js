@@ -133,7 +133,7 @@ for (const failedSave of [false, true]) test(`M6 Start waits for a same-book Wan
   await page.getByRole("button", { name: "Add Library fixture 01 to Want to read", exact: true }).click();
   await expect.poll(() => app.requests.filter(request => request.path === "/me/library/books/1" && request.method === "PUT").length).toBe(1);
   await page.getByRole("link", { name: "Open or start your reading", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Opening your reading…", exact: true })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Opening your reading…" })).toBeAttached();
   expect(app.requests.filter(request => request.path.startsWith("/me/reading-attempts/"))).toHaveLength(0);
   app.flagFails = failedSave;
   release();
@@ -141,7 +141,7 @@ for (const failedSave of [false, true]) test(`M6 Start waits for a same-book Wan
     await expect(page.getByRole("heading", { name: "We couldn’t confirm your reading started.", exact: true })).toBeVisible();
     expect(app.requests.filter(request => request.path.startsWith("/me/reading-attempts/"))).toHaveLength(0);
     app.flagFails = false;
-    await page.getByRole("button", { name: "Try starting again", exact: true }).click();
+    await page.getByRole("button", { name: "Try again", exact: true }).click();
   }
   await expect(page).toHaveURL(/\/my-books\/1$/);
   expect(app.requests.filter(request => request.path.startsWith("/me/reading-attempts/") && request.method === "PUT")).toHaveLength(1);
@@ -159,7 +159,7 @@ test("M6 genuine Start conflict has truthful copy and explicit idempotent retry"
   const first = app.requests.find(request => request.path.startsWith("/me/reading-attempts/") && request.method === "PUT");
   expect(app.attempt).toBeUndefined();
   app.startConflict = false;
-  await page.getByRole("button", { name: "Try starting again", exact: true }).click();
+  await page.getByRole("button", { name: "Try again", exact: true }).click();
   await expect(page).toHaveURL(/\/my-books\/1$/);
   const attempts = app.requests.filter(request => request.path.startsWith("/me/reading-attempts/") && request.method === "PUT");
   expect(attempts).toHaveLength(2);
@@ -771,9 +771,13 @@ test("independent review: Show more reveals the new books on a phone", async ({ 
 test("independent review: workspace history pagination retains the collection return context", async ({ page, app }) => {
   app.readingActions = true;
   app.historyNextCursor = "older-reading";
+  // Your reading shows only for a book with a reading on record; older pages are behind See all.
+  app.attempt = { id: "past-1", state: "finished", started_on: "2026-01-02", ended_on: "2026-02-03", created_at: "2026-01-02T00:00:00Z", updated_at: "2026-02-03T00:00:00Z", version: 1 };
   await page.goto("/my-books?status=want&q=Library");
   await expect(page.locator(".bv-personal-book")).toHaveCount(1);
   await page.locator(".bv-personal-book h3 a").click();
+  // Older readings are in the See all sheet of Your reading.
+  await page.getByRole("region", { name: "Your reading" }).getByRole("button", { name: "See all", exact: true }).click();
   await page.getByRole("button", { name: "Older readings", exact: true }).click();
   await expect(page).toHaveURL(/history_cursor=older-reading/);
   await expect(page.getByRole("link", { name: "Back to My Books", exact: true })).toHaveAttribute("href", "/my-books?status=want&q=Library");
@@ -816,14 +820,14 @@ test("an English title shows on My Books cards and the reading page; private boo
   await expect(card.locator("h3 + .bv-english-title + .bv-author")).toHaveCount(1);
   books[0].published_year = -700; books[1].published_year = 1813;
   await page.goto("/my-books/1");
-  await expect(page.locator(".bv-reading-titlerow + .bv-english-title")).toHaveText("The Odyssey");
-  await page.getByText("About this book", { exact: true }).click();
+  await expect(page.locator(".bvr-name h1 + .bv-english-title")).toHaveText("The Odyssey");
+  await page.getByRole("button", { name: "Details, editions, page count" }).click();
   await expect(page.getByText("Published 700 BCE")).toBeVisible();
   await expect(page.locator(".bv-english-title")).toHaveAttribute("lang", "en");
   for (const id of [2, 3, 4, 5]) {
     await page.goto(`/my-books/${id}`); await expect(page.locator("#bv-reading-book-title")).toBeVisible();
     await expect(page.locator(".bv-english-title")).toHaveCount(0);
-    if (id === 2) { await page.getByText("About this book", { exact: true }).click(); await expect(page.getByText("Published 1813")).toBeVisible(); }
+    if (id === 2) { await page.getByRole("button", { name: "Details, editions, page count" }).click(); await expect(page.getByText("Published 1813")).toBeVisible(); }
   }
   delete books[0].published_year; delete books[1].published_year;
 });

@@ -3,7 +3,7 @@ import { updateReadingAttempt } from "../../api/reading.js";
 import { useReadingCommand } from "../../hooks/useReadingCommand.js";
 import { Button } from "../ui-v2/primitives.jsx";
 import { localToday } from "./localToday.js";
-import "../../styles/ui-v2/reading-page.css";
+import "../../styles/ui-v2/progress-box.css";
 import { SEND_PROGRESS_DAY, UNREADABLE, isLast, pageOf, parseProgress, savedLine } from "./progressInput.js";
 
 // One box for "where am I": type a page or a percent, then Save. It works on Home's Reading now cards and at the top of a book's

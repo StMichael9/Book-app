@@ -1,0 +1,21 @@
+/* The "Update progress" box that Home's sheet and the club page still use (the reading page has its own page box). Moved here from
+   reading-page.css, token values only; Home's rebuild replaces this file and ProgressBox together. */
+.bv-root .bv-progress-box input { font-size: var(--bv-fs-body); min-height: var(--bv-size-control); padding: var(--bv-space-3) var(--bv-space-4); border: 1px solid var(--bv-field-border); background: var(--bv-raised); color: var(--bv-ink); border-radius: var(--bv-radius-input); min-width: 0; }
+.bv-root .bv-progress-box .bv-button { min-height: var(--bv-size-control); }
+.bv-root .bv-progress-box { margin: 0 0 var(--bv-space-3); }
+.bv-root .bv-progress-row { display: flex; gap: var(--bv-space-2); align-items: stretch; }
+.bv-root .bv-progress-row input { flex: 1 1 auto; min-width: 0; }
+.bv-root .bv-progress-row .bv-button { flex: none; min-width: 84px; }
+.bv-root .bv-progress-box .bv-help { margin: var(--bv-space-2) 0 0; }
+.bv-root .bv-progress-box .bv-field-error { margin: var(--bv-space-2) 0 0; }
+.bv-root .bv-progress-total { margin-top: var(--bv-space-3); }
+.bv-root .bv-progress-status { margin: var(--bv-space-2) 0 0; min-height: 0; color: var(--bv-green); font-size: var(--bv-fs-helper); font-weight: 600; }
+/* Kept rendered (not display:none) so screen readers announce the status when it appears. */
+.bv-root .bv-progress-status:empty { margin: 0; }
+.bv-root .bv-finished-prompt { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bv-space-2) var(--bv-space-3); margin-top: var(--bv-space-3); padding: var(--bv-space-3); border-radius: var(--bv-radius-sheet); background: var(--bv-soft); }
+.bv-root .bv-finished-prompt span { font-weight: 600; }
+.bv-root .bv-now-body .bv-progress-box { margin: var(--bv-space-3) 0 0; }
+/* In the Home "Update progress" sheet, Save sits inside the page field at its right, so the row reads as one control. Still a 44px target. */
+.bv-root .bv-progress-box .bv-progress-row { position: relative; display: block; }
+.bv-root .bv-progress-box .bv-progress-row input { width: 100%; padding-right: calc(var(--bv-space-12) + var(--bv-space-10) + var(--bv-space-5)); }
+.bv-root .bv-progress-box .bv-progress-row .bv-button { position: absolute; top: 2px; right: 2px; min-height: var(--bv-hit); height: var(--bv-hit); min-width: 88px; border-radius: var(--bv-radius-pill); }
