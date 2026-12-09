@@ -64,6 +64,8 @@ const test = base.extend({
 
 // landing_visit is counted once per session on any first page; the tests below look at the other events, and the ref tests at it directly.
 const names = app => app.events.map(event => event.name).filter(name => name !== "landing_visit");
+// scan_engine_native (decoder.js) can arrive before or after scan_opened, so tests that match the first events exactly leave it out.
+const namesWithoutEngine = app => names(app).filter(name => name !== "scan_engine_native");
 const session = (page, key) => page.evaluate(name => sessionStorage.getItem(name), key);
 
 // A camera stand-in: a canvas stream, and a BarcodeDetector that reports whatever the test pushes onto window.__codes.
@@ -187,7 +189,7 @@ test.describe("scan events", () => {
     await page.getByRole("button", { name: "Scan books", exact: true }).click();
     const dialog = page.getByRole("dialog", { name: "Scan books" });
     await expect(dialog).toBeVisible();
-    await expect.poll(() => names(app)).toEqual(["scan_opened"]);
+    await expect.poll(() => namesWithoutEngine(app)).toEqual(["scan_opened"]);
     // The reader needs two matching reads before it takes a code (T80), as a real scan would give.
     await page.evaluate(code => { window.__codes.push(code); window.__codes.push(code); }, ISBN);
     await expect(dialog.locator(".bv-scan-row")).toHaveCount(1);
@@ -233,7 +235,7 @@ test.describe("Start your shelf", () => {
     expect((await card(page).boundingBox()).y).toBeLessThan((await page.getByRole("heading", { name: "Pick a few books", exact: true }).boundingBox()).y);
     await rows.nth(0).click();
     await expect(page.getByRole("dialog", { name: "Scan books" })).toBeVisible();
-    await expect.poll(() => names(app)).toEqual(["scan_opened"]);
+    await expect.poll(() => namesWithoutEngine(app)).toEqual(["scan_opened"]);
     await page.keyboard.press("Escape");
     await rows.nth(2).click();
     await expect(page).toHaveURL(/\/browse$/);
