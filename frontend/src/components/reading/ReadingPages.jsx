@@ -94,7 +94,8 @@ export function ReadingWorkspacePage() {
     if (!node) return;
     const restore = restoreHeadingFocus.current;
     restoreHeadingFocus.current = false;
-    const heading = node.querySelector("h1");
+    // The page's own title when it has one; otherwise the loading region itself, so focus is never lost while the reading loads.
+    const heading = node.querySelector("h1") || (node.dataset.focusable ? node : null);
     if (restore && heading) { heading.setAttribute("tabindex", "-1"); heading.focus({ preventScroll: true }); }
   }, []);
   const trackLoading = useCallback(node => {
@@ -202,7 +203,7 @@ export function ReadingWorkspacePage() {
       {back}
       {entry ? identity(entry, completeFocus, "entry") : request.loading && seed ? identity(seed, trackLoading, "seed") : null}
     </div>
-    {!entry && request.loading && !seed && <div className="bvr-loading" ref={trackLoading} aria-busy="true"><Loading covers={1} lines={2} label="Loading your reading…" /></div>}
+    {!entry && request.loading && !seed && <div className="bvr-loading" ref={trackLoading} data-focusable="true" aria-busy="true"><Loading covers={1} lines={2} label="Loading your reading…" /></div>}
     {!entry && !request.loading && <div ref={trackError} className="bvr-error-page"><Empty error page title="This reading couldn’t load." onRetry={() => { restoreHeadingFocus.current = true; request.retry(); }}>It may have been removed, or the server may need a moment.</Empty></div>}
     {(entry || (request.loading && seed)) && <div className="bvr-main">
       <SlowReadingNotice loading={request.loading} />

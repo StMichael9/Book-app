@@ -52,7 +52,7 @@ export function LoanSheet({ mode, loan, book, entryId, bookId, onClose, onSaved,
   return <Sheet open onClose={() => { if (!pending) onClose(); }} title={title} primary={{ label: editing ? "Save" : copy.save, busy: pending, props: { type: "submit", form } }}>
     <form id={form} className="bvr-sheet-body" onSubmit={submit} noValidate>
       <BookLine book={book} />
-      <TextField ref={nameField} label={copy.who} value={name} maxLength={80} autoComplete="off" error={nameError} helper={direction === "lent" ? "Only you can see this name." : undefined}
+      <TextField ref={nameField} autoFocus label={copy.who} value={name} maxLength={80} autoComplete="off" error={nameError} helper={direction === "lent" ? "Only you can see this name." : undefined}
         onChange={event => { setName(event.target.value); setNameError(""); }} />
       <TextField ref={dueField} label={copy.due} type="date" value={due} error={dueError} onChange={event => { setDue(event.target.value); setDueError(""); }} />
       {error && <p role="alert" className="bvr-error">{error}</p>}
