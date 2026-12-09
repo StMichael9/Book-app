@@ -138,17 +138,24 @@ def _best_progress(rows) -> dict:
 
 
 def _progress_by_book(db: Session, user_id, book_ids) -> dict:
-    """The reader's own progress in each of these books, in one statement however many books there are."""
+    """The reader's own progress in each of these books, in one statement however many books there are. Each entry is `_best_progress`
+    plus `live`: the one reading the members list shows for them ({state, unit, value, total}: a live reading first, then the latest), or None."""
     ids = sorted({b for b in book_ids if b is not None})
     found: dict[int, list] = {}
     if ids:
-        for book_id, state, unit, value, total in db.execute(
+        for book_id, state, unit, value, total, updated in db.execute(
                 select(UserBook.book_id, ReadingAttempt.state, ReadingAttempt.progress_unit, ReadingAttempt.progress_value,
-                       func.coalesce(ReadingAttempt.total_pages, Book.page_count))
+                       func.coalesce(ReadingAttempt.total_pages, Book.page_count), ReadingAttempt.updated_at)
                 .join(UserBook, UserBook.id == ReadingAttempt.user_book_id).join(Book, Book.id == UserBook.book_id)
                 .where(UserBook.user_id == user_id, UserBook.book_id.in_(ids))):
-            found.setdefault(book_id, []).append((state, unit, value, total))
-    return {book_id: _best_progress(found.get(book_id, [])) for book_id in ids}
+            found.setdefault(book_id, []).append((state, unit, value, total, updated))
+    out = {}
+    for book_id in ids:
+        rows = found.get(book_id, [])
+        out[book_id] = _best_progress([r[:4] for r in rows])
+        live = min(rows, key=lambda r: (r[0] not in ("reading", "paused"), -r[4].timestamp() if r[4] else 0), default=None)
+        out[book_id]["live"] = {"state": live[0], "unit": live[1], "value": live[2], "total": live[3]} if live else None
+    return out
 
 
 def _new_post_groups(db: Session, user_id, club_id: int | None = None) -> list:
@@ -299,7 +306,8 @@ def detail(db: Session, club_id: int, user: User, touch: bool = True) -> dict:
     progress = _progress_by_book(db, user.id, ({current[0].book_id} if current else set()) | {g.book_id for g in groups})
     next_cp = _next_unreached(checkpoints.get(current[0].id, []), progress[current[0].book_id], current[1]) if current else None
     result = {"id": club.id, "name": club.name, "description": club.description, "color": club.color, "created_at": club.created_at,
-              "me": {"role": me.role, "share_progress": me.share_progress},
+              "me": {"role": me.role, "share_progress": me.share_progress,
+                     "progress": progress[current[0].book_id]["live"] if current else None},
               "member_count": count, "club_plus": plus, "member_limit": club.member_limit, "effective_cap": cap,
               "cap": {"free_limit": FREE_CAP, "full": cap is not None and count >= cap},
               "new_posts": _unlocked_counts(groups, progress).get(club_id, 0), "checkpoint_due_soon": _due_soon(next_cp, _now().date()),
@@ -309,11 +317,11 @@ def detail(db: Session, club_id: int, user: User, touch: bool = True) -> dict:
                          "authors": list(names or []), "starts_on": cb.starts_on, "ends_on": cb.ends_on, "checkpoints": checkpoints.get(cb.id, [])}
                         for cb, title, cover, pages, names in books]}
     sharing = list(db.scalars(select(ClubMember.user_id).where(ClubMember.club_id == club_id, ClubMember.share_progress.is_(True))))
-    target = _club_next_checkpoint(checkpoints.get(current[0].id, []), _now().date()) if current and me.role in MODS else None
+    target = _club_next_checkpoint(checkpoints.get(current[0].id, []), _now().date()) if current else None
     big = current is not None and len(sharing) > DENSITY_FROM
-    found = _sharing_attempts(db, sharing, current[0].book_id) if current and sharing and (big or target is not None) else {}
+    found = _sharing_attempts(db, sharing, current[0].book_id) if current and sharing and (big or (target is not None and me.role in MODS)) else {}
     if big:
-        result["progress_summary"] = _progress_summary(found, sharing, current[1])
+        result["progress_summary"] = _progress_summary(found, sharing, current[1], target)
     if me.role in MODS:
         result["pulse"] = _pulse(count, result["next_meeting"], current, sharing, found, target)
     now = _now()
@@ -345,8 +353,9 @@ def _sharing_attempts(db: Session, sharing: list, book_id: int) -> dict:
     return found
 
 
-def _progress_summary(found: dict, sharing: list, page_count: int | None) -> dict:
-    """How far along the members who share are, as counts in 48 equal bins (finished is the last): for clubs too big to draw one dot each."""
+def _progress_summary(found: dict, sharing: list, page_count: int | None, target: dict | None = None) -> dict:
+    """How far along the members who share are, as counts in 48 equal bins (finished is the last): for clubs too big to draw one dot each.
+    `past_target` is how many of them are at or past the club's current target (None when there is no target)."""
     bins = [0] * DENSITY_BINS
     for user_id in sharing:
         best = _best_progress(found.get(user_id, []))
@@ -359,7 +368,8 @@ def _progress_summary(found: dict, sharing: list, page_count: int | None) -> dic
         else:
             continue
         bins[min(DENSITY_BINS - 1, int(max(0.0, min(1.0, fraction)) * DENSITY_BINS))] += 1
-    return {"sharing": len(sharing), "bins": bins}
+    past = None if target is None else sum(reached(_best_progress(found.get(u, [])), target["unit"], target["value"], page_count) for u in sharing)
+    return {"sharing": len(sharing), "bins": bins, "past_target": past}
 
 
 def _pulse(count: int, meeting: dict | None, current, sharing: list, found: dict, target: dict | None) -> dict:

@@ -352,3 +352,81 @@ def test_a_member_who_left_has_a_null_role_and_a_locked_stub_has_none(book):
     book.db.execute(text("UPDATE club_posts SET anchor_unit = 'pages', anchor_value = 200 WHERE id = :i"), {"i": gone})
     book.db.commit()
     assert "role" not in item(book, book.m1, book.cb, gone)["author"]                   # a locked stub shows only a name
+
+
+# --- 5. detail extras (T85): past_target and the viewer's own progress -----------------------------------------------------------
+
+def story_of(w):
+    return w.db.get(w.models.Book, w.db.get(w.models.ClubBook, w.cb).book_id)
+
+
+def detail(w, who):
+    w.as_(who)
+    return w.client.get(f"/clubs/{w.cid}").json()
+
+
+def test_past_target_counts_sharing_members_at_or_past_the_target_for_everyone(book):
+    people = crowd(book, 13)
+    story = story_of(book)
+    assert plan(book, book.owner, None, [cp(100)]).status_code == 200
+    book.read(people[0], story, pages=99)                                               # one short of it
+    book.read(people[1], story, pages=100)                                              # at it
+    book.read(people[2], story, pages=250)                                              # past it
+    book.read(people[3], story, state="finished")                                       # finished is past it
+    book.read(book.m1, story, pages=200)                                                # past it, but never opted in
+    assert detail(book, book.m2)["progress_summary"]["past_target"] == 3                # 100, 250 and finished
+    assert detail(book, book.owner)["progress_summary"]["past_target"] == 3
+
+
+def test_past_target_is_null_without_a_target_and_absent_without_a_summary(book):
+    people = crowd(book, 13)
+    book.read(people[0], story_of(book), pages=250)
+    assert detail(book, book.m2)["progress_summary"]["past_target"] is None             # no checkpoint, so no target
+    assert plan(book, book.owner, None, [cp(100)]).status_code == 200
+    assert detail(book, book.m2)["progress_summary"]["past_target"] == 1
+
+
+def test_past_target_is_not_in_a_small_clubs_detail(book):
+    assert plan(book, book.owner, None, [cp(100)]).status_code == 200
+    assert "progress_summary" not in detail(book, book.m1)
+
+
+def test_my_progress_matches_the_members_list_entry_for_the_viewer(book):
+    story = story_of(book)
+    book.read(book.m1, story, pages=120)
+    for who in (book.m1, book.m2):
+        body = detail(book, who)                                                        # (as_ is set by detail)
+        mine = next(m for m in book.client.get(f"/clubs/{book.cid}/members").json()["items"] if m["me"])
+        listed = mine["progress"]
+        if listed is None:
+            assert body["me"]["progress"] is None
+        else:
+            assert {k: body["me"]["progress"][k] for k in ("state", "unit", "value")} == listed and "total" in body["me"]["progress"]
+    mine = detail(book, book.m1)["me"]["progress"]
+    assert (mine["value"], mine["unit"], mine["total"]) == (120, "pages", 300)
+
+
+def test_my_progress_is_there_even_when_i_do_not_share_and_null_without_a_reading(book):
+    book.read(book.m1, story_of(book), pages=40)
+    assert detail(book, book.m1)["me"]["share_progress"] is False and detail(book, book.m1)["me"]["progress"]["value"] == 40
+    assert detail(book, book.m2)["me"]["progress"] is None
+
+
+def test_my_progress_is_null_with_no_current_book(team):
+    assert detail(team, team.m1)["me"]["progress"] is None
+
+
+def test_the_extras_add_no_statement(book, app_modules):
+    people = crowd(book, 13)
+    story = story_of(book)
+    assert plan(book, book.owner, None, [cp(100)]).status_code == 200
+    book.read(people[0], story, pages=120)
+    book.read(book.m1, story, pages=10)
+    counting(book, app_modules, book.m1, f"/clubs/{book.cid}")
+    with_extras, response = counting(book, app_modules, book.m1, f"/clubs/{book.cid}")
+    assert response.json()["me"]["progress"]["value"] == 10 and response.json()["progress_summary"]["past_target"] == 1
+    # the same club with no target and nobody reading costs the same number of statements: the extras reuse what detail already loads
+    assert plan(book, book.owner, None, []).status_code == 200
+    counting(book, app_modules, book.m1, f"/clubs/{book.cid}")
+    without, _ = counting(book, app_modules, book.m1, f"/clubs/{book.cid}")
+    assert with_extras <= without
