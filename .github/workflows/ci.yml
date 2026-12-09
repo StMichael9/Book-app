@@ -67,11 +67,16 @@ jobs:
           done <<< "$files"
           both "$backend" "$frontend" "PR into v3: backend=$backend, frontend=$frontend."
 
+  # Two shards, each with its own throwaway Postgres; tests/conftest.py picks each shard's half by a stable hash of the test id.
   backend:
     needs: changes
     if: needs.changes.outputs.backend == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     services:
       postgres:
         image: postgres:16
@@ -121,10 +126,11 @@ jobs:
           python -m alembic upgrade head
       # Wall-clock performance tests (@pytest.mark.perf) and the wall-clock bound inside the 2,000-entry library tests are skipped on
       # shared runners (too noisy); the statement-count assertions still run. The laptop runs everything.
-      - name: Backend tests
+      - name: Backend tests (shard ${{ matrix.shard }}/2)
         run: python -m pytest -q -m "not perf"
         env:
           BOOKVANE_SKIP_WALL_CLOCK: "yes"
+          BACKEND_SHARD: ${{ matrix.shard }}/2
 
   frontend-lint:
     needs: changes
