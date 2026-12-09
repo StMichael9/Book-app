@@ -62,7 +62,8 @@
 .bv-root .bvb-edge { position: relative; }
 .bv-root .bvb-edge > i { position: absolute; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--bv-ink) 45%, transparent); }
 .bv-root .bvb-edge > em { position: absolute; top: 0; bottom: 0; width: var(--bv-space-1); margin-inline-start: calc(var(--bv-space-1) / -2); background: var(--bv-rust); }
-.bv-root .bvb-rank { position: absolute; top: var(--bv-space-1); left: var(--bv-space-1); min-width: var(--bv-space-6); height: var(--bv-space-6); padding: 0 var(--bv-space-1); display: grid; place-items: center; border-radius: var(--bv-r-pill); background: var(--bv-ink); color: var(--bv-paper); font: 600 var(--bv-fs-helper)/1 var(--bv-body); }
+.bv-root .bvb-card-titlerow { display: flex; align-items: baseline; gap: var(--bv-space-2); min-width: 0; }
+.bv-root .bvb-rank { flex: none; min-width: var(--bv-space-6); height: var(--bv-space-6); padding: 0 var(--bv-space-1); display: inline-grid; place-items: center; border-radius: var(--bv-r-pill); background: var(--bv-ink); color: var(--bv-paper); font: 600 var(--bv-fs-helper)/1 var(--bv-body); }
 .bv-root .bvb-edge > span { display: block; height: 100%; background: repeating-linear-gradient(to right, var(--bv-green) 0 var(--bvb-hair), color-mix(in oklab, var(--bv-green) 70%, var(--bv-paper)) var(--bvb-hair) var(--bvb-pitch)); transition: width var(--bv-dur-move) var(--bv-ease); }
 .bv-root .bvb-card--wide .bvb-card-meta { font-variant-numeric: tabular-nums; }
 
@@ -78,6 +79,7 @@
 .bv-root .bvb-row-text { flex: 1; min-width: 0; display: grid; }
 .bv-root .bvb-row-title { font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bv-root .bvb-row-detail { font-size: var(--bv-fs-helper); line-height: 1.45; color: var(--bv-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bv-root .bvb-row-title.is-wrap { white-space: normal; overflow: visible; }
 .bv-root .bvb-row-detail--full { display: block; -webkit-line-clamp: unset; overflow: visible; }
 .bv-root .bvb-row-trail { flex: none; color: var(--bv-muted); display: inline-flex; align-items: center; }
 .bv-root .bvb-row-value { font-size: var(--bv-fs-body); }

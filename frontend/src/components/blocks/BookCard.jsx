@@ -15,8 +15,10 @@ export function BookEdge({ value, label, ticks = [], readTo }) {
 export function BookCard({ book, kind = "tile", compact = false, to, action, meta, progress, mark, rank, priority = false }) {
   const wide = kind === "wide", size = wide || compact ? "s" : "m";
   const coverLinks = to && !action;
-  const cover = <Cover book={book} size={size} priority={priority} mark={mark} rank={rank} />;
-  const title = <h3 className="bvb-card-title">{to ? <Link to={to}>{book.title}</Link> : book.title}</h3>;
+  const cover = <Cover book={book} size={size} priority={priority} mark={mark} />;
+  const heading = <h3 className="bvb-card-title">{rank != null && <span className="bv-sr-only">{rank}. </span>}{to ? <Link to={to}>{book.title}</Link> : book.title}</h3>;
+  // A rank (Up next) sits beside the title, never over the cover, so it cannot cover the jacket's text.
+  const title = rank != null ? <div className="bvb-card-titlerow"><span className="bvb-rank" aria-hidden="true">{rank}</span>{heading}</div> : heading;
   const author = <p className="bvb-card-author">{authorLabel(book)}</p>;
   const lines = <>{meta && <p className="bvb-card-meta">{meta}</p>}{action && <div className="bvb-card-action">{action}</div>}</>;
   const coverNode = coverLinks ? <Link className="bvb-card-cover" to={to} tabIndex={-1} aria-label={`Open ${book.title}`}>{cover}</Link> : cover;
