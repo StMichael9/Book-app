@@ -72,7 +72,7 @@ test("the Get a copy row is hidden without an affiliate ID", async ({ page }) =>
 test("My Books cards carry no Bookshop link on any shelf, and neither does Discover", async ({ page }) => {
   await mock(page, { signedIn: true });
   await page.goto(`${WITH_ID}/my-books?status=want`);
-  await expect(page.getByText(/Copy fixture d/).first()).toBeVisible();
+  await expect(page.getByText(/Copy fixture \d/).filter({ visible: true }).first()).toBeVisible();
   await expect(page.getByRole("link", { name: /Find on Bookshop/ })).toHaveCount(0);
   for (const facet of ["want", "owned", "reading", "finished"]) {
     await page.goto(`${WITH_ID}/my-books?status=${facet}`);

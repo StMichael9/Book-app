@@ -720,7 +720,8 @@ for (const theme of ["light", "dark"]) for (const width of [320, 390, 768, 1440]
       const tops = await controls.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top));
       expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(2);
       const firstTop = await page.locator(".bvb-card--tile").first().evaluate(el => el.getBoundingClientRect().top + scrollY);
-      expect(firstTop).toBeLessThan(420);
+      // The search field sits a space below the band (the approved mock), so the first cover starts a little lower.
+      expect(firstTop).toBeLessThan(440);
       await testInfo.attach("geometry", { body: JSON.stringify({ theme, width, firstTop }), contentType: "application/json" });
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
