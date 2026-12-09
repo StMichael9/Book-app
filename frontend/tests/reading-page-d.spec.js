@@ -57,14 +57,14 @@ const test = base.extend({
   },
 });
 
-const home = page => page.getByRole("textbox", { name: "Page or % for Piranesi" });
+const home = page => page.getByRole("dialog", { name: "Piranesi" }).getByRole("textbox", { name: "Page or %" });
 // On Home the progress box is in a sheet that "Update progress" opens.
 const openHome = page => page.getByRole("button", { name: "Update progress for Piranesi" }).click();
 const onPage = page => page.getByRole("textbox", { name: /^Page or %/ });
 const lastPatch = app => app.patches.at(-1);
 
 for (const where of ["Home"]) {
-  const saveName = where === "Home" ? "Save" : "Save page";
+  const saveName = "Save page";
   test(`the box saves a page from ${where}`, async ({ page, app }) => {
     await page.goto("/home");
     const box = where === "Home" ? home(page) : onPage(page);
@@ -72,7 +72,7 @@ for (const where of ["Home"]) {
     await box.fill("52");
     await page.getByRole("button", { name: saveName, exact: true }).click();
     await expect.poll(() => lastPatch(app)).toEqual({ expected_version: 1, progress_unit: "pages", progress_value: 52, on: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) });
-    if (where === "Home") await expect(page.locator(".bv-now-card").first()).toContainText("Page 52 of 360");
+    if (where === "Home") await expect(page.locator(".bvb-card--wide").first()).toContainText("p. 52 of 360");
     else await expect(page.getByRole("status").filter({ hasText: "Saved page 52" })).toHaveText("✓ Saved page 52");
     if (where !== "Home") await expect(box).toHaveValue("");
     await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -86,7 +86,7 @@ for (const where of ["Home"]) {
     await expect(page.getByText("about page 126")).toBeVisible();
     await page.getByRole("button", { name: saveName, exact: true }).click();
     await expect.poll(() => lastPatch(app)).toEqual({ expected_version: 1, progress_unit: "percent", progress_value: 35, on: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) });
-    if (where === "Home") await expect(page.locator(".bv-now-card").first()).toContainText("35%");
+    if (where === "Home") await expect(page.locator(".bvb-card--wide").first()).toContainText("35%");
     else await expect(page.getByRole("status").filter({ hasText: "Saved 35%" })).toHaveText("✓ Saved 35%");
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
@@ -112,7 +112,7 @@ for (const where of ["Home"]) {
 test("on Home the finished prompt finishes the reading too", async ({ page, app }) => {
   await page.goto("/home");
   await openHome(page); await home(page).fill("360");
-  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.getByRole("button", { name: "Save page", exact: true }).click();
   await page.getByRole("button", { name: "Yes, finished" }).click();
   await expect.poll(() => lastPatch(app)).toMatchObject({ state: "finished" });
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -126,9 +126,9 @@ test("on Home the finished prompt finishes the reading too", async ({ page, app 
 test("on Home, finishing from the box asks How was it? in the same place; a pick saves, Skip removes the card", async ({ page, app }) => {
   await page.goto("/home");
   await openHome(page); await home(page).fill("100%");
-  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.getByRole("button", { name: "Save page", exact: true }).click();
   await page.getByRole("button", { name: "Yes, finished", exact: true }).click();
-  const card = page.locator(".bv-now-card.is-finished");
+  const card = page.locator(".bv-home-finished");
   await expect(card.getByRole("group", { name: "How was it?" })).toBeVisible();
   await expect(card).toContainText("Piranesi");
   await card.getByRole("button", { name: "Not for me", exact: true }).click();
@@ -141,9 +141,9 @@ test("on Home, finishing from the box asks How was it? in the same place; a pick
 test("on Home, Skip removes the finished card", async ({ page, app }) => {
   await page.goto("/home");
   await openHome(page); await home(page).fill("100%");
-  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.getByRole("button", { name: "Save page", exact: true }).click();
   await page.getByRole("button", { name: "Yes, finished", exact: true }).click();
-  const card = page.locator(".bv-now-card.is-finished");
+  const card = page.locator(".bv-home-finished");
   await card.getByRole("button", { name: "Skip", exact: true }).click();
   await expect(card).toHaveCount(0);
   expect(app.patches.filter(patch => "reaction" in patch)).toHaveLength(0);
@@ -159,16 +159,14 @@ for (const theme of ["light", "dark"]) test(`on Home at 390 and 320 the finished
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/home");
     await openHome(page); await home(page).fill("100%");
-    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await page.getByRole("button", { name: "Save page", exact: true }).click();
     await page.getByRole("button", { name: "Yes, finished", exact: true }).click();
     if (zoom) await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
-    const card = page.locator(".bv-now-card.is-finished");
+    const card = page.locator(".bv-home-finished");
     await expect(card.getByRole("group", { name: "How was it?" })).toBeVisible();
-    const box = async selector => card.locator(selector).first().boundingBox();
-    const [cardBox, cover, body, progress] = [await card.boundingBox(), await box(".bv-cover"), await box(".bv-now-body"), await box(".bv-now-progress")];
-    expect(progress.y).toBeGreaterThanOrEqual(Math.max(cover.y + cover.height, body.y + body.height) - 1);   // below the cover and title row
-    expect(Math.abs(progress.x - (cardBox.x + 16))).toBeLessThanOrEqual(1);   // inside the card's 16px padding
-    expect(Math.abs(progress.width - (cardBox.width - 32))).toBeLessThanOrEqual(2);                                  // the card's full width
+    const [cardBox, group] = [await card.boundingBox(), await card.getByRole("group", { name: "How was it?" }).boundingBox()];
+    expect(group.x).toBeGreaterThanOrEqual(cardBox.x - 1);                                                                     // inside the card
+    expect(group.x + group.width).toBeLessThanOrEqual(cardBox.x + cardBox.width + 1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const before = (await card.boundingBox()).height;
     await card.getByRole("button", { name: "Liked it", exact: true }).click();
@@ -184,9 +182,9 @@ for (const theme of ["light", "dark"]) for (const where of ["home"]) test(`after
   if (where === "home") {
     await page.goto("/home");
     await openHome(page); await home(page).fill("100%");
-    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await page.getByRole("button", { name: "Save page", exact: true }).click();
     await page.getByRole("button", { name: "Yes, finished", exact: true }).click();
-    scope = page.locator(".bv-now-card.is-finished");
+    scope = page.locator(".bv-home-finished");
   }
   await scope.getByRole("button", { name: "Loved it", exact: true }).click();
   const loved = scope.getByRole("button", { name: "Loved it", exact: true });

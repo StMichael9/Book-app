@@ -81,7 +81,7 @@ test("a dead loan link explains itself", async ({ page, app }) => {
 test("Home shows With {club} only on the card whose book is the club's current book, and asks for the clubs once", async ({ page, app }) => {
   app.currentReads = [reading(50, 1, "Middlemarch"), reading(51, 2, "Circe")];
   await page.goto("/home");
-  const cards = page.locator(".bv-now-card");
+  const cards = page.locator(".bvb-card--wide");
   await expect(cards).toHaveCount(2);
   const line = cards.first().getByRole("link", { name: "With Tuesday Readers" });
   await expect(line).toHaveAttribute("href", "/clubs/5");

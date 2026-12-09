@@ -164,7 +164,7 @@ function Header() {
     return () => { active = false; observer.disconnect(); root.style.removeProperty("--bv-mobile-nav-clearance"); };
   }, [publicLanding]);
   if (loanLink) return <header className="bv-header"><div className="bv-container bv-header-inner"><Brand /></div></header>;
-  return <><header className={`bv-header${collapsed ? " is-collapsed" : ""}${signedIn ? "" : " bv-header--guest"}`}><div className="bv-container bv-header-inner"><Brand />
+  return <><header className={`bv-header${collapsed ? " is-collapsed" : ""}${signedIn ? "" : " bv-header--guest"}${home && signedIn ? " bv-header--band" : ""}`}><div className="bv-container bv-header-inner"><Brand />
     <span className="bv-header-title" aria-hidden="true">{collapsed}</span>
     <nav className="bv-desktop-nav" aria-label="Main navigation">{signedIn && <Link className={home ? "bv-active" : ""} aria-current={home ? "page" : undefined} to="/home" {...warmProps("/home")}>Home</Link>}<Link className={discover && !publicLanding ? "bv-active" : ""} aria-current={discover && !publicLanding ? "page" : undefined} to="/browse" {...warmProps("/browse")}>Discover</Link>{!publicLanding && <Link className={library ? "bv-active" : ""} aria-current={library ? "page" : undefined} to="/my-books" {...warmProps("/my-books")}>My Books</Link>}{signedIn && <Link className={clubs ? "bv-active" : ""} aria-current={clubs ? "page" : undefined} to="/clubs" {...warmProps("/clubs")}>{NAV_CLUBS}{newMark}</Link>}</nav>
     <div className={`bv-header-actions${signedIn ? "" : " bv-header-actions--guest"}`}>{/* Discover has its own search box, so the header leaves it out there. */}{!authScreen && !["/", "/browse"].includes(location.pathname) && <HeaderSearch />}{signedIn && !authScreen && <ScanButton />}

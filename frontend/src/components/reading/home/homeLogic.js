@@ -3,11 +3,9 @@ import { createReadingAttempt, getReadingWorkspace } from "../../../api/reading.
 import { localToday } from "../localToday.js";
 
 export const MAX_PINS = 5;
-// Up next and Can't decide? fill a 5-column row on a desktop; from tablet width down they sit in a 2-column grid, so four (two rows of two).
-export const UP_NEXT_SHOWN = 5;
-export const UP_NEXT_SHOWN_COMPACT = 4;
-export const PICKS_PER_TRY = 5;
-export const PICKS_PER_TRY_PHONE = 4;
+// The Up next shelf is a sideways scroller (six tiles in view on a desktop). The list chip suggests six books; the other chips show their whole result, up to twenty.
+export const SHELF_SHOWN = 6;
+export const CHIP_SHOWN = 20;
 
 export function greetingFor(name, now = new Date()) {
   const first = String(name || "").trim().split(/\s+/)[0];
@@ -21,8 +19,6 @@ const mediaHook = text => {
   return () => useSyncExternalStore(subscribe, () => window.matchMedia(text).matches, () => false);
 };
 export const useNarrow = mediaHook("(max-width: 700px)");
-// At 900px and under Home's book grids drop to two columns.
-export const useCompact = mediaHook("(max-width: 900px)");
 
 export const shortDate = iso => {
   const date = iso ? new Date(`${iso}T00:00:00`) : null;
@@ -52,7 +48,7 @@ export const coverBook = card => ({ title: card.title, cover_image_url: card.cov
 
 // "Suggested from your shelf": books you own and haven't started first, then Want to read, oldest saved first within each.
 // A book that is lent out right now (`lent`: its entry ids) isn't offered.
-export function suggestions(items, count = UP_NEXT_SHOWN, lent = null) {
+export function suggestions(items, count = SHELF_SHOWN, lent = null) {
   const open = items.filter(entry => startable(entry) && (entry.is_owned || entry.is_wanted) && !lent?.has(entry.id)).reverse();
   return [...open.filter(entry => entry.is_owned), ...open.filter(entry => !entry.is_owned)].slice(0, count).map(cardFromEntry);
 }
@@ -62,4 +58,12 @@ export async function startReading(entryId) {
   const workspace = await getReadingWorkspace(entryId);
   if (["reading", "paused"].includes(workspace.current_attempt?.state)) return { entry: workspace.entry };
   return createReadingAttempt(crypto.randomUUID(), { entry_id: entryId, expected_version: workspace.entry.version, started_via: "next_read", started_on: localToday() });
+}
+
+// Where the club reads to, as a percent of the book, for a book that is also a club's current book: the club's next checkpoint (from the
+// clubs list the page already asked for) against the page total. Null when there is no club, no checkpoint or no page total.
+export function clubReadTo(club, total) {
+  const point = club?.next_checkpoint, pages = total || club?.current_book?.page_count;
+  const page = !point ? null : point.unit === "pages" ? point.value : pages ? Math.round(point.value * pages / 100) : null;
+  return page && pages ? Math.min(100, Math.max(0, 100 * page / pages)) : null;
 }

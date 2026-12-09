@@ -60,12 +60,15 @@ test("an account with no books gets a first-run Home with a few books to pick, i
   await expect(page.getByRole("heading", { name: "Welcome. Let’s fill your first shelf.", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: /^(Home|Good (morning|afternoon|evening), .+)$/ })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Pick a few books", exact: true })).toBeVisible();
-  const cards = page.locator(".bv-first-run .bv-book-card");
-  await expect(cards).toHaveCount(10);
+  const cards = page.locator(".bv-first-run .bvb-card--tile");
+  await expect(cards).toHaveCount(12);
   await expect(cards.first().getByRole("heading")).not.toHaveText("Ὀδύσσεια");
-  await expect(page.getByRole("region", { name: "Tell us what you like" }).getByRole("link", { name: "Start" })).toHaveAttribute("href", "/welcome");
+  // No banner and no For you row: "Tell us what you like" is a row in Start your shelf, above the picks.
+  const tell = page.getByRole("region", { name: "Start your shelf" }).getByRole("link", { name: /^Tell us what you like/ });
+  await expect(tell).toHaveAttribute("href", "/welcome");
+  await expect(page.getByRole("heading", { name: "For you" })).toHaveCount(0);
   const pickTop = (await page.getByRole("heading", { name: "Pick a few books", exact: true }).boundingBox()).y;
-  expect((await page.getByRole("region", { name: "Tell us what you like" }).boundingBox()).y).toBeLessThan(pickTop);
+  expect((await tell.boundingBox()).y).toBeLessThan(pickTop);
   await expect(page.getByRole("main").getByRole("link", { name: /Import from Goodreads or StoryGraph/ })).toHaveCount(0);
   expect(app.requests.some(request => request.path.startsWith("/me/library/books/"))).toBe(false);
   // The picks ask for the 3-recent-to-1-older mix.
@@ -83,14 +86,15 @@ test("after three saves the page says the shelf is started and offers My Books",
   await page.goto("/home");
   const started = page.getByText("Your shelf is started.", { exact: true });
   for (const id of [2, 3]) {
-    await page.getByRole("button", { name: `Add Home fixture ${String(id).padStart(2, "0")} to Want to read` }).click();
-    await expect(page.getByRole("button", { name: `Remove Home fixture ${String(id).padStart(2, "0")} from Want to read` })).toBeVisible();
+    const mark = page.getByRole("button", { name: `Want to read: Home fixture ${String(id).padStart(2, "0")}` });
+    await mark.click();
+    await expect(mark).toHaveAttribute("aria-pressed", "true");
   }
   await expect(started).toHaveCount(0);
-  await page.getByRole("button", { name: "Add Home fixture 04 to Owned" }).click();
+  await page.getByRole("button", { name: "Want to read: Home fixture 04" }).click();
   await expect(started).toBeVisible();
-  expect((await started.boundingBox()).y).toBeGreaterThan((await page.locator(".bv-first-run .bv-book-card").last().boundingBox()).y);
-  await expect(page.locator(".bv-first-run-done")).toHaveAttribute("role", "status");
+  expect((await started.boundingBox()).y).toBeGreaterThan((await page.locator(".bv-first-run .bvb-card--tile").last().boundingBox()).y);
+  await expect(page.locator(".bv-home-done")).toHaveAttribute("role", "status");
   await expect(page.getByRole("heading", { name: "Welcome. Let’s fill your first shelf.", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Open My Books", exact: true })).toHaveAttribute("href", "/my-books");
   expect(app.entries.size).toBe(3);

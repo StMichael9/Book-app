@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Heart, ThumbsDown, ThumbsUp } from "lucide-react";
 import { updateReadingAttempt } from "../../api/reading.js";
 import { useReadingCommand } from "../../hooks/useReadingCommand.js";
-import { Button } from "../ui-v2/primitives.jsx";
+import { Button, Chip } from "../blocks/index.js";
 import "../../styles/ui-v2/thumbs.css";
 
 // The three private reactions a reader can give a reading. Nobody else ever sees them.
@@ -14,13 +14,13 @@ function ReactionIcon({ value }) {
 }
 
 function Pill({ value, label, pressed, disabled, onPick }) {
-  return <button type="button" className="bv-thumbs-pill" aria-pressed={pressed} disabled={disabled} onClick={() => onPick(value)}><ReactionIcon value={value} />{label}</button>;
+  return <Chip selected={pressed} disabled={disabled} onClick={() => onPick(value)}><ReactionIcon value={value} />{label}</Chip>;
 }
 
 const save = (attempt, version, reaction) => updateReadingAttempt(attempt.id, { expected_version: version, reaction });
 
-// "How was it?" where the finish was: three pills and Skip. One tap saves and keeps the title and all three pills, the chosen one
-// pressed (another pill changes it, the pressed one clears it); only Skip goes. Skip removes the whole prompt.
+// "How was it?" where the finish was: three chips and Skip. One tap saves and keeps the title and all three chips, the chosen one
+// pressed (another chip changes it, the pressed one clears it); only Skip goes. Skip removes the whole prompt.
 export default function ThumbsPrompt({ entry, attempt, minVersion = 0, onSaved, onSkipped }) {
   const command = useReadingCommand();
   const [chosen, setChosen] = useState(null), [picked, setPicked] = useState(false), [skipped, setSkipped] = useState(false), [savedVersion, setSavedVersion] = useState(0);
@@ -34,7 +34,7 @@ export default function ThumbsPrompt({ entry, attempt, minVersion = 0, onSaved, 
     <p className="bv-thumbs-title" id={`bv-thumbs-${attempt.id}`}>How was it?</p>
     <div className="bv-thumbs-row" role="group" aria-labelledby={`bv-thumbs-${attempt.id}`}>
       {REACTIONS.map(([value, label]) => <Pill key={value} value={value} label={label} pressed={chosen === value} disabled={command.pending} onPick={pick} />)}
-      {!picked && <Button variant="quiet" className="bv-thumbs-skip" disabled={command.pending} onClick={() => { setSkipped(true); onSkipped?.(); }}>Skip</Button>}
+      {!picked && <Button kind="text" size="compact" disabled={command.pending} onClick={() => { setSkipped(true); onSkipped?.(); }}>Skip</Button>}
     </div>
     {command.error && <p role="alert" className="bv-field-error">{command.error}</p>}
   </div>;
