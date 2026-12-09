@@ -22,7 +22,7 @@ const loan = { id: 901, direction: "lent", entry_id: 103, book_id: 3, title: "Ki
 
 const test = base.extend({
   app: [async ({ page, baseURL }, provide) => {
-    const state = { errors: [], reads: [reading(1, "Piranesi", "Susanna Clarke", 92, 224), reading(2, "Hellbent", "Gregg Hurwitz", 350, 406)], entries: TITLES.map((_, index) => entry(index + 1)), pins: [pin(1), pin(2), pin(3), pin(4)], loans: [loan], clubs: [club], forYou, empty: false };
+    const state = { errors: [], reads: [reading(1, "Piranesi", "Susanna Clarke", 92, 224), reading(2, "Hellbent", "Gregg Hurwitz", 350, 406)], entries: Array.from({ length: 14 }, (_, index) => entry(index + 1, { book: book(index + 1, TITLES[index] || `Another book ${index + 1}`, index + 1 >= 10 || index + 1 <= 3 ? 200 : 400) })), pins: [pin(1), pin(2), pin(3), pin(4)], loans: [loan], clubs: [club], forYou, empty: false };
     page.on("pageerror", error => state.errors.push(error.message));
     await page.clock.setFixedTime(new Date("2026-12-08T19:30:00"));
     await page.route("**/*", async route => {
@@ -48,6 +48,9 @@ const test = base.extend({
         return reply(200, { items: list, counts: { all: items.length, owned: items.filter(item => item.is_owned).length, want: items.filter(item => item.is_wanted).length, reading: 2, paused: 0, finished: 0, dnf: 0 }, total: list.length, next_cursor: null,
           facets: { length: [{ value: "short", label: "Short", count: 3 }], subject: [{ value: 7, label: "Fantasy", count: 4 }] }, index: null });
       }
+      if (/^\/me\/library\/\d+\/reading$/.test(path)) return reply(200, { entry: entry(Number(path.split("/")[3]) - 100), current_attempt: null, editions: [] });
+      if (/^\/me\/library\/\d+\/reading$/.test(path)) return reply(200, { entry: entry(Number(path.split("/")[3]) - 100), current_attempt: null, editions: [] });
+      if (path === "/me/preferences") return reply(200, []);
       if (path === "/books") return reply(200, { items: Array.from({ length: 12 }, (_, index) => book(61 + index, ["The Night Circus", "Circe", "Klara and the Sun", "Normal People", "The Bee Sting", "Middlemarch", "Piranesi", "Hamnet", "Beloved", "Kindred", "Gilead", "Orlando"][index])), total: 12, page: 1, size: 20 });
       state.errors.push(`Unhandled request ${path}`); return reply(404, { detail: "Not found" });
     });
