@@ -2,17 +2,22 @@
    shelf with chips. The new-reader Home uses the same band and sections. Everything is built from the blocks; this file is only the page's own layout.
    Tokens only (lint:design). */
 
+/* Home's own page padding is the token (20 phone, 40 desktop), so the scrollers can bleed to the screen edge by exactly that much, even at 320. */
+.bv-root .bv-home .bv-container { padding-inline: var(--bv-page-x); }
+
 /* The band: the greeting and one muted line. The cards rest on its lower edge (`has-cards` leaves room for them). */
-.bv-root .bv-home-band { background: var(--bv-band); color: var(--bv-on-band); padding-block: var(--bv-space-8) var(--bv-space-10); }
+.bv-root .bv-home-band { background: var(--bv-band); color: var(--bv-on-band); padding-block: var(--bv-space-2) var(--bv-space-10); }
 .bv-root .bv-home-band.has-cards { padding-bottom: calc(var(--bv-space-16) + var(--bv-space-8)); }
-.bv-root .bv-home-band h1 { margin: 0; font-size: var(--bv-fs-page); line-height: 1.08; color: inherit; }
+.bv-root .bv-home-band h1 { margin: var(--bv-space-4) 0 0; font-size: var(--bv-fs-page); line-height: 1.08; color: inherit; }
 .bv-root .bv-home-sub { margin: var(--bv-space-2) 0 0; color: var(--bv-band-muted); }
 .bv-root .bv-home-band .bvb-btn--text { margin-inline-start: calc(var(--bv-space-2) * -1); }
 
 /* Reading now: wide cards on the band's lower edge. A phone swipes (snap, padding, dots); a desktop is two across and wraps. */
-.bv-root .bv-home-lift { position: relative; margin-top: calc((var(--bv-space-16) + var(--bv-space-3)) * -1); }
+.bv-root .bv-home .bv-home-lift { position: relative; margin-top: calc((var(--bv-space-16) + var(--bv-space-3)) * -1); }
 .bv-root .bv-home-now { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bv-space-5); }
 .bv-root .bv-home-now > li { min-width: 0; }
+/* A scroller is positioned so the visually hidden text inside its cards (rank, headings) stays inside it and never widens the page. */
+.bv-root :is(.bv-home-now, .bv-home-shelf) { position: relative; }
 .bv-root .bv-home-dots { display: flex; justify-content: center; gap: var(--bv-space-2); margin-top: var(--bv-space-3); }
 .bv-root .bv-home-dots i { width: var(--bv-space-2); height: var(--bv-space-2); border-radius: 50%; background: var(--bv-line); }
 .bv-root .bv-home-dots i.on { background: var(--bv-green); }
@@ -35,20 +40,24 @@
 .bv-root .bv-home-late { color: var(--bv-rust); font-weight: 700; }
 .bv-root .bv-home-done { margin: var(--bv-gap-section) 0 0; }
 
-/* The shelf: one tile everywhere. A sideways scroller on a phone, three across on a tablet and six across on a desktop. */
+/* The shelf: one tile everywhere, in a sideways scroller. */
 .bv-root .bv-home-shelf { list-style: none; margin: 0; padding: 0 var(--bv-page-x) var(--bv-space-1); margin-inline: calc(var(--bv-page-x) * -1); display: flex; gap: var(--bv-gap-item); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; align-items: flex-start; }
 .bv-root .bv-home-shelf::-webkit-scrollbar { display: none; }
 .bv-root .bv-home-shelf > li { flex: none; }
 .bv-root .bv-home-shelf.is-busy { opacity: .5; transition: opacity var(--bv-dur-quick) var(--bv-ease); pointer-events: none; }
 .bv-root .bv-home-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--bv-gap-item) var(--bv-space-3); }
+/* From a tablet up the shelf still scrolls sideways, three tiles in view (six on a desktop), so a chip can show its whole result. */
 @media (min-width: 701px) {
-  .bv-root .bv-home-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding: 0; gap: var(--bv-gap-item); }
+  .bv-root .bv-home-shelf { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--bv-gap-item)) / 3); margin-inline: 0; padding: 0 0 var(--bv-space-3); scrollbar-width: thin; }
+  .bv-root .bv-home-shelf::-webkit-scrollbar { display: initial; }
+  .bv-root .bv-home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bv-root :is(.bv-home-shelf, .bv-home-grid) .bvb-card--tile, .bv-root :is(.bv-home-shelf, .bv-home-grid) .bvb-card--tile .bvb-cover { --bvb-cover-w: 100%; }
 }
 @media (min-width: 900px) {
-  .bv-root .bv-home-shelf, .bv-root .bv-home-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .bv-root .bv-home-shelf { grid-auto-columns: calc((100% - 5 * var(--bv-gap-item)) / 6); }
+  .bv-root .bv-home-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
-@media (min-width: 701px) { .bv-root :is(.bv-home-shelf, .bv-home-grid) .bvb-card--tile { --bvb-cover-w: 100%; } }
-.bv-root .bv-home-grid .bvb-card--tile { --bvb-cover-w: 100%; }
+.bv-root .bv-home-grid .bvb-card--tile, .bv-root .bv-home-grid .bvb-card--tile .bvb-cover { --bvb-cover-w: 100%; }
 
 /* Start your shelf: one sheet-surface card of rows. */
 .bv-root .bv-home-card { background: var(--bv-sheet); border-radius: var(--bv-r-surface); box-shadow: var(--bv-shadow-sheet); padding: var(--bv-space-1) var(--bv-space-4); }

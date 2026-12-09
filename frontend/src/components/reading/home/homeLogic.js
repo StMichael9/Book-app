@@ -3,8 +3,9 @@ import { createReadingAttempt, getReadingWorkspace } from "../../../api/reading.
 import { localToday } from "../localToday.js";
 
 export const MAX_PINS = 5;
-// The Up next shelf is six across on a desktop and a sideways scroller on a phone, so every chip shows up to six books.
+// The Up next shelf is a sideways scroller (six tiles in view on a desktop). The list chip suggests six books; the other chips show their whole result, up to twenty.
 export const SHELF_SHOWN = 6;
+export const CHIP_SHOWN = 20;
 
 export function greetingFor(name, now = new Date()) {
   const first = String(name || "").trim().split(/\s+/)[0];

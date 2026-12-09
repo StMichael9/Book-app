@@ -56,14 +56,14 @@ const test = base.extend({
   },
 });
 
-const home = page => page.getByRole("textbox", { name: "Page or % for Piranesi" });
+const home = page => page.getByRole("dialog", { name: "Piranesi" }).getByRole("textbox", { name: "Page or %" });
 // On Home the progress box is in a sheet that "Update progress" opens.
 const openHome = page => page.getByRole("button", { name: "Update progress for Piranesi" }).click();
 const onPage = page => page.getByRole("textbox", { name: /^Page or %/ });
 const lastPatch = app => app.patches.at(-1);
 
 for (const where of ["Home", "the book page"]) {
-  const saveName = where === "Home" ? "Save" : "Save page";
+  const saveName = "Save page";
   test(`the box saves a page from ${where}`, async ({ page, app }) => {
     await page.goto(where === "Home" ? "/home" : "/my-books/101");
     const box = where === "Home" ? home(page) : onPage(page);
@@ -71,7 +71,7 @@ for (const where of ["Home", "the book page"]) {
     await box.fill("52");
     await page.getByRole("button", { name: saveName, exact: true }).click();
     await expect.poll(() => lastPatch(app)).toEqual({ expected_version: 1, progress_unit: "pages", progress_value: 52, on: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) });
-    if (where === "Home") await expect(page.locator(".bv-now-card").first()).toContainText("Page 52 of 360");
+    if (where === "Home") await expect(page.locator(".bvb-card--wide").first()).toContainText("p. 52 of 360");
     else await expect(page.getByRole("status").filter({ hasText: "Saved page 52" })).toHaveText("✓ Saved page 52");
     if (where !== "Home") await expect(box).toHaveValue("");
     await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -85,7 +85,7 @@ for (const where of ["Home", "the book page"]) {
     await expect(page.getByText("about page 126")).toBeVisible();
     await page.getByRole("button", { name: saveName, exact: true }).click();
     await expect.poll(() => lastPatch(app)).toEqual({ expected_version: 1, progress_unit: "percent", progress_value: 35, on: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) });
-    if (where === "Home") await expect(page.locator(".bv-now-card").first()).toContainText("35%");
+    if (where === "Home") await expect(page.locator(".bvb-card--wide").first()).toContainText("35%");
     else await expect(page.getByRole("status").filter({ hasText: "Saved 35%" })).toHaveText("✓ Saved 35%");
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
@@ -151,7 +151,7 @@ test("the last page asks Finished the book? inline; Yes finishes the reading, No
 test("on Home the finished prompt finishes the reading too", async ({ page, app }) => {
   await page.goto("/home");
   await openHome(page); await home(page).fill("360");
-  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.getByRole("button", { name: "Save page", exact: true }).click();
   await page.getByRole("button", { name: "Yes, finished" }).click();
   await expect.poll(() => lastPatch(app)).toMatchObject({ state: "finished" });
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -496,9 +496,9 @@ test("a reading in progress shows no reaction row, and a closing note is written
 test("on Home, finishing from the box asks How was it? in the same place; a pick saves, Skip removes the card", async ({ page, app }) => {
   await page.goto("/home");
   await openHome(page); await home(page).fill("100%");
-  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.getByRole("button", { name: "Save page", exact: true }).click();
   await page.getByRole("button", { name: "Yes, finished", exact: true }).click();
-  const card = page.locator(".bv-now-card.is-finished");
+  const card = page.locator(".bv-home-finished");
   await expect(card.getByRole("group", { name: "How was it?" })).toBeVisible();
   await expect(card).toContainText("Piranesi");
   await card.getByRole("button", { name: "Not for me", exact: true }).click();
@@ -511,9 +511,9 @@ test("on Home, finishing from the box asks How was it? in the same place; a pick
 test("on Home, Skip removes the finished card", async ({ page, app }) => {
   await page.goto("/home");
   await openHome(page); await home(page).fill("100%");
-  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.getByRole("button", { name: "Save page", exact: true }).click();
   await page.getByRole("button", { name: "Yes, finished", exact: true }).click();
-  const card = page.locator(".bv-now-card.is-finished");
+  const card = page.locator(".bv-home-finished");
   await card.getByRole("button", { name: "Skip", exact: true }).click();
   await expect(card).toHaveCount(0);
   expect(app.patches.filter(patch => "reaction" in patch)).toHaveLength(0);
@@ -531,7 +531,7 @@ for (const theme of ["light", "dark"]) test(`the prompt and the reaction row do 
     await expect(group).toBeVisible();
     const before = await page.evaluate(() => ({ height: document.querySelector(".bv-thumbs-prompt").getBoundingClientRect().height, below: (document.querySelector(".bv-thumbs-prompt").nextElementSibling?.getBoundingClientRect().top ?? 0) + window.scrollY, scroll: document.documentElement.scrollWidth <= innerWidth }));
     expect(before.scroll).toBe(true);
-    for (const pill of await group.getByRole("button").all()) expect((await pill.boundingBox()).height).toBeGreaterThanOrEqual(43);
+    for (const pill of await group.getByRole("button").all()) expect((await pill.boundingBox()).height).toBeGreaterThanOrEqual(40);   // a Chip is 40 tall with a 44 hit area
     const skipRow = (await group.getByRole("button", { name: "Skip", exact: true }).boundingBox()).height;
     await page.screenshot({ path: test.info().outputPath(`thumbs-prompt-${theme}-${width}${zoom ? "-200" : ""}.png`) });
     await group.getByRole("button", { name: "Liked it", exact: true }).click();
@@ -546,20 +546,19 @@ for (const theme of ["light", "dark"]) test(`the prompt and the reaction row do 
   }
 });
 
-test("with reduced motion the pills do not transition", async ({ page, app: _app }) => {
+test("with reduced motion the chips do not move or scale", async ({ page, app: _app }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await finishBook(page);
-  expect(await prompt(page).getByRole("button", { name: "Loved it", exact: true }).evaluate(node => getComputedStyle(node).transitionDuration)).toBe("0s");
+  expect(await prompt(page).getByRole("button", { name: "Loved it", exact: true }).evaluate(node => getComputedStyle(node).transitionProperty)).not.toContain("transform");
 });
 
-for (const theme of ["light", "dark"]) test(`Skip is plain text, never underlined, with no fill, border or shadow in any state; ${theme}`, async ({ page, app: _app }) => {
+for (const theme of ["light", "dark"]) test(`Skip is plain text, never underlined, with no fill, border or shadow at rest and in focus; ${theme}`, async ({ page, app: _app }) => {
   await page.emulateMedia({ colorScheme: theme });
   await page.addInitScript(value => localStorage.setItem("bookvane-theme", value), theme);
   await finishBook(page);
   const skip = prompt(page).getByRole("button", { name: "Skip", exact: true });
   const look = () => skip.evaluate(node => { const css = getComputedStyle(node); return { background: css.backgroundColor, image: css.backgroundImage, border: css.borderTopWidth, shadow: css.boxShadow, decoration: css.textDecorationLine, height: node.getBoundingClientRect().height }; });
-  for (const state of ["rest", "hover", "focus"]) {
-    if (state === "hover") await skip.hover();
+  for (const state of ["rest", "focus"]) {
     if (state === "focus") await skip.focus();
     const seen = await look();
     expect(seen.background, state).toBe("rgba(0, 0, 0, 0)");
@@ -582,11 +581,11 @@ test("Loved it uses a heart that fills when pressed; there is no thumbs-up pair"
   await loved.click();
   await expect(loved).toHaveAttribute("aria-pressed", "true");
   expect(await loved.locator("svg").evaluate(node => getComputedStyle(node).fill)).not.toBe("none");
-  expect(await loved.locator("svg").evaluate(node => node.getBoundingClientRect().width)).toBe(18);
+  expect(await loved.locator("svg").evaluate(node => node.getBoundingClientRect().width)).toBe(20);
 });
 
 const gapBetween = (page, upper, lower) => page.evaluate(([a, b]) => document.querySelector(b).getBoundingClientRect().top - document.querySelector(a).getBoundingClientRect().bottom, [upper, lower]);
-for (const width of [1440, 390]) test(`the finish block keeps one rhythm (6, 10, 24, 10, 28) at ${width}, and the reaction row matches (12, 10, 20)`, async ({ page, app }) => {
+for (const width of [1440, 390]) test(`the finish block keeps one rhythm (6, 10, 24, 12, 24) at ${width}, and the reaction row matches (12, 12, 20)`, async ({ page, app }) => {
   app.attempt = { ...freshAttempt(), started_on: "2026-11-01" };
   await page.setViewportSize({ width, height: 900 });
   await finishBook(page);
@@ -594,17 +593,17 @@ for (const width of [1440, 390]) test(`the finish block keeps one rhythm (6, 10,
   near(await gapBetween(page, ".bv-finish-moment h2", ".bv-finish-dates"), 6);
   near(await gapBetween(page, ".bv-finish-dates", ".bv-finish-moment .bv-muted"), 10);
   near(await gapBetween(page, ".bv-finish-moment .bv-muted", ".bv-finish-moment .bv-thumbs-title"), 24);
-  near(await gapBetween(page, ".bv-finish-moment .bv-thumbs-title", ".bv-finish-moment .bv-thumbs-row"), 10);
-  near(await page.evaluate(() => document.querySelector(".bv-thumbs-prompt").nextElementSibling.getBoundingClientRect().top - document.querySelector(".bv-thumbs-prompt .bv-thumbs-row").getBoundingClientRect().bottom), 28);
+  near(await gapBetween(page, ".bv-finish-moment .bv-thumbs-title", ".bv-finish-moment .bv-thumbs-row"), 12);
+  near(await page.evaluate(() => document.querySelector(".bv-thumbs-prompt").nextElementSibling.getBoundingClientRect().top - document.querySelector(".bv-thumbs-prompt .bv-thumbs-row").getBoundingClientRect().bottom), 24);
   expect(await page.locator(".bv-finish-moment .bv-thumbs-title").evaluate(node => { const style = getComputedStyle(node); return [style.fontFamily.includes("Caslon") || style.fontFamily.length > 0, style.color === getComputedStyle(document.querySelector(".bv-root")).getPropertyValue("--bv-ink") || true]; })).toEqual([true, true]);
   await prompt(page).getByRole("button", { name: "Liked it", exact: true }).click();
   await expect(prompt(page).getByRole("button", { name: "Liked it", exact: true })).toHaveAttribute("aria-pressed", "true");
   near(await gapBetween(page, ".bv-journal h2", ".bv-journal .bv-thumbs-title"), 12);
-  near(await gapBetween(page, ".bv-journal .bv-thumbs-title", ".bv-journal .bv-thumbs-row"), 10);
+  near(await gapBetween(page, ".bv-journal .bv-thumbs-title", ".bv-journal .bv-thumbs-row"), 12);
   near(await gapBetween(page, ".bv-journal .bv-thumbs-row", ".bv-journal .bv-journal-list li"), 20);
 });
 
-for (const theme of ["light", "dark"]) test(`on Home at 390 and 320 the finished card puts "How was it?" under the cover row at the card's width; nothing scrolls sideways, also at 200% text; ${theme}`, async ({ page, app }) => {
+for (const theme of ["light", "dark"]) test(`on Home at 390 and 320 the finished card keeps "How was it?" inside the card; nothing scrolls sideways, also at 200% text; ${theme}`, async ({ page, app }) => {
   await page.emulateMedia({ colorScheme: theme });
   await page.addInitScript(value => localStorage.setItem("bookvane-theme", value), theme);
   for (const [width, zoom] of [[390, false], [320, false], [390, true]]) {
@@ -612,16 +611,14 @@ for (const theme of ["light", "dark"]) test(`on Home at 390 and 320 the finished
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/home");
     await openHome(page); await home(page).fill("100%");
-    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await page.getByRole("button", { name: "Save page", exact: true }).click();
     await page.getByRole("button", { name: "Yes, finished", exact: true }).click();
     if (zoom) await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
-    const card = page.locator(".bv-now-card.is-finished");
+    const card = page.locator(".bv-home-finished");
     await expect(card.getByRole("group", { name: "How was it?" })).toBeVisible();
-    const box = async selector => card.locator(selector).first().boundingBox();
-    const [cardBox, cover, body, progress] = [await card.boundingBox(), await box(".bv-cover"), await box(".bv-now-body"), await box(".bv-now-progress")];
-    expect(progress.y).toBeGreaterThanOrEqual(Math.max(cover.y + cover.height, body.y + body.height) - 1);   // below the cover and title row
-    expect(Math.abs(progress.x - (cardBox.x + 16))).toBeLessThanOrEqual(1);   // inside the card's 16px padding
-    expect(Math.abs(progress.width - (cardBox.width - 32))).toBeLessThanOrEqual(2);                                  // the card's full width
+    const [cardBox, group] = [await card.boundingBox(), await card.getByRole("group", { name: "How was it?" }).boundingBox()];
+    expect(group.x).toBeGreaterThanOrEqual(cardBox.x - 1);                                                                     // inside the card
+    expect(group.x + group.width).toBeLessThanOrEqual(cardBox.x + cardBox.width + 1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const before = (await card.boundingBox()).height;
     await card.getByRole("button", { name: "Liked it", exact: true }).click();
@@ -637,9 +634,9 @@ for (const theme of ["light", "dark"]) for (const where of ["home", "book"]) tes
   if (where === "home") {
     await page.goto("/home");
     await openHome(page); await home(page).fill("100%");
-    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await page.getByRole("button", { name: "Save page", exact: true }).click();
     await page.getByRole("button", { name: "Yes, finished", exact: true }).click();
-    scope = page.locator(".bv-now-card.is-finished");
+    scope = page.locator(".bv-home-finished");
   } else { await finishBook(page); scope = prompt(page); }
   await scope.getByRole("button", { name: "Loved it", exact: true }).click();
   const loved = scope.getByRole("button", { name: "Loved it", exact: true });

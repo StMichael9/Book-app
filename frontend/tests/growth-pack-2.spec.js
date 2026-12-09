@@ -212,14 +212,14 @@ test.describe("scan events", () => {
 // ---- Start your shelf ------------------------------------------------------------------------------------------------
 
 test.describe("Start your shelf", () => {
-  const card = page => page.locator(".bv-start-shelf");
-  test("on a phone the card has three rows in order, Scan opens the camera, Hide persists, and the Tell us what you like nudge stays under it", async ({ page, app }) => {
+  const card = page => page.getByRole("region", { name: "Start your shelf" });
+  test("on a phone the card has four rows in order (Tell us what you like last), Scan opens the camera, and Hide persists", async ({ page, app }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await withCamera(page);
     await page.goto("/home");
     await expect(card(page).getByRole("heading", { name: "Start your shelf", exact: true })).toBeVisible();
-    const rows = card(page).locator(".bv-start-row");
-    await expect(rows).toHaveCount(3);
+    const rows = card(page).locator(".bvb-row-main");
+    await expect(rows).toHaveCount(4);
     await expect(rows.nth(0)).toContainText("Scan books");
     await expect(rows.nth(0)).toContainText("Point your camera at the barcodes");
     await expect(rows.nth(1)).toContainText("Import from Goodreads or StoryGraph");
@@ -228,9 +228,9 @@ test.describe("Start your shelf", () => {
     await expect(rows.nth(2)).toContainText("Search");
     await expect(rows.nth(2)).toContainText("Find a book by title or author");
     await expect(page.locator(".bv-first-run-paths")).toHaveCount(0);
-    const below = await page.getByRole("region", { name: "Tell us what you like" }).boundingBox();
-    expect(below.y).toBeGreaterThan((await card(page).boundingBox()).y + (await card(page).boundingBox()).height - 1);
-    expect(below.y).toBeLessThan((await page.getByRole("heading", { name: "Pick a few books", exact: true }).boundingBox()).y);
+    await expect(rows.nth(3)).toContainText("Tell us what you like");
+    await expect(rows.nth(3)).toHaveAttribute("href", "/welcome");
+    expect((await card(page).boundingBox()).y).toBeLessThan((await page.getByRole("heading", { name: "Pick a few books", exact: true }).boundingBox()).y);
     await rows.nth(0).click();
     await expect(page.getByRole("dialog", { name: "Scan books" })).toBeVisible();
     await expect.poll(() => names(app)).toEqual(["scan_opened"]);
@@ -241,7 +241,6 @@ test.describe("Start your shelf", () => {
     await page.goto("/home");
     await card(page).getByRole("button", { name: "Hide", exact: true }).click();
     await expect(card(page)).toHaveCount(0);
-    await expect(page.getByRole("region", { name: "Tell us what you like" })).toBeVisible();
     expect(await page.evaluate(() => localStorage.getItem("bv-start-hidden"))).not.toBeNull();
     await page.reload();
     await expect(page.getByRole("heading", { name: "Pick a few books", exact: true })).toBeVisible();
@@ -252,8 +251,8 @@ test.describe("Start your shelf", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await withCamera(page);
     await page.goto("/home");
-    const rows = card(page).locator(".bv-start-row");
-    await expect(rows).toHaveCount(2);
+    const rows = card(page).locator(".bvb-row-main");
+    await expect(rows).toHaveCount(3);
     await expect(card(page).getByText("Scan books")).toHaveCount(0);
     await rows.nth(1).click();
     await expect(page).toHaveURL(/\/home$/);
@@ -264,7 +263,7 @@ test.describe("Start your shelf", () => {
     app.libraryImport = false;
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/home");
-    await expect(card(page).locator(".bv-start-row")).toHaveCount(1);
+    await expect(card(page).locator(".bvb-row-main")).toHaveCount(2);
     await expect(card(page).getByText("Import from Goodreads or StoryGraph")).toHaveCount(0);
     app.entries.set(2, { id: 2, book_id: 2, book: books[1], is_owned: true, is_wanted: false, version: 1, reading_state: null, private_title: null, private_author: null, created_at: "2026-01-01T00:00:00Z", updated_at: "2026-01-01T00:00:00Z" });
     await page.reload();
@@ -344,8 +343,8 @@ for (const scheme of ["light", "dark"]) for (const [width, zoom] of [[390, false
       if (shots) await page.screenshot({ path: `${shots}/${name}-${width}${zoom ? "-200" : ""}-${scheme}.png`, fullPage: true });
     };
     await check("/home", "start-shelf");
-    await expect(page.locator(".bv-start-shelf .bv-start-row")).toHaveCount(3);
-    for (const row of await page.locator(".bv-start-shelf .bv-start-row").all()) expect((await row.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    await expect(page.getByRole("region", { name: "Start your shelf" }).locator(".bvb-row-main")).toHaveCount(4);
+    for (const row of await page.getByRole("region", { name: "Start your shelf" }).locator(".bvb-row-main").all()) expect((await row.boundingBox()).height).toBeGreaterThanOrEqual(44);
     await check("/settings", "settings");
     expect((await page.getByRole("switch", { name: "Reading tips by email" }).boundingBox()).height).toBeGreaterThanOrEqual(44);
     app.guest = true;

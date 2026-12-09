@@ -7,7 +7,7 @@ import { useGenres } from "../../ui-v2/useGenres.js";
 import AuthorLinks from "../../ui-v2/AuthorLinks.jsx";
 import { ForYouShelf, useForYou } from "./ForYou.jsx";
 import { shelfChips, usePicks } from "./shelfPicks.js";
-import { MAX_PINS, SHELF_SHOWN, cardFromPin, coverBook, startReading } from "./homeLogic.js";
+import { CHIP_SHOWN, MAX_PINS, cardFromPin, coverBook, startReading } from "./homeLogic.js";
 
 const LOOKUP_FAILED = "We couldn’t look that up just now.";
 const NO_MATCH = "Nothing on your shelf matches that.";
@@ -58,8 +58,8 @@ export default function UpNext({ pins, suggested, canEdit, readOnly, onPinsChang
   const activeKey = chips.some(chip => chip.key === chosen) ? chosen : chips[0]?.key ?? null;
   const shelfChip = shelfOnes.find(chip => chip.key === activeKey) || null;
   const { picks, loading, failed, retry } = usePicks(shelfChip, oldest);
-  // For you is answered before the chips show, so the chip row never gains a chip a moment after it first drew.
-  if (forYou.loading || !chips.length) return null;
+  // Nothing at all until there is something to show: no heading and no row of blank covers. The For you chip joins when its books arrive.
+  if (!chips.length) return null;
 
   function start(card) {
     setPending(card.entry_id);
@@ -74,16 +74,16 @@ export default function UpNext({ pins, suggested, canEdit, readOnly, onPinsChang
   // Taken out of the fetched picks here, not in the request, so the list's books never cost another /me/library call. When the list already holds every
   // matching book (a small shelf), they are offered here anyway rather than "nothing matches".
   const outside = picks && excluded.size ? picks.filter(card => !excluded.has(card.entry_id)) : picks;
-  const shown = (outside && !outside.length && picks.length ? picks : outside)?.slice(0, SHELF_SHOWN) || [];
+  const shown = (outside && !outside.length && picks.length ? picks : outside)?.slice(0, CHIP_SHOWN) || [];
   const helpLine = activeKey === "list" ? (pinned ? `Pinned by you · ${pins.length} of ${MAX_PINS}` : "Suggested from your shelf")
     : shelfChip && picks && !loading && !failed && shown.length ? `${shown.length} ${shown.length === 1 ? shelfChip.about.replace(/\bbooks\b/, "book") : shelfChip.about}` : null;
 
   let body;
-  if (activeKey === "list") body = <ul className="bv-home-shelf">{listCards.slice(0, MAX_PINS).map((card, index) =>
+  if (activeKey === "list") body = <ul className="bv-home-shelf">{listCards.map((card, index) =>
     <Tile key={card.entry_id} card={card} rank={index + 1} start={index === 0 && !lent?.has(card.entry_id)} onStart={start} pending={pending === card.entry_id} disabled={readOnly || command.pending} />)}</ul>;
   else if (activeKey === "foryou") body = forYou.data?.has_preferences === false
     ? <Empty title="Tell us what you like" action={<ButtonLink to="/welcome" kind="secondary" size="compact">Start</ButtonLink>}>Get better picks in under a minute.</Empty>
-    : <ForYouShelf items={forYou.data.items} shown={SHELF_SHOWN} />;
+    : <ForYouShelf items={forYou.data.items} shown={CHIP_SHOWN} />;
   else if (picks === null) body = <Loading covers={4} />;
   else if (failed) body = <Empty error title={LOOKUP_FAILED} onRetry={retry}>Your books haven’t changed.</Empty>;
   else if (!shown.length) body = <Empty title={NO_MATCH} />;
@@ -95,7 +95,7 @@ export default function UpNext({ pins, suggested, canEdit, readOnly, onPinsChang
     <ChipRow label="What Up next shows">{chips.map(chip => <Chip key={chip.key} selected={activeKey === chip.key} onClick={() => setChosen(chip.key)}>{chip.text}</Chip>)}</ChipRow>
     <div className="bv-home-shelfbox" aria-live="polite" aria-busy={(shelfChip && loading) || undefined}>
       {body}
-      {helpLine && <p className="bv-home-help">{helpLine}</p>}
+      {(helpLine || (shelfChip && loading)) && <p className="bv-home-help">{helpLine || " "}</p>}
     </div>
     {command.error && <p className="bv-home-error" role="alert">{command.error}</p>}
     {pinned && <EditPins open={editing} pins={pins.map(cardFromPin)} pending={edit.pending} error={edit.error} onMove={move} onUnpin={unpin} onDone={() => setEditing(false)} live={live} />}
