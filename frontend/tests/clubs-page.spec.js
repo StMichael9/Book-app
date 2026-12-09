@@ -55,6 +55,27 @@ test("Update my page for a book on the shelf and being read opens a sheet that m
   await expect(page.getByText("You’re on p. 300.", { exact: false })).toBeVisible();
 });
 
+test("saving the last page offers Finished the book? inside the sheet: Yes, finished finishes the reading; Not yet leaves it", async ({ page, app }) => {
+  await page.goto("/clubs/5");
+  await page.getByRole("region", { name: "Now reading" }).getByRole("button", { name: "Update my page", exact: true }).click();
+  const sheet = page.getByRole("dialog", { name: "Update my page" });
+  await sheet.getByLabel("Page or %").fill("880");
+  await sheet.getByRole("button", { name: "Save page", exact: true }).click();
+  const ask = page.getByRole("dialog", { name: "Finished the book?" });
+  await expect(ask).toBeVisible();
+  await ask.getByRole("button", { name: "Yes, finished", exact: true }).click();
+  await expect(ask).toHaveCount(0);
+  const patches = app.requests.filter(request => request.method === "PATCH" && request.path.startsWith("/me/reading-attempts/")).map(request => request.body);
+  expect(patches).toHaveLength(2);
+  expect(patches[1]).toMatchObject({ state: "finished" });
+  // Not yet: the page is saved, nothing is finished.
+  await page.getByRole("region", { name: "Now reading" }).getByRole("button", { name: "Update my page", exact: true }).click();
+  await page.getByRole("dialog", { name: "Update my page" }).getByLabel("Page or %").fill("100%");
+  await page.getByRole("dialog", { name: "Update my page" }).getByRole("button", { name: "Save page", exact: true }).click();
+  await page.getByRole("dialog", { name: "Finished the book?" }).getByRole("button", { name: "Not yet", exact: true }).click();
+  expect(app.requests.filter(request => request.method === "PATCH" && request.path.startsWith("/me/reading-attempts/") && request.body.state === "finished")).toHaveLength(1);
+});
+
 test("a book on the shelf that isn't being read yet starts the reading only when you save, not when Update my page opens", async ({ page, app }) => {
   app.attempt = null;
   await page.goto("/clubs/5");

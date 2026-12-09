@@ -225,3 +225,7 @@ export const START_A_CLUB = "Start a club";
 
 // When the vote for the next book ends (approved in the club mock, 8 Dec 2026). `date` is the short date, as in the meeting line.
 export const voteCloses = date => `Vote closes ${date}`;
+// After saving the last page: the step the progress box already has.
+export const FINISHED_THE_BOOK = "Finished the book?";
+export const YES_FINISHED = "Yes, finished";
+export const NOT_YET = "Not yet";

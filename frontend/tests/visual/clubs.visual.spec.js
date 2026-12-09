@@ -98,7 +98,12 @@ test("club review shots", async ({ page, app }) => {
     await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Update my page" }).click();
     await page.screenshot({ path: `${process.env.CLUB_SHOTS}/club-update-page-${width}-${theme}.png` });
+    await page.getByLabel("Page or %").fill("880");
+    await page.getByRole("button", { name: "Save page", exact: true }).click();
+    await expect(page.getByRole("dialog", { name: "Finished the book?" })).toBeVisible();
+    await page.screenshot({ path: `${process.env.CLUB_SHOTS}/club-finished-step-${width}-${theme}.png` });
     await page.keyboard.press("Escape");
+    if (!(await page.getByRole("button", { name: "Reply to Ana" }).count())) await page.getByRole("button", { name: "3 replies" }).click(); // a saved page refreshes the club and closes threads
     await page.getByRole("button", { name: "Reply to Ana" }).click();
     await page.screenshot({ path: `${process.env.CLUB_SHOTS}/club-reply-sheet-${width}-${theme}.png` });
     await page.keyboard.press("Escape");

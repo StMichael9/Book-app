@@ -6,6 +6,6 @@ import UpdatePageSheet from "./UpdatePageSheet.jsx";
 export function useUpdatePage({ book, onChanged }) {
   const library = useUserBooks();
   const [open, setOpen] = useState(false);
-  const dialog = open && book ? <UpdatePageSheet book={book} onClose={() => setOpen(false)} onSaved={result => { library.readingChanged(result?.entry); setOpen(false); onChanged(); }} /> : null;
+  const dialog = open && book ? <UpdatePageSheet book={book} onClose={() => setOpen(false)} onSaved={result => { library.readingChanged(result?.entry); onChanged(); }} onFinished={result => { library.readingChanged(result?.entry); setOpen(false); onChanged(); }} /> : null;
   return { open: () => { if (book) setOpen(true); }, opening: false, error: "", dialog };
 }
