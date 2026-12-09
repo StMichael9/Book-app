@@ -252,3 +252,36 @@ test("page shapes screenshots", async ({ page }) => {
     await page.screenshot({ path: `${process.env.BLOCKS_SHOTS}/shapes-${width}-${theme}.png`, fullPage: true });
   }
 });
+
+test("Tabs: a count is read after the label with a space", async ({ page }) => {
+  await open(page);
+  await expect(page.getByRole("tablist", { name: "Thursday Book Club sections" }).first().getByRole("tab", { name: "Discussion 3", exact: false })).toBeVisible();
+});
+
+test("Shared fore-edge: avatars have names with their page and you are on top; past 12 it is a hidden strip with only you named", async ({ page }) => {
+  await open(page);
+  const section = page.locator("#club-edge");
+  const first = section.locator('[data-frame="light"]').first();
+  await expect(first.getByRole("img", { name: "Kamara, p. 140" })).toBeVisible();
+  await expect(first.getByRole("img", { name: "You, p. 92" })).toHaveCount(2);
+  await expect(first.locator(".bvb-clubedge-hist")).toHaveCount(1);
+  await expect(first.locator(".bvb-clubedge-hist")).toHaveAttribute("aria-hidden", "true");
+  await expect(first.getByRole("group", { name: "Where the club is in Piranesi" })).toHaveCount(2);
+});
+
+test("Pick-one rows: the chosen row has a tick and aria-pressed, and choosing moves it", async ({ page }) => {
+  await open(page);
+  const rows = page.locator("#row-pick").locator('[data-frame="light"]').first();
+  await expect(rows.getByRole("button", { name: /^Amara/ })).toHaveAttribute("aria-pressed", "true");
+  await rows.getByRole("button", { name: /^Jo/ }).click();
+  await expect(rows.getByRole("button", { name: /^Jo/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(rows.getByRole("button", { name: /^Amara/ })).toHaveAttribute("aria-pressed", "false");
+});
+
+test("Dropdown field: a labelled select with its helper line", async ({ page }) => {
+  await open(page);
+  const field = page.locator("#field-select").locator('[data-frame="light"]').first().getByLabel("Split into");
+  await expect(field).toHaveValue("4");
+  await field.selectOption("2");
+  await expect(field).toHaveValue("2");
+});

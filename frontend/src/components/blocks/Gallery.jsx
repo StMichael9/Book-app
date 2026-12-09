@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Bookmark, Moon, Sun } from "lucide-react";
-import { BookCard, Avatar, AvatarStack, Button, Chip, ChipChoiceGroup, ChipRow, Cover, Empty, ListRow, ListRows, Loading, Menu, MenuPanel, RowIcon, Sheet, SheetPanel, Tabs, TextField, focusFirstError } from "./index.js";
+import { BookCard, Avatar, AvatarStack, Button, Chip, ChipChoiceGroup, ChipRow, ClubEdge, Cover, Empty, ListRow, ListRows, Loading, Menu, MenuPanel, RowIcon, Sheet, SheetPanel, Tabs, TextField, focusFirstError } from "./index.js";
 import { BOOKS, CLUB, PEOPLE, SPACING } from "./galleryData.js";
 
 // Admin-only gallery: every block in its kinds, sizes and states, light and dark side by side. Admin-facing labels only.
@@ -68,6 +68,35 @@ function Cards() {
       <Label>Wide, cloth jacket, just started</Label>
       <BookCard book={BOOKS.ego} kind="wide" to="/browse" progress={{ value: 8, label: "Page 18 of 224" }} meta="Page 18 of 224" action={<Button kind="secondary" size="compact">Update progress</Button>} />
     </Pair>
+  </Section>;
+}
+
+// Variants added with the club page (8 Dec 2026): the shared fore-edge, a pick-one list row, and a dropdown field.
+const EDGE_PEOPLE = [{ key: 1, name: "Kamara", colour: "rust", share: .62, place: "p. 140" }, { key: 2, name: "Amara", colour: "sage", share: .39, place: "p. 88" }, { key: 3, name: "Jo", colour: "plum", share: .42, place: "p. 95" }, { key: 4, name: "Dee", colour: "mustard", share: .13, place: "p. 30" }];
+const BINS = Array.from({ length: 48 }, (_, index) => Math.round(2 + 14 * Math.exp(-(((index - 21) / 9) ** 2)) + (index % 5)));
+const edgeName = (person, you) => `${you ? "You" : person.name}, ${person.place}`;
+function ClubEdges() {
+  const me = { name: "Sam", colour: "ink", share: .41, place: "p. 92" };
+  return <Section id="club-edge" title="2b · Shared fore-edge (club)" note="A form of the fore-edge for a club's book: your read part in green, the club's target as the rust mark, and who is where above it. Up to 12 members who share show as avatars (people within 10 pages stack); more than 12 become a density strip with only you marked.">
+    <Pair>
+      <Label>12 or fewer sharing: avatars, you on top with a green ring</Label>
+      <ClubEdge label="Where the club is in Piranesi" title="Reading progress for Piranesi" value={41} readTo={47} pageCount={224} mine={me} people={EDGE_PEOPLE} nameOf={edgeName} />
+      <Label>More than 12: a density strip, only you marked</Label>
+      <ClubEdge label="Where the club is in Piranesi" title="Reading progress for Piranesi" value={41} readTo={47} pageCount={224} mine={me} bins={BINS} nameOf={edgeName} />
+    </Pair>
+  </Section>;
+}
+
+function PickRows() {
+  const [pick, setPick] = useState("amara");
+  return <Section id="row-pick" title="3b · Pick-one rows" note="A list row that chooses one: the chosen row carries a tick and aria-pressed. For lists too long for chips (who runs the club).">
+    <Pair><ListRows>{[["amara", "Amara", "Admin", "plum"], ["kamara", "Kamara", undefined, "rust"], ["jo", "Jo", undefined, "sage"]].map(([id, name, detail, colour]) => <ListRow key={id} lead={<Avatar name={name} colour={colour} size="m" />} title={name} detail={detail} selected={pick === id} onClick={() => setPick(id)} />)}</ListRows></Pair>
+  </Section>;
+}
+
+function SelectField() {
+  return <Section id="field-select" title="7b · Dropdown field" note="TextField with select: the same label, pill and helper line, for one-of lists that are too long for chips.">
+    <Pair><TextField select label="Split into" helper="Pages are split evenly. You can change any part." defaultValue="4">{[1, 2, 3, 4, 5, 6].map(count => <option key={count} value={count}>{count === 1 ? "1 part" : `${count} parts`}</option>)}</TextField></Pair>
   </Section>;
 }
 
@@ -222,5 +251,5 @@ function Loadings() {
 }
 
 export default function Gallery() {
-  return <div className="bvb-root bvb-gallery"><Tokens /><Covers /><Cards /><Rows /><Buttons /><Chips /><TabsBlock /><Fields /><Menus /><Sheets /><Avatars /><Empties /><Loadings /><Switches /></div>;
+  return <div className="bvb-root bvb-gallery"><Tokens /><Covers /><Cards /><ClubEdges /><Rows /><PickRows /><Buttons /><Chips /><TabsBlock /><Fields /><SelectField /><Menus /><Sheets /><Avatars /><Empties /><Loadings /><Switches /></div>;
 }

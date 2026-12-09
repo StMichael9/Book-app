@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
-import { Check } from "lucide-react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { getInvitePreview, joinClub } from "../../api/clubs.js";
 import { ensureLibraryBook } from "../../api/reading.js";
 import { useAuth } from "../../hooks/AuthContext.jsx";
-import { BookCover, Button } from "../ui-v2/primitives.jsx";
+import { Check } from "lucide-react";
+import { Button, ButtonLink, Cover, ListRow, ListRows, Loading } from "../blocks/index.js";
+import ClubHero from "./ClubHero.jsx";
+import "../../styles/ui-v2/club-bits.css";
 import DeadLink from "../ui-v2/DeadLink.jsx";
 import { authorLabel, useDocumentTitle, useRequest } from "../ui-v2/data.js";
 import { clubColor, codeOf, meetingWhen, members as memberCount, named } from "./clubFormat.js";
 import { NEXT_MEETING } from "./clubCopy.js";
-import "../../styles/ui-v2/clubs.css";
 
 // The invite page keeps out of search results for as long as it is open.
 function useNoIndex() {
@@ -31,8 +32,8 @@ export default function JoinClubPage() {
   const preview = useRequest(() => getInvitePreview(token), `club-invite:${token}`);
   const [addBook, setAddBook] = useState(true), [pending, setPending] = useState(false), [error, setError] = useState(""), [full, setFull] = useState(false);
   useDocumentTitle(preview.data ? `Join ${preview.data.name}` : "Join a club");
-  if (preview.error) return preview.error.status === 404 ? <DeadLink title="This invite link isn’t working." to={auth.isAuthenticated ? "/clubs" : "/"} label={auth.isAuthenticated ? "Your clubs" : "Go to Bookvane"}>It may have expired or been stopped. Ask the person who sent it for a new link.</DeadLink> : <section className="bv-container bv-club-join"><p className="bv-field-error" role="alert">This invitation couldn’t load. <button type="button" className="bv-club-link-button" onClick={preview.retry}>Try again</button></p></section>;
-  if (!preview.data) return <section className="bv-container bv-club-join" aria-busy="true"><p className="bv-muted" role="status">Opening invitation…</p></section>;
+  if (preview.error) return preview.error.status === 404 ? <DeadLink title="This invite link isn’t working." to={auth.isAuthenticated ? "/clubs" : "/"} label={auth.isAuthenticated ? "Your clubs" : "Go to Bookvane"}>It may have expired or been stopped. Ask the person who sent it for a new link.</DeadLink> : <section className="bv-container"><p className="bvb-field-error" role="alert">This invitation couldn’t load. <Button kind="text" onClick={preview.retry}>Try again</Button></p></section>;
+  if (!preview.data) return <section className="bv-container" aria-busy="true"><Loading lines={3} label="Opening invitation…" /></section>;
   const club = preview.data, book = club.current_book, owner = club.owner_name, when = club.next_meeting ? meetingWhen(club.next_meeting.starts_at) : "";
   const here = `/c/${token}`, returnTo = encodeURIComponent(here);
   const isFull = club.full || full;
@@ -48,26 +49,27 @@ export default function JoinClubPage() {
       setPending(false);
     }
   }
-  return <section className="bv-container bv-club-join" style={{ "--club": clubColor(club) }}>
-    <header className="bv-club-head">
-      <div className="bv-club-head-text">{owner && <p className="bv-club-invited">{owner} invited you to join</p>}<h1>{club.name}</h1><p>{memberCount(club.member_count)} · private, invite-only</p></div>
-    </header>
-    {book && <div className="bv-club-now-card">
-      <div className="bv-club-cover"><BookCover book={{ title: book.title, cover_image_url: book.cover_image_url, authors: named(book.authors) }} size="small" decorative /></div>
-      <div><p className="bv-club-label">Now reading</p><p className="bv-club-title">{book.title}</p>{book.authors?.length > 0 && <p className="bv-club-author">{authorLabel({ authors: named(book.authors) })}</p>}</div>
-    </div>}
-    {/* When the club next meets (the date only: a stranger never sees the place or the link). */}
-    {when && <div className="bv-club-join-meeting"><p className="bv-club-label">{NEXT_MEETING}</p><p className="bv-club-when">{when}</p></div>}
-    {isFull ? <div className="bv-club-full"><p><strong>This club is full right now.</strong></p>{owner && <p>Ask {owner} to make room.</p>}</div>
-      : auth.isLoading ? <div className="bv-club-join-actions" aria-busy="true" />
-        : auth.isAuthenticated ? <div className="bv-club-join-actions">
-          <Button className="bv-full-width" disabled={pending} onClick={join}>{pending ? "Joining…" : "Join the club"}</Button>
-          {book && <label className="bv-club-check"><input type="checkbox" checked={addBook} onChange={event => setAddBook(event.target.checked)} /><span className="bv-club-box" aria-hidden="true"><Check /></span><span>Add {book.title} to my shelf</span></label>}
-          {error && <p className="bv-field-error" role="alert">{error}</p>}
-        </div> : <div className="bv-club-join-actions">
-          <Link className="bv-button bv-button--primary bv-full-width" to={`/register?ref=club&returnTo=${returnTo}`}>Sign up to join</Link>
-          <p className="bv-club-signin">Already have an account? <Link className="bv-text-link" to={`/login?returnTo=${returnTo}`}>Sign in</Link></p>
-        </div>}
-    <p className="bv-club-foot">Clubs are private. Only members can see the discussion.</p>
-  </section>;
+  const heroBook = book ? { title: book.title, cover_image_url: book.cover_image_url, authors: named(book.authors) } : null;
+  return <section className="bv-container bvb-root"><div className="bvb-shape">
+    <ClubHero bar={false} name={club.name} colour={clubColor(club)} covers={heroBook ? [heroBook] : []} countText={`${memberCount(club.member_count)} · private, invite-only`}>
+      {owner && <p className="bvb-shape-sub">{owner} invited you to join</p>}
+    </ClubHero>
+    <div className="bvb-club-main">
+      {book && <section aria-labelledby="bv-join-now-h"><h2 id="bv-join-now-h" className="bvb-shape-h3 bvb-shape-sechead">Now reading</h2>
+        <ListRows><ListRow lead={<Cover book={heroBook} size="xs" />} title={book.title} detail={book.authors?.length > 0 ? authorLabel({ authors: named(book.authors) }) : undefined} action={<span />} /></ListRows></section>}
+      {/* When the club next meets (the date only: a stranger never sees the place or the link). */}
+      {when && <section aria-labelledby="bv-join-meeting-h"><h2 id="bv-join-meeting-h" className="bvb-shape-h3 bvb-shape-sechead">{NEXT_MEETING}</h2><p className="bvb-shape-body">{when}</p></section>}
+      {isFull ? <div><p><strong>This club is full right now.</strong></p>{owner && <p>Ask {owner} to make room.</p>}</div>
+        : auth.isLoading ? <div aria-busy="true" />
+          : auth.isAuthenticated ? <div className="bvb-stack bvb-stack--col">
+            {book && <label className="bvb-check"><input type="checkbox" checked={addBook} onChange={event => setAddBook(event.target.checked)} /><span className="bvb-check-box" aria-hidden="true"><Check /></span><span>Add {book.title} to my shelf</span></label>}
+            <Button kind="primary" full busy={pending} onClick={join}>{pending ? "Joining…" : "Join the club"}</Button>
+            {error && <p className="bvb-field-error" role="alert">{error}</p>}
+          </div> : <div className="bvb-stack bvb-stack--col">
+            <ButtonLink kind="primary" full to={`/register?ref=club&returnTo=${returnTo}`}>Sign up to join</ButtonLink>
+            <p className="bvb-shape-sub">Already have an account? <ButtonLink kind="text" to={`/login?returnTo=${returnTo}`}>Sign in</ButtonLink></p>
+          </div>}
+      <p className="bvb-shape-sub">Clubs are private. Only members can see the discussion.</p>
+    </div>
+  </div></section>;
 }

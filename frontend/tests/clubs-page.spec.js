@@ -4,7 +4,7 @@ import { expect, memberId, sent, test } from "./support/clubsFixture.js";
 test.use({ viewport: { width: 1440, height: 1000 } });
 
 const tabs = page => page.getByRole("tablist", { name: "Club sections" });
-const menu = async (page, name = "More actions for this club") => { await page.getByRole("button", { name }).click(); return page.getByRole("menu"); };
+const menu = async (page, name = "Options for Tuesday Readers") => { await page.getByRole("button", { name }).click(); return page.getByRole("menu"); };
 const items = async page => page.getByRole("menuitem").allTextContents();
 const advances = app => app.requests.filter(request => request.method === "POST" && request.path.endsWith("/advance")).map(request => ({ path: request.path, body: request.body }));
 
@@ -12,19 +12,21 @@ const advances = app => app.requests.filter(request => request.method === "POST"
 
 const attemptAt = value => ({ id: "a1", state: "reading", started_on: "2026-11-14", ended_on: null, progress_unit: "pages", progress_value: value, total_pages: 880, note: null, reaction: null, updated_at: "2026-11-20T10:00:00Z" });
 
-test("the header has the name and the member count only, and This week shows the book, the target, your page, the group and one primary button", async ({ page, app: _app }) => {
+test("the header has the name and the member count only, and Now reading shows the book, the target, your page, the group and one primary button", async ({ page, app: _app }) => {
   await page.goto("/clubs/5");
   await expect(page.getByRole("heading", { name: "Tuesday Readers", level: 1 })).toBeVisible();
   await expect(page.getByText("8 members", { exact: true })).toBeVisible();
   await expect(page.getByText("private, invite-only")).toHaveCount(0);
-  const card = page.getByRole("region", { name: "This week" });
-  await expect(card.locator(".bv-club-title")).toHaveText("Middlemarch");
-  await expect(card.locator(".bv-club-author")).toHaveText("George Eliot");
-  await expect(card.getByText("Read to p. 240 by Sat 5 Dec", { exact: true })).toBeVisible();
-  await expect(card.getByRole("progressbar", { name: "Reading progress for Middlemarch" })).toHaveAttribute("value", "24");
+  const card = page.getByRole("region", { name: "Now reading" });
+  await expect(card.getByRole("heading", { name: "Middlemarch" })).toBeVisible();
+  await expect(card.locator(".bvb-now-author")).toHaveText("George Eliot");
+  await expect(card.getByText("Read to p. 240 by Sat 5 Dec · 1 member is past it", { exact: true })).toBeVisible();
+  await expect(card.getByRole("progressbar", { name: "Reading progress for Middlemarch" })).toHaveAttribute("aria-valuenow", "24");
+  await expect(card.getByRole("group", { name: "Where the club is in Middlemarch" })).toBeVisible();
+  await expect(card.getByRole("img", { name: "Ana, p. 260" })).toBeVisible();
+  await expect(card.getByRole("img", { name: "You, p. 212" })).toBeVisible();
   await expect(card.getByText("You’re on p. 212.", { exact: true })).toBeVisible();
-  await expect(card.getByText("1 member is past p. 240.", { exact: true })).toBeVisible();
-  await expect(card.getByRole("button", { name: "Update my page", exact: true })).toHaveClass(/bv-button--primary/);
+  await expect(card.getByRole("button", { name: "Update my page", exact: true })).toHaveClass(/bvb-btn--primary/);
 });
 
 test("a club with only you in it says so under its name", async ({ page, app }) => {
@@ -34,42 +36,76 @@ test("a club with only you in it says so under its name", async ({ page, app }) 
   await expect(page.getByText("1 member", { exact: true })).toHaveCount(0);
 });
 
-test("Update my page for a book on the shelf and being read opens ProgressBox in a sheet, saves, and refreshes the club and members", async ({ page, app }) => {
+test("Update my page for a book on the shelf and being read opens a sheet that makes no data, then saves the page and refreshes the club and members", async ({ page, app }) => {
   await page.goto("/clubs/5");
   const clubReads = () => sent(app, "GET", "/clubs/5").length, memberReads = () => sent(app, "GET", "/clubs/5/members").length;
-  await page.getByRole("region", { name: /^(This week|Now reading)$/ }).getByRole("button", { name: "Update my page", exact: true }).click();
+  await page.getByRole("region", { name: "Now reading" }).getByRole("button", { name: "Update my page", exact: true }).click();
   const sheet = page.getByRole("dialog", { name: "Update my page" });
   await expect(sheet).toBeVisible();
   expect(sent(app, "PUT", "/me/library/books/1")).toHaveLength(0); // already on the shelf
   expect(app.requests.filter(request => request.method === "PUT" && request.path.startsWith("/me/reading-attempts/"))).toHaveLength(0);
   const before = [clubReads(), memberReads()];
-  await sheet.getByLabel("Page or % for Middlemarch").fill("300");
-  await sheet.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(sheet.getByText("Middlemarch · 880 pages", { exact: true })).toBeVisible();
+  await sheet.getByLabel("Page or %").fill("300");
+  await sheet.getByRole("button", { name: "Save page", exact: true }).click();
   await expect.poll(() => app.requests.filter(request => request.method === "PATCH" && request.path.startsWith("/me/reading-attempts/")).length).toBe(1);
   expect(app.requests.find(request => request.method === "PATCH" && request.path.startsWith("/me/reading-attempts/")).body).toMatchObject({ progress_unit: "pages", progress_value: 300 });
   await expect.poll(() => [clubReads(), memberReads()]).toEqual([before[0] + 1, before[1] + 1]);
-  await page.keyboard.press("Escape");
+  await expect(sheet).toHaveCount(0);
   await expect(page.getByText("You’re on p. 300.", { exact: false })).toBeVisible();
 });
 
-test("a book on the shelf that isn't being read yet starts the reading when Update my page opens", async ({ page, app }) => {
+test("saving the last page offers Finished the book? inside the sheet: Yes, finished finishes the reading; Not yet leaves it", async ({ page, app }) => {
+  await page.goto("/clubs/5");
+  await page.getByRole("region", { name: "Now reading" }).getByRole("button", { name: "Update my page", exact: true }).click();
+  const sheet = page.getByRole("dialog", { name: "Update my page" });
+  await sheet.getByLabel("Page or %").fill("880");
+  await sheet.getByRole("button", { name: "Save page", exact: true }).click();
+  const ask = page.getByRole("dialog", { name: "Finished the book?" });
+  await expect(ask).toBeVisible();
+  // The fill, your marker and the "You're on" line all come from the saved page.
+  const card = page.getByRole("region", { name: "Now reading" });
+  await expect(card.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
+  await expect(card.getByRole("img", { name: "You, p. 880" })).toBeVisible();
+  await expect(card.getByText("You’re on p. 880.")).toBeVisible();
+  await expect.poll(() => card.getByRole("progressbar").evaluate(bar => bar.firstElementChild.getBoundingClientRect().width / bar.getBoundingClientRect().width)).toBeGreaterThan(0.99);
+  await ask.getByRole("button", { name: "Yes, finished", exact: true }).click();
+  await expect(ask).toHaveCount(0);
+  const patches = app.requests.filter(request => request.method === "PATCH" && request.path.startsWith("/me/reading-attempts/")).map(request => request.body);
+  expect(patches).toHaveLength(2);
+  expect(patches[1]).toMatchObject({ state: "finished" });
+  // Not yet: the page is saved, nothing is finished.
+  await page.getByRole("region", { name: "Now reading" }).getByRole("button", { name: "Update my page", exact: true }).click();
+  await page.getByRole("dialog", { name: "Update my page" }).getByLabel("Page or %").fill("100%");
+  await page.getByRole("dialog", { name: "Update my page" }).getByRole("button", { name: "Save page", exact: true }).click();
+  await page.getByRole("dialog", { name: "Finished the book?" }).getByRole("button", { name: "Not yet", exact: true }).click();
+  expect(app.requests.filter(request => request.method === "PATCH" && request.path.startsWith("/me/reading-attempts/") && request.body.state === "finished")).toHaveLength(1);
+});
+
+test("a book on the shelf that isn't being read yet starts the reading only when you save, not when Update my page opens", async ({ page, app }) => {
   app.attempt = null;
   await page.goto("/clubs/5");
-  await page.getByRole("region", { name: /^(This week|Now reading)$/ }).getByRole("button", { name: "Update my page", exact: true }).click();
-  await expect(page.getByRole("dialog", { name: "Update my page" }).getByLabel("Page or % for Middlemarch")).toBeVisible();
+  await page.getByRole("region", { name: "Now reading" }).getByRole("button", { name: "Update my page", exact: true }).click();
+  const sheet = page.getByRole("dialog", { name: "Update my page" });
+  await expect(sheet.getByLabel("Page or %")).toBeVisible();
+  expect(app.requests.filter(request => ["PUT", "PATCH", "POST"].includes(request.method) && request.path.startsWith("/me/") && request.path !== "/me/library/lookup")).toHaveLength(0);
+  await sheet.getByLabel("Page or %").fill("40");
+  await sheet.getByRole("button", { name: "Save page", exact: true }).click();
+  await expect(sheet).toHaveCount(0);
   expect(app.requests.filter(request => request.method === "PUT" && request.path.startsWith("/me/reading-attempts/"))).toHaveLength(1);
+  expect(app.requests.filter(request => request.method === "PATCH" && request.path.startsWith("/me/reading-attempts/"))).toHaveLength(1);
   expect(sent(app, "PUT", "/me/library/books/1")).toHaveLength(0);
 });
 
 test("a book that isn't on your shelf asks to be added first: one primary button, no progress, and then Update my page appears", async ({ page, app }) => {
   app.entryId = null; app.attempt = null;
   await page.goto("/clubs/5");
-  const card = page.getByRole("region", { name: "This week" });
+  const card = page.getByRole("region", { name: "Now reading" });
   await expect(card.getByText("Add it to your shelf to track your page.", { exact: true })).toBeVisible();
-  await expect(card.getByRole("button", { name: "Update my page" })).toHaveCount(1); // a quiet link, not a second primary
-  await expect(card.locator(".bv-club-primary")).toHaveCount(1);
-  await expect(card.getByRole("link", { name: "Middlemarch" })).toHaveAttribute("href", "/book/1");
-  await expect(card.getByRole("progressbar")).toHaveCount(0);
+  await expect(card.getByRole("button", { name: "Update my page" })).toHaveCount(1); // a text button, not a second primary
+  await expect(card.locator(".bvb-btn--primary")).toHaveCount(1);
+  await expect(card.getByRole("link", { name: "Middlemarch" }).last()).toHaveAttribute("href", "/book/1");
+  await expect(card.getByRole("img", { name: /^You, / })).toHaveCount(0);
   await card.getByRole("button", { name: "Add to my shelf", exact: true }).click();
   await expect.poll(() => sent(app, "PUT", "/me/library/books/1").length).toBe(1);
   await expect(card.getByRole("button", { name: "Update my page", exact: true })).toBeVisible();
@@ -80,21 +116,21 @@ test("when you are at or past the part that's due: you're up to date, what's nex
   app.myProgress = { state: "reading", unit: "pages", value: 250 };
   app.attempt = attemptAt(250);
   await page.goto("/clubs/5");
-  const card = page.getByRole("region", { name: "This week" });
+  const card = page.getByRole("region", { name: "Now reading" });
   await expect(card.getByText("You’re up to date", { exact: true })).toBeVisible();
   await expect(card.getByText("You’re on p. 250. Next: p. 380 by Sat 19 Dec.", { exact: true })).toBeVisible();
   await expect(card.getByText(/members? (is|are) past/)).toHaveCount(0);
-  await expect(card.getByRole("button", { name: "Update my page", exact: true })).not.toHaveClass(/bv-button--primary/);
+  await expect(card.getByRole("button", { name: "Update my page", exact: true })).not.toHaveClass(/bvb-btn--primary/);
 });
 
 test("with no reading plan the card is Now reading, with no target, and owners and admins can make a plan", async ({ page, app }) => {
   app.books[0].checkpoints = []; app.books[0].ends_on = null;
   await page.goto("/clubs/5");
   const card = page.getByRole("region", { name: "Now reading" });
-  await expect(card.locator(".bv-club-title")).toHaveText("Middlemarch");
+  await expect(card.getByRole("heading", { name: "Middlemarch" })).toBeVisible();
   await expect(card.getByText(/^Read to/)).toHaveCount(0);
   await expect(card.getByRole("button", { name: "Make a reading plan" })).toHaveCount(0); // the setup card owns it
-  await page.getByRole("region", { name: "Set up your club" }).getByRole("button", { name: "Make a reading plan", exact: true }).click();
+  await page.getByRole("region", { name: "Set up your club" }).getByRole("button", { name: /^Make a reading plan/ }).click();
   await expect(page.getByRole("dialog", { name: "Reading plan" })).toBeVisible();
   await page.keyboard.press("Escape");
   app.myRole = "member";
@@ -117,37 +153,38 @@ test("with no current book members see 'No book chosen yet.', and the Discussion
 
 test.describe("Set up your club", () => {
   const steps = page => page.getByRole("region", { name: "Set up your club" });
-  test("a new club: three steps, only the first still to do has a button, and it is the one primary button", async ({ page, app }) => {
+  test("a new club: three steps, and only the first one still to do is a row you can tap", async ({ page, app }) => {
     app.count = 1; app.books = [];
     await page.goto("/clubs/5");
     const card = steps(page);
-    await expect(card.getByRole("listitem")).toHaveText(["Choose the first book", "Plan the reading (optional)", "Invite your members"]);
+    await expect(card.getByRole("listitem")).toHaveCount(3);
+    await expect(card.getByRole("listitem").nth(1)).toHaveText("Plan the reading (optional)");
+    await expect(card.getByRole("listitem").nth(2)).toHaveText("Invite your members");
     await expect(card.getByRole("button")).toHaveCount(1);
-    await expect(card.getByRole("button", { name: "Choose a book", exact: true })).toHaveClass(/bv-button--primary/);
-    await expect(page.getByRole("region", { name: "This week" })).toHaveCount(0);
-    await card.getByRole("button", { name: "Choose a book" }).click();
+    await expect(page.getByRole("region", { name: "Now reading" })).toHaveCount(0);
+    await card.getByRole("button", { name: /^Choose a book/ }).click();
     await expect(page.getByRole("dialog", { name: "Add a book" })).toBeVisible();
   });
 
   test("with a book chosen the next step is the plan, then the invite; each ticks off as the data says it is done", async ({ page, app }) => {
     app.count = 1; app.books[0].checkpoints = []; app.books[0].ends_on = null;
     await page.goto("/clubs/5");
-    const card = steps(page);
-    await expect(card.locator("li.is-done")).toHaveText(["Choose the first book"]);
+    const card = steps(page), done = () => steps(page).locator("li:has(.bvb-row-icon)");
+    await expect(done()).toHaveText(["Choose the first book"]);
     await expect(card.getByRole("button")).toHaveCount(1);
-    await card.getByRole("button", { name: "Make a reading plan", exact: true }).click();
+    await card.getByRole("button", { name: /^Make a reading plan/ }).click();
     await expect(page.getByRole("dialog", { name: "Reading plan" })).toBeVisible();
     await page.keyboard.press("Escape");
     app.books[0].ends_on = "2027-01-02";
     await page.goto("/clubs/5");
-    await expect(steps(page).locator("li.is-done")).toHaveText(["Choose the first book", "Plan the reading (optional)"]);
-    await steps(page).getByRole("button", { name: "Invite people", exact: true }).click();
+    await expect(done()).toHaveText(["Choose the first book", "Plan the reading (optional)"]);
+    await steps(page).getByRole("button", { name: /^Invite people/ }).click();
     await expect(page.getByRole("dialog", { name: "Invite people" })).toBeVisible();
   });
 
   test("it goes once all three are done, and members never see it", async ({ page, app }) => {
     await page.goto("/clubs/5");
-    await expect(page.getByRole("region", { name: "This week" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Now reading" })).toBeVisible();
     await expect(steps(page)).toHaveCount(0);
     app.count = 1; app.books[0].checkpoints = [];
     app.myRole = "member"; // a member of a one-person club cannot happen, but the card is for owners and admins only
@@ -156,26 +193,28 @@ test.describe("Set up your club", () => {
   });
 });
 
-test("new posts show as \"{n} new\" on the list card and the Discussion tab, and nothing when there are none", async ({ page, app }) => {
+test("new posts show as \"{n} new\" on the list row and the Discussion tab, and nothing when there are none", async ({ page, app }) => {
   await page.goto("/clubs");
-  await expect(page.locator(".bv-club-card")).not.toContainText("new");
+  const row = page.getByRole("main").getByRole("link", { name: /Tuesday Readers/ });
+  await expect(row).toBeVisible();
+  await expect(row).not.toContainText("new");
   await page.goto("/clubs/5");
   await expect(tabs(page).getByRole("tab", { name: "Discussion", exact: true })).toBeVisible();
   app.newPosts = 3;
   await page.goto("/clubs");
-  await expect(page.locator(".bv-club-card-name")).toContainText("3 new");
+  await expect(page.getByRole("main").getByRole("link", { name: /Tuesday Readers/ })).toContainText("3 new");
   await page.goto("/clubs/5");
-  await expect(tabs(page).getByRole("tab", { name: "Discussion · 3 new", exact: true })).toBeVisible();
+  await expect(tabs(page).getByRole("tab", { name: /^Discussion\s*3 new$/ })).toBeVisible();
 });
 
 test("above the tabs there is at most one primary button and two other buttons, with and without the setup card", async ({ page, app }) => {
   const count = () => page.evaluate(() => {
     const top = document.querySelector('[role="tablist"]').getBoundingClientRect().top;
-    const buttons = [...document.querySelectorAll("#bv-main button, #bv-main a.bv-button")].filter(node => node.getClientRects().length && node.getBoundingClientRect().bottom <= top + 1);
-    return { primary: buttons.filter(node => node.classList.contains("bv-button--primary")).length, others: buttons.filter(node => !node.classList.contains("bv-button--primary")).length };
+    const buttons = [...document.querySelectorAll(".bvb-club-hero .bvb-btn, .bvb-club-main .bvb-btn")].filter(node => node.getClientRects().length && node.getBoundingClientRect().bottom <= top + 1);
+    return { primary: buttons.filter(node => node.classList.contains("bvb-btn--primary")).length, others: buttons.filter(node => !node.classList.contains("bvb-btn--primary")).length };
   });
   await page.goto("/clubs/5");
-  await expect(page.getByRole("region", { name: "This week" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Now reading" })).toBeVisible();
   const full = await count();
   expect(full.primary).toBeLessThanOrEqual(1);
   expect(full.others).toBeLessThanOrEqual(2);
@@ -187,7 +226,7 @@ test("above the tabs there is at most one primary button and two other buttons, 
   expect(setup.others).toBeLessThanOrEqual(2);
   app.books = [];
   await page.goto("/clubs/5");
-  await expect(page.getByRole("button", { name: "Choose a book" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Choose a book/ })).toBeVisible();
   const empty = await count();
   expect(empty.primary).toBeLessThanOrEqual(1);
   expect(empty.others).toBeLessThanOrEqual(2);
@@ -223,43 +262,61 @@ test("three tabs, Discussion by default; the arrow keys, Home and End move betwe
 
 test.describe("Discussion", () => {
   const panel = page => page.getByRole("region", { name: "Discussion" });
-  const postBy = (page, text) => panel(page).locator(".bv-club-post", { hasText: text });
-  const postMenu = (page, text) => postBy(page, text).getByRole("button", { name: /More actions/ });
+  const postBy = (page, text) => panel(page).getByRole("listitem").filter({ hasText: text }).first();
+  const postCount = page => panel(page).getByRole("button", { name: /^Options for the post by/ });
+  const postMenu = (page, text) => postBy(page, text).getByRole("button", { name: /^Options for the post by/ });
 
-  test("posts show 'up to p. n'; the posts further on are one line with Update my page; there is one Write a post button", async ({ page, app: _app }) => {
+  test("posts are grouped by the plan's parts, newest first, with This week on the part that holds the target; parts further on are one closed line each", async ({ page, app: _app }) => {
     await page.goto("/clubs/5");
     await expect(panel(page).getByRole("button", { name: "Write a post", exact: true })).toBeVisible();
-    await expect(panel(page).locator(".bv-club-locked")).toHaveText("2 posts unlock at p. 310. Update my page");
-    await expect(panel(page).locator(".bv-club-post")).toHaveCount(2); // the locked and hidden ones draw no rows
+    await expect(panel(page).getByRole("heading", { level: 3 })).toHaveText(["Part 2 · p. 101–240This week"]);
+    await expect(panel(page).getByText("This week", { exact: true })).toBeVisible();
+    await expect(panel(page).getByText("Part 3 · p. 241–380", { exact: true })).toBeVisible();
+    await expect(panel(page).getByText("1 post unlocks at p. 310.", { exact: true })).toBeVisible();
+    await expect(panel(page).getByText("Part 4 · p. 381–880", { exact: true })).toBeVisible();
+    await expect(panel(page).getByText("1 post unlocks at p. 450.", { exact: true })).toBeVisible();
+    await expect(postCount(page)).toHaveCount(2); // the locked and hidden ones draw no posts
     await expect(postBy(page, "Ana")).toContainText("up to p. 205 ·");
-    await expect(panel(page).getByText("Unlocks at")).toHaveCount(0);
+    await expect(panel(page).getByRole("button", { name: "Update my page" })).toHaveCount(0); // the page has the one Update my page button
   });
 
-  test("the locked-posts line opens Update my page in the same sheet as This week", async ({ page, app: _app }) => {
+  test("when you are behind, This week sits on the closed line of the part that holds the club's target", async ({ page, app }) => {
+    app.posts = [{ id: 31, locked: true, unlocks_at: { unit: "pages", value: 150 }, author: { name: "Sam" }, created_at: "2026-11-20T10:00:00Z" }];
     await page.goto("/clubs/5");
-    await panel(page).getByRole("button", { name: "Update my page" }).click();
-    await expect(page.getByRole("dialog", { name: "Update my page" }).getByLabel("Page or % for Middlemarch")).toBeVisible();
+    const line = panel(page).getByRole("listitem").filter({ hasText: "Part 2 · p. 101–240" });
+    await expect(line).toContainText("This week");
+    await expect(line).toContainText("1 post unlocks at p. 150.");
+  });
+
+  test("a club with no plan shows one list with no part headings, and the closed posts as one line", async ({ page, app }) => {
+    app.books[0].checkpoints = []; app.books[0].ends_on = null;
+    await page.goto("/clubs/5");
+    await expect(postCount(page)).toHaveCount(2);
+    await expect(panel(page).getByRole("heading", { level: 3 })).toHaveCount(0);
+    await expect(panel(page).getByText("2 posts unlock at p. 310.", { exact: true })).toBeVisible();
   });
 
   test("one post further on reads in the singular; a post with no spoiler page says 'no spoilers'; with no posts the empty state shows", async ({ page, app }) => {
     app.posts = [{ id: 31, locked: true, unlocks_at: { unit: "pages", value: 310 }, author: { name: "Sam" }, created_at: "2026-11-20T10:00:00Z" },
       { id: 33, body: "For everyone.", author: { name: "Ana", initials: "A", patron: false }, mine: false, anchor: null, created_at: "2026-11-20T10:00:00Z", edited_at: null }];
     await page.goto("/clubs/5");
-    await expect(panel(page).locator(".bv-club-locked")).toHaveText("1 post unlocks at p. 310. Update my page");
+    await expect(panel(page).getByText("1 post unlocks at p. 310.", { exact: true })).toBeVisible();
     await expect(postBy(page, "For everyone.")).toContainText("no spoilers ·");
     app.posts = [];
     await page.goto("/clubs/5");
     await expect(panel(page).getByText("No posts yet.", { exact: true })).toBeVisible();
   });
 
-  test("Write a post: a labelled sheet; Spoilers up to page starts at your page, with its help line, and the post is sent with it", async ({ page, app }) => {
+  test("Write a post: Spoilers up to page starts at your page and its field shows only then, with its help line, and the post is sent with it", async ({ page, app }) => {
     await page.goto("/clubs/5");
     await page.getByRole("button", { name: "Write a post", exact: true }).click();
     const sheet = page.getByRole("dialog", { name: "Write a post" });
     await expect(sheet.getByLabel("Your post")).toHaveAttribute("placeholder", "What did you think?");
-    await expect(sheet.getByLabel("Spoilers up to page")).toHaveValue("212");
+    await expect(sheet.getByRole("radio", { name: "Spoilers up to page" })).toBeChecked();
+    await expect(sheet.getByRole("radio", { name: "No spoilers" })).not.toBeChecked();
+    await expect(sheet.getByRole("textbox", { name: "Spoilers up to page" })).toHaveValue("212");
     await expect(sheet.getByText("Hidden from anyone who hasn’t reached this page.", { exact: true })).toBeVisible();
-    await expect(sheet.getByRole("switch", { name: "No spoilers" })).not.toBeChecked();
+    await expect(sheet.getByRole("switch")).toHaveCount(0);
     await expect(sheet.getByRole("button", { name: "Post", exact: true })).toBeDisabled();
     await sheet.getByLabel("Your post").fill("Loving the Lydgate chapters.");
     await sheet.getByRole("button", { name: "Post", exact: true }).click();
@@ -267,18 +324,18 @@ test.describe("Discussion", () => {
     expect(sent(app, "POST", "/clubs/5/books/11/posts")[0].body).toEqual({ body: "Loving the Lydgate chapters.", anchor_unit: "pages", anchor_value: 212 });
   });
 
-  test("the No spoilers switch shows the post to everyone and greys out the page; a page left empty sends no anchor", async ({ page, app }) => {
+  test("No spoilers shows the post to everyone and hides the page field; a page left empty sends no anchor", async ({ page, app }) => {
     await page.goto("/clubs/5");
     await page.getByRole("button", { name: "Write a post", exact: true }).click();
     let sheet = page.getByRole("dialog", { name: "Write a post" });
-    await sheet.getByRole("switch", { name: "No spoilers" }).check({ force: true });
-    await expect(sheet.getByLabel("Spoilers up to page")).toBeDisabled();
+    await sheet.getByRole("radio", { name: "No spoilers" }).check({ force: true });
+    await expect(sheet.getByRole("textbox", { name: "Spoilers up to page" })).toHaveCount(0);
     await sheet.getByLabel("Your post").fill("For everyone.");
     await sheet.getByRole("button", { name: "Post", exact: true }).click();
     await expect(sheet).toHaveCount(0);
     await page.getByRole("button", { name: "Write a post", exact: true }).click();
     sheet = page.getByRole("dialog", { name: "Write a post" });
-    await sheet.getByLabel("Spoilers up to page").fill("");
+    await sheet.getByRole("textbox", { name: "Spoilers up to page" }).fill("");
     await sheet.getByLabel("Your post").fill("No page.");
     await sheet.getByRole("button", { name: "Post", exact: true }).click();
     await expect(sheet).toHaveCount(0);
@@ -290,18 +347,14 @@ test.describe("Discussion", () => {
     await page.goto("/clubs/5");
     await page.getByRole("button", { name: "Write a post", exact: true }).click();
     const sheet = page.getByRole("dialog", { name: "Write a post" });
-    await expect(sheet.getByLabel("Spoilers up to page")).toHaveValue("");
-    await sheet.getByRole("switch", { name: "No spoilers" }).check({ force: true });
+    await expect(sheet.getByRole("textbox", { name: "Spoilers up to page" })).toHaveValue("");
+    await sheet.getByRole("radio", { name: "No spoilers" }).check({ force: true });
     await sheet.getByLabel("Your post").fill("Starting soon.");
     await sheet.getByRole("button", { name: "Post", exact: true }).click();
     await expect(sheet).toHaveCount(0);
     expect(sent(app, "POST", "/clubs/5/books/11/posts")[0].body).toEqual({ body: "Starting soon.", anchor_unit: "pages", anchor_value: 0 });
-    const quiet = page.getByRole("region", { name: "This week" }).getByRole("button", { name: "Update my page" });
+    const quiet = page.getByRole("region", { name: "Now reading" }).getByRole("button", { name: "Update my page" });
     expect(await quiet.evaluate(node => getComputedStyle(node).textDecorationLine)).not.toContain("underline"); // no underline at rest
-    const title = page.getByRole("region", { name: "This week" }).getByRole("link", { name: "Middlemarch" });
-    expect(await title.evaluate(node => getComputedStyle(node).textDecorationLine)).toBe("none");
-    await title.hover();
-    expect(await title.evaluate(node => getComputedStyle(node).textDecorationLine)).toBe("underline");
     await quiet.click();
     await expect(page.getByRole("dialog", { name: "Update my page" })).toBeVisible();
   });
@@ -311,7 +364,7 @@ test.describe("Discussion", () => {
     await page.goto("/clubs/5");
     await page.getByRole("button", { name: "Write a post", exact: true }).click();
     const sheet = page.getByRole("dialog", { name: "Write a post" });
-    await sheet.getByLabel("Spoilers up to page").fill("500");
+    await sheet.getByRole("textbox", { name: "Spoilers up to page" }).fill("500");
     await sheet.getByLabel("Your post").fill("Too far");
     await sheet.getByRole("button", { name: "Post", exact: true }).click();
     await expect(sheet.getByRole("alert")).toHaveText("Choose a page you’ve reached. You’re on p. 212.");
@@ -382,7 +435,7 @@ test.describe("Discussion", () => {
   test("Older posts loads the next page of posts and then goes", async ({ page, app }) => {
     app.older = [{ id: 20, body: "An older post.", author: { name: "Ana", initials: "A", patron: false }, mine: false, anchor: { unit: "pages", value: 90 }, created_at: "2026-11-10T10:00:00Z", edited_at: null }];
     await page.goto("/clubs/5");
-    await expect(panel(page).locator(".bv-club-post")).toHaveCount(2);
+    await expect(postCount(page)).toHaveCount(2);
     await panel(page).getByRole("button", { name: "Older posts" }).click();
     await expect(postBy(page, "An older post.")).toContainText("up to p. 90");
     await expect(panel(page).getByRole("button", { name: "Older posts" })).toHaveCount(0);
@@ -392,24 +445,24 @@ test.describe("Discussion", () => {
 // ---- Books -------------------------------------------------------------------------------------------------------------------
 
 test.describe("Books tab", () => {
-  const titleLinks = panel => panel.locator(".bv-club-title a").evaluateAll(nodes => nodes.map(node => [node.textContent, node.getAttribute("href")]));
+  const titleLinks = panel => panel.locator(".bvb-row-title a").evaluateAll(nodes => nodes.map(node => [node.textContent, node.getAttribute("href")]));
 
-  test("owners see one primary Add a book, then Now reading with its plan, Up next (several, dated or not) and Read together, newest first", async ({ page, app: _app }) => {
+  test("owners see Add a book as a text button on Up next's heading, then Now reading with its plan, Up next (several, dated or not) and Read together, newest first", async ({ page, app: _app }) => {
     await page.goto("/clubs/5?tab=books");
     const panel = page.getByRole("region", { name: "Books" });
-    await expect(panel.locator(".bv-button--primary")).toHaveText("Add a book");
-    const order = await panel.locator(".bv-club-label").allTextContents();
-    expect(order).toEqual(["Now reading", "Up next", "Read together"]);
-    await expect(panel.getByRole("region", { name: "Now reading" }).locator(".bv-club-author")).toHaveText("George Eliot");
-    await expect(panel.locator(".bv-club-plan")).toHaveText("p. 100 by 21 Nov · p. 240 by 5 Dec · p. 380 by 19 Dec · end 2 Jan");
-    await expect(panel.locator(".bv-club-plan b")).toHaveText("p. 240 by 5 Dec");
+    await expect(panel.getByRole("button", { name: "Add a book", exact: true })).toBeVisible();
+    await expect(panel.locator(".bvb-btn--primary")).toHaveCount(0);
+    await expect(panel.getByRole("heading", { level: 2 })).toHaveText(["Now reading", "Up next", "Read together"]);
+    await expect(panel.getByRole("region", { name: "Now reading" }).locator(".bvb-row-detail").getByText("George Eliot")).toBeVisible();
+    await expect(panel.getByText("p. 100 by 21 Nov · p. 240 by 5 Dec · p. 380 by 19 Dec · end 2 Jan", { exact: true })).toBeVisible();
+    await expect(panel.locator("b")).toHaveText("p. 240 by 5 Dec");
     const up = panel.getByRole("region", { name: "Up next" });
-    await expect(up.locator(".bv-club-book")).toHaveCount(2);
-    await expect(up.locator(".bv-club-book").nth(0)).toContainText("From 2 Jan");
-    await expect(up.locator(".bv-club-book").nth(1)).toContainText("The Remains of the Day");
-    await expect(up.locator(".bv-club-book").nth(1)).toContainText("No date yet");
+    await expect(up.getByRole("listitem")).toHaveCount(2);
+    await expect(up.getByRole("listitem").nth(0)).toContainText("From 2 Jan");
+    await expect(up.getByRole("listitem").nth(1)).toContainText("The Remains of the Day");
+    await expect(up.getByRole("listitem").nth(1)).toContainText("No date yet");
     const past = panel.getByRole("region", { name: "Read together" });
-    await expect(past.locator(".bv-club-book")).toHaveText([/Emma\s*Oct 2026/, /Persuasion\s*Aug 2026/]);
+    await expect(past.getByRole("listitem")).toHaveText([/Emma\s*Oct 2026/, /Persuasion\s*Aug 2026/]);
     expect(await titleLinks(panel)).toEqual([["Middlemarch", "/book/1"], ["Nineteen Eighty-Four", "/book/2"], ["The Remains of the Day", "/book/4"], ["Emma", "/book/3"], ["Persuasion", "/book/5"]]);
   });
 
@@ -428,13 +481,13 @@ test.describe("Books tab", () => {
 
   test("each book has one menu: Now reading, Up next and Read together hold their own actions", async ({ page, app: _app }) => {
     await page.goto("/clubs/5?tab=books");
-    await page.getByRole("button", { name: "More actions for Middlemarch" }).click();
+    await page.getByRole("button", { name: "Options for Middlemarch" }).click();
     expect(await items(page)).toEqual(["Edit reading plan", "Finish this book", "Remove book"]);
     await page.keyboard.press("Escape");
-    await page.getByRole("button", { name: "More actions for Nineteen Eighty-Four" }).click();
+    await page.getByRole("button", { name: "Options for Nineteen Eighty-Four" }).click();
     expect(await items(page)).toEqual(["Start reading now", "Remove book"]);
     await page.keyboard.press("Escape");
-    await page.getByRole("button", { name: "More actions for Emma" }).click();
+    await page.getByRole("button", { name: "Options for Emma" }).click();
     expect(await items(page)).toEqual(["Remove from history"]);
   });
 
@@ -474,12 +527,13 @@ test.describe("Books tab", () => {
     await expect(plan.getByLabel("Finish by")).toHaveValue("2026-12-20"); // four weeks from today
     await expect(plan.getByLabel("Split into")).toHaveValue("4");
     await expect(plan.locator("#bv-plan-parts option:checked")).toHaveText("4 parts");
-    await expect(plan.locator(".bv-club-plan-preview li")).toHaveText([/Part 1\s*to p\. 65 by 29 Nov/, /Part 2\s*to p\. 129 by 6 Dec/, /Part 3\s*to p\. 194 by 13 Dec/, /Part 4\s*End by 20 Dec/]);
+    await expect(plan.getByRole("listitem")).toHaveText([/Part 1\s*to p\. 65 by 29 Nov/, /Part 2\s*to p\. 129 by 6 Dec/, /Part 3\s*to p\. 194 by 13 Dec/, /Part 4\s*End by 20 Dec/]);
     await plan.getByRole("button", { name: "Save plan", exact: true }).click();
-    await expect.poll(() => app.requests.filter(request => request.method === "POST" && request.path === "/clubs/5/books/13/checkpoints").map(request => request.body)).toEqual([
-      { unit: "pages", value: 65, due_on: "2026-11-29" }, { unit: "pages", value: 129, due_on: "2026-12-06" }, { unit: "pages", value: 194, due_on: "2026-12-13" }]);
-    expect(app.requests.filter(request => request.method === "PATCH" && request.path === "/clubs/5/books/13").map(request => request.body)).toEqual([{ ends_on: "2026-12-20" }]);
-    await expect(page.getByRole("region", { name: "Now reading" }).locator(".bv-club-plan")).toContainText("end 20 Dec");
+    // One call saves the end date and every checkpoint together.
+    await expect.poll(() => sent(app, "PUT", "/clubs/5/books/13/plan").map(request => request.body)).toEqual([{ ends_on: "2026-12-20", checkpoints: [
+      { unit: "pages", value: 65, due_on: "2026-11-29" }, { unit: "pages", value: 129, due_on: "2026-12-06" }, { unit: "pages", value: 194, due_on: "2026-12-13" }] }]);
+    expect(app.requests.filter(request => request.path.includes("/checkpoints") || (request.method === "PATCH" && request.path === "/clubs/5/books/13"))).toHaveLength(0);
+    await expect(page.getByRole("region", { name: "Books" }).getByText(/end 20 Dec/)).toBeVisible();
   });
 
   test("Skip for now leaves the new current book without a plan", async ({ page, app }) => {
@@ -492,42 +546,51 @@ test.describe("Books tab", () => {
     await page.getByRole("dialog", { name: "The Remains of the Day" }).getByRole("button", { name: "Add to club", exact: true }).click();
     await page.getByRole("dialog", { name: "Reading plan" }).getByRole("button", { name: "Skip", exact: true }).click();
     await expect(page.getByRole("dialog", { name: "Reading plan" })).toHaveCount(0);
-    expect(app.requests.filter(request => request.path.includes("/checkpoints"))).toHaveLength(0);
-    await expect(page.locator(".bv-club-week .bv-club-title")).toHaveText("The Remains of the Day");
+    expect(app.requests.filter(request => request.path.endsWith("/plan") || request.path.includes("/checkpoints"))).toHaveLength(0);
+    await expect(page.locator(".bvb-now-title")).toHaveText("The Remains of the Day");
   });
 
-  test("while the club is reading something, the new book can only go next: no Read it now, and no plan sheet", async ({ page, app }) => {
+  test("Add a book has a Back to the results, and no results say so", async ({ page, app }) => {
+    app.books = app.books.filter(book => book.status !== "current");
+    await page.goto("/clubs/5?tab=books");
+    await page.getByRole("button", { name: "Add a book", exact: true }).click();
+    const sheet = page.getByRole("dialog", { name: "Add a book" });
+    await sheet.getByLabel("Search books").fill("zzzz");
+    await expect(sheet.getByText("No books found.", { exact: true })).toBeVisible();
+    await sheet.getByLabel("Search books").fill("remains");
+    await sheet.getByRole("button", { name: /The Remains of the Day/ }).click();
+    const step = page.getByRole("dialog", { name: "The Remains of the Day" });
+    await step.getByRole("button", { name: "Back", exact: true }).click();
+    await expect(page.getByRole("dialog", { name: "Add a book" }).getByRole("button", { name: /The Remains of the Day/ })).toBeVisible();
+  });
+
+  test("while the club is reading something, the new book can only go next: there is no question, and no plan sheet", async ({ page, app }) => {
     await page.goto("/clubs/5?tab=books");
     await page.getByRole("button", { name: "Add a book", exact: true }).click();
     const sheet = page.getByRole("dialog", { name: "Add a book" });
     await sheet.getByLabel("Search books").fill("persuasion");
     await sheet.getByRole("button", { name: /Persuasion/ }).click();
-    const step = page.getByRole("dialog", { name: "Persuasion" });
-    await expect(step.getByRole("radio", { name: "Read it now" })).toHaveCount(0);
-    await expect(step.getByRole("radio", { name: "Read it next" })).toBeChecked();
-    await step.getByRole("button", { name: "Add to club", exact: true }).click();
-    expect(sent(app, "POST", "/clubs/5/books")[0].body).toEqual({ book_id: 5, status: "upcoming" });
     await expect(page.getByRole("dialog")).toHaveCount(0);
+    expect(sent(app, "POST", "/clubs/5/books")[0].body).toEqual({ book_id: 5, status: "upcoming" });
   });
 
   // ---- the reading plan ----
 
   test("Edit reading plan starts from the saved plan, and Save plan replaces its checkpoints and the end date; Cancel does nothing", async ({ page, app }) => {
     await page.goto("/clubs/5?tab=books");
-    await page.getByRole("button", { name: "More actions for Middlemarch" }).click();
+    await page.getByRole("button", { name: "Options for Middlemarch" }).click();
     await page.getByRole("menuitem", { name: "Edit reading plan" }).click();
     const plan = page.getByRole("dialog", { name: "Reading plan" });
     await expect(plan.getByLabel("Finish by")).toHaveValue("2027-01-02");
     await expect(plan.getByLabel("Split into")).toHaveValue("4"); // three checkpoints and the end
     await plan.getByRole("button", { name: "Cancel" }).click();
-    expect(app.requests.filter(request => request.path.includes("/checkpoints") || (request.method === "PATCH" && request.path.startsWith("/clubs/5/books/")))).toHaveLength(0);
-    await page.getByRole("button", { name: "More actions for Middlemarch" }).click();
+    expect(app.requests.filter(request => request.path.endsWith("/plan") || (request.method === "PATCH" && request.path.startsWith("/clubs/5/books/")))).toHaveLength(0);
+    await page.getByRole("button", { name: "Options for Middlemarch" }).click();
     await page.getByRole("menuitem", { name: "Edit reading plan" }).click();
     await page.getByRole("dialog", { name: "Reading plan" }).getByLabel("Split into").selectOption("2");
     await page.getByRole("dialog", { name: "Reading plan" }).getByRole("button", { name: "Save plan", exact: true }).click();
-    await expect.poll(() => app.requests.filter(request => request.method === "DELETE" && /\/checkpoints\/\d+$/.test(request.path)).length).toBe(3);
-    await expect.poll(() => app.requests.filter(request => request.method === "POST" && request.path === "/clubs/5/books/11/checkpoints").map(request => request.body.value)).toEqual([440]);
-    await expect.poll(() => app.requests.filter(request => request.method === "PATCH" && request.path === "/clubs/5/books/11").map(request => request.body)).toEqual([{ ends_on: "2027-01-02" }]);
+    await expect.poll(() => sent(app, "PUT", "/clubs/5/books/11/plan").map(request => request.body)).toEqual([{ ends_on: "2027-01-02", checkpoints: [{ unit: "pages", value: 440, due_on: "2026-12-13" }] }]);
+    expect(app.requests.filter(request => request.path.includes("/checkpoints"))).toHaveLength(0);
   });
 
   test("the Reading plan item in the club menu opens the same sheet", async ({ page, app: _app }) => {
@@ -541,24 +604,24 @@ test.describe("Books tab", () => {
 
   test("Finish this book with a next book: it asks first, then makes the current book past and the next one current", async ({ page, app }) => {
     await page.goto("/clubs/5?tab=books");
-    await page.getByRole("button", { name: "More actions for Middlemarch" }).click();
+    await page.getByRole("button", { name: "Options for Middlemarch" }).click();
     await page.getByRole("menuitem", { name: "Finish this book" }).click();
     const ask = page.getByRole("dialog", { name: "Finish Middlemarch?" });
     await expect(ask.getByText("It moves to Read together. Nineteen Eighty-Four becomes the club’s book.", { exact: true })).toBeVisible();
     await ask.getByRole("button", { name: "Cancel" }).click();
     expect(advances(app)).toHaveLength(0);
-    await page.getByRole("button", { name: "More actions for Middlemarch" }).click();
+    await page.getByRole("button", { name: "Options for Middlemarch" }).click();
     await page.getByRole("menuitem", { name: "Finish this book" }).click();
     await page.getByRole("dialog", { name: "Finish Middlemarch?" }).getByRole("button", { name: "Finish book", exact: true }).click();
     await expect.poll(() => advances(app)).toEqual([{ path: "/clubs/5/books/11/advance", body: { next_club_book_id: 12 } }]);
-    await expect(page.locator(".bv-club-week .bv-club-title")).toHaveText("Nineteen Eighty-Four");
-    await expect(page.getByRole("region", { name: "Read together" }).locator(".bv-club-book").first()).toContainText("Middlemarch");
+    await expect(page.locator(".bvb-now-title")).toHaveText("Nineteen Eighty-Four");
+    await expect(page.getByRole("region", { name: "Read together" }).getByRole("listitem").first()).toContainText("Middlemarch");
   });
 
   test("Finish this book with no next book says so, and only makes the book past", async ({ page, app }) => {
     app.books = app.books.filter(book => book.status !== "upcoming");
     await page.goto("/clubs/5?tab=books");
-    await page.getByRole("button", { name: "More actions for Middlemarch" }).click();
+    await page.getByRole("button", { name: "Options for Middlemarch" }).click();
     await page.getByRole("menuitem", { name: "Finish this book" }).click();
     const ask = page.getByRole("dialog", { name: "Finish Middlemarch?" });
     await expect(ask.getByText("It moves to Read together. No next book yet.", { exact: true })).toBeVisible();
@@ -570,7 +633,7 @@ test.describe("Books tab", () => {
     app.failAdvance = true;
     await page.goto("/clubs/5?tab=books");
     const reads = () => sent(app, "GET", "/clubs/5").length, before = reads();
-    await page.getByRole("button", { name: "More actions for Middlemarch" }).click();
+    await page.getByRole("button", { name: "Options for Middlemarch" }).click();
     await page.getByRole("menuitem", { name: "Finish this book" }).click();
     const ask = page.getByRole("dialog", { name: "Finish Middlemarch?" });
     await ask.getByRole("button", { name: "Finish book", exact: true }).click();
@@ -582,33 +645,33 @@ test.describe("Books tab", () => {
 
   test("Start reading now while another book is current asks to finish it first, then makes it past and the chosen book current", async ({ page, app }) => {
     await page.goto("/clubs/5?tab=books");
-    await page.getByRole("button", { name: "More actions for The Remains of the Day" }).click();
+    await page.getByRole("button", { name: "Options for The Remains of the Day" }).click();
     await page.getByRole("menuitem", { name: "Start reading now" }).click();
     const ask = page.getByRole("dialog", { name: "Finish Middlemarch first?" });
     await expect(ask.getByText("Middlemarch moves to Read together, and The Remains of the Day becomes the club’s book.", { exact: true })).toBeVisible();
     await ask.getByRole("button", { name: "Cancel" }).click();
     expect(advances(app)).toHaveLength(0);
-    await page.getByRole("button", { name: "More actions for The Remains of the Day" }).click();
+    await page.getByRole("button", { name: "Options for The Remains of the Day" }).click();
     await page.getByRole("menuitem", { name: "Start reading now" }).click();
     await page.getByRole("dialog", { name: "Finish Middlemarch first?" }).getByRole("button", { name: "Finish and start", exact: true }).click();
     await expect.poll(() => advances(app)).toEqual([{ path: "/clubs/5/books/11/advance", body: { next_club_book_id: 14 } }]);
-    await expect(page.locator(".bv-club-week .bv-club-title")).toHaveText("The Remains of the Day");
+    await expect(page.locator(".bvb-now-title")).toHaveText("The Remains of the Day");
   });
 
   test("Start reading now with nothing current makes the book current at once, with no ask", async ({ page, app }) => {
     app.books = app.books.filter(book => book.status !== "current");
     await page.goto("/clubs/5?tab=books");
-    await page.getByRole("button", { name: "More actions for Nineteen Eighty-Four" }).click();
+    await page.getByRole("button", { name: "Options for Nineteen Eighty-Four" }).click();
     await page.getByRole("menuitem", { name: "Start reading now" }).click();
     await expect.poll(() => app.requests.filter(request => request.method === "PATCH" && request.path.startsWith("/clubs/5/books/")).map(request => `${request.path} ${request.body.status}`)).toEqual(["/clubs/5/books/12 current"]);
-    await expect(page.locator(".bv-club-week .bv-club-title")).toHaveText("Nineteen Eighty-Four");
+    await expect(page.locator(".bvb-now-title")).toHaveText("Nineteen Eighty-Four");
   });
 
   test("if Finish and start fails, the save error shows and the club is fetched again", async ({ page, app }) => {
     app.failAdvance = true;
     await page.goto("/clubs/5?tab=books");
     const reads = () => sent(app, "GET", "/clubs/5").length, before = reads();
-    await page.getByRole("button", { name: "More actions for The Remains of the Day" }).click();
+    await page.getByRole("button", { name: "Options for The Remains of the Day" }).click();
     await page.getByRole("menuitem", { name: "Start reading now" }).click();
     const ask = page.getByRole("dialog", { name: "Finish Middlemarch first?" });
     await ask.getByRole("button", { name: "Finish and start", exact: true }).click();
@@ -622,25 +685,25 @@ test.describe("Books tab", () => {
     test(`${action} from ${section}: it asks with a danger button, Cancel does nothing, and confirming deletes the book`, async ({ page, app }) => {
       await page.goto("/clubs/5?tab=books");
       const region = page.getByRole("region", { name: section });
-      await region.getByRole("button", { name: `More actions for ${title}` }).click();
+      await region.getByRole("button", { name: `Options for ${title}` }).click();
       await page.getByRole("menuitem", { name: action }).click();
       const ask = page.getByRole("dialog", { name: `Remove ${title} from the club?` });
       await expect(ask.getByText("Its reading plan and posts are deleted too. This can’t be undone.", { exact: true })).toBeVisible();
-      await expect(ask.getByRole("button", { name: action, exact: true })).toHaveClass(/bv-button--danger/);
+      await expect(ask.getByRole("button", { name: action, exact: true })).toHaveClass(/bvb-btn--danger/);
       await ask.getByRole("button", { name: "Cancel" }).click();
       expect(app.requests.filter(request => request.method === "DELETE" && request.path.startsWith("/clubs/5/books/"))).toHaveLength(0);
-      await region.getByRole("button", { name: `More actions for ${title}` }).click();
+      await region.getByRole("button", { name: `Options for ${title}` }).click();
       await page.getByRole("menuitem", { name: action }).click();
       await page.getByRole("dialog", { name: `Remove ${title} from the club?` }).getByRole("button", { name: action, exact: true }).click();
       await expect.poll(() => app.requests.filter(request => request.method === "DELETE" && request.path.startsWith("/clubs/5/books/")).length).toBe(1);
-      await expect(page.getByRole("button", { name: `More actions for ${title}` })).toHaveCount(0);
+      await expect(page.getByRole("button", { name: `Options for ${title}` })).toHaveCount(0);
     });
   }
 
   test("a failed remove uses the existing save error line and keeps the book", async ({ page, app }) => {
     app.failBookDelete = true;
     await page.goto("/clubs/5?tab=books");
-    await page.getByRole("button", { name: "More actions for Nineteen Eighty-Four" }).click();
+    await page.getByRole("button", { name: "Options for Nineteen Eighty-Four" }).click();
     await page.getByRole("menuitem", { name: "Remove book" }).click();
     const ask = page.getByRole("dialog", { name: "Remove Nineteen Eighty-Four from the club?" });
     await ask.getByRole("button", { name: "Remove book", exact: true }).click();
@@ -649,7 +712,7 @@ test.describe("Books tab", () => {
 
   test("removing the current book does not promote an upcoming one", async ({ page, app }) => {
     await page.goto("/clubs/5?tab=books");
-    await page.getByRole("button", { name: "More actions for Middlemarch" }).click();
+    await page.getByRole("button", { name: "Options for Middlemarch" }).click();
     await page.getByRole("menuitem", { name: "Remove book" }).click();
     await page.getByRole("dialog", { name: "Remove Middlemarch from the club?" }).getByRole("button", { name: "Remove book", exact: true }).click();
     await expect(page.getByRole("region", { name: "Now reading" })).toHaveCount(0);
@@ -663,25 +726,87 @@ test.describe("Books tab", () => {
 test.describe("Members tab", () => {
   const noShare = page => page.addInitScript(() => { Object.defineProperty(navigator, "share", { value: undefined, configurable: true }); });
 
-  test("your own row is first, with the Share my progress switch; the others show their role and place as text; six rows, then See all", async ({ page, app: _app }) => {
+  test("the Share my progress switch row comes first, then your own row, then the others nearest your page first, with their role and place as text", async ({ page, app: _app }) => {
     await page.goto("/clubs/5?tab=members");
     const panel = page.getByRole("region", { name: "Members" });
-    await expect(panel.getByRole("button", { name: "Invite people", exact: true })).toBeVisible();
     await expect(panel.getByText("8 of 25 places used", { exact: true })).toBeVisible();
-    const rows = panel.locator(".bv-club-members > li");
-    await expect(rows).toHaveCount(6);
-    await expect(rows.nth(0)).toContainText("You");
-    await expect(rows.nth(0)).toContainText("owner · not sharing");
+    const rows = panel.getByRole("listitem");
+    await expect(rows).toHaveCount(9); // the switch row and all eight members (no more than 12, so no See all)
+    await expect(rows.nth(0)).toContainText("Share my progress");
     await expect(rows.nth(0).getByRole("switch", { name: "Share my progress" })).not.toBeChecked();
-    await expect(rows.nth(1)).toContainText("Ana");
-    await expect(rows.nth(1)).toContainText("p. 260");
+    await expect(rows.nth(0)).toContainText("Members see the page you’re on.");
+    await expect(rows.nth(1)).toContainText("You");
+    await expect(rows.nth(1)).toContainText("owner · not sharing");
     await expect(rows.nth(2)).toContainText("Sam");
     await expect(rows.nth(2)).toContainText("admin · p. 180");
-    await expect(rows.nth(3)).toContainText("not sharing");
-    await expect(panel.getByText("Members see the page you’re on.", { exact: true })).toBeVisible();
-    await panel.getByRole("button", { name: "See all 8" }).click();
-    await expect(rows).toHaveCount(8);
+    await expect(rows.nth(3)).toContainText("Ana");
+    await expect(rows.nth(3)).toContainText("p. 260");
+    await expect(rows.nth(4)).toContainText("not sharing");
     await expect(panel.getByRole("button", { name: /^See all/ })).toHaveCount(0);
+  });
+
+  test("anyone whose avatar would touch yours joins a stack just before your marker (behind you) or just after it (ahead), never under it; it re-clusters on resize", async ({ page, app }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    app.myProgress = { state: "reading", unit: "pages", value: 245 }; // Ana is on p. 260: 15 pages ahead, but one avatar covers about 60 pages at 390px
+    await page.goto("/clubs/5");
+    const edge = page.getByRole("region", { name: "Now reading" }).getByRole("group", { name: "Where the club is in Middlemarch" });
+    const apart = async (other, mineName) => { const a = await edge.getByRole("img", { name: other }).boundingBox(), m = await edge.getByRole("img", { name: mineName }).boundingBox(); return { a, m }; };
+    let { a, m } = await apart("Ana, p. 260", "You, p. 245");
+    expect(a.x).toBeGreaterThanOrEqual(m.x + m.width - 1); // ahead: after your marker
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    ({ a, m } = await apart("Ana, p. 260", "You, p. 245"));
+    expect(a.x + a.width <= m.x + 1 || a.x >= m.x + m.width - 1).toBe(true); // still not under it
+    app.myProgress = { state: "reading", unit: "pages", value: 190 }; // Sam is on p. 180: behind you
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/clubs/5");
+    ({ a, m } = await apart("Sam, p. 180", "You, p. 190"));
+    expect(a.x + a.width).toBeLessThanOrEqual(m.x + 1); // behind: before your marker
+  });
+
+  test("a club of 300 shows the five nearest your page, then See all 300, which opens a sheet with everyone sorted by page; the fore-edge is a density strip with only you marked", async ({ page, app }) => {
+    app.count = 300; app.sharing = 200; app.plus = true; app.myProgress = { state: "reading", unit: "pages", value: 212 };
+    app.summary = { sharing: 200, bins: Array.from({ length: 48 }, (_, index) => 1 + (index % 7)) };
+    await page.goto("/clubs/5?tab=members");
+    const panel = page.getByRole("region", { name: "Members" });
+    await expect(panel.getByRole("listitem")).toHaveCount(6); // the switch row and five members
+    await panel.getByRole("button", { name: "See all 300" }).click();
+    const sheet = page.getByRole("dialog", { name: "Members" });
+    await expect(sheet.getByRole("listitem")).toHaveCount(300);
+    const edge = page.getByRole("region", { name: "Now reading" }).getByRole("group", { name: "Where the club is in Middlemarch" });
+    await expect(edge.locator(".bvb-clubedge-hist")).toHaveCount(1);
+    await expect(edge.getByRole("img")).toHaveCount(1); // only you
+    await expect(page.getByRole("region", { name: "Now reading" }).getByText(/members are past it$/)).toBeVisible();
+  });
+
+  test("the club detail's own progress and exact past_target are used when the server sends them", async ({ page, app }) => {
+    app.count = 300; app.sharing = 200; app.plus = true; app.meProgress = { state: "reading", unit: "pages", value: 200, total: 880 };
+    app.summary = { sharing: 200, bins: Array.from({ length: 48 }, () => 4), past_target: 99 };
+    await page.goto("/clubs/5");
+    const card = page.getByRole("region", { name: "Now reading" });
+    await expect(card.getByText("You’re on p. 200.", { exact: true })).toBeVisible(); // the members list says 212
+    await expect(card.getByText("99 members are past it")).toBeVisible();
+    await expect(card.getByRole("img", { name: "You, p. 200" })).toBeVisible();
+  });
+
+  test("replies: the first three come with the post, and the rest are fetched when the thread opens; a reply is added from its own sheet", async ({ page, app }) => {
+    const reply = (id, name, body) => ({ id, body, author: { name, initials: name[0], patron: false, role: null }, mine: false, anchor: null, created_at: `2026-11-20T1${id % 10}:00:00Z`, edited_at: null });
+    const all = [reply(61, "Ana", "First."), reply(62, "Sam", "Second."), reply(63, "Tom", "Third."), reply(64, "Jo", "Fourth."), reply(65, "Ida", "Fifth.")];
+    app.posts = [{ id: 30, body: "A post with replies.", author: { name: "Ana", initials: "A", patron: false, role: null }, mine: false, anchor: { unit: "pages", value: 205 }, created_at: "2026-11-20T10:00:00Z", edited_at: null, reply_count: 5, replies: all.slice(0, 3) }];
+    app.replyStore = { 30: all };
+    await page.goto("/clubs/5");
+    const panel = page.getByRole("region", { name: "Discussion" });
+    await expect(panel.getByText("First.")).toHaveCount(0); // collapsed
+    await panel.getByRole("button", { name: "5 replies" }).click();
+    await expect(panel.getByText("Fifth.")).toBeVisible();
+    expect(sent(app, "GET", "/clubs/5/posts/30/replies")).toHaveLength(1);
+    await panel.getByRole("button", { name: "Reply to Ana" }).click();
+    const sheet = page.getByRole("dialog", { name: "Reply" });
+    await expect(sheet.getByRole("radio")).toHaveCount(0); // a reply takes its post's part: no spoiler choice
+    await sheet.getByLabel("Reply to Ana").fill("Sixth.");
+    await sheet.getByRole("button", { name: "Post", exact: true }).click();
+    await expect(panel.getByText("Sixth.")).toBeVisible();
+    expect(sent(app, "POST", "/clubs/5/posts/30/replies")[0].body).toEqual({ body: "Sixth." });
+    await expect(panel.getByRole("button", { name: "6 replies" })).toBeVisible();
   });
 
   test("the switch shares your progress, says Sharing on or off, and your row shows your page once it's on", async ({ page, app }) => {
@@ -690,38 +815,41 @@ test.describe("Members tab", () => {
     await panel.getByRole("switch", { name: "Share my progress" }).check({ force: true });
     await expect(panel.getByRole("status")).toHaveText("Sharing on");
     expect(sent(app, "PATCH", "/clubs/5/me")[0].body).toEqual({ share_progress: true });
-    await expect(panel.locator(".bv-club-members > li").first()).toContainText("owner · p. 212");
+    await expect(panel.getByRole("listitem").nth(1)).toContainText("owner · p. 212");
     await panel.getByRole("switch", { name: "Share my progress" }).uncheck({ force: true });
     await expect(panel.getByRole("status")).toHaveText("Sharing off");
     expect(sent(app, "PATCH", "/clubs/5/me").map(request => request.body)).toEqual([{ share_progress: true }, { share_progress: false }]);
   });
 
-  test("members see the list and their own row, with no Invite people, no places line, no tappable rows and a Leave club button at the bottom", async ({ page, app }) => {
+  test("members see the list and their own row, with no places line and no tappable rows; their menu has Leave club", async ({ page, app }) => {
     app.myRole = "member";
     await page.goto("/clubs/5?tab=members");
     const panel = page.getByRole("region", { name: "Members" });
-    await expect(panel.locator(".bv-club-members > li").first()).toContainText("You");
-    await expect(panel.getByRole("button", { name: "Invite people" })).toHaveCount(0);
+    await expect(panel.getByRole("listitem").nth(1)).toContainText("You");
     await expect(panel.getByText(/places used/)).toHaveCount(0);
-    await expect(panel.locator(".bv-club-members button")).toHaveCount(0);
-    await expect(panel.getByRole("button", { name: "Leave club", exact: true })).toBeVisible();
+    await expect(panel.getByRole("button", { name: /^(Rae|Ana|Sam|Priya)/ })).toHaveCount(0);
+    await menu(page);
+    expect(await items(page)).toEqual(["Leave club"]);
   });
 
   test("an owner who is alone in the club has no Leave club", async ({ page, app }) => {
     app.count = 1;
     await page.goto("/clubs/5?tab=members");
-    await expect(page.getByRole("button", { name: "Leave club" })).toHaveCount(0);
+    await menu(page);
+    expect(await items(page)).not.toContain("Leave club");
   });
 
   test("Leave club asks first, and Cancel does nothing", async ({ page, app }) => {
     app.myRole = "member";
     await page.goto("/clubs/5?tab=members");
-    await page.getByRole("button", { name: "Leave club", exact: true }).click();
+    await menu(page);
+    await page.getByRole("menuitem", { name: "Leave club" }).click();
     const ask = page.getByRole("dialog", { name: "Leave Tuesday Readers?" });
     await expect(ask.getByText("You’ll need a new invite to rejoin.", { exact: true })).toBeVisible();
     await ask.getByRole("button", { name: "Cancel" }).click();
     expect(sent(app, "POST", "/clubs/5/leave")).toHaveLength(0);
-    await page.getByRole("button", { name: "Leave club", exact: true }).click();
+    await menu(page);
+    await page.getByRole("menuitem", { name: "Leave club" }).click();
     await page.getByRole("dialog", { name: "Leave Tuesday Readers?" }).getByRole("button", { name: "Leave club", exact: true }).click();
     await expect(page).toHaveURL(/\/clubs$/);
     expect(sent(app, "POST", "/clubs/5/leave")).toHaveLength(1);
@@ -731,7 +859,8 @@ test.describe("Members tab", () => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await noShare(page);
     await page.goto("/clubs/5?tab=members");
-    await page.getByRole("button", { name: "Invite people", exact: true }).click();
+    await menu(page);
+    await page.getByRole("menuitem", { name: "Invite people" }).click();
     const sheet = page.getByRole("dialog", { name: "Invite people" });
     await expect(sheet.getByText("The link works until 5 Dec. 17 places left.", { exact: true })).toBeVisible();
     await expect(sheet.getByRole("button", { name: "Stop this link" })).toBeVisible();
@@ -748,7 +877,8 @@ test.describe("Members tab", () => {
   test("Share invite link uses the phone's share sheet when there is one, and copies nothing then", async ({ page, app }) => {
     await page.addInitScript(() => { window.__shared = null; Object.defineProperty(navigator, "share", { value: async data => { window.__shared = data; }, configurable: true }); });
     await page.goto("/clubs/5?tab=members");
-    await page.getByRole("button", { name: "Invite people", exact: true }).click();
+    await menu(page);
+    await page.getByRole("menuitem", { name: "Invite people" }).click();
     const sheet = page.getByRole("dialog", { name: "Invite people" });
     await expect(sheet.getByRole("button", { name: "Stop this link" })).toBeVisible();
     await sheet.getByRole("button", { name: "Share invite link", exact: true }).click();
@@ -764,7 +894,8 @@ test.describe("Members tab", () => {
     await noShare(page);
     await page.goto("/clubs/5?tab=members");
     await expect(page.getByText(/places used/)).toHaveCount(0);
-    await page.getByRole("button", { name: "Invite people", exact: true }).click();
+    await menu(page);
+    await page.getByRole("menuitem", { name: "Invite people" }).click();
     await page.getByRole("dialog", { name: "Invite people" }).getByRole("button", { name: "Share invite link", exact: true }).click();
     await expect(page.getByText("The link works until 5 Dec.", { exact: true })).toBeVisible();
   });
@@ -773,7 +904,7 @@ test.describe("Members tab", () => {
     app.count = 25;
     await page.goto("/clubs/5?tab=members");
     await expect(page.getByText("Your club is full.", { exact: true })).toBeVisible();
-    await expect(page.getByText("Club Plus removes the limit.", { exact: true })).toBeVisible();
+    await expect(page.getByText(/Club Plus removes the limit\./)).toBeVisible();
   });
 
   test("today's backend (no member_limit): the places line has no Change link and a full owner club keeps the Club Plus notice", async ({ page, app: _app }) => {
@@ -821,24 +952,24 @@ test.describe("Members tab", () => {
     app.limit = 25; app.count = 25;
     await page.goto("/clubs/5?tab=members");
     await expect(page.getByText("Your club is full.", { exact: true })).toBeVisible();
-    await expect(page.getByText("Club Plus removes the limit.", { exact: true })).toBeVisible();
+    await expect(page.getByText(/Club Plus removes the limit\./)).toBeVisible();
     await expect(page.getByRole("button", { name: "Add places" })).toHaveCount(0);
   });
 
   test("tapping a member opens their sheet, with role, place and the date they joined: an owner can make a member admin, and an admin a member again", async ({ page, app }) => {
     await page.goto("/clubs/5?tab=members");
-    await page.getByRole("button", { name: /^Ana/ }).click();
+    const panel = page.getByRole("region", { name: "Members" });
+    await panel.getByRole("button", { name: /^Ana/ }).click();
     const sheet = page.getByRole("dialog", { name: "Ana" });
-    await expect(sheet.getByText("Member · p. 260", { exact: true })).toBeVisible();
-    await expect(sheet.getByText("Joined 1 Nov", { exact: true })).toBeVisible();
+    await expect(sheet.getByText("Member · p. 260 · Joined 1 Nov", { exact: true })).toBeVisible();
     await expect(sheet.getByRole("button", { name: "Make admin", exact: true })).toBeVisible();
     await expect(sheet.getByRole("button", { name: "Remove from club", exact: true })).toBeVisible();
     await expect(sheet.getByRole("button", { name: "Make member" })).toHaveCount(0);
     await sheet.getByRole("button", { name: "Make admin", exact: true }).click();
     await expect.poll(() => app.requests.filter(request => request.method === "PATCH" && request.path === `/clubs/5/members/${memberId(1)}`).map(request => request.body)).toEqual([{ role: "admin" }]);
-    await page.getByRole("button", { name: /^Sam/ }).click();
+    await panel.getByRole("button", { name: /^Sam/ }).click();
     const admin = page.getByRole("dialog", { name: "Sam" });
-    await expect(admin.getByText("Admin · p. 180", { exact: true })).toBeVisible();
+    await expect(admin.getByText("Admin · p. 180 · Joined 1 Nov", { exact: true })).toBeVisible();
     await expect(admin.getByRole("button", { name: "Make member", exact: true })).toBeVisible();
     await admin.getByRole("button", { name: "Make member", exact: true }).click();
     await expect.poll(() => app.requests.filter(request => request.method === "PATCH" && request.path === `/clubs/5/members/${memberId(2)}`).map(request => request.body)).toEqual([{ role: "member" }]);
@@ -846,7 +977,7 @@ test.describe("Members tab", () => {
 
   test("Remove from club asks first: Cancel does nothing, Remove acts", async ({ page, app }) => {
     await page.goto("/clubs/5?tab=members");
-    await page.getByRole("button", { name: /^Priya/ }).click();
+    await page.getByRole("region", { name: "Members" }).getByRole("button", { name: /^Priya/ }).click();
     await page.getByRole("dialog", { name: "Priya" }).getByRole("button", { name: "Remove from club", exact: true }).click();
     const ask = page.getByRole("dialog", { name: "Remove Priya from the club?" });
     await expect(ask.getByText("They’ll need a new invite to rejoin.", { exact: true })).toBeVisible();
@@ -860,9 +991,10 @@ test.describe("Members tab", () => {
   test("an admin can remove a member but has no role changes, and cannot act on the owner or another admin", async ({ page, app }) => {
     app.myRole = "admin";
     await page.goto("/clubs/5?tab=members");
-    await expect(page.getByRole("button", { name: /^Rae/ })).toHaveCount(0); // the owner
-    await expect(page.getByRole("button", { name: /^You/ })).toHaveCount(0); // you
-    await page.getByRole("button", { name: /^Priya/ }).click();
+    const panel = page.getByRole("region", { name: "Members" });
+    await expect(panel.getByRole("button", { name: /^Rae/ })).toHaveCount(0); // the owner
+    await expect(panel.getByRole("button", { name: /^You/ })).toHaveCount(0); // you
+    await panel.getByRole("button", { name: /^Priya/ }).click();
     const sheet = page.getByRole("dialog", { name: "Priya" });
     await expect(sheet.getByRole("button", { name: "Remove from club", exact: true })).toBeVisible();
     await expect(sheet.getByRole("button", { name: /Make (admin|member)/ })).toHaveCount(0);
@@ -872,31 +1004,32 @@ test.describe("Members tab", () => {
 // ---- the "…" menu --------------------------------------------------------------------------------------------------------
 
 test.describe("the club menu", () => {
-  test("owner: Edit club, Reading plan, Reported posts (n), Delete club; nothing about sharing, inviting or leaving", async ({ page, app: _app }) => {
+  test("owner: Invite people, Edit club, Reading plan, Add past books, Reported posts (n), then Leave club and Delete club last", async ({ page, app: _app }) => {
     await page.goto("/clubs/5");
     await menu(page);
-    await expect.poll(() => items(page)).toEqual(["Edit club", "Reading plan", "Add past books", "Reported posts (2)", "Delete club"]);
+    await expect.poll(() => items(page)).toEqual(["Invite people", "Edit club", "Reading plan", "Add past books", "Reported posts (2)", "Leave club", "Delete club"]);
   });
 
   test("admin: the same without Delete club", async ({ page, app }) => {
     app.myRole = "admin";
     await page.goto("/clubs/5");
     await menu(page);
-    await expect.poll(() => items(page)).toEqual(["Edit club", "Reading plan", "Add past books", "Reported posts (2)"]);
+    await expect.poll(() => items(page)).toEqual(["Invite people", "Edit club", "Reading plan", "Add past books", "Reported posts (2)", "Leave club"]);
   });
 
-  test("members have no menu in the header at all", async ({ page, app }) => {
+  test("members have a menu in the header with only Leave club", async ({ page, app }) => {
     app.myRole = "member";
     await page.goto("/clubs/5");
     await expect(page.getByRole("heading", { name: "Tuesday Readers", level: 1 })).toBeVisible();
-    await expect(page.getByRole("button", { name: "More actions for this club" })).toHaveCount(0);
+    await menu(page);
+    expect(await items(page)).toEqual(["Leave club"]);
   });
 
   test("with no current book there is no Reading plan item", async ({ page, app }) => {
     app.books = app.books.filter(book => book.status !== "current");
     await page.goto("/clubs/5");
     await menu(page);
-    await expect.poll(() => items(page)).toEqual(["Edit club", "Add past books", "Reported posts (2)", "Delete club"]);
+    await expect.poll(() => items(page)).toEqual(["Invite people", "Edit club", "Add past books", "Reported posts (2)", "Leave club", "Delete club"]);
   });
 
   test("Delete club (owner) asks with the full warning; Cancel does nothing, and confirming deletes and goes to /clubs", async ({ page, app }) => {
@@ -940,9 +1073,11 @@ test("Reported posts lists each with its author, how often it was reported, its 
   const first = sheet.locator("li", { hasText: "Priya" });
   await expect(first).toContainText("reported 3 times");
   await expect(first).toContainText("A post that was reported.");
-  await expect(first.locator(".bv-club-reason")).toHaveText(["“Spoils the ending”", "“Rude”"]);
+  await expect(first.getByText("“Spoils the ending”")).toBeVisible();
+  await expect(first.getByText("“Rude”")).toBeVisible();
+  await expect(first.getByRole("button")).toHaveText(["Keep it", "Remove it"]); // side by side under the post
   await expect(sheet.locator("li", { hasText: "Jo" })).toContainText("reported 1 time");
-  await expect(sheet.locator("li", { hasText: "Jo" }).locator(".bv-club-reason")).toHaveCount(0);
+  await expect(sheet.locator("li", { hasText: "Jo" }).getByText(/^“/)).toHaveCount(0);
   await first.getByRole("button", { name: "Keep it" }).click();
   await expect.poll(() => sent(app, "POST", "/clubs/5/posts/41/review").map(request => request.body)).toEqual([{ action: "restore" }]);
   await expect(sheet.locator("li", { hasText: "Priya" })).toHaveCount(0);
@@ -967,7 +1102,7 @@ for (const scheme of ["light", "dark"]) for (const [width, height, zoom] of [[32
     for (const tab of ["discussion", "books", "members"]) {
       await page.goto(`/clubs/5?tab=${tab}`);
       if (zoom) await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
-      await expect(page.getByRole("region", { name: "This week" })).toBeVisible();
+      await expect(page.getByRole("region", { name: "Now reading" }).first()).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${tab} scrolls sideways`).toBe(true);
       if (shots && !zoom && width !== 320) await page.screenshot({ path: `${shots}/club-${tab}-${width}-${scheme}.png`, fullPage: true });

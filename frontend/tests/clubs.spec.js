@@ -7,7 +7,7 @@ import { expect, sent, test, TOKEN } from "./support/clubsFixture.js";
 test("the clubs list is at /clubs and shows each club with its book, next checkpoint and the reader's page", async ({ page, app: _app }) => {
   await page.goto("/clubs");
   await expect(page.getByRole("heading", { name: "Your clubs", level: 1 })).toBeVisible();
-  const card = page.locator(".bv-club-card");
+  const card = page.getByRole("main").getByRole("link", { name: /Tuesday Readers/ });
   await expect(card).toContainText("Tuesday Readers");
   await expect(card).toContainText("8 members · Now reading Middlemarch");
   await expect(card).toContainText("Read to p. 240 by Sat 5 Dec · you’re on p. 212");
@@ -42,7 +42,7 @@ test.describe("join page", () => {
     await expect(page.getByRole("heading", { name: "Tuesday Readers", level: 1 })).toBeVisible();
     await expect(page.getByText("8 members · private, invite-only", { exact: true })).toBeVisible();
     await expect(page.getByText("Now reading", { exact: true })).toBeVisible();
-    await expect(page.locator(".bv-club-author")).toHaveText("George Eliot");
+    await expect(page.locator(".bvb-row-detail", { hasText: "George Eliot" })).toBeVisible();
     const here = encodeURIComponent(`/c/${TOKEN}`);
     await expect(page.getByRole("link", { name: "Sign up to join" })).toHaveAttribute("href", `/register?ref=club&returnTo=${here}`);
     await expect(page.getByRole("link", { name: "Sign in", exact: true })).toHaveAttribute("href", `/login?returnTo=${here}`);
@@ -105,8 +105,8 @@ for (const scheme of ["light", "dark"]) for (const [width, height] of [[390, 844
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path} scrolls sideways`).toBe(true);
       if (shots) await page.screenshot({ path: `${shots}/${name}-${width}-${scheme}.png`, fullPage: true });
     };
-    await check("/clubs", "list", () => expect(page.locator(".bv-club-card")).toContainText("Read to p. 240"));
-    await check("/clubs/5", "club", () => expect(page.locator(".bv-club-week")).toBeVisible());
+    await check("/clubs", "list", () => expect(page.getByRole("main").getByRole("link", { name: /Tuesday Readers/ })).toContainText("Read to p. 240"));
+    await check("/clubs/5", "club", () => expect(page.getByRole("region", { name: "Now reading" }).first()).toBeVisible());
     app.guest = true;
     await check(`/c/${TOKEN}`, "join", () => expect(page.getByRole("link", { name: "Sign up to join" })).toBeVisible());
   });

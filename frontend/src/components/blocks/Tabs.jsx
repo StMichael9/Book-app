@@ -16,7 +16,7 @@ export function Tabs({ label, tabs, value, defaultValue, onChange, tone = "paper
   return <div className="bvb-tabset">
     <div className={`bvb-tabs${tone === "band" ? " bvb-tabs--band" : ""}`} role="tablist" aria-label={label} onKeyDown={keys}>
       {tabs.map(tab => <button key={tab.id} ref={node => { refs.current[tab.id] = node; }} type="button" role="tab" id={`${id}-${tab.id}`} className="bvb-tab bvb-tap"
-        aria-selected={tab.id === selected} aria-controls={`${id}-panel`} tabIndex={tab.id === selected ? 0 : -1} onClick={() => pick(tab.id)}>{tab.label}{tab.count ? <small>{tab.count}</small> : null}</button>)}
+        aria-selected={tab.id === selected} aria-controls={`${id}-panel`} tabIndex={tab.id === selected ? 0 : -1} onClick={() => pick(tab.id)}>{tab.label}{tab.count ? <><span className="bv-sr-only"> </span><small>{tab.count}</small></> : null}</button>)}
     </div>
     {children && <div className="bvb-tabpanel" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-${selected}`} tabIndex={0}>{typeof children === "function" ? children(selected) : children}</div>}
   </div>;
