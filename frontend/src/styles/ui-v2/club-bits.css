@@ -72,3 +72,4 @@
   .bv-root .bvb-club .bvb-club-hero { margin-inline: calc(var(--bv-space-4) * -1); padding-inline: var(--bv-space-4); }
   .bv-root .bvb-club .bvb-chips { margin-inline: calc(var(--bv-space-4) * -1); padding-inline: var(--bv-space-4); }
 }
+.bv-root .bvb-week { font-style: normal; font-weight: 600; font-size: var(--bv-fs-helper); color: var(--bv-green); }

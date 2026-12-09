@@ -63,6 +63,12 @@ test("saving the last page offers Finished the book? inside the sheet: Yes, fini
   await sheet.getByRole("button", { name: "Save page", exact: true }).click();
   const ask = page.getByRole("dialog", { name: "Finished the book?" });
   await expect(ask).toBeVisible();
+  // The fill, your marker and the "You're on" line all come from the saved page.
+  const card = page.getByRole("region", { name: "Now reading" });
+  await expect(card.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
+  await expect(card.getByRole("img", { name: "You, p. 880" })).toBeVisible();
+  await expect(card.getByText("You’re on p. 880.")).toBeVisible();
+  await expect.poll(() => card.getByRole("progressbar").evaluate(bar => bar.firstElementChild.getBoundingClientRect().width / bar.getBoundingClientRect().width)).toBeGreaterThan(0.99);
   await ask.getByRole("button", { name: "Yes, finished", exact: true }).click();
   await expect(ask).toHaveCount(0);
   const patches = app.requests.filter(request => request.method === "PATCH" && request.path.startsWith("/me/reading-attempts/")).map(request => request.body);
@@ -272,6 +278,14 @@ test.describe("Discussion", () => {
     await expect(postCount(page)).toHaveCount(2); // the locked and hidden ones draw no posts
     await expect(postBy(page, "Ana")).toContainText("up to p. 205 ·");
     await expect(panel(page).getByRole("button", { name: "Update my page" })).toHaveCount(0); // the page has the one Update my page button
+  });
+
+  test("when you are behind, This week sits on the closed line of the part that holds the club's target", async ({ page, app }) => {
+    app.posts = [{ id: 31, locked: true, unlocks_at: { unit: "pages", value: 150 }, author: { name: "Sam" }, created_at: "2026-11-20T10:00:00Z" }];
+    await page.goto("/clubs/5");
+    const line = panel(page).getByRole("listitem").filter({ hasText: "Part 2 · p. 101–240" });
+    await expect(line).toContainText("This week");
+    await expect(line).toContainText("1 post unlocks at p. 150.");
   });
 
   test("a club with no plan shows one list with no part headings, and the closed posts as one line", async ({ page, app }) => {
@@ -729,6 +743,14 @@ test.describe("Members tab", () => {
     await expect(rows.nth(3)).toContainText("p. 260");
     await expect(rows.nth(4)).toContainText("not sharing");
     await expect(panel.getByRole("button", { name: /^See all/ })).toHaveCount(0);
+  });
+
+  test("members within 10 pages of you stack just before your marker, never under it", async ({ page, app }) => {
+    app.myProgress = { state: "reading", unit: "pages", value: 255 }; // Ana is on p. 260
+    await page.goto("/clubs/5");
+    const edge = page.getByRole("region", { name: "Now reading" }).getByRole("group", { name: "Where the club is in Middlemarch" });
+    const ana = await edge.getByRole("img", { name: "Ana, p. 260" }).boundingBox(), me = await edge.getByRole("img", { name: "You, p. 255" }).boundingBox();
+    expect(ana.x + ana.width).toBeLessThanOrEqual(me.x + 1);
   });
 
   test("a club of 300 shows the five nearest your page, then See all 300, which opens a sheet with everyone sorted by page; the fore-edge is a density strip with only you marked", async ({ page, app }) => {

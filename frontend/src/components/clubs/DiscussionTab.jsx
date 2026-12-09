@@ -132,7 +132,7 @@ export default function DiscussionTab({ clubId, book, myPage, myName = "", isMod
         <ListRows>{list.map(row)}</ListRows></section>)}
       {empty && !request.loading && <p className="bvb-shape-sub">{NO_POSTS}</p>}
       {(closed.length > 0 || unplaced.length > 0) && <ListRows>
-        {closed.map(({ part, list }) => <ListRow key={part.number} full lead={<RowIcon icon={Lock} />} title={partRange(part.number, part.from, part.to)} detail={unlockAt(list.length, lowestUnlock(list))} action={<span />} />)}
+        {closed.map(({ part, list }) => <ListRow key={part.number} full lead={<RowIcon icon={Lock} />} title={<>{partRange(part.number, part.from, part.to)}{part.number === week && <> <em className="bvb-week">{THIS_WEEK}</em></>}</>} detail={unlockAt(list.length, lowestUnlock(list))} action={<span />} />)}
         {unplaced.length > 0 && <ListRow full lead={<RowIcon icon={Lock} />} title={unlockAt(unplaced.length, lowestUnlock(unplaced))} action={<span />} />}</ListRows>}
     </>}
     {error && <p className="bvb-field-error" role="alert">{error}</p>}

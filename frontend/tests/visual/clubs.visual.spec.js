@@ -85,32 +85,33 @@ for (const [theme, width, height] of VARIANTS) {
 test("club review shots", async ({ page, app }) => {
   test.skip(!process.env.CLUB_SHOTS, "Set CLUB_SHOTS=<folder> to write the review screenshots.");
   mkdirSync(process.env.CLUB_SHOTS, { recursive: true });
+  const settle = () => page.waitForTimeout(600); // the fore-edge fill moves for 300ms when the page changes
   const shoot = async (name, theme, width, height, path = "/clubs/5", heading = "Tuesday Readers") => { await open(page, path, heading, theme, width, height); return `${process.env.CLUB_SHOTS}/${name}-${width}-${theme}.png`; };
   for (const [theme, width, height] of [["dark", 390, 844], ["light", 1440, 1000]]) {
     fillClub(app);
-    await page.screenshot({ path: await shoot("club", theme, width, height), fullPage: true });
-    for (const tab of ["books", "members"]) { await page.getByRole("tab", { name: new RegExp(`^${tab}`, "i") }).click(); await page.screenshot({ path: `${process.env.CLUB_SHOTS}/club-${tab}-${width}-${theme}.png`, fullPage: true }); }
+    await settle(); await page.screenshot({ path: await shoot("club", theme, width, height), fullPage: true });
+    for (const tab of ["books", "members"]) { await page.getByRole("tab", { name: new RegExp(`^${tab}`, "i") }).click(); await settle(); await page.screenshot({ path: `${process.env.CLUB_SHOTS}/club-${tab}-${width}-${theme}.png`, fullPage: true }); }
     await page.getByRole("tab", { name: /^Discussion/ }).click();
     await page.getByRole("button", { name: "3 replies" }).click();
-    await page.screenshot({ path: `${process.env.CLUB_SHOTS}/club-thread-${width}-${theme}.png`, fullPage: true });
+    await settle(); await page.screenshot({ path: `${process.env.CLUB_SHOTS}/club-thread-${width}-${theme}.png`, fullPage: true });
     await page.getByRole("button", { name: "Write a post" }).click();
-    await page.screenshot({ path: `${process.env.CLUB_SHOTS}/club-write-sheet-${width}-${theme}.png` });
+    await settle(); await page.screenshot({ path: `${process.env.CLUB_SHOTS}/club-write-sheet-${width}-${theme}.png` });
     await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Update my page" }).click();
-    await page.screenshot({ path: `${process.env.CLUB_SHOTS}/club-update-page-${width}-${theme}.png` });
+    await settle(); await page.screenshot({ path: `${process.env.CLUB_SHOTS}/club-update-page-${width}-${theme}.png` });
     await page.getByLabel("Page or %").fill("880");
     await page.getByRole("button", { name: "Save page", exact: true }).click();
     await expect(page.getByRole("dialog", { name: "Finished the book?" })).toBeVisible();
-    await page.screenshot({ path: `${process.env.CLUB_SHOTS}/club-finished-step-${width}-${theme}.png` });
+    await settle(); await page.screenshot({ path: `${process.env.CLUB_SHOTS}/club-finished-step-${width}-${theme}.png` });
     await page.keyboard.press("Escape");
     if (!(await page.getByRole("button", { name: "Reply to Ana" }).count())) await page.getByRole("button", { name: "3 replies" }).click(); // a saved page refreshes the club and closes threads
     await page.getByRole("button", { name: "Reply to Ana" }).click();
-    await page.screenshot({ path: `${process.env.CLUB_SHOTS}/club-reply-sheet-${width}-${theme}.png` });
+    await settle(); await page.screenshot({ path: `${process.env.CLUB_SHOTS}/club-reply-sheet-${width}-${theme}.png` });
     await page.keyboard.press("Escape");
     fillBigClub(app);
-    await page.screenshot({ path: await shoot("club-big", theme, width, height), fullPage: true });
+    await settle(); await page.screenshot({ path: await shoot("club-big", theme, width, height), fullPage: true });
     fillClub(app); app.meeting = undefined; app.suggestions = undefined; app.pinned = undefined; app.posts = [];
-    await page.screenshot({ path: await shoot("club-empty", theme, width, height), fullPage: true });
-    await page.screenshot({ path: await shoot("clubs-list", theme, width, height, "/clubs", "Your clubs"), fullPage: true });
+    await settle(); await page.screenshot({ path: await shoot("club-empty", theme, width, height), fullPage: true });
+    await settle(); await page.screenshot({ path: await shoot("clubs-list", theme, width, height, "/clubs", "Your clubs"), fullPage: true });
   }
 });
