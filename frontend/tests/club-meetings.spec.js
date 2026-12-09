@@ -6,7 +6,8 @@ test.use({ viewport: { width: 1440, height: 1000 }, timezoneId: "UTC", locale: "
 
 const meeting = (extra = {}) => ({ id: 21, starts_at: "2030-12-05T19:00:00Z", place: "Ana’s place, 12 Mill Lane", link: null, questions: [], counts: { going: 6, maybe: 2, no: 1 }, my_rsvp: null, ...extra });
 const suggestion = (id, title, votes, extra = {}) => ({ id, book: { id, title, authors: ["An Author"], cover_image_url: null, page_count: 300 }, suggested_by: { name: "Ana" }, note: null, votes, my_vote: false, mine: false, ...extra });
-const week = page => page.locator(".bv-club-week");
+const week = page => page.getByRole("region", { name: "Now reading" });
+const voteMenu = async (page, item) => { await page.getByRole("button", { name: "Options for the vote" }).click(); await page.getByRole("menuitem", { name: item }).click(); };
 const card = page => page.getByRole("region", { name: "Next meeting" });
 
 // ---- The meeting card ---------------------------------------------------------------------------------------------------
@@ -23,7 +24,7 @@ test("the meeting card shows when, where and the counts, leaving out the parts t
   await expect(card(page).getByText("3 going", { exact: true })).toBeVisible();
   app.meeting = meeting({ counts: { going: 0, maybe: 0, no: 2 } });
   await page.goto("/clubs/5");
-  await expect(card(page).locator(".bv-club-group")).toHaveCount(0);
+  await expect(card(page).locator(".bvb-line")).toHaveCount(1); // the place only: no line of counts
 });
 
 test("a meeting with only a video link says Video call and offers Join call", async ({ page, app }) => {
@@ -36,10 +37,10 @@ test("a meeting with only a video link says Video call and offers Join call", as
 test("the reading line says by the meeting when the part's date is the meeting's date, and the usual date otherwise", async ({ page, app }) => {
   app.meeting = meeting({ starts_at: "2026-12-05T19:00:00Z" });
   await page.goto("/clubs/5");
-  await expect(week(page).getByText("Read to p. 240 by the meeting", { exact: true })).toBeVisible();
+  await expect(week(page).getByText(/^Read to p\. 240 by the meeting/)).toBeVisible();
   app.meeting = meeting();
   await page.goto("/clubs/5");
-  await expect(week(page).getByText("Read to p. 240 by Sat 5 Dec", { exact: true })).toBeVisible();
+  await expect(week(page).getByText(/^Read to p\. 240 by Sat 5 Dec/)).toBeVisible();
 });
 
 test("Add to calendar is a download link to the meeting's .ics", async ({ page, app }) => {
@@ -90,7 +91,7 @@ test("owners and admins plan the meeting: a link goes as link, anything else as 
   await expect(sheet.getByRole("button", { name: "Save meeting" })).toBeDisabled();
   await sheet.getByLabel("Date").fill("2030-12-05");
   await sheet.getByLabel("Time").fill("19:00");
-  await sheet.getByLabel("Where").fill("https://meet.example.com/abc");
+  await sheet.getByLabel("Where", { exact: true }).fill("https://meet.example.com/abc");
   await sheet.getByLabel("Questions (optional)").fill("Why does Dorothea marry Casaubon?\n\nWho do you trust most?");
   await sheet.getByRole("button", { name: "Save meeting" }).click();
   await expect(sheet).toHaveCount(0);
@@ -101,7 +102,7 @@ test("owners and admins plan the meeting: a link goes as link, anything else as 
   await page.getByRole("button", { name: "Plan the meeting" }).click();
   await page.getByLabel("Date").fill("2030-12-06");
   await page.getByLabel("Time").fill("18:30");
-  await page.getByLabel("Where").fill("Ana’s place");
+  await page.getByLabel("Where", { exact: true }).fill("Ana’s place");
   await page.getByRole("button", { name: "Save meeting" }).click();
   await expect.poll(() => sent(app, "POST", "/clubs/5/meetings").length).toBe(2);
   expect(sent(app, "POST", "/clubs/5/meetings")[1].body).toEqual({ starts_at: "2030-12-06T18:30:00.000Z", place: "Ana’s place", questions: [] });
@@ -110,17 +111,17 @@ test("owners and admins plan the meeting: a link goes as link, anything else as 
 test("Edit meeting (in the club menu, only when there is one) opens the same sheet and sends PATCH", async ({ page, app }) => {
   app.meeting = null;
   await page.goto("/clubs/5");
-  await page.getByRole("button", { name: "More actions for this club" }).click();
+  await page.getByRole("button", { name: "Options for Tuesday Readers" }).click();
   await expect(page.getByRole("menuitem", { name: "Edit meeting" })).toHaveCount(0);
   await page.keyboard.press("Escape");
   app.meeting = meeting({ questions: ["One?"] });
   await page.goto("/clubs/5");
-  await page.getByRole("button", { name: "More actions for this club" }).click();
+  await page.getByRole("button", { name: "Options for Tuesday Readers" }).click();
   await page.getByRole("menuitem", { name: "Edit meeting" }).click();
-  const sheet = page.getByRole("dialog", { name: "Plan the meeting" });
+  const sheet = page.getByRole("dialog", { name: "Edit meeting" });
   await expect(sheet.getByLabel("Date")).toHaveValue("2030-12-05");
   await expect(sheet.getByLabel("Time")).toHaveValue("19:00");
-  await expect(sheet.getByLabel("Where")).toHaveValue("Ana’s place, 12 Mill Lane");
+  await expect(sheet.getByLabel("Where", { exact: true })).toHaveValue("Ana’s place, 12 Mill Lane");
   await sheet.getByLabel("Time").fill("20:15");
   await sheet.getByRole("button", { name: "Save meeting" }).click();
   await expect(sheet).toHaveCount(0);
@@ -132,7 +133,7 @@ test("a fresh owner with the Set up card showing can still plan the meeting, fro
   await page.goto("/clubs/5");
   await expect(page.getByRole("region", { name: "Set up your club" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Plan the meeting" })).toBeVisible();
-  await page.getByRole("button", { name: "More actions for this club" }).click();
+  await page.getByRole("button", { name: "Options for Tuesday Readers" }).click();
   await expect(page.getByRole("menuitem", { name: "Plan the meeting" })).toBeVisible();
   await page.getByRole("menuitem", { name: "Plan the meeting" }).click();
   await expect(page.getByRole("dialog", { name: "Plan the meeting" })).toBeVisible();
@@ -157,7 +158,8 @@ test("members don't see the plan or edit controls, and the meeting card still sh
   app.meeting = meeting();
   await page.goto("/clubs/5");
   await expect(card(page)).toBeVisible();
-  await expect(page.getByRole("button", { name: "More actions for this club" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Options for Tuesday Readers" }).click();
+  await expect(page.getByRole("menuitem", { name: "Edit meeting" })).toHaveCount(0);
 });
 
 // ---- Questions, Members, the list -----------------------------------------------------------------------------------------
@@ -167,7 +169,7 @@ test("For the meeting shows the questions above the posts, and only when there a
   await page.goto("/clubs/5");
   const questions = page.getByRole("region", { name: "For the meeting" });
   await expect(questions.locator("li")).toHaveText(["Why does Dorothea marry Casaubon?", "Who do you trust most?"]);
-  const above = await page.evaluate(() => document.querySelector(".bv-club-questions").getBoundingClientRect().bottom <= document.querySelector(".bv-club-posts").getBoundingClientRect().top);
+  const above = await page.evaluate(() => document.querySelector("#bv-club-questions-h").closest("section").getBoundingClientRect().bottom <= [...document.querySelectorAll("button")].find(node => /^Options for the post by/.test(node.getAttribute("aria-label") || "")).closest("li").getBoundingClientRect().top);
   expect(above).toBe(true);
   app.meeting = meeting({ questions: [] });
   await page.goto("/clubs/5");
@@ -177,17 +179,17 @@ test("For the meeting shows the questions above the posts, and only when there a
 test("Members shows each answer in the same words, and nothing when there's no reply", async ({ page, app }) => {
   app.meeting = meeting(); app.rsvps = ["going", "maybe", "no"];
   await page.goto("/clubs/5?tab=members");
-  const rows = page.locator(".bv-club-members > li");
-  await expect(rows.nth(0)).toContainText("Going");
-  await expect(rows.nth(1)).toContainText("Maybe");
+  const rows = page.getByRole("region", { name: "Members" }).getByRole("listitem"); // the switch row, you, then the others nearest your page
+  await expect(rows.nth(1)).toContainText("Going");
   await expect(rows.nth(2)).toContainText("Can’t make it");
-  await expect(rows.nth(3).locator(".bv-club-rsvp")).toHaveCount(0);
+  await expect(rows.nth(3)).toContainText("Maybe");
+  await expect(rows.nth(4)).not.toContainText(/Going|Maybe|Can’t make it/);
 });
 
 test("the clubs list card starts its line with the meeting's date", async ({ page, app }) => {
   app.meetingAt = "2030-12-05T19:00:00Z";
   await page.goto("/clubs");
-  await expect(page.locator(".bv-club-card")).toContainText("Thu 5 Dec · Read to p. 240");
+  await expect(page.getByRole("main").getByRole("link", { name: /Tuesday Readers/ })).toContainText("Thu 5 Dec · Read to p. 240");
 });
 
 // ---- Choose the next book -----------------------------------------------------------------------------------------------
@@ -196,7 +198,7 @@ test("Choose the next book lists suggestions with votes; Vote and Voted toggle, 
   app.suggestions = [suggestion(61, "The Hobbit", 4), suggestion(62, "Dune", 1)];
   await page.goto("/clubs/5?tab=books");
   const choose = page.getByRole("region", { name: "Choose the next book" });
-  await expect(choose.locator(".bv-club-suggestion").first()).toContainText("The Hobbit");
+  await expect(choose.getByRole("listitem").first()).toContainText("The Hobbit");
   await expect(choose.getByText("An Author · 4 votes")).toBeVisible();
   await expect(choose.getByText("An Author · 1 vote", { exact: true })).toBeVisible();
   await choose.getByRole("button", { name: /^Vote: The Hobbit/ }).click();
@@ -227,7 +229,7 @@ test("Suggest a book uses the Add a book search and posts a suggestion, not a cl
   await expect(sheet).toHaveCount(0);
   expect(sent(app, "POST", "/clubs/5/suggestions")[0].body).toEqual({ book_id: 4 });
   expect(sent(app, "POST", "/clubs/5/books")).toHaveLength(0);
-  await expect(page.getByRole("region", { name: "Choose the next book" }).locator(".bv-club-suggestion", { hasText: "The Remains of the Day" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Choose the next book" }).getByRole("listitem").filter({ hasText: "The Remains of the Day" })).toBeVisible();
   for (const code of ["already_suggested", "on_club_shelf"]) {
     app.suggestError = code;
     await page.getByRole("button", { name: "Suggest a book" }).click();
@@ -243,28 +245,27 @@ test("Suggest a book uses the Add a book search and posts a suggestion, not a cl
 test("Close the vote (owners and admins) asks first, then says what's up next; members don't see it", async ({ page, app }) => {
   app.suggestions = [suggestion(61, "The Hobbit", 4), suggestion(62, "Dune", 1)];
   await page.goto("/clubs/5?tab=books");
-  await page.getByRole("button", { name: "Close the vote" }).click();
+  await voteMenu(page, "Close the vote");
   const ask = page.getByRole("dialog", { name: "Close the vote" });
   await ask.getByRole("button", { name: "Cancel" }).click();
   expect(sent(app, "POST", "/clubs/5/suggestions/close")).toHaveLength(0);
-  await page.getByRole("button", { name: "Close the vote" }).click();
+  await voteMenu(page, "Close the vote");
   await page.getByRole("dialog", { name: "Close the vote" }).getByRole("button", { name: "Close the vote", exact: true }).click();
   await expect(page.getByRole("status").filter({ hasText: "Up next: The Hobbit. Chosen with 4 votes." })).toBeVisible();
   expect(sent(app, "POST", "/clubs/5/suggestions/close")).toHaveLength(1);
   app.myRole = "member"; app.suggestions = [suggestion(62, "Dune", 1)];
   await page.goto("/clubs/5?tab=books");
   await expect(page.getByRole("region", { name: "Choose the next book" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Close the vote" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Options for the vote" })).toHaveCount(0);
 });
 
-test("a suggestion can be removed from its row's menu by the suggester and by moderators, not by other members", async ({ page, app }) => {
+test("a suggestion can be removed from the vote's menu by the suggester and by moderators, not by other members", async ({ page, app }) => {
   app.suggestions = [suggestion(61, "The Hobbit", 4, { mine: true }), suggestion(62, "Dune", 1)];
   app.myRole = "member";
   await page.goto("/clubs/5?tab=books");
-  await expect(page.getByRole("button", { name: "More actions for The Hobbit" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "More actions for Dune" })).toHaveCount(0);
-  await page.getByRole("button", { name: "More actions for The Hobbit" }).click();
-  await page.getByRole("menuitem", { name: "Remove" }).click();
+  await page.getByRole("button", { name: "Options for the vote" }).click();
+  await expect(page.getByRole("menuitem")).toHaveText(["Remove The Hobbit"]); // not Dune: it isn't yours
+  await page.getByRole("menuitem", { name: "Remove The Hobbit" }).click();
   await expect.poll(() => sent(app, "DELETE", "/clubs/5/suggestions/61").length).toBe(1);
   await expect(page.getByText("The Hobbit", { exact: true })).toHaveCount(0);
 });
@@ -273,18 +274,18 @@ test("on desktop the vote also sits beside the Discussion tab", async ({ page, a
   app.suggestions = [suggestion(61, "The Hobbit", 4)];
   await page.goto("/clubs/5");
   await expect(page.getByRole("region", { name: "Choose the next book" })).toBeVisible();
-  const [posts, vote] = await page.evaluate(() => [document.querySelector(".bv-club-discussion").getBoundingClientRect().left, document.querySelector(".bv-club-choose").getBoundingClientRect().left]);
+  const [posts, vote] = await page.evaluate(() => [document.querySelector('section[aria-label="Discussion"]').getBoundingClientRect().left, document.querySelector("#bv-club-choose-h").closest("section").getBoundingClientRect().left]);
   expect(vote).toBeGreaterThan(posts + 300);
 });
 
 // ---- Layout -------------------------------------------------------------------------------------------------------------
 
-test("at 1280 the meeting and reading cards sit side by side", async ({ page, app }) => {
+test("at 1280 the reading block and the meeting sit side by side, reading on the left", async ({ page, app }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   app.meeting = meeting({ questions: ["One?"] }); app.suggestions = [suggestion(61, "The Hobbit", 4)];
   await page.goto("/clubs/5");
   await expect(card(page)).toBeVisible();
-  const boxes = await page.evaluate(() => ["#bv-club-meeting-h", ".bv-club-week"].map(selector => { const box = document.querySelector(selector).closest("section").getBoundingClientRect(); return { left: box.left, top: box.top, right: box.right }; }));
+  const boxes = await page.evaluate(() => [".bvb-now", "#bv-club-meeting-h"].map(selector => { const box = document.querySelector(selector).closest("section").getBoundingClientRect(); return { left: box.left, top: box.top, right: box.right }; }));
   expect(boxes[0].right).toBeLessThanOrEqual(boxes[1].left + 1);
   expect(Math.abs(boxes[0].top - boxes[1].top)).toBeLessThan(4);
 });

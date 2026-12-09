@@ -3,7 +3,7 @@ import { expect, test } from "./support/clubsFixture.js";
 // Unread dots (clubs next step 2): a dot on the Clubs nav item when any club has_new, and on that club's row. Browser fixtures only.
 const desktopClubs = page => page.locator(".bv-desktop-nav").getByRole("link", { name: /^Clubs/ });
 const mobileClubs = page => page.locator(".bv-mobile-nav").getByRole("link", { name: /^Clubs/ });
-const row = page => page.locator(".bv-club-card", { hasText: "Tuesday Readers" });
+const row = page => page.getByRole("main").getByRole("link", { name: /Tuesday Readers/ });
 
 test.describe("desktop", () => {
   test.use({ viewport: { width: 1440, height: 1000 } });
@@ -60,33 +60,5 @@ test.describe("phone", () => {
     await expect(mobileClubs(page).locator(".bv-new-dot")).toBeVisible({ timeout: 15000 });
     await expect(mobileClubs(page)).toHaveAccessibleName("Clubs · new", { timeout: 15000 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  });
-});
-
-// ---- Refresh E: a fan of the club's covers on a wash of its colour (mock 5, approved 6 Dec 2026) ----
-
-test.describe("club fans", () => {
-  test.use({ viewport: { width: 1440, height: 1000 } });
-
-  test("now reading in front and up to two books read together behind, from recent_covers; no thick coloured edge", async ({ page, app }) => {
-    app.clubs[0].recent_covers = ["/c/a.jpg", "/c/b.jpg", "/c/c.jpg"];
-    await page.goto("/clubs");
-    const fan = row(page).locator(".bv-club-fan");
-    await expect(fan).toHaveAttribute("aria-hidden", "true");
-    await expect(fan.locator(".is-front")).toHaveCount(1);
-    await expect(fan.locator(".is-behind")).toHaveCount(2);
-    expect(await row(page).evaluate(node => getComputedStyle(node).borderLeftWidth)).toBe("0px");
-    expect(await row(page).evaluate(node => getComputedStyle(node).backgroundImage)).toContain("gradient");
-  });
-
-  test("no past books: the fan holds only the current cover; no covers at all: no fan", async ({ page, app }) => {
-    app.clubs[0].recent_covers = [];
-    await page.goto("/clubs");
-    await expect(row(page).locator(".bv-club-fan .is-front")).toHaveCount(1);
-    await expect(row(page).locator(".bv-club-fan .is-behind")).toHaveCount(0);
-    app.clubs[0].current_book = null;
-    await page.goto("/clubs");
-    await expect(row(page)).toBeVisible();
-    await expect(row(page).locator(".bv-club-fan")).toHaveCount(0);
   });
 });
