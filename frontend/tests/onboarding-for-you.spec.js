@@ -140,49 +140,30 @@ test("Skip on step 2 goes Home without sending the taps", async ({ page, app }) 
   expect(tasteCalls(app)).toHaveLength(0);
 });
 
-test("the Home nudge shows with no genres, × hides it for good, Start opens /welcome", async ({ page }) => {
+test("Tell us what you like is a row in Start your shelf while no genres are saved, with no banner and no Hide button, and it opens /welcome", async ({ page }) => {
   await page.goto("/home");
-  const nudge = page.getByRole("region", { name: "Tell us what you like" });
-  await expect(nudge).toContainText("Get better picks in under a minute.");
-  await nudge.getByRole("button", { name: "Hide this" }).click();
-  await expect(nudge).toHaveCount(0);
-  await page.reload();
-  await expect(page.getByRole("heading", { name: "Welcome. Let’s fill your first shelf.", exact: true })).toBeVisible();
+  const row = page.getByRole("region", { name: "Start your shelf" }).getByRole("link", { name: /^Tell us what you like/ });
+  await expect(row).toContainText("Get better picks in under a minute.");
+  await expect(page.getByRole("button", { name: "Hide this" })).toHaveCount(0);
   await expect(page.getByRole("region", { name: "Tell us what you like" })).toHaveCount(0);
-});
-
-test("Start on the nudge opens /welcome", async ({ page }) => {
-  await page.goto("/home");
-  await page.getByRole("region", { name: "Tell us what you like" }).getByRole("link", { name: "Start" }).click();
+  await row.click();
   await expect(page).toHaveURL(/\/welcome$/);
 });
 
-test("the nudge does not show once a genre is saved, and just hides with storage blocked", async ({ page, app }) => {
+test("the Tell us what you like row is gone once a genre is saved", async ({ page, app }) => {
   app.preferences = [{ id: 1, tag_id: genreId("fantasy"), source_text: "", tag: { id: genreId("fantasy"), name: "fantasy", type: "genre" } }];
   await page.goto("/home");
   await expect(page.getByRole("heading", { name: "Welcome. Let’s fill your first shelf.", exact: true })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Tell us what you like" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /^Tell us what you like/ })).toHaveCount(0);
 });
 
-test("× works with storage blocked: it hides for the visit", async ({ page }) => {
-  await page.addInitScript(() => { Object.defineProperty(window, "localStorage", { get() { throw new DOMException("blocked", "SecurityError"); } }); });
-  await page.goto("/home");
-  await page.getByRole("button", { name: "Hide this" }).click();
-  await expect(page.getByRole("region", { name: "Tell us what you like" })).toHaveCount(0);
-});
-
-test("the For you row gives genre and author reasons, and no line for taste or popular", async ({ page, app }) => {
+test("a new reader's Home has no For you row, even with genres saved", async ({ page, app }) => {
   app.preferences = [{ id: 1, tag_id: genreId("fantasy"), source_text: "", tag: { id: genreId("fantasy"), name: "fantasy", type: "genre" } }];
   app.forYou = { has_preferences: true, items: REASONS.map((reason, index) => forYouItem(index + 1, reason)) };
   await page.goto("/home");
-  const row = page.getByRole("region", { name: "For you" });
-  await expect(row.getByRole("heading", { name: "For you", exact: true })).toBeVisible();
-  await expect(row.getByRole("listitem")).toHaveCount(4);
-  await expect(row.getByText("Because you like fantasy")).toBeVisible();
-  await expect(row.getByText("More by Fixture Author")).toBeVisible();
-  await expect(row.locator(".bv-for-you-why")).toHaveCount(2);
-  await expect(row.getByRole("link", { name: /Welcome fixture 01/ })).toHaveAttribute("href", "/book/1");
-  expect(app.requests.find(request => request.path === "/me/for-you").query.get("limit")).toBe("20");
+  await expect(page.getByRole("heading", { name: "Welcome. Let’s fill your first shelf.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "For you" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "For you" })).toHaveCount(0);
 });
 
 test("no For you row when has_preferences is false, or when the request fails", async ({ page, app }) => {

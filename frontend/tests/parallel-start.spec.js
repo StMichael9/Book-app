@@ -102,7 +102,7 @@ test("Home: with the hint set, every page request starts before the account chec
   await withHint(page);
   await page.goto("/home");
   await expect(page.getByRole("heading", { name: "Reading now" })).toBeVisible();
-  await expect(page.getByText(OWN.a.title).first()).toBeVisible();
+  await expect(page.getByText(OWN.a.title).filter({ visible: true }).first()).toBeVisible();
   const answered = refreshEnd(app);
   for (const path of ["/me/profile", "/me/reading-capabilities", "/me/home", "/me/library", "/me/stats", "/me/up-next"]) {
     const calls = shelfCalls(app, path);
@@ -189,7 +189,7 @@ test("hint set, access cookie expired, refresh works: each request is retried on
   app.accessExpired = true;
   await withHint(page);
   await page.goto("/home");
-  await expect(page.getByText(OWN.a.title).first()).toBeVisible();
+  await expect(page.getByText(OWN.a.title).filter({ visible: true }).first()).toBeVisible();
   for (const path of ["/me/profile", "/me/reading-capabilities", "/me/home", "/me/library", "/me/stats", "/me/up-next"]) {
     expect(shelfCalls(app, path).length, `${path} is called at most twice`).toBeLessThanOrEqual(2);
     expect(shelfCalls(app, path).at(-1).status, `${path} ends with success`).toBe(200);
@@ -230,7 +230,7 @@ test("a reader who cannot use the new library (older service): the early request
 test("sign out, then another account signs in: nothing of the first account is shown", async ({ page, app: _app }) => {
   await withHint(page);
   await page.goto("/home");
-  await expect(page.getByText(OWN.a.title).first()).toBeVisible();
+  await expect(page.getByText(OWN.a.title).filter({ visible: true }).first()).toBeVisible();
   await page.goto("/settings");
   await page.getByRole("button", { name: "Sign out", exact: true }).click();
   await expect(page).toHaveURL(/\/$/);
@@ -238,7 +238,7 @@ test("sign out, then another account signs in: nothing of the first account is s
   await page.getByLabel("Email address").fill("b@example.test");
   await page.getByLabel(/^password$/i).fill("correct horse battery");
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page.getByText(OWN.b.title).first()).toBeVisible();
+  await expect(page.getByText(OWN.b.title).filter({ visible: true }).first()).toBeVisible();
   await expect(page.getByText(OWN.a.title)).toHaveCount(0);
   await expect(page.getByText(`${OWN.a.name} Shelf Book`)).toHaveCount(0);
   await page.goto("/my-books");

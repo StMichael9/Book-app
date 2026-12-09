@@ -90,27 +90,7 @@ test("the privacy page discloses the Bookshop commission", async ({ page }) => {
   await expect(page.getByText("Some book links go to Bookshop.org. If you buy, Bookvane may earn a small commission at no cost to you.")).toBeVisible();
 });
 
-test("next-read cards offer a quiet sponsored Get a copy link with the disclosure", async ({ page }) => {
-  await mock(page, { signedIn: true, nextRead: true });
-  await page.goto(`${WITH_ID}/home`);
-  await page.getByRole("button", { name: "Something new", exact: true }).click();
-  const preview = page.getByRole("region", { name: "Can’t decide?" });
-  const link = preview.getByRole("link", { name: /Get a copy of Copy fixture 1.*opens Bookshop\.org in a new tab/ });
-  await expect(link).toHaveAttribute("href", buyUrl(1));
-  await expect(link).toHaveAttribute("target", "_blank");
-  expect((await link.getAttribute("rel")).split(" ").sort()).toEqual(["noopener", "noreferrer", "sponsored"]);
-  await expect(preview.getByText("Bookvane may earn a small commission on Get a copy links.")).toBeVisible();
-  await expect(preview.getByText(/may earn a small commission/)).toHaveCount(1);
-});
-
-test("next-read shows no Get a copy link without an affiliate ID", async ({ page }) => {
-  await mock(page, { signedIn: true, nextRead: true });
-  await page.goto(`${WITHOUT_ID}/home`);
-  await page.getByRole("button", { name: "Something new", exact: true }).click();
-  await expect(page.getByRole("region", { name: "Can’t decide?" }).getByRole("heading", { name: "Copy fixture 1" })).toBeVisible();
-  await expect(page.locator('a[href*="bookshop.org"]')).toHaveCount(0);
-  await expect(page.getByText("Bookvane may earn a small commission.")).toHaveCount(0);
-});
+// Home's Something new and its Can’t decide? preview were dropped in the approved Home redesign, with their Get a copy link.
 
 test("Get a copy clicks send get_copy_click with their placement and nothing else", async ({ page }) => {
   await mock(page, { signedIn: true, nextRead: true });
@@ -121,7 +101,4 @@ test("Get a copy clicks send get_copy_click with their placement and nothing els
   };
   await page.goto(`${WITH_ID}/book/7`);
   expect(await clickBeacon(copyLink(page))).toEqual({ name: "get_copy_click", placement: "bookshop" });
-  await page.goto(`${WITH_ID}/home`);
-  await page.getByRole("button", { name: "Something new", exact: true }).click();
-  expect(await clickBeacon(page.getByRole("region", { name: "Can’t decide?" }).getByRole("link", { name: /Get a copy of/ }))).toEqual({ name: "get_copy_click", placement: "want_card" });
 });

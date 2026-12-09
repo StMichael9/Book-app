@@ -232,9 +232,9 @@ for (const theme of ["light", "dark"]) test(`Home and My Books have distinct tas
     await page.goto("/home");
     const desk = page.getByRole("region", { name: "Reading now", exact: true });
     await expect(desk.getByRole("article")).toHaveCount(3);
-    await expect(desk.getByRole("progressbar", { name: "Reading progress for Reading fixture 101" })).toHaveAttribute("value", "40");
+    await expect(desk.getByRole("progressbar", { name: "Reading progress for Reading fixture 101" })).toHaveAttribute("aria-valuenow", "40");
     await expect(desk.getByRole("progressbar")).toHaveCount(3);
-    await expect(desk.getByText("Page 12", { exact: true })).toBeVisible();
+    await expect(desk.getByText("p. 12", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "See all current reads (8)", exact: true })).toHaveAttribute("href", "/my-books?status=reading");
     await expect(page.getByRole("search", { name: "Search your library" })).toHaveCount(0);
     await expect(page.getByRole("tablist", { name: "Shelf" })).toHaveCount(0);

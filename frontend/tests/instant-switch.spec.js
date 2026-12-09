@@ -103,17 +103,17 @@ const discoverFirst = state => state.calls("/books").filter(call => !new URLSear
 test("going back to Home paints its last data at once, then refreshes", async ({ page, app }) => {
   await withHint(page);
   await page.goto("/home");
-  await expect(page.getByText(OWN.a.title).first()).toBeVisible();
+  await expect(page.getByText(OWN.a.title).filter({ visible: true }).first()).toBeVisible();
   await page.goto("/browse"); // a full load would clear memory, so move inside the app instead
   await page.goBack();
-  await expect(page.getByText(OWN.a.title).first()).toBeVisible();
+  await expect(page.getByText(OWN.a.title).filter({ visible: true }).first()).toBeVisible();
   await page.getByRole("link", { name: "My Books" }).first().click();
   await expect(page.getByText(`${OWN.a.name} Shelf Book`).first()).toBeVisible();
   const before = app.calls("/me/home").length;
   app.hold["/me/home"] = 3000;
   await page.getByRole("link", { name: "Home" }).first().click();
   // Painted from memory well before the held refresh can answer; the refresh is still asked for.
-  await expect(page.getByText(OWN.a.title).first()).toBeVisible({ timeout: 1000 });
+  await expect(page.getByText(OWN.a.title).filter({ visible: true }).first()).toBeVisible({ timeout: 1000 });
   await expect.poll(() => app.calls("/me/home").length).toBeGreaterThan(before);
   expect(app.errors).toEqual([]);
 });
@@ -121,7 +121,7 @@ test("going back to Home paints its last data at once, then refreshes", async ({
 test("once Home settles, My Books and Discover page 1 are asked for ahead, once each, with no search", async ({ page, app }) => {
   await withHint(page);
   await page.goto("/home");
-  await expect(page.getByText(OWN.a.title).first()).toBeVisible();
+  await expect(page.getByText(OWN.a.title).filter({ visible: true }).first()).toBeVisible();
   await expect.poll(() => myBooksDefault(app).length, { timeout: 8000 }).toBe(1);
   await expect.poll(() => discoverFirst(app).length, { timeout: 8000 }).toBe(1);
   expect(app.calls("/books").filter(call => new URLSearchParams(call.search).get("q"))).toHaveLength(0);
@@ -136,7 +136,7 @@ test("with Save-Data on, nothing is asked for ahead", async ({ page, app }) => {
   await page.addInitScript(() => { Object.defineProperty(navigator, "connection", { value: { saveData: true }, configurable: true }); });
   await withHint(page);
   await page.goto("/home");
-  await expect(page.getByText(OWN.a.title).first()).toBeVisible();
+  await expect(page.getByText(OWN.a.title).filter({ visible: true }).first()).toBeVisible();
   await page.waitForTimeout(4000);
   expect(myBooksDefault(app)).toHaveLength(0);
   expect(app.calls("/books")).toHaveLength(0);
@@ -167,7 +167,7 @@ test("after a shelf change, going back to My Books never paints the old shelf", 
 test("a 401 on a page's request forgets every kept page", async ({ page, app }) => {
   await withHint(page);
   await page.goto("/home");
-  await expect(page.getByText(OWN.a.title).first()).toBeVisible();
+  await expect(page.getByText(OWN.a.title).filter({ visible: true }).first()).toBeVisible();
   await page.getByRole("link", { name: "My Books" }).first().click();
   await expect(page.getByText(`${OWN.a.name} Shelf Book`).first()).toBeVisible();
   // The session ends server-side; the next request meets a 401 and the refresh fails.
@@ -179,7 +179,7 @@ test("a 401 on a page's request forgets every kept page", async ({ page, app }) 
 test("sign out, then another account: Back and the tabs never show the first account's pages", async ({ page, app }) => {
   await withHint(page);
   await page.goto("/home");
-  await expect(page.getByText(OWN.a.title).first()).toBeVisible();
+  await expect(page.getByText(OWN.a.title).filter({ visible: true }).first()).toBeVisible();
   await expect.poll(() => myBooksDefault(app).length, { timeout: 8000 }).toBe(1); // the preload has kept account A's My Books
   await page.goto("/settings");
   await page.getByRole("button", { name: "Sign out", exact: true }).click();
@@ -189,7 +189,7 @@ test("sign out, then another account: Back and the tabs never show the first acc
   await page.getByLabel(/^password$/i).fill("correct horse battery");
   app.hold["/me/library"] = 2000;
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page.getByText(OWN.b.title).first()).toBeVisible({ timeout: 8000 });
+  await expect(page.getByText(OWN.b.title).filter({ visible: true }).first()).toBeVisible({ timeout: 8000 });
   await page.getByRole("link", { name: "My Books" }).first().click();
   await expect(page.getByText(`${OWN.b.name} Shelf Book`).first()).toBeVisible({ timeout: 8000 });
   await expect(page.getByText(`${OWN.a.name} Shelf Book`)).toHaveCount(0);

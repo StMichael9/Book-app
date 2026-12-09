@@ -1,8 +1,6 @@
 import { OnLoanHome } from "../../lending/OnLoan.jsx";
-import { usableTint } from "../../ui-v2/coverTint.js";
 import { useOpenLoans } from "../../lending/useOpenLoans.js";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { useAuth } from "../../../hooks/AuthContext.jsx";
 import { useUserBooks } from "../../../hooks/UserBooksContext.jsx";
 import { getUpNext } from "../../../api/home.js";
@@ -11,16 +9,15 @@ import { getReadingHome } from "../../../api/reading.js";
 import { getStats } from "../../../api/profile.js";
 import { useRequest } from "../../ui-v2/data.js";
 import { useProfile } from "../../profile/profileState.js";
-import { BookCover, Button, EmptyState, LoadingCard, NativeDialog, TextLink } from "../../ui-v2/primitives.jsx";
+import { BookCard, Button, ButtonLink, Empty, Loading, Sheet } from "../../blocks/index.js";
 import { useArrival } from "./useArrival.js";
 import FirstRunHome from "../FirstRunHome.jsx";
 import { SlowReadingNotice } from "../ReadingCards.jsx";
-import HelpMeChoose from "./HelpMeChoose.jsx";
 import ProgressBox from "../ProgressBox.jsx";
-import { ForYouRow, OnboardingNudge } from "./ForYou.jsx";
+import HomeBand from "./HomeBand.jsx";
 import UpNext from "./UpNext.jsx";
 import WithClub, { clubWithBook, useAfterIdle, useMyClubs } from "../../clubs/WithClub.jsx";
-import { greetingFor, MAX_PINS, progressOf, shortDate, suggestions, useCompact, useNarrow, UP_NEXT_SHOWN, UP_NEXT_SHOWN_COMPACT } from "./homeLogic.js";
+import { clubReadTo, greetingFor, MAX_PINS, progressOf, shortDate, suggestions, useNarrow } from "./homeLogic.js";
 import AuthorLinks from "../../ui-v2/AuthorLinks.jsx";
 import ThumbsPrompt from "../ThumbsPrompt.jsx";
 import "../../../styles/ui-v2/home.css";
@@ -36,35 +33,32 @@ function ProgressSheet({ read, title, readOnly, onClose, onSaved, onFinished }) 
     const frame = requestAnimationFrame(() => body.current?.querySelector("input")?.focus());
     return () => cancelAnimationFrame(frame);
   }, []);
-  return <NativeDialog open onClose={onClose} title={title} className="bv-progress-sheet"><div ref={body}>
-    <ProgressBox entry={read.entry} attempt={read.attempt} title={title} readOnly={readOnly}
+  return <Sheet open onClose={onClose} title={title} bare><div ref={body}>
+    <ProgressBox sheet entry={read.entry} attempt={read.attempt} title={title} readOnly={readOnly} onCancel={onClose}
       onSaved={(result, info) => { onSaved(result); if (!info?.finishing) onClose(); }}
       onFinished={result => { onClose(); onFinished(result); }} onNotYet={onClose} />
-  </div></NativeDialog>;
+  </div></Sheet>;
 }
 
-function ReadingCard({ read, onSaved, onFinished, readOnly, clubs }) {
+// One book being read: a wide card with the fore-edge (and the club's mark when a club reads it), the page line and one button.
+function ReadingCard({ read, onSaved, onFinished, readOnly, clubs, first }) {
   const { entry, attempt } = read, book = entryBook(entry), progress = progressOf(attempt);
-  const percent = progress && (progress.max ? Math.min(100, Math.round(100 * progress.value / progress.max)) : null);
+  const percent = progress && (progress.max ? Math.min(100, Math.round(100 * progress.value / progress.max)) : progress.percent ? progress.value : null);
   const started = shortDate(attempt.started_on);
   const [open, setOpen] = useState(false);
-  // A soft wash of the cover's own colour across the card's top (refresh G, mock 8); none without a plain #rrggbb.
-  const tint = usableTint(book.cover_color);
-  return <article className={`bv-now-card${tint ? " has-tint" : ""}`} style={tint ? { "--bv-book-tint": tint } : undefined}>
-    <BookCover book={book} priority />
-    <div className="bv-now-body">
-      <h3><Link to={`/my-books/${entry.id}`} state={{ entry }}>{book.title}</Link></h3>
-      <p className="bv-author"><AuthorLinks authors={book.authors || []} /></p>
-      <WithClub club={clubWithBook(clubs, entry.book_id ?? book.id)} />
-      <progress className="bv-reading-meter" value={percent ?? 0} max="100" aria-label={`Reading progress for ${book.title}`} />
-      {(progress || started) && <p className="bv-muted">{[progress?.label, started && `started ${started}`].filter(Boolean).join(" · ")}</p>}
-      {!readOnly && <Button variant="quiet" className="bv-soft-action" aria-label={`Update progress for ${book.title}`} onClick={() => setOpen(true)}>Update progress</Button>}
-    </div>
+  const club = clubWithBook(clubs, entry.book_id ?? book.id), where = progress && (progress.percent ? progress.label : `p. ${progress.value}${progress.max ? ` of ${progress.max}` : ""}`);
+  const meta = [where, started && `started ${started}`].filter(Boolean).join(" · ");
+  return <>
+    <BookCard kind="wide" priority={first} book={book} to={`/my-books/${entry.id}`} state={{ entry }} authors={<AuthorLinks authors={book.authors || []} />}
+      note={club ? <WithClub club={club} /> : undefined}
+      progress={{ value: percent ?? 0, label: `Reading progress for ${book.title}`, readTo: club ? clubReadTo(club, progress?.max) ?? undefined : undefined }}
+      meta={meta || undefined}
+      action={readOnly ? undefined : <Button kind="secondary" size="compact" aria-label={`Update progress for ${book.title}`} onClick={() => setOpen(true)}>Update progress</Button>} />
     {open && <ProgressSheet read={read} title={book.title} readOnly={readOnly} onClose={() => setOpen(false)} onSaved={onSaved} onFinished={onFinished} />}
-  </article>;
+  </>;
 }
 
-// Where a book finished from Home's box stood in Reading now: the same cover and title, with "How was it?" in place of the box.
+// Where a book finished from Home's sheet stood in Reading now: the same cover and title, with "How was it?" in place of the progress.
 // It stays there until the prompt is answered or skipped, even after the library has refreshed and the server no longer lists the book.
 function FinishedCard({ finished, readOnly, onSaved }) {
   const { entry, attempt } = finished, book = entryBook(entry);
@@ -72,14 +66,10 @@ function FinishedCard({ finished, readOnly, onSaved }) {
   // Finishing a book from the sheet leaves focus here, on the "How was it?" card.
   useEffect(() => { card.current?.focus({ preventScroll: true }); }, []);
   if (done) return null;
-  return <article className="bv-now-card is-finished" ref={card} tabIndex={-1}>
-    <BookCover book={book} priority />
-    <div className="bv-now-body">
-      <h3><Link to={`/my-books/${entry.id}`} state={{ entry }}>{book.title}</Link></h3>
-      <p className="bv-author"><AuthorLinks authors={book.authors || []} /></p>
-    </div>
-    <div className="bv-now-progress">{readOnly ? null : <ThumbsPrompt entry={entry} attempt={attempt} onSaved={onSaved} onSkipped={() => setDone(true)} />}</div>
-  </article>;
+  return <div className="bv-home-finished" ref={card} tabIndex={-1}>
+    <BookCard kind="wide" priority book={book} to={`/my-books/${entry.id}`} state={{ entry }} authors={<AuthorLinks authors={book.authors || []} />}
+      action={readOnly ? undefined : <ThumbsPrompt entry={entry} attempt={attempt} onSaved={onSaved} onSkipped={() => setDone(true)} />} />
+  </div>;
 }
 
 export default function ReadingHomePage() {
@@ -101,16 +91,16 @@ export default function ReadingHomePage() {
   const [override, setOverride] = useState({ key: "", pins: undefined, reads: {} });
   const current = override.key === key ? override : { key, pins: undefined, reads: {} };
   const [justFinished, setJustFinished] = useState([]), [dot, setDot] = useState(0), swipe = useRef(null);
-  const narrow = useNarrow(), compact = useCompact();
+  const narrow = useNarrow();
   // The clubs are only for the "With {club}" line, so they are asked for once Reading now has a book and the page has had its idle moment.
   const clubs = useMyClubs(useAfterIdle(Boolean(request.data?.current_reads?.length)));
-  // The books Up next is showing, which "Can't decide?" leaves out. Memoised: a list rebuilt every render would keep redoing that work.
+  // The books the list chip is showing, which the shelf chips leave out. Memoised: a list rebuilt every render would keep redoing that work.
   const pinsNow = override.key === key && override.pins !== undefined ? override.pins : pinned.data, shelfItems = shelf.data?.items;
-  const upNextIds = useMemo(() => (Array.isArray(pinsNow) && pinsNow.length ? pinsNow.slice(0, MAX_PINS) : shelfItems ? suggestions(shelfItems, compact ? UP_NEXT_SHOWN_COMPACT : UP_NEXT_SHOWN, lent) : []).map(card => card.entry_id), [pinsNow, shelfItems, compact, lent]);
-  // Up next and Can't decide arrive together once the shelf is here; a fade only if they weren't on the first draw.
+  const upNextIds = useMemo(() => (Array.isArray(pinsNow) && pinsNow.length ? pinsNow.slice(0, MAX_PINS) : shelfItems ? suggestions(shelfItems, undefined, lent) : []).map(card => card.entry_id), [pinsNow, shelfItems, lent]);
+  // Up next arrives once the shelf is here; a fade only if it wasn't there on the first draw.
   const arrive = useArrival(ready && !shelf.loading);
   if (firstRun) return <FirstRunHome />;
-  if (quiet && shelf.loading) return <section className="bv-container"><LoadingCard /></section>;
+  if (quiet && shelf.loading) return <div className="bv-home"><HomeBand title={greetingFor(profile?.display_name)} /><section className="bv-container bv-home-body"><Loading covers={2} lines={2} /></section></div>;
 
   const reads = (request.data?.current_reads || []).map(read => current.reads[read.entry.id] || read);
   const pins = current.pins !== undefined ? current.pins : pinned.data;
@@ -122,7 +112,7 @@ export default function ReadingHomePage() {
     if (standing >= 0) cards[standing] = { ...cards[standing], finished: item };
     else cards.splice(Math.min(item.at, cards.length), 0, { read: null, index: -1, finished: item });
   }
-  // A saved box keeps its card up to date in place; a finished book leaves Reading now once the library has refreshed.
+  // A saved sheet keeps its card up to date in place; a finished book leaves Reading now once the library has refreshed.
   const saved = read => result => setOverride({ ...current, reads: { ...current.reads, [read.entry.id]: { entry: result.entry || read.entry, attempt: result.attempt } } });
   const finished = (read, index) => result => {
     if (!result.attempt?.reaction) setJustFinished(list => [...list.filter(item => item.entry.id !== read.entry.id), { entry: result.entry || read.entry, attempt: result.attempt, at: index }]);
@@ -132,32 +122,34 @@ export default function ReadingHomePage() {
   const scrolled = () => {
     const box = swipe.current, first = box?.firstElementChild;
     if (!first) return;
-    const index = Math.min(cards.length - 1, Math.round(box.scrollLeft / (first.getBoundingClientRect().width + 12)));
+    const index = Math.min(cards.length - 1, Math.round(box.scrollLeft / (first.getBoundingClientRect().width + parseFloat(getComputedStyle(box).columnGap || 0))));
     if (index !== dot) setDot(index);
   };
-  return <section className="bv-container bv-reading-home bv-home">
-    <div className="bv-home-greeting"><h1>{greetingFor(profile?.display_name)}</h1>{readingCount > 0 && <p className="bv-muted">You’re reading {books(readingCount)}</p>}</div>
-    <OnboardingNudge />
-    {library.readOnly && <p role="status" className="bv-notice">Your library is available to read. Changes are temporarily paused.</p>}
-    <SlowReadingNotice loading={request.loading} />
-    <section className="bv-reading-now" aria-labelledby="bv-now-title">
-      <div className="bv-section-head"><h2 id="bv-now-title">Reading now</h2>{!request.loading && !request.error && readingCount > reads.length && <TextLink to="/my-books?status=reading">See all current reads ({readingCount})</TextLink>}</div>
-      {request.loading ? <LoadingCard /> : request.error ? <EmptyState error title="Your reading couldn’t load." action={<Button onClick={request.retry}>Try again</Button>}>Your books haven’t changed.</EmptyState>
-        : cards.length ? <>
-          {/* Desktop (refresh G, mock 3 revised): one book is a wide card, two or three share a row, four or more wrap three across. */}
-          <ul className={`bv-now-grid bv-now-grid--${cards.length === 1 ? "one" : cards.length <= 3 ? "few" : "many"}${narrow ? " bv-now-swipe" : ""}`} style={{ "--bv-now-count": cards.length }} ref={swipe} onScroll={narrow ? scrolled : undefined}>{cards.map(card => <li key={(card.finished || card.read).entry.id}
-            onFocus={narrow ? event => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" }) : undefined}>{card.finished
-            ? <FinishedCard finished={card.finished} readOnly={library.readOnly} onSaved={result => library.rememberEntries([result.entry])} />
-            : <ReadingCard read={card.read} readOnly={library.readOnly} clubs={clubs} onSaved={saved(card.read)} onFinished={finished(card.read, card.index)} />}</li>)}</ul>
-          {narrow && cards.length > 1 && <div className="bv-now-dots" aria-hidden="true">{cards.map((card, index) => <i key={(card.finished || card.read).entry.id} className={index === dot ? "on" : undefined} />)}</div>}
-        </> : <div className="bv-muted">{request.data.paused_count ? <p>A book can wait for you. <TextLink to="/my-books?status=paused">Open paused books</TextLink></p> : <p>Nothing started yet. Pick something below, or <TextLink to="/browse">find a book</TextLink>.</p>}</div>}
-    </section>
-    {library.readingActions && !library.readOnly && <OnLoanHome loans={loans.loans} onChanged={loans.reload} />}
-    {ready && <>
-      <UpNext arrive={arrive} pins={pins} suggested={shelf.data ? suggestions(shelf.data.items, compact ? UP_NEXT_SHOWN_COMPACT : UP_NEXT_SHOWN, lent) : []} lent={lent} canEdit={Array.isArray(pins)} readOnly={library.readOnly}
-        onPinsChanged={result => setOverride({ ...current, pins: Array.isArray(result) ? result : [] })} />
-      <ForYouRow />
-      {!shelf.loading && <HelpMeChoose arrive={arrive} shelf={shelf.data} exclude={upNextIds} oldest={stats.data?.shelf?.oldest_waiting} readOnly={library.readOnly} />}
-    </>}
-  </section>;
+  const resting = !request.loading && !request.error && cards.length > 0;
+  return <div className="bv-home bv-reading-home">
+    <HomeBand title={greetingFor(profile?.display_name)} resting={resting}>
+      {readingCount > 0 && <p className="bv-home-sub">You’re reading {books(readingCount)}</p>}
+      {!request.loading && !request.error && readingCount > reads.length && <ButtonLink kind="text" size="compact" onBand to="/my-books?status=reading">See all current reads ({readingCount})</ButtonLink>}
+    </HomeBand>
+    {resting && <section className="bv-container bv-home-lift" aria-labelledby="bv-now-title">
+      <h2 id="bv-now-title" className="bv-sr-only">Reading now</h2>
+      <ul className={`bv-home-now${cards.length === 1 ? " is-one" : ""}`} ref={swipe} onScroll={narrow ? scrolled : undefined}>{cards.map((card, index) => <li key={(card.finished || card.read).entry.id}
+        onFocus={narrow ? event => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" }) : undefined}>{card.finished
+        ? <FinishedCard finished={card.finished} readOnly={library.readOnly} onSaved={result => library.rememberEntries([result.entry])} />
+        : <ReadingCard read={card.read} first={index === 0} readOnly={library.readOnly} clubs={clubs} onSaved={saved(card.read)} onFinished={finished(card.read, card.index)} />}</li>)}</ul>
+      {narrow && cards.length > 1 && <div className="bv-home-dots" aria-hidden="true">{cards.map((card, index) => <i key={(card.finished || card.read).entry.id} className={index === dot ? "on" : undefined} />)}</div>}
+    </section>}
+    <div className="bv-container bv-home-body">
+      {library.readOnly && <p role="status" className="bv-notice">Your library is available to read. Changes are temporarily paused.</p>}
+      <SlowReadingNotice loading={request.loading} />
+      {!resting && <section className="bv-home-section" aria-labelledby="bv-now-title"><h2 id="bv-now-title" className="bv-sr-only">Reading now</h2>
+        {request.loading ? <Loading covers={1} lines={2} />
+          : request.error ? <Empty error title="Your reading couldn’t load." onRetry={request.retry}>Your books haven’t changed.</Empty>
+          : request.data.paused_count ? <Empty title="A book can wait for you." action={<ButtonLink to="/my-books?status=paused" kind="text" size="compact">Open paused books</ButtonLink>} />
+          : <Empty title="Nothing started yet." action={<ButtonLink to="/browse" kind="text" size="compact">Find a book</ButtonLink>}>Pick something below.</Empty>}</section>}
+      {library.readingActions && !library.readOnly && <OnLoanHome loans={loans.loans} onChanged={loans.reload} />}
+      {ready && !shelf.loading && <UpNext arrive={arrive} pins={pins} suggested={shelf.data ? suggestions(shelf.data.items, undefined, lent) : []} lent={lent} canEdit={Array.isArray(pins)} readOnly={library.readOnly}
+        shelf={shelf.data} oldest={stats.data?.shelf?.oldest_waiting} exclude={upNextIds} onPinsChanged={result => setOverride({ ...current, pins: Array.isArray(result) ? result : [] })} />}
+    </div>
+  </div>;
 }

@@ -108,14 +108,14 @@ for (const theme of ["light", "dark"]) {
   });
 }
 
-test("the progress sheet: Save sits inside the pill field, is a 44px target, and still saves", async ({ page, app }) => {
+test("the progress sheet: Save page is the sheet's 44px primary, and it saves", async ({ page, app }) => {
   app.currentReads = [{ entry: { ...entry, id: 201, reading_state: "reading", version: 3 }, attempt: { id: "attempt-1", state: "reading", started_on: "2026-11-03", progress_unit: "pages", progress_value: 10, total_pages: 300 } }];
   await page.goto("/home");
   await page.getByRole("button", { name: /^Update progress/ }).click();
-  const input = page.getByRole("dialog").getByRole("textbox"), save = page.getByRole("dialog").getByRole("button", { name: "Save", exact: true });
+  // One action bar per sheet: Save page is its primary, under the field.
+  const input = page.getByRole("dialog").getByRole("textbox"), save = page.getByRole("dialog").getByRole("button", { name: "Save page", exact: true });
   const [field, button] = [await input.boundingBox(), await save.boundingBox()];
-  expect(button.x).toBeGreaterThanOrEqual(field.x); expect(button.x + button.width).toBeLessThanOrEqual(field.x + field.width + 0.5);
-  expect(button.y).toBeGreaterThanOrEqual(field.y - 0.5); expect(button.y + button.height).toBeLessThanOrEqual(field.y + field.height + 0.5);
+  expect(button.y).toBeGreaterThanOrEqual(field.y + field.height - 0.5);
   expect(button.height).toBeGreaterThanOrEqual(44);
   await input.fill("50");
   await save.click();
