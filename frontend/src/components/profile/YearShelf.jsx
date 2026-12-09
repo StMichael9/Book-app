@@ -53,6 +53,6 @@ export function YearInBooks({ stats, own = true, chips = true, bare = false }) {
     </div>
     <div className="bv-shelf-months" aria-hidden="true">{stats.by_month.map((_, month) => <span key={month} className={month + 1 === stats.biggest_month ? "is-top" : ""}>{"JFMAMJJASOND"[month]}</span>)}</div>
     <ul className="bv-sr-only">{stats.by_month.map((count, month) => <li key={month}>{MONTHS[month]}: {count}</li>)}</ul>
-    {chips && stats.top_genres?.length > 0 && <p className="bv-muted bv-year-genres">Mostly {stats.top_genres.map(genre => `${genre.name} (${genre.count})`).join(" · ")}</p>}
+    {chips && stats.top_genres?.length > 0 && <p className="bv-muted bv-year-genres">Mostly {stats.top_genres.map(genre => `${genre.label || genre.name} (${genre.count})`).join(" · ")}</p>}
   </section>;
 }

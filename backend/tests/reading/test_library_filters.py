@@ -283,7 +283,7 @@ def test_in_facet_search_matches_prefix_or_word_ignoring_case_and_accents(lib):
     assert {i["label"] for i in search("author", "")} == {"Zed Adams", "Ann Brown", "Bo Clark", "Eve Dunn"}
     item = search("author", "zed")[0]
     assert item == {"value": "zed adams", "label": "Zed Adams", "count": 2}
-    assert [i["label"] for i in search("subject", "fan")] == ["fantasy"]
+    assert [i["label"] for i in search("subject", "fan")] == ["Fantasy"]
     # same exclusion rule: under another filter, counts shrink
     assert search("author", "zed", subject=[lib.tags["horror"].id]) == []
     assert lib.client.get("/me/library/facets/length").status_code == 404

@@ -156,11 +156,13 @@ def _new_post_groups(db: Session, user_id, club_id: int | None = None) -> list:
     all their clubs: one row per (club, book, anchor). Whether a post is unlocked is decided afterwards by `reached`, so the count can
     never include a post the feed would show as locked."""
     since = func.coalesce(ClubMember.last_seen_at, ClubMember.joined_at)
+    parent = aliased(ClubPost)
     query = (select(ClubBook.club_id, ClubBook.book_id, Book.page_count, ClubPost.anchor_unit, ClubPost.anchor_value, func.count().label("n"))
              .select_from(ClubMember).join(ClubBook, ClubBook.club_id == ClubMember.club_id).join(Book, Book.id == ClubBook.book_id)
-             .join(ClubPost, ClubPost.club_book_id == ClubBook.id)
+             .join(ClubPost, ClubPost.club_book_id == ClubBook.id).outerjoin(parent, parent.id == ClubPost.parent_id)
              .where(ClubMember.user_id == user_id, ClubPost.created_at > since, ClubPost.user_id != user_id,
-                    ClubPost.deleted_at.is_(None), ClubPost.hidden_at.is_(None))
+                    ClubPost.deleted_at.is_(None), ClubPost.hidden_at.is_(None),
+                    or_(parent.id.is_(None), and_(parent.deleted_at.is_(None), parent.hidden_at.is_(None))))      # a reply follows its post
              .group_by(ClubBook.club_id, ClubBook.book_id, Book.page_count, ClubPost.anchor_unit, ClubPost.anchor_value))
     if club_id is not None:
         query = query.where(ClubMember.club_id == club_id)
@@ -306,8 +308,14 @@ def detail(db: Session, club_id: int, user: User, touch: bool = True) -> dict:
               "books": [{"id": cb.id, "book_id": cb.book_id, "title": title, "cover_image_url": cover, "page_count": pages, "status": cb.status,
                          "authors": list(names or []), "starts_on": cb.starts_on, "ends_on": cb.ends_on, "checkpoints": checkpoints.get(cb.id, [])}
                         for cb, title, cover, pages, names in books]}
+    sharing = list(db.scalars(select(ClubMember.user_id).where(ClubMember.club_id == club_id, ClubMember.share_progress.is_(True))))
+    target = _club_next_checkpoint(checkpoints.get(current[0].id, []), _now().date()) if current and me.role in MODS else None
+    big = current is not None and len(sharing) > DENSITY_FROM
+    found = _sharing_attempts(db, sharing, current[0].book_id) if current and sharing and (big or target is not None) else {}
+    if big:
+        result["progress_summary"] = _progress_summary(found, sharing, current[1])
     if me.role in MODS:
-        result["pulse"] = _pulse(db, club_id, count, result["next_meeting"], current, checkpoints)
+        result["pulse"] = _pulse(count, result["next_meeting"], current, sharing, found, target)
     now = _now()
     if touch and (me.last_seen_at is None or me.last_seen_at <= now - SEEN_EVERY):      # opening the club is the one write, at most once a minute
         db.execute(update(ClubMember).where(ClubMember.club_id == club_id, ClubMember.user_id == user.id,
@@ -321,21 +329,43 @@ def _club_next_checkpoint(checkpoints: list, today: date) -> dict | None:
     return next((cp for cp in checkpoints if cp["due_on"] is None or cp["due_on"] >= today), checkpoints[-1] if checkpoints else None)
 
 
-def _pulse(db: Session, club_id: int, count: int, meeting: dict | None, current, checkpoints: dict) -> dict:
+DENSITY_FROM = 12
+DENSITY_BINS = 48
+
+
+def _sharing_attempts(db: Session, sharing: list, book_id: int) -> dict:
+    """The readings of the club book by the members who share progress, in one statement however many: {user_id: [(state, unit, value, total)]}."""
+    found: dict = {}
+    for user_id, state, unit, value, total in db.execute(
+            select(UserBook.user_id, ReadingAttempt.state, ReadingAttempt.progress_unit, ReadingAttempt.progress_value,
+                   func.coalesce(ReadingAttempt.total_pages, Book.page_count))
+            .join(UserBook, UserBook.id == ReadingAttempt.user_book_id).join(Book, Book.id == UserBook.book_id)
+            .where(UserBook.user_id.in_(sharing), UserBook.book_id == book_id)):
+        found.setdefault(user_id, []).append((state, unit, value, total))
+    return found
+
+
+def _progress_summary(found: dict, sharing: list, page_count: int | None) -> dict:
+    """How far along the members who share are, as counts in 48 equal bins (finished is the last): for clubs too big to draw one dot each."""
+    bins = [0] * DENSITY_BINS
+    for user_id in sharing:
+        best = _best_progress(found.get(user_id, []))
+        if best["finished"]:
+            fraction = 1.0
+        elif best["percent"] is not None:
+            fraction = best["percent"] / 100
+        elif best["pages"] is not None and page_count:
+            fraction = best["pages"] / page_count
+        else:
+            continue
+        bins[min(DENSITY_BINS - 1, int(max(0.0, min(1.0, fraction)) * DENSITY_BINS))] += 1
+    return {"sharing": len(sharing), "bins": bins}
+
+
+def _pulse(count: int, meeting: dict | None, current, sharing: list, found: dict, target: dict | None) -> dict:
     """Group counts for the organisers, never anyone's name or id: how many answered the next meeting, how many share progress and how many of
-    those have reached the next checkpoint (None when there is none). At most two statements."""
-    sharing = list(db.scalars(select(ClubMember.user_id).where(ClubMember.club_id == club_id, ClubMember.share_progress.is_(True))))
-    target = _club_next_checkpoint(checkpoints.get(current[0].id, []), _now().date()) if current else None
-    reached_next = None
-    if target is not None:
-        found: dict = {}
-        for user_id, state, unit, value, total in db.execute(
-                select(UserBook.user_id, ReadingAttempt.state, ReadingAttempt.progress_unit, ReadingAttempt.progress_value,
-                       func.coalesce(ReadingAttempt.total_pages, Book.page_count))
-                .join(UserBook, UserBook.id == ReadingAttempt.user_book_id).join(Book, Book.id == UserBook.book_id)
-                .where(UserBook.user_id.in_(sharing), UserBook.book_id == current[0].book_id)) if sharing else ():
-            found.setdefault(user_id, []).append((state, unit, value, total))
-        reached_next = sum(reached(_best_progress(found.get(u, [])), target["unit"], target["value"], current[1]) for u in sharing)
+    those have reached the next checkpoint (None when there is none)."""
+    reached_next = None if target is None else sum(reached(_best_progress(found.get(u, [])), target["unit"], target["value"], current[1]) for u in sharing)
     return {"answered": sum(meeting["counts"].values()) if meeting else 0, "members": count, "sharing": len(sharing), "sharing_reached_next": reached_next}
 
 
@@ -742,6 +772,56 @@ def delete_checkpoint(db: Session, club_id: int, user: User, club_book_id: int, 
     db.commit()
 
 
+def _book_item(db: Session, club_book_id: int) -> dict:
+    """One club book in the shape `detail` lists it, checkpoints included."""
+    authors = (select(func.coalesce(func.array_agg(aggregate_order_by(Author.name, book_authors.c.author_id)), text("ARRAY[]::text[]")))
+               .select_from(book_authors.join(Author)).where(book_authors.c.book_id == Book.id).correlate(Book).scalar_subquery())
+    cb, title, cover, pages, names = db.execute(select(ClubBook, Book.title, Book.cover_image_url, Book.page_count, authors)
+                                                 .join(Book, Book.id == ClubBook.book_id).where(ClubBook.id == club_book_id)).one()
+    return {"id": cb.id, "book_id": cb.book_id, "title": title, "cover_image_url": cover, "page_count": pages, "status": cb.status, "authors": list(names or []),
+            "starts_on": cb.starts_on, "ends_on": cb.ends_on, "checkpoints": _checkpoints(db, [cb.id]).get(cb.id, [])}
+
+
+def save_plan(db: Session, club_id: int, user: User, club_book_id: int, data: dict) -> dict:
+    """Replace a club book's whole reading plan (checkpoints and end date) in one transaction under a lock on the book. Any invalid part changes
+    nothing. Saving the plan as it already is writes nothing, so it never lights anyone's "something new" dot; rows that are unchanged are kept."""
+    moderator(db, club_id, user)
+    row = _club_book(db, club_id, club_book_id)
+    wanted = [(c["unit"], c["value"], c["due_on"], c["label"]) for c in data["checkpoints"]]
+    if len(wanted) > MAX_CHECKPOINTS:
+        db.rollback()
+        raise fail(409, "too_many_checkpoints")
+    ends_on = data.get("ends_on")
+    if ends_on is not None and row.starts_on is not None and ends_on < row.starts_on:
+        db.rollback()
+        raise fail(422, "invalid_dates")
+    have = {}
+    for cp in db.scalars(select(ClubCheckpoint).where(ClubCheckpoint.club_book_id == club_book_id).order_by(ClubCheckpoint.id)):
+        have.setdefault((cp.unit, cp.value, cp.due_on, cp.label), []).append(cp)
+    keep = dict.fromkeys(have, 0)
+    to_add = []
+    for key in wanted:
+        if keep.get(key, 0) < len(have.get(key, [])):
+            keep[key] += 1
+        else:
+            to_add.append(key)
+    to_drop = [cp for key, rows in have.items() for cp in rows[keep[key]:]]
+    if not to_add and not to_drop and ends_on == row.ends_on:
+        db.rollback()                                       # nothing to write: release the lock and say so
+        return _book_item(db, club_book_id)
+    for cp in to_drop:
+        db.delete(cp)
+    db.flush()
+    db.add_all(ClubCheckpoint(club_book_id=club_book_id, unit=u, value=v, due_on=d, label=l, created_by=user.id) for u, v, d, l in to_add)
+    row.ends_on = ends_on
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise fail(422, "invalid_checkpoint") from None
+    return _book_item(db, club_book_id)
+
+
 # --- spoiler-safe discussion ------------------------------------------------------------------------------------------------------------
 
 def viewer_progress(db: Session, user_id, book_id: int) -> dict:
@@ -770,10 +850,46 @@ def reached(progress: dict, unit: str | None, value: int | None, page_count: int
     return have is not None and have >= value
 
 
-def _post_view(post: ClubPost, name: str | None, user_id, patrons: set, count: int | None = None) -> dict:
-    return {"id": post.id, "body": post.body, "author": {"name": _name(name), "initials": initials(name, "member"), "patron": post.user_id in patrons},
-            "mine": post.user_id == user_id, "anchor": {"unit": post.anchor_unit, "value": post.anchor_value} if post.anchor_unit else None,
+def _post_view(post: ClubPost, name: str | None, user_id, patrons: set, count: int | None = None, role: str | None = None) -> dict:
+    """A readable post, or (when it has a parent) a reply: the same shape, but a reply has no anchor of its own. `role` is the author's role in the
+    club, None once they have left."""
+    return {"id": post.id, "body": post.body,
+            "author": {"name": _name(name), "initials": initials(name, "member"), "patron": post.user_id in patrons, "role": role},
+            "mine": post.user_id == user_id, **({} if post.parent_id is not None else {"anchor": {"unit": post.anchor_unit, "value": post.anchor_value} if post.anchor_unit else None}),
             "created_at": post.created_at, "edited_at": post.edited_at, **({"report_count": count, "hidden": post.hidden_at is not None} if count is not None else {})}
+
+
+REPLIES_SHOWN = 3
+REPLY_PAGE = 30
+
+
+def _author_rows(club_id: int, count_reports: bool = True):
+    """The columns every post list reads: the post, its author's name, its reports and the author's role in this club (NULL once they left)."""
+    return (select(ClubPost, User.display_name, func.count(ClubReport.post_id).label("reports"), ClubMember.role)
+            .join(User, User.id == ClubPost.user_id).outerjoin(ClubReport, ClubReport.post_id == ClubPost.id)
+            .outerjoin(ClubMember, and_(ClubMember.club_id == club_id, ClubMember.user_id == ClubPost.user_id))
+            .group_by(ClubPost.id, User.display_name, ClubMember.role))
+
+
+def _readable(post: ClubPost, viewer_id, mod: bool, progress: dict, page_count: int | None) -> bool:
+    """May this viewer read the post (and so its replies)? Moderators and the author always; others only when it is not hidden and they have reached it."""
+    if mod or post.user_id == viewer_id:
+        return True
+    return post.hidden_at is None and reached(progress, post.anchor_unit, post.anchor_value, page_count)
+
+
+def _first_replies(db: Session, club_id: int, parent_ids: list, mod: bool) -> dict:
+    """The first three replies (oldest first) of each of these posts and how many each has, in ONE statement however many posts."""
+    if not parent_ids:
+        return {}
+    visible = [ClubPost.parent_id.in_(parent_ids), ClubPost.deleted_at.is_(None)] + ([] if mod else [ClubPost.hidden_at.is_(None)])
+    ranked = _author_rows(club_id).where(*visible).add_columns(
+        func.row_number().over(partition_by=ClubPost.parent_id, order_by=ClubPost.id).label("n"),
+        func.count().over(partition_by=ClubPost.parent_id).label("total")).subquery()
+    found: dict = {}
+    for row in db.execute(select(ranked).where(ranked.c.n <= REPLIES_SHOWN).order_by(ranked.c.parent_id, ranked.c.n)).mappings():
+        found.setdefault(row["parent_id"], {"total": row["total"], "rows": []})["rows"].append(row)
+    return found
 
 
 def list_posts(db: Session, club_id: int, user: User, club_book_id: int, before: int | None = None, limit: int = POST_PAGE) -> dict:
@@ -783,9 +899,7 @@ def list_posts(db: Session, club_id: int, user: User, club_book_id: int, before:
     if cb is None:
         raise HTTPException(404, detail="Club book not found")
     mod = me.role in MODS
-    query = (select(ClubPost, User.display_name, func.count(ClubReport.post_id).label("reports"))
-             .join(User, User.id == ClubPost.user_id).outerjoin(ClubReport, ClubReport.post_id == ClubPost.id)
-             .where(ClubPost.club_book_id == club_book_id, ClubPost.deleted_at.is_(None)).group_by(ClubPost.id, User.display_name)
+    query = (_author_rows(club_id).where(ClubPost.club_book_id == club_book_id, ClubPost.deleted_at.is_(None), ClubPost.parent_id.is_(None))
              .order_by(ClubPost.id.desc()).limit(limit + 1))
     if before is not None:
         query = query.where(ClubPost.id < before)
@@ -793,24 +907,80 @@ def list_posts(db: Session, club_id: int, user: User, club_book_id: int, before:
     page, more = rows[:limit], len(rows) > limit
     pinned = db.execute(query.where(ClubPost.pinned_at.is_not(None)).order_by(None).limit(1)).first() if before is None else None
     progress = viewer_progress(db, user.id, cb.book_id)
-    patrons = entitlements.patron_ids(db, {post.user_id for post, _, _ in page + ([pinned] if pinned else [])})
+    readable = [row[0].id for row in page if _readable(row[0], user.id, mod, progress, cb.page_count)]
+    replies = _first_replies(db, club_id, readable, mod)
+    patrons = entitlements.patron_ids(db, {post.user_id for post, *_ in page + ([pinned] if pinned else [])}
+                                      | {r["user_id"] for found in replies.values() for r in found["rows"]})
 
-    def show(post, name, reports):                      # the one rule for the feed and for the pinned post: hidden, locked, or readable
+    def show(post, name, reports, role, with_replies=False):       # the one rule for the feed and for the pinned post: hidden, locked, or readable
         if post.hidden_at is not None and not mod:
             return {"id": post.id, "hidden": True}
         if post.user_id != user.id and not mod and not reached(progress, post.anchor_unit, post.anchor_value, cb.page_count):
             return {"id": post.id, "locked": True, "unlocks_at": {"unit": post.anchor_unit, "value": post.anchor_value}, "created_at": post.created_at,
                     "author": {"name": _name(name)}}
-        return _post_view(post, name, user.id, patrons, reports if mod else None)
+        view = _post_view(post, name, user.id, patrons, reports if mod else None, role)
+        if with_replies:
+            found = replies.get(post.id, {"total": 0, "rows": []})
+            view["reply_count"] = found["total"]
+            view["replies"] = [_post_view(ClubPost(**{k: r[k] for k in ("id", "user_id", "body", "parent_id", "created_at", "edited_at", "hidden_at")}),
+                                          r["display_name"], user.id, patrons, r["reports"] if mod else None, r["role"]) for r in found["rows"]]
+        return view
 
-    result = {"items": [show(*row) for row in page], "next_before": page[-1][0].id if more and page else None}
+    result = {"items": [show(*row, with_replies=True) for row in page], "next_before": page[-1][0].id if more and page else None}
     if before is None:
-        result["pinned"] = show(*pinned) if pinned else None
+        result["pinned"] = show(*pinned, with_replies=True) if pinned else None
     return result
 
 
+def _readable_parent(db: Session, club_id: int, user: User, post_id: int, *, lock: bool = False):
+    """The top-level post a reply belongs to, and whether this viewer may read it: 404 when they may not, or it is deleted, or it is not in this club."""
+    me = member_of(db, club_id, user)
+    query = (select(ClubPost, ClubBook.book_id, Book.page_count).join(ClubBook, ClubBook.id == ClubPost.club_book_id).join(Book, Book.id == ClubBook.book_id)
+             .where(ClubPost.id == post_id, ClubBook.club_id == club_id, ClubPost.deleted_at.is_(None)))
+    row = db.execute(query.with_for_update(of=ClubPost) if lock else query).first()
+    if row is None:
+        raise HTTPException(404, detail="Post not found")
+    post, book_id, page_count = row
+    parent = db.get(ClubPost, post.parent_id) if post.parent_id is not None else None
+    if parent is not None and parent.deleted_at is not None:
+        raise HTTPException(404, detail="Post not found")
+    if not _readable(post, user.id, me.role in MODS, viewer_progress(db, user.id, book_id), page_count):
+        raise HTTPException(404, detail="Post not found")
+    return post, me
+
+
+def list_replies(db: Session, club_id: int, user: User, post_id: int, after: int | None = None, limit: int = REPLY_PAGE) -> dict:
+    """The replies of one post, oldest first, a page at a time (`after` is the id of the last one already seen)."""
+    post, me = _readable_parent(db, club_id, user, post_id)
+    if post.parent_id is not None:
+        raise HTTPException(404, detail="Post not found")
+    mod = me.role in MODS
+    query = _author_rows(club_id).where(ClubPost.parent_id == post_id, ClubPost.deleted_at.is_(None)).order_by(ClubPost.id).limit(limit + 1)
+    if not mod:
+        query = query.where(ClubPost.hidden_at.is_(None))
+    if after is not None:
+        query = query.where(ClubPost.id > after)
+    rows = db.execute(query).all()
+    page, more = rows[:limit], len(rows) > limit
+    patrons = entitlements.patron_ids(db, {reply.user_id for reply, *_ in page})
+    return {"items": [_post_view(reply, name, user.id, patrons, reports if mod else None, role) for reply, name, reports, role in page],
+            "next_after": page[-1][0].id if more and page else None}
+
+
+def create_reply(db: Session, club_id: int, user: User, post_id: int, body: str) -> dict:
+    """A reply to a post the member can read. One level only; it takes the post's anchor, so locks and unread counts work as for posts."""
+    parent, me = _readable_parent(db, club_id, user, post_id)
+    if parent.parent_id is not None:
+        raise fail(409, "reply_to_reply")
+    reply = ClubPost(club_book_id=parent.club_book_id, user_id=user.id, body=body, anchor_unit=parent.anchor_unit, anchor_value=parent.anchor_value, parent_id=parent.id)
+    db.add(reply)
+    db.commit()
+    db.refresh(reply)
+    return _post_view(reply, user.display_name, user.id, entitlements.patron_ids(db, [user.id]), None, me.role)
+
+
 def create_post(db: Session, club_id: int, user: User, club_book_id: int, body: str, unit: str | None, value: int | None) -> dict:
-    member_of(db, club_id, user)
+    me = member_of(db, club_id, user)
     cb = db.execute(select(ClubBook.book_id, Book.page_count).join(Book, Book.id == ClubBook.book_id)
                     .where(ClubBook.id == club_book_id, ClubBook.club_id == club_id)).first()
     if cb is None:
@@ -825,7 +995,7 @@ def create_post(db: Session, club_id: int, user: User, club_book_id: int, body: 
     db.add(post)
     db.commit()
     db.refresh(post)
-    return _post_view(post, user.display_name, user.id, entitlements.patron_ids(db, [user.id]))
+    return {**_post_view(post, user.display_name, user.id, entitlements.patron_ids(db, [user.id]), None, me.role), "reply_count": 0, "replies": []}
 
 
 def _post(db: Session, club_id: int, post_id: int) -> ClubPost:
@@ -862,13 +1032,13 @@ def delete_post(db: Session, club_id: int, user: User, post_id: int) -> None:
 def pin_post(db: Session, club_id: int, user: User, post_id: int) -> dict:
     """An organiser pins a post to the top of its club book's discussion; the book's earlier pin is let go in the same transaction."""
     moderator(db, club_id, user)
-    row = db.execute(select(ClubPost.club_book_id, ClubPost.deleted_at, ClubPost.hidden_at, ClubPost.pinned_at).join(ClubBook, ClubBook.id == ClubPost.club_book_id)
+    row = db.execute(select(ClubPost.club_book_id, ClubPost.deleted_at, ClubPost.hidden_at, ClubPost.pinned_at, ClubPost.parent_id).join(ClubBook, ClubBook.id == ClubPost.club_book_id)
                      .where(ClubPost.id == post_id, ClubBook.club_id == club_id)).first()
     if row is None:
         raise HTTPException(404, detail="Post not found")
     db.scalar(select(ClubBook.id).where(ClubBook.id == row.club_book_id).with_for_update())            # one pin change at a time per club book
     post = db.scalar(select(ClubPost).where(ClubPost.id == post_id).with_for_update().execution_options(populate_existing=True))
-    if post.deleted_at is not None or post.hidden_at is not None:
+    if post.deleted_at is not None or post.hidden_at is not None or post.parent_id is not None:
         db.rollback()
         raise fail(409, "post_unavailable")
     if post.pinned_at is None:
