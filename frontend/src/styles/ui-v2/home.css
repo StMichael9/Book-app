@@ -15,7 +15,13 @@
 /* Reading now: wide cards on the band's lower edge. A phone swipes (snap, padding, dots); a desktop is two across and wraps. */
 .bv-root .bv-home .bv-home-lift { position: relative; margin-top: calc((var(--bv-space-16) + var(--bv-space-3)) * -1); }
 .bv-root .bv-home-now { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bv-space-5); }
-.bv-root .bv-home-now > li { min-width: 0; }
+.bv-root .bv-home-now > li { min-width: 0; display: flex; }
+/* Cards in a row are as tall as the tallest, with the button pinned to the bottom so the buttons line up. */
+.bv-root .bv-home-now > li > .bvb-card, .bv-root .bv-home-now > li > .bv-home-finished { flex: 1; min-width: 0; }
+.bv-root .bv-home-now .bv-home-finished > .bvb-card { height: 100%; }
+.bv-root .bv-home-now .bvb-card--wide { align-items: stretch; }
+.bv-root .bv-home-now .bvb-card-body { display: flex; flex-direction: column; gap: var(--bv-space-1); }
+.bv-root .bv-home-now .bvb-card-action { margin-top: auto; padding-top: var(--bv-space-1); }
 /* A scroller is positioned so the visually hidden text inside its cards (rank, headings) stays inside it and never widens the page. */
 .bv-root :is(.bv-home-now, .bv-home-shelf) { position: relative; }
 .bv-root .bv-home-dots { display: flex; justify-content: center; gap: var(--bv-space-2); margin-top: var(--bv-space-3); }
@@ -39,6 +45,12 @@
 .bv-root .bv-home-error { margin: var(--bv-space-3) 0 0; font-size: var(--bv-fs-helper); color: var(--bv-danger); }
 .bv-root .bv-home-late { color: var(--bv-rust); font-weight: 700; }
 .bv-root .bv-home-done { margin: var(--bv-gap-section) 0 0; }
+
+/* On loan on a phone: the button goes under the detail, still a compact text button. */
+@media (max-width: 700px) {
+  .bv-root .bv-home-loans .bvb-row-main { flex-wrap: wrap; row-gap: 0; }
+  .bv-root .bv-home-loans .bvb-row-trail { flex: 0 0 100%; padding-inline-start: calc(var(--bv-hit) + var(--bv-space-4) - var(--bv-space-2)); margin-top: calc(var(--bv-space-1) * -1); }
+}
 
 /* The shelf: one tile everywhere, in a sideways scroller. */
 .bv-root .bv-home-shelf { list-style: none; margin: 0; padding: 0 var(--bv-page-x) var(--bv-space-1); margin-inline: calc(var(--bv-page-x) * -1); display: flex; gap: var(--bv-gap-item); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; align-items: flex-start; }

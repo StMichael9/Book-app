@@ -63,7 +63,7 @@ export function OnLoanHome({ loans, onChanged }) {
   const overdue = loans.filter(loan => loan.overdue);
   if (!overdue.length) return null;
   return <section className="bv-home-section" aria-labelledby="bv-onloan-title"><div className="bv-home-head"><h2 id="bv-onloan-title">On loan</h2></div>
-    <ListRows aria-label="Overdue loans">{overdue.map(loan => <HomeRow key={loan.id} loan={loan} sharing={sharing} onChanged={() => { setError(""); onChanged(); }} onError={setError} />)}</ListRows>
+    <ListRows className="bv-home-loans" aria-label="Overdue loans">{overdue.map(loan => <HomeRow key={loan.id} loan={loan} sharing={sharing} onChanged={() => { setError(""); onChanged(); }} onError={setError} />)}</ListRows>
     {error && <p role="alert" className="bv-home-error">{error}</p>}
     {sharing.sheet}
   </section>;

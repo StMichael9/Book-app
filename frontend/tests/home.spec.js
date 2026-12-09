@@ -85,6 +85,27 @@ const test = base.extend({
     await provide(state);
   },
 });
+test("cards in a row are the same height, with the buttons lined up", async ({ page, app }) => {
+  app.clubs = [{ id: 4, name: "Thursday Readers", color: "sage", role: "member", member_count: 5, current_book: { club_book_id: 1, book_id: 51, title: "Piranesi", cover: null, page_count: 245 }, next_checkpoint: null, my_progress: null, new_posts: 0, has_new: false, checkpoint_due_soon: false, next_meeting_at: null, recent_covers: [] }];
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/home");
+  await expect(page.getByText("With Thursday Readers")).toBeVisible();
+  const boxes = await page.locator(".bv-home-now .bvb-card--wide").evaluateAll(cards => cards.map(card => ({ height: Math.round(card.getBoundingClientRect().height), button: Math.round(card.querySelector("button").getBoundingClientRect().bottom) })));
+  expect(boxes).toHaveLength(2);
+  expect(boxes[0].height).toBe(boxes[1].height);
+  expect(boxes[0].button).toBe(boxes[1].button);
+});
+
+test("on a phone the overdue loan's button sits under its detail line", async ({ page, app }) => {
+  app.loans = [{ ...lentLoan(3, "Kindred"), due_on: "2026-12-02", overdue: true, person_name: "Kamara" }];
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/home");
+  const row = page.getByRole("region", { name: "On loan" }).getByRole("listitem");
+  const detail = await row.getByText("Lent to Kamara").boundingBox(), button = await row.getByRole("button", { name: "Remind Kamara" }).boundingBox();
+  expect(button.y).toBeGreaterThanOrEqual(detail.y + detail.height - 1);
+  expect(Math.abs(button.x - detail.x)).toBeLessThanOrEqual(12);
+});
+
 test("a reader with no name sees just Home", async ({ page, app }) => {
   app.name = null;
   await page.goto("/home");
