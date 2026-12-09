@@ -417,13 +417,12 @@ def test_the_last_copy_of_a_popular_work_is_kept_and_relisted_and_the_other_copy
     assert "Kept as last copy of a work (not deleted): 1 (relisted: 1)" in text_ and "relisted: Jane Eyre (id 20)" in text_
 
 
-def test_an_unpopular_last_copy_is_kept_unlisted_and_a_hidden_low_quality_one_too():
+def test_an_unpopular_or_unlistable_last_copy_is_deleted_like_any_hidden_book():
     makers = [book(i, f"Pop {i}", popularity=float(i), author=5) for i in range(1, 6)]
     books = makers + [book(30, "Obscure", listed=False, popularity=1, author=9, description=None),
                       book(31, "Poor Work", listed=False, quality=20, popularity=None, author=9)]
     plan = plan_of(books)
-    assert deleted(plan) == set() and plan.relist == [] and plan.facts["last_copy_kept"] == 2
-    assert 30 not in {d["id"] for d in plan.deletes}                                    # not removed by the no-description rule either
+    assert deleted(plan) == {30, 31} and plan.relist == [] and plan.facts["last_copy_kept"] == 0
 
 
 def test_a_work_with_a_listed_copy_or_a_shelved_copy_or_a_derivative_copy_is_unchanged():
@@ -442,7 +441,7 @@ def test_a_last_copy_without_the_cover_pages_or_year_is_not_relisted():
     bare = book(70, "Bare", listed=False, popularity=50, author=9)
     bare.listable = False
     plan = plan_of(makers + [bare])
-    assert plan.relist == [] and deleted(plan) == set() and plan.facts["last_copy_kept"] == 1
+    assert plan.relist == [] and deleted(plan) == {70} and plan.facts["last_copy_kept"] == 0
 
 
 def test_skipping_the_unlisting_still_reports_the_candidates():

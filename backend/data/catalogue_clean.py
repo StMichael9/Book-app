@@ -19,7 +19,7 @@ Rules (a book on any reader's shelf, club or list is never deleted):
      is kept, every book_authors link is repointed, and the old author key is kept as a source alias (type merged_author);
   8. flag textbooks and reference books (by title and description) as candidates for unlisting: quality_score is set just under
      the listing line, never for a book on a shelf, club or list. They are listed in the report for the owner to read first.
-  9. never the last copy of a work (every copy hidden or low quality, none listed): the best copy is kept, and listed again when popular;
+  9. never the last copy of a work (every copy hidden or low quality, none listed): the best copy is kept and listed again when popular and listable (else the group goes);
      --protect-from-id N never deletes or folds away a book with id >= N; --skip-unlist reports the textbook candidates but unlists none.
 Apply is idempotent: ids that are already gone, years already earlier and fields already filled are left alone.
 """
@@ -202,14 +202,14 @@ def make_plan(books: list[Book], shelved: set[int], source_aliases: dict[str, st
     for copies in works.values():
         if all(why_dropped.get(c.id) in ("hidden", "low_quality") for c in copies) and not any(c.is_listed for c in copies):
             best = max(copies, key=best_copy_key)
+            if not (best.listable and median is not None and best.popularity is not None and best.popularity >= median):
+                continue                                    # not worth listing again: the group is deleted as before
             deleted.discard(best.id)
             reasons[why_dropped[best.id]] -= 1
             plan.deletes = [d for d in plan.deletes if d["id"] != best.id]
             last_copy_ids.add(best.id)
-            relist = best.listable and median is not None and best.popularity is not None and best.popularity >= median
-            if relist:
-                plan.relist.append({"id": best.id, "source_id": best.source_id, "title": best.title, "why": "last_copy"})
-            plan.last_copies.append({"id": best.id, "title": best.title, "relisted": bool(relist)})
+            plan.relist.append({"id": best.id, "source_id": best.source_id, "title": best.title, "why": "last_copy"})
+            plan.last_copies.append({"id": best.id, "title": best.title, "relisted": True})
 
     # 2. no description
     held = [b for b in books if b.id not in deleted]
