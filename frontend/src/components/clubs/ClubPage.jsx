@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { deleteClub, getClub, getMembers, getReports, leaveClub, setSharing } from "../../api/clubs.js";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { deleteClub, getClub, listClubs, getMembers, getReports, leaveClub, setSharing } from "../../api/clubs.js";
 import { lookupLibraryBooks } from "../../api/reading.js";
+import { readRequestCache } from "../../api/requestCache.js";
 import { useAuth } from "../../hooks/AuthContext.jsx";
 import { Button, Empty, Loading, Tabs } from "../blocks/index.js";
 import { useDocumentTitle, useRequest, validBookId } from "../ui-v2/data.js";
@@ -9,6 +10,7 @@ import BooksTab from "./BooksTab.jsx";
 import ClubHero from "./ClubHero.jsx";
 import { ReportedSheet } from "./ClubModeration.jsx";
 import { AddBookSheet, ClubFormSheet, ConfirmSheet, HandOverLeaveSheet, InviteSheet } from "./ClubSheets.jsx";
+import JoinSheet from "./JoinSheet.jsx";
 import ReadingPlanSheet from "./ReadingPlanSheet.jsx";
 import DiscussionTab from "./DiscussionTab.jsx";
 import MeetingCard from "./MeetingCard.jsx";
@@ -21,18 +23,25 @@ import { useUpdatePage } from "./useUpdatePage.jsx";
 import { useWide } from "./useWide.js";
 import { clubPeople } from "./clubPeople.js";
 import { checkpointPage, clubColor, meetingDay, members as memberCount, named, nextCheckpoint, pageOf } from "./clubFormat.js";
-import { NEXT_MEETING, ADD_PAST_BOOKS, CANCEL, CLUB_TABS, CLUB_TABS_LABEL, DELETE_CLUB, DELETE_CLUB_TEXT, EDIT_CLUB, EDIT_MEETING, INVITE_PEOPLE, MEMBERS, PLAN_THE_MEETING, JUST_YOU, YOU, LEAVE_CLUB, LEAVE_TEXT, POSTS_OPEN_WHEN_BOOK, READING_PLAN, newPosts, deleteClubTitle, leaveTitle, reportedPosts } from "./clubCopy.js";
+import { NEXT_MEETING, ADD_PAST_BOOKS, CANCEL, CLUB_TABS, CLUB_TABS_LABEL, DELETE_CLUB, DELETE_CLUB_TEXT, EDIT_CLUB, EDIT_MEETING, INVITE_PEOPLE, MEMBERS, PLAN_THE_MEETING, JUST_YOU, YOU, JOIN_A_CLUB, START_A_CLUB, LEAVE_CLUB, LEAVE_TEXT, POSTS_OPEN_WHEN_BOOK, READING_PLAN, newPosts, deleteClubTitle, leaveTitle, reportedPosts } from "./clubCopy.js";
 import "../../styles/ui-v2/club-bits.css";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
 
 // A club: its name, (for owners and admins, the setup card until it's done), This week (where the club should be and where you are), and three tabs:
 // Discussion, Books and Members. Members have no "…" menu at all; owners and admins have one for the rarely used things. One primary action per screen.
-export default function ClubPage({ notFound }) {
-  const id = validBookId(useParams().clubId);
-  const auth = useAuth(), navigate = useNavigate();
+// `clubId`, `only` and `onGone` are for /clubs, which shows the club in place when the reader has exactly one: no back link, and Start / Join sit in the ⋯ menu.
+// At /clubs/:clubId `only` comes from the cached club list.
+export default function ClubPage({ notFound, clubId, only: onlyProp, onGone }) {
+  const params0 = useParams();
+  const id = validBookId(clubId ?? params0.clubId);
+  const auth = useAuth(), navigate = useNavigate(), location = useLocation();
+  // Whether this is the reader's only club comes from the club list the reader already has; it is asked for only when none is kept (a direct visit), so opening a club adds no request.
+  const listKey = `clubs:${auth.sessionGeneration}`, kept = onlyProp === undefined ? readRequestCache(listKey) : null;
+  const clubs = useRequest(() => listClubs(), listKey, onlyProp === undefined && auth.isAuthenticated && !kept);
+  const only = onlyProp ?? (kept ?? clubs).data?.items?.length === 1;
   const [params, setParams] = useSearchParams();
-  const [version, setVersion] = useState(0), [sheet, setSheet] = useState(null), [busy, setBusy] = useState(false), [error, setError] = useState(""), [shared, setShared] = useState(null), [newPlan, setNewPlan] = useState(null);
+  const [version, setVersion] = useState(0), [sheet, setSheet] = useState(location.state?.highlightInvite ? "invite" : null), [busy, setBusy] = useState(false), [error, setError] = useState(""), [shared, setShared] = useState(null), [newPlan, setNewPlan] = useState(null);
   const club = useRequest(() => getClub(id), `club:${id}:${auth.sessionGeneration}`, Boolean(id));
   const people = useRequest(() => getMembers(id), `club-members:${id}:${auth.sessionGeneration}`, Boolean(id));
   const data = club.data;
@@ -44,6 +53,8 @@ export default function ClubPage({ notFound }) {
   const book = current ? { ...current, authors: named(current.authors) } : null;
   const update = useUpdatePage({ book, onChanged: refresh });
   const wide = useWide();
+  // Arriving from Start a club, or from a one-member club's card, opens Invite people once; the state is cleared so Back or a refresh does not open it again.
+  useEffect(() => { if (location.state?.highlightInvite) navigate(location.pathname, { replace: true, state: null }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const meeting = data?.next_meeting || null;
   useDocumentTitle(data?.name);
   if (!id || club.error?.status === 404) return notFound;
@@ -64,11 +75,11 @@ export default function ClubPage({ notFound }) {
   }
   async function leave(successor) {
     setBusy(true); setError("");
-    try { await leaveClub(id, successor); navigate("/clubs", { replace: true }); } catch { setError("You couldn’t leave the club. Please try again."); setBusy(false); }
+    try { await leaveClub(id, successor); navigate("/clubs", { replace: true }); onGone?.(); } catch { setError("You couldn’t leave the club. Please try again."); setBusy(false); }
   }
   async function remove() {
     setBusy(true); setError("");
-    try { await deleteClub(id); navigate("/clubs", { replace: true }); } catch { setError(SAVE_FAILED); setBusy(false); }
+    try { await deleteClub(id); navigate("/clubs", { replace: true }); onGone?.(); } catch { setError(SAVE_FAILED); setBusy(false); }
   }
   // The ⋯ menu for everyone: what this reader may do, then the danger items last (Leave club, and Delete club for owners).
   const items = [
@@ -80,6 +91,7 @@ export default function ClubPage({ notFound }) {
       { id: "past", label: ADD_PAST_BOOKS, onSelect: () => setSheet("past") },
       { id: "reports", label: reportedPosts(reports.data?.items?.length ?? 0), onSelect: () => setSheet("reports") },
     ] : []),
+    ...(only ? [{ id: "start", label: START_A_CLUB, onSelect: () => setSheet("start") }, { id: "join", label: JOIN_A_CLUB, onSelect: () => setSheet("join") }] : []),
     ...(!owner || data.member_count > 1 ? [{ id: "leave", label: LEAVE_CLUB, danger: true, onSelect: () => setSheet("leave") }] : []),
     ...(owner ? [{ id: "delete", label: DELETE_CLUB, danger: true, onSelect: () => setSheet("delete") }] : []),
   ];
@@ -96,10 +108,12 @@ export default function ClubPage({ notFound }) {
   const members = <div><h2 className="bvb-shape-h3 bvb-shape-sechead">{MEMBERS}</h2><MemberList club={data} list={list} pageCount={current?.page_count} mod={mod} owner={owner} onChanged={refresh} /></div>;
   return <section className="bv-container bvb-root">
     <div className="bvb-shape bvb-club">
-      <ClubHero name={data.name} colour={clubColor(data)} people={clubPeople(list)} total={data.member_count} countText={data.member_count === 1 ? JUST_YOU : memberCount(data.member_count)} menu={{ label: `Options for ${data.name}`, items }}>{!wide && now}</ClubHero>
+      <ClubHero noBack={only} name={data.name} colour={clubColor(data)} people={clubPeople(list)} total={data.member_count} countText={data.member_count === 1 ? JUST_YOU : memberCount(data.member_count)} menu={{ label: `Options for ${data.name}`, items }}>{!wide && now}</ClubHero>
       {wide ? <div className="bvb-club-grid"><div className="bvb-club-main">{setup}{now}{tabs}</div><aside className="bvb-club-aside">{meetingBlock}{vote}{members}</aside></div>
         : <div className="bvb-club-main">{setup}{meetingBlock}{tabs}</div>}
     </div>
+    {sheet === "start" && <ClubFormSheet open onClose={close} onSaved={saved => { close(); navigate(`/clubs/${saved.id}`, { state: { highlightInvite: true } }); }} />}
+    {sheet === "join" && <JoinSheet onClose={close} />}
     {sheet === "invite" && <InviteSheet open onClose={() => { close(); refresh(); }} clubId={id} left={left} />}
     {sheet === "edit" && <ClubFormSheet open club={data} onClose={close} onSaved={() => { close(); refresh(); }} />}
     {sheet === "past" && <AddBookSheet open past onClose={close} clubId={id} onAdded={() => { close(); changeTab("books"); refresh(); }} />}

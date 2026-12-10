@@ -1,4 +1,4 @@
-import { expect, sent, test } from "./support/clubsFixture.js";
+import { expect, sent, test, withMoreClubs } from "./support/clubsFixture.js";
 
 // Club meetings, RSVPs and the vote on the next book. Browser fixtures only: the endpoints are mocked exactly as
 // .local-dev/handoffs/clubs-meetings-votes-contract.md words them. The reader's timezone is fixed so the date reads the same everywhere.
@@ -186,10 +186,10 @@ test("Members shows each answer in the same words, and nothing when there's no r
   await expect(rows.nth(4)).not.toContainText(/Going|Maybe|Can’t make it/);
 });
 
-test("the clubs list card starts its line with the meeting's date", async ({ page, app }) => {
-  app.meetingAt = "2030-12-05T19:00:00Z";
+test("the clubs list card shows the next meeting's date on its own line", async ({ page, app }) => {
+  withMoreClubs(app); app.meetingAt = "2030-12-05T19:00:00Z"; // a list needs two clubs; with one, /clubs is the club itself
   await page.goto("/clubs");
-  await expect(page.getByRole("main").getByRole("link", { name: /Tuesday Readers/ })).toContainText("Thu 5 Dec · Read to p. 240");
+  await expect(page.getByRole("main").getByRole("link", { name: /Tuesday Readers/ })).toContainText("Next meeting Thu 5 Dec");
 });
 
 // ---- Choose the next book -----------------------------------------------------------------------------------------------
