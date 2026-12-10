@@ -73,3 +73,25 @@
   .bv-root .bvb-club .bvb-chips { margin-inline: calc(var(--bv-space-4) * -1); padding-inline: var(--bv-space-4); }
 }
 .bv-root .bvb-week { font-style: normal; font-weight: 600; font-size: var(--bv-fs-helper); color: var(--bv-green); }
+/* The clubs chooser (2 or more clubs): one card per club, then a quiet Start a club card. Two a row from 901px. Tokens only. */
+.bv-root .bvb-clubcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--bv-space-3); }
+@media (min-width: 901px) { .bv-root .bvb-clubcards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bv-space-4); } }
+.bv-root .bvb-clubcards > li { display: flex; }
+.bv-root .bvb-clubcard { flex: 1; display: flex; align-items: flex-start; gap: var(--bv-space-4); padding: var(--bv-space-4); border: 1px solid var(--bv-line); border-radius: var(--bv-r-surface); background: var(--bv-sheet); color: inherit; text-decoration: none; text-align: start; font: inherit; min-width: 0; }
+.bv-root .bvb-clubcard:focus-visible { outline: calc(var(--bv-space-1) * .75) solid var(--bv-rust); outline-offset: calc(var(--bv-space-1) * .75); }
+.bv-root .bvb-clubcard-body { flex: 1; min-width: 0; display: grid; gap: var(--bv-space-1); }
+.bv-root .bvb-clubcard-name { font-weight: 700; font-size: var(--bv-fs-title); line-height: 1.25; overflow-wrap: anywhere; }
+.bv-root .bvb-clubcard-new { font-weight: 600; font-size: var(--bv-fs-helper); color: var(--bv-rust); }
+.bv-root .bvb-clubcard-step { display: flex; align-items: center; gap: var(--bv-space-1); margin-top: var(--bv-space-2); font-weight: 700; color: var(--bv-green); }
+.bv-root .bvb-clubcard-step svg { width: var(--bv-space-4); height: var(--bv-space-4); flex: none; }
+.bv-root .bvb-clubcard-meet { margin-top: var(--bv-space-2); padding-top: var(--bv-space-2); border-top: 1px solid var(--bv-line); font-size: var(--bv-fs-helper); }
+.bv-root .bvb-clubcard-chev { align-self: center; flex: none; width: var(--bv-space-5); height: var(--bv-space-5); color: var(--bv-muted); }
+.bv-root .bvb-clubcard-blank { flex: none; width: var(--bv-cover-s); aspect-ratio: 2 / 3; display: grid; place-items: center; border-radius: var(--bv-r-cover); background: var(--bv-soft); color: var(--bv-green); }
+.bv-root .bvb-clubcard-blank svg { width: var(--bv-space-6); height: var(--bv-space-6); }
+.bv-root .bvb-clubcard--new { align-items: center; justify-content: center; gap: var(--bv-space-3); min-height: var(--bv-hit); border-style: dashed; background: none; color: var(--bv-green); font-weight: 700; cursor: pointer; }
+.bv-root .bvb-clubcard-plus { display: grid; place-items: center; width: var(--bv-size-control); height: var(--bv-size-control); border-radius: 50%; background: var(--bv-soft); }
+.bv-root .bvb-clubcard-plus svg { width: var(--bv-space-5); height: var(--bv-space-5); }
+/* Join a club on a phone: the camera first, then "or type the invite code". */
+.bv-root .bvb-or { display: flex; align-items: center; gap: var(--bv-space-3); margin: var(--bv-space-3) 0; color: var(--bv-muted); font-size: var(--bv-fs-helper); }
+.bv-root .bvb-or::before, .bv-root .bvb-or::after { content: ""; flex: 1; height: 1px; background: var(--bv-line); }
+.bv-root .bvb-or-caption { text-align: center; margin: 0; }

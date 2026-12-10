@@ -10,6 +10,12 @@ export const BOOKS = [
   { id: 4, title: "The Remains of the Day", authors: [{ id: 4, name: "Kazuo Ishiguro" }], tags: [], cover_image_url: null, english_title: null, description: "A fixture.", published_year: 1989, page_count: 258 },
   { id: 5, title: "Persuasion", authors: [{ id: 3, name: "Jane Austen" }], tags: [], cover_image_url: null, english_title: null, description: "A fixture.", published_year: 1817, page_count: 249 },
 ];
+// Two more clubs for the list: the reader is alone in one with no book, and in the other the reading has stopped. With two or more clubs /clubs is a list; with one it is the club itself.
+export const withMoreClubs = (app, extra = 1) => {
+  const more = [{ id: 6, name: "Seattle AfroReads", description: null, color: "#9c432d", role: "owner", member_count: 1, current_book: null, next_checkpoint: null, my_progress: null, new_posts: 0 },
+    { id: 7, name: "Office Book Club", description: null, color: "#3d5a80", role: "member", member_count: 5, current_book: null, next_checkpoint: null, my_progress: null, new_posts: 0 }];
+  app.clubs.push(...more.slice(0, extra));
+};
 export const TOKEN = "T".repeat(24);
 const NAMES = ["Rae", "Ana", "Sam", "Priya", "Tom", "Jo", "Max", "Ida"];
 const uid = index => `00000000-0000-4000-8000-${String(index).padStart(12, "0")}`;

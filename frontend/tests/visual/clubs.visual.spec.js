@@ -1,5 +1,5 @@
 import { mkdirSync } from "node:fs";
-import { expect, test } from "../support/clubsFixture.js";
+import { expect, test, withMoreClubs } from "../support/clubsFixture.js";
 import { VARIANTS } from "./support.js";
 
 // The club page (/clubs/5) in its full state and its empty state (no meeting, no vote), and the clubs list (/clubs), at 390 and 1440, light and dark,
@@ -35,7 +35,7 @@ export function fillBigClub(app) {
   app.meeting.counts = { going: 84, maybe: 12, no: 0 };
   app.summary = { sharing: 214, bins: Array.from({ length: 48 }, (_, index) => Math.round(2 + 14 * Math.exp(-(((index - 21) / 9) ** 2)) + (index % 5))) };
 }
-const PAGES = [["club", "/clubs/5", "Tuesday Readers", fillClub], ["club-big", "/clubs/5", "Tuesday Readers", fillBigClub], ["club-empty", "/clubs/5", "Tuesday Readers", null], ["clubs-list", "/clubs", "Your clubs", null]];
+const PAGES = [["club", "/clubs/5", "Tuesday Readers", fillClub], ["club-big", "/clubs/5", "Tuesday Readers", fillBigClub], ["club-empty", "/clubs/5", "Tuesday Readers", null], ["clubs-list", "/clubs", "Your clubs", app => withMoreClubs(app, 2)], ["clubs-one", "/clubs", "Tuesday Readers", null]];
 
 async function open(page, path, heading, theme, width, height) {
   await page.clock.setFixedTime(new Date("2026-12-07T09:00:00Z"));
@@ -115,3 +115,18 @@ test("club review shots", async ({ page, app }) => {
     await settle(); await page.screenshot({ path: await shoot("clubs-list", theme, width, height, "/clubs", "Your clubs"), fullPage: true });
   }
 });
+
+// Join a club on a phone: the camera first (a fixed dark frame stands in for it), then "or type the invite code".
+for (const [theme, width, height] of VARIANTS.filter(variant => variant[1] === 390)) {
+  test(`join a club sheet at ${width} (${theme})`, async ({ page, app }) => {
+    test.skip(process.platform !== "linux" && !process.env.VISUAL_ALLOW_LOCAL, "Visual baselines are made in CI on Linux only.");
+    await page.addInitScript(() => { navigator.mediaDevices.getUserMedia = async () => { throw new DOMException("denied", "NotAllowedError"); }; });
+    withMoreClubs(app);
+    await open(page, "/clubs", "Your clubs", theme, width, height);
+    await page.getByRole("button", { name: "Join a club" }).click();
+    const sheet = page.getByRole("dialog", { name: "Join a club" });
+    await expect(sheet.getByLabel("Invite code")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await expect(sheet).toHaveScreenshot(`join-club-${width}-${theme}.png`);
+  });
+}
