@@ -270,7 +270,7 @@ class ReadingService(LibraryService):
         self.db.commit()
 
     def create_private(self, user_id, data, *, catalogue_metadata=None):
-        values = data.model_dump(mode="json", exclude={"request_id"})
+        values = data.model_dump(mode="json", exclude={"request_id", "confirm_private"})
         values["author"] = values["author"] or None
         if values.get("isbn") is None:
             values.pop("isbn", None)          # without an ISBN the request fingerprint is what it always was
@@ -300,6 +300,28 @@ class ReadingService(LibraryService):
         if data.isbn:
             catalogue_queue.wake()
         return self.detail(user_id, new_id or entry.id)
+
+    def catalogue_matches(self, title, author):
+        """Catalogue books a typed title (and author) most likely mean: the same title or one that begins the other, with an author in common
+        (no author typed: the title must be the same). Found with the type-ahead's own matching; at most 3."""
+        from services.autocomplete import suggest_books
+
+        def key(text):
+            return " ".join(re.sub(r"[^\w]+", " ", (text or "").casefold()).split())
+        typed, who = key(title), set(key(author).split())
+        found = []
+        for hit in suggest_books(self.db, title, limit=6):
+            name = key(hit["title"])
+            same = name == typed
+            if not (same or name.startswith(typed + " ") or typed.startswith(name + " ")) or not name:
+                continue
+            if who:
+                if not who & set(key(" ".join(hit["authors"])).split()):
+                    continue
+            elif not same:
+                continue
+            found.append({"id": hit["id"], "title": hit["title"], "authors": hit["authors"], "cover_url": hit["cover_url"], "year": hit["year"]})
+        return found[:3]
 
     def private_matches(self, user_id, title):
         # Suggestions only; names are never identities and nothing is merged.

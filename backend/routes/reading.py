@@ -1,13 +1,15 @@
+from datetime import date
 from uuid import UUID
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request, Response
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from starlette.background import BackgroundTask
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from database import engine, get_db
-from models import User
+from models import User, UserBook
 from rate_limit import limiter
 from reading_schemas import AttemptCreate, AttemptPage, AttemptUpdate, EntryDetail, NextReadQuery, NoteCreate, NoteUpdate, NoteView, NextReadResult, PrivateEntryCreate, ReadingRemoval, ReadingResult, ReadingWorkspace
 from routes.library import reading_user, writing_user
@@ -34,7 +36,7 @@ def reading_export(request: Request, current_user: User = Depends(reading_user),
     db.rollback()
     stream = stream_reading_export(engine, user_id)
     return StreamingResponse(stream, media_type="application/x-ndjson", background=BackgroundTask(stream.close),
-        headers={"Content-Disposition": 'attachment; filename="bookvane-reading-data.jsonl"',
+        headers={"Content-Disposition": f'attachment; filename="bookvane-export-{date.today().isoformat()}.jsonl"',
                  "X-Content-Type-Options": "nosniff"})
 
 
@@ -48,7 +50,13 @@ def reading_home(request: Request, current_user: User = Depends(reading_user), d
 @limiter.limit("30/minute")
 def private_entry(request: Request, data: PrivateEntryCreate,
                   current_user: User = Depends(writing_user), db: Session = Depends(get_db)):
-    return ReadingService(db).create_private(current_user.id, data)
+    service = ReadingService(db)
+    if not data.confirm_private and not data.isbn:          # a typed title: offer the catalogue's book before making a private copy
+        taken = db.scalar(select(UserBook.id).where(UserBook.user_id == current_user.id, UserBook.create_request_id == data.request_id))
+        matches = [] if taken else service.catalogue_matches(data.title, data.author)
+        if matches:
+            return JSONResponse(status_code=409, content={"detail": {"code": "catalogue_match", "matches": matches}}, headers={"Cache-Control": "private, no-store"})
+    return service.create_private(current_user.id, data)
 
 
 @router.get("/library/{entry_id}/reading", response_model=ReadingWorkspace)

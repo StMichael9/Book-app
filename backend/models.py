@@ -429,7 +429,7 @@ class ClubPost(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     club_book_id: Mapped[int] = mapped_column(Integer, ForeignKey("club_books.id", ondelete="CASCADE"), nullable=False)
-    user_id: Mapped[uuid.UUID] = mapped_column(UUID, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    user_id: Mapped[uuid.UUID | None] = mapped_column(UUID, ForeignKey("users.id", ondelete="SET NULL"))      # NULL once the author's account is deleted (the post is then a deleted placeholder)
     body: Mapped[str] = mapped_column(Text, nullable=False)
     anchor_unit: Mapped[str | None] = mapped_column(String(10))
     anchor_value: Mapped[int | None] = mapped_column(Integer)

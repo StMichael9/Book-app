@@ -46,7 +46,7 @@ const test = base.extend({
       if (path === "/me/loans" && route.request().method() === "GET") return route.fulfill({ status: 200, json: { items: [] } }); // My Books and Home ask for open loans; none here
       if (path === "/me/clubs") return route.fulfill({ status: 200, json: { items: [] } });
       if (path === "/me/preferences") return reply(200, []);
-      if (path === "/me/for-you") return reply(200, { items: [], has_preferences: false });
+      if (path === "/me/for-you") return reply(200, state.forYou || { items: [], has_preferences: false });
       state.errors.push(`Unhandled request ${method} ${path}`); return reply(500, {});
     });
     await installGenres(page, state);
@@ -105,4 +105,14 @@ test("an account that already has books keeps the usual Home", async ({ page, ap
   await page.goto("/home");
   await expect(page.getByRole("heading", { name: /^(Home|Good (morning|afternoon|evening), .+)$/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Welcome. Let’s fill your first shelf." })).toHaveCount(0);
+});
+
+test("a reader who chose genres in onboarding gets their for-you books to pick, not the general mix", async ({ page, app }) => {
+  app.forYou = { has_preferences: true, items: books.slice(8, 14).map(book => ({ book, reason: { kind: "genre", tag: { key: "fantasy", label: "Fantasy" } } })) };
+  await page.goto("/home");
+  const cards = page.locator(".bv-first-run .bvb-card--tile");
+  await expect(cards).toHaveCount(6);
+  await expect(cards.first().getByRole("heading")).toHaveText("Home fixture 09");
+  expect(app.requests.some(request => request.path === "/me/for-you" && request.query.get("limit") === "30")).toBe(true);
+  expect(app.requests.some(request => request.path === "/books")).toBe(false);
 });

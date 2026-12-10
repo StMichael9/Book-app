@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Download, ScanBarcode, Search, Sparkles } from "lucide-react";
 import { getBooks } from "../../api/books.js";
+import { getForYou } from "../../api/taste.js";
 import { useAuth } from "../../hooks/AuthContext.jsx";
 import { useUserBooks } from "../../hooks/UserBooksContext.jsx";
 import { Button, ButtonLink, Empty, ListRow, ListRows, RowIcon } from "../blocks/index.js";
@@ -46,7 +47,12 @@ function StartShelf({ narrow }) {
 // right below the grid, where the third save happens.
 export default function FirstRunHome() {
   const auth = useAuth(), library = useUserBooks(), narrow = useNarrow();
-  const request = useRequest(async () => catalogueResponse(await getBooks({ sort: "mix", size: 30, cacheScope: `session:${auth.sessionGeneration}` })), `first-run:${auth.sessionGeneration}`);
+  // A reader who chose genres in onboarding gets books from them; one who skipped it gets the general mix.
+  const request = useRequest(async () => {
+    const forYou = await getForYou(30).catch(() => null);
+    if (forYou?.has_preferences && forYou.items?.length) return { items: forYou.items.map(item => item.book) };
+    return catalogueResponse(await getBooks({ sort: "mix", size: 30, cacheScope: `session:${auth.sessionGeneration}` }));
+  }, `first-run:${auth.sessionGeneration}`);
   const pickArrive = useArrival(Boolean(request.data));
   const picks = firstImpressionOrder(request.data?.items || []).slice(0, PICKS);
   const saved = picks.filter(book => library.booksById[book.id]?.is_owned || library.booksById[book.id]?.is_wanted).length;

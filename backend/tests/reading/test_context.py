@@ -278,11 +278,11 @@ def test_export_large_library_streams_fixed_query_count(context_entry, app_modul
             record = json.loads(line)
             if record["type"] == "complete": counts = record["counts"]
         assert counts == {"entry": 10001, "reading": 1, "preference": 0}
-        assert records == 10004 and maximum < 5000
-        # Eleven, all constant (none per row): SET TRANSACTION READ ONLY, SET LOCAL statement_timeout, SET LOCAL
+        assert records == 10005 and maximum < 5000
+        # Fifteen, all constant (none per row): SET TRANSACTION READ ONLY, SET LOCAL statement_timeout, SET LOCAL
         # idle_in_transaction_session_timeout, the snapshot-anchor SELECT 1, then one streamed cursor per kind:
-        # entry, reading (reading notes ride inside it), progress_day, preference, loan, imported_source, imported_read_link.
-        assert len(queries) == 11
+        # entry, reading (reading notes ride inside it), progress_day, preference, loan, profile, list, list_book, club_post, imported_source, imported_read_link.
+        assert len(queries) == 15
     finally:
         event.remove(engine, "before_cursor_execute", observe)
 
