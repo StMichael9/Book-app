@@ -10,6 +10,12 @@ export const BOOKS = [
   { id: 4, title: "The Remains of the Day", authors: [{ id: 4, name: "Kazuo Ishiguro" }], tags: [], cover_image_url: null, english_title: null, description: "A fixture.", published_year: 1989, page_count: 258 },
   { id: 5, title: "Persuasion", authors: [{ id: 3, name: "Jane Austen" }], tags: [], cover_image_url: null, english_title: null, description: "A fixture.", published_year: 1817, page_count: 249 },
 ];
+// Two more clubs for the list: the reader is alone in one with no book, and in the other the reading has stopped. With two or more clubs /clubs is a list; with one it is the club itself.
+export const withMoreClubs = (app, extra = 1) => {
+  const more = [{ id: 6, name: "Seattle AfroReads", description: null, color: "#9c432d", role: "owner", member_count: 1, current_book: null, next_checkpoint: null, my_progress: null, new_posts: 0 },
+    { id: 7, name: "Office Book Club", description: null, color: "#3d5a80", role: "member", member_count: 5, current_book: null, next_checkpoint: null, my_progress: null, new_posts: 0 }];
+  app.clubs.push(...more.slice(0, extra));
+};
 export const TOKEN = "T".repeat(24);
 const NAMES = ["Rae", "Ana", "Sam", "Priya", "Tom", "Jo", "Max", "Ida"];
 const uid = index => `00000000-0000-4000-8000-${String(index).padStart(12, "0")}`;
@@ -102,8 +108,8 @@ export const test = base.extend({
       if (path === "/clubs/6/members") return reply(200, { items: [{ ...members()[0], me: true, role: "owner", shares_progress: false, progress: null }] });
       if (/^\/clubs\/\d+\/members$/.test(path)) return reply(404, { detail: "Club not found" });
       if (path === "/clubs/5/me") { state.shared = body.share_progress; return reply(200, { share_progress: body.share_progress }); }
-      if (path === "/clubs/5/invites" && method === "GET") return reply(200, state.invites || []);
-      if (path === "/clubs/5/invites" && method === "POST") return reply(201, { id: "i-1", url: `https://bookvane.me/c/${TOKEN}?ref=club`, expires_at: "2026-12-05T00:00:00Z", max_uses: null, code: "K7M4QX" });
+      if (/^\/clubs\/[56]\/invites$/.test(path) && method === "GET") return reply(200, state.invites || []);
+      if (/^\/clubs\/[56]\/invites$/.test(path) && method === "POST") return reply(201, { id: "i-1", url: `https://bookvane.me/c/${TOKEN}?ref=club`, expires_at: "2026-12-05T00:00:00Z", max_uses: null, code: "K7M4QX" });
       if (/^\/clubs\/5\/invites\/[^/]+$/.test(path) && method === "DELETE") return nothing();
       if (path === "/clubs/5/leave") return nothing();
       if (path === "/clubs/5/transfer" && method === "POST") return reply(200, { items: [] });

@@ -1,4 +1,4 @@
-import { expect, memberId, sent, test, TOKEN } from "./support/clubsFixture.js";
+import { expect, memberId, sent, test, TOKEN, withMoreClubs } from "./support/clubsFixture.js";
 
 // Join a club by code or QR, From your shelves, the invite QR and code, and handing the club over. Browser fixtures only: the endpoints are mocked
 // as .local-dev/handoffs/clubs-join-handover-contract.md words them.
@@ -23,20 +23,21 @@ const withQrCamera = page => page.addInitScript(() => {
 
 // ---- Join a club --------------------------------------------------------------------------------------------------------
 
-test("the list header offers Start a club (the primary) with Join a club as a text button beside it, and no menu, with clubs or without", async ({ page, app }) => {
+test("with several clubs Join a club is a text button in the header and Start a club is the last card; with none both are in the empty state; with one both are in the ⋯ menu", async ({ page, app }) => {
+  withMoreClubs(app);
   await page.goto("/clubs");
-  await expect(page.getByRole("button", { name: "Join a club" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Start a club" })).toHaveClass(/bvb-btn--primary/);
   await expect(page.getByRole("button", { name: "Join a club" })).toHaveClass(/bvb-btn--text/);
+  await expect(page.getByRole("button", { name: "Start a club" })).toBeVisible();
   await expect(page.getByRole("button", { name: /^Options for/ })).toHaveCount(0);
   app.clubs = [];
   await page.goto("/clubs");
   await expect(page.getByText("Read together with friends.", { exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Join a club" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Start a club" })).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Start a club" })).toHaveClass(/bvb-btn--primary/);
+  await expect(page.getByRole("button", { name: "Join a club" })).toHaveClass(/bvb-btn--text/);
 });
 
 test("a code (lowercase, with dashes) is looked up and goes on to the join page; a wrong one says so", async ({ page, app }) => {
+  withMoreClubs(app);
   await page.goto("/clubs");
   await page.getByRole("button", { name: "Join a club" }).click();
   const sheet = page.getByRole("dialog", { name: "Join a club" });
@@ -51,8 +52,9 @@ test("a code (lowercase, with dashes) is looked up and goes on to the join page;
   expect(app.requests.filter(request => request.path.startsWith("/club-invites/code/")).map(request => request.path)).toEqual(["/club-invites/code/ZZZZZZ", "/club-invites/code/K7M4QX"]);
 });
 
-test("Scan a QR code: a club link goes to the join page, anything else shows the wrong-code error", async ({ page, app: _app }) => {
+test("Scan a QR code: a club link goes to the join page, anything else shows the wrong-code error", async ({ page, app }) => {
   await withQrCamera(page);
+  withMoreClubs(app);
   await page.goto("/clubs");
   await page.getByRole("button", { name: "Join a club" }).click();
   const sheet = page.getByRole("dialog", { name: "Join a club" });
@@ -64,14 +66,42 @@ test("Scan a QR code: a club link goes to the join page, anything else shows the
   await expect(page).toHaveURL(new RegExp(`/c/${TOKEN}$`));
 });
 
-test("Scan a QR code with the camera refused or missing shows the camera message, and typing the code still works", async ({ page, app: _app }) => {
+test("Scan a QR code with the camera refused or missing shows the camera message, and typing the code still works", async ({ page, app }) => {
   await page.addInitScript(() => { navigator.mediaDevices.getUserMedia = async () => { throw new DOMException("denied", "NotAllowedError"); }; });
+  withMoreClubs(app);
   await page.goto("/clubs");
   await page.getByRole("button", { name: "Join a club" }).click();
   const sheet = page.getByRole("dialog", { name: "Join a club" });
   await sheet.getByRole("button", { name: "Scan a QR code" }).click();
   await expect(sheet.getByText("Your browser has blocked the camera. Allow it in your browser’s settings for bookvane.me.", { exact: true })).toBeVisible();
   await expect(sheet.getByLabel("Invite code")).toBeVisible();
+});
+
+// On a phone the camera is on when the sheet opens, with the code field under it.
+test.describe("join sheet on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  test("the viewfinder shows on open without a button press, the caption and divider come first, and typing a code still joins", async ({ page, app }) => {
+    await withQrCamera(page); withMoreClubs(app);
+    await page.goto("/clubs");
+    await page.getByRole("button", { name: "Join a club" }).click();
+    const sheet = page.getByRole("dialog", { name: "Join a club" });
+    await expect(sheet.locator(".bv-scan-camera.is-on")).toBeVisible({ timeout: 20000 });
+    await expect(sheet.getByText("Point your camera at the club’s QR code", { exact: true })).toBeVisible();
+    await expect(sheet.getByText("or type the invite code", { exact: true })).toBeVisible();
+    await expect(sheet.getByRole("button", { name: "Scan a QR code" })).toHaveCount(0);
+    await sheet.getByLabel("Invite code").fill("k7m-4qx");
+    await sheet.getByRole("button", { name: "Join", exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`/c/${TOKEN}$`));
+  });
+  test("with the camera refused the message replaces the viewfinder and the code field is focused", async ({ page, app }) => {
+    await page.addInitScript(() => { navigator.mediaDevices.getUserMedia = async () => { throw new DOMException("denied", "NotAllowedError"); }; });
+    withMoreClubs(app);
+    await page.goto("/clubs");
+    await page.getByRole("button", { name: "Join a club" }).click();
+    const sheet = page.getByRole("dialog", { name: "Join a club" });
+    await expect(sheet.getByText("Your browser has blocked the camera. Allow it in your browser’s settings for bookvane.me.", { exact: true })).toBeVisible();
+    await expect(sheet.getByLabel("Invite code")).toBeFocused();
+  });
 });
 
 // ---- The invite sheet ---------------------------------------------------------------------------------------------------
@@ -184,6 +214,7 @@ test("no sideways scroll at 320 with the join, invite, shelves and leave sheets 
   await page.setViewportSize({ width: 320, height: 800 });
   app.shelfWant = [entry(1, "Middlemarch", "George Eliot")];
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  withMoreClubs(app);
   await page.goto("/clubs");
   await page.getByRole("button", { name: "Join a club" }).click();
   expect(await fits()).toBe(true);

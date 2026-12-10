@@ -42,7 +42,7 @@ const test = base.extend({
       if (/\/description$/.test(path)) return reply(404, { detail: "Not found" });
       if (/^\/authors\/\d+\/books$/.test(path)) return reply(200, { items: [], total: 0, page: 1, size: 24, pages: 1 });
       if (path.startsWith("/autocomplete")) return reply(200, []);
-      if (path === "/me/clubs" && method === "GET") return reply(200, { items: [CLUB] });
+      if (path === "/me/clubs" && method === "GET") return reply(200, { items: [CLUB, { ...CLUB, id: 6, name: "Seattle AfroReads", member_count: 1, current_book: null, next_checkpoint: null, my_progress: null }] });
       if (path === "/clubs/5" && method === "GET") return reply(200, { id: 5, name: "Tuesday Readers", description: null, color: "#3f6b52", created_at: "2026-11-01T00:00:00Z", me: { role: "owner", share_progress: false }, member_count: 8, club_plus: false,
         cap: { free_limit: 25, full: false }, books: [{ id: 11, book_id: 1, title: "Middlemarch", authors: ["George Eliot"], cover_image_url: null, page_count: 880, status: "current", starts_on: "2026-11-14", ends_on: "2027-01-02", checkpoints: [] }] });
       if (path === "/clubs/5/members") return reply(200, { items: [{ user_id: "00000000-0000-4000-8000-000000000000", name: "Rae", initials: "R", role: "owner", joined_at: "2026-11-01T00:00:00Z", patron: false, me: true, shares_progress: false, progress: null }] });

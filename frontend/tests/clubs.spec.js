@@ -1,17 +1,46 @@
-import { expect, sent, test, TOKEN } from "./support/clubsFixture.js";
+import { expect, sent, test, TOKEN, withMoreClubs } from "./support/clubsFixture.js";
 
 // Clubs: the list, the invite page and the layout. The club page itself is in clubs-page.spec.js. Browser fixtures only (support/clubsFixture.js).
 
 // ---- the list ---------------------------------------------------------------------------------------------------------
 
-test("the clubs list is at /clubs and shows each club with its book, next checkpoint and the reader's page", async ({ page, app: _app }) => {
+test("with several clubs /clubs is a list of cards with the book, the next step, your page and the next meeting, then a Start a club card", async ({ page, app }) => {
+  withMoreClubs(app, 2); app.meetingAt = "2026-12-17T19:00:00Z";
   await page.goto("/clubs");
   await expect(page.getByRole("heading", { name: "Your clubs", level: 1 })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Join a club" })).toBeVisible();
   const card = page.getByRole("main").getByRole("link", { name: /Tuesday Readers/ });
-  await expect(card).toContainText("Tuesday Readers");
   await expect(card).toContainText("8 members · Now reading Middlemarch");
-  await expect(card).toContainText("Read to p. 240 by Sat 5 Dec · you’re on p. 212");
+  await expect(card).toContainText("Read to p. 240 by Sat 5 Dec");
+  await expect(card).toContainText("You’re on p. 212");
+  await expect(card).toContainText("Next meeting");
+  await expect(card.getByRole("progressbar")).toBeVisible();
   await expect(card).toHaveAttribute("href", "/clubs/5");
+  const alone = page.getByRole("main").getByRole("link", { name: /Seattle AfroReads/ });
+  await expect(alone).toContainText("1 member");
+  await expect(alone).toContainText("Invite people");
+  await expect(page.getByRole("main").getByRole("button", { name: "Start a club" })).toHaveCount(1);
+  await expect(page.getByRole("main").getByRole("link")).toHaveCount(3);
+});
+
+test("with one club /clubs is the club itself: no Your clubs back link, and Start a club and Join a club are in the ⋯ menu", async ({ page, app: _app }) => {
+  await page.goto("/clubs");
+  await expect(page.getByRole("heading", { name: "Tuesday Readers", level: 1 })).toBeVisible();
+  await expect(page).toHaveURL(/\/clubs$/);
+  await expect(page.locator(".bvb-shape-back")).toHaveCount(0);
+  await page.getByRole("button", { name: "Options for Tuesday Readers" }).click();
+  const menu = page.getByRole("menuitem").or(page.getByRole("dialog").getByRole("button"));
+  await expect(menu.filter({ hasText: "Start a club" })).toBeVisible();
+  await expect(menu.filter({ hasText: "Join a club" })).toBeVisible();
+});
+
+test("at /clubs/:id with one club there is no back link either, and with two there is", async ({ page, app }) => {
+  await page.goto("/clubs/5");
+  await expect(page.getByRole("heading", { name: "Tuesday Readers", level: 1 })).toBeVisible();
+  await expect(page.locator(".bvb-shape-back")).toHaveCount(0);
+  withMoreClubs(app);
+  await page.goto("/clubs/5");
+  await expect(page.locator(".bvb-shape-back")).toBeVisible();
 });
 
 test("with no clubs the list says what clubs are, and Start a club makes one and opens it", async ({ page, app }) => {
@@ -20,6 +49,7 @@ test("with no clubs the list says what clubs are, and Start a club makes one and
   await expect(page.getByText("Read together with friends.", { exact: true })).toBeVisible();
   await expect(page.getByText("Clubs are private and invite-only.", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Start a club" })).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Join a club" })).toHaveCount(1);
   await page.getByRole("button", { name: "Start a club" }).click();
   const sheet = page.getByRole("dialog", { name: "Start a club" });
   await sheet.getByLabel("Club name").fill("Office Sci-Fi");
@@ -29,7 +59,20 @@ test("with no clubs the list says what clubs are, and Start a club makes one and
   await sheet.getByRole("button", { name: "Create club" }).click();
   await expect(page).toHaveURL(/\/clubs\/6$/);
   expect(sent(app, "POST", "/me/clubs")[0].body).toEqual({ name: "Office Sci-Fi" });
+  await expect(page.getByRole("dialog", { name: "Invite people" })).toBeVisible(); // a new club opens straight on Invite people
+  await page.keyboard.press("Escape");
   await expect(page.getByRole("heading", { name: "Office Sci-Fi", level: 1 })).toBeVisible();
+});
+
+test("arriving with highlightInvite (after Start a club, or from a one-member club’s card) opens Invite people once, and a reload does not reopen it", async ({ page, app }) => {
+  withMoreClubs(app); app.newName = "Seattle AfroReads";
+  await page.goto("/clubs");
+  await page.getByRole("main").getByRole("link", { name: /Seattle AfroReads/ }).click();
+  await expect(page).toHaveURL(/\/clubs\/6$/);
+  await expect(page.getByRole("dialog", { name: "Invite people" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Seattle AfroReads", level: 1 })).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 // ---- the join page --------------------------------------------------------------------------------------------------------
@@ -105,6 +148,7 @@ for (const scheme of ["light", "dark"]) for (const [width, height] of [[390, 844
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path} scrolls sideways`).toBe(true);
       if (shots) await page.screenshot({ path: `${shots}/${name}-${width}-${scheme}.png`, fullPage: true });
     };
+    withMoreClubs(app, 2);
     await check("/clubs", "list", () => expect(page.getByRole("main").getByRole("link", { name: /Tuesday Readers/ })).toContainText("Read to p. 240"));
     await check("/clubs/5", "club", () => expect(page.getByRole("region", { name: "Now reading" }).first()).toBeVisible());
     app.guest = true;
