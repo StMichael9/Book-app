@@ -135,7 +135,8 @@
 @media (hover: hover) { .bv-root .bvb-chip:hover:not([aria-pressed="true"], .bv-root :disabled, .bv-root :has(input:checked)) { background: color-mix(in srgb, var(--bv-soft), var(--bv-ink) 6%); } }
 
 /* ---- 6. Tabs ---- */
-.bv-root .bvb-tabs { display: flex; gap: var(--bv-space-2); overflow-x: auto; scrollbar-width: none; padding-block: var(--bv-space-1); margin-block: calc(var(--bv-space-1) * -1); }
+/* Positioned, so the hidden spaces inside the tabs stay inside the scroller instead of widening the page. */
+.bv-root .bvb-tabs { position: relative; display: flex; gap: var(--bv-space-2); overflow-x: auto; scrollbar-width: none; padding-block: var(--bv-space-1); margin-block: calc(var(--bv-space-1) * -1); }
 .bv-root .bvb-tabs::-webkit-scrollbar { display: none; }
 .bv-root .bvb-tab { flex: none; display: inline-flex; align-items: center; gap: var(--bv-space-1); min-height: var(--bv-hit); padding: 0 var(--bv-space-4); border: 0; border-radius: var(--bv-r-pill); background: var(--bv-soft); color: var(--bv-ink); font: 600 var(--bv-fs-body)/1.25 var(--bv-body); cursor: pointer; }
 .bv-root .bvb-tab[aria-selected="true"] { background: var(--bv-green); color: var(--bv-on-green); }
@@ -168,6 +169,9 @@
 .bv-root .bvb-menu-item { display: flex; align-items: center; gap: var(--bv-space-3); width: 100%; min-height: var(--bv-hit); padding: 0 var(--bv-space-3); border: 0; border-radius: var(--bv-r-cover); background: none; color: var(--bv-ink); font: var(--bv-fs-body)/1.3 var(--bv-body); text-align: start; cursor: pointer; }
 .bv-root .bvb-menu-item.is-danger { color: var(--bv-danger); }
 .bv-root .bvb-menu-item:hover, .bv-root .bvb-menu-item:focus-visible { background: var(--bv-soft); }
+.bv-root .bvb-popover--detail { width: max-content; max-width: calc(100vw - var(--bv-space-10)); }
+.bv-root .bvb-menu-text { display: grid; padding-block: var(--bv-space-2); }
+.bv-root .bvb-menu-text small { font-size: var(--bv-fs-helper); line-height: 1.45; color: var(--bv-muted); }
 .bv-root .bvb-menu-divider { border: 0; border-top: 1px solid var(--bv-line); margin: var(--bv-space-2) var(--bv-space-1); }
 
 /* ---- 9. Sheet: a dialog that rises from the bottom on phones and sits centred on desktop ---- */

@@ -9,7 +9,8 @@ export function ListRows({ children, className = "", ...props }) { return <ul cl
 
 export function RowIcon({ icon: Icon }) { return <span className="bvb-row-icon" aria-hidden="true"><Icon /></span>; }
 
-export function ListRow({ lead, title, detail, to, onClick, chevron = false, value, action, toggle, error, danger = false, full = false, after = null, selected }) {
+// `linkProps`: router state and an onClick for a row that links (a list that remembers where the reader was).
+export function ListRow({ lead, title, detail, to, onClick, chevron = false, value, action, toggle, error, danger = false, full = false, after = null, selected, linkProps }) {
   const id = useId();
   if (import.meta.env?.DEV && [chevron, value != null, action != null, toggle != null].filter(Boolean).length > 1) console.error("A list row has one trailing element: a chevron, a button, a value or a switch.");
   const text = <span className="bvb-row-text"><span id={`${id}-title`} className={`bvb-row-title${danger ? " is-danger" : ""}${full ? " is-wrap" : ""}`}>{title}</span>{detail && <span id={`${id}-detail`} className={`bvb-row-detail${full ? " bvb-row-detail--full" : ""}`}>{detail}</span>}</span>;
@@ -19,7 +20,7 @@ export function ListRow({ lead, title, detail, to, onClick, chevron = false, val
     {error && <p className="bvb-field-error bvb-row-error" id={`${id}-error`} role="alert">{error}</p>}</li>;
   if (action) return <li className="bvb-row"><div className="bvb-row-main bvb-row-static">{leading}{text}<span className="bvb-row-trail">{action}</span></div>{after}</li>;
   const body = <>{leading}{text}{trail}</>;
-  if (to) return <li className="bvb-row"><Link className="bvb-row-main" to={to}>{body}</Link>{after}</li>;
+  if (to) return <li className="bvb-row"><Link className="bvb-row-main" to={to} {...linkProps}>{body}</Link>{after}</li>;
   // A row that opens nothing is information, not a button.
   if (!onClick) return <li className="bvb-row"><div className="bvb-row-main bvb-row-static">{body}</div>{after}</li>;
   return <li className="bvb-row"><button type="button" className="bvb-row-main bvb-tap" onClick={onClick} aria-pressed={selected === undefined ? undefined : selected}>{body}</button>{after}</li>;

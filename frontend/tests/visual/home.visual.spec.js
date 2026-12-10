@@ -93,6 +93,15 @@ for (const [theme, width, height] of VARIANTS) {
     await expect(page.getByRole("button", { name: chip })).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByRole("region", { name: "Up next" }).locator(".bvb-card--tile").first()).toBeVisible();
     await expect(page.locator(".bv-home-shelf.is-busy")).toHaveCount(0);
+    // The click scrolls the chip row by however much it takes to reach the chip, which varies run to run.
+    // Pin the row: the chosen chip's right edge at the row's right edge, or no scroll when it already fits.
+    await page.getByRole("group", { name: "What Up next shows" }).evaluate(group => {
+      let box = group; while (box && box.scrollWidth <= box.clientWidth) box = box.parentElement;
+      if (!box) return;
+      const chip = group.querySelector('[aria-pressed="true"]'), edge = chip.getBoundingClientRect().right - box.getBoundingClientRect().left + box.scrollLeft;
+      box.scrollTo({ left: Math.max(0, Math.ceil(edge - box.clientWidth)), behavior: "instant" });
+    });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await shoot(page, `home-chip-${name}`, width, theme, page.getByRole("region", { name: "Up next" }));
   });
 

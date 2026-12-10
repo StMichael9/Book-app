@@ -1,6 +1,7 @@
 import { test as base, expect } from "@playwright/test";
 import { readFileSync, readdirSync } from "node:fs";
 import { GENRES } from "./support/genres.js";
+import { chooseFromMyBooksMenu } from "./support/myBooksMenu.js";
 import { aimRegion } from "../src/components/reading/scan/decoder.js";
 import { cleanFrame, greyscale, invert, sharpen, stretch } from "../src/components/reading/scan/frameClean.js";
 import { runBenchmark } from "../scripts/scan-bench.mjs";
@@ -67,7 +68,7 @@ const scanOnce = (page, ...codes) => page.evaluate(values => window.__codes.push
 const open = async (page, { clock = false } = {}) => {
   if (clock) await page.clock.install();
   await page.goto("/my-books");
-  await page.getByRole("button", { name: "Scan books", exact: true }).click();
+  await chooseFromMyBooksMenu(page, /^Scan books/);
   const dialog = page.getByRole("dialog", { name: "Scan books" });
   await expect(dialog.locator(".bv-scan-camera.is-on")).toBeVisible({ timeout: 20000 });
   return dialog;
