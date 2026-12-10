@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { knownSource, trackEvent } from "./events.js";
 import { forgetRef, storedRef } from "./refCapture.js";
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { ArrowLeft, BookOpen, ChevronRight } from "lucide-react";
+import { ArrowLeft, BookOpen } from "lucide-react";
 import { useAuth } from "../../hooks/AuthContext.jsx";
 import { useUserBooks } from "../../hooks/UserBooksContext.jsx";
 import { getBookById } from "../../api/books.js";
@@ -15,10 +15,13 @@ import { snapshotFor } from "../../api/bookCache.js";
 import GenrePicker from "./GenrePicker.jsx";
 import { useGenres } from "./useGenres.js";
 import { ActionLink, BookCover, BookGrid, BookSkeletons, Button, EmptyState, PageFrame, PageHeading, TextLink } from "./primitives.jsx";
+import { Button as BlockButton, ChipChoiceGroup, ListRow, ListRows, PersonAvatar } from "../blocks/index.js";
+import { EditProfileSheet } from "../profile/ProfileSheets.jsx";
 import { SWITCH_YOU } from "./findabilityCopy.js";
 import { ConfirmSheet } from "../clubs/ClubSheets.jsx";
 import LibraryPage from "../reading/LibraryPage.jsx";
 import { useReadingCommand } from "../../hooks/useReadingCommand.js";
+import "../../styles/ui-v2/settings.css";
 
 export function RequireAccount({ children, title }) {
   const auth = useAuth();
@@ -262,7 +265,7 @@ export function RecoveryPage({ reset = false }) {
   </div></section>;
 }
 
-// Settings, Your data: under the row's description, on the left, so the links on the right stay uncrowded. It asks first, and on success the reader is signed out and sent to the start page.
+// Delete account sits last on Settings, as a danger text button. It asks first, and on success the reader is signed out and sent to the start page.
 function DeleteAccount() {
   const auth = useAuth();
   const [open, setOpen] = useState(false), [pending, setPending] = useState(false), [error, setError] = useState(""), [fails, setFails] = useState(0);
@@ -280,9 +283,24 @@ function DeleteAccount() {
     }
   }
   return <>
-    <Button variant="quiet" className="bv-delete-account" onClick={() => setOpen(true)}>Delete account</Button>
+    <BlockButton kind="text" tone="danger" onClick={() => setOpen(true)}>Delete account</BlockButton>
     {open && <ConfirmSheet danger title="Delete your account?" confirmLabel="Delete my account" pending={pending} error={error} onClose={close} onConfirm={confirm}
       text={<>This deletes your books, notes, lists, loans, club posts and profile. Clubs you run pass to another member. It can’t be undone. <TextLink to="/my-data">Download your data</TextLink> first if you want a copy.</>} />}
+  </>;
+}
+
+// A group on Settings: a small h2 (with an optional plain line under it), then its rows.
+function SettingsGroup({ id, title, help, children }) {
+  return <section className="bv-settings-group" aria-labelledby={id}><div className="bv-settings-head"><h2 id={id}>{title}</h2>{help && <p>{help}</p>}</div>{children}</section>;
+}
+
+// The profile row: the reader's name (or the @handle, or "Edit profile" until they have one) and a way into Edit profile.
+function ProfileRow({ profile }) {
+  const [editing, setEditing] = useState(false);
+  const title = profile?.display_name || (profile?.handle ? `@${profile.handle}` : "Edit profile");
+  return <>
+    <ListRows><ListRow lead={profile ? <PersonAvatar person={profile} /> : undefined} title={title} detail={profile?.display_name ? "Your name · seen in your clubs" : undefined} chevron onClick={profile ? () => setEditing(true) : undefined} /></ListRows>
+    {profile && <EditProfileSheet profile={profile} open={editing} onClose={() => setEditing(false)} />}
   </>;
 }
 
@@ -298,24 +316,28 @@ export function SettingsPage() {
   }
   const { profile, save } = useProfile() || {};
   // The reading-tips switch moves at once and goes back, with the error line, if saving fails.
-  const [tipsChoice, setTipsChoice] = useState(null);
+  const [tipsChoice, setTipsChoice] = useState(null), [tipsError, setTipsError] = useState("");
   const tipsOn = tipsChoice ?? Boolean(profile?.email_tips);
   async function toggleTips() {
     const next = !tipsOn;
-    setTipsChoice(next); setError("");
-    try { await save({ email_tips: next }); } catch (requestError) { setError(errorText(requestError, "We couldn’t complete your request. Please try again.")); } finally { setTipsChoice(null); }
+    setTipsChoice(next); setTipsError("");
+    try { await save({ email_tips: next }); } catch (requestError) { setTipsError(errorText(requestError, "We couldn’t complete your request. Please try again.")); } finally { setTipsChoice(null); }
   }
-  const signedInAs = profile?.display_name ? `Signed in as ${profile.display_name}` : profile?.handle ? `Signed in as @${profile.handle}` : "You’re signed in";
   const dataLinks = library.readingExport || library.privacyControls || library.libraryExport, importLink = library.libraryImport && !library.readOnly;
-  return <section className="bv-container"><div className="bv-account"><PageHeading title="Settings" />
-    <section className="bv-account-row bv-account-row--link" aria-labelledby="bv-set-genres"><div><h2 id="bv-set-genres" className="bv-account-heading">Favourite genres</h2><span>The genres you like best</span></div><Link className="bv-row-go" to="/preferences">Choose genres<ChevronRight aria-hidden="true" /></Link></section>
-    <section className="bv-account-row" aria-labelledby="bv-set-tips"><div><h2 id="bv-set-tips" className="bv-account-heading">Reading tips by email</h2><span id="bv-set-tips-help">A few short emails in your first weeks. Turn off any time.</span></div>
-      <button type="button" role="switch" aria-checked={tipsOn} aria-labelledby="bv-set-tips" aria-describedby="bv-set-tips-help" className="bv-tips-switch" disabled={!profile} onClick={toggleTips}><span className="bv-tips-track" aria-hidden="true" /></button></section>
-    {(dataLinks || importLink) && <section className="bv-account-row bv-account-row--data" aria-labelledby="bv-set-data"><div><h2 id="bv-set-data" className="bv-account-heading">Your data</h2><span>Download your books and notes, or delete your account.</span></div>
-      <div className="bv-account-rowlinks">{dataLinks && <Link className="bv-account-link" to="/my-data">Your reading data<ChevronRight aria-hidden="true" /></Link>}{importLink ? <Link className="bv-account-link" to="/my-books/import">Import from Goodreads or StoryGraph<ChevronRight aria-hidden="true" /></Link> : <Link className="bv-account-link" to="/switch">{SWITCH_YOU}<ChevronRight aria-hidden="true" /></Link>}</div>{!library.readOnly && <DeleteAccount />}</section>}
-    <section className="bv-account-row bv-theme-row" aria-labelledby="bv-set-theme"><h2 id="bv-set-theme" className="bv-account-heading">Theme</h2>
-      <div className="bv-theme-choice" role="radiogroup" aria-labelledby="bv-set-theme">{[["device", "Match device"], ["light", "Light"], ["dark", "Dark"]].map(([value, label]) => <label key={value}><input type="radio" name="bv-theme" value={value} checked={reader.themeChoice === value} onChange={() => reader.chooseTheme(value)} /><span>{label}</span></label>)}</div></section>
-    <section className="bv-account-row" aria-labelledby="bv-set-out"><div><h2 id="bv-set-out" className="bv-account-heading">{signedInAs}</h2></div><Button variant="secondary" disabled={loggingOut} onClick={logout}>{loggingOut ? "Signing out…" : "Sign out"}</Button></section>
-    {error && <p className="bv-field-error" role="alert">{error}</p>}
+  return <section className="bv-container"><div className="bv-settings"><PageHeading title="Settings" />
+    <ProfileRow profile={profile} />
+    <SettingsGroup id="bv-set-reading" title="Reading"><ListRows><ListRow title="Favourite genres" detail="The genres you like best" to="/preferences" chevron /></ListRows></SettingsGroup>
+    <SettingsGroup id="bv-set-email" title="Email"><ListRows><ListRow title="Reading tips by email" detail="A few short emails in your first weeks. Turn off any time." error={tipsError}
+      toggle={{ checked: tipsOn, busy: !profile, onChange: toggleTips }} /></ListRows></SettingsGroup>
+    <SettingsGroup id="bv-set-theme" title="Appearance"><ChipChoiceGroup label="Theme" name="theme" value={reader.themeChoice} onChange={reader.chooseTheme}
+      options={[{ value: "device", label: "Match device" }, { value: "light", label: "Light" }, { value: "dark", label: "Dark" }]} /></SettingsGroup>
+    {(dataLinks || importLink) && <SettingsGroup id="bv-set-data" title="Your data" help="Download your books and notes, or delete your account.">
+      <ListRows>{dataLinks && <ListRow title="Your reading data" to="/my-data" chevron />}
+        {importLink ? <ListRow title="Import from Goodreads or StoryGraph" to="/my-books/import" chevron /> : <ListRow title={SWITCH_YOU} to="/switch" chevron />}</ListRows></SettingsGroup>}
+    <div className="bv-settings-end">
+      <BlockButton kind="text" busy={loggingOut} onClick={logout}>{loggingOut ? "Signing out…" : "Sign out"}</BlockButton>
+      {!library.readOnly && <DeleteAccount />}
+      {error && <p className="bv-field-error" role="alert">{error}</p>}
+    </div>
   </div></section>;
 }
