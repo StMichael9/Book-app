@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Check, Lock } from "lucide-react";
 import { checkHandle, getHandleSuggestion } from "../../api/profile.js";
 import { Button, NativeDialog } from "../ui-v2/primitives.jsx";
-import Avatar from "./Avatar.jsx";
+import { PersonAvatar } from "../blocks/index.js";
 import { AVATAR_COLOURS, AVATAR_ICONS, DEFAULT_AVATAR_COLOUR, avatarInk } from "./avatarData.js";
 import { HANDLE, HANDLE_ERROR, isHandleError, saveMessage } from "./profileForm.js";
 import { useProfile } from "./profileState.js";
@@ -60,7 +60,7 @@ function EditForm({ profile, onDone }) {
   }
   const handleError = isHandleError(error) ? error : "";
   return <form className="bv-profile-edit" onSubmit={submit} aria-busy={pending}>
-    <div className="bv-picker-preview"><Avatar size={96} person={profile} preview={{ icon: form.avatar_icon, colour: form.avatar_color }} /></div>
+    <div className="bv-picker-preview"><PersonAvatar size="xl" person={profile} preview={{ icon: form.avatar_icon, colour: form.avatar_color }} /></div>
     <Picker legend="Icon"><div className="bv-icon-grid">{AVATAR_ICONS.map(([key, label, Icon]) => <label key={key} className="bv-pick">
       <input type="radio" name="avatar_icon" value={key} checked={form.avatar_icon === key} onChange={() => setForm({ ...form, avatar_icon: key })} />
       <span><Icon aria-hidden="true" /></span><b className="bv-sr-only">{label}</b></label>)}</div></Picker>

@@ -101,9 +101,9 @@ export default function ClubPage({ notFound, clubId, only: onlyProp, onGone }) {
   const tabItems = CLUB_TABS.map(([key, text]) => ({ id: key, label: text, ...(key === "discussion" && data.new_posts > 0 ? { count: newPosts(data.new_posts) } : {}) }));
   const panel = key => key === "discussion" ? (current ? <DiscussionTab clubId={id} book={current} myPage={myPage} myName={me?.name} isMod={mod} refreshKey={version} onChanged={refresh} target={checkpointPage(next, current.page_count)} questions={meeting?.questions || []} /> : <p className="bvb-shape-sub">{POSTS_OPEN_WHEN_BOOK}</p>)
     : key === "books" ? <BooksTab clubId={id} books={data.books} current={book} next={next} mod={mod} onAddBook={() => setSheet("book")} onEditPlan={() => setSheet("plan")} onChanged={refresh} choose={wide ? null : vote} />
-      : <MembersTab club={data} list={list} pageCount={current?.page_count} mod={mod} owner={owner} sharing={sharing} onToggleSharing={toggleSharing} onChanged={refresh} />;
+      : <MembersTab onInvite={() => setSheet("invite")} club={data} list={list} pageCount={current?.page_count} mod={mod} owner={owner} sharing={sharing} onToggleSharing={toggleSharing} onChanged={refresh} />;
   const setup = mod && <SetupCard club={data} current={current} onChooseBook={() => setSheet("book")} onMakePlan={() => setSheet("plan")} onInvite={() => setSheet("invite")} />;
-  const now = (book || !mod) && <NowReading book={book} people={list} summary={data.progress_summary || null} next={next} myPage={myPage} mine={myProgress} myName={me?.name || YOU} onShelf={onShelf} update={update} onShelfChanged={shelf.retry} meetingDay={meeting ? meetingDay(meeting.starts_at) : ""} />;
+  const now = (book || !mod) && <NowReading book={book} people={list} summary={data.progress_summary || null} next={next} myPage={myPage} mine={myProgress} myName={me?.name || YOU} onShelf={onShelf} update={update} meetingDay={meeting ? meetingDay(meeting.starts_at) : ""} />;
   const tabs = <Tabs label={CLUB_TABS_LABEL} tabs={tabItems} value={tab} onChange={changeTab}>{panel}</Tabs>;
   const members = <div><h2 className="bvb-shape-h3 bvb-shape-sechead">{MEMBERS}</h2><MemberList club={data} list={list} pageCount={current?.page_count} mod={mod} owner={owner} onChanged={refresh} /></div>;
   return <section className="bv-container bvb-root">

@@ -6,9 +6,11 @@ import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Globe, Lock, Plus, X } f
 import { useAuth } from "../../hooks/AuthContext.jsx";
 import { addListBook, createList, deleteList, getList, getLists, getPublicList, getPublicProfile, getStats, orderList, removeListBook, updateList } from "../../api/profile.js";
 import { useReader } from "../ui-v2/readerState.js";
+import { useRequest } from "../ui-v2/data.js";
+import { getLibraryPage } from "../../api/reading.js";
 import { BookCover, Button, NativeDialog, TextLink } from "../ui-v2/primitives.jsx";
 import ShareButton from "../ui-v2/ShareButton.jsx";
-import Avatar from "./Avatar.jsx";
+import { PersonAvatar } from "../blocks/index.js";
 import ListArt, { SpineBlock } from "./ListArt.jsx";
 import { EditProfileSheet, HandleField, MakePublicSheet, SheetFacts } from "./ProfileSheets.jsx";
 import { HANDLE, HANDLE_ERROR, saveMessage } from "./profileForm.js";
@@ -56,8 +58,8 @@ function ListCover({ book }) {
 
 // ---- the year, lists and account: shared by the hub and the public page ---------------------------------------
 
-function Identity({ person, handle, size, children }) {
-  return <header className="bv-profile-head"><Avatar person={person} size={size} />
+function Identity({ person, handle, children }) {
+  return <header className="bv-profile-head"><PersonAvatar person={{ ...person, handle: person.handle || handle }} size="xl" />
     <div className="bv-profile-id">{person.display_name ? <h1>{person.display_name}</h1> : handle ? <h1>@{handle}</h1> : <h1 className="bv-sr-only">Your profile</h1>}
       <p className="bv-muted">{person.display_name && handle ? `@${handle} · ` : ""}Reading since {person.reading_since}</p>
       {person.bio && <p className="bv-profile-bio">{person.bio}</p>}</div>{children}</header>;
@@ -146,7 +148,7 @@ export function ProfileHubPage() {
   const listLink = item => `/profile/lists/${item.id}`;
   return <section className="bv-container"><div className="bv-profile bv-profile--tabs">
     <div className="bv-profile-top">
-      <Identity person={profile} handle={profile.handle} size={96}>
+      <Identity person={profile} handle={profile.handle}>
         <div className="bv-profile-actions">
           <Visibility profile={profile} announce={setAnnouncement} />
           <Button variant="secondary" className="bv-profile-pill" onClick={() => setEditing(true)}>Edit profile</Button>
@@ -332,7 +334,7 @@ export function PublicProfilePage({ handle: given, notFound }) {
     : <p className="bv-muted">No public lists yet.</p>;
   return <section className="bv-container"><div className="bv-profile bv-profile--tabs">
     <div className="bv-profile-top">
-      <Identity person={page} handle={handle} size={96}>{own && <p className="bv-help">This is how others see your profile.</p>}
+      <Identity person={page} handle={handle}>{own && <p className="bv-help">This is how others see your profile.</p>}
         <ShareButton path={`/u/${handle}`} title={profileName(page, handle)} text={`${profileName(page, handle)}'s reading on Bookvane`} /></Identity>
       {chart && <TabBar value={tab} onChange={setTab} />}
     </div>
@@ -380,7 +382,10 @@ export function ProfilePrompt() {
   const [asking, setAsking] = useState(false), [handle, setHandle] = useState(""), [error, setError] = useState(""), [pending, setPending] = useState(false);
   const [dismissed, setDismissed] = useState(promptAnswered);
   const quiet = ["/login", "/register", "/forgot-password", "/reset-password"].includes(location.pathname) || location.pathname.startsWith("/my-books/import") || location.pathname === "/welcome" || location.pathname.startsWith("/c/") || location.pathname === "/clubs" || location.pathname.startsWith("/clubs/") || Boolean(reader.gate);
-  const open = Boolean(profile?.show_prompt) && !dismissed && !quiet;
+  // Only after the reader's first finished book: never on the first visit after onboarding or joining a club.
+  const auth = useAuth(), due = Boolean(profile?.show_prompt) && !dismissed && !quiet && auth.isAuthenticated;
+  const finished = useRequest(() => getLibraryPage({ facet: "finished", sort: "added", limit: "1" }), `finished-any:${auth.sessionGeneration}:${location.pathname}`, due);
+  const open = due && (finished.data?.total ?? 0) > 0;
   async function finish(changes) {
     setPending(true); setError("");
     try { await save({ ...changes, prompted: true }); rememberAnswer(); setDismissed(true); } catch (requestError) {

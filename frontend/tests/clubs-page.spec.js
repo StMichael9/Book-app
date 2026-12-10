@@ -97,19 +97,32 @@ test("a book on the shelf that isn't being read yet starts the reading only when
   expect(sent(app, "PUT", "/me/library/books/1")).toHaveLength(0);
 });
 
-test("a book that isn't on your shelf asks to be added first: one primary button, no progress, and then Update my page appears", async ({ page, app }) => {
+test("Invite your members works before a book is chosen, and the Members tab has exactly one Invite people button", async ({ page, app }) => {
+  app.count = 1; app.books = [];
+  await page.goto("/clubs/5");
+  const setup = page.getByRole("region", { name: "Set up your club" });
+  await setup.getByRole("button", { name: "Invite people" }).click();
+  await expect(page.getByRole("dialog", { name: "Invite people" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.goto("/clubs/5?tab=members");
+  await expect(page.getByRole("region", { name: "Members" }).getByRole("button", { name: "Invite people" })).toHaveCount(1);
+});
+
+test("a book that isn't on your shelf has one action, Update my page; saving a page puts it on the shelf", async ({ page, app }) => {
   app.entryId = null; app.attempt = null;
   await page.goto("/clubs/5");
   const card = page.getByRole("region", { name: "Now reading" });
-  await expect(card.getByText("Add it to your shelf to track your page.", { exact: true })).toBeVisible();
-  await expect(card.getByRole("button", { name: "Update my page" })).toHaveCount(1); // a text button, not a second primary
-  await expect(card.locator(".bvb-btn--primary")).toHaveCount(1);
-  await expect(card.getByRole("link", { name: "Middlemarch" }).last()).toHaveAttribute("href", "/book/1");
-  await expect(card.getByRole("img", { name: /^You, / })).toHaveCount(0);
-  await card.getByRole("button", { name: "Add to my shelf", exact: true }).click();
-  await expect.poll(() => sent(app, "PUT", "/me/library/books/1").length).toBe(1);
-  await expect(card.getByRole("button", { name: "Update my page", exact: true })).toBeVisible();
   await expect(card.getByRole("button", { name: "Add to my shelf" })).toHaveCount(0);
+  await expect(card.getByText("Add it to your shelf to track your page.")).toHaveCount(0);
+  await expect(card.getByRole("button", { name: "Update my page", exact: true })).toHaveClass(/bvb-btn--primary/);
+  await expect(card.locator(".bvb-btn")).toHaveCount(1);
+  await expect(card.getByRole("link", { name: "Middlemarch" }).last()).toHaveAttribute("href", "/book/1");
+  await card.getByRole("button", { name: "Update my page", exact: true }).click();
+  const sheet = page.getByRole("dialog", { name: "Update my page" });
+  await sheet.getByLabel("Page or %").fill("10");
+  await sheet.getByRole("button", { name: "Save page", exact: true }).click();
+  await expect(sheet).toHaveCount(0);
+  expect(sent(app, "PUT", "/me/library/books/1")).toHaveLength(1);
 });
 
 test("when you are at or past the part that's due: you're up to date, what's next, and Update my page is no longer the primary button", async ({ page, app }) => {
@@ -153,14 +166,14 @@ test("with no current book members see 'No book chosen yet.', and the Discussion
 
 test.describe("Set up your club", () => {
   const steps = page => page.getByRole("region", { name: "Set up your club" });
-  test("a new club: three steps, and only the first one still to do is a row you can tap", async ({ page, app }) => {
+  test("a new club: three steps; the first one still to do and Invite your members are rows you can tap", async ({ page, app }) => {
     app.count = 1; app.books = [];
     await page.goto("/clubs/5");
     const card = steps(page);
     await expect(card.getByRole("listitem")).toHaveCount(3);
     await expect(card.getByRole("listitem").nth(1)).toHaveText("Plan the reading (optional)");
-    await expect(card.getByRole("listitem").nth(2)).toHaveText("Invite your members");
-    await expect(card.getByRole("button")).toHaveCount(1);
+    await expect(card.getByRole("listitem").nth(2)).toHaveText("Invite peopleInvite your members"); // tappable before a book is chosen
+    await expect(card.getByRole("button")).toHaveCount(2);
     await expect(page.getByRole("region", { name: "Now reading" })).toHaveCount(0);
     await card.getByRole("button", { name: /^Choose a book/ }).click();
     await expect(page.getByRole("dialog", { name: "Add a book" })).toBeVisible();
@@ -171,7 +184,7 @@ test.describe("Set up your club", () => {
     await page.goto("/clubs/5");
     const card = steps(page), done = () => steps(page).locator("li:has(.bvb-row-icon)");
     await expect(done()).toHaveText(["Choose the first book"]);
-    await expect(card.getByRole("button")).toHaveCount(1);
+    await expect(card.getByRole("button")).toHaveCount(2); // the plan and the invite
     await card.getByRole("button", { name: /^Make a reading plan/ }).click();
     await expect(page.getByRole("dialog", { name: "Reading plan" })).toBeVisible();
     await page.keyboard.press("Escape");
@@ -806,8 +819,9 @@ test.describe("Members tab", () => {
     await panel.getByRole("button", { name: "5 replies" }).click();
     await expect(panel.getByText("Fifth.")).toBeVisible();
     expect(sent(app, "GET", "/clubs/5/posts/30/replies")).toHaveLength(1);
-    await panel.getByRole("button", { name: "Reply to Ana" }).click();
+    await panel.getByRole("button", { name: "Reply", exact: true }).click(); // one tap opens the reply sheet, field focused
     const sheet = page.getByRole("dialog", { name: "Reply" });
+    await expect(sheet.getByLabel("Reply to Ana")).toBeFocused();
     await expect(sheet.getByRole("radio")).toHaveCount(0); // a reply takes its post's part: no spoiler choice
     await sheet.getByLabel("Reply to Ana").fill("Sixth.");
     await sheet.getByRole("button", { name: "Post", exact: true }).click();
