@@ -11,8 +11,6 @@ export const cardPlace = (page, first) => (first ? `You’re on p. ${page}` : `y
 export const UP_TO_DATE = "You’re up to date";
 export const nextPart = (page, when) => (when ? `Next: ${page} by ${when}.` : `Next: ${page}.`);
 export const MAKE_A_READING_PLAN = "Make a reading plan";
-export const ADD_TO_MY_SHELF_HELP = "Add it to your shelf to track your page.";
-export const ADD_TO_MY_SHELF = "Add to my shelf";
 export const NO_BOOK_CHOSEN = "No book chosen yet.";
 export const UPDATE_MY_PAGE = "Update my page";
 export const CLUB_TABS = [["discussion", "Discussion"], ["books", "Books"], ["members", "Members"]];

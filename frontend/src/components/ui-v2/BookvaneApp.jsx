@@ -24,7 +24,7 @@ import RouteErrorBoundary from "./RouteErrorBoundary.jsx";
 import { useUserBooks } from "../../hooks/UserBooksContext.jsx";
 import { PrivateBookPage, ReadingGate, ReadingHomePage, ReadingWorkspacePage, StartReadingPage } from "../reading/ReadingPages.jsx";
 import { ReadingDataPage, ReadingPrivacyPage } from "../reading/ReadingDataControls.jsx";
-import Avatar from "../profile/Avatar.jsx";
+import { PersonAvatar } from "../blocks/index.js";
 import { ProfileProvider } from "../profile/ProfileContext.jsx";
 import { useProfile } from "../profile/profileState.js";
 import { ProfileHubPage, ProfileListPage, ProfilePrompt, PublicListPage, PublicProfilePage } from "../profile/ProfilePages.jsx";
@@ -82,11 +82,11 @@ function Brand({ footer = false }) {
 }
 
 // The reader's own avatar, for the header and the You tab. It follows the profile once that has loaded.
-function MyAvatar({ size }) { return <Avatar person={useProfile()?.profile} size={size} />; }
+function MyAvatar({ size }) { return <PersonAvatar person={useProfile()?.profile} size={size} />; }
 // In the header: an empty circle until the profile has loaded, then the reader's own avatar (never the book icon in between).
 function HeaderAvatar() {
   const profile = useProfile()?.profile;
-  return profile ? <MyAvatar size={32} /> : <span className="bv-avatar bv-avatar--empty" aria-hidden="true" style={{ "--bv-avatar-size": "32px" }} />;
+  return profile ? <MyAvatar size="m" /> : <span className="bv-avatar bv-avatar--empty" aria-hidden="true" style={{ "--bv-avatar-size": "32px" }} />;
 }
 
 // Header search, desktop only. Enter runs the same search Discover runs; an empty Enter does nothing.
@@ -126,7 +126,7 @@ function useCollapsedTitle(pathname) {
   return title;
 }
 // Signed-out visitors get the plain person icon; the avatar belongs to a signed-in reader (the header follows the same rule).
-function YouIcon() { return useAuth().isAuthenticated ? <MyAvatar size={22} /> : <User aria-hidden="true" />; }
+function YouIcon() { return useAuth().isAuthenticated ? <MyAvatar size="s" /> : <User aria-hidden="true" />; }
 
 function Header() {
   const auth = useAuth();

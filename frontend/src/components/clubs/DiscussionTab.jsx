@@ -7,7 +7,7 @@ import { ConfirmSheet } from "./ClubSheets.jsx";
 import { EditPostSheet, ReportSheet, WritePostSheet } from "./PostSheets.jsx";
 import { ago, anchorPage, partAt, planParts, positionLabel } from "./clubFormat.js";
 import { colourFor } from "./clubPeople.js";
-import { POST_PLACEHOLDER, CANCEL, CANT_UNDO, DELETE_POST, DELETE_POST_TITLE, EDIT_POST, FOR_THE_MEETING, NO_POSTS, NO_SPOILERS_META, OLDER_POSTS, REMOVE_POST, REPLY, REPORTED, REPORT_POST, THIS_WEEK, WRITE_A_POST, YOU, partRange, pinnedBy, removePostTitle, repliesOf, replyTo, unlockAt, upTo } from "./clubCopy.js";
+import { POST_PLACEHOLDER, CANCEL, CANT_UNDO, DELETE_POST, DELETE_POST_TITLE, EDIT_POST, FOR_THE_MEETING, NO_POSTS, NO_SPOILERS_META, OLDER_POSTS, REMOVE_POST, REPLY, REPORTED, REPORT_POST, THIS_WEEK, WRITE_A_POST, YOU, partRange, pinnedBy, removePostTitle, repliesOf, unlockAt, upTo } from "./clubCopy.js";
 
 // The ⋯ menu of a post or a reply, and the sheets behind it: your own can be edited or deleted; other people's reported, and removed too by owners and admins.
 function usePostMenu({ post, clubId, isMod, onChanged, onReported }) {
@@ -34,9 +34,8 @@ const merge = (...lists) => [...new Map(lists.flat().map(reply => [reply.id, rep
 
 // Reply and "{n} replies" under a post, and its thread: the replies indented under it, then "Reply to {name}", which opens the write sheet in reply mode.
 // Shown only when the server sends replies for the post (reply_count). The first three come with the post; the rest are fetched when the thread opens.
-function Replies({ post, clubId, isMod, myName, onReported }) {
+function Replies({ post, clubId, isMod, onReported }) {
   const [open, setOpen] = useState(false), [full, setFull] = useState(null), [local, setLocal] = useState([]), [writing, setWriting] = useState(false), [failed, setFailed] = useState(false);
-  const prompt = useRef(null);
   const shown = full || merge(post.replies || [], local), count = full ? full.length : Math.max(post.reply_count || 0, shown.length);
   async function load() {
     setFailed(false);
@@ -50,14 +49,12 @@ function Replies({ post, clubId, isMod, myName, onReported }) {
   const name = post.author.name;
   return <>
     <div className="bvb-post-actions">
-      <Button kind="text" size="compact" onClick={() => { show(); requestAnimationFrame(() => prompt.current?.focus()); }}>{REPLY}</Button>
+      <Button kind="text" size="compact" onClick={() => { show(); setWriting(true); }}>{REPLY}</Button>
       {count > 0 && <Button kind="text" size="compact" aria-expanded={open} onClick={() => (open ? setOpen(false) : show())}>{repliesOf(count)}</Button>}
     </div>
     {open && <div className="bvb-thread">
       {shown.length > 0 && <ListRows>{shown.map(reply => <Post key={reply.id} post={reply} reply clubId={clubId} isMod={isMod} onChanged={load} onReported={onReported} />)}</ListRows>}
       {failed && <p className="bvb-field-error" role="alert">More replies couldn’t load. <Button kind="text" size="compact" onClick={load}>Try again</Button></p>}
-      <div className="bv-club-compose"><Avatar name={myName} colour={colourFor(myName)} size="s" />
-        <button ref={prompt} type="button" className="bv-club-compose-field" onClick={() => setWriting(true)}>{replyTo(name)}</button></div>
     </div>}
     {writing && <WritePostSheet clubId={clubId} replyTo={{ id: post.id, name }} onClose={() => setWriting(false)} onPosted={created => { setWriting(false); setOpen(true); if (full) setFull(merge(full, [created])); else setLocal(list => merge(list, [created])); }} />}
   </>;
@@ -66,23 +63,23 @@ function Replies({ post, clubId, isMod, myName, onReported }) {
 const metaOf = post => [post.anchor ? upTo(positionLabel(post.anchor.unit, post.anchor.value)) : NO_SPOILERS_META, ago(post.created_at)].filter(Boolean).join(" · ");
 
 // One post (or reply), as an avatar row with its full text: who, how far it is up to (or "no spoilers"), when, its own ⋯ menu, then Reply and the thread.
-function Post({ post, clubId, isMod, myName, reply = false, onChanged, onReported }) {
+function Post({ post, clubId, isMod, reply = false, onChanged, onReported }) {
   const { items, sheets } = usePostMenu({ post, clubId, isMod, onChanged, onReported });
   const name = post.mine ? YOU : post.author.name;
   const meta = reply ? ago(post.created_at) : metaOf(post);
   return <ListRow full lead={<Avatar name={name} colour={colourFor(post.author.name)} size={reply ? "s" : "m"} />} title={<>{name} <span className="bvb-shape-meta">{meta}</span></>} detail={post.body}
     action={<Menu clear label={`Options for the post by ${name}`} items={items} />}
-    after={<><div className="bvb-post-after">{!reply && post.reply_count !== undefined && <Replies post={post} clubId={clubId} isMod={isMod} myName={myName} onReported={onReported} />}</div>{sheets}</>} />;
+    after={<><div className="bvb-post-after">{!reply && post.reply_count !== undefined && <Replies post={post} clubId={clubId} isMod={isMod} onReported={onReported} />}</div>{sheets}</>} />;
 }
 
 // The pinned post an owner or admin left, as an announcement: its own card above everything, in the book face, labelled with who pinned it. Not repeated in the feed.
-function Announcement({ post, clubId, isMod, myName, onChanged, onReported }) {
+function Announcement({ post, clubId, isMod, onChanged, onReported }) {
   const { items, sheets } = usePostMenu({ post, clubId, isMod, onChanged, onReported });
   return <article className="bvb-announce" aria-label={pinnedBy(post.author.name, post.author.role)}>
     <div className="bvb-announce-head"><span className="bvb-shape-pin"><Pin aria-hidden="true" />{pinnedBy(post.author.name, post.author.role)}</span>
       <Menu clear label={`Options for the post by ${post.mine ? YOU : post.author.name}`} items={items} /></div>
     <p className="bvb-announce-body">{post.body}</p>
-    {post.reply_count !== undefined && <div className="bvb-post-after"><Replies post={post} clubId={clubId} isMod={isMod} myName={myName} onReported={onReported} /></div>}
+    {post.reply_count !== undefined && <div className="bvb-post-after"><Replies post={post} clubId={clubId} isMod={isMod} onReported={onReported} /></div>}
     {sheets}
   </article>;
 }
@@ -111,7 +108,7 @@ export default function DiscussionTab({ clubId, book, myPage, myName = "", isMod
   const refresh = () => { setMore(null); onChanged(); };
   const compose = useRef(null);
   const closeWriter = () => { setWriting(false); requestAnimationFrame(() => compose.current?.focus()); };
-  const row = post => <Post key={post.id} post={post} clubId={clubId} isMod={isMod} myName={myName} onChanged={refresh} onReported={() => setNote(REPORTED)} />;
+  const row = post => <Post key={post.id} post={post} clubId={clubId} isMod={isMod} onChanged={refresh} onReported={() => setNote(REPORTED)} />;
   const partOfPost = post => partAt(parts, anchorPage(post.anchor, book.page_count)), partOfLocked = post => partAt(parts, anchorPage(post.unlocks_at, book.page_count));
   const general = parts.length ? posts.filter(post => !partOfPost(post)) : posts;
   const groups = parts.length ? [...parts].reverse().map(part => ({ part, posts: posts.filter(post => partOfPost(post)?.number === part.number) })).filter(group => group.posts.length > 0) : [];
@@ -119,7 +116,7 @@ export default function DiscussionTab({ clubId, book, myPage, myName = "", isMod
   const unplaced = parts.length ? locked.filter(post => !partOfLocked(post)) : locked;
   const empty = !pinned && posts.length === 0 && locked.length === 0;
   return <section aria-label="Discussion" className="bvb-tabgap">
-    {pinned && <Announcement post={pinned} clubId={clubId} isMod={isMod} myName={myName} onChanged={refresh} onReported={() => setNote(REPORTED)} />}
+    {pinned && <Announcement post={pinned} clubId={clubId} isMod={isMod} onChanged={refresh} onReported={() => setNote(REPORTED)} />}
     <div><div className="bv-club-compose"><Avatar name={myName || YOU} colour={colourFor(myName)} size="m" />
       <button ref={compose} type="button" className="bv-club-compose-field" aria-label={WRITE_A_POST} onClick={() => { setNote(""); setWriting(true); }}>{POST_PLACEHOLDER}</button></div>
       <p className="bvb-shape-sub" role="status">{note}</p></div>

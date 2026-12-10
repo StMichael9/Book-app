@@ -174,7 +174,7 @@ test("the avatar is an empty circle until the profile loads, then the initial", 
   await expect(link.locator("svg")).toHaveCount(0);
   await expect(link.locator("b")).toHaveCount(0);
   profile.release();
-  await expect(link.locator("b")).toHaveText("R");
+  await expect(link.locator(".bvb-avatar")).toHaveText("R");
   await expect(link.locator(".bv-avatar--empty")).toHaveCount(0);
 });
 

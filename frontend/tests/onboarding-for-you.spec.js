@@ -28,7 +28,7 @@ const test = base.extend({
       if (path === "/auth/logout") { state.authenticated = false; return reply(200, {}); }
       if (path === "/me/reading-capabilities") return reply(200, { enabled: true, writable: true, contract_version: 1, features: { reading_actions: true, library_import: false } });
       if (path === "/me/home") return reply(200, { current_reads: [], reading_count: 0, paused_count: 0 });
-      if (path === "/me/library") return reply(200, { items: [], counts: { all: 0, owned: 0, want: 0, reading: 0, paused: 0, finished: 0, dnf: 0 }, total: 0, next_cursor: null });
+      if (path === "/me/library") return reply(200, { items: [], counts: { all: 0, owned: 0, want: 0, reading: 0, paused: 0, finished: 0, dnf: 0 }, total: url.searchParams.get("facet") === "finished" ? (state.finished ?? 0) : 0, next_cursor: null });
       if (path === "/me/library/lookup") return reply(200, { items: [] });
       if (path === "/books") {
         const tags = url.searchParams.getAll("tag"), items = tags.length ? (state.byTag ? state.byTag[tags[0]] || [] : books) : state.mix || books;
@@ -237,13 +237,17 @@ test("a tap on a book no longer in the grid is not sent", async ({ page, app }) 
   expect(tasteCalls(app).map(call => call.body)).toEqual([{ book_ids: [7] }]);
 });
 
-test("the privacy sheet stays closed on /welcome and appears on the next Home visit", async ({ page, app }) => {
+test("the privacy sheet stays closed on /welcome and on the first Home after it, and appears once a book is finished", async ({ page, app }) => {
   app.showPrompt = true;
   await page.goto("/welcome");
   await expect(page.getByRole("heading", { name: "What do you like to read?" })).toBeVisible();
   await expect(page.getByRole("dialog", { name: "Let friends find you?" })).toHaveCount(0);
   await page.getByRole("button", { name: "Skip for now" }).click();
   await expect(page).toHaveURL(/\/home$/);
+  await page.waitForLoadState("networkidle");
+  await expect(page.getByRole("dialog", { name: "Let friends find you?" })).toHaveCount(0);
+  app.finished = 1;
+  await page.goto("/home");
   await expect(page.getByRole("dialog", { name: "Let friends find you?" })).toBeVisible();
 });
 
