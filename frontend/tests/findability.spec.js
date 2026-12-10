@@ -1,4 +1,5 @@
 import { mkdirSync } from "node:fs";
+import { chooseFromMyBooksMenu } from "./support/myBooksMenu.js";
 import { test as base, expect } from "@playwright/test";
 import { installGenres } from "./support/genres.js";
 import { NAV_CLUBS, ON_LOAN_EMPTY, SCAN_LABEL, SWITCH_DISCOVER, SWITCH_MY_BOOKS, SWITCH_YOU } from "../src/components/ui-v2/findabilityCopy.js";
@@ -144,7 +145,7 @@ test.describe("Scan button on a touch phone", () => {
     await expect(page.getByRole("dialog", { name: SCAN_LABEL })).toHaveCount(1);
     await page.keyboard.press("Escape");
     await page.goto("/my-books");
-    await page.getByRole("main").getByRole("button", { name: SCAN_LABEL, exact: true }).click();
+    await chooseFromMyBooksMenu(page, /^Scan books/);
     await expect(page.getByRole("dialog", { name: SCAN_LABEL })).toHaveCount(1);
     await page.keyboard.press("Escape");
     await scanInHeader(page).click();
@@ -176,20 +177,21 @@ test("on a desktop with a mouse there is no header Scan button", async ({ page, 
 test("On loan is always a shelf: with no loans it shows its empty line", async ({ page, app }) => {
   app.entries = [entry];
   await page.goto("/my-books");
-  const shelf = page.getByRole("button", { name: /^On loan/ });
+  const shelf = page.getByRole("tab", { name: /^On loan/ });
   await expect(shelf).toBeVisible();
   await shelf.click();
-  await expect(page.getByRole("region", { name: "On loan" }).getByText(ON_LOAN_EMPTY, { exact: true })).toBeVisible();
-  await expect(page.getByRole("region", { name: "On loan" }).locator("li")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Nothing on loan.", exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "On loan", exact: true }).getByText(ON_LOAN_EMPTY.replace(/^Nothing on loan\. /, ""), { exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "On loan", exact: true }).locator("li")).toHaveCount(0);
 });
 
 test("with a loan the On loan shelf lists it as before", async ({ page, app }) => {
   app.entries = [entry];
   app.loans = [{ id: "l1", direction: "lent", person_name: "Ana", entry_id: 50, book_id: 1, title: "Middlemarch", authors: ["George Eliot"], cover_image_url: null, started_on: "2026-11-01", due_on: "2027-01-03", overdue: false, ended_on: null }];
   await page.goto("/my-books");
-  await page.getByRole("button", { name: /^On loan/ }).click();
-  await expect(page.getByRole("region", { name: "On loan" }).locator("li")).toHaveCount(1);
-  await expect(page.getByText(ON_LOAN_EMPTY, { exact: true })).toHaveCount(0);
+  await page.getByRole("tab", { name: /^On loan/ }).click();
+  await expect(page.getByRole("region", { name: "On loan", exact: true }).locator("li")).toHaveCount(1);
+  await expect(page.getByText(ON_LOAN_EMPTY.replace(/^Nothing on loan\. /, ""), { exact: true })).toHaveCount(0);
 });
 
 // ---- Leaving Goodreads? links ----------------------------------------------------------------------------------------
@@ -261,7 +263,7 @@ for (const scheme of ["light", "dark"]) for (const [width, height] of [[320, 700
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path} scrolls sideways`).toBe(true);
       if (shots && width !== 320) await page.screenshot({ path: `${shots}/${name}-${width}-${scheme}.png`, fullPage: true });
     };
-    await visit("/my-books", "my-books", async () => { await expect(page.getByRole("button", { name: /^On loan/ })).toBeVisible(); await page.getByRole("button", { name: /^On loan/ }).click(); await expect(page.getByText(ON_LOAN_EMPTY)).toBeVisible(); });
+    await visit("/my-books", "my-books", async () => { await expect(page.getByRole("tab", { name: /^On loan/ })).toBeVisible(); await page.getByRole("tab", { name: /^On loan/ }).click(); await expect(page.getByText(ON_LOAN_EMPTY.replace(/^Nothing on loan\. /, ""))).toBeVisible(); });
     await visit("/clubs", "clubs", () => expect(page.getByRole("main").getByRole("link", { name: /Tuesday Readers/ })).toBeVisible());
     await visit("/book/1", "book", () => expect(page.getByRole("heading", { name: "Middlemarch", level: 1 })).toBeVisible());
     app.entries = [];

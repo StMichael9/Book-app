@@ -169,13 +169,11 @@ test('current Reading entry is absent from Finished while earlier finishes remai
   await page.goto('/my-books?status=finished');
   await expect(page.getByText('Earlier readings are kept in each book’s Reading history.', { exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'No finished books yet.', exact: true })).toBeVisible();
-  await expect(page.locator('.bv-personal-book')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: /^Finished/ })).toHaveText(/Finished\s*0/);
-  await page.getByRole('button', { name: /^Reading/ }).click();
-  await expect(page.locator('.bv-personal-book')).toHaveCount(1);
-  await expect(page.locator('.bv-personal-book-state').getByText('Reading', { exact: true })).toBeVisible();
+  await expect(page.locator('.bvb-card--tile')).toHaveCount(0);
+  await expect(page.getByRole('tab', { name: /^Finished/ })).toHaveText(/Finished\s*0/);
+  await page.getByRole('tab', { name: /^Reading/ }).click();
+  await expect(page.locator('.bvb-card--tile')).toHaveCount(1);
   await expect(page.getByText(/Finished before|Stopped before|also appear in Reading/)).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Import books', exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'A book with history', exact: true }).click();
   const journal = page.getByRole('region', { name: 'Your reading' });
   await expect(journal.getByRole('listitem')).toHaveCount(3); // the reaction is its own row now, no longer a line here
@@ -257,10 +255,10 @@ for (const width of [390, 1440]) test(`same book Finish → Mark as reading upda
   await page.getByRole('button', { name: 'Finish book', exact: true }).click();
   await expect(page.locator('.bvr-state')).toHaveText('Finished');
   await page.getByRole('link', { name: 'Back to My Books', exact: true }).click();
-  await page.getByRole('button', { name: /^Finished/ }).click();
-  await expect(page.locator('.bv-personal-book')).toHaveCount(1);
-  await expect(page.getByRole('button', { name: /^Finished/ })).toHaveText(/Finished\s*1/);
-  await expect(page.getByRole('button', { name: /^Reading/ })).toHaveText(/Reading\s*0/);
+  await page.getByRole('tab', { name: /^Finished/ }).click();
+  await expect(page.locator('.bvb-card--tile')).toHaveCount(1);
+  await expect(page.getByRole('tab', { name: /^Finished/ })).toHaveText(/Finished\s*1/);
+  await expect(page.getByRole('tab', { name: /^Reading/ })).toHaveText(/Reading\s*0/);
   await page.getByRole('link', { name: 'A book with history', exact: true }).click();
   const mark = (await item(page, 'Mark as reading'));
   // Mark as reading lives in the Options menu now.
@@ -271,12 +269,11 @@ for (const width of [390, 1440]) test(`same book Finish → Mark as reading upda
   await page.getByRole('link', { name: 'Back to My Books', exact: true }).click();
   await expect(page).toHaveURL(/status=finished/);
   await expect(page.getByRole('heading', { name: 'No finished books yet.', exact: true })).toBeVisible();
-  await expect(page.locator('.bv-personal-book')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: /^Finished/ })).toHaveText(/Finished\s*0/);
-  await expect(page.getByRole('button', { name: /^Reading/ })).toHaveText(/Reading\s*1/);
-  await page.getByRole('button', { name: /^Reading/ }).click();
-  await expect(page.locator('.bv-personal-book')).toHaveCount(1);
-  await expect(page.locator('.bv-personal-book-state').getByText('Reading', { exact: true })).toBeVisible();
+  await expect(page.locator('.bvb-card--tile')).toHaveCount(0);
+  await expect(page.getByRole('tab', { name: /^Finished/ })).toHaveText(/Finished\s*0/);
+  await expect(page.getByRole('tab', { name: /^Reading/ })).toHaveText(/Reading\s*1/);
+  await page.getByRole('tab', { name: /^Reading/ }).click();
+  await expect(page.locator('.bvb-card--tile')).toHaveCount(1);
   await expect(page.getByText(/Finished before|Stopped before|also appear in Reading/)).toHaveCount(0);
   await page.getByRole('link', { name: 'A book with history', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Your reading' }).getByRole('listitem')).toHaveCount(2);
@@ -294,9 +291,9 @@ test('latest stopped reading uses the same primary action without reviving Finis
   app.attempts[0].state = 'dnf'; app.entry.reading_state = 'dnf';
   const original = structuredClone(app.attempts);
   await page.goto('/my-books?status=dnf');
-  await expect(page.locator('.bv-personal-book')).toHaveCount(1);
-  await expect(page.locator('.bv-personal-book-state').getByText('Stopped', { exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: /^Finished/ })).toHaveText(/Finished\s*0/);
+  await expect(page.locator('.bvb-card--tile')).toHaveCount(1);
+  await expect(page.getByRole('tab', { name: /^Stopped/ })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tab', { name: /^Finished/ })).toHaveText(/Finished\s*0/);
   await page.getByRole('link', { name: 'A book with history', exact: true }).click();
   const mark = (await item(page, 'Mark as reading'));
   // Mark as reading lives in the Options menu now.

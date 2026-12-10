@@ -255,21 +255,22 @@ test("a stale update shows current state without overwriting it", async ({ page,
   await expect(page.getByRole("button", { name: "Remove Library fixture 01 from Owned", exact: true })).toBeVisible();
 });
 
-test("large library: Show more, search and Owned use bounded server queries", async ({ page, app }) => {
+test("large library: paging as you scroll, search and Owned use bounded server queries", async ({ page, app }) => {
   app.entries = new Map(books.map(book => [book.id, row(book.id, true, true)]));
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/my-books");
   await expect(page.getByRole("heading", { name: "My Books", exact: true })).toBeVisible();
-  await expect(page.locator(".bv-book-card")).toHaveCount(24);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(24);
   await expect(page.getByText("Showing 24 of 30", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Show more", exact: true }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(30);
+  await page.locator(".bv-mybooks-end").scrollIntoViewIfNeeded();
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(30);
   await expect(page.getByText("Showing 30 of 30", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Show more", exact: true })).toHaveCount(0);
-  await page.getByLabel("Search title or author").fill("fixture 01");
-  await page.getByLabel("Search title or author").press("Enter");
-  await expect(page.locator(".bv-book-card")).toHaveCount(1);
-  await page.getByRole("switch", { name: "Owned only" }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(1);
+  await page.getByRole("searchbox", { name: "Search your library" }).fill("fixture 01");
+  await page.getByRole("searchbox", { name: "Search your library" }).press("Enter");
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
+  await page.getByRole("tab", { name: /^Owned/ }).click();
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
   await expect(page).toHaveURL(/owned=1/);
   expect(app.requests.filter(r => r.path === "/me/library" && r.query.get("limit") !== "1").every(r => r.query.get("limit") === "24")).toBe(true);
   expect(app.requests.some(request => request.path === "/me/books")).toBe(false);
@@ -282,24 +283,24 @@ test("capability failure stays gated instead of falling back to unsafe legacy wr
   expect(app.requests.filter(request => request.path === "/me/books")).toHaveLength(0);
   app.capabilityFails = false;
   await page.getByRole("button", { name: "Try again", exact: true }).click();
-  await expect(page.getByLabel("Search title or author")).toBeVisible();
+  await expect(page.getByRole("searchbox", { name: "Search your library" })).toBeVisible();
 });
 
 test("pilot library stays usable on a phone in both themes", async ({ page, app }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/my-books");
-  await expect(page.getByLabel("Search title or author")).toBeVisible();
-  await expect(page.getByLabel("Search title or author")).toHaveCSS("border-top-width", "1px");
+  await expect(page.getByRole("searchbox", { name: "Search your library" })).toBeVisible();
+  await expect(page.getByRole("searchbox", { name: "Search your library" })).toHaveCSS("border-top-width", "1px");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await expect(page.locator(".bv-book-card")).toHaveCount(1);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
   await page.screenshot({ path: "../backend/.v3-test-runtime/m1-library-phone-final.png", fullPage: true });
   await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "You", exact: true }).click();
   await page.getByRole("link", { name: "Settings", exact: true }).click();
   await page.getByRole("radiogroup", { name: "Theme" }).getByRole("radio", { name: "Dark" }).click({ force: true });
   await expect(page.getByRole("radiogroup", { name: "Theme" }).getByRole("radio", { name: "Dark" })).toBeChecked();
   await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "My Books", exact: true }).click();
-  await expect(page.getByLabel("Search title or author")).toBeVisible();
-  await expect(page.locator(".bv-book-card")).toHaveCount(1);
+  await expect(page.getByRole("searchbox", { name: "Search your library" })).toBeVisible();
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
   await page.screenshot({ path: "../backend/.v3-test-runtime/m1-library-phone-dark.png", fullPage: true });
   expect(app.requests.some(request => request.path === "/me/books")).toBe(false);
 });
@@ -387,53 +388,55 @@ for (const legacy of [true, false]) {
 
 test("filter chips hand focus on, the badge reads aloud, and N of M shows on a fresh filtered load", async ({ page, app }) => {
   app.entries = new Map(books.slice(0, 6).map(book => [book.id, row(book.id, book.id % 2 === 0, true)]));
-  await page.goto("/my-books?owned=1&status=want");
-  await expect(page.getByText("3 of 6 books", { exact: true })).toBeVisible();
+  await page.goto("/my-books?q=fixture%2001");
+  await expect(page.getByText("1 of 6 books", { exact: true })).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.getByRole("button", { name: /^Filters/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sort and filters", exact: true })).toBeVisible();
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/my-books?owned=1&q=fixture");
-  await page.getByRole("button", { name: "Remove filter: Owned" }).click();
-  await expect(page.getByRole("button", { name: "Remove filter: “fixture”" })).toBeFocused();
-  await page.getByRole("button", { name: "Remove filter: “fixture”" }).click();
+  await page.goto("/my-books?length=short&label=Imported");
+  await expect(page.getByRole("button", { name: "Sort and filters (2 active)" })).toBeVisible();
+  await page.getByRole("button", { name: "Remove Short" }).click();
+  await expect(page.getByRole("button", { name: "Remove Import: Imported" })).toBeFocused();
+  await page.getByRole("button", { name: "Remove Import: Imported" }).click();
   await expect(page.getByRole("heading", { name: "Your books" })).toBeFocused();
 });
 
-test("on a phone the Filters button says how many are active", async ({ page, app }) => {
+test("on a phone the Sort and filters button says how many are active", async ({ page, app }) => {
   app.entries = new Map(books.slice(0, 3).map(book => [book.id, row(book.id)]));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/my-books?has=1&length=short");
-  await expect(page.getByRole("button", { name: "Filters (1 active)" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sort and filters (1 active)" })).toBeVisible();
 });
 
-test("coming back from a book restores how far Show more had got", async ({ page, app }) => {
+test("coming back from a book restores how far paging had got", async ({ page, app }) => {
   app.entries = new Map(books.map(book => [book.id, row(book.id)]));
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/my-books");
-  await page.getByRole("button", { name: "Show more", exact: true }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(30);
-  await page.locator(".bv-book-card h3 a").nth(27).click();
+  await page.locator(".bv-mybooks-end").scrollIntoViewIfNeeded();
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(30);
+  await page.locator(".bvb-card--tile h3 a").nth(27).click();
   await expect(page).not.toHaveURL(/\/my-books$/);
   // Back may restore from the cache with no request at all, or reload; either way the reader must still see all 30 once every request has
   // settled. A reload that asked for one page (24) would drop the list back to 24 here.
   await page.goBack();
-  await expect(page.locator(".bv-book-card")).toHaveCount(30);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(30);
   await page.waitForLoadState("networkidle");
-  await expect(page.locator(".bv-book-card")).toHaveCount(30);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(30);
 });
 
 test("the Covers / List choice is remembered on this device", async ({ page, app }) => {
   app.entries = new Map(books.slice(0, 5).map(book => [book.id, row(book.id)]));
   await page.goto("/my-books");
-  await expect(page.locator(".bv-book-card")).toHaveCount(5);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(5);
   await page.getByRole("group", { name: "View" }).getByRole("button", { name: "List" }).click();
-  await expect(page.locator(".bv-library-row")).toHaveCount(5);
-  await expect(page.locator(".bv-book-card")).toHaveCount(0);
+  await expect(page.locator(".bv-mybooks-list .bvb-row")).toHaveCount(5);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem("bookvane-library-view"))).toBe("list");
   await page.reload();
-  await expect(page.locator(".bv-library-row")).toHaveCount(5);
+  await expect(page.locator(".bv-mybooks-list .bvb-row")).toHaveCount(5);
   await expect(page.getByRole("group", { name: "View" }).getByRole("button", { name: "List" })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("group", { name: "View" }).getByRole("button", { name: "Covers" }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(5);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(5);
 });
 
 test("the list view works with storage blocked", async ({ page, app }) => {
@@ -441,7 +444,7 @@ test("the list view works with storage blocked", async ({ page, app }) => {
   app.entries = new Map(books.slice(0, 3).map(book => [book.id, row(book.id)]));
   await page.goto("/my-books");
   await page.getByRole("group", { name: "View" }).getByRole("button", { name: "List" }).click();
-  await expect(page.locator(".bv-library-row")).toHaveCount(3);
+  await expect(page.locator(".bv-mybooks-list .bvb-row")).toHaveCount(3);
 });
 
 test("the A–Z index groups the list by letter and jumps, loading more pages when needed", async ({ page, app }) => {
@@ -449,48 +452,48 @@ test("the A–Z index groups the list by letter and jumps, loading more pages wh
   app.entries = new Map(titles.map((title, index) => { const id = index + 1; return [id, { ...row(id), book: { ...books[index], id, title } }]; }));
   await page.goto("/my-books?sort=title");
   await page.getByRole("group", { name: "View" }).getByRole("button", { name: "List" }).click();
-  await expect(page.locator(".bv-library-row")).toHaveCount(24);
+  await expect(page.locator(".bv-mybooks-list .bvb-row")).toHaveCount(24);
   const az = page.getByRole("navigation", { name: "Jump to a letter" });
   await expect(az.getByRole("button", { name: "Q, no books" })).toBeDisabled();
   await expect(az.getByRole("button", { name: "Jump to B, 1 book" })).toBeEnabled();
   await expect(page.getByRole("heading", { name: "A", exact: true })).toBeVisible();
   await expect(page.locator("#bv-letter-Z")).toHaveCount(0);
   await az.getByRole("button", { name: /^Jump to Z,/ }).click();
-  await expect(page.locator(".bv-library-row")).toHaveCount(29);
+  await expect(page.locator(".bv-mybooks-list .bvb-row")).toHaveCount(29);
   await expect(page.locator("#bv-letter-Z")).toBeFocused();
-  await expect(page.locator(".bv-library-row")).toHaveCount(29);
+  await expect(page.locator(".bv-mybooks-list .bvb-row")).toHaveCount(29);
   await page.goto("/my-books");
   await expect(page.getByRole("navigation", { name: "Jump to a letter" })).toHaveCount(0);
 });
 
-test("on a phone Sort is one 44px line and Paused/Stopped live in the filter sheet", async ({ page, app }) => {
+test("on a phone the controls sit on one line and Paused is a shelf tab", async ({ page, app }) => {
   app.readingActions = true;
   app.entries = new Map(books.slice(0, 4).map(book => [book.id, { ...row(book.id), reading_state: book.id === 1 ? "paused" : null }]));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/my-books?sort=title");
-  const sort = page.getByRole("button", { name: "Sort: Title" });
-  await expect(sort).toBeVisible();
-  await expect(sort).toContainText("Title");
-  expect((await sort.boundingBox()).height).toBe(44);
-  const filters = page.getByRole("button", { name: /^Filters/ });
-  const fb = await filters.boundingBox(), sb = await sort.boundingBox();
-  expect(Math.abs(fb.y - sb.y)).toBeLessThan(2);
+  const filters = page.getByRole("button", { name: "Sort and filters", exact: true }), view = page.getByRole("group", { name: "View" });
+  await expect(filters).toBeVisible();
+  expect((await filters.boundingBox()).height).toBeGreaterThanOrEqual(40);
+  const fb = await filters.boundingBox(), vb = await view.boundingBox(), count = await page.getByText("4 books", { exact: true }).boundingBox();
+  expect(Math.abs(fb.y + fb.height / 2 - (vb.y + vb.height / 2))).toBeLessThan(4);
+  expect(Math.abs(fb.y + fb.height / 2 - (count.y + count.height / 2))).toBeLessThan(4);
   await expect(page.getByText("More filters", { exact: true })).toHaveCount(0);
-  await filters.click();
-  await page.getByRole("dialog", { name: "Filters" }).getByRole("button", { name: /^Paused/ }).click();
+  await page.getByRole("tab", { name: /^Paused/ }).click();
   await expect(page).toHaveURL(/status=paused/);
 });
 
 test("a cursor the server rejects reloads the list from the start", async ({ page, app }) => {
   app.entries = new Map(books.map(book => [book.id, row(book.id)]));
-  await page.goto("/my-books?status=want");
-  await expect(page.locator(".bv-book-card")).toHaveCount(24);
   app.badCursor = true;
-  await page.getByRole("button", { name: "Show more", exact: true }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(24);
-  await expect(page.getByRole("button", { name: "Show more", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Show more", exact: true }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(30);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/my-books?status=want");
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(24);
+  await page.locator(".bv-mybooks-end").scrollIntoViewIfNeeded();
+  // The first page after the first is refused; the list starts again from page one, then pages on as before.
+  await expect.poll(() => app.badCursor).toBe(false);
+  await page.locator(".bv-mybooks-end").scrollIntoViewIfNeeded();
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(30);
+  await expect(page.getByRole("button", { name: "Show more", exact: true })).toHaveCount(0);
 });
 
 test("an empty shelf says what it is for and offers the way back", async ({ page, app }) => {
@@ -502,54 +505,65 @@ test("an empty shelf says what it is for and offers the way back", async ({ page
   await page.goto("/my-books?status=finished");
   await expect(page.getByRole("heading", { name: "No finished books yet.", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Show all books", exact: true }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(1);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
 });
 
 test("shelves, Owned and sort combine, and the URL holds the view", async ({ page, app }) => {
   app.readingActions = true;
   app.entries = new Map(books.slice(0, 6).map(book => [book.id, row(book.id, book.id % 2 === 0, true)]));
   await page.goto("/my-books");
-  const shelf = page.getByRole("group", { name: "Shelf", exact: true });
-  await expect(shelf.getByRole("button", { name: /^All/ })).toContainText("6");
-  await shelf.getByRole("button", { name: /^Want to read/ }).click();
-  await page.getByRole("switch", { name: "Owned only" }).click();
-  await expect(page).toHaveURL(/status=want&owned=1/);
-  await expect(page.locator(".bv-book-card")).toHaveCount(3);
-  await expect(page.getByText("3 of 6 books", { exact: true })).toBeVisible();
-  const last = app.requests.filter(r => r.path === "/me/library" && r.query.get("limit") !== "1").at(-1).query;
-  expect(last.get("facet")).toBe("want");
-  expect(last.get("owned")).toBe("true");
-  await page.getByRole("button", { name: "Sort: Recently added" }).click();
-  await page.getByRole("menuitemradio", { name: "Title" }).click();
+  const shelf = page.getByRole("tablist", { name: "Shelf", exact: true });
+  await expect(shelf.getByRole("tab", { name: /^All/ })).toContainText("6");
+  await expect(shelf.getByRole("tab", { name: /^Owned/ })).toContainText("3");
+  await shelf.getByRole("tab", { name: /^Owned/ }).click();
+  await expect(page).toHaveURL(/owned=1/);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(3);
+  await expect(shelf.getByRole("tab", { name: /^Owned/ })).toHaveAttribute("aria-selected", "true");
+  // An older link with Owned on top of another shelf still combines on the server; Owned is only ever a shelf tab, never a chip.
+  await page.goto("/my-books?status=want&owned=1");
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(3);
+  await expect(page.getByText("3 books", { exact: true })).toBeVisible();
+  await expect(shelf.getByRole("tab", { name: /^Owned/ })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("group", { name: "Active filters" })).toHaveCount(0);
+  expect(app.requests.some(r => r.path === "/me/library" && r.query.get("facet") === "want" && r.query.get("owned") === "true")).toBe(true);
+  await page.getByRole("button", { name: "Sort and filters", exact: true }).click();
+  const sheet = page.getByRole("dialog", { name: "Sort and filters" });
+  await expect(sheet.getByRole("radio", { name: "Recently added" })).toBeChecked();
+  // Tap the visible chip (its label), as a reader does; a forced click on the hidden input can miss.
+  await sheet.locator("label.bvb-chip", { has: page.getByRole("radio", { name: "Title" }) }).click();
+  await expect(sheet.getByRole("radio", { name: "Title" })).toBeChecked();
   await expect(page).toHaveURL(/sort=title/);
   await expect.poll(() => app.requests.filter(r => r.path === "/me/library" && r.query.get("limit") !== "1").at(-1).query.get("sort")).toBe("title");
+  await sheet.getByRole("button", { name: "Show 3 books", exact: true }).click();
   await page.goBack();
   await expect(page).not.toHaveURL(/sort=title/);
-  await expect(page.getByRole("button", { name: "Sort: Recently added" })).toBeVisible();
   await page.goto("/my-books?status=want&owned=1&sort=author");
-  await expect(page.getByRole("button", { name: /Sort: Author/ })).toBeVisible();
-  await expect(page.getByRole("switch", { name: "Owned only" })).toHaveAttribute("aria-checked", "true");
-  await expect(shelf.getByRole("button", { name: /^Want to read/ })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Sort and filters", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "Sort and filters" }).getByRole("radio", { name: "Author (surname)" })).toBeChecked();
 });
 
 test("filters show live counts, narrow the list and come off as chips", async ({ page, app }) => {
   app.entries = new Map(books.slice(0, 6).map(book => [book.id, { ...row(book.id), book: { ...books[book.id - 1], tags: book.id <= 2 ? [{ id: 7, name: "Fantasy" }] : [] } }]));
   app.facets = { subject: [{ value: 7, label: "Fantasy", count: 2 }, { value: 8, label: "Poetry", count: 0 }], author: [], year_finished: [], length: [{ value: "short", label: "Short", count: 1 }, { value: "medium", label: "Medium", count: 0 }, { value: "long", label: "Long", count: 0 }], source_label: [] };
   await page.goto("/my-books");
-  const panel = page.getByRole("complementary", { name: "Filters" });
-  await expect(panel.getByRole("checkbox", { name: /Fantasy/ })).toBeVisible();
-  await expect(panel.getByRole("checkbox", { name: /Poetry/ })).toBeDisabled();
-  await panel.getByRole("checkbox", { name: /Fantasy/ }).click();
-  await expect(panel.getByRole("checkbox", { name: /Fantasy/ })).toBeChecked();
+  await page.getByRole("button", { name: "Sort and filters", exact: true }).click();
+  const sheet = page.getByRole("dialog", { name: "Sort and filters" });
+  await expect(sheet.getByRole("button", { name: /Fantasy/ })).toBeVisible();
+  await expect(sheet.getByRole("button", { name: /Poetry/ })).toBeDisabled();
+  await sheet.getByRole("button", { name: /Fantasy/ }).click();
+  await expect(sheet.getByRole("button", { name: /Fantasy/ })).toHaveAttribute("aria-pressed", "true");
   await expect(page).toHaveURL(/subject=7/);
-  await expect(page.locator(".bv-book-card")).toHaveCount(2);
+  await expect(sheet.getByRole("button", { name: "Show 2 books", exact: true })).toBeVisible();
+  await sheet.getByRole("button", { name: "Show 2 books", exact: true }).click();
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(2);
   await expect(page.getByText("2 of 6 books", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Remove filter: Fantasy" }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(6);
+  await page.getByRole("button", { name: "Remove Fantasy" }).click();
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(6);
   await expect(page).not.toHaveURL(/subject=/);
-  await panel.getByRole("checkbox", { name: /Fantasy/ }).click();
-  await expect(panel.getByRole("checkbox", { name: /Fantasy/ })).toBeChecked();
-  await page.getByRole("button", { name: "Clear all", exact: true }).click();
+  await page.getByRole("button", { name: "Sort and filters", exact: true }).click();
+  await sheet.getByRole("button", { name: /Fantasy/ }).click();
+  await expect(sheet.getByRole("button", { name: /Fantasy/ })).toHaveAttribute("aria-pressed", "true");
+  await sheet.getByRole("button", { name: "Clear all", exact: true }).click();
   await expect(page.getByRole("group", { name: "Active filters" })).toHaveCount(0);
 });
 
@@ -557,65 +571,76 @@ test("a filter group with nothing to choose draws no heading", async ({ page, ap
   app.entries = new Map(books.slice(0, 3).map(book => [book.id, row(book.id)]));
   app.facets = { subject: [{ value: 7, label: "Fantasy", count: 2 }], author: [], length: [] };
   await page.goto("/my-books");
-  const panel = page.getByRole("complementary", { name: "Filters" });
-  await expect(panel.getByRole("group", { name: "Genre" })).toBeVisible();
-  await expect(panel.getByRole("group", { name: "Length" })).toHaveCount(0);
-  await expect(panel.getByText("Length", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Sort and filters", exact: true }).click();
+  const sheet = page.getByRole("dialog", { name: "Sort and filters" });
+  await expect(sheet.getByRole("group", { name: "Genre" })).toBeVisible();
+  await expect(sheet.getByRole("group", { name: "Length" })).toHaveCount(0);
+  await expect(sheet.getByRole("heading", { name: "Length", exact: true })).toHaveCount(0);
 });
 
 test("the Genre filter shows genre names and never a key", async ({ page, app }) => {
   app.entries = new Map(books.slice(0, 6).map(book => [book.id, { ...row(book.id), book: { ...books[book.id - 1], tags: book.id <= 2 ? [{ id: 7, name: "art_music" }] : [] } }]));
   app.facets = { subject: [{ value: 7, label: "art_music", count: 2 }, { value: 9, label: "cosy_vibes", count: 1 }], author: [], length: [] };
   await page.goto("/my-books");
-  const genre = page.getByRole("complementary", { name: "Filters" }).getByRole("group", { name: "Genre" });
-  await expect(genre.getByRole("checkbox")).toHaveCount(1);
-  await genre.getByRole("checkbox", { name: /Art & music/ }).click();
-  await expect(genre.getByRole("checkbox", { name: /Art & music/ })).toBeChecked();
+  await page.getByRole("button", { name: "Sort and filters", exact: true }).click();
+  const genre = page.getByRole("dialog", { name: "Sort and filters" }).getByRole("group", { name: "Genre" });
+  await expect(genre.getByRole("button")).toHaveCount(1);
+  await genre.getByRole("button", { name: /Art & music/ }).click();
+  await expect(genre.getByRole("button", { name: /Art & music/ })).toHaveAttribute("aria-pressed", "true");
   await expect(page).toHaveURL(/subject=7/);
-  await expect(page.getByRole("button", { name: "Remove filter: Art & music" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Remove Art & music" })).toBeVisible();
   await expect(page.getByText(/art_music|cosy_vibes/)).toHaveCount(0);
   // A fresh load of the filtered link names the chip from the genre list too.
   await page.reload();
-  await expect(page.getByRole("button", { name: "Remove filter: Art & music" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Remove Art & music" })).toBeVisible();
   await expect(page.getByText(/art_music|cosy_vibes/)).toHaveCount(0);
 });
 
-test("the filter panel holds Genre, Author and Length, and nothing else", async ({ page, app }) => {
+test("the filter sheet holds Sort, Genre, Length and Author, and nothing else", async ({ page, app }) => {
   app.entries = new Map(books.slice(0, 6).map(book => [book.id, { ...row(book.id), book: { ...books[book.id - 1], tags: book.id <= 2 ? [{ id: 7, name: "fantasy" }] : [] } }]));
   app.facets = { subject: [{ value: 7, label: "fantasy", count: 2 }], author: [{ value: "author 1", label: "Author 1", count: 3 }], length: [{ value: "short", label: "Short", count: 1 }, { value: "medium", label: "Medium", count: 0 }, { value: "long", label: "Long", count: 0 }],
     year_finished: [{ value: 2026, label: "2026", count: 2 }], source_label: [{ value: "Goodreads", label: "Goodreads", count: 4 }] };
   await page.goto("/my-books");
-  const panel = page.getByRole("complementary", { name: "Filters" });
-  await expect(panel.locator("legend")).toHaveText(["Genre", "Author", "Length"]);
-  await expect(panel.getByRole("searchbox", { name: "Find an author" })).toBeVisible();
-  await expect(panel.getByText(/Imported from|Just imported|Year finished|Has my note|Goodreads|2026/)).toHaveCount(0);
-  // Each of the three still narrows the list and comes off as a chip.
-  for (const [name, param, chip] of [[/Fantasy/, /subject=7/, "Fantasy"], [/Author 1/, /author=author\+1/, "Author 1"], [/Short/, /length=short/, "Short"]]) {
-    await panel.getByRole("checkbox", { name }).click();
-    await expect(panel.getByRole("checkbox", { name })).toBeChecked();
+  await page.getByRole("button", { name: "Sort and filters", exact: true }).click();
+  const sheet = page.getByRole("dialog", { name: "Sort and filters" });
+  await expect(sheet.getByRole("heading", { level: 3 })).toHaveText(["Sort", "Genre", "Length", "Author"]);
+  await expect(sheet.getByRole("radio")).toHaveCount(5);
+  await expect(sheet.getByText(/Imported from|Just imported|Year finished|Has my note|Goodreads|2026/)).toHaveCount(0);
+  // Genre and Length narrow the list from the sheet; the Author row opens the finder, where the field and the authors are.
+  for (const [name, param, chip] of [[/Fantasy/, /subject=7/, "Fantasy"], [/Short/, /length=short/, "Short"]]) {
+    await sheet.getByRole("button", { name }).click();
+    await expect(sheet.getByRole("button", { name })).toHaveAttribute("aria-pressed", "true");
     await expect(page).toHaveURL(param);
-    await page.getByRole("button", { name: `Remove filter: ${chip}` }).click();
-    await expect(page.getByRole("group", { name: "Active filters" })).toHaveCount(0);
+    await sheet.getByRole("button", { name }).click();
+    await expect(page).not.toHaveURL(param);
   }
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole("button", { name: /^Filters/ }).click();
-  await expect(page.getByRole("dialog", { name: "Filters" }).locator("legend")).toHaveText(["Genre", "Author", "Length"]);
+  await sheet.getByRole("button", { name: "All authors" }).click();
+  const finder = page.getByRole("dialog", { name: "Author" });
+  await expect(finder.getByRole("searchbox", { name: "Find an author" })).toBeVisible();
+  await finder.getByRole("button", { name: /Author 1/ }).click();
+  await expect(finder.getByRole("button", { name: /Author 1/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(page).toHaveURL(/author=author\+1/);
+  await finder.getByRole("button", { name: /^Show \d+ books?$/ }).click();
+  await expect(sheet.getByRole("button", { name: "Author 1" })).toBeVisible();
+  await sheet.getByRole("button", { name: /^Show \d+ books?$/ }).click();
+  await page.getByRole("button", { name: "Remove Author 1" }).click();
+  await expect(page.getByRole("group", { name: "Active filters" })).toHaveCount(0);
 });
 
 test("an old link with a removed filter shows every book, with no chips and no filter count", async ({ page, app }) => {
   app.entries = new Map(books.slice(0, 6).map(book => [book.id, row(book.id)]));
   await page.goto("/my-books?source=Goodreads&year=2026&note=1&imported=week");
-  await expect(page.locator(".bv-book-card")).toHaveCount(6);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(6);
   await expect(page.getByText("6 books", { exact: true })).toBeVisible();
   await expect(page.getByRole("group", { name: "Active filters" })).toHaveCount(0);
   const sent = app.requests.filter(request => request.path === "/me/library");
   expect(sent.length).toBeGreaterThan(0);
   for (const request of sent) for (const name of ["source_label", "year_finished", "has_note", "imported_since"]) expect(request.query.has(name)).toBe(false);
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.getByRole("button", { name: "Filters", exact: true })).toBeVisible();
-  await expect(page.locator(".bv-filters-button .bv-count-badge")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Sort and filters", exact: true })).toBeVisible();
+  await expect(page.locator(".bv-mybooks-badge")).toHaveCount(0);
   // Using any control drops the old keys from the address.
-  await page.getByRole("button", { name: /^Want to read/ }).click();
+  await page.getByRole("tab", { name: /^Want to read/ }).click();
   await expect(page).toHaveURL(/\/my-books\?status=want$/);
 });
 
@@ -625,14 +650,14 @@ test("on a phone the filters open in a sheet that shows the result count", async
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/my-books");
   await expect(page.getByRole("complementary", { name: "Filters" })).toHaveCount(0);
-  await page.getByRole("button", { name: /^Filters/ }).click();
-  const sheet = page.getByRole("dialog", { name: "Filters" });
-  await sheet.getByRole("checkbox", { name: /Fantasy/ }).click();
-  await expect(sheet.getByRole("checkbox", { name: /Fantasy/ })).toBeChecked();
+  await page.getByRole("button", { name: "Sort and filters", exact: true }).click();
+  const sheet = page.getByRole("dialog", { name: "Sort and filters" });
+  await sheet.getByRole("button", { name: /Fantasy/ }).click();
+  await expect(sheet.getByRole("button", { name: /Fantasy/ })).toHaveAttribute("aria-pressed", "true");
   await expect(sheet.getByRole("button", { name: "Show 2 books", exact: true })).toBeVisible();
   await sheet.getByRole("button", { name: "Show 2 books", exact: true }).click();
-  await expect(page.getByRole("button", { name: /^Filters/ })).toContainText("1");
-  await expect(page.locator(".bv-book-card")).toHaveCount(2);
+  await expect(page.getByRole("button", { name: /^Sort and filters/ })).toContainText("1");
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(2);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -642,8 +667,8 @@ test("independent review: mobile collection reaches books without a wall of cont
   app.entries = new Map(books.map(book => [book.id, row(book.id, true, true)]));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/my-books");
-  await expect(page.locator(".bv-book-card")).toHaveCount(24);
-  const top = await page.locator(".bv-book-card").first().evaluate(el => el.getBoundingClientRect().top + scrollY);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(24);
+  const top = await page.locator(".bvb-card--tile").first().evaluate(el => el.getBoundingClientRect().top + scrollY);
   console.log(`LIBRARY_GEOMETRY ${JSON.stringify({ width: 390, firstBookTop: top })}`);
   await testInfo.attach("library-first-book-position", { body: JSON.stringify({ width: 390, firstBookTop: top }), contentType: "application/json" });
   await page.screenshot({ path: testInfo.outputPath("review-library-390.png"), fullPage: false });
@@ -654,14 +679,14 @@ test("independent review: workspace returns to the searched filtered library pag
   app.readingActions = true;
   app.entries = new Map(books.map(book => [book.id, row(book.id, true, true)]));
   await page.goto("/my-books?q=Library&status=want&label=Imported");
-  await expect(page.locator(".bv-book-card")).toHaveCount(24);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(24);
   const original = page.url();
-  await page.locator(".bv-book-card h3 a").first().click();
+  await page.locator(".bvb-card--tile h3 a").first().click();
   await expect(page.getByRole("link", { name: "Back to My Books", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Back to My Books", exact: true }).click();
   await expect(page).toHaveURL(original);
-  await expect(page.getByLabel("Search title or author")).toHaveValue("Library");
-  await expect(page.getByRole("button", { name: "Remove filter: Import: Imported" })).toBeVisible();
+  await expect(page.getByRole("searchbox", { name: "Search your library" })).toHaveValue("Library");
+  await expect(page.getByRole("button", { name: "Remove Import: Imported" })).toBeVisible();
 });
 
 for (const theme of ["light", "dark"]) for (const width of [320, 390, 768, 1440]) {
@@ -676,19 +701,18 @@ for (const theme of ["light", "dark"]) for (const width of [320, 390, 768, 1440]
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/my-books");
-    await expect(page.locator(".bv-personal-book")).toHaveCount(8);
-    await expect(page.locator(".bv-personal-book .bv-cover-fallback")).toHaveCount(8);
+    await expect(page.locator(".bvb-card--tile")).toHaveCount(8);
+    await expect(page.locator(".bvb-card--tile .bv-cover-fallback")).toHaveCount(8);
     await expect(page.getByRole("heading", { name: "My private reading", exact: true })).toBeVisible();
-    await expect(page.getByRole("img", { name: "Cover unavailable for My private reading", exact: true })).toBeVisible();
     // Missing artwork renders a typographic jacket: the title is on the cover, with a stable palette tint.
-    for (const fallback of await page.locator(".bv-personal-book .bv-cover-fallback").all()) {
+    for (const fallback of await page.locator(".bvb-card--tile .bv-cover-fallback").all()) {
       await expect(fallback.locator("strong")).toBeVisible();
       await expect(fallback).toHaveClass(/bv-jacket--(sage|ivory|rust|forest|ink)/);
     }
     await expect(page.getByText("Cover unavailable", { exact: true })).toHaveCount(0);
-    const controls = page.getByRole("group", { name: "Shelf", exact: true }).getByRole("button");
+    const controls = page.getByRole("tablist", { name: "Shelf", exact: true }).getByRole("tab");
     const normalControlWidth = (await controls.first().boundingBox()).width;
-    const normalSearchWidth = (await page.getByLabel("Search title or author").boundingBox()).width;
+    const normalSearchWidth = (await page.getByRole("searchbox", { name: "Search your library" }).boundingBox()).width;
     for (const control of await controls.all()) {
       const box = await control.boundingBox();
       expect(box.height).toBeGreaterThanOrEqual(44);
@@ -697,8 +721,9 @@ for (const theme of ["light", "dark"]) for (const width of [320, 390, 768, 1440]
     if (width <= 390) {
       const tops = await controls.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top));
       expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(2);
-      const firstTop = await page.locator(".bv-personal-book").first().evaluate(el => el.getBoundingClientRect().top + scrollY);
-      expect(firstTop).toBeLessThan(420);
+      const firstTop = await page.locator(".bvb-card--tile").first().evaluate(el => el.getBoundingClientRect().top + scrollY);
+      // The search field sits a space below the band (the approved mock), so the first cover starts a little lower.
+      expect(firstTop).toBeLessThan(440);
       await testInfo.attach("geometry", { body: JSON.stringify({ theme, width, firstTop }), contentType: "application/json" });
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -709,10 +734,10 @@ for (const theme of ["light", "dark"]) for (const width of [320, 390, 768, 1440]
       for (const [el, size] of nodes) el.style.fontSize = `${parseFloat(size) * 2}px`;
     });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await expect(page.getByLabel("Search title or author")).toBeVisible();
+    await expect(page.getByRole("searchbox", { name: "Search your library" })).toBeVisible();
     if (width <= 390) {
       expect((await controls.first().boundingBox()).width).toBeGreaterThan(normalControlWidth);
-      expect((await page.getByLabel("Search title or author").boundingBox()).width).toBeGreaterThanOrEqual(normalSearchWidth);
+      expect((await page.getByRole("searchbox", { name: "Search your library" }).boundingBox()).width).toBeGreaterThanOrEqual(normalSearchWidth);
       const nav = page.getByRole("navigation", { name: "Mobile navigation", exact: true });
       const discover = nav.getByRole("link", { name: "Discover", exact: true });
       // A label never ellipsises or clips: at large text it may wrap to a second line and the nav grows.
@@ -735,9 +760,9 @@ for (const theme of ["light", "dark"]) for (const width of [320, 390, 768, 1440]
       }).toBe(true);
     }
     await page.screenshot({ path: testInfo.outputPath(`library-review-${theme}-${width}-enlarged.png`), fullPage: false });
-    const importLink = page.getByRole("link", { name: "Import books", exact: true });
-    await importLink.focus();
-    await expect(importLink).toBeFocused();
+    const options = page.getByRole("button", { name: "Options for My Books", exact: true });
+    await options.focus();
+    await expect(options).toBeFocused();
   });
 }
 
@@ -745,8 +770,8 @@ test("independent review: another account cannot recover old library navigation 
   app.readingActions = true;
   app.entries = new Map(books.map(book => [book.id, row(book.id)]));
   await page.goto("/my-books?q=Library&status=want");
-  await expect(page.locator(".bv-personal-book")).toHaveCount(24);
-  await page.locator(".bv-personal-book h3 a").first().click();
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(24);
+  await page.locator(".bvb-card--tile h3 a").first().click();
   await expect(page.getByRole("link", { name: "Back to My Books", exact: true })).toHaveAttribute("href", "/my-books?q=Library&status=want");
   const oldState = await page.evaluate(() => ({ ...history.state, url: location.pathname }));
   await expireAndSignInAsB(page, app, oldState.url, true);
@@ -758,13 +783,13 @@ test("independent review: another account cannot recover old library navigation 
   expect(stored).not.toContain("Library");
 });
 
-test("independent review: Show more reveals the new books on a phone", async ({ page, app }) => {
+test("independent review: paging reveals the new books on a phone", async ({ page, app }) => {
   app.entries = new Map(books.map(book => [book.id, row(book.id)]));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/my-books");
-  await expect(page.locator(".bv-personal-book")).toHaveCount(24);
-  await page.getByRole("button", { name: "Show more", exact: true }).click();
-  await expect(page.locator(".bv-personal-book")).toHaveCount(30);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(24);
+  await page.locator(".bv-mybooks-end").scrollIntoViewIfNeeded();
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(30);
   await expect(page.getByText("Showing 30 of 30", { exact: true })).toBeVisible();
 });
 
@@ -774,8 +799,8 @@ test("independent review: workspace history pagination retains the collection re
   // Your reading shows only for a book with a reading on record; older pages are behind See all.
   app.attempt = { id: "past-1", state: "finished", started_on: "2026-01-02", ended_on: "2026-02-03", created_at: "2026-01-02T00:00:00Z", updated_at: "2026-02-03T00:00:00Z", version: 1 };
   await page.goto("/my-books?status=want&q=Library");
-  await expect(page.locator(".bv-personal-book")).toHaveCount(1);
-  await page.locator(".bv-personal-book h3 a").click();
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
+  await page.locator(".bvb-card--tile h3 a").click();
   // Older readings are in the See all sheet of Your reading.
   await page.getByRole("region", { name: "Your reading" }).getByRole("button", { name: "See all", exact: true }).click();
   await page.getByRole("button", { name: "Older readings", exact: true }).click();
@@ -793,31 +818,26 @@ test("independent review: twenty-thousand saved books retain bounded pages and r
   }));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/my-books");
-  await expect(page.locator(".bv-personal-book")).toHaveCount(24);
-  await expect(page.getByRole("group", { name: "Shelf", exact: true }).getByRole("button", { name: /^All/ })).toContainText("20000");
-  await page.getByRole("button", { name: "Show more", exact: true }).click();
-  await expect(page.locator(".bv-personal-book")).toHaveCount(48);
-  await page.getByLabel("Search title or author").fill("Saved library book 20000");
-  await page.getByLabel("Search title or author").press("Enter");
-  await expect(page.locator(".bv-personal-book")).toHaveCount(1);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(24);
+  await expect(page.getByRole("tablist", { name: "Shelf", exact: true }).getByRole("tab", { name: /^All/ })).toContainText("20000");
+  await page.locator(".bv-mybooks-end").scrollIntoViewIfNeeded();
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(48);
+  await page.getByRole("searchbox", { name: "Search your library" }).fill("Saved library book 20000");
+  await page.getByRole("searchbox", { name: "Search your library" }).press("Enter");
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(app.requests.filter(r => r.path === "/me/library" && r.query.get("limit") !== "1")).toHaveLength(3);
   expect(app.requests.filter(r => r.path === "/me/books")).toHaveLength(0);
 });
 
-test("an English title shows on My Books cards and the reading page; private books never show one", async ({ page, app }) => {
+test("an English title shows on the reading page; private books never show one", async ({ page, app }) => {
   app.readingActions = true;
   app.entries.set(1, { ...row(1), book: { ...books[0], title: "Ὀδύσσεια", english_title: "The Odyssey" } });
   app.entries.set(2, { ...row(2), book: { ...books[1], english_title: " LIBRARY fixture 02 " } });
   app.entries.set(3, { ...row(3), book: { ...books[2], english_title: "" } });
   app.entries.set(4, { ...row(4), book: { ...books[3], english_title: null } });
   app.entries.set(5, { ...row(5), book: null, book_id: null, private_title: "Private diary", private_author: "Me" });
-  await page.goto("/my-books"); await expect(page.locator(".bv-personal-book")).toHaveCount(5);
-  await expect(page.locator(".bv-english-title")).toHaveCount(1);
-  const card = page.locator(".bv-personal-book").filter({ hasText: "Ὀδύσσεια" });
-  await expect(card.locator(".bv-english-title")).toHaveText("The Odyssey");
-  await expect(card.locator(".bv-english-title")).toHaveAttribute("lang", "en");
-  await expect(card.locator("h3 + .bv-english-title + .bv-author")).toHaveCount(1);
+  await page.goto("/my-books"); await expect(page.locator(".bvb-card--tile")).toHaveCount(5);
   books[0].published_year = -700; books[1].published_year = 1813;
   await page.goto("/my-books/1");
   await expect(page.locator(".bvr-name h1 + .bv-english-title")).toHaveText("The Odyssey");
@@ -832,61 +852,18 @@ test("an English title shows on My Books cards and the reading page; private boo
   delete books[0].published_year; delete books[1].published_year;
 });
 
-// Screenshots for design review: MY_BOOKS_SHOTS=1 writes them to ../.bv-shots/my-books; skipped otherwise.
-for (const theme of ["light", "dark"]) for (const [width, height, zoom] of [[390, 844, false], [1440, 900, false], [390, 844, true]]) {
-  test(`my books screenshots ${theme} ${width}${zoom ? " 200%" : ""}`, async ({ page, app }) => {
-    test.skip(!process.env.MY_BOOKS_SHOTS, "design review only");
-    app.readingActions = true;
-    app.libraryImport = true;
-    app.entries = new Map(books.map(book => [book.id, { ...row(book.id, book.id % 3 === 0, true), reading_state: book.id % 5 === 0 ? "reading" : null, book: { ...books[book.id - 1], tags: book.id <= 12 ? [{ id: 7, name: "Fantasy" }] : [] } }]));
-    app.facets = { subject: [{ value: 7, label: "Fantasy", count: 12 }, { value: 8, label: "Literary fiction", count: 9 }, { value: 9, label: "History", count: 5 }, { value: 10, label: "Poetry", count: 0 }],
-      author: [{ value: "Isolated test author", label: "Isolated test author", count: 30 }], year_finished: [], length: [{ value: "short", label: "Short", count: 11 }, { value: "medium", label: "Medium", count: 12 }, { value: "long", label: "Long", count: 7 }],
-      source_label: [{ value: "Goodreads: to-read", label: "Goodreads: to-read", count: 8 }] };
-    await page.emulateMedia({ colorScheme: theme });
-    await page.addInitScript(value => localStorage.setItem("bookvane-theme", value), theme);
-    await page.setViewportSize({ width, height });
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/my-books?subject=7&owned=1");
-    await expect(page.locator(".bv-book-card").first()).toBeVisible();
-    if (zoom) await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
-    const dir = "../.bv-shots/my-books";
-    const name = `${dir}/library-${width}${zoom ? "-200" : ""}-${theme}.png`;
-    await page.screenshot({ path: name, fullPage: true });
-    if (!zoom) {
-      const names = ["Americanah", "Beloved", "Circe", "Dune", "Emma", "Frankenstein", "Gilead", "Hamnet", "Invisible Man", "Jane Eyre", "Kindred", "Middlemarch", "Normal People", "Orlando", "Piranesi", "Rebecca", "Sula", "Tess", "Ulysses", "Villette", "Wolf Hall", "Zorba"];
-      app.entries = new Map(app.entries.entries().map(([id, entry]) => [id, { ...entry, book: { ...entry.book, title: names[(id - 1) % names.length], authors: [{ id: 1, name: ["Chimamanda Adichie", "Toni Morrison", "Madeline Miller", "Frank Herbert"][id % 4] }] } }]));
-      await page.goto("/my-books?sort=title");
-      await page.getByRole("group", { name: "View" }).getByRole("button", { name: "List" }).click();
-      await expect(page.locator(".bv-library-row").first()).toBeVisible();
-      await page.screenshot({ path: `${dir}/list-${width}-${theme}.png`, fullPage: false });
-    }
-    if (width < 900 && !zoom) {
-      await page.getByRole("button", { name: /^Sort:/ }).click();
-      await page.screenshot({ path: `${dir}/sort-open-${width}-${theme}.png` });
-      await page.keyboard.press("Escape");
-    }
-    if (width < 900) {
-      await page.getByRole("button", { name: /^Filters/ }).click();
-      await page.screenshot({ path: `${dir}/sheet-${width}${zoom ? "-200" : ""}-${theme}.png` });
-    }
-  });
-}
-
 const finishedEntries = () => new Map([[1, { ...row(1), reading_state: "finished", finished_on: "2026-01-03" }], [2, { ...row(2), reading_state: "finished", finished_on: null }], [3, { ...row(3), reading_state: "finished", finished_on: "2025-12-20" }]]);
 
-test("the list view shows the finished date in the row on a desktop, and nothing when there is none", async ({ page, app }) => {
+test("the list view shows the finished month in the row, and nothing when there is none", async ({ page, app }) => {
   app.readingActions = true; app.entries = finishedEntries();
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/my-books");
   await page.getByRole("group", { name: "View" }).getByRole("button", { name: "List" }).click();
-  const rows = page.locator(".bv-library-row");
+  const rows = page.locator(".bv-mybooks-list .bvb-row");
   await expect(rows).toHaveCount(3);
-  await expect(rows.filter({ hasText: "Library fixture 01" }).locator(".bv-row-finished")).toHaveText("Finished 3 Jan 2026");
-  await expect(rows.filter({ hasText: "Library fixture 03" }).locator(".bv-row-finished")).toHaveText("Finished 20 Dec 2025");
-  await expect(rows.filter({ hasText: "Library fixture 02" }).locator("p.bv-row-finished")).toHaveCount(0);
-  // the columns stay aligned: the date sits in the same column for every dated row
-  const xs = await rows.locator("p.bv-row-finished").evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().x)));
-  expect(new Set(xs).size).toBe(1);
+  await expect(rows.filter({ hasText: "Library fixture 01" }).locator(".bvb-row-detail")).toContainText("Finished Jan 2026");
+  await expect(rows.filter({ hasText: "Library fixture 03" }).locator(".bvb-row-detail")).toContainText("Finished Dec 2025");
+  await expect(rows.filter({ hasText: "Library fixture 02" }).locator(".bvb-row-detail")).not.toContainText("Finished");
 });
 
 test("Date finished is the server's order, newest first with undated last, and is not sorted again in the browser", async ({ page, app }) => {
@@ -894,23 +871,23 @@ test("Date finished is the server's order, newest first with undated last, and i
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/my-books?sort=finished");
   await page.getByRole("group", { name: "View" }).getByRole("button", { name: "List" }).click();
-  await expect(page.locator(".bv-library-row h3")).toHaveText(["Library fixture 01", "Library fixture 03", "Library fixture 02"]);
+  await expect(page.locator(".bv-mybooks-list .bvb-row .bvb-row-title")).toHaveText(["Library fixture 01", "Library fixture 03", "Library fixture 02"]);
   expect(app.requests.filter(request => request.path === "/me/library").at(-1).query.get("sort")).toBe("finished");
   // whatever order the server answers in is the order shown
   app.finishedOrder = [2, 3, 1];
   await page.reload();
   await page.getByRole("group", { name: "View" }).getByRole("button", { name: "List" }).click();
-  await expect(page.locator(".bv-library-row h3")).toHaveText(["Library fixture 02", "Library fixture 03", "Library fixture 01"]);
+  await expect(page.locator(".bv-mybooks-list .bvb-row .bvb-row-title")).toHaveText(["Library fixture 02", "Library fixture 03", "Library fixture 01"]);
 });
 
-test("on a phone the list rows stay as they were, with no date", async ({ page, app }) => {
+test("on a phone the list rows carry the same detail as on a desktop", async ({ page, app }) => {
   app.readingActions = true; app.entries = finishedEntries();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/my-books");
   await page.getByRole("group", { name: "View" }).getByRole("button", { name: "List" }).click();
-  await expect(page.locator(".bv-library-row")).toHaveCount(3);
-  await expect(page.locator(".bv-library-row").first().locator(".bv-row-finished")).toBeHidden();
-  await expect(page.locator(".bv-row-finished:visible")).toHaveCount(0);
+  await expect(page.locator(".bv-mybooks-list .bvb-row")).toHaveCount(3);
+  await expect(page.locator(".bv-mybooks-list .bvb-row").first().locator(".bvb-row-detail")).toBeVisible();
+  await expect(page.locator(".bv-mybooks-list .bvb-row .bvb-row-detail:visible")).toHaveCount(3);
 });
 
 test("unsaving the last shelf turns Want to read off, and saving again starts fresh (no stale version, no 409)", async ({ page, app }) => {

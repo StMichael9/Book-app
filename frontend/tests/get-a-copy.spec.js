@@ -69,13 +69,12 @@ test("the Get a copy row is hidden without an affiliate ID", async ({ page }) =>
   await expect(page.getByText(/may earn a small commission/)).toHaveCount(0);
 });
 
-test("Want to read cards keep their link; Own, Reading, Finished and Discover have none", async ({ page }) => {
+test("My Books cards carry no Bookshop link on any shelf, and neither does Discover", async ({ page }) => {
   await mock(page, { signedIn: true });
   await page.goto(`${WITH_ID}/my-books?status=want`);
-  const buy = page.getByRole("link", { name: /Find on Bookshop/ });
-  await expect(buy).toHaveCount(1);
-  await expect(buy).toHaveAttribute("href", buyUrl(1));
-  for (const facet of ["owned", "reading", "finished"]) {
+  await expect(page.getByText(/Copy fixture \d/).filter({ visible: true }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Find on Bookshop/ })).toHaveCount(0);
+  for (const facet of ["want", "owned", "reading", "finished"]) {
     await page.goto(`${WITH_ID}/my-books?status=${facet}`);
     await expect(page.getByText(/Copy fixture \d/).first()).toBeVisible();
     await expect(page.locator('a[href*="bookshop.org"]')).toHaveCount(0);
@@ -102,6 +101,4 @@ test("Get a copy clicks send get_copy_click with their placement and nothing els
   };
   await page.goto(`${WITH_ID}/book/7`);
   expect(await clickBeacon(copyLink(page))).toEqual({ name: "get_copy_click", placement: "bookshop" });
-  await page.goto(`${WITH_ID}/my-books?status=want`);
-  expect(await clickBeacon(page.getByRole("link", { name: /Find on Bookshop/ }))).toEqual({ name: "get_copy_click", placement: "want_card" });
 });

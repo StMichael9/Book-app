@@ -3,7 +3,7 @@ import { getLibraryPage } from "../../../api/reading.js";
 // The library view lives in the URL: shelf, Owned, sort, search and every filter. These helpers turn the URL into a
 // state object and a state object into the API query (and back), so Back and shared links restore the view.
 export const SHELVES = ["all", "reading", "want", "finished", "paused", "dnf"];
-export const SORTS = [["added", "Recently added"], ["title", "Title"], ["author", "Author (surname)"], ["finished", "Date finished"], ["updated", "Recently updated"]];
+export const SORTS = [["added", "Recently added"], ["updated", "Recently updated"], ["title", "Title"], ["author", "Author (surname)"], ["finished", "Date finished"]];
 export const PAGE_SIZE = 24;
 export const MAX_RESTORE = 100;
 // The filters a reader can set: Genre, Author and Length. Older links may still carry others (an import, a year, a note);

@@ -73,38 +73,17 @@ const test = base.extend({
 });
 const patches = app => app.requests.filter(request => request.method === "PATCH");
 
-test("a My Books card shows the reader's own reason in italics, else the description's start, else nothing", async ({ page, app }) => {
+test("a My Books card holds the title and author only: the reason and the description's start are not on it", async ({ page, app }) => {
   app.entries.set(1, entry(1, { save_note: "Because a friend swore by it", snippet: "A quiet town and a long winter…" }));
   app.entries.set(2, entry(2, { snippet: "Two sisters inherit a lighthouse…" }));
   app.entries.set(3, entry(3));
   await page.goto("/my-books");
-  const cards = page.locator(".bv-personal-book");
+  const cards = page.locator(".bvb-card--tile");
   await expect(cards).toHaveCount(3);
-  await expect(cards.nth(0).locator(".bv-card-line")).toHaveText("Because a friend swore by it");
-  await expect(cards.nth(0).locator(".bv-card-line")).toHaveClass(/bv-card-line--reason/);
-  await expect(cards.nth(0).locator(".bv-card-line")).toHaveCSS("font-style", "italic");
-  // The bundled fonts have no italic face and the app turns synthesis off, so the note must switch it back on to really slant.
-  expect(await cards.nth(0).locator(".bv-card-line").evaluate(node => getComputedStyle(node).fontSynthesisStyle)).toBe("auto");
-  await expect(cards.nth(1).locator(".bv-card-line")).toHaveCSS("font-style", "normal");
-  expect(await cards.nth(1).locator(".bv-card-line").evaluate(node => getComputedStyle(node).fontSynthesisStyle)).toBe("none");
-  await expect(cards.nth(1).locator(".bv-card-line")).toHaveText("Two sisters inherit a lighthouse…");
-  await expect(cards.nth(1).locator(".bv-card-line")).not.toHaveClass(/bv-card-line--reason/);
-  await expect(cards.nth(2).locator(".bv-card-line")).toHaveCount(0);
-  // Two lines at most, and no extra tab stop for the line: the title link is the only link that opens the book (the author link goes to the author).
-  expect(await cards.nth(0).locator(".bv-card-line").evaluate(node => getComputedStyle(node).webkitLineClamp)).toBe("2");
-  await expect(cards.nth(0).locator("a")).toHaveCount(3);
-  await expect(cards.nth(0).getByRole("link", { name: "Quiet Harbour", exact: true })).toHaveAccessibleDescription("Because a friend swore by it");
-  await cards.nth(1).locator(".bv-card-line").click();
-  await expect(page).toHaveURL(/\/book\/2$/);
-});
-
-test("a long card line is held to two lines", async ({ page, app }) => {
-  app.entries.set(1, entry(1, { snippet: "word ".repeat(80).trim() }));
-  await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto("/my-books");
-  const line = page.locator(".bv-card-line");
-  const [height, lineHeight] = await line.evaluate(node => [node.getBoundingClientRect().height, parseFloat(getComputedStyle(node).lineHeight)]);
-  expect(height).toBeLessThanOrEqual(lineHeight * 2 + 1);
+  await expect(page.locator(".bv-card-line")).toHaveCount(0);
+  await expect(page.getByText("Because a friend swore by it")).toHaveCount(0);
+  await expect(page.getByText("Two sisters inherit a lighthouse…")).toHaveCount(0);
+  await expect(cards.nth(0).getByRole("link", { name: "Quiet Harbour", exact: true })).toBeVisible();
 });
 
 test("Want to read asks why once, saves the reason, and does not come back after a reload", async ({ page, app }) => {
@@ -132,10 +111,6 @@ test("Want to read asks why once, saves the reason, and does not come back after
   await page.getByRole("button", { name: /Want to read/ }).first().click();
   await page.getByRole("button", { name: /Want to read/ }).first().click();
   await expect(page.getByLabel("Why this one? (only you see this)")).toHaveCount(0);
-  // The reason shows on the My Books card after a reload.
-  app.entries.get(1).snippet = "About book 1.";
-  await page.goto("/my-books");
-  await expect(page.locator(".bv-card-line")).toHaveText("Recommended by Sam");
 });
 
 test("Skip and Esc end the prompt for good and return focus to the Want button", async ({ page, app }) => {
@@ -329,7 +304,7 @@ test("a private entry shows a Google description in full with the credit on its 
 test("a card never shows description text when the entry has no snippet or reason", async ({ page, app }) => {
   app.entries.set(3, entry(3, { snippet: null, save_note: null, private_description: "Never on a card.", book: { ...books[2], description: "Also never on a card." } }));
   await page.goto("/my-books");
-  await expect(page.locator(".bv-personal-book")).toHaveCount(1);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
   await expect(page.locator(".bv-card-line")).toHaveCount(0);
   await expect(page.getByText("Never on a card.")).toHaveCount(0);
   await expect(page.getByText("Also never on a card.")).toHaveCount(0);

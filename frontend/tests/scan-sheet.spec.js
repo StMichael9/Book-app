@@ -1,5 +1,6 @@
 import { test as base, expect } from "@playwright/test";
 import { GENRES } from "./support/genres.js";
+import { chooseFromMyBooksMenu, openMyBooksMenu } from "./support/myBooksMenu.js";
 
 // The reading page and Home's Reading now cards, Direction D: one "Page or %" box, an inline finished prompt, a journal and one fold.
 // Browser-only fixtures; every API call is mocked from the contract.
@@ -100,18 +101,23 @@ const withCamera = (page, mode = "ok") => page.addInitScript(mode => {
 }, mode);
 // Each code is pushed twice: the reader confirms an ISBN on a second identical read.
 const scan = (page, ...codes) => page.evaluate(values => window.__codes.push(...values, ...values), codes);
-const open = async page => { await page.goto("/my-books"); await page.getByRole("button", { name: "Scan books", exact: true }).click(); await expect(page.getByRole("dialog", { name: "Scan books" })).toBeVisible(); };
+const open = async page => { await page.goto("/my-books"); await chooseFromMyBooksMenu(page, /^Scan books/); await expect(page.getByRole("dialog", { name: "Scan books" })).toBeVisible(); };
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-test("a phone gets a Scan books button; a wider screen gets only the typed-ISBN field", async ({ page, app: _app }) => {
+test("a phone's ⋯ menu offers Scan books with the camera; a wider screen's opens the sheet with the camera off", async ({ page, app: _app }) => {
   await withCamera(page);
   await page.goto("/my-books");
-  await expect(page.getByRole("button", { name: "Scan books", exact: true })).toBeVisible();
   await expect(page.getByLabel("Type an ISBN")).toHaveCount(0);
+  const menu = await openMyBooksMenu(page);
+  await expect(menu.getByRole("button", { name: /^Scan books/ })).toContainText("Point your camera at the barcodes");
+  await page.keyboard.press("Escape");
   await page.setViewportSize({ width: 1440, height: 900 });
-  await expect(page.getByRole("button", { name: "Scan books", exact: true })).toHaveCount(0);
-  await expect(page.getByLabel("Type an ISBN")).toBeVisible();
+  await expect(page.getByLabel("Type an ISBN")).toHaveCount(0);
+  await chooseFromMyBooksMenu(page, /^Scan books/);
+  const dialog = page.getByRole("dialog", { name: "Scan books" });
+  await expect(dialog.getByLabel("Type an ISBN")).toBeVisible();
+  await expect(dialog.locator("video")).toHaveCount(0);
 });
 
 test("scanning a stack: rows collect, repeats and non-ISBN codes are ignored, and Add N books saves them all as owned", async ({ page, app }) => {
@@ -142,7 +148,7 @@ test("scanning a stack: rows collect, repeats and non-ISBN codes are ignored, an
   expect(unknown).toMatchObject({ title: `ISBN ${MOCK}`, author: null, is_owned: true });
   expect(new Set([odyssey.request_id, unknown.request_id]).size).toBe(2);
   expect(await page.evaluate(() => window.__stopped)).toBeGreaterThan(0);
-  await expect(page.getByRole("button", { name: "Scan books", exact: true })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Options for My Books", exact: true })).toBeFocused();
 });
 
 test("the two pills choose I own it or Want to read for the whole list", async ({ page, app }) => {
@@ -232,7 +238,7 @@ test("Escape closes the sheet, stops the camera and returns focus; focus stays i
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   expect(await page.evaluate(() => window.__stopped)).toBeGreaterThan(0);
-  await expect(page.getByRole("button", { name: "Scan books", exact: true })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Options for My Books", exact: true })).toBeFocused();
 });
 
 test("the camera stops when the page is hidden and starts again when it is shown", async ({ page, app: _app }) => {
@@ -249,12 +255,13 @@ test("on a wide screen the typed ISBN feeds the same list; a bad one is explaine
   app.isbn = answers;
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/my-books");
-  await page.getByLabel("Type an ISBN").fill("12345");
-  await page.getByRole("button", { name: "Add", exact: true }).click();
-  await expect(page.getByText("Enter a valid ISBN.")).toBeVisible();
-  await page.getByLabel("Type an ISBN").fill(EMMA);
-  await page.getByRole("button", { name: "Add", exact: true }).click();
+  await chooseFromMyBooksMenu(page, /^Scan books/);
   const dialog = page.getByRole("dialog", { name: "Scan books" });
+  await dialog.getByLabel("Type an ISBN").fill("12345");
+  await dialog.getByRole("button", { name: "Add", exact: true }).click();
+  await expect(dialog.getByText("Enter a valid ISBN.")).toBeVisible();
+  await dialog.getByLabel("Type an ISBN").fill(EMMA);
+  await dialog.getByRole("button", { name: "Add", exact: true }).click();
   await expect(dialog.locator(`[data-isbn="${EMMA}"]`)).toContainText("Emma");
   await expect(dialog.locator("video")).toHaveCount(0);
   await dialog.getByLabel("Type an ISBN").fill(OL_ONLY);
@@ -308,7 +315,7 @@ for (const theme of ["light", "dark"]) test(`the sheet fits at 390, 320 and 200%
 for (const mode of ["slow-play", "slow-formats"]) test(`hiding the page while the camera is still opening leaves one decoder and no live tracks from the first open; ${mode}`, async ({ page, app: _app }) => {
   await withCamera(page, mode);
   await page.goto("/my-books");
-  await page.getByRole("button", { name: "Scan books", exact: true }).click();
+  await chooseFromMyBooksMenu(page, /^Scan books/);
   await expect.poll(() => page.evaluate(() => window.__streams)).toBe(1);
   await page.waitForTimeout(150);                                           // the first open is now waiting on the video or the decoder
   await page.evaluate(() => { Object.defineProperty(document, "hidden", { value: true, configurable: true }); document.dispatchEvent(new Event("visibilitychange")); });

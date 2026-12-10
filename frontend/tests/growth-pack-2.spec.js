@@ -1,6 +1,7 @@
 import { mkdirSync } from "node:fs";
 import { test as base, expect } from "@playwright/test";
 import { installGenres } from "./support/genres.js";
+import { chooseFromMyBooksMenu } from "./support/myBooksMenu.js";
 
 // T74 part 2: ref capture, scan events, "Start your shelf", "Start your own shelf" on public pages, the email tick and toggle,
 // and the privacy line. Browser fixtures only: every API request is intercepted.
@@ -186,7 +187,7 @@ test.describe("scan events", () => {
   test("scan_opened once when the camera sheet opens, and scan_added carries the number of books added", async ({ page, app }) => {
     await withCamera(page);
     await page.goto("/my-books");
-    await page.getByRole("button", { name: "Scan books", exact: true }).click();
+    await chooseFromMyBooksMenu(page, /^Scan books/);
     const dialog = page.getByRole("dialog", { name: "Scan books" });
     await expect(dialog).toBeVisible();
     await expect.poll(() => namesWithoutEngine(app)).toEqual(["scan_opened"]);
@@ -200,12 +201,14 @@ test.describe("scan events", () => {
     expect(app.events.find(event => event.name === "scan_added")).toEqual({ name: "scan_added", n: 1 });
   });
 
-  test("a wider screen's typed ISBN opens no camera and sends no scan_opened", async ({ page, app }) => {
+  test("a wider screen's Scan books opens no camera, takes a typed ISBN and sends no scan_opened", async ({ page, app }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/my-books");
-    await page.getByLabel("Type an ISBN").fill(ISBN);
-    await page.getByRole("button", { name: "Add", exact: true }).click();
-    await expect(page.getByRole("dialog", { name: "Scan books" })).toBeVisible();
+    await chooseFromMyBooksMenu(page, /^Scan books/);
+    const dialog = page.getByRole("dialog", { name: "Scan books" });
+    await expect(dialog).toBeVisible();
+    await dialog.getByLabel("Type an ISBN").fill(ISBN);
+    await dialog.getByRole("button", { name: "Add", exact: true }).click();
     await page.waitForTimeout(300);
     expect(names(app)).toEqual([]);
   });

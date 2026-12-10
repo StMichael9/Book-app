@@ -1,5 +1,6 @@
 import { test as base, expect } from "@playwright/test";
 import { GENRES } from "./support/genres.js";
+import { chooseFromMyBooksMenu } from "./support/myBooksMenu.js";
 import { classifyScan, startDecoder } from "../src/components/reading/scan/decoder.js";
 
 // Scan reliability: the camera request, zoom, light and focus, the price add-on, a barcode that is not an ISBN, the eight-second tips,
@@ -62,7 +63,7 @@ const scan = (page, ...codes) => page.evaluate(values => window.__codes.push(...
 const open = async (page, { clock = true } = {}) => {
   if (clock) await page.clock.install();
   await page.goto("/my-books");
-  await page.getByRole("button", { name: "Scan books", exact: true }).click();
+  await chooseFromMyBooksMenu(page, /^Scan books/);
   const dialog = page.getByRole("dialog", { name: "Scan books" });
   await expect(dialog).toBeVisible();
   await expect(dialog.locator(".bv-scan-camera.is-on")).toBeVisible();
@@ -228,7 +229,7 @@ test("a blocked camera says so and offers Type the ISBN", async ({ page, app: _a
   await withCamera(page);
   await page.addInitScript(() => { window.__refuse = true; });
   await page.goto("/my-books");
-  await page.getByRole("button", { name: "Scan books", exact: true }).click();
+  await chooseFromMyBooksMenu(page, /^Scan books/);
   const dialog = page.getByRole("dialog", { name: "Scan books" });
   await expect(dialog.getByText("Your browser has blocked the camera. Allow it in your browser’s settings for bookvane.me, or type the ISBN.")).toBeVisible();
   await dialog.getByRole("button", { name: "Type the ISBN" }).click();
