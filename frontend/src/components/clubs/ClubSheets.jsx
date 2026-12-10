@@ -3,7 +3,7 @@ import { addClubBook, createClub, createInvite, getInviteByCode, listInvites, re
 import { getBookSuggestions } from "../../api/suggest.js";
 import { getLibraryPage } from "../../api/reading.js";
 import { ChevronLeft } from "lucide-react";
-import { Avatar, Button, ChipChoiceGroup, Cover, Empty, ListRow, ListRows, Sheet, TextField } from "../blocks/index.js";
+import { Avatar, Button, ChipChoiceGroup, Cover, Empty, ListRow, ListRows, Loading, Sheet, TextField } from "../blocks/index.js";
 import { colourFor } from "./clubPeople.js";
 import { localToday } from "../reading/localToday.js";
 import { BACK, ADD_A_BOOK, ADD_PAST_BOOKS, ADD_TO_CLUB, ADD, CHOOSE_WHO_RUNS, FROM_YOUR_SHELVES, LEAVE_AND_HAND_OVER, ROLE_ADMIN, INVITE_CODE, OWNED, SUGGEST_A_BOOK, WANT_TO_READ, CLUB_SIZE, LINK_COPIED, READ_IT_NEXT, READ_IT_NOW, SAVE, SHARE_INVITE_LINK, SIZE_CHOICES, SIZE_HELP, START_HELP, STOP_THIS_LINK, inviteLine } from "./clubCopy.js";
@@ -73,7 +73,7 @@ export function ClubSizeSheet({ club, onClose, onSaved }) {
 // Invite people: one button makes the link and shares it (the phone's share sheet, else it is copied), then says when it stops working and how many
 // places are left. An owner or admin can stop the link. `left` is the places left in the club (null when it has no limit).
 export function InviteSheet({ open, onClose, clubId, left }) {
-  const [invite, setInvite] = useState(null), [qr, setQr] = useState(""), [copied, setCopied] = useState(false), [pending, setPending] = useState(false), [error, setError] = useState(""), [shown, setShown] = useState(false);
+  const [invite, setInvite] = useState(null), [qr, setQr] = useState(""), [copied, setCopied] = useState(false), [pending, setPending] = useState(false), [error, setError] = useState(""), [shown, setShown] = useState(false), [ready, setReady] = useState(false);
   async function share() {
     if (pending) return;
     setPending(true); setError("");
@@ -103,6 +103,7 @@ export function InviteSheet({ open, onClose, clubId, left }) {
           setInvite(current => current || made);
         }
       } catch { /* Share invite link makes one when it is tapped */ }
+      setReady(true);
     })();
   }, [clubId]);
   // The QR code of the invite link: its drawing code is loaded only now, when there is a link to draw.
@@ -119,8 +120,8 @@ export function InviteSheet({ open, onClose, clubId, left }) {
     setPending(false);
   }
   const places = invite?.max_uses != null ? invite.max_uses : left;
-  return <Sheet open={open} onClose={onClose} title="Invite people" primary={{ label: SHARE_INVITE_LINK, busy: pending, props: { onClick: share } }}>
-    <div className="bvb-sheet-form">
+  return <Sheet open={open} onClose={onClose} title="Invite people" primary={{ label: SHARE_INVITE_LINK, busy: pending, props: { onClick: share, disabled: !ready } }}>
+    {!ready ? <Loading lines={3} /> : <div className="bvb-sheet-form">
       {invite && qr && <div className="bvb-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: qr }} />}
       {invite?.code && <div><p className="bvb-shape-sub">{INVITE_CODE}</p><p className="bvb-code">{invite.code}</p></div>}
       <p className="bvb-shape-sub" role="status">{copied ? LINK_COPIED : ""}</p>
@@ -128,7 +129,7 @@ export function InviteSheet({ open, onClose, clubId, left }) {
       {shown && invite && <TextField label="Invite link" labelHidden readOnly value={invite.url} aria-label="Invite link" onFocus={event => event.target.select()} />}
       {invite && <div><Button kind="text" onClick={stop} disabled={pending}>{STOP_THIS_LINK}</Button></div>}
       {error && <p className="bvb-field-error" role="alert">{error}</p>}
-    </div>
+    </div>}
   </Sheet>;
 }
 

@@ -99,3 +99,7 @@
 .bv-root .bvb-shape.bvb-shape--full { width: 100%; gap: 0; }
 /* With no back link (the reader's only club) the ⋯ stays at the right of the bar. */
 .bv-root .bvb-shape-bar > :first-child:last-child { margin-inline-start: auto; }
+/* A date field fills its sheet and never overflows it (iOS Safari draws a native date control wider than its box). */
+.bv-root .bvb-field-control[type="date"] { width: 100%; min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; }
+.bv-root .bvb-rsvp { min-height: var(--bv-hit); }
+.bv-root .bvb-sheet-form .bvb-chips { flex-wrap: wrap; overflow: visible; }

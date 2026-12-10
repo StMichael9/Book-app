@@ -12,12 +12,14 @@ const authorOf = book => { const first = book?.authors?.[0]; return typeof first
 
 // Choose the next book: members suggest books and vote (a toggle, as many as they like); owners and admins close the vote, and the top book becomes
 // Up next. If the club can't be asked, the card simply isn't there.
-export default function Suggestions({ clubId, mod, closes = null, onChanged }) {
+export default function Suggestions({ clubId, mod, closes = null, onChanged, version: outer = 0 }) {
   const auth = useAuth();
   const [version, setVersion] = useState(0), [sheet, setSheet] = useState(null), [busy, setBusy] = useState(false), [error, setError] = useState(""), [chosen, setChosen] = useState(null), [local, setLocal] = useState({});
-  const request = useRequest(() => getSuggestions(clubId), `club-suggestions:${clubId}:${auth.sessionGeneration}:${version}`);
+  const request = useRequest(() => getSuggestions(clubId), `club-suggestions:${clubId}:${auth.sessionGeneration}:${outer}:${version}`);
   if (request.error || (!request.data && !chosen)) return null;
   const items = (request.data?.items || []).map(item => (local[item.id] ? { ...item, ...local[item.id] } : item));
+  // Shown only while the vote is open or has suggestions; otherwise owners and admins suggest from Up next on the Books tab.
+  if (!items.length && !closes && !chosen) return null;
   const reload = () => { setLocal({}); setVersion(value => value + 1); };
   async function vote(item) {
     const want = !item.my_vote;
@@ -27,7 +29,7 @@ export default function Suggestions({ clubId, mod, closes = null, onChanged }) {
   }
   async function remove(item) {
     setError("");
-    try { await removeSuggestion(clubId, item.id); reload(); } catch { setError(SAVE_FAILED); }
+    try { await removeSuggestion(clubId, item.id); reload(); onChanged(); } catch { setError(SAVE_FAILED); }
   }
   async function close() {
     setBusy(true); setError("");
@@ -47,7 +49,7 @@ export default function Suggestions({ clubId, mod, closes = null, onChanged }) {
       action={<Button kind={item.my_vote ? "secondary" : "text"} size="compact" aria-pressed={item.my_vote} aria-label={`${item.my_vote ? VOTED : VOTE}: ${item.book.title}`} onClick={() => vote(item)}>{item.my_vote ? VOTED : VOTE}</Button>} />)}</ListRows>}
     {error && <p className="bvb-field-error" role="alert">{error}</p>}
     <div className="bvb-stack"><Button kind="text" onClick={() => setSheet("suggest")}>{SUGGEST_A_BOOK}</Button></div>
-    {sheet === "suggest" && <AddBookSheet open suggest onClose={() => setSheet(null)} clubId={clubId} onAdded={() => { setSheet(null); setChosen(null); reload(); }} />}
+    {sheet === "suggest" && <AddBookSheet open suggest onClose={() => setSheet(null)} clubId={clubId} onAdded={() => { setSheet(null); setChosen(null); reload(); onChanged(); }} />}
     {sheet === "close" && <ConfirmSheet title={CLOSE_THE_VOTE} confirmLabel={CLOSE_THE_VOTE} cancelLabel={CANCEL} pending={busy} error={error} onClose={() => { setSheet(null); setError(""); }} onConfirm={close} />}
   </section>;
 }

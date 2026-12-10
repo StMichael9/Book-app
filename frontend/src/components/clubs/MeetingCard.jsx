@@ -31,7 +31,7 @@ export default function MeetingCard({ clubId, meeting, onAnswered }) {
     <div className="bvb-shape-sechead"><h2 id="bv-club-meeting-h" className="bvb-shape-h3">{NEXT_MEETING}</h2>
       <ButtonLink kind="text" href={meetingCalendarUrl(clubId, meeting.id)} download>{ADD_TO_CALENDAR}</ButtonLink></div>
     <ListRows><ListRow lead={<DateTile weekday={start.toLocaleDateString("en-GB", { weekday: "short" })} day={start.getDate()} />} title={meetingWhen(meeting.starts_at)} detail={detail} full /></ListRows>
-    <div className="bvb-shape-gap"><ChipChoiceGroup label={NEXT_MEETING} name={`rsvp-${meeting.id}`} value={mine} onChange={choose} options={RSVP_CHOICES.map(([value, label]) => ({ value, label }))} /></div>
+    <div className="bvb-shape-gap bvb-rsvp"><ChipChoiceGroup label={NEXT_MEETING} name={`rsvp-${meeting.id}`} value={mine} onChange={choose} options={RSVP_CHOICES.map(([value, label]) => ({ value, label }))} /></div>
     {meeting.link && <div className="bvb-stack"><ButtonLink kind="text" href={meeting.link} target="_blank" rel="noopener noreferrer">{JOIN_CALL}</ButtonLink></div>}
     {error && <p className="bvb-field-error" role="alert">{error}</p>}
   </section>;
