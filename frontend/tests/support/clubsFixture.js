@@ -108,8 +108,8 @@ export const test = base.extend({
       if (path === "/clubs/6/members") return reply(200, { items: [{ ...members()[0], me: true, role: "owner", shares_progress: false, progress: null }] });
       if (/^\/clubs\/\d+\/members$/.test(path)) return reply(404, { detail: "Club not found" });
       if (path === "/clubs/5/me") { state.shared = body.share_progress; return reply(200, { share_progress: body.share_progress }); }
-      if (path === "/clubs/5/invites" && method === "GET") return reply(200, state.invites || []);
-      if (path === "/clubs/5/invites" && method === "POST") return reply(201, { id: "i-1", url: `https://bookvane.me/c/${TOKEN}?ref=club`, expires_at: "2026-12-05T00:00:00Z", max_uses: null, code: "K7M4QX" });
+      if (/^\/clubs\/[56]\/invites$/.test(path) && method === "GET") return reply(200, state.invites || []);
+      if (/^\/clubs\/[56]\/invites$/.test(path) && method === "POST") return reply(201, { id: "i-1", url: `https://bookvane.me/c/${TOKEN}?ref=club`, expires_at: "2026-12-05T00:00:00Z", max_uses: null, code: "K7M4QX" });
       if (/^\/clubs\/5\/invites\/[^/]+$/.test(path) && method === "DELETE") return nothing();
       if (path === "/clubs/5/leave") return nothing();
       if (path === "/clubs/5/transfer" && method === "POST") return reply(200, { items: [] });

@@ -59,7 +59,20 @@ test("with no clubs the list says what clubs are, and Start a club makes one and
   await sheet.getByRole("button", { name: "Create club" }).click();
   await expect(page).toHaveURL(/\/clubs\/6$/);
   expect(sent(app, "POST", "/me/clubs")[0].body).toEqual({ name: "Office Sci-Fi" });
+  await expect(page.getByRole("dialog", { name: "Invite people" })).toBeVisible(); // a new club opens straight on Invite people
+  await page.keyboard.press("Escape");
   await expect(page.getByRole("heading", { name: "Office Sci-Fi", level: 1 })).toBeVisible();
+});
+
+test("arriving with highlightInvite (after Start a club, or from a one-member club’s card) opens Invite people once, and a reload does not reopen it", async ({ page, app }) => {
+  withMoreClubs(app); app.newName = "Seattle AfroReads";
+  await page.goto("/clubs");
+  await page.getByRole("main").getByRole("link", { name: /Seattle AfroReads/ }).click();
+  await expect(page).toHaveURL(/\/clubs\/6$/);
+  await expect(page.getByRole("dialog", { name: "Invite people" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Seattle AfroReads", level: 1 })).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 // ---- the join page --------------------------------------------------------------------------------------------------------

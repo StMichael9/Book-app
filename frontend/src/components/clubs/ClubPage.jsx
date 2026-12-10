@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { deleteClub, getClub, listClubs, getMembers, getReports, leaveClub, setSharing } from "../../api/clubs.js";
 import { lookupLibraryBooks } from "../../api/reading.js";
 import { useAuth } from "../../hooks/AuthContext.jsx";
@@ -34,11 +34,11 @@ const SAVE_FAILED = "That couldn’t be saved. Please try again.";
 export default function ClubPage({ notFound, clubId, only: onlyProp, onGone }) {
   const params0 = useParams();
   const id = validBookId(clubId ?? params0.clubId);
-  const auth = useAuth(), navigate = useNavigate();
+  const auth = useAuth(), navigate = useNavigate(), location = useLocation();
   const clubs = useRequest(() => listClubs(), `clubs:${auth.sessionGeneration}`, onlyProp === undefined && auth.isAuthenticated);
   const only = onlyProp ?? clubs.data?.items?.length === 1;
   const [params, setParams] = useSearchParams();
-  const [version, setVersion] = useState(0), [sheet, setSheet] = useState(null), [busy, setBusy] = useState(false), [error, setError] = useState(""), [shared, setShared] = useState(null), [newPlan, setNewPlan] = useState(null);
+  const [version, setVersion] = useState(0), [sheet, setSheet] = useState(location.state?.highlightInvite ? "invite" : null), [busy, setBusy] = useState(false), [error, setError] = useState(""), [shared, setShared] = useState(null), [newPlan, setNewPlan] = useState(null);
   const club = useRequest(() => getClub(id), `club:${id}:${auth.sessionGeneration}`, Boolean(id));
   const people = useRequest(() => getMembers(id), `club-members:${id}:${auth.sessionGeneration}`, Boolean(id));
   const data = club.data;
@@ -50,6 +50,8 @@ export default function ClubPage({ notFound, clubId, only: onlyProp, onGone }) {
   const book = current ? { ...current, authors: named(current.authors) } : null;
   const update = useUpdatePage({ book, onChanged: refresh });
   const wide = useWide();
+  // Arriving from Start a club, or from a one-member club's card, opens Invite people once; the state is cleared so Back or a refresh does not open it again.
+  useEffect(() => { if (location.state?.highlightInvite) navigate(location.pathname, { replace: true, state: null }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const meeting = data?.next_meeting || null;
   useDocumentTitle(data?.name);
   if (!id || club.error?.status === 404) return notFound;
