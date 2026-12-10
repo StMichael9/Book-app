@@ -10,7 +10,7 @@ import { useRequest } from "../ui-v2/data.js";
 import { getLibraryPage } from "../../api/reading.js";
 import { BookCover, Button, NativeDialog, TextLink } from "../ui-v2/primitives.jsx";
 import ShareButton from "../ui-v2/ShareButton.jsx";
-import { PersonAvatar } from "../blocks/index.js";
+import { Button as BlockButton, PersonAvatar } from "../blocks/index.js";
 import ListArt, { SpineBlock } from "./ListArt.jsx";
 import { EditProfileSheet, HandleField, MakePublicSheet, SheetFacts } from "./ProfileSheets.jsx";
 import { HANDLE, HANDLE_ERROR, saveMessage } from "./profileForm.js";
@@ -61,7 +61,8 @@ function ListCover({ book }) {
 function Identity({ person, handle, children }) {
   return <header className="bv-profile-head"><PersonAvatar person={{ ...person, handle: person.handle || handle }} size="xl" />
     <div className="bv-profile-id">{person.display_name ? <h1>{person.display_name}</h1> : handle ? <h1>@{handle}</h1> : <h1 className="bv-sr-only">Your profile</h1>}
-      <p className="bv-muted">{person.display_name && handle ? `@${handle} · ` : ""}Reading since {person.reading_since}</p>
+      {person.display_name && handle && <p className="bv-muted">@{handle}</p>}
+      <p className="bv-muted">Reading since {person.reading_since}</p>
       {person.bio && <p className="bv-profile-bio">{person.bio}</p>}</div>{children}</header>;
 }
 
@@ -106,7 +107,7 @@ function NewList() {
       setError(requestError?.detail?.code === "list_limit" ? "You’ve reached 50 lists." : "We couldn’t make that list. Please try again."); setPending(false);
     }
   }
-  if (!open) return <Button variant="secondary" className="bv-profile-pill" onClick={() => setOpen(true)}><Plus aria-hidden="true" />New list</Button>;
+  if (!open) return <BlockButton kind="secondary" size="compact" onClick={() => setOpen(true)}>New list</BlockButton>;
   return <form className="bv-new-list" onSubmit={submit} aria-busy={pending}>
     <div className="bv-field"><label htmlFor="bv-new-list-name">List name</label><input id="bv-new-list-name" value={name} maxLength={80} autoFocus onChange={event => setName(event.target.value)} /></div>
     {error && <p className="bv-field-error" role="alert">{error}</p>}
@@ -151,7 +152,7 @@ export function ProfileHubPage() {
       <Identity person={profile} handle={profile.handle}>
         <div className="bv-profile-actions">
           <Visibility profile={profile} announce={setAnnouncement} />
-          <Button variant="secondary" className="bv-profile-pill" onClick={() => setEditing(true)}>Edit profile</Button>
+          <BlockButton kind="secondary" onClick={() => setEditing(true)}>Edit profile</BlockButton>
           {profile.profile_public && profile.handle && <ShareButton path={`/u/${profile.handle}`} title={profileName(profile, profile.handle)} text={`${profileName(profile, profile.handle)}'s reading on Bookvane`} />}
         </div>
       </Identity>

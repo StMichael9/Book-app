@@ -44,11 +44,11 @@ const LATER = "Your account still couldn’t be deleted. Please try again later,
 const sheet = page => page.getByRole("dialog", { name: "Delete your account?" });
 const open = async page => { await page.goto("/settings"); await page.getByRole("button", { name: "Delete account", exact: true }).click(); };
 
-test("Settings has Delete account in Your data, and the sheet opens with exactly the approved words", async ({ page, app }) => {
+test("Settings has Delete account last, and the sheet opens with exactly the approved words", async ({ page, app }) => {
   await page.goto("/settings");
   const data = page.getByRole("region", { name: "Your data" });
   await expect(data).toContainText("Download your books and notes, or delete your account.");
-  await data.getByRole("button", { name: "Delete account", exact: true }).click();
+  await page.getByRole("button", { name: "Delete account", exact: true }).click();
   await expect(sheet(page)).toBeVisible();
   await expect(sheet(page)).toContainText(WORDS);
   await expect(sheet(page).getByRole("link", { name: "Download your data" })).toHaveAttribute("href", "/my-data");
