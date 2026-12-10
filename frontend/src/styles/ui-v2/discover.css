@@ -1,0 +1,12 @@
+/* Discover (rebuilt 10 Dec 2026): the cloth band with the genre tabs, one find line, then shelves or one grid. It reuses My Books' band, find line
+   and grid (library.css) and Home's swipe row (home.css); this file is only what is Discover's own. Tokens only (lint:design). */
+.bv-root .bv-discover .bv-mybooks-title { margin-block-end: var(--bv-space-2); }
+.bv-root .bv-discover-search { position: relative; max-width: 480px; }
+.bv-root .bv-discover-search > svg { flex: none; width: var(--bv-space-5); height: var(--bv-space-5); color: var(--bv-muted); }
+.bv-root .bv-discover-shelves { display: grid; gap: var(--bv-gap-section); }
+.bv-root .bv-discover-shelf { min-width: 0; }
+.bv-root .bv-discover-shelfhead { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--bv-space-3); margin-bottom: var(--bv-space-3); }
+.bv-root .bv-discover-shelfhead h2 { margin: 0; font-size: var(--bv-fs-section); line-height: 1.15; }
+.bv-root .bv-discover-subline { margin: var(--bv-space-1) 0 0; font-size: var(--bv-fs-helper); color: var(--bv-muted); }
+.bv-root .bv-discover-switch { margin: var(--bv-gap-section) 0 0; }
+.bv-root .bv-discover .bv-mybooks-chips .bvb-btn--text { flex: none; }

@@ -1,5 +1,14 @@
 // What Discover asks the catalogue for, from the address. Shared by the page and by the early start (api/earlyStart.js), so both
-// make the same request under the same cache key.
+// make the same request under the same cache key. The address carries the catalogue's own parameters (tag, sort, for_me, min_pages,
+// max_pages, year_from, year_to, exclude_saved), so a shelf's "See all" is just its `query` written into the address.
+const SORTS = ["popular", "newest", "title"];
+const count = (params, name) => { const value = params.get(name); return /^\d{1,5}$/.test(value || "") ? Number(value) : null; };
+
+// Length and Published are named by the numbers they send (Discover brief, 10 Dec 2026).
+export const LENGTHS = [["short", "Short", 60, 220], ["medium", "Medium", 221, 400], ["long", "Long", 401, null]];
+export const thisYear = () => new Date().getFullYear();
+export const publishedOptions = () => [["recent", "Recent", { year_from: thisYear() - 3 }], ["classics", "Classics", { year_to: thisYear() - 50 }]];
+
 export function readBrowseQuery(params, signedIn) {
   const book = params.get("book") || "";
   const author = params.get("author") || "";
@@ -7,17 +16,39 @@ export function readBrowseQuery(params, signedIn) {
   const query = (params.get("q") || "").trim();
   const tags = [...new Set(params.getAll("tag").filter(Boolean))];
   const page = Math.max(1, parseInt(params.get("page"), 10) || 1);
-  const exclude = signedIn && params.get("exclude_owned") === "true";
-  const shelf = signedIn && ["want", "owned"].includes(params.get("shelf_status")) ? params.get("shelf_status") : "";
-  return { book, author, query, tags, page, exclude, shelf, searching: Boolean(book || author || query) };
+  // An author in the address is a filter (More by …), not a typed search; only a title or phrase is a search.
+  const searching = Boolean(book || query);
+  const all = params.get("view") === "all";
+  const minPages = count(params, "min_pages"), maxPages = count(params, "max_pages"), yearFrom = count(params, "year_from"), yearTo = count(params, "year_to");
+  const hideSaved = signedIn && params.get("exclude_saved") === "true";
+  // For you (signed in) and Widely read (guests) are the defaults; a search defaults to Best match. A guest has no For you.
+  const asked = params.get("sort");
+  const forMe = signedIn && !searching && params.get("for_me") === "1";
+  const defaultSort = searching ? "best" : signedIn ? "for_you" : "popular";
+  const sort = SORTS.includes(asked) ? asked : forMe ? "for_you" : defaultSort;
+  return { book, author, query, tags, page, searching, all, minPages, maxPages, yearFrom, yearTo, hideSaved, sort, defaultSort };
 }
+
+// The filters that turn the shelves into one grid (a different sort does too: the shelves have no order to change).
+export const narrowedBy = browse => Boolean(browse.author) || browse.minPages != null || browse.maxPages != null || browse.yearFrom != null || browse.yearTo != null || browse.hideSaved;
+export const showsGrid = browse => browse.all || browse.searching || browse.tags.length > 0 || narrowedBy(browse) || browse.sort !== browse.defaultSort || browse.page > 1;
 
 // Personalized ordering and in-flight requests belong to one session, not to every account that is signed in in this app.
 export const browseScope = (signedIn, generation, preferencesVersion, shelfRevision) => (signedIn ? `session:${generation}:${preferencesVersion}:${shelfRevision}` : "public");
 export const browseKey = (scope, queryKey, preferencesVersion) => `browse:${scope}:${queryKey}:${preferencesVersion}`;
+export const discoverKey = (scope, preferencesVersion) => `discover:${scope}:${preferencesVersion}`;
 
-// Everyone (guests and signed-in readers, Michael 2 Dec) gets the mix: 5 recent books for every hot classic.
-export const browseRequestParams = (query, cacheScope) => ({
-  book: query.book, author: query.author, q: query.query, ...(query.searching ? {} : { sort: "mix" }), tags: query.tags,
-  exclude_owned: query.exclude, shelf_status: query.shelf, page: query.page, size: 20, cacheScope,
-});
+// Everyone (guests and signed-in readers, Michael 2 Dec) gets the mix by default: 5 recent books for every hot classic. A reader who
+// picks Widely read themselves gets plain popularity.
+export function browseRequestParams(query, cacheScope) {
+  const signedIn = cacheScope !== "public";
+  const picked = SORTS.includes(query.sort) && query.sort !== query.defaultSort;
+  return {
+    book: query.book, author: query.author, q: query.query, tags: query.tags, page: query.page, size: 20, cacheScope,
+    ...(picked ? { sort: query.sort } : query.sort === "popular" && !query.searching ? { sort: "mix" } : {}),
+    ...(signedIn && query.sort === "for_you" ? { for_me: true } : {}),
+    ...(query.minPages != null ? { min_pages: query.minPages } : {}), ...(query.maxPages != null ? { max_pages: query.maxPages } : {}),
+    ...(query.yearFrom != null ? { year_from: query.yearFrom } : {}), ...(query.yearTo != null ? { year_to: query.yearTo } : {}),
+    ...(query.hideSaved ? { exclude_saved: true } : {}),
+  };
+}

@@ -1,188 +1,28 @@
 import LoanBlock from "../lending/LoanBlock.jsx";
 import { usableTint } from "./coverTint.js";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { trackEvent } from "./events.js";
-import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Search, SlidersHorizontal } from "lucide-react";
-import { getBooks, getBookById, getMoreBooks, resolveWork } from "../../api/books.js";
-import { ManualBookLink } from "../reading/ExtendedCatalogue.jsx";
-import WorkCard from "./WorkCard.jsx";
-import SearchSuggest from "./SearchSuggest.jsx";
-import { mergeResults, normalTitle, rankAll } from "./searchMerge.js";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { getBookById } from "../../api/books.js";
 import { useUserBooks } from "../../hooks/UserBooksContext.jsx";
 import SaveContinuation from "./SaveContinuation.jsx";
 import { useAuth } from "../../hooks/AuthContext.jsx";
-import { SWITCH_DISCOVER } from "./findabilityCopy.js";
 import { useReader } from "./readerState.js";
 import GetACopyBlock from "./GetACopyBlock.jsx";
 import AuthorLinks from "./AuthorLinks.jsx";
 import MoreByAuthor from "./MoreByAuthor.jsx";
 import ShareButton from "./ShareButton.jsx";
 import "../../styles/ui-v2/book-page.css";
-import { bookSummary, catalogueResponse, errorText, firstImpressionOrder, formatYear, repeatsTitle, safeReturnTo, useRequest } from "./data.js";
+import { formatYear, repeatsTitle, safeReturnTo, useRequest } from "./data.js";
 import BookAbout from "./BookAbout.jsx";
-import GenrePicker from "./GenrePicker.jsx";
 import { useGenres } from "./useGenres.js";
 import { useBookSeo } from "./bookSeo.js";
-import { browseKey, browseRequestParams, browseScope, readBrowseQuery } from "./browseQuery.js";
 import PinToUpNext from "../reading/home/PinToUpNext.jsx";
-import { ActionLink, BookCard, BookCover, BookSkeletons, Button, ClothBlank, EmptyState, EnglishTitle, NativeDialog, PageHeading, ShelfActions, ShelfNote, TextLink } from "./primitives.jsx";
+import { ActionLink, BookCover, Button, ClothBlank, EmptyState, EnglishTitle, PageHeading, ShelfActions, TextLink } from "./primitives.jsx";
 import { useParams } from "react-router-dom";
 
-function GuestNoResults({ search }) {
-  useEffect(() => { trackEvent("guest_search_empty"); }, [search]);
-  return <div className="bv-guest-noresults"><p>Can’t find it here? With a free account you can add any book to your library yourself.</p>
-    <div className="bv-form-actions"><ActionLink to={`/register?${new URLSearchParams({ src: "noresults", returnTo: `/browse?${search}` })}`}>Create free account</ActionLink>
-      <ActionLink variant="secondary" to={`/login?${new URLSearchParams({ returnTo: `/browse?${search}` })}`}>Sign in</ActionLink></div></div>;
-}
-
-function FilterDialog({ onClose, onApply, initial, authenticated }) {
-  const { genres } = useGenres();
-  const [tags, setTags] = useState(initial.tags);
-  const [exclude, setExclude] = useState(initial.exclude);
-  const [shelf, setShelf] = useState(initial.shelf);
-  return <NativeDialog open onClose={onClose} title="Filters" className="bv-filter-dialog">
-    {genres?.length > 0 && <p className="bv-muted" id="bv-filter-help">Choose genres to narrow your search. Books must match every genre you choose.</p>}
-    <form onSubmit={(event) => { event.preventDefault(); onApply({ tags, exclude, shelf }); }}>
-      {genres?.length > 0 && <fieldset aria-describedby="bv-filter-help"><legend>Genres</legend>
-        <GenrePicker multiple value={tags} onChange={setTags} label="Genres" />
-      </fieldset>}
-      {authenticated && <div className="bv-discovery-extras"><label className="bv-checkbox"><input type="checkbox" checked={exclude} onChange={(event) => setExclude(event.target.checked)} /><span>Hide books I own</span></label>
-        <label htmlFor="bv-shelf-filter">Search within</label><select id="bv-shelf-filter" value={shelf} onChange={(event) => setShelf(event.target.value)}><option value="">All books</option><option value="want">My Want to read books</option><option value="owned">Books I own</option></select>
-      </div>}
-      <div className="bv-dialog-actions"><Button variant="secondary" onClick={() => { setTags([]); setExclude(false); setShelf(""); }}>Reset filters</Button><Button type="submit">Apply filters</Button></div>
-    </form>
-  </NativeDialog>;
-}
-
-export function BrowsePage() {
-  const auth = useAuth();
-  const library = useUserBooks();
-  const reader = useReader();
-  const [params, setParams] = useSearchParams();
-  const location = useLocation();
-  const queryKey = params.toString();
-  const { labelFor } = useGenres();
-  const browse = readBrowseQuery(params, auth.isAuthenticated);
-  const { book, author, query, tags, page, exclude, shelf } = browse;
-  const [searchDraft, setSearchDraft] = useState({ book, author, query, mode: author && !book ? "author" : "book", value: author && !book ? author : book || query });
-  if (searchDraft.book !== book || searchDraft.author !== author || searchDraft.query !== query) {
-    setSearchDraft({ book, author, query, mode: author && !book ? "author" : "book", value: author && !book ? author : book || query });
-  }
-  const mode = searchDraft.mode;
-  const draft = searchDraft.value;
-  const setMode = (value) => setSearchDraft((current) => ({ ...current, mode: value }));
-  const setDraft = (value) => setSearchDraft((current) => ({ ...current, value }));
-  const [filterOpen, setFilterOpen] = useState(false);
-  // "Start with one book" on the landing page arrives here with the search field focused.
-  useEffect(() => { if (location.state?.focusSearch) document.getElementById("bv-search-query")?.focus(); }, [location.state]);
-  const shelfRevision = shelf || exclude ? library.revision : 0;
-  const scope = browseScope(auth.isAuthenticated, auth.sessionGeneration, reader.preferencesVersion, shelfRevision);
-  const { searching } = browse;
-  // The list is drawn once, from live data. Until it arrives the grid shows cover-shaped skeletons, never books that would then swap.
-  const request = useRequest(async () => catalogueResponse(await getBooks(browseRequestParams(browse, scope))), browseKey(scope, queryKey, reader.preferencesVersion), !auth.isLoading);
-  // Guests browsing without a search get the landing's first-impression order within each page.
-  // Signed-in readers keep server order, which puts their preferred subjects first.
-  const items = !auth.isAuthenticated && !searching ? firstImpressionOrder(request.data?.items || []) : request.data?.items || [];
-  const total = request.data?.total || 0;
-  const size = Number(request.data?.size) || 20;
-  const pages = Math.max(1, Math.ceil(total / size));
-  const unfilteredSearch = Boolean(book.trim() || author.trim() || query) && page === 1 && !tags.length && !exclude && !shelf;
-  // One list: our books first, then the ones found beyond the catalogue, in the same grid and with no label.
-  const merging = unfilteredSearch;
-  const more = useRequest(() => getMoreBooks({ book, author, q: query }), `more:${queryKey}`, merging && !auth.isLoading);
-  const morePending = merging && more.loading;
-  // Nothing moves after the first paint. With an exact title match among our own results the list shows at once and the rest
-  // is added below it. Without one, the list waits (behind "Searching…", for at most the 1.5 s the other answer is given) and
-  // is then ranked once.
-  const asked = book || query;
-  const exact = Boolean(asked) && items.some(card => normalTitle(card.title) === normalTitle(asked));
-  const ready = merging && !request.loading && !request.error;
-  const hold = ready && !exact && morePending;
-  const shown = !ready ? items : hold ? [] : exact ? mergeResults(items, more.data || [], asked) : rankAll(items, more.data || [], asked);
-  const checkingSearch = auth.isAuthenticated && unfilteredSearch && library.loading;
-  const incompleteSearch = auth.isAuthenticated && unfilteredSearch && Boolean(library.error);
-  // Without the extended catalogue, a writable reader can still keep a missing book privately.
-  const canAddMissing = auth.isAuthenticated && library.readingActions && !library.readOnly && Boolean(book.trim() || author.trim() || query);
-  // The grid keeps room for one more row while the rest of the results are on their way, so nothing below it moves.
-  const grid = useRef(null);
-  useLayoutEffect(() => {
-    const node = grid.current;
-    if (!node) return;
-    if (!morePending) { node.style.minHeight = ""; return; }
-    if (!node.style.minHeight) node.style.minHeight = `${Math.ceil(node.getBoundingClientRect().height + (node.firstElementChild?.getBoundingClientRect().height || 0) + 28)}px`;
-  });
-  const navigate = useNavigate();
-  const [opening, setOpening] = useState({ busy: new Set(), gone: new Set(), failed: {} });
-  async function openWork(card) {
-    if (opening.busy.has(card.work_key)) return;
-    setOpening(current => ({ ...current, busy: new Set(current.busy).add(card.work_key), failed: { ...current.failed, [card.work_key]: "" } }));
-    try {
-      const id = await resolveWork(card.work_key);
-      navigate(`/book/${id}`, { state: { browseFrom: location.pathname + location.search, book: bookSummary({ ...card, id }) } });
-    } catch (error) {
-      const unlistable = error.status === 422 && (error.detail?.code || error.detail) === "not_listable";
-      // Too many at once, a busy server, or a signed-out refusal: all the same quiet line. A search never sends anyone to sign in.
-      const later = [401, 429, 503].includes(error.status);
-      setOpening(current => {
-        const busy = new Set(current.busy); busy.delete(card.work_key);
-        const gone = new Set(current.gone); if (unlistable) gone.add(card.work_key);
-        return { busy, gone, failed: { ...current.failed, [card.work_key]: unlistable ? "" : later ? "Try again in a moment." : "Couldn’t open that book. Try again." } };
-      });
-      if (unlistable) reader.announce("That book isn’t available.");
-    }
-  }
-  const visible = shown.filter(card => !card.work_key || !opening.gone.has(card.work_key));
-  function update(mutator, scroll = true) {
-    const next = new URLSearchParams(params); next.delete("page"); next.delete("view"); mutator(next); setParams(next);
-    if (scroll) document.getElementById("bv-main-title")?.scrollIntoView({ block: "start" });
-  }
-  function applySearch(event) {
-    event.preventDefault(); update((next) => { next.delete("book"); next.delete("author"); if (draft.trim()) next.set(mode, draft.trim()); });
-  }
-  function applyFilters(nextFilters) {
-    update((next) => {
-      next.delete("book"); next.delete("author"); if (draft.trim()) next.set(mode, draft.trim());
-      next.delete("tag"); nextFilters.tags.forEach((tag) => next.append("tag", tag));
-      next.delete("exclude_owned"); if (auth.isAuthenticated && nextFilters.exclude) next.set("exclude_owned", "true");
-      next.delete("shelf_status"); if (auth.isAuthenticated && nextFilters.shelf) next.set("shelf_status", nextFilters.shelf);
-    }, false); setFilterOpen(false);
-  }
-  function movePage(number) {
-    if (number < 1 || number > pages) return;
-    const next = new URLSearchParams(params); next.set("page", String(number)); setParams(next);
-    document.getElementById("bv-results-heading")?.focus({ preventScroll: true });
-    document.getElementById("bv-results-heading")?.scrollIntoView({ block: "start" });
-  }
-  return <section className="bv-container">
-    <div className="bv-page-heading"><h1 id="bv-main-title">Find your next chapter.</h1><p className="bv-muted">Search by title or author, or start with a genre you love.</p></div>
-    <div className="bv-search-zone"><form className="bv-search-form" onSubmit={applySearch} role="search">
-      <label className="bv-sr-only" htmlFor="bv-search-mode">Search by</label><select id="bv-search-mode" value={mode} onChange={(event) => setMode(event.target.value)}><option value="book">Title</option><option value="author">Author</option></select>
-      <label className="bv-sr-only" htmlFor="bv-search-query">{mode === "author" ? "Search authors" : "Search book titles"}</label>{mode === "book"
-        ? <SearchSuggest value={draft} onChange={setDraft} onSeeAll={() => applySearch({ preventDefault() {} })} inputProps={{ id: "bv-search-query", type: "search", placeholder: "Find a book" }} />
-        : <input id="bv-search-query" type="search" value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Find an author" />}
-      <Button type="submit" aria-label="Search"><Search aria-hidden="true" /><span>Search</span></Button>
-    </form><Button variant="secondary" className="bv-filter-trigger" onClick={() => setFilterOpen(true)} aria-haspopup="dialog" aria-label={`Filters${tags.length + Number(exclude) + Number(Boolean(shelf)) ? `, ${tags.length + Number(exclude) + Number(Boolean(shelf))} active` : ""}`}><SlidersHorizontal aria-hidden="true" /><span>Filters</span></Button></div>
-    <GenrePicker compact scrollRow includeAny anyLabel="All genres" label="Browse genres" className="bv-chip-row" value={tags.length === 1 ? tags[0] : ""} onChange={key => update(next => { next.delete("tag"); if (key) next.append("tag", key); })} />
-    {!auth.isAuthenticated && !auth.isLoading && <p className="bv-find-switch"><TextLink to="/switch">{SWITCH_DISCOVER}</TextLink></p>}
-    {(book || author || query || tags.length || exclude || shelf) ? <div className="bv-applied-filters" aria-label="Applied filters">
-      {query && <span>Search: {query}</span>}{book && <span>Title: {book}</span>}{author && <span>Author: {author}</span>}{/* One genre is already the selected chip above, so it isn't repeated as a pill. */}{tags.length !== 1 && tags.map((slug) => labelFor(slug) && <span key={slug}>{labelFor(slug)}</span>)}
-      {tags.length > 1 && <span>Match all genres</span>}{exclude && <span>Books you own hidden</span>}{shelf && <span>{shelf === "owned" ? "Owned" : "Want to read"} only</span>}
-      <Button variant="quiet" onClick={() => { setDraft(""); setParams({}); }}>Clear search & filters</Button>
-    </div> : null}
-    <div className="bv-results-heading"><h2 id="bv-results-heading" tabIndex={-1}>{book || author || query ? "Search results" : tags.length && tags.every(slug => labelFor(slug)) ? tags.map(labelFor).join(" + ") : "Books to explore"}</h2><span>{request.loading ? "Loading books…" : request.error || merging || checkingSearch || incompleteSearch || !(book || author || query || tags.length) ? "" : `${total.toLocaleString()} ${total === 1 ? "match" : "matches"}`}</span></div>
-    {request.loading ? <BookSkeletons count={10} /> : request.error ? <EmptyState title="The books couldn’t load." error action={<Button onClick={request.retry}>Try again</Button>}>{errorText(request.error, "Please try again. Your search and filters are still here.")}</EmptyState> : visible.length ? <>
-      <ShelfNote mark><div ref={grid} className="bv-book-grid">{visible.map((card, index) => card.work_key
-        ? <WorkCard key={`work:${card.work_key}`} book={card} priority={index < 5} busy={opening.busy.has(card.work_key)} error={opening.failed[card.work_key]} onOpen={openWork} />
-        : <BookCard key={card.id} book={card} priority={index < 5} saveMark />)}</div></ShelfNote>
-      {(!merging || pages > 1) && <div className="bv-pagination">{!merging && <span>Showing {((page - 1) * size + 1).toLocaleString()}–{Math.min(page * size, total).toLocaleString()}{(book || author || tags.length) ? ` of ${total.toLocaleString()}` : ""}</span>}
-        {pages > 1 && <nav aria-label="Results pages"><Button variant="secondary" disabled={page <= 1} onClick={() => movePage(page - 1)}><ArrowLeft aria-hidden="true" /><span>Previous</span></Button><span aria-current="page">Page {page} of {pages.toLocaleString()}</span><Button variant="secondary" disabled={page >= pages} onClick={() => movePage(page + 1)}><span>Next</span><ArrowRight aria-hidden="true" /></Button></nav>}
-      </div>}
-    </> : page > 1 && total > 0 ? <EmptyState title="You’ve reached the end of these results." action={<Button onClick={() => movePage(1)}>Back to the first page</Button>}>Your filters may have changed. Start again at page one.</EmptyState> : checkingSearch ? <p role="status" className="bv-help">Finishing your search…</p> : morePending ? <p role="status" className="bv-help">Searching…</p> : incompleteSearch ? <p role="status" className="bv-help">Additional books couldn’t be checked. Retry loading your library above or adjust your search.</p> : <EmptyState title="No books found." action={<><Button onClick={() => { setDraft(""); setParams({}); }}>Clear search & filters</Button><Button variant="secondary" onClick={() => setFilterOpen(true)}>Adjust filters</Button></>}>Try a shorter title, search by author, or remove a genre filter.{canAddMissing && <p>Not in the catalogue? <ManualBookLink title={book} author={author}>Add it to your library yourself</ManualBookLink></p>}{!auth.isAuthenticated && Boolean(book.trim() || author.trim()) && <GuestNoResults search={params.toString()} />}</EmptyState>}
-    {merging && visible.length > 0 && canAddMissing && <p className="bv-help">Still missing your book? <ManualBookLink title={book || query} author={author}>Add a book</ManualBookLink></p>}
-    {filterOpen && <FilterDialog onClose={() => setFilterOpen(false)} onApply={applyFilters} initial={{ tags, exclude, shelf }} authenticated={auth.isAuthenticated} />}
-  </section>;
-}
+export { BrowsePage } from "./DiscoverPage.jsx";
 
 // Books the reader signed in from: their history holds the book twice around the sign-in, so Back uses the link instead.
 const signedInFrom = new Set();
