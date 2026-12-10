@@ -42,7 +42,7 @@ export default function ClubsListPage() {
   const request = useRequest(() => listClubs(), `clubs:${auth.sessionGeneration}`);
   const clubs = request.data?.items || [];
   if (!request.loading && !request.error && clubs.length === 1) return <ClubPage key={clubs[0].id} clubId={String(clubs[0].id)} only onGone={request.retry} />;
-  return <section className="bv-container bvb-root"><div className="bvb-shape">
+  return <section className="bv-container bvb-root"><div className={`bvb-shape${clubs.length > 1 ? " bvb-shape--full" : ""}`}>
     <div className="bvb-shape-sechead"><h1 className="bvb-shape-title">Your clubs</h1>{clubs.length > 1 && <Button kind="text" onClick={() => setJoining(true)}>{JOIN_A_CLUB}</Button>}</div>
     {request.loading ? <Loading lines={3} label="Opening your clubs…" />
       : request.error ? <Empty error icon={Users} title="Your clubs couldn’t load." onRetry={request.retry}>Nothing has changed.</Empty>

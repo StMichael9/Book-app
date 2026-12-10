@@ -95,3 +95,7 @@
 .bv-root .bvb-or { display: flex; align-items: center; gap: var(--bv-space-3); margin: var(--bv-space-3) 0; color: var(--bv-muted); font-size: var(--bv-fs-helper); }
 .bv-root .bvb-or::before, .bv-root .bvb-or::after { content: ""; flex: 1; height: 1px; background: var(--bv-line); }
 .bv-root .bvb-or-caption { text-align: center; margin: 0; }
+/* The chooser spans the page container (the nav's edges), and its header sits one section gap above the cards. */
+.bv-root .bvb-shape.bvb-shape--full { width: 100%; gap: 0; }
+/* With no back link (the reader's only club) the ⋯ stays at the right of the bar. */
+.bv-root .bvb-shape-bar > :first-child:last-child { margin-inline-start: auto; }
