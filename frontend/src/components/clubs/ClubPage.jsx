@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { deleteClub, getClub, listClubs, getMembers, getReports, leaveClub, setSharing } from "../../api/clubs.js";
 import { lookupLibraryBooks } from "../../api/reading.js";
+import { readRequestCache } from "../../api/requestCache.js";
 import { useAuth } from "../../hooks/AuthContext.jsx";
 import { Button, Empty, Loading, Tabs } from "../blocks/index.js";
 import { useDocumentTitle, useRequest, validBookId } from "../ui-v2/data.js";
@@ -35,8 +36,10 @@ export default function ClubPage({ notFound, clubId, only: onlyProp, onGone }) {
   const params0 = useParams();
   const id = validBookId(clubId ?? params0.clubId);
   const auth = useAuth(), navigate = useNavigate(), location = useLocation();
-  const clubs = useRequest(() => listClubs(), `clubs:${auth.sessionGeneration}`, onlyProp === undefined && auth.isAuthenticated);
-  const only = onlyProp ?? clubs.data?.items?.length === 1;
+  // Whether this is the reader's only club comes from the club list the reader already has; it is asked for only when none is kept (a direct visit), so opening a club adds no request.
+  const listKey = `clubs:${auth.sessionGeneration}`, kept = onlyProp === undefined ? readRequestCache(listKey) : null;
+  const clubs = useRequest(() => listClubs(), listKey, onlyProp === undefined && auth.isAuthenticated && !kept);
+  const only = onlyProp ?? (kept ?? clubs).data?.items?.length === 1;
   const [params, setParams] = useSearchParams();
   const [version, setVersion] = useState(0), [sheet, setSheet] = useState(location.state?.highlightInvite ? "invite" : null), [busy, setBusy] = useState(false), [error, setError] = useState(""), [shared, setShared] = useState(null), [newPlan, setNewPlan] = useState(null);
   const club = useRequest(() => getClub(id), `club:${id}:${auth.sessionGeneration}`, Boolean(id));

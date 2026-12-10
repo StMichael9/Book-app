@@ -1,4 +1,4 @@
-import { expect, memberId, sent, test } from "./support/clubsFixture.js";
+import { expect, memberId, sent, test, withMoreClubs } from "./support/clubsFixture.js";
 
 // The club page (clubs redesign): This week, the setup card, three tabs, the owner and admin "…" menu, and the sheets behind them. Browser fixtures only.
 test.use({ viewport: { width: 1440, height: 1000 } });
@@ -194,6 +194,7 @@ test.describe("Set up your club", () => {
 });
 
 test("new posts show as \"{n} new\" on the list row and the Discussion tab, and nothing when there are none", async ({ page, app }) => {
+  withMoreClubs(app); // a list needs two clubs
   await page.goto("/clubs");
   const row = page.getByRole("main").getByRole("link", { name: /Tuesday Readers/ });
   await expect(row).toBeVisible();
@@ -827,7 +828,7 @@ test.describe("Members tab", () => {
     expect(sent(app, "PATCH", "/clubs/5/me").map(request => request.body)).toEqual([{ share_progress: true }, { share_progress: false }]);
   });
 
-  test("members see the list and their own row, with no places line and no tappable rows; their menu has Leave club", async ({ page, app }) => {
+  test("members see the list and their own row, with no places line and no tappable rows; their menu has Start a club, Join a club and Leave club", async ({ page, app }) => {
     app.myRole = "member";
     await page.goto("/clubs/5?tab=members");
     const panel = page.getByRole("region", { name: "Members" });
@@ -835,7 +836,7 @@ test.describe("Members tab", () => {
     await expect(panel.getByText(/places used/)).toHaveCount(0);
     await expect(panel.getByRole("button", { name: /^(Rae|Ana|Sam|Priya)/ })).toHaveCount(0);
     await menu(page);
-    expect(await items(page)).toEqual(["Leave club"]);
+    expect(await items(page)).toEqual(["Start a club", "Join a club", "Leave club"]); // the fixture member has one club, so Start and Join sit in the menu
   });
 
   test("an owner who is alone in the club has no Leave club", async ({ page, app }) => {
@@ -1013,29 +1014,29 @@ test.describe("the club menu", () => {
   test("owner: Invite people, Edit club, Reading plan, Add past books, Reported posts (n), then Leave club and Delete club last", async ({ page, app: _app }) => {
     await page.goto("/clubs/5");
     await menu(page);
-    await expect.poll(() => items(page)).toEqual(["Invite people", "Edit club", "Reading plan", "Add past books", "Reported posts (2)", "Leave club", "Delete club"]);
+    await expect.poll(() => items(page)).toEqual(["Invite people", "Edit club", "Reading plan", "Add past books", "Reported posts (2)", "Start a club", "Join a club", "Leave club", "Delete club"]);
   });
 
   test("admin: the same without Delete club", async ({ page, app }) => {
     app.myRole = "admin";
     await page.goto("/clubs/5");
     await menu(page);
-    await expect.poll(() => items(page)).toEqual(["Invite people", "Edit club", "Reading plan", "Add past books", "Reported posts (2)", "Leave club"]);
+    await expect.poll(() => items(page)).toEqual(["Invite people", "Edit club", "Reading plan", "Add past books", "Reported posts (2)", "Start a club", "Join a club", "Leave club"]);
   });
 
-  test("members have a menu in the header with only Leave club", async ({ page, app }) => {
+  test("members have a menu in the header with Start a club, Join a club and Leave club", async ({ page, app }) => {
     app.myRole = "member";
     await page.goto("/clubs/5");
     await expect(page.getByRole("heading", { name: "Tuesday Readers", level: 1 })).toBeVisible();
     await menu(page);
-    expect(await items(page)).toEqual(["Leave club"]);
+    expect(await items(page)).toEqual(["Start a club", "Join a club", "Leave club"]); // the fixture member has one club, so Start and Join sit in the menu
   });
 
   test("with no current book there is no Reading plan item", async ({ page, app }) => {
     app.books = app.books.filter(book => book.status !== "current");
     await page.goto("/clubs/5");
     await menu(page);
-    await expect.poll(() => items(page)).toEqual(["Invite people", "Edit club", "Add past books", "Reported posts (2)", "Leave club", "Delete club"]);
+    await expect.poll(() => items(page)).toEqual(["Invite people", "Edit club", "Add past books", "Reported posts (2)", "Start a club", "Join a club", "Leave club", "Delete club"]);
   });
 
   test("Delete club (owner) asks with the full warning; Cancel does nothing, and confirming deletes and goes to /clubs", async ({ page, app }) => {
