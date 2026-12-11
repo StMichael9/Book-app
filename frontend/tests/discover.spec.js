@@ -124,16 +124,16 @@ test.describe("signed in", () => {
     await expect(sheet.getByRole("radio", { name: "For you" })).toHaveCount(0);
   });
 
-  test("the Goodreads line ends the page, after the shelves and after the grid; See all stays on one line on a phone; the tabs wrap on desktop", async ({ page }) => {
+  test("the Goodreads line is for signed-out visitors only (it ends the guest page, after the shelves and after the grid); See all stays on one line on a phone; the tabs wrap on desktop", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/browse");
     await expect(shelf(page, "Because you finished Klara and the Sun")).toBeVisible();
     const link = page.getByRole("link", { name: "Leaving Goodreads? See how moving works" });
-    await expect(link).toBeVisible();
+    await expect(link).toHaveCount(0);
     for (const button of await page.getByRole("button", { name: /See all/ }).all()) expect(await button.evaluate(node => { const range = document.createRange(); range.selectNodeContents(node); return range.getClientRects().length; })).toBe(1);
     await page.goto("/browse?tag=fantasy");
     await expect(tiles(page).first()).toBeVisible();
-    await expect(link).toBeVisible();
+    await expect(link).toHaveCount(0);
     await page.setViewportSize({ width: 1440, height: 900 });
     const tabs = page.getByRole("tablist", { name: "Genres" });
     expect(await tabs.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
@@ -166,6 +166,15 @@ test.describe("signed in", () => {
 
 test.describe("guest", () => {
   test.use({ signedIn: false });
+
+  test("the guest page ends with the Goodreads line, after the shelves and after the grid", async ({ page }) => {
+    await page.goto("/browse");
+    const link = page.getByRole("link", { name: "Leaving Goodreads? See how moving works" });
+    await expect(link).toBeVisible();
+    await page.goto("/browse?tag=fantasy");
+    await expect(tiles(page).first()).toBeVisible();
+    await expect(link).toBeVisible();
+  });
 
   test("the guest shelves, no For you, no Your books, and the Goodreads line at the end", async ({ page, app }) => {
     await page.goto("/browse");
