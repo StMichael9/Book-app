@@ -1031,11 +1031,11 @@ test("profile tab screenshots", async ({ page, app }) => {
   }
 });
 
-test("Settings has the four sections, Sign out only there, and /account goes to it", async ({ page, app }) => {
+test("Settings has the three groups, Sign out only there, and /account goes to it", async ({ page, app }) => {
   await page.goto("/account");
   await expect(page).toHaveURL(/\/settings$/);
   await expect(page.getByRole("heading", { name: "Settings", level: 1 })).toBeVisible();
-  for (const name of ["Reading", "Email", "Appearance", "Your data"]) await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
+  for (const name of ["Reading", "Theme", "Your data"]) await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
   await expect(page.getByRole("button", { name: "Delete account", exact: true })).toBeVisible();
   await expect(page.locator("main").getByRole("link", { name: "Import from Goodreads or StoryGraph" })).toHaveAttribute("href", "/my-books/import");
   await expect(page.getByText("Download your books and notes, or delete your account.")).toBeVisible();
