@@ -138,3 +138,19 @@ def test_a_big_unpopular_genre_loses_to_a_smaller_popular_one(world, app_modules
         app_modules["main"].app.dependency_overrides.pop(dep, None)
     keys = [g["key"] for g in shelves(world).json()["genres"]]
     assert keys.index("fantasy") < keys.index("politics_society")
+
+
+def test_overflow_never_refills_the_row_with_likes(world, app_modules):
+    user = login(world, app_modules)
+    g1, g2 = world.tag("t92 classics"), world.tag("t92 coming")
+    shelve(world, user, world.book(tags=[g1, g2], popularity=1), state="finished", reaction="loved")
+    for i in range(30):
+        world.book(title=f"Twin {i}", tags=[g1, g2], popularity=900_000 - i)    # every one is a "like" and also in both chosen genres
+    fill(world, g1, 10, "Only one", 300_000)
+    fill(world, g2, 10, "Only two", 290_000)
+    prefer(world, user, g1, g2)
+    items = keyed(shelves(world))["for_you"]["items"]
+    assert len(items) == 12
+    assert sum(1 for i in items if i["reason"]["kind"] == "like") <= 3
+    row = world.client.get("/me/for-you", params={"limit": 12}).json()["items"]
+    assert len(row) == 12 and sum(1 for i in row if i["reason"]["kind"] == "taste") <= 3
