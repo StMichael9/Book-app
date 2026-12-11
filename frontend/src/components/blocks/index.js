@@ -12,6 +12,7 @@ export { focusFirstError } from "./focusFirstError.js";
 export { Menu, MenuPanel } from "./Menu.jsx";
 export { useIsPhone } from "./useIsPhone.js";
 export { Sheet, SheetPanel, SheetActions } from "./Sheet.jsx";
-export { Avatar, AvatarStack } from "./Avatar.jsx";
+export { Avatar, AvatarStack, PersonAvatar } from "./Avatar.jsx";
+export { initialOf } from "./initialOf.js";
 export { Empty } from "./Empty.jsx";
 export { Loading } from "./Loading.jsx";

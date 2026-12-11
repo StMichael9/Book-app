@@ -199,8 +199,10 @@ class Book(Base):
 
     @property
     def english_title(self) -> str | None:
-        own = self.title.lower()
-        return next((alias.title for alias in self.title_aliases if alias.language == "eng" and alias.title.lower() != own), None)
+        from services.alias_display import clean_alias_title, fold
+        own = fold(self.title)
+        cleaned = (clean_alias_title(alias.title) for alias in self.title_aliases if alias.language == "eng")
+        return next((title for title in cleaned if title and fold(title) != own), None)
 
 
 class BookTitleAlias(Base):

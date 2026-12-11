@@ -14,7 +14,7 @@ export default function SetupCard({ club, current, onChooseBook, onMakePlan, onI
   if (!first) return null;
   return <section className="bvb-club-setup" aria-labelledby="bv-club-setup-h">
     <h2 id="bv-club-setup-h" className="bvb-shape-h3">{SET_UP_YOUR_CLUB}</h2>
-    <ListRows>{steps.map(step => step === first
+    <ListRows>{steps.map(step => step === first || (step.key === "invite" && !step.done) // Invite works before a book is chosen
       ? <ListRow key={step.key} title={step.action} detail={step.title} chevron onClick={step.run} />
       : <ListRow key={step.key} lead={step.done ? <RowIcon icon={Check} /> : undefined} title={step.title} action={<span />} />)}</ListRows>
   </section>;

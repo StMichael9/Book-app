@@ -15,7 +15,7 @@ const detail = (id, extra = {}) => ({ ...BOOKS[id - 1], status: null, finished_m
 const test = base.extend({
   app: async ({ page, baseURL }, provide) => {
     const state = {
-      requests: [], errors: [], failNext: {},
+      requests: [], errors: [], failNext: {}, finished: 1,
       profile: { display_name: "St Michael", bio: "Mysteries, classics, and the odd business book on the train.", initials: "SM", avatar_icon: null, avatar_color: null, handle: null, profile_public: false, show_prompt: false, reading_since: 2026 },
       stats: stats(),
       lists: [{ id: 7, name: "Christie, in order", description: null, is_public: false, book_count: 3, covers: [],
@@ -48,7 +48,7 @@ const test = base.extend({
       if (path === "/me/home") return reply(200, { current_reads: [], reading_count: 0, paused_count: 0 });
       if (path === "/me/up-next") return reply(200, []); // the Home pins: the page warmers may prefetch them from any page, depending on timing
       if (path === "/me/library/lookup") return reply(200, { items: body.book_ids.map(id => ({ book_id: id, entry_id: null, version: null, is_owned: false, is_wanted: false, reading_state: null })) });
-      if (path === "/me/library") return reply(200, { items: [], counts: { all: 0, owned: 0, want: 0, reading: 0, paused: 0, finished: 0, dnf: 0 }, total: 0, next_cursor: null });
+      if (path === "/me/library") return reply(200, { items: [], counts: { all: 0, owned: 0, want: 0, reading: 0, paused: 0, finished: 0, dnf: 0 }, total: url.searchParams.get("facet") === "finished" ? state.finished : 0, next_cursor: null });
       if (/^\/books\/\d+$/.test(path)) return reply(200, BOOKS[Number(path.split("/").at(-1)) - 1] || BOOKS[0]);
       if (path === "/books") return reply(200, { items: BOOKS, total: 3, page: 1, size: 20 });
       if (path === "/me/profile" && method === "GET") return reply(200, state.profile);
@@ -324,42 +324,42 @@ test("the avatar picker previews the choice, sends the icon and colour, and the 
   await page.goto("/profile");
   const header = page.locator(".bv-header-avatar"), tab = page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "You" });
   await expect(header).toHaveAttribute("aria-label", "Your profile");
-  await expect(header.locator(".bv-avatar")).toHaveCSS("width", "32px");
-  await expect(header.locator(".bv-avatar")).toHaveCSS("background-color", "rgb(40, 81, 63)");
-  await expect(page.locator(".bv-profile-head .bv-avatar")).toHaveCSS("width", "96px");
+  await expect(header.locator(".bvb-avatar")).toHaveCSS("width", "32px");
+  await expect(header.locator(".bvb-avatar")).toHaveCSS("background-color", "rgb(40, 81, 63)");
+  await expect(page.locator(".bv-profile-head .bvb-avatar")).toHaveCSS("width", "72px");
   await page.getByRole("button", { name: "Edit profile" }).click();
   const sheet = page.getByRole("dialog", { name: "Edit profile" });
   await expect(sheet.getByRole("group", { name: "Icon" }).getByRole("radio")).toHaveCount(12);
   await expect(sheet.getByRole("group", { name: "Colour" }).getByRole("radio")).toHaveCount(6);
   await expect(sheet.getByRole("radio", { name: "Green" })).toBeChecked();
-  await expect(sheet.locator(".bv-picker-preview .bv-avatar")).toHaveCSS("width", "96px");
+  await expect(sheet.locator(".bv-picker-preview .bvb-avatar")).toHaveCSS("width", "72px");
   await sheet.getByRole("radio", { name: "Feather" }).check({ force: true });
   await sheet.getByRole("radio", { name: "Plum" }).check({ force: true });
-  await expect(sheet.locator(".bv-picker-preview .bv-avatar")).toHaveCSS("background-color", "rgb(107, 63, 94)");
+  await expect(sheet.locator(".bv-picker-preview .bvb-avatar")).toHaveCSS("background-color", "rgb(107, 63, 94)");
   expect(sent(app, "PATCH", "/me/profile")).toHaveLength(0);
   await sheet.getByRole("button", { name: "Save", exact: true }).click();
   await expect(sheet).toBeHidden();
   expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ avatar_icon: "feather", avatar_color: "plum" });
-  for (const avatar of [header.locator(".bv-avatar"), page.locator(".bv-profile-head .bv-avatar")]) {
+  for (const avatar of [header.locator(".bvb-avatar"), page.locator(".bv-profile-head .bvb-avatar")]) {
     await expect(avatar).toHaveCSS("background-color", "rgb(107, 63, 94)");
     await expect(avatar.locator("svg")).toHaveCount(1);
   }
-  // The glyph is about 44% of the diameter: 42 px in the profile avatar, 14 in the 32 px header, 10 in the 22 px tab.
+  // The glyph is about 44% of the diameter: 32 px in the 72 px profile avatar, 14 in the 32 px header, 11 in the 24 px tab.
   const glyphWidth = avatar => avatar.locator("svg").evaluate(node => Math.round(node.getBoundingClientRect().width));
-  expect([await glyphWidth(page.locator(".bv-profile-head .bv-avatar")), await glyphWidth(header.locator(".bv-avatar"))]).toEqual([42, 14]);
+  expect([await glyphWidth(page.locator(".bv-profile-head .bvb-avatar")), await glyphWidth(header.locator(".bvb-avatar"))]).toEqual([32, 14]);
   await header.click();
   await expect(page).toHaveURL(/\/profile$/);
   await page.setViewportSize({ width: 375, height: 800 });
-  await expect(tab.locator(".bv-avatar")).toHaveCSS("width", "22px");
-  await expect(tab.locator(".bv-avatar")).toHaveCSS("background-color", "rgb(107, 63, 94)");
-  await expect(tab.locator(".bv-avatar svg")).toHaveCount(1);
-  expect(await glyphWidth(tab.locator(".bv-avatar"))).toBe(10);
+  await expect(tab.locator(".bvb-avatar")).toHaveCSS("width", "24px");
+  await expect(tab.locator(".bvb-avatar")).toHaveCSS("background-color", "rgb(107, 63, 94)");
+  await expect(tab.locator(".bvb-avatar svg")).toHaveCount(1);
+  expect(await glyphWidth(tab.locator(".bvb-avatar"))).toBe(11);
 });
 
-test("with no avatar chosen the avatar shows the reader's initials on green", async ({ page, app: _app }) => {
+test("with no avatar chosen the avatar shows the reader's initial on green", async ({ page, app: _app }) => {
   await page.goto("/profile");
-  await expect(page.locator(".bv-profile-head .bv-avatar")).toHaveText("SM");
-  await expect(page.locator(".bv-profile-head .bv-avatar")).toHaveCSS("background-color", "rgb(40, 81, 63)");
+  await expect(page.locator(".bv-profile-head .bvb-avatar")).toHaveText("S");
+  await expect(page.locator(".bv-profile-head .bvb-avatar")).toHaveCSS("background-color", "rgb(40, 81, 63)");
 });
 
 test("the You tab is active on /profile, a list and /account, and never on a public page", async ({ page, app }) => {
@@ -574,7 +574,7 @@ test("signed-out visitors see the plain person icon on the You tab, never an ava
   await page.goto("/browse");
   const tab = page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "You" });
   await expect(tab).toBeVisible();
-  await expect(tab.locator(".bv-avatar")).toHaveCount(0);
+  await expect(tab.locator(".bvb-avatar")).toHaveCount(0);
   await expect(tab.locator("svg")).toHaveCount(1);
   await expect(page.locator(".bv-header-avatar")).toHaveCount(0);
 });
@@ -617,7 +617,7 @@ test("the header is centred and nothing overflows at 320px or at 200% text", asy
   await page.addStyleTag({ content: "html { font-size: 200%; }" });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.setViewportSize({ width: 1280, height: 800 });
-  const avatar = await page.locator(".bv-profile-head .bv-avatar").boundingBox(), row = await page.locator(".bv-profile-actions").boundingBox();
+  const avatar = await page.locator(".bv-profile-head .bvb-avatar").boundingBox(), row = await page.locator(".bv-profile-actions").boundingBox();
   expect(Math.abs(avatar.x + avatar.width / 2 - 640)).toBeLessThan(2);
   expect(Math.abs(row.x + row.width / 2 - 640)).toBeLessThan(2);
   expect(row.width).toBeLessThanOrEqual(681);
@@ -930,8 +930,8 @@ test("a public profile shows only the public fields, and a guest gets one quiet 
   await expect(page.locator(".bv-year-card")).toHaveCount(0); // two finished books: no chart, no empty line
   await expect(page.getByText("Books finished", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("link", { name: /Shared list/ })).toHaveAttribute("href", "/u/ada/lists/3");
-  await expect(page.locator(".bv-profile-head .bv-avatar")).toHaveCSS("width", "96px");
-  await expect(page.locator(".bv-profile-head .bv-avatar")).toHaveCSS("background-color", "rgb(107, 63, 94)");
+  await expect(page.locator(".bv-profile-head .bvb-avatar")).toHaveCSS("width", "72px");
+  await expect(page.locator(".bv-profile-head .bvb-avatar")).toHaveCSS("background-color", "rgb(107, 63, 94)");
   const text = await page.locator("main").innerText();
   for (const hidden of ["ada@example.com", "Secret note", "Want to read", "Owned", "Edit", "Make private", "Make public", "Only you", "Private list", "Account settings", "Sign out", "Edit profile"]) expect(text).not.toContain(hidden);
   await expect(page.getByRole("link", { name: "Start your own shelf", exact: true })).toHaveAttribute("href", "/register?ref=share");
@@ -1195,4 +1195,12 @@ test("a list with no books has no Share button, and a public list has one for gu
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Share", exact: true }).click();
   expect((await download).suggestedFilename()).toBe("bookvane-list.png");
+});
+
+test("the same reader shows the same initial in the header and on the profile", async ({ page, app }) => {
+  app.profile.avatar_icon = null; app.profile.avatar_color = "green";
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/profile");
+  await expect(page.locator(".bv-header-avatar .bvb-avatar")).toHaveText("S"); // display name first
+  await expect(page.locator(".bv-profile-head .bvb-avatar")).toHaveText("S");
 });

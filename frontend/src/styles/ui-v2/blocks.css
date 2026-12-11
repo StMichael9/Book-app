@@ -229,7 +229,8 @@
 
 /* ---- 12. Loading: cloth for covers, soft breathing bars for text, one status per region ---- */
 .bv-root .bvb-loading { display: grid; gap: var(--bv-space-3); }
-.bv-root .bvb-loading-covers { display: flex; gap: var(--bv-space-4); }
+.bv-root .bvb-loading, .bv-root .bvb-loading > * { min-width: 0; }
+.bv-root .bvb-loading-covers { display: flex; gap: var(--bv-space-4); overflow: hidden; }
 .bv-root .bvb-blank .bv-cover { box-shadow: var(--bv-shadow-cover); }
 .bv-root .bvb-bar { height: var(--bv-space-3); border-radius: var(--bv-r-cover); background: var(--bv-soft); animation: bvb-breathe var(--bv-dur-breathe) var(--bv-ease) infinite alternate; }
 .bv-root .bvb-bars { display: grid; gap: var(--bv-space-2); }

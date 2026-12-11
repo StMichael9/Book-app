@@ -25,7 +25,7 @@ const test = base.extend({
       if (path === "/me/home") return reply(200, { current_reads: state.currentReads, reading_count: state.currentReads.length, paused_count: 0 });
       if (/^\/me\/library\/\d+\/attempts$/.test(path)) return reply(200, { items: [] });
       if (path.startsWith("/loans/")) return reply(404, { detail: "Not found" });
-      if (path === "/me/library") return reply(200, { items: state.entries, counts: { all: state.entries.length, owned: state.entries.length, want: 0, reading: 0, paused: 0, finished: 0, dnf: 0 }, total: state.entries.length, next_cursor: null, facets: {}, index: null });
+      if (path === "/me/library") return reply(200, { items: state.entries, counts: { all: state.entries.length, owned: state.entries.length, want: 0, reading: 0, paused: 0, finished: 0, dnf: 0 }, total: url.searchParams.get("facet") === "finished" ? (state.finished ?? 0) : state.entries.length, next_cursor: null, facets: {}, index: null });
       if (path === "/me/library/lookup") return reply(200, { items: [] });
       if (path === "/me/loans" && method === "GET") return reply(200, { items: state.loans });
       if (path === "/me/profile") return reply(200, { display_name: "Rae", bio: null, initials: "R", handle: null, profile_public: false, show_prompt: Boolean(state.showPrompt), reading_since: 2026, email_tips: false });
@@ -107,7 +107,7 @@ test("the lend sheet cover is 56px wide", async ({ page, app: _app }) => {
   expect(await page.evaluate(() => { const probe = document.createElement("div"); probe.className = "bv-loan-book-cover"; document.querySelector("main").append(probe); return probe.getBoundingClientRect().width; })).toBe(56);
 });
 
-test("a fresh account sees no \"Let friends find you?\" sheet on an invite page or the clubs pages, but still sees it on Home", async ({ page, app }) => {
+test("a fresh account sees no \"Let friends find you?\" sheet on an invite page, the clubs pages or Home, until it has a finished book", async ({ page, app }) => {
   app.showPrompt = true;
   const sheet = page.getByRole("dialog", { name: "Let friends find you?" });
   await page.goto("/c/gone");
@@ -117,6 +117,10 @@ test("a fresh account sees no \"Let friends find you?\" sheet on an invite page 
   await expect(page.getByRole("heading", { name: "Tuesday Readers" }).first()).toBeVisible();
   await page.waitForLoadState("networkidle");
   await expect(sheet).toHaveCount(0);
+  await page.goto("/home");
+  await page.waitForLoadState("networkidle");
+  await expect(sheet).toHaveCount(0); // a first Home, with no finished book yet
+  app.finished = 1;
   await page.goto("/home");
   await expect(sheet).toBeVisible();
 });

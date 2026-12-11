@@ -23,15 +23,22 @@ test("with several clubs /clubs is a list of cards with the book, the next step,
   await expect(page.getByRole("main").getByRole("link")).toHaveCount(3);
 });
 
-test("with one club /clubs is the club itself: no Your clubs back link, and Start a club and Join a club are in the ⋯ menu", async ({ page, app: _app }) => {
+test("with one club /clubs is the club itself: no back link, ⋯ has only this club's items, and Your clubs opens Start a club and Join a club", async ({ page, app: _app }) => {
   await page.goto("/clubs");
   await expect(page.getByRole("heading", { name: "Tuesday Readers", level: 1 })).toBeVisible();
   await expect(page).toHaveURL(/\/clubs$/);
   await expect(page.locator(".bvb-shape-back")).toHaveCount(0);
   await page.getByRole("button", { name: "Options for Tuesday Readers" }).click();
   const menu = page.getByRole("menuitem").or(page.getByRole("dialog").getByRole("button"));
-  await expect(menu.filter({ hasText: "Start a club" })).toBeVisible();
-  await expect(menu.filter({ hasText: "Join a club" })).toBeVisible();
+  await expect(menu.filter({ hasText: "Invite people" })).toBeVisible();
+  await expect(menu.filter({ hasText: /Start a club|Join a club/ })).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Your clubs" }).click();
+  const sheet = page.getByRole("dialog", { name: "Your clubs" });
+  await expect(sheet.getByRole("button", { name: /Tuesday Readers/ })).toBeVisible();
+  await expect(sheet.getByRole("button", { name: "Start a club" })).toBeVisible();
+  await sheet.getByRole("button", { name: "Join a club" }).click();
+  await expect(page.getByRole("dialog", { name: "Join a club" })).toBeVisible();
 });
 
 test("at /clubs/:id with one club there is no back link either, and with two there is", async ({ page, app }) => {

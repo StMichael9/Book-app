@@ -39,7 +39,7 @@ const test = base.extend({
       }
       if (path === "/me/library") {
         const items = [...state.entries.values()];
-        return reply(200, { items, counts: { all: items.length, owned: 0, want: items.length, reading: 0, paused: 0, finished: 0, dnf: 0 }, total: items.length, next_cursor: null });
+        return reply(200, { items, counts: { all: items.length, owned: 0, want: items.length, reading: 0, paused: 0, finished: 0, dnf: 0 }, total: url.searchParams.get("facet") === "finished" ? (state.finished ?? 0) : items.length, next_cursor: null });
       }
       if (path === "/me/library/lookup") return reply(200, { items: body.book_ids.map(id => { const saved = state.entries.get(id);
         return { book_id: id, entry_id: saved?.id ?? null, version: saved?.version ?? null, is_owned: saved?.is_owned ?? false, is_wanted: saved?.is_wanted ?? false, reading_state: null }; }) });
@@ -201,7 +201,7 @@ test("while the outage banner shows, Want and Own are disabled with a visible hi
 });
 
 test("the profile sheet marks what is shown with an icon, not a text tick", async ({ page, app }) => {
-  void app;
+  app.finished = 1; // the sheet comes only after a first finished book
   await page.route("**/test-api/me/profile", route => route.fulfill({ status: 200, json: { display_name: null, bio: null, initials: "R", handle: null, profile_public: false, show_prompt: true, reading_since: 2026 } }));
   await page.goto("/browse");
   const sheet = page.getByRole("dialog", { name: "Let friends find you?" });

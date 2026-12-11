@@ -902,3 +902,29 @@ test("Home's own reads and shelf cause no page errors with every cover missing",
   await expect(page.getByRole("heading", { name: "Up next" })).toBeVisible();
   expect(app.errors).toEqual([]);
 });
+
+for (const width of [390, 320]) test(`Up next loading covers stay inside the page at ${width}`, async ({ page, app }) => {
+  app.entries = shelf(24, () => 400);
+  await page.setViewportSize({ width, height: 844 });
+  await page.goto("/home");
+  await expect(upNextOf(page).locator(".bvb-card--tile").first()).toBeVisible();
+  const library = held();
+  await page.route("**/test-api/me/library?*", async route => { await library.gate; await route.fallback(); });
+  await chipsOf(page).getByRole("button", { name: "Something I own" }).click();
+  await expect(upNextOf(page).locator(".bvb-loading-covers")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  library.release();
+});
+
+test("on the green band the header avatar reads against it (3:1)", async ({ page, app: _app }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/home");
+  await expect(page.locator(".bv-header-avatar .bvb-avatar")).toBeVisible();
+  const ratio = await page.evaluate(() => {
+    const parse = value => value.match(/[\d.]+/g).slice(0, 3).map(Number);
+    const lum = rgb => rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+    const a = lum(parse(getComputedStyle(document.querySelector(".bv-header-avatar .bvb-avatar")).backgroundColor)), b = lum(parse(getComputedStyle(document.querySelector(".bv-header--band")).backgroundColor));
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  });
+  expect(ratio).toBeGreaterThanOrEqual(3);
+});

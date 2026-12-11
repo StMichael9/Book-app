@@ -11,8 +11,6 @@ export const cardPlace = (page, first) => (first ? `You’re on p. ${page}` : `y
 export const UP_TO_DATE = "You’re up to date";
 export const nextPart = (page, when) => (when ? `Next: ${page} by ${when}.` : `Next: ${page}.`);
 export const MAKE_A_READING_PLAN = "Make a reading plan";
-export const ADD_TO_MY_SHELF_HELP = "Add it to your shelf to track your page.";
-export const ADD_TO_MY_SHELF = "Add to my shelf";
 export const NO_BOOK_CHOSEN = "No book chosen yet.";
 export const UPDATE_MY_PAGE = "Update my page";
 export const CLUB_TABS = [["discussion", "Discussion"], ["books", "Books"], ["members", "Members"]];
@@ -223,6 +221,7 @@ export const removeBookLabel = title => `Remove ${title}`;
 export const CAMERA_BLOCKED = "Your browser has blocked the camera. Allow it in your browser’s settings for bookvane.me.";
 export const CAMERA_OFF = "Camera’s off.";
 // Join and club labels used in more than one place.
+export const YOUR_CLUBS = "Your clubs";
 export const START_A_CLUB = "Start a club";
 
 // When the vote for the next book ends (approved in the club mock, 8 Dec 2026). `date` is the short date, as in the meeting line.

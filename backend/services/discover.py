@@ -1,0 +1,350 @@
+"""Personal Discover shelves and the "For you" row: one candidate statement, one score, one cache.
+
+A reader's taste (services/taste.py) names a few top tags and authors. ONE `UNION ALL` statement then reads a small, popularity-ordered
+slice for each of them (each part is limited and stops early), and the rest happens in Python: every candidate is scored, the best go on
+the shelves in a fixed order, and a book appears on one shelf only. Responses are cached per reader and taste version.
+
+Score = sum of the weights of the reader's top tags the book has + 2 for a favourite author + 0.6 x log-popularity (0..1) + a jitter in
+[0, 0.3) that is seeded by (reader, UTC date, book): the order is steady within a day and moves the next day.
+"""
+from __future__ import annotations
+
+import datetime
+import hashlib
+import math
+from dataclasses import dataclass, field
+
+from sqlalchemy import Integer, and_, cast, exists, false, func, literal, or_, select, true, union_all
+from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy.orm import Session, joinedload
+
+from data.taxonomy import genre_label
+from models import Author, Book, UserBook, UserTaste, book_authors, book_tags
+from schemas import BookCardSchema
+from services import catalogue_cache, taste as taste_service
+from services.for_you import ForYouAuthor, ForYouBook, ForYouItem, ForYouReason, ForYouResult
+from services.search import MIX_MODERN_PER_CLASSIC, MODERN_YEARS, classic_floor, derivative_rank, interleave, not_a_poorer_copy
+
+PER_PART = 60              # candidates read per part of the statement
+SHELF_SIZE = 12
+FOR_YOU_FIRST = 6          # books the For you shelf claims before the specific shelves choose
+MIN_SHELF = 1              # a shelf with fewer books than this is dropped
+RECENT_YEARS = 3
+CLASSIC_AGE = 50
+SHORT_PAGES = (60, 220)
+RESPONSE_TTL = 30 * 60
+GUEST_TTL = 5 * 60
+FLOOR_TTL = 24 * 3600
+
+
+def today() -> datetime.date:
+    """The UTC date the jitter and the cache keys use (a function so a test can move the day)."""
+    return datetime.datetime.now(datetime.timezone.utc).date()
+
+
+def hot_floor(db: Session):
+    """The popularity an older book needs to be shown (the 300th most popular older book), cached for a day."""
+    cached = catalogue_cache.get(("classicfloor",))
+    if cached is not None:
+        return cached[0]
+    value = db.scalar(select(classic_floor()))
+    catalogue_cache.put(("classicfloor",), [value], FLOOR_TTL)
+    return value
+
+
+@dataclass
+class Candidate:
+    id: int
+    title: str
+    cover_url: str | None
+    year: int | None
+    pages: int | None
+    popularity: int
+    authors: list[dict]
+    tag_ids: set[int]
+    sources: set[str] = field(default_factory=set)
+    score: float = 0.0
+
+    @property
+    def author_ids(self) -> set[int]:
+        return {a["id"] for a in self.authors}
+
+
+# --- the one statement -----------------------------------------------------------------------------------------------------
+
+def read_candidates(db: Session, taste: taste_service.Taste, user_id, *, personal: bool, floor, year: int) -> list[Candidate]:
+    """Every part is `eligible books that satisfy a condition, most popular first, at most PER_PART`. Parts: one per top tag, the
+    reader's authors (named as a SET, `Book.id IN (...)`, so Postgres starts from the reader's few authors instead of walking the
+    catalogue; see the author-fix note in services/for_you.py history), books that share two genre tags with the last finished book,
+    recent and short books in the top tags, and a global popular pool (the floor under everything)."""
+    modern = Book.published_year >= year - MODERN_YEARS
+    eligible = [Book.is_listed.is_(True), Book.is_complete.is_(True), derivative_rank() == 0, not_a_poorer_copy()]
+    if user_id is not None:
+        eligible.append(Book.id.not_in(select(UserBook.book_id).where(UserBook.user_id == user_id, UserBook.book_id.is_not(None))))
+        eligible.append(Book.id.not_in(select(UserTaste.book_id).where(UserTaste.user_id == user_id)))
+    if floor is not None:
+        eligible.append(or_(modern, Book.popularity >= floor))
+    top_ids = [tag_id for tag_id, _ in taste.top_tags] if personal else []
+    in_top = exists(select(1).select_from(book_tags).where(book_tags.c.book_id == Book.id, book_tags.c.tag_id.in_(top_ids))
+                    .correlate(Book)) if top_ids else false()
+
+    def part(src: str, ref, condition):
+        ref_column = cast(literal(ref), Integer) if ref is not None else cast(literal(None), Integer)
+        query = select(Book.id.label("id"), literal(src).label("src"), ref_column.label("ref"), Book.popularity.label("popularity")) \
+            .where(*eligible, condition).order_by(Book.popularity.desc().nulls_last(), Book.id).limit(PER_PART)
+        return query.subquery().select()
+
+    parts = []
+    if personal:
+        for tag_id in top_ids:
+            parts.append(part("tag", tag_id, exists(select(1).select_from(book_tags).where(
+                book_tags.c.book_id == Book.id, book_tags.c.tag_id == tag_id).correlate(Book))))
+        if taste.top_authors:
+            parts.append(part("author", None, Book.id.in_(select(book_authors.c.book_id).where(
+                book_authors.c.author_id.in_([a for a, _ in taste.top_authors])))))
+        if taste.last_finished is not None:
+            finished_tags = book_tags.alias("finished_tags")
+            shared = select(func.count()).select_from(book_tags).where(
+                book_tags.c.book_id == Book.id,
+                book_tags.c.tag_id.in_(select(finished_tags.c.tag_id).where(finished_tags.c.book_id == taste.last_finished))
+            ).correlate(Book).scalar_subquery()
+            parts.append(part("like", taste.last_finished, and_(Book.id != taste.last_finished, shared >= 2)))
+        if top_ids:
+            parts.append(part("recent", None, and_(Book.published_year >= year - RECENT_YEARS, in_top)))
+            parts.append(part("short", None, and_(Book.page_count.between(*SHORT_PAGES), in_top)))
+        parts.append(part("popular", None, true()))
+    else:
+        parts.append(part("popular", None, true()))
+        parts.append(part("recent", None, Book.published_year >= year - RECENT_YEARS))
+        parts.append(part("short", None, Book.page_count.between(*SHORT_PAGES)))
+        parts.append(part("classic", None, Book.published_year <= year - CLASSIC_AGE))
+    pool = union_all(*parts).subquery("pool")
+    people = select(func.coalesce(func.json_agg(func.json_build_object("id", Author.id, "name", Author.name)), "[]")).select_from(
+        book_authors.join(Author, Author.id == book_authors.c.author_id)).where(book_authors.c.book_id == Book.id) \
+        .correlate(Book).scalar_subquery()
+    tag_ids = (select(func.array_agg(book_tags.c.tag_id)).where(book_tags.c.book_id == Book.id, book_tags.c.tag_id.in_(top_ids))
+               .correlate(Book).scalar_subquery()) if top_ids else cast(literal(None), ARRAY(Integer))
+    rows = db.execute(select(pool.c.id, pool.c.src, pool.c.ref, Book.title, Book.cover_image_url, Book.published_year, Book.page_count,
+                             Book.popularity, people.label("authors"), tag_ids.label("tag_ids"))
+                      .join(Book, Book.id == pool.c.id)).all()
+    merged: dict[int, Candidate] = {}
+    for r in rows:
+        item = merged.get(r.id)
+        if item is None:
+            item = merged[r.id] = Candidate(id=r.id, title=r.title, cover_url=r.cover_image_url, year=r.published_year,
+                                            pages=r.page_count, popularity=r.popularity or 0, authors=list(r.authors or []),
+                                            tag_ids=set(r.tag_ids or []))
+        item.sources.add(r.src)
+    return list(merged.values())
+
+
+# --- score and reasons -----------------------------------------------------------------------------------------------------
+
+def _jitter(user_id, day: datetime.date, book_id: int) -> float:
+    digest = hashlib.blake2b(f"{user_id}|{day.isoformat()}|{book_id}".encode(), digest_size=8).digest()
+    return int.from_bytes(digest, "big") / 2**64 * 0.3
+
+
+def score(candidates: list[Candidate], taste: taste_service.Taste, user_id, day: datetime.date) -> list[Candidate]:
+    """Fills `score` and returns the candidates best first (ties: lower id)."""
+    weights = dict(taste.top_tags)
+    liked_authors = {a for a, _ in taste.top_authors}
+    top = max((c.popularity for c in candidates), default=0)
+    scale = math.log1p(top) or 1.0
+    for c in candidates:
+        c.score = (sum(weights.get(t, 0.0) for t in c.tag_ids) + (2.0 if c.author_ids & liked_authors else 0.0)
+                   + 0.6 * math.log1p(c.popularity) / scale + _jitter(user_id, day, c.id))
+    return sorted(candidates, key=lambda c: (-c.score, c.id))
+
+
+def reason_for(c: Candidate, taste: taste_service.Taste, prefer: tuple | None = None) -> tuple[dict, int | None]:
+    """(the reason object, the tag id it names or None). Data only, never wording."""
+    if prefer and prefer[0] == "genre" and prefer[1] in taste.tag_info:
+        name = taste.tag_info[prefer[1]][0]
+        return {"kind": "genre", "ref": {"key": name.casefold(), "label": genre_label(name) or name}}, prefer[1]
+    liked = {a for a, _ in taste.top_authors}
+    if prefer and prefer[0] == "author":
+        match = next((a for a in c.authors if a["id"] == prefer[1]), None)
+        if match:
+            return {"kind": "author", "ref": {"id": match["id"], "name": match["name"]}}, None
+    if prefer and prefer[0] == "like" and taste.last_finished is not None:
+        return {"kind": "like", "ref": {"id": taste.last_finished, "title": taste.last_finished_title or ""}}, None
+    if not prefer or prefer[0] == "default":
+        match = next((a for a in c.authors if a["id"] in liked), None)
+        if match:
+            return {"kind": "author", "ref": {"id": match["id"], "name": match["name"]}}, None
+        if "like" in c.sources and taste.last_finished is not None:
+            return {"kind": "like", "ref": {"id": taste.last_finished, "title": taste.last_finished_title or ""}}, None
+        weights = dict(taste.top_tags)
+        best = max((t for t in c.tag_ids if t in taste.tag_info), key=lambda t: (weights.get(t, 0), -t), default=None)
+        if best is not None:
+            name = taste.tag_info[best][0]
+            return {"kind": "genre", "ref": {"key": name.casefold(), "label": genre_label(name) or name}}, best
+    return {"kind": "popular"}, None
+
+
+# --- the For you row -------------------------------------------------------------------------------------------------------
+
+def _lean(ranked: list[Candidate], year: int) -> list[Candidate]:
+    """Five modern books for every older one, each side in score order."""
+    modern = [c for c in ranked if c.year is not None and c.year >= year - MODERN_YEARS]
+    older = [c for c in ranked if not (c.year is not None and c.year >= year - MODERN_YEARS)]
+    return interleave(modern, older, step=MIX_MODERN_PER_CLASSIC)
+
+
+def for_you_row(db: Session, user_id, limit: int = 20) -> ForYouResult:
+    """`GET /me/for-you`: the same profile, candidates, score and cache as Discover (response shape unchanged)."""
+    stamp = taste_service.version(db, user_id)
+    day = today()
+    key = ("foryou", str(user_id), stamp, limit, day.isoformat())
+    cached = catalogue_cache.get(key)
+    if cached is not None:
+        return cached
+    taste = taste_service.get_profile(db, user_id, taste_version=stamp)
+    year = day.year
+    found = read_candidates(db, taste, user_id, personal=taste.has_signal, floor=hot_floor(db), year=year)
+    if taste.has_signal:
+        primary = [c for c in found if c.sources - {"popular"}]
+        filler = [c for c in found if c.sources == {"popular"}]
+    else:                                                  # a reader we know nothing about gets what is popular
+        primary, filler = [c for c in found if "popular" in c.sources], []
+    ranked = score(primary, taste, user_id, day)
+    if len(ranked) < limit:                                # too few matches: the popular pool fills the rest
+        ranked += score(filler, taste, user_id, day)
+    items = []
+    for c in _lean(ranked, year)[:limit]:
+        reason, tag_id = reason_for(c, taste)
+        if reason["kind"] == "author":
+            public = ForYouReason(kind="author", author=ForYouAuthor(**reason["ref"]))
+        elif reason["kind"] == "genre":
+            public = (ForYouReason(kind="genre", tag=reason["ref"]) if tag_id in taste.chosen else ForYouReason(kind="taste"))
+        elif reason["kind"] == "like":
+            public = ForYouReason(kind="taste")
+        else:
+            public = ForYouReason(kind="popular")
+        items.append(ForYouItem(book=ForYouBook(id=c.id, title=c.title, authors=[ForYouAuthor(**a) for a in c.authors],
+                                                cover_url=c.cover_url, published_year=c.year, page_count=c.pages), reason=public))
+    result = ForYouResult(items=items, has_preferences=taste.has_preferences)
+    catalogue_cache.put(key, result, RESPONSE_TTL)
+    return result
+
+
+# --- Discover --------------------------------------------------------------------------------------------------------------
+
+def _cards(db: Session, ordered_ids: list[int]) -> dict[int, BookCardSchema]:
+    if not ordered_ids:
+        return {}
+    books = db.execute(select(Book).where(Book.id.in_(ordered_ids)).options(
+        joinedload(Book.authors), joinedload(Book.tags), joinedload(Book.title_aliases))).unique().scalars().all()
+    return {b.id: BookCardSchema.model_validate(b) for b in books}
+
+
+def _render(db: Session, shelves: list[dict], personal: bool) -> dict:
+    """Turns shelves of (candidate, reason) pairs into the response, loading all the cards in one statement."""
+    cards = _cards(db, [c.id for shelf in shelves for c, _ in shelf["items"]])
+    out = []
+    for shelf in shelves:
+        items = []
+        for c, reason in shelf["items"]:
+            card = cards.get(c.id)
+            if card is None:
+                continue
+            data = card.model_dump(exclude={"reason"})
+            if reason is not None:
+                data["reason"] = reason
+            items.append(data)
+        if len(items) >= MIN_SHELF:
+            entry = {"key": shelf["key"], "items": items, "query": shelf["query"]}
+            if shelf.get("ref") is not None:
+                entry["ref"] = shelf["ref"]
+            out.append(entry)
+    return {"shelves": out, "personal": personal}
+
+
+def _guest_shelves(ranked: list[Candidate], used: set[int], year: int) -> list[dict]:
+    def pick(source: str, size: int = SHELF_SIZE, key=lambda c: (-c.popularity, c.id)):
+        chosen = [c for c in sorted((c for c in ranked if source in c.sources), key=key) if c.id not in used][:size]
+        used.update(c.id for c in chosen)
+        return chosen
+    popular = pick("popular")
+    rows = [("widely_read", popular, {"sort": "popular"}),
+            ("recent", pick("recent"), {"year_from": year - RECENT_YEARS, "sort": "newest"}),
+            ("short", pick("short"), {"min_pages": SHORT_PAGES[0], "max_pages": SHORT_PAGES[1]}),
+            ("classics", pick("classic"), {"year_to": year - CLASSIC_AGE, "sort": "popular"})]
+    return [{"key": key, "items": [(c, None) for c in chosen], "query": query} for key, chosen, query in rows]
+
+
+def discover(db: Session, user_id) -> tuple[dict, bool]:
+    """`GET /discover`: (the response, shareable). Guests share one response a day-and-five-minutes; a reader's is cached by taste."""
+    day = today()
+    year = day.year
+    if user_id is None:
+        key = ("discover", "guest", day.isoformat())
+        cached = catalogue_cache.get(key)
+        if cached is not None:
+            return cached, True
+        found = read_candidates(db, taste_service.Taste(), None, personal=False, floor=hot_floor(db), year=year)
+        response = _render(db, _guest_shelves(found, set(), year), personal=False)
+        catalogue_cache.put(key, response, GUEST_TTL)
+        return response, True
+    stamp = taste_service.version(db, user_id)
+    key = ("discover", str(user_id), stamp, day.isoformat())
+    cached = catalogue_cache.get(key)
+    if cached is not None:
+        return cached, False
+    taste = taste_service.get_profile(db, user_id, taste_version=stamp)
+    found = read_candidates(db, taste, user_id, personal=taste.has_signal, floor=hot_floor(db), year=year)
+    used: set[int] = set()
+    if not taste.has_signal:
+        # Someone we know nothing about: the popular books first, then the same shelves a guest sees.
+        popular = sorted((c for c in found if "popular" in c.sources), key=lambda c: (-c.popularity, c.id))[:SHELF_SIZE]
+        used.update(c.id for c in popular)
+        shelves = [{"key": "for_you", "items": [(c, {"kind": "popular"}) for c in popular], "query": {"sort": "popular"}}]
+        shelves += _guest_shelves(found, used, year)
+        response = _render(db, shelves, personal=False)
+    else:
+        response = _render(db, _personal_shelves(found, taste, user_id, day, used), personal=True)
+    catalogue_cache.put(key, response, RESPONSE_TTL)
+    return response, False
+
+
+def _personal_shelves(found: list[Candidate], taste: taste_service.Taste, user_id, day: datetime.date, used: set[int]) -> list[dict]:
+    year = day.year
+    ranked = score(found, taste, user_id, day)
+    mine = {"for_me": 1, "exclude_saved": True}
+
+    def take(pool: list[Candidate], pref=None, n: int = SHELF_SIZE) -> list[tuple[Candidate, dict]]:
+        chosen = [c for c in pool if c.id not in used][:n]
+        used.update(c.id for c in chosen)
+        return [(c, reason_for(c, taste, pref)[0]) for c in chosen]
+
+    shelves = []
+    signalled = [c for c in ranked if c.sources - {"popular"}] or ranked
+    # The headline shelf keeps its best books first, so the specific shelves below cannot empty it; it is topped up afterwards.
+    lead = _lean(signalled, year)
+    for_you = take(lead, n=FOR_YOU_FIRST)
+    shelves.append({"key": "for_you", "items": for_you, "query": dict(mine)})
+    if taste.last_finished is not None:
+        shelves.append({"key": "because_finished", "ref": {"book": {"id": taste.last_finished, "title": taste.last_finished_title}},
+                        "items": take([c for c in ranked if "like" in c.sources], ("like",)), "query": dict(mine)})
+    for author_id, _w in taste.top_authors:
+        pool = [c for c in ranked if author_id in c.author_ids and c.id not in used]
+        if len(pool) >= MIN_SHELF:
+            name = next(a["name"] for a in pool[0].authors if a["id"] == author_id)
+            shelves.append({"key": "more_by", "ref": {"author": {"id": author_id, "name": name}},
+                            "items": take(pool, ("author", author_id)), "query": {**mine, "author": name}})
+            break
+    genres = [(t, taste.tag_info[t][0]) for t, _ in taste.top_tags if t in taste.tag_info and taste.tag_info[t][1] == "genre"][:2]
+    for tag_id, name in genres:
+        pool = [c for c in ranked if tag_id in c.tag_ids]
+        shelves.append({"key": "genre", "ref": {"tag": {"key": name.casefold(), "label": genre_label(name) or name}},
+                        "items": take(pool, ("genre", tag_id)), "query": {**mine, "tag": name}})
+    for_you += take(lead, n=SHELF_SIZE - len(for_you))
+    shelves.append({"key": "recent_for_you", "items": take([c for c in ranked if "recent" in c.sources]),
+                    "query": {**mine, "year_from": year - RECENT_YEARS}})
+    shelves.append({"key": "short_for_you", "items": take([c for c in ranked if "short" in c.sources]),
+                    "query": {**mine, "min_pages": SHORT_PAGES[0], "max_pages": SHORT_PAGES[1]}})
+    popular = sorted((c for c in found if "popular" in c.sources), key=lambda c: (-c.popularity, c.id))
+    shelves.append({"key": "widely_read", "items": [(c, {"kind": "popular"}) for c in popular if c.id not in used][:SHELF_SIZE],
+                    "query": {"sort": "popular", "exclude_saved": True}})
+    return shelves
