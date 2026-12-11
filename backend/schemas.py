@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, computed_field, field_validator
 from data.taxonomy import tag_label
 from models import UserBookStatus
@@ -49,6 +51,7 @@ class BookSchema(BaseModel):
     tags: list[TagSchema] = []
     owned_count: int | None = None
     want_count: int | None = None
+    match: Literal["title", "alias", "author", "typo"] | None = None   # only on a typed search: why this book was found
 
     @field_validator("tags", mode="before")
     @classmethod
