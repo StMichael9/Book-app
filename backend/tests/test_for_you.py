@@ -38,7 +38,7 @@ def world(client, db_session, app_modules):
         return row
 
     def person(name=None):
-        row = models.Author(name=name or f"Fy Person {uuid.uuid4().hex[:6]}", source_id=f"/authors/OL7{uuid.uuid4().int % 10**6:06d}A")
+        row = models.Author(name=name or f"Fy Person {uuid.uuid4().hex[:6]}", source_id=f"/authors/OL7{uuid.uuid4().int % 10**18:018d}A")
         db_session.add(row)
         db_session.commit()
         made["authors"].append(row.id)
@@ -47,7 +47,7 @@ def world(client, db_session, app_modules):
     def book(title=None, year=NOW - 1, popularity=50, tags=(), authors=(), complete=True):
         item = models.Book(title=title or f"Fy Book {uuid.uuid4().hex[:6]}", description="d" if complete else None, page_count=250,
                            published_year=year, popularity=popularity, cover_image_url="https://covers.example/x.jpg",
-                           source_id=f"/works/OL7{uuid.uuid4().int % 10**6:06d}W")
+                           source_id=f"/works/OL7{uuid.uuid4().int % 10**18:018d}W")
         item.authors = list(authors) or [person()]
         item.tags = list(tags)
         db_session.add(item)
