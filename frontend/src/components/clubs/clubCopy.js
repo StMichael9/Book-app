@@ -221,6 +221,7 @@ export const removeBookLabel = title => `Remove ${title}`;
 export const CAMERA_BLOCKED = "Your browser has blocked the camera. Allow it in your browser’s settings for bookvane.me.";
 export const CAMERA_OFF = "Camera’s off.";
 // Join and club labels used in more than one place.
+export const YOUR_CLUBS = "Your clubs";
 export const START_A_CLUB = "Start a club";
 
 // When the vote for the next book ends (approved in the club mock, 8 Dec 2026). `date` is the short date, as in the meeting line.

@@ -130,3 +130,34 @@ for (const [theme, width, height] of VARIANTS.filter(variant => variant[1] === 3
     await expect(sheet).toHaveScreenshot(`join-club-${width}-${theme}.png`);
   });
 }
+
+// Batch C1: the invite sheet, the plan sheet, the "Your clubs" sheet and the Books tab.
+const sheetShots = [
+  ["invite-sheet", "/clubs/5", async page => { await page.getByRole("button", { name: "Options for Tuesday Readers" }).click(); await page.getByRole("menuitem", { name: "Invite people" }).or(page.getByRole("dialog").getByRole("button", { name: "Invite people" })).click(); await expect(page.locator(".bvb-qr svg")).toBeVisible({ timeout: 20000 }); return page.getByRole("dialog", { name: "Invite people" }); }],
+  ["plan-sheet", "/clubs/5?tab=books", async page => { await page.getByRole("button", { name: "Options for Middlemarch" }).click(); await page.getByRole("menuitem", { name: "Edit reading plan" }).or(page.getByRole("dialog").getByRole("button", { name: "Edit reading plan" })).click(); return page.getByRole("dialog", { name: "Reading plan" }); }],
+  ["your-clubs-sheet", "/clubs", async page => { await page.getByRole("button", { name: "Your clubs" }).click(); return page.getByRole("dialog", { name: "Your clubs" }); }],
+];
+for (const [name, path, open] of sheetShots) for (const [theme, width, height] of VARIANTS) {
+  test(`${name} at ${width} (${theme})`, async ({ page, app }) => {
+    fillClub(app);
+    test.skip(process.platform !== "linux" && !process.env.VISUAL_ALLOW_LOCAL, "Visual baselines are made in CI on Linux only.");
+    await page.clock.setFixedTime(new Date("2026-12-07T09:00:00Z"));
+    await page.emulateMedia({ colorScheme: theme });
+    await page.addInitScript(value => localStorage.setItem("bookvane-theme", value), theme);
+    await page.setViewportSize({ width, height });
+    await page.goto(path);
+    const sheet = await open(page);
+    await expect(sheet).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await expect(sheet).toHaveScreenshot(`${name}-${width}-${theme}.png`);
+  });
+}
+for (const [theme, width, height] of VARIANTS) {
+  test(`club books tab at ${width} (${theme})`, async ({ page, app }) => {
+    fillClub(app);
+    test.skip(process.platform !== "linux" && !process.env.VISUAL_ALLOW_LOCAL, "Visual baselines are made in CI on Linux only.");
+    await open(page, "/clubs/5?tab=books", "Tuesday Readers", theme, width, height);
+    await expect(page.getByRole("region", { name: "Books" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Books" })).toHaveScreenshot(`club-books-${width}-${theme}.png`);
+  });
+}

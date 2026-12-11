@@ -7,7 +7,7 @@ import { ConfirmSheet } from "./ClubSheets.jsx";
 import { EditPostSheet, ReportSheet, WritePostSheet } from "./PostSheets.jsx";
 import { ago, anchorPage, partAt, planParts, positionLabel } from "./clubFormat.js";
 import { colourFor } from "./clubPeople.js";
-import { POST_PLACEHOLDER, CANCEL, CANT_UNDO, DELETE_POST, DELETE_POST_TITLE, EDIT_POST, FOR_THE_MEETING, NO_POSTS, NO_SPOILERS_META, OLDER_POSTS, REMOVE_POST, REPLY, REPORTED, REPORT_POST, THIS_WEEK, WRITE_A_POST, YOU, partRange, pinnedBy, removePostTitle, repliesOf, unlockAt, upTo } from "./clubCopy.js";
+import { POST_PLACEHOLDER, CANCEL, CANT_UNDO, DELETE_POST, DELETE_POST_TITLE, EDIT_POST, FOR_THE_MEETING, NO_POSTS, OLDER_POSTS, REMOVE_POST, REPLY, REPORTED, REPORT_POST, THIS_WEEK, WRITE_A_POST, YOU, partRange, pinnedBy, removePostTitle, repliesOf, unlockAt, upTo } from "./clubCopy.js";
 
 // The ⋯ menu of a post or a reply, and the sheets behind it: your own can be edited or deleted; other people's reported, and removed too by owners and admins.
 function usePostMenu({ post, clubId, isMod, onChanged, onReported }) {
@@ -60,7 +60,7 @@ function Replies({ post, clubId, isMod, onReported }) {
   </>;
 }
 
-const metaOf = post => [post.anchor ? upTo(positionLabel(post.anchor.unit, post.anchor.value)) : NO_SPOILERS_META, ago(post.created_at)].filter(Boolean).join(" · ");
+const metaOf = post => [post.anchor ? upTo(positionLabel(post.anchor.unit, post.anchor.value)) : "", ago(post.created_at)].filter(Boolean).join(" · ");
 
 // One post (or reply), as an avatar row with its full text: who, how far it is up to (or "no spoilers"), when, its own ⋯ menu, then Reply and the thread.
 function Post({ post, clubId, isMod, reply = false, onChanged, onReported }) {
