@@ -265,7 +265,7 @@ export function PrivateBookPage() {
   const go = useNavigate(), library = useUserBooks(), command = useReadingCommand();
   const location = useLocation(), navigation = useLibraryNavigation();
   const prefill = navigation.getManualBook(location.state?.manualBook);
-  const [title, setTitle] = useState(prefill?.title || ""), [author, setAuthor] = useState(prefill?.author || ""), [matches, setMatches] = useState(null), [catalogue, setCatalogue] = useState(null);
+  const [title, setTitle] = useState(prefill?.title || ""), [author, setAuthor] = useState(prefill?.author || ""), [matches, setMatches] = useState(null);
   const intent = useRef(null);
   function submit(confirmed = false) {
     const values = { title: title.trim(), author: author.trim() || null };
@@ -274,11 +274,10 @@ export function PrivateBookPage() {
     command.run(async assertCurrent => {
       if (!confirmed) { const found = await findPrivateMatches(values.title); assertCurrent(); if (found.items.length) return { matches: found.items }; }
       assertCurrent();
-      try { return { entry: await createPrivateEntry({ ...values, request_id: intent.current.id, ...(confirmed ? { confirm_private: true } : {}) }) }; }
-      catch (error) { if (error.detail?.code === "catalogue_match") return { catalogue: error.detail.matches }; throw error; }
+      // confirm_private until the "Is it this one?" screen ships with approved wording (queue 9): the page keeps today's behaviour.
+      return { entry: await createPrivateEntry({ ...values, request_id: intent.current.id, confirm_private: true }) };
     }, result => {
-      if (result.catalogue) setCatalogue(result.catalogue);
-      else if (result.matches) setMatches(result.matches);
+      if (result.matches) setMatches(result.matches);
       else { library.readingChanged(result.entry); go(`/my-books/${result.entry.id}`); }
     });
   }
@@ -289,15 +288,12 @@ export function PrivateBookPage() {
       {library.libraryImport && !library.readOnly && <p className="bvr-notice">Importing lots of books? <ButtonLink kind="text" to="/my-books/import">Import from Goodreads or StoryGraph</ButtonLink></p>}
       {library.readOnly && <p role="status" className="bvr-notice">Your library is available to read. Changes are temporarily paused.</p>}
       <form className="bvr-private" onSubmit={event => { event.preventDefault(); submit(); }}><fieldset disabled={library.readOnly || command.pending}><legend className="bv-sr-only">Book details</legend>
-        <TextField label="Title" required maxLength={500} value={title} onChange={event => { setTitle(event.target.value); setMatches(null); setCatalogue(null); }} />
-        <TextField label="Author (optional)" maxLength={500} value={author} onChange={event => { setAuthor(event.target.value); setMatches(null); setCatalogue(null); }} />
+        <TextField label="Title" required maxLength={500} value={title} onChange={event => { setTitle(event.target.value); setMatches(null); }} />
+        <TextField label="Author (optional)" maxLength={500} value={author} onChange={event => { setAuthor(event.target.value); setMatches(null); }} />
         <Button kind="primary" type="submit" busy={command.pending}>{command.pending ? "Checking…" : "Add a book"}</Button></fieldset></form>
       {matches && <section className="bvr-notice" aria-labelledby="bvr-matches"><h2 id="bvr-matches" className="bvr-matches">A title like this is already in your library.</h2><p>Names are not identities. Open an existing entry, or create a separate one if this is a different book.</p>
         <ListRows>{matches.map(entry => <ListRow key={entry.id} to={`/my-books/${entry.id}`} chevron title={entry.private_title} detail={entry.private_author || undefined} />)}</ListRows>
         <Button kind="secondary" disabled={library.readOnly || command.pending} onClick={() => submit(true)}>Create a separate private book</Button></section>}
-      {catalogue && <section className="bvr-notice" aria-labelledby="bvr-catalogue"><h2 id="bvr-catalogue" className="bvr-matches">Is it this one?</h2>
-        <ListRows>{catalogue.map(book => <ListRow key={book.id} to={`/book/${book.id}`} chevron title={book.title} detail={book.authors?.join(", ") || undefined} />)}</ListRows>
-        <Button kind="secondary" disabled={library.readOnly || command.pending} onClick={() => submit(true)}>No, add a private copy</Button></section>}
       {command.error && <p role="alert" className="bvr-error">{command.error}</p>}
       {prefill?.returnTo?.startsWith("/browse?") && <div><ButtonLink kind="text" to={prefill.returnTo}>Back to search</ButtonLink></div>}
     </div>
