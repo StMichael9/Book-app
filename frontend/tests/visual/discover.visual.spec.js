@@ -37,8 +37,25 @@ for (const [theme, width, height] of VARIANTS) {
     await page.getByRole("button", { name: /Sort and filters/ }).click();
     const sheet = page.getByRole("dialog", { name: "Sort and filters" });
     await expect(sheet).toBeVisible();
-    await page.waitForTimeout(400);
+    await sheet.evaluate(node => Promise.all(node.getAnimations().map(animation => animation.finished)));
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await shoot(page, "sheet", width, theme, sheet);
+  });
+  test(`discover, the More genres sheet ${suffix}`, async ({ page }) => {
+    await open(page, "/browse");
+    await page.getByRole("button", { name: "More genres" }).click();
+    const sheet = page.getByRole("dialog", { name: "Genres" });
+    await expect(sheet).toBeVisible();
+    await sheet.getByRole("checkbox", { name: "Poetry", exact: true }).check();
+    // Wait for the sheet's open animation to finish (or its reduced-motion fade) so the picture is of the settled sheet.
+    await sheet.evaluate(node => Promise.all(node.getAnimations().map(animation => animation.finished)));
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await shoot(page, "genres-sheet", width, theme, sheet);
+  });
+  test(`discover, several genres chosen ${suffix}`, async ({ page }) => {
+    await open(page, "/browse?tag=poetry&tag=fantasy&tags_match=any");
+    await expect(page.getByRole("group", { name: "Active filters" })).toBeVisible();
+    await shoot(page, "genres-chosen", width, theme);
   });
   test(`discover, after filtering ${suffix}`, async ({ page }) => {
     await open(page, "/browse?view=all&min_pages=60&max_pages=220&year_from=2023&for_me=1");

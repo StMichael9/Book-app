@@ -838,7 +838,10 @@ test.describe("Members tab", () => {
     await expect(panel.getByRole("status")).toHaveText("Sharing on");
     expect(sent(app, "PATCH", "/clubs/5/me")[0].body).toEqual({ share_progress: true });
     await expect(panel.getByRole("listitem").nth(1)).toContainText("owner · p. 212");
-    await panel.getByRole("switch", { name: "Share my progress" }).uncheck({ force: true });
+    // The switch ignores a tap while its save is still finishing: wait until it is settled and on before turning it off.
+    const share = panel.getByRole("switch", { name: "Share my progress" });
+    await expect(share).toBeChecked(); await expect(share).not.toHaveAttribute("aria-busy", /.*/);
+    await share.uncheck({ force: true });
     await expect(panel.getByRole("status")).toHaveText("Sharing off");
     expect(sent(app, "PATCH", "/clubs/5/me").map(request => request.body)).toEqual([{ share_progress: true }, { share_progress: false }]);
   });

@@ -25,6 +25,7 @@ export function getBooks(params = {}) {
   if (["popular", "mix", "newest", "title"].includes(requestParams.sort)) searchParams.set("sort", requestParams.sort);
   // Discover's filters (T88): lengths, years, "for me" ordering and hiding anything already in My Books.
   for (const name of ["min_pages", "max_pages", "year_from", "year_to"]) if (Number.isInteger(requestParams[name])) searchParams.set(name, String(requestParams[name]));
+  if (requestParams.tags_match === "any" || requestParams.tags_match === "all") searchParams.set("tags_match", requestParams.tags_match);
   if (requestParams.for_me === true) searchParams.set("for_me", "1");
   if (requestParams.exclude_saved === true) searchParams.set("exclude_saved", "true");
   if (requestParams.author) searchParams.set("author", requestParams.author);

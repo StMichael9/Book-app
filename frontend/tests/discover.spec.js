@@ -13,7 +13,10 @@ test.describe("signed in", () => {
     await expect(page.getByText("Find your next chapter.")).toHaveCount(0);
     const tabs = page.getByRole("tablist", { name: "Genres" });
     await expect(tabs.getByRole("tab").first()).toHaveText("All");
-    await expect(tabs.getByRole("tab", { name: "Fantasy" })).toBeVisible();
+    // All, then the reader's own top five genres from /discover, then "More genres": the other genres are not tabs.
+    await expect(tabs.getByRole("tab")).toHaveText(["All", "Fantasy", "Historical fiction", "Literary fiction", "Mystery & crime", "Romance"]);
+    await expect(tabs.getByRole("tab", { name: "Science fiction" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "More genres" })).toBeVisible();
     await expect(page.getByRole("tab", { name: "All", selected: true })).toBeVisible();
     // One field for titles and authors: no Title/Author switch.
     await expect(page.getByRole("combobox", { name: "Search books by title or author" })).toHaveAttribute("placeholder", "Search books by title or author");
@@ -139,6 +142,73 @@ test.describe("signed in", () => {
     expect(await tabs.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
   });
 
+  test("More genres opens a sheet of every genre, the reader's own first, and several can be ticked to show books in any of them", async ({ page, app }) => {
+    await page.goto("/browse");
+    const more = page.getByRole("button", { name: "More genres" });
+    await more.click();
+    const sheet = page.getByRole("dialog", { name: "Genres" });
+    await expect(sheet.getByRole("heading", { name: "Your genres", exact: true })).toBeVisible();
+    await expect(sheet.getByRole("heading", { name: "All genres", exact: true })).toBeVisible();
+    await expect(sheet.getByRole("checkbox")).toHaveCount(28);
+    await expect(sheet.getByRole("checkbox").first()).toHaveAccessibleName("Fantasy");
+    await expect(sheet.getByRole("button", { name: "Show books", exact: true })).toBeVisible();
+    await expect(sheet.getByRole("button", { name: "Clear", exact: true })).toBeDisabled();
+    await sheet.getByRole("checkbox", { name: "Poetry", exact: true }).check();
+    await sheet.getByRole("checkbox", { name: "Fantasy", exact: true }).check();
+    await expect(sheet.getByRole("button", { name: "Show books (2 genres)" })).toBeVisible();
+    await sheet.getByRole("button", { name: "Show books (2 genres)" }).click();
+    await expect(sheet).toBeHidden();
+    await expect(more).toBeFocused();
+    expect(new URL(page.url()).searchParams.getAll("tag")).toEqual(["poetry", "fantasy"]);
+    expect(new URL(page.url()).searchParams.get("tags_match")).toBe("any");
+    await expect.poll(() => app.requests.some(request => request.path === "/books" && request.all.getAll("tag").join() === "poetry,fantasy" && request.params.tags_match === "any")).toBe(true);
+    const chips = page.getByRole("group", { name: "Active filters" });
+    await expect(chips.getByRole("button", { name: "Remove Fantasy" })).toBeVisible();
+    await expect(chips.getByRole("button", { name: "Remove Poetry" })).toBeVisible();
+    // Removing one leaves a single genre (its tab), and no tags_match.
+    await chips.getByRole("button", { name: "Remove Poetry" }).click();
+    await expect(page).toHaveURL(/tag=fantasy$/);
+    await expect(page.getByRole("tab", { name: "Fantasy", selected: true })).toBeVisible();
+    // Several again, then Clear all drops every genre and returns to the shelves.
+    await more.click();
+    await sheet.getByRole("checkbox", { name: "Poetry", exact: true }).check();
+    await sheet.getByRole("button", { name: /Show books/ }).click();
+    await chips.getByRole("button", { name: "Clear all" }).click();
+    await expect(shelf(page, "For you")).toBeVisible();
+    await expect(page).toHaveURL(/\/browse$/);
+    // Clear in the sheet unticks everything.
+    await more.click();
+    await sheet.getByRole("checkbox", { name: "Poetry", exact: true }).check();
+    await sheet.getByRole("button", { name: "Clear", exact: true }).click();
+    await expect(sheet.getByRole("checkbox", { checked: true })).toHaveCount(0);
+  });
+
+  test("a chosen genre that is not in the row appears as the selected tab", async ({ page }) => {
+    await page.goto("/browse?tag=poetry");
+    await expect(page.getByRole("tab", { name: "Poetry", selected: true })).toBeVisible();
+    await expect(page.getByRole("tablist", { name: "Genres" }).getByRole("tab")).toHaveCount(7);
+  });
+
+  test("the sheet's checkboxes work from the keyboard, and focus returns to More genres on Escape", async ({ page }) => {
+    await page.goto("/browse");
+    const more = page.getByRole("button", { name: "More genres" });
+    await more.focus(); await page.keyboard.press("Enter");
+    const sheet = page.getByRole("dialog", { name: "Genres" });
+    await expect(sheet).toBeVisible();
+    await sheet.getByRole("checkbox").first().focus(); await page.keyboard.press("Space");
+    await expect(sheet.getByRole("checkbox").first()).toBeChecked();
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
+    await expect(more).toBeFocused();
+  });
+
+  test("cards show display_title as the title and original_title small underneath", async ({ page }) => {
+    await page.goto("/browse");
+    const card = shelf(page, "For you").locator(".bvb-card--tile").filter({ hasText: "Anna Karenina" });
+    await expect(card.getByRole("heading", { name: "Anna Karenina" })).toBeVisible();
+    await expect(card.locator(".bv-english-title")).toHaveText("Анна Каренина");
+  });
+
   test("a search with no results keeps today's wording", async ({ page, app }) => {
     app.items = [];
     await page.goto("/browse?book=zzzz");
@@ -179,6 +249,8 @@ test.describe("guest", () => {
   test("the guest shelves, no For you, no Your books, and the Goodreads line at the end", async ({ page, app }) => {
     await page.goto("/browse");
     for (const heading of ["Widely read", "Recent", "Short reads", "Classics"]) await expect(shelf(page, heading)).toBeVisible();
+    // The guest row is the five most popular genres.
+    await expect(page.getByRole("tablist", { name: "Genres" }).getByRole("tab")).toHaveText(["All", "Fantasy", "Mystery & crime", "Romance", "Science fiction", "Thriller"]);
     await expect(shelf(page, "Classics").getByText("At least fifty years old")).toBeVisible();
     await expect(page.getByText("For you", { exact: true })).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Leaving Goodreads? See how moving works" })).toBeVisible();

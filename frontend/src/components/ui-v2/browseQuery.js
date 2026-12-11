@@ -15,6 +15,8 @@ export function readBrowseQuery(params, signedIn) {
   // A shared link can carry ?q= : one phrase that is looked for in titles and authors.
   const query = (params.get("q") || "").trim();
   const tags = [...new Set(params.getAll("tag").filter(Boolean))];
+  // Several genres mean "any of them" when the address says so (Discover sends it); without it they keep the catalogue's old "all of them".
+  const tagsMatch = tags.length > 1 && params.get("tags_match") === "any" ? "any" : null;
   const page = Math.max(1, parseInt(params.get("page"), 10) || 1);
   // An author in the address is a filter (More by …), not a typed search; only a title or phrase is a search.
   const searching = Boolean(book || query);
@@ -26,7 +28,7 @@ export function readBrowseQuery(params, signedIn) {
   const forMe = signedIn && !searching && params.get("for_me") === "1";
   const defaultSort = searching ? "best" : signedIn ? "for_you" : "popular";
   const sort = SORTS.includes(asked) ? asked : forMe ? "for_you" : defaultSort;
-  return { book, author, query, tags, page, searching, all, minPages, maxPages, yearFrom, yearTo, hideSaved, sort, defaultSort };
+  return { book, author, query, tags, tagsMatch, page, searching, all, minPages, maxPages, yearFrom, yearTo, hideSaved, sort, defaultSort };
 }
 
 // The filters that turn the shelves into one grid (a different sort does too: the shelves have no order to change).
@@ -47,6 +49,6 @@ export function browseRequestParams(query, cacheScope) {
     ...(signedIn && query.sort === "for_you" ? { for_me: true } : {}),
     ...(query.minPages != null ? { min_pages: query.minPages } : {}), ...(query.maxPages != null ? { max_pages: query.maxPages } : {}),
     ...(query.yearFrom != null ? { year_from: query.yearFrom } : {}), ...(query.yearTo != null ? { year_to: query.yearTo } : {}),
-    ...(query.hideSaved ? { exclude_saved: true } : {}),
+    ...(query.hideSaved ? { exclude_saved: true } : {}), ...(query.tagsMatch ? { tags_match: query.tagsMatch } : {}),
   };
 }
