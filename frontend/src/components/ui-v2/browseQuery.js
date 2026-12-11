@@ -38,14 +38,12 @@ export const browseScope = (signedIn, generation, preferencesVersion, shelfRevis
 export const browseKey = (scope, queryKey, preferencesVersion) => `browse:${scope}:${queryKey}:${preferencesVersion}`;
 export const discoverKey = (scope, preferencesVersion) => `discover:${scope}:${preferencesVersion}`;
 
-// Everyone (guests and signed-in readers, Michael 2 Dec) gets the mix by default: 5 recent books for every hot classic. A reader who
-// picks Widely read themselves gets plain popularity.
+// Guests default to Widely read (sort=popular, as the Discover brief approved by Michael 10 Dec), signed-in readers to For you (for_me=1).
 export function browseRequestParams(query, cacheScope) {
   const signedIn = cacheScope !== "public";
-  const picked = SORTS.includes(query.sort) && query.sort !== query.defaultSort;
   return {
     book: query.book, author: query.author, q: query.query, tags: query.tags, page: query.page, size: 20, cacheScope,
-    ...(picked ? { sort: query.sort } : query.sort === "popular" && !query.searching ? { sort: "mix" } : {}),
+    ...(SORTS.includes(query.sort) ? { sort: query.sort } : {}),
     ...(signedIn && query.sort === "for_you" ? { for_me: true } : {}),
     ...(query.minPages != null ? { min_pages: query.minPages } : {}), ...(query.maxPages != null ? { max_pages: query.maxPages } : {}),
     ...(query.yearFrom != null ? { year_from: query.yearFrom } : {}), ...(query.yearTo != null ? { year_to: query.yearTo } : {}),

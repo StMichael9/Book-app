@@ -165,13 +165,13 @@ test.describe("guest", () => {
     await expect(sheet.getByRole("heading", { name: "Your books", exact: true })).toHaveCount(0);
   });
 
-  test("a guest's grid uses the mix by default and the guest's See all", async ({ page, app }) => {
+  test("a guest's grid defaults to Widely read and the guest's See all", async ({ page, app }) => {
     await page.goto("/browse");
     await shelf(page, "Classics").getByRole("button", { name: /See all/ }).click();
     expect(new URL(page.url()).searchParams.get("year_to")).toBe(String(GUEST.shelves[3].query.year_to));
     await expect(tiles(page).first()).toBeVisible();
     await expect(page.getByRole("group", { name: "Active filters" }).getByRole("button", { name: "Remove Classics" })).toBeVisible();
     await page.goto("/browse?tag=fantasy");
-    await expect.poll(() => books(app, { tag: "fantasy", sort: "mix" }).length).toBeGreaterThan(0);
+    await expect.poll(() => books(app, { tag: "fantasy", sort: "popular" }).length).toBeGreaterThan(0);
   });
 });

@@ -118,7 +118,7 @@ export function BrowsePage() {
   const scope = browseScope(auth.isAuthenticated, auth.sessionGeneration, reader.preferencesVersion, 0);
   // The shelves ("All", no search, no filters) come from /discover; anything else is one grid from /books. The count line always has a total.
   const shelfRequest = useRequest(() => getDiscover({ cacheScope: scope }), discoverKey(scope, reader.preferencesVersion), !auth.isLoading && !grid);
-  const everything = useRequest(async () => catalogueResponse(await getBooks({ size: 1, sort: "mix", cacheScope: scope })), `browse-total:${scope}`, !auth.isLoading && !grid);
+  const everything = useRequest(async () => catalogueResponse(await getBooks({ size: 1, sort: "popular", cacheScope: scope })), `browse-total:${scope}`, !auth.isLoading && !grid);
   const request = useRequest(async () => catalogueResponse(await getBooks(browseRequestParams(browse, scope))), browseKey(scope, queryKey, reader.preferencesVersion), !auth.isLoading && grid);
   const guestOrder = !auth.isAuthenticated && !searching && browse.sort === "popular" && !narrowed;
   const items = guestOrder ? firstImpressionOrder(request.data?.items || []) : request.data?.items || [];

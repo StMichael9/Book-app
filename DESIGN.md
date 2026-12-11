@@ -221,7 +221,7 @@ Bookvane is a reading home printed on ivory paper, bound in green cloth at its t
 - sections on soft sheets one step lighter than the page
 - one green for the action that matters
 
-The only saturated material is bookcloth. A full-width cloth band frames the top of Home and My Books, the two places a reader comes back to. Everywhere else, and behind every cover, is paper.
+The only saturated material is bookcloth. A full-width cloth band frames the top of the three reading tabs, Home, Discover and My Books, the places a reader comes back to. Everywhere else, and behind every cover, is paper.
 
 The shared unit is the book. A book with artwork sits in a 2:3 frame. A book without artwork becomes a typographic jacket in bookcloth with a spine stripe. The cloth jacket always paints first, and the artwork fades in over it, so nothing jumps and nothing is ever grey. A book's own colours are never competed with: no cover ever sits on cloth.
 
@@ -229,7 +229,7 @@ Libre Caslon Display carries headings and book titles at large, generous sizes w
 
 **Key Characteristics:**
 - Ivory paper (light) and warm ink-brown (dark), green-black ink.
-- A bookcloth band at the top of Home and My Books only.
+- A bookcloth band at the top of the three reading tabs only: Home, Discover, My Books.
 - Covers first: cloth jackets paint first, artwork reveals over them.
 - One primary action per screen; everything else behind a menu or a tab.
 - Pill controls on a 44px hit size, a rust focus ring on every control.
@@ -242,7 +242,7 @@ Libre Caslon Display carries headings and book titles at large, generous sizes w
 
 ## Colors
 
-A paper-and-ink palette with one working green, a cloth band for two pages, a rust focus ring, and six bookcloth colours reserved for books and readers.
+A paper-and-ink palette with one working green, a cloth band for the three reading tabs, a rust focus ring, and six bookcloth colours reserved for books and readers.
 
 ### Primary
 - **Bookbinder Green** (`green`; pale sage `green-dark` in dark mode): the action colour.
@@ -252,7 +252,7 @@ A paper-and-ink palette with one working green, a cloth band for two pages, a ru
   - Uses: secondary and icon buttons, unselected chips and tabs, the switch when off, the progress track, loading bars, icon medallions.
 
 ### The Cloth Band
-- **Band** (`band`, deepened to `band-dark` in dark mode): the full-width cloth at the top of Home and My Books. It holds the header, the greeting or page title, and on My Books the shelf tabs.
+- **Band** (`band`, deepened to `band-dark` in dark mode): the full-width cloth at the top of Home, Discover and My Books. It holds the header, the greeting or page title, and on Discover the genre tabs and on My Books the shelf tabs.
 - **On band** (`on-band`): text, the wordmark, the active nav link, the filled button and the selected tab on the band. Other controls on the band use on-band at 12% as their fill.
 - **Band muted** (`band-muted`): secondary text and inactive nav links on the band (5.6:1 light, 6.3:1 dark).
 
@@ -273,7 +273,7 @@ Six fixed cloths, the same in both themes: green, rust, ink blue, mustard, plum,
 - **Danger** (`danger` / `danger-dark`): destructive actions and field errors.
 
 ### Named Rules
-**The Cloth Frame Rule.** The cloth band appears at the top of Home and the top of My Books, and nowhere else. It never fills a button, a card, a banner or a book page.
+**The Cloth Frame Rule.** The cloth band appears at the top of the three reading tabs (Home, Discover, My Books), and nowhere else. It never fills a button, a card, a banner or a book page.
 
 **The Paper Under Covers Rule.** A cover, jacket or spine never sits directly on the cloth band.
 
@@ -514,7 +514,7 @@ Tests check what a reader sees and does, so a redesign changes tests only where 
 - **Do** take every spacing, radius, size, colour and timing from a `--bv-*` token.
 - **Do** keep one primary action per screen and put the rest behind the ⋯ menu or a tab.
 - **Do** paint the cloth jacket first and reveal the artwork over it.
-- **Do** keep the cloth band to Home and My Books, and put every cover on paper or a sheet.
+- **Do** keep the cloth band to the three reading tabs (Home, Discover, My Books), and put every cover on paper or a sheet.
 - **Do** give every control a 44px hit area and the rust focus ring.
 - **Do** use Caslon at 17px or larger, and Source Sans for everything else.
 
@@ -524,7 +524,7 @@ Tests check what a reader sees and does, so a redesign changes tests only where 
 - **Don't** underline links at rest.
 - **Don't** put two trailing elements in a row, or more than one action on a card.
 - **Don't** use grey placeholders; loading is cloth.
-- **Don't** put the cloth band on book pages, Discover, the reading page, clubs or Settings.
+- **Don't** put the cloth band on book pages, the reading page, clubs or Settings.
 - **Don't** add eyebrow labels, streaks, confetti or bounce.
 - **Don't** add the `update-baselines` label unless you are Michael.
 - **Don't** select a page's private `bv-*` class in a test, or call a rebuild ready before the full frontend suite passes.
