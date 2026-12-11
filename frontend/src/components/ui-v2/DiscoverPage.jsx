@@ -3,6 +3,7 @@ import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Search, SlidersHorizontal, X } from "lucide-react";
 import { getBooks, getDiscover, getMoreBooks, resolveWork } from "../../api/books.js";
 import { ManualBookLink } from "../reading/ExtendedCatalogue.jsx";
+import { Plus } from "lucide-react";
 import { BookCard, Button, Chip, ChipChoiceGroup, ChipRow, Empty, Loading, Sheet, Tabs, useIsPhone } from "../blocks/index.js";
 import WorkCard from "./WorkCard.jsx";
 import SearchSuggest from "./SearchSuggest.jsx";
@@ -35,8 +36,10 @@ function Tile({ book, line, priority, from }) {
   }, [book.id]);
   const warm = () => prefetchBook(book.id);
   const card = { ...book, cover_image_url: book.cover_image_url ?? book.cover_url };
+  // The card's title is the English one when the book has it (display_title); the book's own title sits small underneath (original_title).
+  const shown = book.display_title ? { ...card, title: book.display_title } : card;
   return <li ref={node} onPointerEnter={warm} onTouchStart={warm} onFocus={warm}>
-    <BookCard book={card} priority={priority} to={`/book/${book.id}`} state={{ browseFrom: from, book: bookSummary(book) }} authors={<AuthorLinks authors={book.authors || []} />} note={<EnglishTitle book={book} />} meta={line || undefined}
+    <BookCard book={shown} priority={priority} to={`/book/${book.id}`} state={{ browseFrom: from, book: bookSummary(book) }} authors={<AuthorLinks authors={book.authors || []} />} note={book.display_title ? (book.original_title ? <p className="bv-english-title">{book.original_title}</p> : null) : <EnglishTitle book={book} />} meta={line || undefined}
       mark={{ pressed: Boolean(library.booksById[book.id]?.is_wanted ?? library.booksById[book.id]?.status === "want"), onToggle: () => { if (!reader.busyIds.includes(book.id) && !library.readOnly) reader.saveBook(card, "want"); } }} />
   </li>;
 }
@@ -94,6 +97,24 @@ function DiscoverFilters({ browse, signedIn, onSort, onLength, onPublished, onHi
   </div>;
 }
 
+// "More genres": every genre as a checkbox, the reader's own first. The choice is applied with "Show books".
+function GenresSheet({ open, onClose, genres, own, chosen, onApply }) {
+  const [picked, setPicked] = useState(chosen);
+  const [seen, setSeen] = useState(open);
+  if (open !== seen) { setSeen(open); if (open) setPicked(chosen); }
+  const toggle = key => setPicked(current => (current.includes(key) ? current.filter(item => item !== key) : [...current, key]));
+  const mine = own.filter(genre => genres.some(item => item.key === genre.key));
+  const rest = genres.filter(genre => !mine.some(item => item.key === genre.key));
+  const group = (id, heading, list) => list.length > 0 && <section aria-labelledby={id}><Heading id={id}>{heading}</Heading>
+    <ul className="bvb-rows">{list.map(genre => <li key={genre.key} className="bvb-row"><label className="bvb-row-main bvb-tap bv-genre-check">
+      <input type="checkbox" checked={picked.includes(genre.key)} onChange={() => toggle(genre.key)} /><span className="bvb-row-text"><span className="bvb-row-title">{genre.label}</span></span></label></li>)}</ul></section>;
+  return <Sheet open={open} onClose={onClose} title="Genres" bare>
+    <div className="bv-mybooks-filters">{group("bv-genres-yours", "Your genres", mine)}{group("bv-genres-all", "All genres", rest)}</div>
+    <div className="bvb-sheet-actions"><Button kind="primary" onClick={() => onApply(picked)}>{picked.length ? `Show books (${picked.length} ${picked.length === 1 ? "genre" : "genres"})` : "Show books"}</Button>
+      <Button kind="text" disabled={!picked.length} onClick={() => setPicked([])}>Clear</Button></div>
+  </Sheet>;
+}
+
 export function BrowsePage() {
   const auth = useAuth();
   const library = useUserBooks();
@@ -111,7 +132,8 @@ export function BrowsePage() {
   if (searchDraft.typed !== typed) setSearchDraft({ typed, value: typed });
   const draft = searchDraft.value;
   const setDraft = value => setSearchDraft(current => ({ ...current, value }));
-  const [sheet, setSheet] = useState(false);
+  const [sheet, setSheet] = useState(false), [genreSheet, setGenreSheet] = useState(false);
+  const moreButton = useRef(null);
   // "Start with one book" on the landing page arrives here with the search field focused.
   useEffect(() => { if (location.state?.focusSearch) document.getElementById("bv-search-query")?.focus(); }, [location.state]);
   const grid = showsGrid(browse), narrowed = narrowedBy(browse);
@@ -182,14 +204,15 @@ export function BrowsePage() {
   const publishedOn = option => (option[2].year_from != null ? browse.yearFrom === option[2].year_from && browse.yearTo == null : browse.yearTo === option[2].year_to && browse.yearFrom == null);
   const setPublished = (next, range) => { next.delete("year_from"); next.delete("year_to"); Object.entries(range || {}).forEach(([name, value]) => next.set(name, String(value))); };
   const chips = [
+    ...(tags.length > 1 ? tags.map(key => [`tag:${key}`, labelFor(key) || key, next => { const left = next.getAll("tag").filter(item => item !== key); next.delete("tag"); left.forEach(item => next.append("tag", item)); if (left.length < 2) next.delete("tags_match"); }]) : []),
     ...(author ? [["author", author, next => next.delete("author")]] : []),
     ...LENGTHS.filter(lengthOn).map(option => [`length:${option[0]}`, option[1], next => setRange(next, null, null)]),
     ...publishedOptions().filter(publishedOn).map(option => [`published:${option[0]}`, option[1], next => setPublished(next, null)]),
     ...(browse.hideSaved ? [["hide", "Hide books in My Books", next => next.delete("exclude_saved")]] : []),
   ];
   // The badge counts what narrows the list (not the sort, as on My Books).
-  const filterCount = chips.length + Number(narrowed && !chips.length);
-  const clearFilters = next => { ["author", "min_pages", "max_pages", "year_from", "year_to", "exclude_saved", "sort", "for_me"].forEach(name => next.delete(name)); if (!next.getAll("tag").length && !next.get("book") && !next.get("q")) next.delete("view"); };
+  const filterCount = chips.filter(chip => !chip[0].startsWith("tag:")).length + Number(narrowed && !chips.length);
+  const clearFilters = next => { if (next.getAll("tag").length > 1) { next.delete("tag"); next.delete("tags_match"); } ["author", "min_pages", "max_pages", "year_from", "year_to", "exclude_saved", "sort", "for_me"].forEach(name => next.delete(name)); if (!next.getAll("tag").length && !next.get("book") && !next.get("q")) next.delete("view"); };
   function applySearch(event) {
     event.preventDefault();
     update(next => { next.delete("book"); next.delete("q"); next.delete("sort"); next.delete("for_me"); if (draft.trim()) next.set("book", draft.trim()); else if (!next.getAll("tag").length) next.delete("view"); });
@@ -197,15 +220,25 @@ export function BrowsePage() {
   function pickSort(value) {
     update(next => { next.delete("sort"); next.delete("for_me"); if (value !== browse.defaultSort && value !== "best") { if (value === "for_you") next.set("for_me", "1"); else next.set("sort", value); } }, false);
   }
-  const pickTab = key => update(next => { next.delete("tag"); if (key !== "all") next.append("tag", key); if (key === "all" && !narrowed && !searching && browse.sort === browse.defaultSort) next.delete("view"); });
+  const pickTab = key => update(next => { next.delete("tag"); next.delete("tags_match"); if (key !== "all") next.append("tag", key); if (key === "all" && !narrowed && !searching && browse.sort === browse.defaultSort) next.delete("view"); });
+  function applyGenres(keys) {
+    setGenreSheet(false);
+    update(next => { next.delete("tag"); next.delete("tags_match"); keys.forEach(key => next.append("tag", key)); if (keys.length > 1) next.set("tags_match", "any"); else if (!keys.length && !narrowed && !browse.searching && browse.sort === browse.defaultSort) next.delete("view"); }, false);
+    setTimeout(() => moreButton.current?.focus(), 0);
+  }
   function movePage(number) {
     if (number < 1 || number > pages) return;
     const next = new URLSearchParams(params); next.set("page", String(number)); setParams(next);
     document.getElementById("bv-results-heading")?.focus({ preventScroll: true });
     document.getElementById("bv-results-heading")?.scrollIntoView({ block: "start" });
   }
-  const tabs = [{ id: "all", label: "All" }, ...(genres || []).map(genre => ({ id: genre.key, label: genre.label }))];
-  const tab = tags.length && tabs.some(item => item.id === tags[0]) ? tags[0] : "all";
+  // The row is All plus the reader's own top genres (the most popular ones for guests), both from /discover; a chosen genre that is not among
+  // them still shows, selected. Without /discover's answer yet (a grid opened from an address) the first few of the genre list stand in.
+  const own = (shelfRequest.data?.genres || []).filter(genre => genre?.key && genre.label);
+  const row = (own.length ? own : (genres || []).slice(0, 5)).slice(0, 5);
+  const extra = tags.length === 1 && !row.some(genre => genre.key === tags[0]) && labelFor(tags[0]) ? [{ key: tags[0], label: labelFor(tags[0]) }] : [];
+  const tabs = [{ id: "all", label: "All" }, ...[...row, ...extra].map(genre => ({ id: genre.key, label: genre.label }))];
+  const tab = tags.length === 1 ? tags[0] : tags.length > 1 ? "" : "all";
   const clearAll = () => update(clearFilters, false);
   // A genre far along the row on a phone is scrolled into view (sideways only, so the page does not move).
   useEffect(() => { document.querySelector(".bv-discover [role=tab][aria-selected=true]")?.scrollIntoView({ inline: "center", block: "nearest" }); }, [tab, tabs.length]);
@@ -219,7 +252,7 @@ export function BrowsePage() {
   return <div className="bv-mybooks bv-discover">
     <div className="bv-mybooks-band"><div className="bv-container">
       <div className="bv-mybooks-title"><h1 id="bv-main-title" tabIndex={-1}>Discover</h1></div>
-      <Tabs tone="band" label="Genres" tabs={tabs} value={tab} onChange={pickTab} />
+      <Tabs tone="band" label="Genres" tabs={tabs} value={tab} onChange={pickTab} after={genres?.length > 0 ? <Button kind="secondary" size="compact" className="bv-genre-more" ref={moreButton} onClick={() => setGenreSheet(true)} aria-haspopup="dialog"><Plus aria-hidden="true" />More genres</Button> : null} />
     </div></div>
     <div className="bv-container bv-mybooks-body">
       <div className="bv-mybooks-find">
@@ -259,6 +292,7 @@ export function BrowsePage() {
       </div>
       {!auth.isAuthenticated && !auth.isLoading && <p className="bv-discover-switch"><TextLink to="/switch">{SWITCH_DISCOVER}</TextLink></p>}
     </div>
+    <GenresSheet open={genreSheet} onClose={() => { setGenreSheet(false); setTimeout(() => moreButton.current?.focus(), 0); }} genres={genres || []} own={own} chosen={tags} onApply={applyGenres} />
     <Sheet open={sheet} onClose={() => setSheet(false)} title="Sort and filters" bare>
       <DiscoverFilters browse={browse} signedIn={auth.isAuthenticated} onSort={pickSort}
         onLength={option => update(next => setRange(next, lengthOn(option) ? null : option[2], lengthOn(option) ? null : option[3]), false)}

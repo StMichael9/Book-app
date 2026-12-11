@@ -11,10 +11,11 @@ const run = (from, count, extra) => Array.from({ length: count }, (_, index) => 
 
 export const PERSONAL = {
   personal: true,
+  genres: [["fantasy", "Fantasy"], ["historical_fiction", "Historical fiction"], ["literary_fiction", "Literary fiction"], ["mystery_crime", "Mystery & crime"], ["romance", "Romance"]].map(([key, label]) => ({ key, label })),
   shelves: [
     { key: "for_you", items: [
       card(1, { title: "Piranesi", reason: { kind: "genre", ref: { key: "fantasy", label: "Fantasy" } } }), card(2, { title: "Circe", reason: { kind: "author", ref: { id: 302, name: "Madeline Miller" } } }),
-      card(3, { title: "The Left Hand of Darkness", reason: { kind: "like", ref: { id: 9, title: "Piranesi" } } }), card(4, { title: "The Fifth Season", reason: { kind: "popular" } }), ...run(5, 8)], query: { for_me: 1 } },
+      card(3, { title: "The Left Hand of Darkness", reason: { kind: "like", ref: { id: 9, title: "Piranesi" } } }), card(4, { title: "The Fifth Season", reason: { kind: "popular" } }), card(5, { title: "Анна Каренина", display_title: "Anna Karenina", original_title: "Анна Каренина" }), ...run(6, 7)], query: { for_me: 1 } },
     { key: "because_finished", ref: { book: { id: 9, title: "Klara and the Sun" } }, items: run(20, 8), query: { for_me: 1, tag: "literary_fiction" } },
     { key: "more_by", ref: { author: { id: 302, name: "Madeline Miller" } }, items: run(30, 6), query: { for_me: 1, author: "Madeline Miller" } },
     { key: "genre", ref: { tag: { key: "fantasy", label: "Fantasy" } }, items: run(40, 8), query: { for_me: 1, tag: "fantasy" } },
@@ -27,6 +28,7 @@ export const PERSONAL = {
 };
 export const GUEST = {
   personal: false,
+  genres: [["fantasy", "Fantasy"], ["mystery_crime", "Mystery & crime"], ["romance", "Romance"], ["science_fiction", "Science fiction"], ["thriller", "Thriller"]].map(([key, label]) => ({ key, label })),
   shelves: [
     { key: "widely_read", items: run(80, 8), query: { sort: "popular" } },
     { key: "recent", items: run(60, 8, { published_year: 2025 }), query: { year_from: 2023 } },

@@ -40,6 +40,20 @@ for (const [theme, width, height] of VARIANTS) {
     await page.waitForTimeout(400);
     await shoot(page, "sheet", width, theme, sheet);
   });
+  test(`discover, the More genres sheet ${suffix}`, async ({ page }) => {
+    await open(page, "/browse");
+    await page.getByRole("button", { name: "More genres" }).click();
+    const sheet = page.getByRole("dialog", { name: "Genres" });
+    await expect(sheet).toBeVisible();
+    await sheet.getByRole("checkbox", { name: "Poetry", exact: true }).check();
+    await page.waitForTimeout(400);
+    await shoot(page, "genres-sheet", width, theme, sheet);
+  });
+  test(`discover, several genres chosen ${suffix}`, async ({ page }) => {
+    await open(page, "/browse?tag=poetry&tag=fantasy&tags_match=any");
+    await expect(page.getByRole("group", { name: "Active filters" })).toBeVisible();
+    await shoot(page, "genres-chosen", width, theme);
+  });
   test(`discover, after filtering ${suffix}`, async ({ page }) => {
     await open(page, "/browse?view=all&min_pages=60&max_pages=220&year_from=2023&for_me=1");
     await expect(page.getByRole("group", { name: "Active filters" })).toBeVisible();
