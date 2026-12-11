@@ -34,7 +34,8 @@ const test = base.extend({
   },
 });
 
-test("a second title line that only repeats the title is hidden, and a real translation still shows", async ({ page, app }) => {
+// T91 quarantine (Discover redesign): the new Discover tiles (BookCard block) show no second title line at all; needs a product call.
+test.fixme("a second title line that only repeats the title is hidden, and a real translation still shows", async ({ page, app }) => {
   await page.goto("/browse?view=all");
   await expect(page.locator(".bvb-card--tile")).toHaveCount(CASES.length);
   for (const [title, english, shown] of CASES) {

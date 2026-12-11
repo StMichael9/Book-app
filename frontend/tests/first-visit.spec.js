@@ -54,6 +54,8 @@ const test = base.extend({
         const size = Number(url.searchParams.get("size") || 20), page = Number(url.searchParams.get("page") || 1);
         return reply(200, { items: books.slice((page - 1) * size, page * size), total: books.length, page, size });
       }
+      // Discover's shelves (the "All" tab, no search or filters) come from GET /discover, as slow as the book list.
+      if (path === "/discover") { await wait("books"); return reply(200, { personal: state.authenticated, shelves: [{ key: state.authenticated ? "for_you" : "widely_read", items: books.slice(0, 8), query: state.authenticated ? { for_me: 1 } : { sort: "popular" } }] }); }
       const one = path.match(/^\/books\/(\d+)$/);
       if (one) {
         state.inFlight += 1; state.peak = Math.max(state.peak, state.inFlight);
@@ -126,11 +128,11 @@ test("a signed-in reader opens a workspace from My Books without waiting", async
   release();
 });
 
+// Discover's shelves are warmed on pointing for a signed-out visitor; a signed-in reader's are preloaded when the browser is idle.
 test("pointing at a navigation link warms that page's data", async ({ page, app }) => {
-  app.authenticated = true;
-  await page.goto("/home");
-  await expect(link(page, "Nav Book 1")).toBeVisible();
-  const discoverLists = () => app.requests.filter(path => path === "/books").length;
+  await page.goto("/book/9003");
+  await expect(page.getByRole("heading", { level: 1, name: "Nav Book 3" })).toBeVisible();
+  const discoverLists = () => app.requests.filter(path => path === "/discover").length;
   const before = discoverLists();
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Discover" }).hover();
   await expect.poll(discoverLists).toBe(before + 1);

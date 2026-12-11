@@ -51,6 +51,8 @@ const test = base.extend({
       if (path === "/me/library") return reply(200, { items: [], counts: { all: 0, owned: 0, want: 0, reading: 0, paused: 0, finished: 0, dnf: 0 }, total: url.searchParams.get("facet") === "finished" ? state.finished : 0, next_cursor: null });
       if (/^\/books\/\d+$/.test(path)) return reply(200, BOOKS[Number(path.split("/").at(-1)) - 1] || BOOKS[0]);
       if (path === "/books") return reply(200, { items: BOOKS, total: 3, page: 1, size: 20 });
+      // Discover's shelves (the "All" tab, no search or filters) come from GET /discover.
+      if (path === "/discover") return reply(200, { personal: true, shelves: [{ key: "for_you", items: BOOKS, query: { for_me: 1 } }] });
       if (path === "/me/profile" && method === "GET") return reply(200, state.profile);
       if (path === "/me/profile" && method === "PATCH") {
         const next = { ...state.profile };

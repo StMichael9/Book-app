@@ -67,6 +67,8 @@ const test = base.extend({
       }
       if (path === "/books/1") return reply(200, book);
       if (path === "/books") return reply(200, { items: [book], total: 1, page: 1, size: 20 });
+      // Discover's shelves (the "All" tab, no search or filters) come from GET /discover.
+      if (path === "/discover") return reply(200, { personal: app.authenticated, shelves: [{ key: app.authenticated ? "for_you" : "widely_read", items: [book], query: app.authenticated ? { for_me: 1 } : { sort: "popular" } }] });
       if (path === "/autocomplete/tags/batch") return reply(200, [tag]);
       if (path === "/autocomplete/tags") return reply(200, url.searchParams.get("q") === "fantasy" ? [tag] : []);
       // Cards prefetch their book when seen; these fixtures hold no book pages, so the prefetch is answered with a quiet 404.
@@ -255,7 +257,7 @@ test("a reset link can be consumed once through the production entry", async ({ 
 
 test("ordinary discovery has one shared library read and one startup refresh", async ({ page, app }) => {
   await page.goto("/browse?view=all"); await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
-  await expect(page.getByRole("button", { name: "Add Browser-only book to Want to read" })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Want to read: Browser-only book" })).toBeEnabled();
   expect(app.requests.filter(r => r.path === "/me/books")).toHaveLength(1);
   expect(app.requests.filter(r => r.path === "/auth/refresh")).toHaveLength(1);
   expect(app.requests.filter(r => r.path === "/books")).toHaveLength(1);

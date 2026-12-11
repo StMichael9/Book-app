@@ -29,6 +29,8 @@ const test = base.extend({
       if (path === "/me/reading-capabilities") return reply(200, { enabled: true, writable: true, contract_version: 1, features: { reading_actions: true, library_import: state.libraryImport } });
       if (path === "/me/home") return reply(200, { current_reads: [], reading_count: 0, paused_count: 0 });
       if (path === "/books") return reply(200, { items: books, total: books.length, page: 1, size: 30 });
+      // Discover's shelves (the "All" tab, no search or filters) come from GET /discover.
+      if (path === "/discover") return reply(200, { personal: false, shelves: [{ key: "widely_read", items: books.slice(0, 8), query: { sort: "popular" } }] });
       if (/^\/books\/\d+$/.test(path)) return reply(200, books[Number(path.split("/").at(-1)) - 1]);
       if (path === "/me/library") {
         const items = [...state.entries.values()];

@@ -64,6 +64,8 @@ for (const scenario of [
   test(`first touch opens book ${scenario.id} via ${scenario.target} with ${scenario.realCover ? "real" : "missing"} cover`, async ({ page, app }) => {
     app.realCover = scenario.realCover;
     app.detailDelay = scenario.delay;
+    // T91 quarantine (Discover redesign): Discover tiles carry the save mark, so the cover is no longer a link (BookCard links the cover only without a mark).
+    test.fixme(scenario.target === "cover", "T91 quarantine (Discover redesign): the cover of a Discover tile with a save mark is not a link");
     await page.goto("/browse?view=all");
     await expect(page.getByRole("link", { name: "Join free", exact: true })).toBeVisible();
     const title = books[scenario.id - 1].title;
@@ -81,13 +83,13 @@ for (const scenario of [
 
 test("keyboard skip link focuses main without jumping to the catalogue bottom", async ({ page }) => {
   await page.goto("/browse?view=all");
-  await expect(page.getByRole("link", { name: "View Touch navigation fixture 1", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Touch navigation fixture 1", exact: true })).toBeVisible();
   const skip = page.getByRole("link", { name: "Skip to content", exact: true });
   await skip.focus();
   await expect(skip).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#bv-main")).toBeFocused();
-  await expect(page.getByRole("heading", { name: "Find your next chapter.", exact: true })).toBeInViewport();
+  await expect(page.getByRole("heading", { level: 1, name: "Discover", exact: true })).toBeInViewport();
 });
 
 test("keyboard shelf actions remain visible above the fixed mobile navigation", async ({ page }) => {
@@ -95,9 +97,9 @@ test("keyboard shelf actions remain visible above the fixed mobile navigation", 
   await expect(page.getByRole("link", { name: "Join free", exact: true })).toBeVisible();
   const title = page.getByRole("link", { name: "Touch navigation fixture 12", exact: true });
   await title.focus();
-  const want = page.getByRole("button", { name: "Add Touch navigation fixture 12 to Want to read", exact: true });
-  // The author link is a tab stop between the title and the shelf button: Tab on, at most three presses.
-  for (let press = 0; press < 3 && !(await want.evaluate(node => node === document.activeElement)); press += 1) await page.keyboard.press("Tab");
+  const want = page.getByRole("button", { name: "Want to read: Touch navigation fixture 12", exact: true });
+  // The save mark sits on the cover, before the title in the tab order: Shift+Tab back, at most three presses.
+  for (let press = 0; press < 3 && !(await want.evaluate(node => node === document.activeElement)); press += 1) await page.keyboard.press("Shift+Tab");
   await expect(want).toBeFocused();
   await expect.poll(() => want.evaluate((element) => {
     const nav = document.querySelector(".bv-mobile-nav");

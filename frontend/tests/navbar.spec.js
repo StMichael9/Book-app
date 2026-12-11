@@ -23,6 +23,8 @@ const test = base.extend({
       if (path === "/me/profile") { if (state.holdProfile) await state.holdProfile; return reply(200, { display_name: "Rae", bio: null, initials: "R", handle: null, profile_public: false, show_prompt: false, reading_since: 2026 }); }
       if (path === "/me/reading-capabilities") { if (state.holdCaps) await state.holdCaps; return reply(200, { enabled: true, writable: true, contract_version: 1, features: { reading_actions: true } }); }
       if (path === "/books") return reply(200, { items: books, total: books.length, page: 1, size: 24 });
+      // Discover's shelves (the "All" tab, no search or filters) come from GET /discover.
+      if (path === "/discover") return reply(200, { personal: false, shelves: [{ key: "widely_read", items: books.slice(0, 8), query: { sort: "popular" } }] });
       if (/^\/books\/\d+$/.test(path)) return reply(200, { ...books[0], description: null });
       if (path === "/me/library/lookup") return reply(200, { items: body(request).book_ids.map(id => ({ book_id: id, entry_id: null, version: null, is_owned: false, is_wanted: false, reading_state: null })) });
       if (path === "/me/library") return reply(200, { items: [], counts: { all: 0, owned: 0, want: 0, reading: 0, paused: 0, finished: 0, dnf: 0 }, total: 0, next_cursor: null, facets: {}, index: null });
@@ -153,15 +155,15 @@ test("header search goes to Discover's search on Enter, and an empty Enter does 
   await search.fill("dune messiah");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/browse\?q=dune(\+|%20)messiah$/);
-  // Discover has its own search box, so the header one is left out there.
-  await expect(page.getByRole("combobox", { name: "Search books" })).toHaveCount(0);
+  // Discover has its own search box ("Search books by title or author"), so the header one is left out there.
+  await expect(page.getByRole("combobox", { name: "Search books", exact: true })).toHaveCount(0);
 });
 
 test("the header search is not shown on a phone", async ({ page, app: _app }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/browse?view=all");
   await expect(page.locator("#bv-main")).toBeVisible();
-  await expect(page.getByRole("combobox", { name: "Search books" })).toBeHidden();
+  await expect(page.locator(".bv-header").getByRole("combobox", { name: "Search books" })).toBeHidden();
 });
 
 test("the avatar is an empty circle until the profile loads, then the initial", async ({ page, app }) => {
