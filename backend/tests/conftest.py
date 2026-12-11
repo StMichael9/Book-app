@@ -21,6 +21,20 @@ def _resolve_test_database_url() -> str | None:
     return os.getenv("TEST_DATABASE_URL")
 
 
+# A test module may `import models` / `import database` at its top; that binds the engine at collection time, before any fixture
+# runs. Point the app at the test database now, so no import order can bind the app (dev) database.
+APP_DATABASE_URL = os.getenv("DATABASE_URL")   # the configured application database, kept for the "not the app database" check
+if _resolve_test_database_url():
+    os.environ["DATABASE_URL"] = _resolve_test_database_url()
+
+
+def refuse_non_test_engine(engine, test_database_url: str) -> None:
+    """Fails the run when `engine` is not the test database (host, port, name): called before the fixtures delete anything."""
+    bound, wanted = engine.url, make_url(test_database_url)
+    if (bound.host, bound.port, bound.database) != (wanted.host, wanted.port, wanted.database):
+        pytest.fail(f"Refusing to wipe tables: the app engine is bound to {bound.host}:{bound.port}/{bound.database}, not the test database.")
+
+
 def pytest_configure(config):
     config.addinivalue_line("markers", "perf: wall-clock performance test; CI runs `pytest -m \"not perf\"` (shared runners are too noisy), the laptop runs it")
 
@@ -71,7 +85,7 @@ def test_database_url() -> str:
     test_url = make_url(database_url)
     if not test_url.database or "test" not in test_url.database.lower():
         pytest.fail("The test database name must contain 'test'.")
-    production_url = os.getenv("DATABASE_URL")
+    production_url = APP_DATABASE_URL
     if production_url:
         live_url = make_url(production_url)
         if (test_url.host, test_url.port, test_url.database) == (
@@ -113,6 +127,7 @@ def app_modules(test_database_url: str):
 def db_session(app_modules) -> Session:
     database = app_modules["database"]
     models = app_modules["models"]
+    refuse_non_test_engine(database.engine, os.environ["TEST_DATABASE_URL"])
 
     with database.engine.begin() as connection:
         connection.execute(text("CREATE EXTENSION IF NOT EXISTS pg_trgm"))
