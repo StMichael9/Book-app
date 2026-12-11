@@ -31,6 +31,7 @@ SHELF_SIZE = 12
 CAP_LIKE = 3               # at most this many For you items share the one "because you liked" book
 CAP_REF = 4                # ... and this many share any other single reason (one genre, one author)
 TOP_GENRES = 5
+POPULAR_POOL = 2000        # the genre tab row counts tags over this many of the most popular books
 FOR_YOU_FIRST = 6          # books the For you shelf claims before the specific shelves choose
 MIN_SHELF = 1              # a shelf with fewer books than this is dropped
 RECENT_YEARS = 3
@@ -306,12 +307,14 @@ def _render(db: Session, shelves: list[dict], personal: bool, genres: list[dict]
 
 
 def popular_genres(db: Session) -> list[dict]:
-    """The genres with the most listed, complete books (the tab row for guests and for readers with no signal), once a day."""
+    """The genres with the most POPULAR books (the tab row for guests and for readers with no signal), once a day: tags are counted only
+    over the POPULAR_POOL most popular listed, complete books, so a huge genre of little-read books loses to a smaller, well-read one."""
     cached = catalogue_cache.get(("topgenres",))
     if cached is not None:
         return cached
-    rows = db.execute(select(Tag.name).select_from(book_tags).join(Tag, Tag.id == book_tags.c.tag_id).join(Book, Book.id == book_tags.c.book_id)
-                      .where(Tag.type == TagType.genre, Tag.name.in_(GENRE_KEYS), Book.is_listed.is_(True), Book.is_complete.is_(True))
+    popular = select(Book.id).where(Book.is_listed.is_(True), Book.is_complete.is_(True))         .order_by(Book.popularity.desc().nulls_last(), Book.id).limit(POPULAR_POOL).subquery()
+    rows = db.execute(select(Tag.name).select_from(popular).join(book_tags, book_tags.c.book_id == popular.c.id)
+                      .join(Tag, Tag.id == book_tags.c.tag_id).where(Tag.type == TagType.genre, Tag.name.in_(GENRE_KEYS))
                       .group_by(Tag.name).order_by(func.count().desc(), Tag.name).limit(TOP_GENRES)).all()
     genres = [{"key": name, "label": genre_label(name) or name} for (name,) in rows]
     catalogue_cache.put(("topgenres",), genres, FLOOR_TTL)
