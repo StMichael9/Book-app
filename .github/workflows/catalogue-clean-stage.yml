@@ -67,7 +67,7 @@ jobs:
       PROTECT_FROM_ID: ${{ inputs.protect_from_id }}
       SKIP_UNLIST: ${{ inputs.skip_unlist }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
