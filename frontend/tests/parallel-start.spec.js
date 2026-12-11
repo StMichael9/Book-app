@@ -71,7 +71,7 @@ const test = base.extend({
       if (/^\/me\/library\/\d+\/attempts$/.test(path)) return reply(200, { items: [], next_cursor: null });
       if (/\/description$/.test(path)) return reply(404, { detail: "Not found" });
       // Discover's first view is its shelves (GET /discover); a grid (?view=all, a search, a genre) is GET /books.
-      if (path === "/discover") return reply(200, { personal: true, shelves: [{ key: "for_you", items: Array.from({ length: 8 }, (_, index) => book(9001 + index, `Live Browse ${index + 1}`)), query: { for_me: 1 } }] });
+      if (path === "/discover") return reply(200, { personal: true, reader: true, shelves: [{ key: "for_you", items: Array.from({ length: 8 }, (_, index) => book(9001 + index, `Live Browse ${index + 1}`)), query: { for_me: 1 } }] });
       if (path === "/books") {
         const items = Array.from({ length: 20 }, (_, index) => book(9001 + index, `Live Browse ${index + 1}`));
         return reply(200, { items, total: items.length, page: 1, size: 20 });

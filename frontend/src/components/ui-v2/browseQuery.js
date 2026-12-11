@@ -38,7 +38,8 @@ export const showsGrid = browse => browse.all || browse.searching || browse.tags
 // Personalized ordering and in-flight requests belong to one session, not to every account that is signed in in this app.
 export const browseScope = (signedIn, generation, preferencesVersion, shelfRevision) => (signedIn ? `session:${generation}:${preferencesVersion}:${shelfRevision}` : "public");
 export const browseKey = (scope, queryKey, preferencesVersion) => `browse:${scope}:${queryKey}:${preferencesVersion}`;
-export const discoverKey = (scope, preferencesVersion) => `discover:${scope}:${preferencesVersion}`;
+// `again` is 0 for the first ask (the one the early start and the prefetch make under this key) and 1 for the one re-ask a signed-in reader makes.
+export const discoverKey = (scope, preferencesVersion, again = 0) => `discover:${scope}:${preferencesVersion}:${again}`;
 
 // Guests default to Widely read (sort=popular, as the Discover brief approved by Michael 10 Dec), signed-in readers to For you (for_me=1).
 export function browseRequestParams(query, cacheScope) {
