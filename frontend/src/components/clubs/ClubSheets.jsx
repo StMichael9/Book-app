@@ -120,7 +120,7 @@ export function InviteSheet({ open, onClose, clubId, left }) {
     setPending(false);
   }
   const places = invite?.max_uses != null ? invite.max_uses : left;
-  return <Sheet open={open} onClose={onClose} title="Invite people" primary={{ label: SHARE_INVITE_LINK, busy: pending, props: { onClick: share, disabled: !ready } }}>
+  return <Sheet open={open} onClose={onClose} title="Invite people" focusTitle primary={{ label: SHARE_INVITE_LINK, busy: pending, props: { onClick: share, disabled: !ready } }}>
     {!ready ? <Loading lines={3} /> : <div className="bvb-sheet-form">
       {invite && qr && <div className="bvb-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: qr }} />}
       {invite?.code && <div><p className="bvb-shape-sub">{INVITE_CODE}</p><p className="bvb-code">{invite.code}</p></div>}

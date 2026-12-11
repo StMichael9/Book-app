@@ -32,9 +32,9 @@ export default function ReadingPlanSheet({ clubId, book, fresh = false, onClose,
   return <Sheet open onClose={() => { if (!pending) leave(); }} title={READING_PLAN} focusTitle cancelLabel={fresh ? SKIP : CANCEL} primary={{ label: SAVE_PLAN, busy: pending, props: { disabled: !finish, onClick: save } }}>
     <div className="bvb-sheet-form">
       <TextField label={FINISH_BY} id="bv-plan-finish" type="date" min={today} value={finish} onChange={event => setFinish(event.target.value)} />
-      <div className="bvb-sheet-form"><p className="bvb-shape-sub">{SPLIT_INTO}</p>
+      <div className="bvb-field"><span className="bvb-field-label">{SPLIT_INTO}</span>
         <ChipChoiceGroup label={SPLIT_INTO} name="plan-parts" value={String(count)} onChange={value => setCount(Number(value))} options={sizes.map(size => ({ value: String(size), label: partsLabel(size) }))} />
-        <p className="bvb-shape-sub">{PLAN_HELP}</p></div>
+        <p className="bvb-field-foot"><span>{PLAN_HELP}</span></p></div>
       <ListRows aria-label={READING_PLAN}>{rows.map(row => <ListRow key={row.number} title={part(row.number)} value={row.last ? endBy(shortDate(row.due_on)) : toPage(positionLabel(row.unit, row.value), shortDate(row.due_on))} />)}</ListRows>
       {error && <p className="bvb-field-error" role="alert">{error}</p>}
     </div>

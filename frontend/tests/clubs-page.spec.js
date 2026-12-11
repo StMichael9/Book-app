@@ -1144,10 +1144,16 @@ test("the reading plan sheet does not overflow at 375, and a tab switch keeps fo
   await expect(sheet.getByRole("radio", { name: "2 parts" })).toBeVisible();
   expect(await sheet.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
   await expect(sheet.getByLabel("Finish by")).not.toBeFocused();
+  const skip = page.getByRole("link", { name: "Skip to content" });
+  await expect(sheet.getByRole("heading", { name: "Reading plan" })).toBeFocused(); // focus goes to the title on open
+  await expect(skip).not.toBeFocused();
   await sheet.getByRole("button", { name: "Cancel" }).click();
+  await expect(skip).not.toBeFocused();
+  await expect(page.getByRole("button", { name: "Options for Middlemarch" })).toBeFocused(); // and back to the trigger on close
   const books = tabs(page).getByRole("tab", { name: "Books", exact: true });
   await books.click();
   await expect(books).toBeFocused();
+  await expect(skip).not.toBeFocused();
   await tabs(page).getByRole("tab", { name: "Members", exact: true }).click();
   await expect(tabs(page).getByRole("tab", { name: "Members", exact: true })).toBeFocused();
 });
