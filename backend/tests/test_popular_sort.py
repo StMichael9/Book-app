@@ -41,7 +41,7 @@ def test_popular_keeps_the_text_match_first_and_works_with_filters(client, score
 
 
 def test_unknown_sort_is_rejected(client, scored):
-    assert client.get("/books?sort=newest").status_code == 422
+    assert client.get("/books?sort=bogus").status_code == 422
 
 
 def test_sort_is_part_of_the_anonymous_cache_key(client, scored):

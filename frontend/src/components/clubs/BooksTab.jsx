@@ -3,19 +3,22 @@ import { Link } from "react-router-dom";
 import { advanceClubBook, deleteClubBook, updateClubBook } from "../../api/clubs.js";
 import { GetACopy } from "../ui-v2/primitives.jsx";
 import { authorLabel } from "../ui-v2/data.js";
-import { Button, Cover, ListRow, ListRows, Menu } from "../blocks/index.js";
+import { Plus } from "lucide-react";
+import { Cover, ListRow, ListRows, Menu, RowIcon } from "../blocks/index.js";
 import { ConfirmSheet } from "./ClubSheets.jsx";
-import { monthShort, named, positionLabel, shortDate } from "./clubFormat.js";
-import { ADD_A_BOOK, CANCEL, EDIT_READING_PLAN, FINISH_AND_START, FINISH_CONFIRM, FINISH_THIS_BOOK, NOW_READING, NO_DATE_YET, READ_TOGETHER, REMOVE_BOOK, REMOVE_BOOK_TEXT, REMOVE_FROM_HISTORY, START_READING_NOW, UP_NEXT, byDate, endDate, finishFirstText, finishFirstTitle, finishText, finishTitle, fromDate, removeBookTitle } from "./clubCopy.js";
+import { dayDate, monthShort, named, positionLabel, shortDate } from "./clubFormat.js";
+import { ADD_A_BOOK, CANCEL, EDIT_READING_PLAN, FINISH_AND_START, FINISH_CONFIRM, FINISH_THIS_BOOK, NOW_READING, NO_DATE_YET, READ_TOGETHER, REMOVE_BOOK, REMOVE_BOOK_TEXT, REMOVE_FROM_HISTORY, START_READING_NOW, UP_NEXT, READING_PLAN, SUGGEST_A_BOOK, endBy, part, readTo, finishFirstText, finishFirstTitle, finishText, finishTitle, fromDate, removeBookTitle } from "./clubCopy.js";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
 
-// The reading plan as one line: each part's checkpoint with its date, the next one in bold, then the end.
-function PlanLine({ book, next }) {
-  const items = [...(book.checkpoints || []).map(point => ({ key: `c${point.id}`, text: byDate(positionLabel(point.unit, point.value), point.due_on ? shortDate(point.due_on) : ""), next: next?.id === point.id })),
-    ...(book.ends_on ? [{ key: "end", text: endDate(shortDate(book.ends_on)) }] : [])];
-  if (!items.length) return null;
-  return <span className="bvb-line">{items.map((item, index) => <span key={item.key}>{index > 0 && " · "}{item.next ? <b>{item.text}</b> : item.text}</span>)}</span>;
+// The reading plan, one row per part: "Part n" and where to read to by when, the part the club is on marked with the rust dot, and the part's own label when it has one.
+function PlanRows({ book, next }) {
+  const points = book.checkpoints || [];
+  const rows = [...points.map((point, index) => ({ key: `c${point.id}`, number: index + 1, text: readTo(positionLabel(point.unit, point.value), point.due_on ? dayDate(point.due_on) : ""), label: point.label, current: next?.id === point.id })),
+    ...(book.ends_on ? [{ key: "end", number: points.length + 1, text: endBy(shortDate(book.ends_on)) }] : [])];
+  if (!rows.length) return null;
+  return <ListRows aria-label={READING_PLAN}>{rows.map(row => <ListRow key={row.key} full title={<>{part(row.number)}{row.current && <span className="bv-new-dot" aria-hidden="true" />}</>}
+    detail={<><span className="bvb-line">{row.text}</span>{row.label && <span className="bvb-line">{row.label}</span>}</>} />)}</ListRows>;
 }
 
 // One book: its cover at xs, the title (a link to the book's page, for everyone), the line that goes with it, and, for owners and admins, one ⋯ menu.
@@ -30,7 +33,7 @@ const newestFirst = (a, b) => (b.ends_on || b.starts_on || "").localeCompare(a.e
 const Head = ({ id, action, children }) => <div className="bvb-shape-sechead"><h2 id={id} className="bvb-shape-h3">{children}</h2>{action || null}</div>;
 
 // The Books tab: Now reading with its plan, the vote (on phones), Up next (with Add a book for owners and admins in its heading line), and Read together (the club's history, newest first).
-export default function BooksTab({ clubId, books, current, next, mod, onAddBook, onEditPlan, onChanged, choose = null }) {
+export default function BooksTab({ clubId, books, current, next, mod, onAddBook, onSuggest = null, onEditPlan, onChanged, choose = null }) {
   const upcoming = books.filter(book => book.status === "upcoming"), past = books.filter(book => book.status === "past").sort(newestFirst);
   const [ask, setAsk] = useState(null), [pending, setPending] = useState(false), [error, setError] = useState("");
   const close = () => { setAsk(null); setError(""); };
@@ -48,11 +51,13 @@ export default function BooksTab({ clubId, books, current, next, mod, onAddBook,
     {!ask && error && <p className="bvb-field-error" role="alert">{error}</p>}
     {current && <section aria-labelledby="bv-club-now-h"><Head id="bv-club-now-h">{NOW_READING}</Head>
       <ListRows><BookRow book={current} large menu={mod ? [{ id: "plan", label: EDIT_READING_PLAN, onSelect: onEditPlan }, { id: "finish", label: FINISH_THIS_BOOK, onSelect: () => setAsk({ kind: "finish", book: current }) }, { id: "remove", label: REMOVE_BOOK, danger: true, onSelect: () => setAsk({ kind: "remove", book: current, label: REMOVE_BOOK }) }] : undefined}>
-        <PlanLine book={current} next={next} /></BookRow></ListRows></section>}
+        </BookRow></ListRows><PlanRows book={current} next={next} /></section>}
     {choose}
-    {(upcoming.length > 0 || mod) && <section aria-labelledby="bv-club-up-h"><Head id="bv-club-up-h" action={mod && <Button kind="text" size="compact" onClick={onAddBook}>{ADD_A_BOOK}</Button>}>{UP_NEXT}</Head>
-      {upcoming.length > 0 && <ListRows>{upcoming.map(book => <BookRow key={book.id} book={book} menu={mod ? [startMenu(book), { id: "remove", label: REMOVE_BOOK, danger: true, onSelect: () => setAsk({ kind: "remove", book, label: REMOVE_BOOK }) }] : undefined}>
-        <span className="bvb-line">{book.starts_on ? fromDate(shortDate(book.starts_on)) : NO_DATE_YET}</span>{!mod && <GetACopy book={{ title: book.title, authors: named(book.authors) }} disclosure={false} />}</BookRow>)}</ListRows>}</section>}
+    {(upcoming.length > 0 || mod) && <section aria-labelledby="bv-club-up-h"><Head id="bv-club-up-h">{UP_NEXT}</Head>
+      <ListRows>{upcoming.map(book => <BookRow key={book.id} book={book} menu={mod ? [startMenu(book), { id: "remove", label: REMOVE_BOOK, danger: true, onSelect: () => setAsk({ kind: "remove", book, label: REMOVE_BOOK }) }] : undefined}>
+        <span className="bvb-line">{book.starts_on ? fromDate(shortDate(book.starts_on)) : NO_DATE_YET}</span>{!mod && <GetACopy book={{ title: book.title, authors: named(book.authors) }} disclosure={false} />}</BookRow>)}
+        {mod && <ListRow lead={<RowIcon icon={Plus} />} title={ADD_A_BOOK} onClick={onAddBook} />}
+        {mod && onSuggest && <ListRow lead={<RowIcon icon={Plus} />} title={SUGGEST_A_BOOK} onClick={onSuggest} />}</ListRows></section>}
     {past.length > 0 && <section aria-labelledby="bv-club-past-h"><Head id="bv-club-past-h">{READ_TOGETHER}</Head>
       <ListRows>{past.map(book => <BookRow key={book.id} book={book} menu={mod ? [{ id: "remove", label: REMOVE_FROM_HISTORY, danger: true, onSelect: () => setAsk({ kind: "remove", book, label: REMOVE_FROM_HISTORY }) }] : undefined}>
         <span className="bvb-line">{monthShort(book.ends_on || book.starts_on)}</span></BookRow>)}</ListRows></section>}
