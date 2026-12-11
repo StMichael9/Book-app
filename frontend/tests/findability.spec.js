@@ -102,7 +102,7 @@ test.describe("Clubs in the menu", () => {
   test("signed out there is no Clubs in either menu", async ({ page, app }) => {
     app.guest = true;
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/browse");
+    await page.goto("/browse?view=all");
     await expect(page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Discover" })).toBeVisible();
     await expect(page.getByRole("link", { name: NAV_CLUBS })).toHaveCount(0);
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -220,27 +220,27 @@ test.describe("the /switch links", () => {
 
   test("the footer links to Contact by email", async ({ page, app }) => {
     app.guest = true;
-    await page.goto("/browse");
+    await page.goto("/browse?view=all");
     await expect(page.getByRole("navigation", { name: "Footer" }).getByRole("link", { name: "Contact", exact: true })).toHaveAttribute("href", "mailto:support@bookvane.me");
   });
 
   test("signed out, Discover says the shelf note once and every card's save mark points at it", async ({ page, app }) => {
     app.guest = true;
-    await page.goto("/browse");
-    await expect(page.locator("article.bv-book-card").first()).toBeVisible();
+    await page.goto("/browse?view=all");
+    await expect(page.locator(".bvb-card--tile").first()).toBeVisible();
     const note = "Tap the mark to save a book to Want to read."; // approved by Michael 6 Dec 2026 for Discover
     await expect(page.getByText(note, { exact: true })).toHaveCount(1);
-    await expect(page.locator('article.bv-book-card [data-shelf="want"]').first()).toHaveAccessibleDescription(note);
+    await expect(page.locator('.bvb-card--tile [data-shelf="want"]').first()).toHaveAccessibleDescription(note);
     // Discover's cards carry only the Want to read mark (refresh F); I own it lives on the book page.
-    await expect(page.locator('article.bv-book-card [data-shelf="owned"]')).toHaveCount(0);
+    await expect(page.locator('.bvb-card--tile [data-shelf="owned"]')).toHaveCount(0);
   });
 
   test("Discover shows its link to /switch to signed-out visitors only", async ({ page, app }) => {
     app.guest = true;
-    await page.goto("/browse");
+    await page.goto("/browse?view=all");
     await expect(page.getByRole("link", { name: SWITCH_DISCOVER, exact: true })).toHaveAttribute("href", "/switch");
     app.guest = false;
-    await page.goto("/browse");
+    await page.goto("/browse?view=all");
     await expect(page.getByRole("heading", { name: "Find your next chapter." })).toBeVisible();
     await expect(page.getByRole("link", { name: SWITCH_DISCOVER })).toHaveCount(0);
   });

@@ -76,7 +76,7 @@ test("snapshot shape: 1 to 30 books with only the card fields", () => {
 test("with /books held, Discover shows skeletons and no book; the live list then renders once, with nothing shown before it", async ({ page, app }) => {
   await watchTitles(page);
   const release = hold(app);
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("status", { name: "Loading books" })).toBeVisible();
   await expect(page.locator(".bv-skeleton--cover").first()).toBeVisible();
   await expect(page.getByRole("heading", { level: 3 })).toHaveCount(0);
@@ -93,13 +93,13 @@ test("with /books held, Discover shows skeletons and no book; the live list then
 test("when the API fails, Discover shows its error state and never the snapshot books", async ({ page, app }) => {
   await watchTitles(page);
   app.booksStatus = 503;
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByText("The books couldn’t load.")).toBeVisible();
   expect((await seen(page)).some(title => snapshotTitles.includes(title))).toBe(false);
 });
 
 test("a return visit shows skeletons too: no book list is stored or read from this browser", async ({ page, app }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(cardTitle(page, "Live One 1")).toBeVisible();
   expect(await cacheKeys(page)).toEqual([]);
   app.label = "Two";
@@ -112,7 +112,7 @@ test("a return visit shows skeletons too: no book list is stored or read from th
 });
 
 test("filtered, searched and later pages also show skeletons, never earlier books", async ({ page, app }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(cardTitle(page, "Live One 1")).toBeVisible();
   app.label = "Two";
   for (const query of ["?tag=fantasy", "?book=anything", "?page=2"]) {
@@ -143,7 +143,7 @@ test("the sign-in page keeps three fixed snapshot covers and asks for no books",
 test("copies an older build left in storage are cleared on sign-out, and nothing is written", async ({ page, app }) => {
   await page.addInitScript(() => localStorage.setItem("bookvane:books:v1:old-build:member:browse", "{}"));
   app.authenticated = true;
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(cardTitle(page, "Live Member One 1")).toBeVisible();
   await page.goto("/my-books");
   await expect(page.getByText("SECRET-SHELF-MARKER").first()).toBeVisible();
@@ -170,7 +170,7 @@ test("blocked storage never breaks the page", async ({ page, app }) => {
   });
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(cardTitle(page, "Live One 1")).toBeVisible();
   expect(errors).toEqual([]);
 });

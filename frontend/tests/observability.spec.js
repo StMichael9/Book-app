@@ -31,7 +31,7 @@ const test = base.extend({
 });
 
 test("without keys there is no visit-counting script and nothing leaves the site", async ({ page, app }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("heading", { level: 1, name: "Find your next chapter." })).toBeVisible();
   expect(await page.locator("script[data-cf-beacon]").count()).toBe(0);
   expect(await page.locator('script[src*="cloudflareinsights"]').count()).toBe(0);

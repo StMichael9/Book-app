@@ -129,8 +129,8 @@ test("My Books: the library page starts with the account check and is requested 
 
 test("Discover: the signed-in /books request starts with the account check and is made once", async ({ page, app }) => {
   await withHint(page);
-  await page.goto("/browse");
-  await expect(page.locator(".bv-book-card h3", { hasText: "Live Browse 1" }).first()).toBeVisible();
+  await page.goto("/browse?view=all");
+  await expect(page.locator(".bvb-card--tile h3", { hasText: "Live Browse 1" }).first()).toBeVisible();
   expect(app.calls("/books").length).toBe(1);
   expect(app.calls("/books")[0].start).toBeLessThan(refreshEnd(app));
   expect(app.errors).toEqual([]);
@@ -219,8 +219,8 @@ test("server unreachable during startup: the existing account-unavailable state 
 test("a reader who cannot use the new library (older service): the early requests show no error, banner or toast", async ({ page, app }) => {
   app.caps = "legacy";
   await withHint(page);
-  await page.goto("/browse");
-  await expect(page.locator(".bv-book-card h3", { hasText: "Live Browse 1" }).first()).toBeVisible();
+  await page.goto("/browse?view=all");
+  await expect(page.locator(".bvb-card--tile h3", { hasText: "Live Browse 1" }).first()).toBeVisible();
   await sleep(400);
   await expect(page.getByRole("alert")).toHaveCount(0);
   await expect(page.getByText(/trouble on our end|couldn’t reach/i)).toHaveCount(0);

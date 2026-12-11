@@ -93,7 +93,7 @@ for (const theme of ["light", "dark"]) {
       for (const field of found) expect(await contrastOf(field), `${path} ${await field.getAttribute("name")}`).toBeGreaterThanOrEqual(3);
     }
     // A field on each of the three surfaces, whatever the page has.
-    await page.goto("/browse");
+    await page.goto("/browse?view=all");
     for (const surface of ["--bv-paper", "--bv-sheet", "--bv-soft"]) {
       const ratio = await page.evaluate(name => {
         const holder = document.createElement("div"); holder.className = "bv-field"; holder.style.background = `var(${name})`; holder.innerHTML = "<input>";

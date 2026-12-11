@@ -167,14 +167,14 @@ test("M6 genuine Start conflict has truthful copy and explicit idempotent retry"
 });
 
 test("a signed-in reader on Discover asks for the same mix as guests", async ({ page, app }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect.poll(() => app.requests.filter(request => request.path === "/books" && !request.query.get("book")).length).toBeGreaterThan(0);
   const sorts = app.requests.filter(request => request.path === "/books" && !request.query.get("book")).map(request => request.query.get("sort"));
   expect(sorts.every(sort => sort === "mix")).toBe(true);
 });
 
 test("V3 discovery batches visible state and never loads the complete shelf", async ({ page, app }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("button", { name: "Remove Library fixture 01 from Want to read", exact: true })).toBeEnabled();
   expect(app.requests.filter(request => request.path === "/me/books")).toHaveLength(0);
   const lookups = app.requests.filter(request => request.path === "/me/library/lookup");
@@ -185,7 +185,7 @@ test("V3 discovery batches visible state and never loads the complete shelf", as
 test("snapshot cards wait for the live results before the saved-status lookup, so there is exactly one lookup", async ({ page, app }) => {
   let release;
   app.holdBooks = new Promise((resolve) => { release = resolve; });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("heading", { name: "Books to explore" })).toBeVisible();
   await expect.poll(() => app.requests.some(request => request.path === "/me/reading-capabilities")).toBe(true);
   await page.evaluate(() => new Promise(done => setTimeout(done, 400))); // capabilities are in; the snapshot is still showing
@@ -357,7 +357,7 @@ for (const legacy of [true, false]) {
           await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
           await expect(page.getByRole("heading", { name: "No books found.", exact: true })).toBeVisible();
           await expect(page.getByRole("link", { name: "Your profile", exact: true })).toBeVisible();
-          await expect(page.locator(".bv-book-card")).toHaveCount(0);
+          await expect(page.locator(".bvb-card--tile")).toHaveCount(0);
           // A departed session's 401 must not rotate B's cookies or replay its
           // operation using B's identity, even for an otherwise safe read.
           expect(app.requests.filter(r => r.path === "/auth/refresh")).toHaveLength(1);
@@ -372,16 +372,16 @@ for (const legacy of [true, false]) {
     let release;
     app.holdCatalogue = new Promise(resolve => { release = resolve; });
     try {
-      await page.goto("/browse");   // the landing no longer loads books; Discover keeps the same per-session scope
+      await page.goto("/browse?view=all");   // the landing no longer loads books; Discover keeps the same per-session scope
       await expect.poll(() => app.heldStarted).toBe(true);
       await expireAndSignInAsB(page, app, "/browse");
       await expect.poll(() => app.requests.filter(r => r.path === "/books" && r.account === "B").length).toBe(1);
-      await expect(page.locator(".bv-book-card")).toHaveCount(1);
+      await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
       release();
       await expect.poll(() => app.heldCompleted).toBe(true);
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-      await expect(page.locator(".bv-book-card")).toContainText("Library fixture 02");
-      await expect(page.locator(".bv-book-card")).not.toContainText("Library fixture 01");
+      await expect(page.locator(".bvb-card--tile")).toContainText("Library fixture 02");
+      await expect(page.locator(".bvb-card--tile")).not.toContainText("Library fixture 01");
     } finally { release(); }
   });
 }

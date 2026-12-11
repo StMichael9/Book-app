@@ -8,7 +8,7 @@ test("the body and form controls render in Bookvane Sans", async ({ page, baseUR
     if (url.pathname.startsWith("/test-api/")) return route.fulfill({ status: 401, json: { detail: "Not signed in" } });
     return route.continue();
   });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.locator(".bv-root")).toBeVisible();
   const family = selector => page.evaluate(sel => getComputedStyle(document.querySelector(sel)).fontFamily, selector);
   expect(await family("body")).toMatch(/^"?Bookvane Sans"?/);
@@ -31,7 +31,7 @@ test("body font screenshots", async ({ page, baseURL }) => {
   const dir = "node_modules/.bv-preview/body-font";
   for (const [label, width, height] of [["390", 390, 844], ["1440", 1440, 900]]) {
     await page.setViewportSize({ width, height });
-    await page.goto("/browse");
+    await page.goto("/browse?view=all");
     await expect(page.locator(".bv-root")).toBeVisible();
     await page.screenshot({ path: `${dir}/after-${label}.png` });
     // "Before": the body in the system font and bare form controls, as the page rendered without the fix.

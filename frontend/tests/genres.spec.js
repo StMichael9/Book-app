@@ -37,7 +37,7 @@ const ALL_LABELS = GENRES.map(genre => genre.label);
 const SLUGS = /science_fiction|mystery_crime|historical_fiction|literary_fiction|young_adult|short_stories|graphic_novels|biography_memoir|science_nature|business_money|self_help|philosophy_religion|christian_faith|politics_society|food_cooking|art_music|some_unknown_slug/;
 
 test("Discover's chip row is the 28 genres plus All genres, as one radio group, and a raw key never shows", async ({ page, app }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   const row = page.getByRole("radiogroup", { name: "Browse genres" });
   await expect(row.getByRole("radio")).toHaveCount(29);
   await expect(row.getByRole("radio", { name: "All genres" })).toBeChecked();
@@ -47,7 +47,7 @@ test("Discover's chip row is the 28 genres plus All genres, as one radio group, 
 });
 
 test("the chip row works from the keyboard: arrows choose, and the choice is the tag in the address", async ({ page, app: _app }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await page.getByRole("radio", { name: "All genres" }).focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("radio", { name: "Fantasy", exact: true })).toBeChecked();
@@ -62,7 +62,7 @@ test("the chip row works from the keyboard: arrows choose, and the choice is the
 });
 
 test("the filters are the same genres under Fiction and Nonfiction and more, as checkboxes", async ({ page, app }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await page.getByRole("button", { name: /^Filters/ }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("group", { name: "Fiction", exact: true }).getByRole("checkbox")).toHaveCount(15);
@@ -88,7 +88,7 @@ test("a book page shows only its genres, by their labels, and hides moods and un
 
 test("when the genre list cannot load, the genre controls are gone and nothing stands in for them", async ({ page, app }) => {
   app.genresFail = true;
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("heading", { name: "Books to explore" })).toBeVisible();
   await expect(page.getByRole("radiogroup")).toHaveCount(0);
   await page.getByRole("button", { name: /^Filters/ }).click();
@@ -127,7 +127,7 @@ test("Favourite genres explains itself when the genre list is down, and offers a
 test("the chip row is one line at every width, scrolls sideways, and fades the edge that has more", async ({ page, app: _app }) => {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/browse");
+    await page.goto("/browse?view=all");
     const row = page.getByRole("radiogroup", { name: "Browse genres" });
     await expect(row.getByRole("radio")).toHaveCount(29);
     const box = await row.boundingBox(), pill = await row.locator(".bv-genre-pill").first().boundingBox();
@@ -153,7 +153,7 @@ test("a chosen genre far along the row is scrolled into view", async ({ page, ap
 });
 
 test("the genre words are the same everywhere: genre, never subject", async ({ page, app }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByText("Search by title or author, or start with a genre you love.")).toBeVisible();
   await expect(page.getByRole("radio", { name: "All genres" })).toBeChecked();
   await page.getByRole("button", { name: /^Filters/ }).click();

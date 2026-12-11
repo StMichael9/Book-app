@@ -211,7 +211,7 @@ test("a cover the image cache refuses falls back to Open Library at once, and a 
 
 
 test("Discover shows no catalogue total", async ({ page, app }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("heading", { name: "Books to explore" })).toBeVisible();
   await expect(page.getByText(/47,248/)).toHaveCount(0);
   await expect(page.getByText(/Page 1 of/)).toBeVisible();
@@ -237,10 +237,10 @@ test("Back on a book page returns to the page before it, and a direct link falls
 
 
 test("Back on a book page returns to Discover, and the shelf note is said once, out of sight", async ({ page, app: _app }) => {
-  await page.goto("/browse");
-  await expect(page.locator("article.bv-book-card").first()).toBeVisible();
+  await page.goto("/browse?view=all");
+  await expect(page.locator(".bvb-card--tile").first()).toBeVisible();
   await expect(page.getByText("Tap the mark to save a book to Want to read.")).toHaveCount(1);
-  await expect(page.locator('article.bv-book-card [data-shelf="want"]').first()).toHaveAccessibleDescription("Tap the mark to save a book to Want to read.");
+  await expect(page.locator('.bvb-card--tile [data-shelf="want"]').first()).toHaveAccessibleDescription("Tap the mark to save a book to Want to read.");
   await page.getByRole("link", { name: /^View / }).first().click();
   await expect(page.getByText("Open an existing reading, or start your first")).toHaveCount(0);
   await page.getByRole("link", { name: "Back", exact: true }).click();

@@ -64,7 +64,7 @@ for (const scenario of [
   test(`first touch opens book ${scenario.id} via ${scenario.target} with ${scenario.realCover ? "real" : "missing"} cover`, async ({ page, app }) => {
     app.realCover = scenario.realCover;
     app.detailDelay = scenario.delay;
-    await page.goto("/browse");
+    await page.goto("/browse?view=all");
     await expect(page.getByRole("link", { name: "Join free", exact: true })).toBeVisible();
     const title = books[scenario.id - 1].title;
     const link = page.getByRole("link", {
@@ -80,7 +80,7 @@ for (const scenario of [
 }
 
 test("keyboard skip link focuses main without jumping to the catalogue bottom", async ({ page }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("link", { name: "View Touch navigation fixture 1", exact: true })).toBeVisible();
   const skip = page.getByRole("link", { name: "Skip to content", exact: true });
   await skip.focus();
@@ -91,7 +91,7 @@ test("keyboard skip link focuses main without jumping to the catalogue bottom", 
 });
 
 test("keyboard shelf actions remain visible above the fixed mobile navigation", async ({ page }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("link", { name: "Join free", exact: true })).toBeVisible();
   const title = page.getByRole("link", { name: "Touch navigation fixture 12", exact: true });
   await title.focus();
@@ -107,7 +107,7 @@ test("keyboard shelf actions remain visible above the fixed mobile navigation", 
 
 test("Discover first touch opens a real book at the top", async ({ page, app }) => {
   app.realCover = true; app.detailDelay = 1000;
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   const cover = page.getByRole("link", { name: books[0].title, exact: true });
   await expect(cover).toBeVisible();
   await cover.tap();

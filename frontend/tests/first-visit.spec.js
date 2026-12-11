@@ -86,7 +86,7 @@ const link = (page, name) => page.getByRole("link", { name, exact: true });
 
 test("every card in view is prefetched, not just the first eight, and never more than four at a time", async ({ page, app }) => {
   await page.setViewportSize({ width: 1280, height: 3200 });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(link(page, "Nav Book 20")).toBeVisible();
   await expect.poll(() => new Set(bookRequests(app)).size, { timeout: 15000 }).toBeGreaterThanOrEqual(18);
   expect(app.peak).toBeLessThanOrEqual(4);
@@ -95,7 +95,7 @@ test("every card in view is prefetched, not just the first eight, and never more
 test("nothing is prefetched for cards in view when the reader asked to save data, but a hover still warms its card", async ({ page, app }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, "connection", { value: { saveData: true }, configurable: true }));
   await page.setViewportSize({ width: 1280, height: 3200 });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(link(page, "Nav Book 20")).toBeVisible();
   await page.waitForTimeout(2500);
   expect(bookRequests(app)).toEqual([]);
@@ -105,7 +105,7 @@ test("nothing is prefetched for cards in view when the reader asked to save data
 
 test("a signed-in reader's Home, My Books and first workspaces are fetched once the session is known", async ({ page, app }) => {
   app.authenticated = true;
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(link(page, "Nav Book 1")).toBeVisible();
   await expect.poll(() => ["/me/home", "/me/library", "/me/library/501/reading"].every(path => app.requests.includes(path)), { timeout: 10000 }).toBe(true);
   let release; app.hold.library = new Promise(done => { release = () => { app.hold.library = null; done(); }; });
@@ -116,7 +116,7 @@ test("a signed-in reader's Home, My Books and first workspaces are fetched once 
 
 test("a signed-in reader opens a workspace from My Books without waiting", async ({ page, app }) => {
   app.authenticated = true;
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect.poll(() => app.requests.includes("/me/library/501/reading"), { timeout: 10000 }).toBe(true);
   await page.getByRole("link", { name: "My Books", exact: true }).first().click();
   await expect(page.getByRole("heading", { level: 3, name: "Nav Book 1", exact: true })).toBeVisible();

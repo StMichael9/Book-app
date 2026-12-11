@@ -99,7 +99,7 @@ test("no empty page on first load", async ({ page }) => {
 });
 
 test("Discover to a book and back never shows an empty page, and a visible cover never shows its jacket with it", async ({ page }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(card(page)).toBeVisible();
   await reset(page);
   await card(page).click();
@@ -115,7 +115,7 @@ test("Discover to a book and back never shows an empty page, and a visible cover
 test("a book page opens at once from the card while its details are still loading", async ({ page, app }) => {
   // Held before the page opens: a card in view is fetched ahead when the browser is idle, and that answer must be held too.
   let release; app.hold.book = new Promise(done => { release = () => { app.hold.book = null; done(); }; });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(card(page)).toBeVisible();
   await card(page).click();
   await expect(bookHeading(page)).toBeVisible();
@@ -128,7 +128,7 @@ test("a book page opens at once from the card while its details are still loadin
 });
 
 test("going back to a book already seen is instant from the cache, then refreshes", async ({ page, app }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await card(page).click();
   await expect(page.getByText("Description of Nav Book 1.")).toBeVisible();
   await page.goBack();
@@ -140,7 +140,7 @@ test("going back to a book already seen is instant from the cache, then refreshe
 });
 
 test("a card's book is prefetched once, however often it is hovered, and fills the cache", async ({ page, app }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(card(page, "Nav Book 12")).toBeVisible();
   const fetched = () => app.requests.filter(path => path === "/books/9012").length;
   const prefetched = page.waitForResponse(response => new URL(response.url()).pathname.endsWith("/books/9012"));

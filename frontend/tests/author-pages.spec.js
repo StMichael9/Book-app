@@ -46,8 +46,8 @@ const test = base.extend({
   },
 });
 
-const grid = page => page.locator(".bv-book-grid");
-const cards = page => grid(page).locator(".bv-book-card");
+const grid = page => page.locator(".bv-mybooks-grid");
+const cards = page => grid(page).locator(".bvb-card--tile");
 const count = page => page.locator(".bv-author-page .bv-page-heading .bv-muted");
 const NOT_FOUND = "This page isn’t on the shelf.";
 
@@ -60,7 +60,7 @@ test("the author page shows the name, N books and the Browse grid, with no bio o
   await expect(page.getByText("Ignored bio.")).toHaveCount(0);
   await expect(page.locator("img[src*='/a/id/']")).toHaveCount(0);
   expect(app.errors).toEqual([]);
-  const gap = await page.evaluate(() => document.querySelector(".bv-author-page .bv-book-grid").getBoundingClientRect().top - document.querySelector(".bv-author-page .bv-page-heading .bv-muted").getBoundingClientRect().bottom);
+  const gap = await page.evaluate(() => document.querySelector(".bv-author-page .bv-mybooks-grid").getBoundingClientRect().top - document.querySelector(".bv-author-page .bv-page-heading .bv-muted").getBoundingClientRect().bottom);
   expect(Math.abs(gap - 24)).toBeLessThanOrEqual(2);
 });
 
@@ -72,7 +72,7 @@ test("one book says 1 book; no books says only the empty line and shows no grid"
   await expect(page.getByRole("heading", { level: 1, name: "Nobody Yet" })).toBeVisible();
   await expect(page.getByText("No books by this author yet.")).toBeVisible();
   await expect(page.getByText(/\b0 books\b/)).toHaveCount(0);
-  await expect(page.locator(".bv-book-card")).toHaveCount(0);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(0);
 });
 
 test("paging: page 2 loads, the address holds the page, Back returns to page 1, and a page change scrolls to the top", async ({ page, app: _app }) => {
@@ -119,18 +119,18 @@ test("signed out there are no shelf marks and no library lookup", async ({ page,
   await page.goto("/author/7");
   await expect(cards(page)).toHaveCount(24);
   expect(app.requests.some(request => request.path.startsWith("/me/library"))).toBe(false);
-  await expect(page.locator(".bv-book-card").getByRole("button", { pressed: true })).toHaveCount(0);
+  await expect(page.locator(".bvb-card--tile").getByRole("button", { pressed: true })).toHaveCount(0);
 });
 
 test("a Browse card links its author to the author page; the card still opens the book; no anchor sits inside another", async ({ page, app: _app }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   const link = cards(page).first().getByRole("link", { name: "Ursula Le Guin", exact: true });
   await expect(link).toHaveAttribute("href", "/author/7");
   expect(await page.locator("a a").count()).toBe(0);
   await link.click();
   await expect(page).toHaveURL(/\/author\/7$/);
   await expect(page.getByRole("heading", { level: 1, name: "Ursula Le Guin" })).toBeVisible();
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await cards(page).first().getByRole("link", { name: "Le Guin book 1", exact: true }).click();
   await expect(page).toHaveURL(/\/book\/1$/);
 });
@@ -150,7 +150,7 @@ test("the book page header links the author, green and weight 600 with no underl
 
 test("on a card the author is plain until hover or keyboard focus, when it turns green with no underline; a name with no id stays text", async ({ page, app }) => {
   app.browseItems = [bookOf(1, [{ id: 7, name: "Ursula Le Guin" }, { name: "No Id Person" }]), bookOf(2)];
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   const card = cards(page).first();
   const link = card.getByRole("link", { name: "Ursula Le Guin", exact: true });
   await expect(card.locator(".bv-author")).toHaveText("Ursula Le Guin, No Id Person");

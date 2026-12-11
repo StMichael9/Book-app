@@ -44,7 +44,7 @@ const signedIn = async (page, app, values = {}) => { app.authenticated = true; a
 
 test("with nothing stored the page follows the device and switches live, and nothing is saved", async ({ page, app: _app }) => {
   await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.locator("#bv-main")).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator(".bv-root")).toHaveAttribute("data-theme", "dark");
@@ -137,7 +137,7 @@ test("the three choices work by keyboard, with the current one selected", async 
 test("a guest always matches the device, whatever an earlier visit saved", async ({ page, app: _app }) => {
   await seed(page, { "bookvane-theme": "dark", "bookvane-theme-migrated": "1" });
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.locator("#bv-main")).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.locator(".bv-root")).toHaveAttribute("data-theme", "light");
@@ -152,7 +152,7 @@ for (const scenario of [
   test(`one-time migration: ${scenario.name}`, async ({ page, app }) => {
     await signedIn(page, app, { ...(scenario.saved ? { "bookvane-theme": scenario.saved } : {}), ...(scenario.legacy ? { "shelfbound-theme": scenario.legacy } : {}) });
     await page.emulateMedia({ colorScheme: scenario.device });
-    await page.goto("/browse");
+    await page.goto("/browse?view=all");
     await expect(page.locator("#bv-main")).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-theme", scenario.shown);
     expect(await stored(page)).toBe(scenario.expectStored);
@@ -166,7 +166,7 @@ for (const scenario of [
 
 test("the browser colour follows the shown theme", async ({ page, app: _app }) => {
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.locator("#bv-main")).toBeVisible();
   const color = () => page.evaluate(() => document.querySelector('meta[name="theme-color"]').getAttribute("content"));
   expect(await color()).toBe("#f3eee3");

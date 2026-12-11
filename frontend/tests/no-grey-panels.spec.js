@@ -62,7 +62,7 @@ for (const name of ["light", "dark"]) {
     const loaded = await withCovers(page, [[300, 450], [450, 450], [600, 400], [320, 470]]);
     app.browseItems = loaded;
     app.coverBooks = loaded;
-    await page.goto("/browse");
+    await page.goto("/browse?view=all");
     await expect(page.locator(".bv-cover--ready")).toHaveCount(4);
     expect(await greyBehindCovers(page)).toEqual([]);
     await page.goto("/author/7");
@@ -79,7 +79,7 @@ for (const name of ["light", "dark"]) {
     const slow = await withCovers(page, [[300, 450], [450, 450]], 4000);
     app.browseItems = slow;
     app.coverBooks = slow;
-    await page.goto("/browse");
+    await page.goto("/browse?view=all");
     await expect(page.locator(".bv-cover--loading")).toHaveCount(2);
     expect(await greyBehindCovers(page)).toEqual([]);
     const jacket = await page.locator(".bv-cover--loading .bv-jacket").first().evaluate(node => [getComputedStyle(node).opacity, getComputedStyle(node).backgroundColor]);
@@ -144,7 +144,7 @@ for (const width of [1440, 390]) test(`while Discover's books load, the skeleton
   let release; const held = new Promise(done => { release = done; });
   await page.route(/\/test-api\/books(\?|$)/, async route => { await held; return route.fallback(); });
   await page.setViewportSize({ width, height: 900 });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("status", { name: "Loading books" })).toBeVisible();
   const tops = await page.locator(".bv-skeleton-row > *").evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect()).filter(box => box.height > 0).map(box => Math.round(box.top)));
   expect(tops.length).toBeGreaterThan(0);

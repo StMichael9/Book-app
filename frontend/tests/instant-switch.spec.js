@@ -104,7 +104,7 @@ test("going back to Home paints its last data at once, then refreshes", async ({
   await withHint(page);
   await page.goto("/home");
   await expect(page.getByText(OWN.a.title).filter({ visible: true }).first()).toBeVisible();
-  await page.goto("/browse"); // a full load would clear memory, so move inside the app instead
+  await page.goto("/browse?view=all"); // a full load would clear memory, so move inside the app instead
   await page.goBack();
   await expect(page.getByText(OWN.a.title).filter({ visible: true }).first()).toBeVisible();
   await page.getByRole("link", { name: "My Books" }).first().click();
@@ -144,7 +144,7 @@ test("with Save-Data on, nothing is asked for ahead", async ({ page, app }) => {
 
 test("a guest asks for nothing ahead", async ({ page, app }) => {
   app.authenticated = false;
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByText("Live Browse 1").first()).toBeVisible();
   await page.waitForTimeout(4000);
   expect(mine(app).filter(call => call.path !== "/me/reading-capabilities")).toHaveLength(0);
@@ -154,7 +154,7 @@ test("after a shelf change, going back to My Books never paints the old shelf", 
   await withHint(page);
   await page.goto("/my-books");
   await expect(page.getByText(`${OWN.a.name} Shelf Book`).first()).toBeVisible();
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await page.getByRole("link", { name: /Live Browse 1\b/ }).first().click();
   await page.getByRole("button", { name: "Want to read" }).first().click();
   await expect.poll(() => app.calls("/me/library/books/9001", "PUT").length).toBe(1);

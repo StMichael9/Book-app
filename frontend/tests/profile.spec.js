@@ -123,7 +123,7 @@ test("the one-time sheet shows once and Keep my profile private sends prompted",
 
 test("Esc on the sheet keeps the profile private and sends prompted", async ({ page, app }) => {
   app.profile.show_prompt = true;
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("dialog", { name: "Let friends find you?" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -133,7 +133,7 @@ test("Esc on the sheet keeps the profile private and sends prompted", async ({ p
 test("closing the sheet is a final answer even when saving it fails: it stays closed on the next page and after a reload", async ({ page, app }) => {
   app.profile.show_prompt = true;
   await page.route("**/test-api/me/profile", route => route.request().method() === "PATCH" ? route.fulfill({ status: 500, json: { detail: "down" } }) : route.fallback());
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("dialog", { name: "Let friends find you?" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -164,7 +164,7 @@ test("Make it public on the sheet asks for a username first, then sends it with 
 
 test("the profile is private by default and the You tab opens it, with a link to account settings", async ({ page, app }) => {
   await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "You" }).click();
   await expect(page).toHaveURL(/\/profile$/);
   await expect(page.getByRole("heading", { name: "St Michael", level: 1 })).toBeVisible();
@@ -571,7 +571,7 @@ test("every spine shows up to what fits, in light, dark and 200% text", async ({
 test("signed-out visitors see the plain person icon on the You tab, never an avatar", async ({ page, app }) => {
   app.guest = true;
   await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   const tab = page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "You" });
   await expect(tab).toBeVisible();
   await expect(tab.locator(".bvb-avatar")).toHaveCount(0);
@@ -917,7 +917,7 @@ test("Add to list is not offered to guests, and book cards never carry it", asyn
   await page.goto("/book/2");
   await expect(page.getByRole("button", { name: /Want to read/ }).first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Add to list" })).toHaveCount(0);
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("button", { name: "Add to list" })).toHaveCount(0);
 });
 
@@ -967,7 +967,7 @@ test("a missing or private public page shows the not-found page with its own tab
 });
 
 test("the header shows the avatar as the profile entry, with the accessible name Your profile", async ({ page, app: _app }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("link", { name: "Your profile", exact: true })).toHaveAttribute("href", "/profile");
   await expect(page.getByRole("link", { name: "Your account" })).toHaveCount(0);
 });

@@ -254,7 +254,7 @@ test("a reset link can be consumed once through the production entry", async ({ 
 });
 
 test("ordinary discovery has one shared library read and one startup refresh", async ({ page, app }) => {
-  await page.goto("/browse"); await expect(page.locator(".bv-book-card")).toHaveCount(1);
+  await page.goto("/browse?view=all"); await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
   await expect(page.getByRole("button", { name: "Add Browser-only book to Want to read" })).toBeEnabled();
   expect(app.requests.filter(r => r.path === "/me/books")).toHaveLength(1);
   expect(app.requests.filter(r => r.path === "/auth/refresh")).toHaveLength(1);

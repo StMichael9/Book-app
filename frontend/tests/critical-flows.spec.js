@@ -221,17 +221,17 @@ for (const changeAccount of [false, true]) test(`M6 departed preference save inv
       await expect(page).toHaveURL(/\/preferences$/);
     }
     await page.getByRole("link", { name: "Discover", exact: true }).first().click();
-    await expect(page.locator(".bv-book-card h3").first()).toHaveText("Test-only Fantasy");
+    await expect(page.locator(".bvb-card--tile h3").first()).toHaveText("Test-only Fantasy");
     const before = app.requests.filter(request => request.path === "/books").length;
     release(); await (await completed).finished();
     await expect(page).toHaveURL(/\/browse$/);
     if (changeAccount) {
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       expect(app.requests.filter(request => request.path === "/books")).toHaveLength(before);
-      await expect(page.locator(".bv-book-card h3").first()).toHaveText("Test-only Fantasy");
+      await expect(page.locator(".bvb-card--tile h3").first()).toHaveText("Test-only Fantasy");
     } else {
       await expect.poll(() => app.requests.filter(request => request.path === "/books").length).toBeGreaterThan(before);
-      await expect(page.locator(".bv-book-card h3").first()).toHaveText("Test-only Mystery");
+      await expect(page.locator(".bvb-card--tile h3").first()).toHaveText("Test-only Mystery");
     }
     await expect(page.getByText("Your favourite genres are saved.", { exact: true })).toHaveCount(0);
   } finally { release(); }
@@ -242,7 +242,7 @@ for (const status of [404, 503]) for (const keyboard of [false, true]) for (cons
   app.bookFailure = status;
   app.holdBook = new Promise(resolve => { release = resolve; });
   try {
-    await page.goto("/browse");
+    await page.goto("/browse?view=all");
     await page.getByRole("link", { name: "Test-only Fantasy", exact: true }).first().focus();
     await page.keyboard.press("Enter");
     await expect(page.getByRole("heading", { name: "Test-only Fantasy", exact: true })).toBeFocused();
@@ -267,7 +267,7 @@ for (const status of [404, 503]) for (const keyboard of [false, true]) for (cons
 for (const moveFocus of [false, true]) test(`M6 delayed book focus preserves keyboard intent; moved focus=${moveFocus}`, async ({ page, app }) => {
   let release;
   app.holdBook = new Promise(resolve => { release = resolve; });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await page.getByRole("link", { name: "Test-only Fantasy", exact: true }).first().focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Test-only Fantasy", exact: true })).toBeFocused();
@@ -334,29 +334,29 @@ test("explicitly clearing loaded preferences still works", async ({ page, app })
 
 test("Want to Own to removed updates both shelves immediately and persists on reload", async ({ page, app }) => {
   await page.goto("/my-books");
-  await expect(page.locator(".bv-book-card")).toHaveCount(1);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
   await page.getByRole("button", { name: "Add Test-only Fantasy to Owned" }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(0);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(0);
   await page.getByRole("tab", { name: /^Own/ }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(1);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
   await page.reload();
-  await expect(page.locator(".bv-book-card")).toHaveCount(1);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
   await page.getByRole("button", { name: "Remove Test-only Fantasy from Owned" }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(0);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(0);
   await page.getByRole("tab", { name: /^Want/ }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(0);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(0);
   await page.reload();
-  await expect(page.locator(".bv-book-card")).toHaveCount(0);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(0);
   expect(app.saved).toEqual([]);
 });
 
 test("a failed status write does not move or remove the saved book", async ({ page, app }) => {
   await page.goto("/my-books");
-  await expect(page.locator(".bv-book-card")).toHaveCount(1);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
   app.mutationFails = true;
   await page.getByRole("button", { name: "Add Test-only Fantasy to Owned" }).click();
   await expect(page.getByRole("alert")).toContainText("couldn’t be saved");
-  await expect(page.locator(".bv-book-card")).toHaveCount(1);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
   expect(app.saved[0].status).toBe("want");
 });
 
@@ -365,7 +365,7 @@ test("failed shelf load offers retry instead of claiming the library is empty", 
   await page.goto("/my-books");
   await expect(page.getByRole("heading", { name: "Your library couldn’t load." })).toBeVisible();
   await page.getByRole("button", { name: "Try again" }).first().click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(1);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
   expect(app.requests.filter((request) => request.path === "/me/books")).toHaveLength(2);
 });
 
@@ -383,22 +383,22 @@ test("changing status in details is reflected when navigating to My Books", asyn
   await page.getByRole("button", { name: "Add Test-only Fantasy to Owned" }).click();
   await expect(page.getByRole("button", { name: "Remove Test-only Fantasy from Owned" })).toBeEnabled();
   await page.getByRole("navigation", { name: "Main navigation", exact: true }).getByRole("link", { name: "My Books", exact: true }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(0);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(0);
   await page.getByRole("tab", { name: /^Own/ }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(1);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
   expect(app.requests.filter((request) => request.path === "/me/books")).toHaveLength(1);
 });
 
 test("category search, tag removal, reset and browser back follow current controls", async ({ page, app }) => {
   await page.goto("/browse?tag=fantasy");
-  await expect(page.locator(".bv-book-card")).toHaveCount(1);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
   await page.getByRole("button", { name: /Filters/ }).click();
   await page.getByRole("dialog").getByLabel("Fantasy", { exact: true }).uncheck();
   await page.getByRole("button", { name: "Apply filters" }).click();
   await page.getByLabel("Search book titles", { exact: true }).fill("Mystery");
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await expect(page).toHaveURL(/book=Mystery/);
-  await expect(page.locator(".bv-book-card h3")).toHaveText(["Test-only Mystery"]);
+  await expect(page.locator(".bvb-card--tile h3")).toHaveText(["Test-only Mystery"]);
   const request = app.requests.filter((item) => item.path === "/books").at(-1);
   expect(request.query.get("book")).toBe("Mystery");
   expect(request.query.getAll("tag")).toEqual([]);
@@ -409,7 +409,7 @@ test("category search, tag removal, reset and browser back follow current contro
   // Check the history step first, so a failure says whether Back landed on the wrong entry or the field didn't follow the URL.
   await expect(page).toHaveURL(/book=Mystery/);
   await expect(page.getByLabel("Search book titles", { exact: true })).toHaveValue("Mystery");
-  await expect(page.locator(".bv-book-card h3")).toHaveText(["Test-only Mystery"]);
+  await expect(page.locator(".bvb-card--tile h3")).toHaveText(["Test-only Mystery"]);
 });
 
 test("direct author search updates a category URL", async ({ page, app }) => {
@@ -420,17 +420,17 @@ test("direct author search updates a category URL", async ({ page, app }) => {
   await page.getByLabel("Search by", { exact: true }).selectOption("author");
   await page.getByLabel("Search authors", { exact: true }).fill("Another Author");
   await page.getByRole("button", { name: "Search", exact: true }).click();
-  await expect(page.locator(".bv-book-card h3")).toHaveText(["Test-only Science Fiction"]);
+  await expect(page.locator(".bvb-card--tile h3")).toHaveText(["Test-only Science Fiction"]);
   expect(app.requests.filter((item) => item.path === "/books").at(-1).query.get("author")).toBe("Another Author");
 });
 
 test("science-fiction genre links and discovery requests use the actual catalogue tag", async ({ page, app }) => {
-  await page.goto("/browse");   // the genre links moved from the landing to the Discover chip row
+  await page.goto("/browse?view=all");   // the genre links moved from the landing to the Discover chip row
   await page.getByRole("radiogroup", { name: "Browse genres" }).getByRole("radio", { name: /^Science fiction/ }).click();
   await expect(page).toHaveURL(/tag=science_fiction/);
-  await expect(page.locator(".bv-book-card h3")).toHaveText(["Test-only Science Fiction"]);
+  await expect(page.locator(".bvb-card--tile h3")).toHaveText(["Test-only Science Fiction"]);
   await page.getByRole("navigation", { name: "Main navigation", exact: true }).getByRole("link", { name: "Discover", exact: true }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(3);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(3);
   expect(app.requests.some((request) => request.query.get("tag") === "science fiction")).toBe(false);
 });
 
@@ -562,21 +562,21 @@ test("pagination renders different records and a new search returns to page one"
     ...books[0], id: 100 + index, title: `Pagination-only record ${index + 1}`,
   }));
   await page.goto("/browse?view=all");
-  await expect(page.locator(".bv-book-card")).toHaveCount(20);
-  const firstPage = await page.locator(".bv-book-card h3").allTextContents();
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(20);
+  const firstPage = await page.locator(".bvb-card--tile h3").allTextContents();
   await page.getByRole("button", { name: /^Next/ }).click();
-  await expect(page.locator(".bv-book-card h3").first()).toHaveText("Pagination-only record 21");
-  const secondPage = await page.locator(".bv-book-card h3").allTextContents();
+  await expect(page.locator(".bvb-card--tile h3").first()).toHaveText("Pagination-only record 21");
+  const secondPage = await page.locator(".bvb-card--tile h3").allTextContents();
   expect(firstPage.some((title) => secondPage.includes(title))).toBe(false);
   await page.getByLabel("Search book titles", { exact: true }).fill("record 4");
   await page.getByRole("button", { name: "Search", exact: true }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(4);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(4);
   expect(app.requests.filter((request) => request.path === "/books").at(-1).query.get("page")).toBe("1");
 });
 
 test("ordinary authenticated discovery has bounded request counts and one shared library read", async ({ page, app }) => {
-  await page.goto("/browse");
-  await expect(page.locator(".bv-book-card")).toHaveCount(3);
+  await page.goto("/browse?view=all");
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(3);
   await expect(page.getByRole("button", { name: "Remove Test-only Fantasy from Want to read" })).toBeEnabled();
   expect(app.requests.filter((request) => request.path === "/books").length).toBeLessThanOrEqual(10);
   expect(app.requests.filter((request) => request.path === "/me/books")).toHaveLength(1);
@@ -597,18 +597,18 @@ test("foundations screenshots: landing, browse, book page, login", async ({ page
   test.skip(!shotsEnabled(), "set FOUNDATIONS_SHOTS=before or after to export screenshots");
   app.authenticated = false;
   await shootMatrix(page, "landing", async () => { await page.goto("/"); await expect(page.locator("h1")).toBeVisible(); await expect(page.locator(".bv-hero-covers .bv-cover").first()).toBeVisible(); });
-  await shootMatrix(page, "browse", async () => { await page.goto("/browse"); await expect(page.locator(".bv-book-card").first()).toBeVisible(); });
+  await shootMatrix(page, "browse", async () => { await page.goto("/browse?view=all"); await expect(page.locator(".bvb-card--tile").first()).toBeVisible(); });
   await shootMatrix(page, "login", async () => { await page.goto("/login"); await expect(page.locator("h1")).toBeVisible(); });
   app.authenticated = true;
   await shootMatrix(page, "book", async () => { await page.goto("/book/1"); await expect(page.locator("#bv-book-title")).toBeVisible(); });
 });
 
 test("Discover cards carry one save mark: Want to read on the cover, pressed when saved; no I own it on the card", async ({ page, app }) => {
-  await page.goto("/browse");
-  const cards = page.locator("article.bv-book-card");
+  await page.goto("/browse?view=all");
+  const cards = page.locator(".bvb-card--tile");
   await expect(cards.first()).toBeVisible();
   await expect(cards.first().locator(".bv-save-mark")).toHaveCount(1);
-  await expect(page.locator('article.bv-book-card [data-shelf="owned"]')).toHaveCount(0);
+  await expect(page.locator('.bvb-card--tile [data-shelf="owned"]')).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Remove Test-only Fantasy from Want to read", exact: true })).toHaveAttribute("aria-pressed", "true");
   const other = cards.filter({ hasNot: page.getByRole("link", { name: "Test-only Fantasy", exact: true }) }).first().locator(".bv-save-mark");
   await expect(other).toHaveAttribute("aria-pressed", "false");
