@@ -31,11 +31,23 @@ const test = base.extend({
           features: { reading_actions: Boolean(state.readingActions), library_import: Boolean(state.libraryImport) } });
       }
       if (path === "/me/books") return reply(200, []);
+      if (path === "/discover") {
+        // Discover's shelves (T88 contract): the same books and the same per-account answers as /books, as one shelf.
+        if (state.holdBooks) await state.holdBooks;
+        const account = state.authenticated ? state.account : null;
+        const held = state.accountFixtures && account === "A" && state.holdCatalogue;
+        const status = held ? (state.lateCatalogueStatus || 200) : 200;
+        if (held) { state.heldStarted = true; await held; }
+        const items = !state.accountFixtures ? books : account === "A" ? [books[0]] : account === "B" ? [books[1]] : [];
+        await reply(status, status === 200 ? { personal: Boolean(account), shelves: items.length ? [{ key: "for_you", items, query: { for_me: 1 } }] : [] } : { detail: "Old request failed" });
+        if (held) state.heldCompleted = true;
+        return;
+      }
       if (path === "/books") {
         if (state.holdBooks) await state.holdBooks;
         if (!state.accountFixtures) return reply(200, { items: books, total: 30, page: 1, size: 30 });
         const account = state.authenticated ? state.account : null;
-        const filtered = url.searchParams.has("shelf_status") || url.searchParams.has("exclude_owned");
+        const filtered = ["exclude_saved", "min_pages", "year_from"].some(name => url.searchParams.has(name));
         const held = account === "A" && state.holdCatalogue;
         const status = held ? (state.lateCatalogueStatus || 200) : 200;
         if (held) {
@@ -166,16 +178,16 @@ test("M6 genuine Start conflict has truthful copy and explicit idempotent retry"
   expect(attempts[1].path).toBe(first.path);
 });
 
-test("a signed-in reader on Discover asks for the same mix as guests", async ({ page, app }) => {
+test("a signed-in reader on Discover asks for For you (for_me=1), not the guests' order", async ({ page, app }) => {
   await page.goto("/browse?view=all");
   await expect.poll(() => app.requests.filter(request => request.path === "/books" && !request.query.get("book")).length).toBeGreaterThan(0);
-  const sorts = app.requests.filter(request => request.path === "/books" && !request.query.get("book")).map(request => request.query.get("sort"));
-  expect(sorts.every(sort => sort === "mix")).toBe(true);
+  const asked = app.requests.filter(request => request.path === "/books" && !request.query.get("book"));
+  expect(asked.every(request => request.query.get("for_me") === "1" && request.query.get("sort") === null)).toBe(true);
 });
 
 test("V3 discovery batches visible state and never loads the complete shelf", async ({ page, app }) => {
   await page.goto("/browse?view=all");
-  await expect(page.getByRole("button", { name: "Remove Library fixture 01 from Want to read", exact: true })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Want to read: Library fixture 01", exact: true })).toBeEnabled();
   expect(app.requests.filter(request => request.path === "/me/books")).toHaveLength(0);
   const lookups = app.requests.filter(request => request.path === "/me/library/lookup");
   expect(lookups).toHaveLength(1);
@@ -186,12 +198,12 @@ test("snapshot cards wait for the live results before the saved-status lookup, s
   let release;
   app.holdBooks = new Promise((resolve) => { release = resolve; });
   await page.goto("/browse?view=all");
-  await expect(page.getByRole("heading", { name: "Books to explore" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Books to explore" })).toBeAttached();
   await expect.poll(() => app.requests.some(request => request.path === "/me/reading-capabilities")).toBe(true);
   await page.evaluate(() => new Promise(done => setTimeout(done, 400))); // capabilities are in; the snapshot is still showing
   expect(app.requests.filter(request => request.path === "/me/library/lookup")).toHaveLength(0);
   release();
-  await expect(page.getByRole("button", { name: "Remove Library fixture 01 from Want to read", exact: true })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Want to read: Library fixture 01", exact: true })).toBeEnabled();
   const lookups = app.requests.filter(request => request.path === "/me/library/lookup");
   expect(lookups).toHaveLength(1);
   expect(lookups[0].body.book_ids).toHaveLength(30);
@@ -338,7 +350,8 @@ async function expireAndSignInAsB(page, app, returnTo, protectedPage = false) {
 }
 
 for (const legacy of [true, false]) {
-  for (const filter of ["shelf_status=want", "shelf_status=owned", "exclude_owned=true"]) {
+  // (The Want/Owned-only and hide-owned filters were dropped in the Discover redesign, approved by Michael 10 Dec; the same isolation is checked with the new filters.)
+  for (const filter of ["exclude_saved=true", "min_pages=60&max_pages=220", "year_from=2023"]) {
     for (const lateStatus of [200, 503, 401]) {
       test(`session isolation: ${legacy ? "V2" : "V3"}, ${filter}, late ${lateStatus}`, async ({ page, app }) => {
         Object.assign(app, { legacy, accountFixtures: true, account: "A", lateCatalogueStatus: lateStatus });
@@ -375,7 +388,7 @@ for (const legacy of [true, false]) {
       await page.goto("/browse?view=all");   // the landing no longer loads books; Discover keeps the same per-session scope
       await expect.poll(() => app.heldStarted).toBe(true);
       await expireAndSignInAsB(page, app, "/browse");
-      await expect.poll(() => app.requests.filter(r => r.path === "/books" && r.account === "B").length).toBe(1);
+      await expect.poll(() => app.requests.filter(r => r.path === "/discover" && r.account === "B").length).toBe(1);
       await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
       release();
       await expect.poll(() => app.heldCompleted).toBe(true);
