@@ -95,7 +95,8 @@ const lowestUnlock = locked => {
 export default function DiscussionTab({ clubId, book, myPage, myName = "", isMod, refreshKey, onChanged, target = null, questions = [] }) {
   const request = useRequest(() => getPosts(clubId, book.id), `club-posts:${clubId}:${book.id}:${refreshKey}`);
   const [more, setMore] = useState(null), [loadingMore, setLoadingMore] = useState(false), [writing, setWriting] = useState(false), [note, setNote] = useState(""), [error, setError] = useState("");
-  const items = [...(request.data?.items || []), ...(more?.items || [])];
+  // A deleted post kept for its replies has no author or body yet; it stays out of view until its placeholder screen ships (queue 9).
+  const items = [...(request.data?.items || []), ...(more?.items || [])].filter(post => !post.deleted);
   const next = more ? more.next_before : request.data?.next_before;
   const pin = request.data?.pinned, pinned = pin && !pin.locked && !pin.hidden && pin.body ? pin : null;
   const posts = items.filter(post => !post.locked && !post.hidden && post.id !== pinned?.id), locked = items.filter(post => post.locked);

@@ -139,7 +139,7 @@ def _best_progress(rows) -> dict:
 
 def _progress_by_book(db: Session, user_id, book_ids) -> dict:
     """The reader's own progress in each of these books, in one statement however many books there are. Each entry is `_best_progress`
-    plus `live`: the one reading the members list shows for them ({state, unit, value, total}: a live reading first, then the latest), or None."""
+    plus `live`: the one reading the members list shows for them ({state, unit, value, total}: a finished reading first, then a live one, then the latest), or None."""
     ids = sorted({b for b in book_ids if b is not None})
     found: dict[int, list] = {}
     if ids:
@@ -153,7 +153,7 @@ def _progress_by_book(db: Session, user_id, book_ids) -> dict:
     for book_id in ids:
         rows = found.get(book_id, [])
         out[book_id] = _best_progress([r[:4] for r in rows])
-        live = min(rows, key=lambda r: (r[0] not in ("reading", "paused"), -r[4].timestamp() if r[4] else 0), default=None)
+        live = min(rows, key=lambda r: (r[0] != "finished", r[0] not in ("reading", "paused"), -r[4].timestamp() if r[4] else 0), default=None)
         out[book_id]["live"] = {"state": live[0], "unit": live[1], "value": live[2], "total": live[3]} if live else None
     return out
 
@@ -169,7 +169,7 @@ def _new_post_groups(db: Session, user_id, club_id: int | None = None) -> list:
              .join(ClubPost, ClubPost.club_book_id == ClubBook.id).outerjoin(parent, parent.id == ClubPost.parent_id)
              .where(ClubMember.user_id == user_id, ClubPost.created_at > since, ClubPost.user_id != user_id,
                     ClubPost.deleted_at.is_(None), ClubPost.hidden_at.is_(None),
-                    or_(parent.id.is_(None), and_(parent.deleted_at.is_(None), parent.hidden_at.is_(None))))      # a reply follows its post
+                    or_(parent.id.is_(None), parent.hidden_at.is_(None)))      # a reply follows its post (a deleted post's replies stay)
              .group_by(ClubBook.club_id, ClubBook.book_id, Book.page_count, ClubPost.anchor_unit, ClubPost.anchor_value))
     if club_id is not None:
         query = query.where(ClubMember.club_id == club_id)
@@ -412,13 +412,13 @@ def delete_club(db: Session, club_id: int, user: User) -> None:
 # --- members -----------------------------------------------------------------------------------------------------------------
 
 def _progress_rows(db: Session, user_ids: list, book_id: int | None) -> dict:
-    """For members who opted in: their reading of the current club book (the live one first), in one statement."""
+    """For members who opted in: their reading of the current club book (a finished one first, then the live one), in one statement."""
     if not user_ids or book_id is None:
         return {}
     rows = db.execute(select(UserBook.user_id, ReadingAttempt.state, ReadingAttempt.progress_unit, ReadingAttempt.progress_value)
                       .join(UserBook, UserBook.id == ReadingAttempt.user_book_id)
                       .where(UserBook.user_id.in_(user_ids), UserBook.book_id == book_id)
-                      .order_by(UserBook.user_id, case((ReadingAttempt.state.in_(("reading", "paused")), 0), else_=1),
+                      .order_by(UserBook.user_id, case((ReadingAttempt.state == "finished", 0), (ReadingAttempt.state.in_(("reading", "paused")), 1), else_=2),
                                 ReadingAttempt.updated_at.desc())).all()
     found: dict = {}
     for user_id, state, unit, value in rows:
@@ -876,7 +876,7 @@ REPLY_PAGE = 30
 def _author_rows(club_id: int, count_reports: bool = True):
     """The columns every post list reads: the post, its author's name, its reports and the author's role in this club (NULL once they left)."""
     return (select(ClubPost, User.display_name, func.count(ClubReport.post_id).label("reports"), ClubMember.role)
-            .join(User, User.id == ClubPost.user_id).outerjoin(ClubReport, ClubReport.post_id == ClubPost.id)
+            .outerjoin(User, User.id == ClubPost.user_id).outerjoin(ClubReport, ClubReport.post_id == ClubPost.id)
             .outerjoin(ClubMember, and_(ClubMember.club_id == club_id, ClubMember.user_id == ClubPost.user_id))
             .group_by(ClubPost.id, User.display_name, ClubMember.role))
 
@@ -909,7 +909,9 @@ def list_posts(db: Session, club_id: int, user: User, club_book_id: int, before:
     if cb is None:
         raise HTTPException(404, detail="Club book not found")
     mod = me.role in MODS
-    query = (_author_rows(club_id).where(ClubPost.club_book_id == club_book_id, ClubPost.deleted_at.is_(None), ClubPost.parent_id.is_(None))
+    reply = aliased(ClubPost)
+    live_reply = select(reply.id).where(reply.parent_id == ClubPost.id, reply.deleted_at.is_(None), *([] if mod else [reply.hidden_at.is_(None)])).exists()
+    query = (_author_rows(club_id).where(ClubPost.club_book_id == club_book_id, ClubPost.parent_id.is_(None), or_(ClubPost.deleted_at.is_(None), live_reply))
              .order_by(ClubPost.id.desc()).limit(limit + 1))
     if before is not None:
         query = query.where(ClubPost.id < before)
@@ -919,7 +921,7 @@ def list_posts(db: Session, club_id: int, user: User, club_book_id: int, before:
     progress = viewer_progress(db, user.id, cb.book_id)
     readable = [row[0].id for row in page if _readable(row[0], user.id, mod, progress, cb.page_count)]
     replies = _first_replies(db, club_id, readable, mod)
-    patrons = entitlements.patron_ids(db, {post.user_id for post, *_ in page + ([pinned] if pinned else [])}
+    patrons = entitlements.patron_ids(db, {post.user_id for post, *_ in page + ([pinned] if pinned else []) if post.user_id}
                                       | {r["user_id"] for found in replies.values() for r in found["rows"]})
 
     def show(post, name, reports, role, with_replies=False):       # the one rule for the feed and for the pinned post: hidden, locked, or readable
@@ -927,8 +929,10 @@ def list_posts(db: Session, club_id: int, user: User, club_book_id: int, before:
             return {"id": post.id, "hidden": True}
         if post.user_id != user.id and not mod and not reached(progress, post.anchor_unit, post.anchor_value, cb.page_count):
             return {"id": post.id, "locked": True, "unlocks_at": {"unit": post.anchor_unit, "value": post.anchor_value}, "created_at": post.created_at,
-                    "author": {"name": _name(name)}}
+                    **({"deleted": True} if post.deleted_at is not None else {"author": {"name": _name(name)}})}
         view = _post_view(post, name, user.id, patrons, reports if mod else None, role)
+        if post.deleted_at is not None:      # a placeholder that keeps its replies in place: no body, no author, only the flag
+            view = {"id": post.id, "deleted": True, "mine": False, "anchor": view["anchor"], "created_at": post.created_at}
         if with_replies:
             found = replies.get(post.id, {"total": 0, "rows": []})
             view["reply_count"] = found["total"]
@@ -942,18 +946,16 @@ def list_posts(db: Session, club_id: int, user: User, club_book_id: int, before:
     return result
 
 
-def _readable_parent(db: Session, club_id: int, user: User, post_id: int, *, lock: bool = False):
-    """The top-level post a reply belongs to, and whether this viewer may read it: 404 when they may not, or it is deleted, or it is not in this club."""
+def _readable_parent(db: Session, club_id: int, user: User, post_id: int, *, lock: bool = False, allow_deleted: bool = False):
+    """The top-level post a reply belongs to, and whether this viewer may read it: 404 when they may not, or it is deleted (unless `allow_deleted`: its
+    replies may still be read), or it is not in this club."""
     me = member_of(db, club_id, user)
     query = (select(ClubPost, ClubBook.book_id, Book.page_count).join(ClubBook, ClubBook.id == ClubPost.club_book_id).join(Book, Book.id == ClubBook.book_id)
-             .where(ClubPost.id == post_id, ClubBook.club_id == club_id, ClubPost.deleted_at.is_(None)))
+             .where(ClubPost.id == post_id, ClubBook.club_id == club_id, *([] if allow_deleted else [ClubPost.deleted_at.is_(None)])))
     row = db.execute(query.with_for_update(of=ClubPost) if lock else query).first()
     if row is None:
         raise HTTPException(404, detail="Post not found")
     post, book_id, page_count = row
-    parent = db.get(ClubPost, post.parent_id) if post.parent_id is not None else None
-    if parent is not None and parent.deleted_at is not None:
-        raise HTTPException(404, detail="Post not found")
     if not _readable(post, user.id, me.role in MODS, viewer_progress(db, user.id, book_id), page_count):
         raise HTTPException(404, detail="Post not found")
     return post, me
@@ -961,7 +963,7 @@ def _readable_parent(db: Session, club_id: int, user: User, post_id: int, *, loc
 
 def list_replies(db: Session, club_id: int, user: User, post_id: int, after: int | None = None, limit: int = REPLY_PAGE) -> dict:
     """The replies of one post, oldest first, a page at a time (`after` is the id of the last one already seen)."""
-    post, me = _readable_parent(db, club_id, user, post_id)
+    post, me = _readable_parent(db, club_id, user, post_id, allow_deleted=True)
     if post.parent_id is not None:
         raise HTTPException(404, detail="Post not found")
     mod = me.role in MODS

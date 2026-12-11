@@ -109,13 +109,16 @@ def test_replies_follow_the_parents_lock_and_hide_rules(book):
     assert replies(book, book.admin, top).status_code == 200                            # a moderator reads a hidden post and its replies
 
 
-def test_a_deleted_parent_hides_its_replies_everywhere_but_the_rows_stay(book):
-    top = post(book, book.m1, book.cb)
+def test_a_deleted_parent_keeps_its_replies_as_a_placeholder_and_a_bare_one_is_left_out(book):
+    top, bare = post(book, book.m1, book.cb), post(book, book.m1, book.cb, "bare")
     made = reply(book, book.m2, top).json()["id"]
     book.as_(book.m1)
     assert book.client.delete(f"/clubs/{book.cid}/posts/{top}").status_code == 204
-    assert feed(book, book.m2, book.cb)["items"] == [] and replies(book, book.m2, top).status_code == 404
-    assert reply(book, book.m2, top).status_code == 404
+    assert book.client.delete(f"/clubs/{book.cid}/posts/{bare}").status_code == 204
+    items = feed(book, book.m2, book.cb)["items"]
+    assert [i["id"] for i in items] == [top] and items[0]["deleted"] is True and items[0]["reply_count"] == 1 and items[0]["replies"][0]["id"] == made
+    assert "body" not in items[0] and "author" not in items[0]
+    assert replies(book, book.m2, top).status_code == 200 and reply(book, book.m2, top).status_code == 404
     assert book.db.scalar(text("SELECT count(*) FROM club_posts WHERE id = :i"), {"i": made}) == 1
 
 
