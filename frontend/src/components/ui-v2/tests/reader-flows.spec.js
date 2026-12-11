@@ -186,7 +186,7 @@ test("author search, genre tab, hidden saved books, history and pagination use t
   app.authenticated = true; await page.goto("/browse?view=all");
   const field = page.getByRole("combobox", { name: "Search books by title or author" }); await field.fill("Jane"); await field.press("Enter");
   await expect(page.locator(".bvb-card--tile h3")).toHaveText(["Pride and Prejudice"]);
-  await page.getByRole("tab", { name: "Romance", exact: true }).click(); await expect(page.locator(".bvb-card--tile h3")).toHaveText(["Pride and Prejudice"]);
+  await page.getByRole("button", { name: "More genres" }).click(); await page.getByRole("dialog", { name: "Genres" }).getByRole("checkbox", { name: "Romance", exact: true }).check(); await page.getByRole("button", { name: /^Show books/ }).click(); await expect(page.locator(".bvb-card--tile h3")).toHaveText(["Pride and Prejudice"]);
   const url = new URL(page.url()); expect(url.searchParams.get("book")).toBe("Jane"); expect(url.searchParams.getAll("tag")).toEqual(["romance"]);
   await page.getByRole("tab", { name: "All", exact: true }).click(); await field.fill(""); await field.press("Enter"); await page.goBack(); await expect(page.getByRole("combobox", { name: "Search books by title or author" })).toHaveValue("Jane");
   await page.goto("/browse?tag=mystery_crime&tag=classics"); await expect(page.locator(".bvb-card--tile h3")).toHaveText(["The Hound of the Baskervilles"]);
