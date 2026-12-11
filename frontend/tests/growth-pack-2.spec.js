@@ -86,6 +86,9 @@ const withCamera = page => page.addInitScript(() => {
 
 // ---- ref capture -----------------------------------------------------------------------------------------------------
 
+// The Switch block draws 52 by 32 and carries a 44px hit area (DESIGN.md): its ::before is the target.
+const hitHeight = locator => locator.evaluate(node => Math.max(node.getBoundingClientRect().height, parseFloat(getComputedStyle(node, "::before").height) || 0));
+
 test("a known ref is kept for the session, sent once with landing_visit, and stripped from the address with the other parameters and the hash kept", async ({ page, app }) => {
   app.guest = true;
   await page.goto("/browse?ref=tt&q=dune#results");
@@ -164,7 +167,7 @@ test("Settings: Reading tips by email is a switch after Favourite genres; it sav
   const toggle = page.getByRole("switch", { name: "Reading tips by email" });
   await expect(page.getByText("A few short emails in your first weeks. Turn off any time.", { exact: true })).toBeVisible();
   await expect(toggle).toHaveAttribute("aria-checked", "false");
-  expect((await toggle.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  expect(await hitHeight(toggle)).toBeGreaterThanOrEqual(44);
   const groups = await page.locator("main h2").allTextContents();
   expect(groups.indexOf("Email")).toBe(groups.indexOf("Reading") + 1);
   // The switch sits at the end of its row, not under the text.
@@ -354,7 +357,7 @@ for (const scheme of ["light", "dark"]) for (const [width, zoom] of [[390, false
     await expect(page.getByRole("region", { name: "Start your shelf" }).locator(".bvb-row-main")).toHaveCount(4);
     for (const row of await page.getByRole("region", { name: "Start your shelf" }).locator(".bvb-row-main").all()) expect((await row.boundingBox()).height).toBeGreaterThanOrEqual(44);
     await check("/settings", "settings");
-    expect((await page.getByRole("switch", { name: "Reading tips by email" }).boundingBox()).height).toBeGreaterThanOrEqual(44);
+    expect(await hitHeight(page.getByRole("switch", { name: "Reading tips by email" }))).toBeGreaterThanOrEqual(44);
     app.guest = true;
     await check("/register", "register");
     await expect(page.getByRole("checkbox", { name: "Send me a few reading tips by email" })).toBeVisible();
