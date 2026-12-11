@@ -19,7 +19,7 @@ export function reasonLine(reason) {
   if (reason?.kind === "popular") return "Widely read";
   return null;
 }
-const SEE_ALL_KEYS = ["tag", "sort", "min_pages", "max_pages", "year_from", "year_to", "author"];
+const SEE_ALL_KEYS = ["tag", "tags_match", "sort", "min_pages", "max_pages", "year_from", "year_to", "author"];
 // A shelf's `query` (the /books parameters behind it) written as the address of its grid.
 export function seeAllSearch(query = {}) {
   const next = new URLSearchParams({ view: "all" });

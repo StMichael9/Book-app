@@ -36,12 +36,15 @@ const test = base.extend({
 const ALL_LABELS = GENRES.map(genre => genre.label);
 const SLUGS = /science_fiction|mystery_crime|historical_fiction|literary_fiction|young_adult|short_stories|graphic_novels|biography_memoir|science_nature|business_money|self_help|philosophy_religion|christian_faith|politics_society|food_cooking|art_music|some_unknown_slug/;
 
-test("Discover's genre tabs are All plus the 28 genres, as one tab list, and a raw key never shows", async ({ page, app }) => {
+test("Discover's genre row is All plus five genres and More genres; the sheet lists all 28, and a raw key never shows", async ({ page, app }) => {
   await page.goto("/browse?view=all");
   const row = page.getByRole("tablist", { name: "Genres" });
-  await expect(row.getByRole("tab")).toHaveCount(29);
+  await expect(row.getByRole("tab")).toHaveCount(6);
   await expect(row.getByRole("tab", { name: "All", exact: true })).toHaveAttribute("aria-selected", "true");
-  for (const label of ALL_LABELS) await expect(row.getByRole("tab", { name: label, exact: true })).toBeAttached();
+  await page.getByRole("button", { name: "More genres" }).click();
+  const sheet = page.getByRole("dialog", { name: "Genres" });
+  await expect(sheet.getByRole("checkbox")).toHaveCount(28);
+  for (const label of ALL_LABELS) await expect(sheet.getByRole("checkbox", { name: label, exact: true })).toBeAttached();
   expect(await page.locator("body").innerText()).not.toMatch(SLUGS);
   expect(app.genreRequests).toBe(1);
 });
@@ -65,9 +68,9 @@ test("the genres are chosen on the band tabs, one at a time, and the Sort and fi
   await page.goto("/browse?view=all");
   await page.getByRole("tab", { name: "Fantasy", exact: true }).click();
   await expect.poll(() => app.requests.filter(request => request.path === "/books").at(-1).tags).toEqual(["fantasy"]);
-  await page.getByRole("tab", { name: "Poetry", exact: true }).click();
-  await expect.poll(() => app.requests.filter(request => request.path === "/books").at(-1).tags).toEqual(["poetry"]);
-  await expect(page.getByRole("heading", { name: "Poetry", level: 2 })).toBeAttached();
+  await page.getByRole("tab", { name: "Horror", exact: true }).click();
+  await expect.poll(() => app.requests.filter(request => request.path === "/books").at(-1).tags).toEqual(["horror"]);
+  await expect(page.getByRole("heading", { name: "Horror", level: 2 })).toBeAttached();
   await page.getByRole("button", { name: /Sort and filters/ }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("checkbox")).toHaveCount(0);
@@ -126,7 +129,7 @@ test("the genre tabs scroll sideways on a phone and wrap on a desktop, never cut
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/browse?view=all");
     const row = page.getByRole("tablist", { name: "Genres" });
-    await expect(row.getByRole("tab")).toHaveCount(29);
+    await expect(row.getByRole("tab")).toHaveCount(6);
     const sizes = await row.evaluate(node => ({ scroll: node.scrollWidth, client: node.clientWidth }));
     if (width > 700) expect(sizes.scroll).toBeLessThanOrEqual(sizes.client + 1);
     else { expect(sizes.scroll).toBeGreaterThan(sizes.client); await expect(row).toHaveCSS("overflow-x", "auto"); }
