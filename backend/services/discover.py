@@ -27,6 +27,7 @@ from services.for_you import ForYouAuthor, ForYouBook, ForYouItem, ForYouReason,
 from services.search import MIX_MODERN_PER_CLASSIC, MODERN_YEARS, classic_floor, derivative_rank, interleave, not_a_poorer_copy
 
 PER_PART = 60              # candidates read per part of the statement
+TAG_PART = 100             # ... and per top tag: the genres are what a row runs short of first
 SHELF_SIZE = 12
 CAP_LIKE = 3               # at most this many For you items share the one "because you liked" book
 CAP_REF = 4                # ... and this many share any other single reason (one genre, one author)
@@ -69,6 +70,7 @@ class Candidate:
     tag_ids: set[int]
     sources: set[str] = field(default_factory=set)
     score: float = 0.0
+    assigned: tuple | None = None       # (kind, ref) the balanced row gave this book as its reason
 
     @property
     def author_ids(self) -> set[int]:
@@ -93,17 +95,17 @@ def read_candidates(db: Session, taste: taste_service.Taste, user_id, *, persona
     in_top = exists(select(1).select_from(book_tags).where(book_tags.c.book_id == Book.id, book_tags.c.tag_id.in_(top_ids))
                     .correlate(Book)) if top_ids else false()
 
-    def part(src: str, ref, condition):
+    def part(src: str, ref, condition, limit: int = PER_PART):
         ref_column = cast(literal(ref), Integer) if ref is not None else cast(literal(None), Integer)
         query = select(Book.id.label("id"), literal(src).label("src"), ref_column.label("ref"), Book.popularity.label("popularity")) \
-            .where(*eligible, condition).order_by(Book.popularity.desc().nulls_last(), Book.id).limit(PER_PART)
+            .where(*eligible, condition).order_by(Book.popularity.desc().nulls_last(), Book.id).limit(limit)
         return query.subquery().select()
 
     parts = []
     if personal:
         for tag_id in top_ids:
             parts.append(part("tag", tag_id, exists(select(1).select_from(book_tags).where(
-                book_tags.c.book_id == Book.id, book_tags.c.tag_id == tag_id).correlate(Book))))
+                book_tags.c.book_id == Book.id, book_tags.c.tag_id == tag_id).correlate(Book)), TAG_PART))
         if taste.top_authors:
             parts.append(part("author", None, Book.id.in_(select(book_authors.c.book_id).where(
                 book_authors.c.author_id.in_([a for a, _ in taste.top_authors])))))
@@ -167,64 +169,84 @@ def score(candidates: list[Candidate], taste: taste_service.Taste, user_id, day:
     return sorted(candidates, key=lambda c: (-c.score, c.id))
 
 
-def reason_for(c: Candidate, taste: taste_service.Taste, prefer: tuple | None = None) -> tuple[dict, int | None]:
-    """(the reason object, the tag id it names or None). Data only, never wording."""
-    if prefer and prefer[0] == "genre" and prefer[1] in taste.tag_info:
-        name = taste.tag_info[prefer[1]][0]
-        return {"kind": "genre", "ref": {"key": name.casefold(), "label": genre_label(name) or name}}, prefer[1]
+def reason_options(c: Candidate, taste: taste_service.Taste) -> list[tuple[str, int]]:
+    """Every reason a book could carry, best first: a favourite author, the liked book, then each top tag it has (heaviest first)."""
+    options: list[tuple[str, int]] = []
     liked = {a for a, _ in taste.top_authors}
-    if prefer and prefer[0] == "author":
-        match = next((a for a in c.authors if a["id"] == prefer[1]), None)
+    match = next((a for a in c.authors if a["id"] in liked), None)
+    if match:
+        options.append(("author", match["id"]))
+    if "like" in c.sources and taste.last_finished is not None:
+        options.append(("like", taste.last_finished))
+    weights = dict(taste.top_tags)
+    options += [("genre", t) for t in sorted((t for t in c.tag_ids if t in taste.tag_info), key=lambda t: (-weights.get(t, 0), t))]
+    return options
+
+
+def reason_from(c: Candidate, taste: taste_service.Taste, kind: str, ref: int | None) -> tuple[dict, int | None]:
+    """(the reason object, the tag id it names or None) for one of `reason_options`. Data only, never wording."""
+    if kind == "genre" and ref in taste.tag_info:
+        name = taste.tag_info[ref][0]
+        return {"kind": "genre", "ref": {"key": name.casefold(), "label": genre_label(name) or name}}, ref
+    if kind == "author":
+        match = next((a for a in c.authors if a["id"] == ref), None)
         if match:
             return {"kind": "author", "ref": {"id": match["id"], "name": match["name"]}}, None
-    if prefer and prefer[0] == "like" and taste.last_finished is not None:
+    if kind == "like" and taste.last_finished is not None:
         return {"kind": "like", "ref": {"id": taste.last_finished, "title": taste.last_finished_title or ""}}, None
-    if not prefer or prefer[0] == "default":
-        match = next((a for a in c.authors if a["id"] in liked), None)
-        if match:
-            return {"kind": "author", "ref": {"id": match["id"], "name": match["name"]}}, None
-        if "like" in c.sources and taste.last_finished is not None:
-            return {"kind": "like", "ref": {"id": taste.last_finished, "title": taste.last_finished_title or ""}}, None
-        weights = dict(taste.top_tags)
-        best = max((t for t in c.tag_ids if t in taste.tag_info), key=lambda t: (weights.get(t, 0), -t), default=None)
-        if best is not None:
-            name = taste.tag_info[best][0]
-            return {"kind": "genre", "ref": {"key": name.casefold(), "label": genre_label(name) or name}}, best
     return {"kind": "popular"}, None
+
+
+def reason_for(c: Candidate, taste: taste_service.Taste, prefer: tuple | None = None) -> tuple[dict, int | None]:
+    """The reason a book shows: the one a shelf asks for (`prefer`), else the one the balanced row gave it, else its best."""
+    if prefer and prefer[0] in ("genre", "author", "like"):
+        return reason_from(c, taste, prefer[0], prefer[1] if len(prefer) > 1 else None)
+    if c.assigned is not None:
+        return reason_from(c, taste, *c.assigned)
+    options = reason_options(c, taste)
+    return reason_from(c, taste, *options[0]) if options else ({"kind": "popular"}, None)
 
 
 # --- a balanced row ---------------------------------------------------------------------------------------------------------
 
 def balanced_order(lean: list[Candidate], taste: taste_service.Taste, n: int) -> list[Candidate]:
-    """The row's order: the reason kinds (genre, author, like) take turns, best head first, so a row never reads as one reason; at most
-    CAP_LIKE items share the one liked book and CAP_REF any other single genre or author. Books over a cap are not dropped: they follow
-    in their old order, so a reader with few candidates still gets a full row."""
+    """The row's order, and the reason each book carries (`Candidate.assigned`).
+    The reason kinds (genre, author, like) take turns, best head first, so a row never reads as one reason. At most CAP_LIKE books carry
+    the one liked book and CAP_REF any other single genre or author: a book over its first cap takes its next reason (a liked book
+    that is also in a top genre counts toward that genre). Only a book with no reason left under a cap is overflow: it follows in its
+    old order, and takes the best reason that is not "liked" when it has one."""
     position = {c.id: i for i, c in enumerate(lean)}
+    options = {c.id: reason_options(c, taste) for c in lean}
     queues: dict[str, deque] = {}
     for c in lean:
-        reason, tag_id = reason_for(c, taste)
-        kind = reason["kind"]
-        ref = tag_id if kind == "genre" else (reason["ref"]["id"] if kind in ("author", "like") else None)
-        queues.setdefault(kind, deque()).append((c, (kind, ref)))
+        queues.setdefault(options[c.id][0][0] if options[c.id] else "popular", deque()).append(c)
     counts: Counter = Counter()
     chosen: list[Candidate] = []
     skipped: list[Candidate] = []
     while len(chosen) < n and any(queues.values()):
-        for kind in sorted((k for k, q in queues.items() if q), key=lambda k: position[queues[k][0][0].id]):
+        for kind in sorted((k for k, q in queues.items() if q), key=lambda k: position[queues[k][0].id]):
             queue = queues[kind]
             while queue:
-                c, key = queue.popleft()
-                cap = None if kind == "popular" else (CAP_LIKE if kind == "like" else CAP_REF)
-                if cap is not None and counts[key] >= cap:
+                c = queue.popleft()
+                if not options[c.id]:
+                    c.assigned = ("popular", None)
+                    chosen.append(c)
+                    break
+                free = next(((k, r) for k, r in options[c.id] if counts[(k, r)] < (CAP_LIKE if k == "like" else CAP_REF)), None)
+                if free is None:
                     skipped.append(c)
                     continue
-                counts[key] += 1
+                counts[free] += 1
+                c.assigned = free
                 chosen.append(c)
                 break
             if len(chosen) >= n:
                 break
-    rest = skipped + [c for q in queues.values() for c, _ in q]
-    return chosen + sorted(rest, key=lambda c: position[c.id])
+    rest = sorted(skipped + [c for q in queues.values() for c in q], key=lambda c: position[c.id])
+    for c in rest:
+        found = options[c.id]
+        c.assigned = next((o for o in found if o[0] != "like"), found[0] if found else ("popular", None))
+    return chosen + rest
 
 
 # --- the For you row -------------------------------------------------------------------------------------------------------
