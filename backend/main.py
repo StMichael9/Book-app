@@ -21,6 +21,7 @@ from routes import autocomplete
 from routes import user_books
 from routes import user_preferences
 from routes import for_you as for_you_routes
+from routes import discover as discover_routes
 from routes import email_signups
 from routes import library
 from routes import reading
@@ -176,6 +177,7 @@ app.include_router(auth_router)
 app.include_router(user_books.router)
 app.include_router(user_preferences.router)
 app.include_router(for_you_routes.router)
+app.include_router(discover_routes.router)
 app.include_router(email_signups.router)
 app.include_router(library.router)
 app.include_router(reading.router)

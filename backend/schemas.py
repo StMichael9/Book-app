@@ -69,6 +69,28 @@ class BookSchema(BaseModel):
         return None if v is not None and v < MIN_COUNT_TO_DISPLAY else v
 
 
+class BookCardSchema(BaseModel):
+    """A book on a Discover shelf: what a card shows. No description, no save counts; `reason` (data only: kind and ref) on personal shelves."""
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    title: str
+    subtitle: str | None = None
+    published_year: int | None = None
+    cover_image_url: str | None = None
+    cover_color: str | None = None
+    page_count: int | None = None
+    isbn13: str | None = None
+    english_title: str | None = None
+    authors: list[AuthorSchema] = []
+    tags: list[TagSchema] = []
+    reason: dict | None = None
+
+    @field_validator("tags", mode="before")
+    @classmethod
+    def show_only_existing_v2_tags(cls, value):
+        return BookSchema.show_only_existing_v2_tags.__func__(BookSchema, value)
+
+
 class BookSearchResponse(BaseModel):
     items: list[BookSchema]
     total: int
