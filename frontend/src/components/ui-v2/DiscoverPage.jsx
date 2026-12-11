@@ -17,7 +17,7 @@ import { useGenres } from "./useGenres.js";
 import { LENGTHS, browseKey, browseRequestParams, browseScope, discoverKey, narrowedBy, publishedOptions, readBrowseQuery, showsGrid } from "./browseQuery.js";
 import { reasonLine, seeAllSearch, shelfHeading, SHELF_SUBLINES } from "./discoverShelves.js";
 import { trackEvent } from "./events.js";
-import { ActionLink, TextLink } from "./primitives.jsx";
+import { ActionLink, EnglishTitle, TextLink } from "./primitives.jsx";
 import "../../styles/ui-v2/library.css";
 import "../../styles/ui-v2/home.css";
 import "../../styles/ui-v2/discover.css";
@@ -36,7 +36,7 @@ function Tile({ book, line, priority, from }) {
   const warm = () => prefetchBook(book.id);
   const card = { ...book, cover_image_url: book.cover_image_url ?? book.cover_url };
   return <li ref={node} onPointerEnter={warm} onTouchStart={warm} onFocus={warm}>
-    <BookCard book={card} priority={priority} to={`/book/${book.id}`} state={{ browseFrom: from, book: bookSummary(book) }} authors={<AuthorLinks authors={book.authors || []} />} meta={line || undefined}
+    <BookCard book={card} priority={priority} to={`/book/${book.id}`} state={{ browseFrom: from, book: bookSummary(book) }} authors={<AuthorLinks authors={book.authors || []} />} note={<EnglishTitle book={book} />} meta={line || undefined}
       mark={{ pressed: Boolean(library.booksById[book.id]?.is_wanted ?? library.booksById[book.id]?.status === "want"), onToggle: () => { if (!reader.busyIds.includes(book.id) && !library.readOnly) reader.saveBook(card, "want"); } }} />
   </li>;
 }
