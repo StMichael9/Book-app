@@ -33,6 +33,10 @@ class Taste:
     top_authors: list[tuple[int, float]] = field(default_factory=list)  # (author_id, weight), best first, at most 3
     last_finished: int | None = None                                     # book id of the latest finished book
     version: str = ""                                                    # what the profile was built from
+    tag_info: dict[int, tuple[str, str]] = field(default_factory=dict)  # tag_id -> (name, type) of the top tags
+    chosen: frozenset[int] = frozenset()                                 # tag ids the reader picked in Settings or onboarding
+    has_preferences: bool = False                                        # chosen genres or onboarding taps exist
+    last_finished_title: str | None = None
 
 
 _VERSION = text("""
@@ -73,7 +77,9 @@ WITH entry AS (
   UNION ALL
   SELECT tag_id, 3 FROM user_preferences WHERE user_id = :u
 ), top_t AS (
-  SELECT tag_id, sum(w) AS w FROM tag_weight GROUP BY tag_id HAVING sum(w) > 0 ORDER BY sum(w) DESC, tag_id LIMIT :tags
+  SELECT tw.tag_id, sum(tw.w) AS w, t.name, t.type::text AS type
+    FROM tag_weight tw JOIN tags t ON t.id = tw.tag_id
+   GROUP BY tw.tag_id, t.name, t.type HAVING sum(tw.w) > 0 ORDER BY sum(tw.w) DESC, tw.tag_id LIMIT :tags
 ), dropped_author AS (
   SELECT DISTINCT ba.author_id FROM signal s JOIN book_authors ba ON ba.book_id = s.book_id WHERE s.dropped
 ), top_a AS (
@@ -83,9 +89,13 @@ WITH entry AS (
    GROUP BY ba.author_id ORDER BY sum(s.aw * s.boost) DESC, ba.author_id LIMIT :authors
 )
 SELECT
-  coalesce((SELECT json_agg(json_build_array(tag_id, w) ORDER BY w DESC, tag_id) FROM top_t), '[]'::json) AS tags,
+  coalesce((SELECT json_agg(json_build_array(tag_id, w, name, type) ORDER BY w DESC, tag_id) FROM top_t), '[]'::json) AS tags,
   coalesce((SELECT json_agg(json_build_array(author_id, w) ORDER BY w DESC, author_id) FROM top_a), '[]'::json) AS authors,
   (SELECT book_id FROM entry WHERE finished_at IS NOT NULL ORDER BY coalesce(finished_on::timestamptz, finished_at) DESC, book_id DESC LIMIT 1) AS last_finished,
+  (SELECT b.title FROM books b WHERE b.id = (SELECT book_id FROM entry WHERE finished_at IS NOT NULL
+      ORDER BY coalesce(finished_on::timestamptz, finished_at) DESC, book_id DESC LIMIT 1)) AS last_finished_title,
+  coalesce((SELECT json_agg(tag_id) FROM user_preferences WHERE user_id = :u), '[]'::json) AS chosen,
+  (EXISTS (SELECT 1 FROM user_preferences WHERE user_id = :u) OR EXISTS (SELECT 1 FROM user_taste WHERE user_id = :u)) AS has_preferences,
   coalesce((SELECT json_agg(DISTINCT book_id) FROM signal), '[]'::json) AS exclude
 """)
 
@@ -103,9 +113,11 @@ def get_profile(db: Session, user_id, *, taste_version: str | None = None) -> Ta
     if cached is not None:
         return cached
     row = db.execute(_PROFILE, {"u": user_id, "tags": TOP_TAGS, "authors": TOP_AUTHORS}).one()
-    tags = [(int(t), float(w)) for t, w in row.tags]
+    tags = [(int(t), float(w)) for t, w, _name, _type in row.tags]
     authors = [(int(a), float(w)) for a, w in row.authors]
     taste = Taste(top_tags=tags, exclude={int(b) for b in row.exclude}, has_signal=bool(tags or authors),
-                  top_authors=authors, last_finished=row.last_finished, version=stamp)
+                  top_authors=authors, last_finished=row.last_finished, version=stamp,
+                  tag_info={int(t): (name, kind) for t, _w, name, kind in row.tags}, chosen=frozenset(int(t) for t in row.chosen),
+                  has_preferences=bool(row.has_preferences), last_finished_title=row.last_finished_title)
     catalogue_cache.put(key, taste, PROFILE_TTL)
     return taste
