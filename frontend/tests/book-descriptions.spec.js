@@ -140,7 +140,7 @@ test("the prompt is not offered for Owned, for a book that already has a reason,
   await expect(page.getByRole("button", { name: /Remove Second Light from Want to read/ })).toBeVisible();
   await expect(page.getByLabel("Why this one? (only you see this)")).toHaveCount(0);
   app.saveNoteOnPut = null;
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await page.getByRole("button", { name: /Want/ }).first().click();
   await expect(page.getByLabel("Why this one? (only you see this)")).toHaveCount(0);
 });
@@ -203,7 +203,7 @@ test("while the outage banner shows, Want and Own are disabled with a visible hi
 test("the profile sheet marks what is shown with an icon, not a text tick", async ({ page, app }) => {
   app.finished = 1; // the sheet comes only after a first finished book
   await page.route("**/test-api/me/profile", route => route.fulfill({ status: 200, json: { display_name: null, bio: null, initials: "R", handle: null, profile_public: false, show_prompt: true, reading_since: 2026 } }));
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   const sheet = page.getByRole("dialog", { name: "Let friends find you?" });
   await expect(sheet.locator("svg.lucide-check")).toHaveAttribute("aria-hidden", "true");
   await expect(sheet).not.toContainText("✓");

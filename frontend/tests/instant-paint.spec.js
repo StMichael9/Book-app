@@ -69,7 +69,7 @@ test("snapshot covers are self-hosted webp files of card size", () => {
 
 test("Discover shows skeletons, not books, while /auth/refresh is still pending, then the live list", async ({ page, app }) => {
   const release = holdRefresh(app);
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("heading", { level: 3 })).toHaveCount(0);
   release();
   await expect(cardTitle(page, "Live One 1")).toBeVisible();
@@ -98,7 +98,7 @@ test("the sign-in page's three snapshot covers use the self-hosted files", async
 
 test("remote Open Library covers go through the image cache at card or page width, falling back to -M and the one -L", async ({ page, app }) => {
   app.cover = index => `https://covers.openlibrary.org/b/id/${1000 + index}-L.jpg`;
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("heading", { level: 3, name: "Live One 1", exact: true })).toBeVisible();
   await expect.poll(() => app.cachedCovers.length).toBeGreaterThan(0);
   expect(app.cachedCovers.every(entry => /^\/b\/id\/\d+-L\.jpg w=360$/.test(entry))).toBe(true);
@@ -114,8 +114,8 @@ test("remote Open Library covers go through the image cache at card or page widt
 
 test("a book without a cover still gets the typographic jacket", async ({ page, app }) => {
   app.cover = null;
-  await page.goto("/browse");
-  const card = page.locator(".bv-book-card").filter({ has: page.getByRole("heading", { level: 3, name: "Live One 1", exact: true }) });
+  await page.goto("/browse?view=all");
+  const card = page.locator(".bvb-card--tile").filter({ has: page.getByRole("heading", { level: 3, name: "Live One 1", exact: true }) });
   await expect(card.getByRole("img", { name: "Cover unavailable for Live One 1" })).toBeVisible();
   await expect(card.locator(".bv-jacket")).toHaveCount(1);
 });
@@ -123,16 +123,16 @@ test("a book without a cover still gets the typographic jacket", async ({ page, 
 test("a cover that fails to load falls back to the jacket", async ({ page, app }) => {
   app.cover = index => `/test-cover/missing-${index}.png`;
   app.coverStatus = 404;
-  await page.goto("/browse");
-  const card = page.locator(".bv-book-card").filter({ has: page.getByRole("heading", { level: 3, name: "Live One 1", exact: true }) });
+  await page.goto("/browse?view=all");
+  const card = page.locator(".bvb-card--tile").filter({ has: page.getByRole("heading", { level: 3, name: "Live One 1", exact: true }) });
   await expect(card.getByRole("img", { name: "Cover unavailable for Live One 1" })).toBeVisible();
 });
 
 test("while a cover loads its title jacket shows, then the image fades in over it", async ({ page, app }) => {
   app.cover = index => `/test-cover/slow-${index}.png`;
   let release; app.holdCover = new Promise(done => { release = done; });
-  await page.goto("/browse");
-  const card = page.locator(".bv-book-card").filter({ has: page.getByRole("heading", { level: 3, name: "Live One 1", exact: true }) });
+  await page.goto("/browse?view=all");
+  const card = page.locator(".bvb-card--tile").filter({ has: page.getByRole("heading", { level: 3, name: "Live One 1", exact: true }) });
   await expect(card).toBeVisible();
   await expect(card.locator(".bv-jacket")).toHaveCount(1);
   await expect(card.locator(".bv-jacket")).toHaveAttribute("aria-hidden", "true");
@@ -151,9 +151,9 @@ test("while a cover loads its title jacket shows, then the image fades in over i
 test("reduced motion means no fade", async ({ page, app }) => {
   app.cover = index => `/test-cover/still-${index}.png`;
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("heading", { level: 3, name: "Live One 1", exact: true })).toBeVisible();
-  const image = page.locator(".bv-book-card").filter({ has: page.getByRole("heading", { level: 3, name: "Live One 1", exact: true }) }).locator("img");
+  const image = page.locator(".bvb-card--tile").filter({ has: page.getByRole("heading", { level: 3, name: "Live One 1", exact: true }) }).locator("img");
   await expect(image).toHaveCSS("opacity", "1");
   await expect(image).toHaveCSS("transition-duration", "0s");
 });
@@ -161,7 +161,7 @@ test("reduced motion means no fade", async ({ page, app }) => {
 test("the signed-in hint is a bare flag that follows the account check", async ({ page, app }) => {
   const hint = () => page.evaluate(() => localStorage.getItem("bookvane:session-hint:v1"));
   app.authenticated = true;
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect.poll(hint).toBe("1");
   app.authenticated = false;
   await page.reload();

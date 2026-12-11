@@ -71,6 +71,8 @@ const test = base.extend({
       if (workspace) return reply(200, { entry: entry(OWN[who].id, OWN[who].title, { id: Number(workspace[1]), reading_state: "reading", version: 3 }), current_attempt: reading(who).attempt, editions: [] });
       if (/^\/me\/library\/\d+\/attempts$/.test(path)) return reply(200, { items: [], next_cursor: null });
       if (/\/description$/.test(path)) return reply(404, { detail: "Not found" });
+      // Discover's first view is its shelves (GET /discover); a grid (?view=all, a search, a genre) is GET /books.
+      if (path === "/discover") return reply(200, { personal: true, shelves: [{ key: "for_you", items: Array.from({ length: 8 }, (_, index) => book(9001 + index, `Live Browse ${index + 1}`)), query: { for_me: 1 } }] });
       if (path === "/books") {
         const items = Array.from({ length: 20 }, (_, index) => book(9001 + index, `Live Browse ${index + 1}`));
         return reply(200, { items, total: items.length, page: 1, size: 20 });
@@ -96,7 +98,8 @@ const isShelf = call => { const q = new URLSearchParams(call.search); return (q.
 
 // ---- Requests start with the account check -----------------------------------------------------------------------------------
 const myBooksDefault = state => state.calls("/me/library").filter(call => new URLSearchParams(call.search).get("limit") !== "100" && isShelf(call));
-const discoverFirst = state => state.calls("/books").filter(call => !new URLSearchParams(call.search).get("q"));
+// Discover's first view is its shelves, so that is what is asked for ahead (pagePreload.js).
+const discoverFirst = state => state.calls("/discover");
 
 // ---- Instant page switch: memory cache, idle preload, account safety -------------------------------------------------------
 
@@ -104,7 +107,7 @@ test("going back to Home paints its last data at once, then refreshes", async ({
   await withHint(page);
   await page.goto("/home");
   await expect(page.getByText(OWN.a.title).filter({ visible: true }).first()).toBeVisible();
-  await page.goto("/browse"); // a full load would clear memory, so move inside the app instead
+  await page.goto("/browse?view=all"); // a full load would clear memory, so move inside the app instead
   await page.goBack();
   await expect(page.getByText(OWN.a.title).filter({ visible: true }).first()).toBeVisible();
   await page.getByRole("link", { name: "My Books" }).first().click();
@@ -118,7 +121,7 @@ test("going back to Home paints its last data at once, then refreshes", async ({
   expect(app.errors).toEqual([]);
 });
 
-test("once Home settles, My Books and Discover page 1 are asked for ahead, once each, with no search", async ({ page, app }) => {
+test("once Home settles, My Books and Discover's shelves are asked for ahead, once each, with no search", async ({ page, app }) => {
   await withHint(page);
   await page.goto("/home");
   await expect(page.getByText(OWN.a.title).filter({ visible: true }).first()).toBeVisible();
@@ -140,11 +143,12 @@ test("with Save-Data on, nothing is asked for ahead", async ({ page, app }) => {
   await page.waitForTimeout(4000);
   expect(myBooksDefault(app)).toHaveLength(0);
   expect(app.calls("/books")).toHaveLength(0);
+  expect(app.calls("/discover")).toHaveLength(0);
 });
 
 test("a guest asks for nothing ahead", async ({ page, app }) => {
   app.authenticated = false;
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByText("Live Browse 1").first()).toBeVisible();
   await page.waitForTimeout(4000);
   expect(mine(app).filter(call => call.path !== "/me/reading-capabilities")).toHaveLength(0);
@@ -154,7 +158,7 @@ test("after a shelf change, going back to My Books never paints the old shelf", 
   await withHint(page);
   await page.goto("/my-books");
   await expect(page.getByText(`${OWN.a.name} Shelf Book`).first()).toBeVisible();
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await page.getByRole("link", { name: /Live Browse 1\b/ }).first().click();
   await page.getByRole("button", { name: "Want to read" }).first().click();
   await expect.poll(() => app.calls("/me/library/books/9001", "PUT").length).toBe(1);

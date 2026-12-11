@@ -22,7 +22,11 @@ export function getBooks(params = {}) {
   const bookQuery = requestParams.book || requestParams.q;
   if (bookQuery) searchParams.set("book", bookQuery);
   // "mix": 3 recent books (last 10 years) for every older one, by popularity (the server's default for anonymous browse).
-  if (requestParams.sort === "popular" || requestParams.sort === "mix") searchParams.set("sort", requestParams.sort);
+  if (["popular", "mix", "newest", "title"].includes(requestParams.sort)) searchParams.set("sort", requestParams.sort);
+  // Discover's filters (T88): lengths, years, "for me" ordering and hiding anything already in My Books.
+  for (const name of ["min_pages", "max_pages", "year_from", "year_to"]) if (Number.isInteger(requestParams[name])) searchParams.set(name, String(requestParams[name]));
+  if (requestParams.for_me === true) searchParams.set("for_me", "1");
+  if (requestParams.exclude_saved === true) searchParams.set("exclude_saved", "true");
   if (requestParams.author) searchParams.set("author", requestParams.author);
   tagValues.forEach((tag) => searchParams.append("tag", tag));
   if (requestParams.page) searchParams.set("page", String(requestParams.page));
@@ -71,6 +75,18 @@ export function getBooks(params = {}) {
 
   inFlightRequests.set(requestKey, request);
   return request;
+}
+
+// Discover's shelves: { shelves: [{ key, ref?, items, query }], personal }. Signed-in answers are private; guests' are shared.
+export function getDiscover({ cacheScope = "public" } = {}) {
+  if (cacheScope === "public") {
+    const cached = publicResponseCache.get("/discover");
+    if (cached && cached.expiresAt > Date.now()) return Promise.resolve(cached.value);
+  }
+  return apiRequest("/discover").then((payload) => {
+    if (cacheScope === "public") publicResponseCache.set("/discover", { value: payload, expiresAt: Date.now() + PUBLIC_CACHE_TTL });
+    return payload;
+  });
 }
 
 export function getBookById(id) {

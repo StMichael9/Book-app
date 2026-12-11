@@ -23,6 +23,8 @@ const test = base.extend({
       if (path === "/me/profile") { if (state.holdProfile) await state.holdProfile; return reply(200, { display_name: "Rae", bio: null, initials: "R", handle: null, profile_public: false, show_prompt: false, reading_since: 2026 }); }
       if (path === "/me/reading-capabilities") { if (state.holdCaps) await state.holdCaps; return reply(200, { enabled: true, writable: true, contract_version: 1, features: { reading_actions: true } }); }
       if (path === "/books") return reply(200, { items: books, total: books.length, page: 1, size: 24 });
+      // Discover's shelves (the "All" tab, no search or filters) come from GET /discover.
+      if (path === "/discover") return reply(200, { personal: false, shelves: [{ key: "widely_read", items: books.slice(0, 8), query: { sort: "popular" } }] });
       if (/^\/books\/\d+$/.test(path)) return reply(200, { ...books[0], description: null });
       if (path === "/me/library/lookup") return reply(200, { items: body(request).book_ids.map(id => ({ book_id: id, entry_id: null, version: null, is_owned: false, is_wanted: false, reading_state: null })) });
       if (path === "/me/library") return reply(200, { items: [], counts: { all: 0, owned: 0, want: 0, reading: 0, paused: 0, finished: 0, dnf: 0 }, total: 0, next_cursor: null, facets: {}, index: null });
@@ -44,7 +46,7 @@ const hold = () => { let release; const promise = new Promise(done => { release 
 test("a signed-in reader sees the same links before and after the reading capabilities load", async ({ page, app }) => {
   const caps = hold(); app.holdCaps = caps.promise;
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   const desktop = page.getByRole("navigation", { name: "Main navigation" });
   await expect(page.getByRole("link", { name: "Your profile", exact: true })).toBeVisible();
   const before = await links(desktop);
@@ -57,7 +59,7 @@ test("a signed-in reader sees the same links before and after the reading capabi
   caps.release();
   const phoneCaps = hold(); app.holdCaps = phoneCaps.promise;
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   const bottom = page.getByRole("navigation", { name: "Mobile navigation" });
   await expect(bottom.getByRole("link", { name: "Discover" })).toBeVisible();
   const phoneBefore = await links(bottom);
@@ -69,11 +71,11 @@ test("a signed-in reader sees the same links before and after the reading capabi
 
 test("a guest keeps today's links, and nobody sees a Preferences link", async ({ page, app }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("link", { name: "Your profile", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Preferences" })).toHaveCount(0);
   app.authenticated = false;
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.getByRole("link", { name: "Sign in", exact: true })).toBeVisible();
   expect(await links(page.getByRole("navigation", { name: "Main navigation" }))).toEqual(["Discover", "My Books"]);
   await expect(page.getByRole("link", { name: "Preferences" })).toHaveCount(0);
@@ -82,7 +84,7 @@ test("a guest keeps today's links, and nobody sees a Preferences link", async ({
 test("there is no theme button in the header on desktop or on a phone, and Settings keeps the theme choice", async ({ page, app: _app }) => {
   for (const [width, height] of [[1440, 900], [375, 812]]) {
     await page.setViewportSize({ width, height });
-    await page.goto("/browse");
+    await page.goto("/browse?view=all");
     await expect(page.locator("#bv-main")).toBeVisible();
     await expect(page.getByRole("button", { name: /Use (dark|light) theme/ })).toHaveCount(0);
   }
@@ -94,9 +96,9 @@ test("there is no theme button in the header on desktop or on a phone, and Setti
 // scrolled under it, it turns translucent and shows that heading small and centred.
 test("on a phone the top bar is a slim logo bar that stays on scroll and shows the page's heading once it has scrolled under", async ({ page, app: _app }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   const header = page.locator(".bv-header");
-  await expect(page.locator(".bv-book-card").first()).toBeVisible();
+  await expect(page.locator(".bvb-card--tile").first()).toBeVisible();
   expect((await header.boundingBox()).height).toBeLessThanOrEqual(56);
   // Only the logo: no avatar and no theme switch for a signed-in reader.
   await expect(header.getByRole("link", { name: "Bookvane home" })).toBeVisible();
@@ -118,8 +120,8 @@ test("on a phone the top bar is a slim logo bar that stays on scroll and shows t
 test("a guest's phone bar keeps its wordmark and Join free when scrolled, with no centred title over them", async ({ page, app }) => {
   app.authenticated = false;
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/browse");
-  await expect(page.locator(".bv-book-card").first()).toBeVisible();
+  await page.goto("/browse?view=all");
+  await expect(page.locator(".bvb-card--tile").first()).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, 900));
   const header = page.locator(".bv-header");
   await expect(header).toHaveClass(/is-collapsed/);
@@ -131,8 +133,8 @@ test("a guest's phone bar keeps its wordmark and Join free when scrolled, with n
 test("with reduced motion the phone top bar does not hide", async ({ page, app: _app }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/browse");
-  await expect(page.locator(".bv-book-card").first()).toBeVisible();
+  await page.goto("/browse?view=all");
+  await expect(page.locator(".bvb-card--tile").first()).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, 900));
   await page.waitForTimeout(500);
   const box = await page.locator(".bv-header").boundingBox();
@@ -153,21 +155,21 @@ test("header search goes to Discover's search on Enter, and an empty Enter does 
   await search.fill("dune messiah");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/browse\?q=dune(\+|%20)messiah$/);
-  // Discover has its own search box, so the header one is left out there.
-  await expect(page.getByRole("combobox", { name: "Search books" })).toHaveCount(0);
+  // Discover has its own search box ("Search books by title or author"), so the header one is left out there.
+  await expect(page.getByRole("combobox", { name: "Search books", exact: true })).toHaveCount(0);
 });
 
 test("the header search is not shown on a phone", async ({ page, app: _app }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.locator("#bv-main")).toBeVisible();
-  await expect(page.getByRole("combobox", { name: "Search books" })).toBeHidden();
+  await expect(page.locator(".bv-header").getByRole("combobox", { name: "Search books" })).toBeHidden();
 });
 
 test("the avatar is an empty circle until the profile loads, then the initial", async ({ page, app }) => {
   const profile = hold(); app.holdProfile = profile.promise;
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   const link = page.getByRole("link", { name: "Your profile", exact: true });
   await expect(link).toBeVisible();
   await expect(link.locator(".bv-avatar--empty")).toBeVisible();
@@ -181,7 +183,7 @@ test("the avatar is an empty circle until the profile loads, then the initial", 
 test("the logo link is at least 44 px tall", async ({ page, app: _app }) => {
   for (const [width, height] of [[1440, 900], [375, 812]]) {
     await page.setViewportSize({ width, height });
-    await page.goto("/browse");
+    await page.goto("/browse?view=all");
     await expect(page.locator("#bv-main")).toBeVisible();
     const box = await page.locator(".bv-header").getByRole("link", { name: "Bookvane home" }).boundingBox();
     expect(box.height).toBeGreaterThanOrEqual(44);
@@ -192,7 +194,7 @@ test("a returning reader during an outage sees Account unavailable in the header
   await page.route("**/test-api/auth/refresh", route => route.abort());
   await page.addInitScript(() => localStorage.setItem("bookvane:session-hint:v1", "1"));
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.locator(".bv-header").getByRole("status").filter({ hasText: "Account unavailable" })).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole("link", { name: "Your profile", exact: true })).toHaveCount(0);
   void app;

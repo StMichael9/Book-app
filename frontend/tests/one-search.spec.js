@@ -35,7 +35,7 @@ const test = base.extend({
   },
 });
 
-const titles = page => page.locator(".bv-book-grid .bv-book-card h3");
+const titles = page => page.locator(".bv-mybooks-grid li h3");
 
 test("with no exact title among ours the list waits behind Searching…, then shows once, ranked: exact title first, then the rest", async ({ page, app }) => {
   await page.goto("/browse?book=Dune");
@@ -80,7 +80,7 @@ test("the page never gets shorter while the other results are on their way, and 
   app.moreDelay = 1300;
   await page.goto("/browse?book=Dune");
   await expect(titles(page)).toHaveCount(2);
-  const natural = await page.locator(".bv-book-grid").evaluate(node => { const card = node.firstElementChild.getBoundingClientRect().height; return { card, box: node.getBoundingClientRect().height }; });
+  const natural = await page.locator(".bv-mybooks-grid").evaluate(node => { const card = node.firstElementChild.getBoundingClientRect().height; return { card, box: node.getBoundingClientRect().height }; });
   expect(natural.box).toBeGreaterThan(natural.card * 1.8);
   await page.evaluate(() => { const main = document.querySelector("main"); window.__heights = [main.getBoundingClientRect().height]; window.__timer = setInterval(() => window.__heights.push(main.getBoundingClientRect().height), 30); });
   await page.waitForTimeout(600);
@@ -162,10 +162,10 @@ test("?q= searches by title in both lists (sent as book=) and fills the search b
   }
 });
 
-test("with no search, Discover and the landing page ask guests for the mix order", async ({ page, app }) => {
-  await page.goto("/browse");
+test("with no search, Discover asks guests for Widely read (popular) and the landing page for the mix order", async ({ page, app }) => {
+  await page.goto("/browse?view=all");
   await expect(titles(page).first()).toBeVisible();
-  expect(app.requests.filter(request => request.path === "/books").every(request => request.params.sort === "mix")).toBe(true);
+  expect(app.requests.filter(request => request.path === "/books").every(request => request.params.sort === "popular")).toBe(true);
   expect(app.requests.filter(request => request.path === "/books/more")).toHaveLength(0);
   app.requests.length = 0;
   // The landing page (#254) shows no catalogue of its own; any book list it asks for is Discover's idle prefetch, whose

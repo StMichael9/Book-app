@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { getBooks } from "../../api/books.js";
+import { getDiscover } from "../../api/books.js";
 import { getReadingHome, getReadingWorkspace } from "../../api/reading.js";
 import { defaultLibraryState, libraryKey, loadLibraryPage } from "../reading/library/libraryQuery.js";
 import { homeKeys, workspaceKey } from "../../api/earlyStart.js";
@@ -46,6 +46,6 @@ export function usePageWarmers() {
   return useCallback(path => {
     if (path === "/home") warmHome();
     else if (path === "/my-books") warmLibrary();
-    else if (path === "/browse") getBooks({ size: 20, sort: "mix" }).catch(() => {});
-  }, [warmHome, warmLibrary]);
+    else if (path === "/browse" && !auth.isAuthenticated && !auth.isLoading) getDiscover().catch(() => {});
+  }, [warmHome, warmLibrary, auth.isAuthenticated, auth.isLoading]);
 }

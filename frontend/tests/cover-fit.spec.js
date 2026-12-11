@@ -41,7 +41,7 @@ const test = base.extend({
   },
 });
 
-const card = (page, title) => page.locator("article.bv-book-card").filter({ has: page.getByRole("heading", { name: title }) });
+const card = (page, title) => page.locator(".bvb-card--tile").filter({ has: page.getByRole("heading", { name: title }) });
 const coverClasses = async page => {
   const result = {};
   for (const [w, h] of SHAPES) {
@@ -53,14 +53,14 @@ const coverClasses = async page => {
 };
 
 test("covers from 0.58 to 0.76 fill the frame, anything else is shown whole, and a return visit keeps each cover as it was", async ({ page, app }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   for (const [w, h] of [[295, 500], [335, 500], [375, 500]]) await expect(card(page, `Cover ${w}x${h}`).locator(".bv-cover")).not.toHaveClass(/bv-cover--free/);
   for (const [w, h] of [[280, 500], [500, 500]]) await expect(card(page, `Cover ${w}x${h}`).locator(".bv-cover")).toHaveClass(/bv-cover--free/);
   const first = await coverClasses(page);
   // The crop inside the frame is split evenly (top and bottom), not kept to the top.
   await expect(card(page, "Cover 335x500").locator(".bv-cover img")).toHaveCSS("object-position", "50% 50%");
 
-  await page.getByRole("link", { name: "View Cover 335x500" }).click();
+  await card(page, "Cover 335x500").getByRole("link", { name: "Cover 335x500", exact: true }).click();
   await expect(page).toHaveURL(/\/book\/3$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/browse/);
@@ -74,8 +74,8 @@ test("each author's name shows once on a card", async ({ page, app }) => {
     bookOf(2, { title: "Bleak House", authors: [{ name: "Charles Dickens" }, { name: "Charles Dickens" }] }),
     bookOf(3, { title: "Good Omens", authors: [{ name: "Terry Pratchett" }, { name: "Neil Gaiman" }] }),
   ];
-  await page.goto("/browse");
-  await expect(card(page, "Ulysses").locator(".bv-author")).toHaveText("James Joyce");
-  await expect(card(page, "Bleak House").locator(".bv-author")).toHaveText("Charles Dickens");
-  await expect(card(page, "Good Omens").locator(".bv-author")).toHaveText("Terry Pratchett, Neil Gaiman");
+  await page.goto("/browse?view=all");
+  await expect(card(page, "Ulysses").locator(".bvb-card-author")).toHaveText("James Joyce");
+  await expect(card(page, "Bleak House").locator(".bvb-card-author")).toHaveText("Charles Dickens");
+  await expect(card(page, "Good Omens").locator(".bvb-card-author")).toHaveText("Terry Pratchett, Neil Gaiman");
 });

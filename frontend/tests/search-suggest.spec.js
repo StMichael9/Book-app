@@ -270,7 +270,7 @@ test.describe("with SEARCH_SUGGEST on", () => {
   test("on a phone, Discover's own box shows the list full width under it, and it opens a book", async ({ page, app: _app }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await visit(page, "/browse");
-    const input = page.getByRole("combobox", { name: "Search book titles" });
+    const input = page.getByRole("combobox", { name: "Search books by title or author" });
     await typeSlowly(input, "dune");
     await expect(list(page)).toBeVisible();
     const form = await page.locator(".bv-search-form").boundingBox(), sheet = await page.locator(".bv-suggest").boundingBox();
@@ -283,19 +283,14 @@ test.describe("with SEARCH_SUGGEST on", () => {
     await expect(page).toHaveURL(/\/book\/9101$/);
   });
 
-  test("Discover: Enter searches the title as before, and Author mode has no suggestions", async ({ page, app }) => {
+  test("Discover: Enter searches the title as before, and there is no separate Author mode (the one field takes both)", async ({ page, app }) => {
     await visit(page, "/browse");
-    const input = page.getByRole("combobox", { name: "Search book titles" });
+    const input = page.getByRole("combobox", { name: "Search books by title or author" });
     await typeSlowly(input, "dune");
     await expect(list(page)).toBeVisible();
     await input.press("Enter");
     await expect(page).toHaveURL(/\/browse\?book=dune$/);
-    await page.getByLabel("Search by").selectOption("author");
-    const before = app.calls.length;
-    await page.getByRole("searchbox", { name: "Search authors" }).fill("Herbert");
-    await sleep(500);
-    expect(app.calls.length).toBe(before);
-    await expect(page.getByRole("listbox")).toHaveCount(0);
+    await expect(page.getByLabel("Search by")).toHaveCount(0);
   });
 
   test("dark mode: the list is a readable sheet", async ({ page, app: _app }) => {

@@ -183,6 +183,8 @@ const test = base.extend({
       if (path === "/me/preferences" && method === "GET") return route.fulfill({ status: 200, json: [] });
       // Discover's first page, asked for ahead when the browser is idle (#394): an empty page, so the timing never fails a test.
       if (path === "/books" && method === "GET") return route.fulfill({ status: 200, json: { items: [], total: 0, page: 1, size: 20 } });
+      // Discover's shelves, asked for ahead when the browser is idle: none, so the timing never fails a test.
+      if (path === "/discover" && method === "GET") return route.fulfill({ status: 200, json: { personal: true, shelves: [] } });
       state.errors.push(`Unhandled request ${method} ${path}`);
       return reply(500, {});
     });

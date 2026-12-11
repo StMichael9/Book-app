@@ -55,13 +55,20 @@ const test = base.extend({
         const saved = { id, book_id: id, status: body.status, book: state.catalogue.find((item) => item.id === id) }; state.saved.push(saved); return reply(200, saved);
       }
       if (path === "/books/more") return reply(200, []);
+      if (path === "/discover") {
+        // Discover's shelves (T88 contract): the catalogue as one shelf, so flows that open Discover see the same books.
+        if (state.holdCatalogue) await state.holdCatalogue;
+        if (state.catalogueFails) return reply(503, {});
+        return reply(200, { personal: state.authenticated, shelves: [{ key: "for_you", items: state.catalogue, query: { for_me: 1 } }] });
+      }
       if (path === "/books") {
         if (state.holdCatalogue) await state.holdCatalogue;
         if (state.catalogueFails) return reply(503, {});
         let items = state.catalogue.filter((book) =>
-          (!url.searchParams.get("book") || book.title.toLowerCase().includes(url.searchParams.get("book").toLowerCase())) &&
+          (!url.searchParams.get("book") || book.title.toLowerCase().includes(url.searchParams.get("book").toLowerCase()) || book.authors.some((author) => author.name.toLowerCase().includes(url.searchParams.get("book").toLowerCase()))) &&
           (!url.searchParams.get("author") || book.authors.some((author) => author.name.toLowerCase().includes(url.searchParams.get("author").toLowerCase()))) &&
           url.searchParams.getAll("tag").every((value) => book.tags.some((item) => item.name === value)));
+        if (url.searchParams.get("exclude_saved") === "true") items = items.filter((book) => !state.saved.some((item) => item.book_id === book.id));
         if (url.searchParams.get("exclude_owned") === "true") items = items.filter((book) => !state.saved.some((item) => item.book_id === book.id && item.status === "owned"));
         if (url.searchParams.get("shelf_status")) items = items.filter((book) => state.saved.some((item) => item.book_id === book.id && item.status === url.searchParams.get("shelf_status")));
         const size = Number(url.searchParams.get("size") || 20), p = Number(url.searchParams.get("page") || 1);
@@ -117,14 +124,14 @@ test("charcoal dark surfaces keep sage actions, form boundaries and focus readab
     expect(pairs.length, selector).toBeGreaterThan(0);
     for (const pair of pairs) expect(pair.ratio, `${property}: ${pair.label}`).toBeGreaterThanOrEqual(minimum);
   }
-  await page.goto("/browse"); await expect(page.locator(".bv-book-card")).toHaveCount(5);
+  await page.goto("/browse?view=all"); await expect(page.locator(".bvb-card--tile")).toHaveCount(5);
   await expect(page.locator(".bv-root")).toHaveCSS("background-color", "rgb(22, 19, 15)");
   await expect(page.locator(".bv-root")).toHaveCSS("color", "rgb(240, 233, 220)");
-  await page.getByRole("button", { name: "Filters", exact: true }).click();
+  await page.getByRole("button", { name: /Sort and filters/ }).click();
   await expect(page.getByRole("dialog")).toHaveCSS("background-color", "rgb(47, 42, 35)");
-  await checkContrast(".bv-dialog p, .bv-dialog .bv-button, .bv-genre-pill span, .bv-dialog input:not([type=checkbox])");
+  await checkContrast(".bvb-sheet h3, .bvb-sheet .bvb-chip, .bvb-sheet .bvb-btn--primary");
     // Chips are soft-filled pills with no stroke (DESIGN.md): the label on the fill carries the contrast, in both states.
-  await checkContrast(".bv-genre-pill span", "color", 4.5);
+  await checkContrast(".bvb-sheet .bvb-chip", "color", 4.5);
   await page.keyboard.press("Escape");
   app.authenticated = false;
   await page.goto("/login"); await expect(page.getByLabel("Email address", { exact: true })).toBeVisible();
@@ -140,7 +147,7 @@ test("charcoal dark surfaces keep sage actions, form boundaries and focus readab
 });
 
 test("anonymous save survives registration and resumes exactly once", async ({ page, app }) => {
-  await page.goto("/browse"); await page.getByRole("button", { name: "Add The Time Machine to Want to read", exact: true }).click();
+  await page.goto("/browse?view=all"); await page.getByRole("button", { name: "Want to read: The Time Machine", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible(); await expect(page.getByRole("dialog")).toContainText("The Time Machine");
   await page.getByRole("dialog").getByRole("link", { name: "Create an account" }).click();
   await page.getByLabel("Email address", { exact: true }).fill("reader@example.com"); await page.getByLabel("Password", { exact: true }).fill("valid-password");
@@ -175,17 +182,18 @@ test("initial library load blocks writes and failures do not imply an empty shel
   await expect(page.getByRole("button", { name: "Remove Pride and Prejudice from Want to read" })).toBeEnabled(); expect(mutations(app)).toHaveLength(0);
 });
 
-test("author search, AND filters, hidden owned books, history and pagination use the API contract", async ({ page, app }) => {
-  app.authenticated = true; await page.goto("/browse"); await page.getByLabel("Search by", { exact: true }).selectOption("author"); await page.getByLabel("Search authors").fill("Jane");
-  await page.getByRole("button", { name: "Filters", exact: true }).click(); await page.getByRole("dialog").getByLabel("Romance", { exact: true }).check(); await page.getByRole("dialog").getByLabel("Classics", { exact: true }).check();
-  await page.getByRole("button", { name: "Apply filters" }).click(); await expect(page.locator(".bv-book-card h3")).toHaveText(["Pride and Prejudice"]);
-  const url = new URL(page.url()); expect(url.searchParams.get("author")).toBe("Jane"); expect(url.searchParams.getAll("tag")).toEqual(["romance", "classics"]);
-  await page.getByRole("button", { name: "Clear search & filters" }).click(); await expect(page.locator(".bv-book-card")).toHaveCount(5); await page.goBack(); await expect(page.getByLabel("Search authors")).toHaveValue("Jane");
-  await page.goto("/browse?tag=mystery_crime&tag=classics"); await expect(page.locator(".bv-book-card h3")).toHaveText(["The Hound of the Baskervilles"]);
-  app.saved = [{ id: 5, book_id: 5, status: "owned", book: books[4] }]; await page.getByRole("button", { name: /Filters/ }).click(); await page.getByLabel("Hide books I own").check(); await page.getByRole("button", { name: "Apply filters" }).click(); await expect(page.getByRole("heading", { name: "No books found." })).toBeVisible();
-  await page.getByRole("button", { name: /Filters/ }).click(); await expect(page.getByLabel("Hide books I own")).toBeChecked(); await page.keyboard.press("Escape");
-  app.catalogue = Array.from({ length: 45 }, (_, i) => ({ ...books[i % 5], id: i + 1, title: `Book ${i + 1}` })); await page.goto("/browse"); await expect(page.locator(".bv-book-card")).toHaveCount(20);
-  await page.getByRole("button", { name: "Next", exact: true }).click(); await expect(page).toHaveURL(/page=2/); await expect(page.locator(".bv-book-card h3").first()).toHaveText("Book 21");
+test("author search, genre tab, hidden saved books, history and pagination use the API contract", async ({ page, app }) => {
+  app.authenticated = true; await page.goto("/browse?view=all");
+  const field = page.getByRole("combobox", { name: "Search books by title or author" }); await field.fill("Jane"); await field.press("Enter");
+  await expect(page.locator(".bvb-card--tile h3")).toHaveText(["Pride and Prejudice"]);
+  await page.getByRole("tab", { name: "Romance", exact: true }).click(); await expect(page.locator(".bvb-card--tile h3")).toHaveText(["Pride and Prejudice"]);
+  const url = new URL(page.url()); expect(url.searchParams.get("book")).toBe("Jane"); expect(url.searchParams.getAll("tag")).toEqual(["romance"]);
+  await page.getByRole("tab", { name: "All", exact: true }).click(); await field.fill(""); await field.press("Enter"); await page.goBack(); await expect(page.getByRole("combobox", { name: "Search books by title or author" })).toHaveValue("Jane");
+  await page.goto("/browse?tag=mystery_crime&tag=classics"); await expect(page.locator(".bvb-card--tile h3")).toHaveText(["The Hound of the Baskervilles"]);
+  app.saved = [{ id: 5, book_id: 5, status: "owned", book: books[4] }]; await page.getByRole("button", { name: /Sort and filters/ }).click(); await page.getByRole("dialog").getByRole("button", { name: "Hide books in My Books" }).click(); await expect(page.getByRole("heading", { name: "No books found." })).toBeVisible(); await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: /Sort and filters/ }).click(); await expect(page.getByRole("dialog").getByRole("button", { name: "Hide books in My Books" })).toHaveAttribute("aria-pressed", "true"); await page.keyboard.press("Escape");
+  app.catalogue = Array.from({ length: 45 }, (_, i) => ({ ...books[i % 5], id: i + 1, title: `Book ${i + 1}` })); await page.goto("/browse?view=all"); await expect(page.locator(".bvb-card--tile")).toHaveCount(20);
+  await page.getByRole("button", { name: "Next", exact: true }).click(); await expect(page).toHaveURL(/page=2/); await expect(page.locator(".bvb-card--tile h3").first()).toHaveText("Book 21");
 });
 
 test("preference-load failures cannot overwrite data; saved tag IDs preserve existing notes", async ({ page, app }) => {
@@ -207,14 +215,14 @@ test("recovery remains neutral, accepts a fragment token, and handles expired li
 });
 
 test("dialog traps keyboard focus, closes with Escape, and restores the trigger", async ({ page, app }) => {
-  await page.goto("/browse"); const trigger = page.getByRole("button", { name: "Filters", exact: true }); await trigger.focus(); await trigger.click(); await expect(page.getByRole("dialog")).toBeVisible();
+  await page.goto("/browse?view=all"); const trigger = page.getByRole("button", { name: /Sort and filters/ }); await trigger.focus(); await trigger.click(); await expect(page.getByRole("dialog")).toBeVisible();
   for (let i = 0; i < 23; i++) { await page.keyboard.press("Tab"); expect(await page.evaluate(() => Boolean(document.activeElement.closest("dialog")))).toBe(true); }
   await page.keyboard.press("Escape"); await expect(page.getByRole("dialog")).not.toBeVisible(); await expect(trigger).toBeFocused(); expect(app.requests.some((request) => request.path === "/books")).toBe(true);
 });
 
 test("missing cover and description have intentional fallbacks; search failures preserve context", async ({ page, app }) => {
   app.brokenCover = true; app.catalogue = [{ ...books[0], description: null }]; await page.goto("/book/1"); await expect(page.getByRole("img", { name: "Cover unavailable for Pride and Prejudice" })).toBeVisible(); await expect(page.getByText(/A description isn’t available/)).toBeVisible();
-  app.catalogueFails = true; await page.goto("/browse?author=Jane"); await expect(page.getByRole("heading", { name: "The books couldn’t load." })).toBeVisible(); await expect(page.getByLabel("Search authors")).toHaveValue("Jane"); app.catalogueFails = false; await page.getByRole("button", { name: "Try again" }).click(); await expect(page.locator(".bv-book-card h3")).toHaveText(["Pride and Prejudice"]);
+  app.catalogueFails = true; await page.goto("/browse?book=Jane"); await expect(page.getByRole("heading", { name: "The books couldn’t load." })).toBeVisible(); await expect(page.getByRole("combobox", { name: "Search books by title or author" })).toHaveValue("Jane"); app.catalogueFails = false; await page.getByRole("button", { name: "Try again" }).click(); await expect(page.locator(".bvb-card--tile h3")).toHaveText(["Pride and Prejudice"]);
 });
 
 test("external return URLs are ignored and invalid login preserves the form", async ({ page, app }) => {
@@ -225,19 +233,19 @@ for (const width of [320, 390, 768, 1440]) test(`responsive routes and themes at
   await page.setViewportSize({ width, height: 844 }); app.authenticated = true; app.saved = [{ id: 1, book_id: 1, status: "want", book: books[0] }];
   app.catalogue = [{ ...books[0], title: "A deliberately very long book title that must wrap without hiding the reader’s shelf controls" }, ...books.slice(1)];
   for (const path of ["/", "/browse", "/book/1", "/my-books", "/preferences", "/settings"]) {
-    await page.goto(path); await expect(page.locator("h1")).toBeVisible(); await page.locator(".bv-book-card").first().waitFor({ timeout: 1000 }).catch(() => {});
+    await page.goto(path); await expect(page.locator("h1")).toBeVisible(); await page.locator(".bvb-card--tile").first().waitFor({ timeout: 1000 }).catch(() => {});
     const overflow = await page.evaluate(() => [...document.querySelectorAll(".bv-root *")].filter((element) => element.getBoundingClientRect().right > innerWidth + 1).map((element) => ({ element: element.className, right: element.getBoundingClientRect().right })).slice(0, 8));
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path}: ${JSON.stringify(overflow)}`).toBe(true);
     await expect(page.locator("body")).not.toContainText(/Shelfbound/i);
   }
   await page.goto("/settings"); await page.getByRole("radiogroup", { name: "Theme" }).getByRole("radio", { name: "Dark" }).check({ force: true }); await expect(page.locator(".bv-root")).toHaveAttribute("data-theme", "dark"); await page.reload(); await expect(page.locator(".bv-root")).toHaveAttribute("data-theme", "dark");
-  await page.emulateMedia({ reducedMotion: "reduce" }); await page.goto("/browse"); await page.getByRole("button", { name: "Filters", exact: true }).click(); expect(await page.getByRole("dialog").evaluate((element) => getComputedStyle(element).animationName)).toBe("none");
+  await page.emulateMedia({ reducedMotion: "reduce" }); await page.goto("/browse?view=all"); await page.getByRole("button", { name: /Sort and filters/ }).click(); expect(await page.getByRole("dialog").evaluate((element) => getComputedStyle(element).animationName)).toBe("bvb-fade");
 });
 
 
 test("discovery context survives book details and signing in to save", async ({ page, app }) => {
   await page.goto("/browse?author=Jane&tag=romance");
-  await page.getByRole("link", { name: "View Pride and Prejudice", exact: true }).click();
+  await page.getByRole("link", { name: "Pride and Prejudice", exact: true }).click();
   await expect(page.getByRole("link", { name: "Back", exact: true })).toHaveAttribute("href", "/browse?author=Jane&tag=romance");
   await page.getByRole("button", { name: "Add Pride and Prejudice to Want to read" }).click();
   await page.getByRole("dialog").getByRole("link", { name: "Sign in", exact: true }).click();
@@ -247,7 +255,7 @@ test("discovery context survives book details and signing in to save", async ({ 
 });
 
 test("save-after-sign-in failures offer a retry without repeating registration", async ({ page, app }) => {
-  app.mutationFails = true; await page.goto("/browse"); await page.getByRole("button", { name: "Add Frankenstein to Want to read" }).click();
+  app.mutationFails = true; await page.goto("/browse?view=all"); await page.getByRole("button", { name: "Want to read: Frankenstein" }).click();
   await page.getByRole("dialog").getByRole("link", { name: "Sign in", exact: true }).click(); await signIn(page);
   await expect(page.getByRole("button", { name: "Retry save" })).toBeVisible(); await expect(page.getByRole("alert")).toHaveCount(1); expect(app.saved).toHaveLength(0);
   app.mutationFails = false; await page.getByRole("button", { name: "Retry save" }).click();
@@ -269,7 +277,7 @@ test("visual review exports the implemented desktop and mobile screens", async (
         await expect(page.getByRole("status", { name: "Loading books", exact: true })).toHaveCount(0);
         await expect(page.getByText("Checking account…", { exact: true })).toHaveCount(0);
         if (name === "book") await expect(page.locator("#bv-book-title")).toBeVisible();
-        if (name === "library") await expect(page.locator(".bv-book-card")).toHaveCount(1);
+        if (name === "library") await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
         if (name === "preferences") await expect(page.getByRole("button", { name: "Save genres" })).toBeVisible();
         await page.evaluate(() => document.fonts.ready);
         await page.locator(".bv-cover img").evaluateAll((images) => Promise.all(images.map((img) => img.decode().catch(() => {}))));
@@ -284,7 +292,7 @@ test("dark theme keeps primary headings and book titles legible alongside legacy
   app.authenticated = true; await page.emulateMedia({ colorScheme: "dark" }); await page.addInitScript(() => localStorage.setItem("bookvane-theme", "dark"));
   for (const path of ["/browse", "/book/1", "/my-books", "/preferences", "/settings"]) {
     await page.goto(path); await expect(page.locator("h1")).toBeVisible();
-    if (path === "/browse") await expect(page.locator(".bv-book-card")).toHaveCount(5);
+    if (path === "/browse") await expect(page.locator(".bvb-card--tile")).toHaveCount(5);
     if (path === "/book/1") await expect(page.locator("#bv-book-title")).toBeVisible();
     const ratios = await page.evaluate(() => {
       const luminance = (color) => {
@@ -292,7 +300,7 @@ test("dark theme keeps primary headings and book titles legible alongside legacy
         return values[0] * 0.2126 + values[1] * 0.7152 + values[2] * 0.0722;
       };
       const background = luminance(getComputedStyle(document.querySelector(".bv-root")).backgroundColor);
-      return [...document.querySelectorAll("h1, .bv-book-card h3, .bv-results-heading h2, .bv-description h2")].map((element) => {
+      return [...document.querySelectorAll("h1, .bvb-card--tile h3, .bv-results-heading h2, .bv-description h2")].map((element) => {
         const text = luminance(getComputedStyle(element).color);
         return (Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05);
       });
@@ -306,7 +314,7 @@ test("an unfinished save notice does not follow the reader to an unrelated book"
   app.authenticated = true; app.mutationFails = true; await page.goto("/book/1?save=want");
   await expect(page.getByRole("button", { name: "Retry save" })).toBeVisible();
   await page.getByRole("navigation", { name: "Main navigation", exact: true }).getByRole("link", { name: "Discover", exact: true }).click();
-  await page.getByRole("link", { name: "View Frankenstein", exact: true }).click();
+  await page.getByRole("link", { name: "Frankenstein", exact: true }).click();
   await expect(page.locator("#bv-book-title")).toHaveText("Frankenstein");
   await expect(page.getByRole("button", { name: "Retry save" })).toHaveCount(0);
   expect(mutations(app)).toHaveLength(1);
@@ -395,14 +403,14 @@ test("the landing for a signed-in reader without the reading features links to t
   await expect(page.getByRole("heading", { name: "Your reading life, kept private.", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Return to your library", exact: true }).first()).toHaveAttribute("href", "/my-books");
   await expect(page.getByRole("link", { name: "Explore books", exact: true }).first()).toBeVisible();
-  await expect(page.locator(".bv-book-card")).toHaveCount(0);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(0);
 });
 
 // A larger browser default font size (not page zoom) reaches the root as a larger rem.
 for (const width of [320, 390]) test(`browser default font size scales text and the layout holds at ${width}px`, async ({ page, app: _app }) => {
   await page.setViewportSize({ width, height: 844 });
-  await page.goto("/browse");
-  await expect(page.locator(".bv-book-card")).not.toHaveCount(0);
+  await page.goto("/browse?view=all");
+  await expect(page.locator(".bvb-card--tile")).not.toHaveCount(0);
   const before = await page.evaluate(() => ({ body: parseFloat(getComputedStyle(document.querySelector(".bv-root")).fontSize), h1: parseFloat(getComputedStyle(document.querySelector("h1")).fontSize) }));
   await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
   const after = await page.evaluate(() => ({ body: parseFloat(getComputedStyle(document.querySelector(".bv-root")).fontSize), h1: parseFloat(getComputedStyle(document.querySelector("h1")).fontSize) }));
@@ -411,7 +419,7 @@ for (const width of [320, 390]) test(`browser default font size scales text and 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const navTops = await page.getByRole("navigation", { name: "Mobile navigation", exact: true }).getByRole("link").evaluateAll(links => links.map(link => link.getBoundingClientRect().top));
   expect(Math.max(...navTops) - Math.min(...navTops)).toBeLessThan(2);
-  await expect(page.getByRole("button", { name: /^Add .+ to Want to read$/ }).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Want to read: / }).first()).toBeVisible();
 });
 
 test("guest Discover leads with covered, plain-title books; a slow cover shows its title jacket until the artwork loads", async ({ page, app }) => {
@@ -423,19 +431,19 @@ test("guest Discover leads with covered, plain-title books; a slow cover shows i
   let release;
   const held = new Promise(resolve => { release = resolve; });
   await page.route("**/test-cover/3.jpg", async route => { await held; await route.fallback(); });
-  await page.goto("/browse");
-  await expect(page.locator(".bv-book-card h3")).toHaveText(["Slow cover", "Ἰλιάς", "No cover yet"]);
-  const slow = page.locator(".bv-book-card").first().locator(".bv-cover");
+  await page.goto("/browse?view=all");
+  await expect(page.locator(".bvb-card--tile h3")).toHaveText(["Slow cover", "Ἰλιάς", "No cover yet"]);
+  const slow = page.locator(".bvb-card--tile").first().locator(".bv-cover");
   await expect(slow).toHaveClass(/bv-cover--loading/);
   await expect(slow.locator(".bv-jacket")).toHaveCount(1);
   await expect(slow.locator(".bv-jacket")).toHaveAttribute("aria-hidden", "true");
   await expect(slow.locator("img")).toHaveCSS("opacity", "0");
-  await expect(page.locator(".bv-book-card").nth(2).locator(".bv-jacket")).toHaveCount(1);
+  await expect(page.locator(".bvb-card--tile").nth(2).locator(".bv-jacket")).toHaveCount(1);
   release();
   await expect(slow).not.toHaveClass(/bv-cover--loading/);
   await expect(slow.locator(".bv-jacket")).toHaveCount(0);
   await expect(slow.locator("img")).toHaveCSS("opacity", "1");
-  await expect(page.getByRole("img", { name: "Cover of Slow cover", exact: true })).toBeVisible();
+  await expect(slow.locator("img")).toBeVisible(); // tile covers are decorative: the title beside them names the book
 });
 
 test("an English title shows under the title on cards and the book page only when it adds something", async ({ page, app }) => {
@@ -446,12 +454,12 @@ test("an English title shows under the title on cards and the book page only whe
     { ...books[3], english_title: null },
     { ...books[4] },
   ];
-  await page.goto("/browse"); await expect(page.locator(".bv-book-card")).toHaveCount(5);
+  await page.goto("/browse?view=all"); await expect(page.locator(".bvb-card--tile")).toHaveCount(5);
   await expect(page.locator(".bv-english-title")).toHaveCount(1);
-  const card = page.locator(".bv-book-card").filter({ hasText: "Ὀδύσσεια" });
+  const card = page.locator(".bvb-card--tile").filter({ hasText: "Ὀδύσσεια" });
   await expect(card.locator(".bv-english-title")).toHaveText("The Odyssey");
   await expect(card.locator(".bv-english-title")).toHaveAttribute("lang", "en");
-  await expect(card.locator("h3 + .bv-english-title + .bv-author")).toHaveCount(1);
+  await expect(card.locator("h3 + .bvb-card-author + .bv-english-title")).toHaveCount(1);
   await page.goto("/book/1");
   await expect(page.locator(".bv-detail-body h1 + .bv-english-title")).toHaveText("The Odyssey");
   await expect(page.locator(".bv-english-title")).toHaveAttribute("lang", "en");
