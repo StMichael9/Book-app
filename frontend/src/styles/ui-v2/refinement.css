@@ -81,7 +81,7 @@
   .bv-root .bv-reading-library .bv-library-facets .bv-button span { font-size: var(--bv-fs-helper); font-weight: 400; }
   .bv-root .bv-reading-library .bv-library-caption { margin-bottom: 12px; }
   /* Navigation stays one row at any text size: equal columns, labels shorten rather than wrap or split. */
-  .bv-root:not(.bv-root--landing) { padding-bottom: var(--bv-mobile-nav-clearance, calc(4em + 24px + env(safe-area-inset-bottom))); }
+  .bv-root:not(.bv-root--landing) { padding-bottom: max(var(--bv-mobile-nav-clearance, 0px), calc(4em + 24px + env(safe-area-inset-bottom))); }
   .bv-root .bv-mobile-nav, .bv-root .bv-mobile-nav.bv-mobile-nav--reading { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(min-content, 1fr); font-size: var(--bv-fs-small); gap: 4px; padding-inline: 8px; }
   .bv-root .bv-mobile-nav a { min-width: 0; padding-inline: 2px; overflow-wrap: normal; }
   /* A label never ellipsises: at large text it wraps to a second line and the nav grows. */

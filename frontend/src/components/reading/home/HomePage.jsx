@@ -74,7 +74,8 @@ function FinishedCard({ finished, readOnly, onSaved }) {
 
 export default function ReadingHomePage() {
   const auth = useAuth(), library = useUserBooks(), { profile } = useProfile() || {};
-  const loans = useOpenLoans(library.readingActions && !library.readOnly, `${auth.sessionGeneration}:${library.revision}`);
+  // Loans are asked for with the first wave (with /me/home), not after the reading capabilities: the On loan section then arrives with the page.
+  const loans = useOpenLoans(auth.isAuthenticated, `${auth.sessionGeneration}:${library.revision}`);
   // Books lent out right now: not suggested in Up next, and a pinned one loses its Start reading button.
   const lent = useMemo(() => new Set(loans.loans.filter(loan => loan.direction === "lent").map(loan => loan.entry_id)), [loans.loans]);
   const key = `${auth.sessionGeneration}:${library.revision}`;
@@ -148,7 +149,7 @@ export default function ReadingHomePage() {
           : request.data.paused_count ? <Empty title="A book can wait for you." action={<ButtonLink to="/my-books?status=paused" kind="text" size="compact">Open paused books</ButtonLink>} />
           : <Empty title="Nothing started yet." action={<ButtonLink to="/browse" kind="text" size="compact">Find a book</ButtonLink>}>Pick something below.</Empty>}</section>}
       {library.readingActions && !library.readOnly && <OnLoanHome loans={loans.loans} onChanged={loans.reload} />}
-      {ready && !shelf.loading && <UpNext arrive={arrive} pins={pins} suggested={shelf.data ? suggestions(shelf.data.items, undefined, lent) : []} lent={lent} canEdit={Array.isArray(pins)} readOnly={library.readOnly}
+      {ready && !shelf.loading && loans.settled && <UpNext arrive={arrive} pins={pins} suggested={shelf.data ? suggestions(shelf.data.items, undefined, lent) : []} lent={lent} canEdit={Array.isArray(pins)} readOnly={library.readOnly}
         shelf={shelf.data} oldest={stats.data?.shelf?.oldest_waiting} exclude={upNextIds} onPinsChanged={result => setOverride({ ...current, pins: Array.isArray(result) ? result : [] })} />}
     </div>
   </div>;
