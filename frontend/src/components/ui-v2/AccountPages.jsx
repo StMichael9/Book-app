@@ -2,7 +2,7 @@ import { useProfile } from "../profile/profileState.js";
 import { useEffect, useRef, useState } from "react";
 import { knownSource, trackEvent } from "./events.js";
 import { forgetRef, storedRef } from "./refCapture.js";
-import { Link, Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowLeft, BookOpen } from "lucide-react";
 import { useAuth } from "../../hooks/AuthContext.jsx";
 import { useUserBooks } from "../../hooks/UserBooksContext.jsx";
@@ -323,19 +323,20 @@ export function SettingsPage() {
     setTipsChoice(next); setTipsError("");
     try { await save({ email_tips: next }); } catch (requestError) { setTipsError(errorText(requestError, "We couldn’t complete your request. Please try again.")); } finally { setTipsChoice(null); }
   }
+  const name = profile?.display_name || (profile?.handle ? `@${profile.handle}` : "");
   const dataLinks = library.readingExport || library.privacyControls || library.libraryExport, importLink = library.libraryImport && !library.readOnly;
   return <section className="bv-container"><div className="bv-settings"><PageHeading title="Settings" />
     <ProfileRow profile={profile} />
-    <SettingsGroup id="bv-set-reading" title="Reading"><ListRows><ListRow title="Favourite genres" detail="The genres you like best" to="/preferences" chevron /></ListRows></SettingsGroup>
-    <SettingsGroup id="bv-set-email" title="Email"><ListRows><ListRow title="Reading tips by email" detail="A few short emails in your first weeks. Turn off any time." error={tipsError}
-      toggle={{ checked: tipsOn, busy: !profile, onChange: toggleTips }} /></ListRows></SettingsGroup>
-    <SettingsGroup id="bv-set-theme" title="Appearance"><ChipChoiceGroup label="Theme" name="theme" value={reader.themeChoice} onChange={reader.chooseTheme}
+    <SettingsGroup id="bv-set-reading" title="Reading"><ListRows><ListRow title="Favourite genres" detail="The genres you like best" to="/preferences" chevron />
+      <ListRow title="Reading tips by email" detail="A few short emails in your first weeks. Turn off any time." error={tipsError}
+        toggle={{ checked: tipsOn, busy: !profile, onChange: toggleTips }} /></ListRows></SettingsGroup>
+    <SettingsGroup id="bv-set-theme" title="Theme"><ChipChoiceGroup label="Theme" name="theme" value={reader.themeChoice} onChange={reader.chooseTheme}
       options={[{ value: "device", label: "Match device" }, { value: "light", label: "Light" }, { value: "dark", label: "Dark" }]} /></SettingsGroup>
-    {(dataLinks || importLink) && <SettingsGroup id="bv-set-data" title="Your data" help="Download your books and notes, or delete your account.">
-      <ListRows>{dataLinks && <ListRow title="Your reading data" to="/my-data" chevron />}
+    {(dataLinks || importLink) && <SettingsGroup id="bv-set-data" title="Your data">
+      <ListRows>{dataLinks && <ListRow title="Your reading data" detail="Download your books and notes, or delete your account." to="/my-data" chevron />}
         {importLink ? <ListRow title="Import from Goodreads or StoryGraph" to="/my-books/import" chevron /> : <ListRow title={SWITCH_YOU} to="/switch" chevron />}</ListRows></SettingsGroup>}
+    <div className="bvb-shape-out">{name && <span>Signed in as {name}</span>}<BlockButton kind="text" busy={loggingOut} onClick={logout}>{loggingOut ? "Signing out…" : "Sign out"}</BlockButton></div>
     <div className="bv-settings-end">
-      <BlockButton kind="text" busy={loggingOut} onClick={logout}>{loggingOut ? "Signing out…" : "Sign out"}</BlockButton>
       {!library.readOnly && <DeleteAccount />}
       {error && <p className="bv-field-error" role="alert">{error}</p>}
     </div>

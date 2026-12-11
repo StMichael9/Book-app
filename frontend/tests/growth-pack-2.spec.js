@@ -170,8 +170,10 @@ test("Settings: Reading tips by email is a switch after Favourite genres; it sav
   await expect(page.getByText("A few short emails in your first weeks. Turn off any time.", { exact: true })).toBeVisible();
   await expect(toggle).toHaveAttribute("aria-checked", "false");
   expect(await hitHeight(toggle)).toBeGreaterThanOrEqual(44);
-  const groups = await page.locator("main h2").allTextContents();
-  expect(groups.indexOf("Email")).toBe(groups.indexOf("Reading") + 1);
+  // The switch is a row of the Reading group, right after Favourite genres.
+  const rows = page.getByRole("region", { name: "Reading" }).getByRole("listitem");
+  await expect(rows.nth(0)).toContainText("Favourite genres");
+  await expect(rows.nth(1)).toContainText("Reading tips by email");
   // The switch sits at the end of its row, not under the text.
   const row = await page.getByRole("listitem").filter({ has: toggle }).boundingBox(), knob = await toggle.boundingBox();
   expect(knob.x + knob.width).toBeGreaterThan(row.x + row.width - 24);
