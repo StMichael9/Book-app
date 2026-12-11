@@ -43,6 +43,7 @@ def get_books(
     book: str = None,
     author: str = None,
     tag: list[str] = Query(None),
+    tags_match: Literal["any", "all"] = "all",
     exclude_owned: bool = False,
     shelf_status: UserBookStatus | None = None,
     sort: Literal["popular", "mix", "newest", "title"] | None = None,
@@ -83,7 +84,7 @@ def get_books(
         taste_tags = list(profile.top_tags) if profile.has_signal and profile.top_tags else None
     filters = dict(book=book, author=author, tags=tag, current_user=current_user, exclude_owned=exclude_owned,
                    shelf_status=shelf_status, sort=sort, year_from=year_from, year_to=year_to, min_pages=min_pages,
-                   max_pages=max_pages, exclude_saved=exclude_saved, taste_tags=taste_tags)
+                   max_pages=max_pages, exclude_saved=exclude_saved, taste_tags=taste_tags, tags_match=tags_match)
     query = service.search_books(**filters)
     match_column = service.match
     matches = {}
@@ -91,7 +92,7 @@ def get_books(
         # The mix pages each side (modern, older favourites) on its own, so no page sorts the whole catalogue. Its totals do not
         # depend on who asks, so they are shared by everyone; a filter that is personal keeps them out of the cache.
         totals_key = None if (exclude_owned or shelf_status or exclude_saved) else (
-            tuple(sorted(tag or [])), author, year_from, year_to, min_pages, max_pages)
+            tuple(sorted(tag or [])), tags_match, author, year_from, year_to, min_pages, max_pages)
         ids, total = search.mix_page(db, query, params.page, params.size, totals_key)
     else:
         # Page the ids first (with the total counted in the same statement), then load just those books. Selecting full

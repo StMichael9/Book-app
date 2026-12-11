@@ -2,6 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, computed_field, field_validator
 from data.taxonomy import tag_label
+from services.alias_display import display_titles
 from models import UserBookStatus
 
 MIN_COUNT_TO_DISPLAY = 5
@@ -53,6 +54,18 @@ class BookSchema(BaseModel):
     want_count: int | None = None
     match: Literal["title", "alias", "author", "typo"] | None = None   # only on a typed search: why this book was found
 
+    @computed_field
+    @property
+    def display_title(self) -> str:
+        """What a card shows as the title: the English title first when the book's own title is not English."""
+        return display_titles(self.title, self.english_title)[0]
+
+    @computed_field
+    @property
+    def original_title(self) -> str | None:
+        """The book's own title, to show small underneath `display_title`; null when they are the same."""
+        return display_titles(self.title, self.english_title)[1]
+
     @field_validator("tags", mode="before")
     @classmethod
     def show_only_existing_v2_tags(cls, value):
@@ -84,6 +97,18 @@ class BookCardSchema(BaseModel):
     authors: list[AuthorSchema] = []
     tags: list[TagSchema] = []
     reason: dict | None = None
+
+    @computed_field
+    @property
+    def display_title(self) -> str:
+        """What a card shows as the title: the English title first when the book's own title is not English."""
+        return display_titles(self.title, self.english_title)[0]
+
+    @computed_field
+    @property
+    def original_title(self) -> str | None:
+        """The book's own title, to show small underneath `display_title`; null when they are the same."""
+        return display_titles(self.title, self.english_title)[1]
 
     @field_validator("tags", mode="before")
     @classmethod

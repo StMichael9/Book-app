@@ -160,6 +160,7 @@ class SearchService:
         max_pages: int | None = None,
         exclude_saved: bool = False,
         taste_tags: list[tuple[int, float]] | None = None,
+        tags_match: str = "all",
     ):
         """`self.match` is set to a SQL expression ("title" | "alias" | "author" | "typo") when `book` is given, else None."""
         self.match = None
@@ -231,7 +232,11 @@ class SearchService:
         if author is not None:
             author_pattern = "%" + author.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
             query = query.where(Book.authors.any(Author.name.ilike(author_pattern, escape="\\")))
-        if tags:
+        if tags and tags_match == "any":
+            # Books in ANY of the genres: one EXISTS over the tag names ("history" also takes historical fiction).
+            names = set(tags) | ({"historical_fiction"} if "history" in tags else set())
+            query = query.where(Book.tags.any(Tag.name.in_(names)))
+        elif tags:
             for tag in set(tags):
                 if tag == "history":
                     query = query.where(Book.tags.any(or_(
