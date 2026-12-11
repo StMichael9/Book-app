@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { getBooks } from "../../api/books.js";
+import { getDiscover } from "../../api/books.js";
 import { getUpNext } from "../../api/home.js";
 import { homeKeys, loadHomeShelf } from "../../api/earlyStart.js";
 import { prefetchWhenIdle } from "../../api/prefetchQueue.js";
@@ -7,8 +7,7 @@ import { getStats } from "../../api/profile.js";
 import { getReadingHome } from "../../api/reading.js";
 import { getForYou } from "../../api/taste.js";
 import { PAGE_SIZE, defaultLibraryState, libraryKey, loadLibraryPage } from "../reading/library/libraryQuery.js";
-import { browseKey, browseRequestParams, browseScope, readBrowseQuery } from "./browseQuery.js";
-import { catalogueResponse } from "./data.js";
+import { browseScope, discoverKey } from "./browseQuery.js";
 
 // The pages this warms, and the only pages it runs from.
 const MAIN_TABS = ["/home", "/my-books", "/browse"];
@@ -38,7 +37,7 @@ export function preloadLikelyPages({ generation, revision, preferencesVersion, p
   }
   if (path !== "/browse") {
     const scope = browseScope(true, generation, preferencesVersion, 0);
-    prefetchWhenIdle(browseKey(scope, "", preferencesVersion), async () => catalogueResponse(await getBooks(browseRequestParams(readBrowseQuery(new URLSearchParams(), true), scope))));
+    prefetchWhenIdle(discoverKey(scope, preferencesVersion), () => getDiscover({ cacheScope: scope }));
   }
 }
 

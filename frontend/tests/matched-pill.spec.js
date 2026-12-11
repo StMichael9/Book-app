@@ -33,6 +33,7 @@ const test = base.extend({
       if (path === "/me/lists") return reply(200, []);
       if (path === "/me/up-next") return reply(404, { detail: "Not found" });
       if (path === "/me/preferences") return reply(200, []);
+      if (path === "/discover") return reply(200, { personal: true, shelves: [{ key: "for_you", items: [BOOK], query: { for_me: 1 } }] });
       if (path === "/books") return reply(200, { items: [BOOK], total: 1, page: 1, size: 30 });
       if (path === "/books/more") return reply(200, []);
       if (/^\/books\/\d+$/.test(path)) return reply(200, BOOK);
@@ -93,7 +94,7 @@ for (const theme of ["light", "dark"]) {
       for (const field of found) expect(await contrastOf(field), `${path} ${await field.getAttribute("name")}`).toBeGreaterThanOrEqual(3);
     }
     // A field on each of the three surfaces, whatever the page has.
-    await page.goto("/browse");
+    await page.goto("/browse?view=all");
     for (const surface of ["--bv-paper", "--bv-sheet", "--bv-soft"]) {
       const ratio = await page.evaluate(name => {
         const holder = document.createElement("div"); holder.className = "bv-field"; holder.style.background = `var(${name})`; holder.innerHTML = "<input>";

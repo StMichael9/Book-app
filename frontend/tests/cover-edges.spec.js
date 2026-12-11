@@ -46,7 +46,7 @@ const test = base.extend({
   },
 });
 
-const grid = page => page.locator(".bv-book-grid");
+const grid = page => page.locator(".bv-mybooks-grid");
 const svg = (w, h, color = "#c9503c") => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${color}"/></svg>`;
 const cover = (w, h) => `/test-cover/${w}x${h}.svg`;
 const withCovers = async (page, shapes, delay = 0) => {
@@ -61,7 +61,7 @@ test("Browse at 1440 dark: every loaded cover has a transparent frame, whether i
   await page.addInitScript(() => localStorage.setItem("bookvane-theme", "dark"));
   await page.setViewportSize({ width: 1440, height: 900 });
   app.browseItems = await withCovers(page, [[300, 450], [320, 470], [400, 400], [600, 400], [200, 500], [310, 440]]);
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.locator(".bv-cover--ready")).toHaveCount(6);
   for (const frame of await page.locator(".bv-cover--ready").all()) {
     const { f, i } = await boxes(frame);
@@ -74,8 +74,8 @@ test("Browse at 1440 dark: every loaded cover has a transparent frame, whether i
 
 test("a near-2:3 cover fills its frame with object-fit: cover; an off-ratio one is whole, frameless, with its own radius and shadow, bottom-aligned", async ({ page, app }) => {
   app.browseItems = await withCovers(page, [[320, 470], [400, 400], [600, 400]]);
-  await page.goto("/browse");
-  const frames = page.locator(".bv-book-card .bv-cover--ready");
+  await page.goto("/browse?view=all");
+  const frames = page.locator(".bvb-card--tile .bv-cover--ready");
   await expect(frames).toHaveCount(3);
   const near = frames.nth(0);
   await expect(near).not.toHaveClass(/bv-cover--free/);
@@ -100,8 +100,8 @@ test("a near-2:3 cover fills its frame with object-fit: cover; an off-ratio one 
 test("artwork from 0.58 to 0.76 is cropped to fill, split evenly top and bottom, and anything else is shown whole", async ({ page, app }) => {
   // 270x500 (0.54) and 400x500 (0.80) are outside the range and stay whole; 300x450 (0.67) and 310x440 (0.70) fill the frame.
   app.browseItems = await withCovers(page, [[300, 450], [270, 500], [400, 500], [310, 440]]);
-  await page.goto("/browse");
-  const frames = page.locator(".bv-book-card .bv-cover--ready");
+  await page.goto("/browse?view=all");
+  const frames = page.locator(".bvb-card--tile .bv-cover--ready");
   await expect(frames).toHaveCount(4);
   for (const index of [0, 3]) {
     await expect(frames.nth(index)).not.toHaveClass(/bv-cover--free/);
@@ -112,14 +112,14 @@ test("artwork from 0.58 to 0.76 is cropped to fill, split evenly top and bottom,
 
 test("while an image is loading the frame is an outline only, and a book with no cover keeps its jacket", async ({ page, app }) => {
   app.browseItems = [...await withCovers(page, [[300, 450]], 6000), { ...bookOf(2), title: "No cover", cover_image_url: null }];
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   // Scope to our own card: /browse first paints its instant catalogue (other books), then swaps in these items,
   // so a bare ".bv-cover--loading" can match a card that is replaced a moment later. Auto-retrying assertions re-resolve the node.
-  const loading = grid(page).locator(".bv-book-card").filter({ hasText: "Cover 300x450" }).locator(".bv-cover.bv-cover--loading");
+  const loading = grid(page).locator(".bvb-card--tile").filter({ hasText: "Cover 300x450" }).locator(".bv-cover.bv-cover--loading");
   await expect(loading).toBeVisible();
   await expect(loading).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");   // no grey fill: an outline only
   await expect(loading).toHaveCSS("box-shadow", /inset/);
-  const none = grid(page).locator(".bv-book-card").filter({ hasText: "No cover" }).locator(".bv-cover");
+  const none = grid(page).locator(".bvb-card--tile").filter({ hasText: "No cover" }).locator(".bv-cover");
   await expect(none.locator(".bv-cover-fallback")).toHaveCount(1);
   expect(transparent(await none.locator(".bv-cover-fallback").evaluate(node => getComputedStyle(node).backgroundColor))).toBe(false);   // the jacket brings its own colours
   await expect(none).not.toHaveClass(/bv-cover--ready|bv-cover--free/);
@@ -132,7 +132,7 @@ for (const theme of ["light", "dark"]) test(`covers have no brown edge on a phon
   await page.addInitScript(value => localStorage.setItem("bookvane-theme", value), theme);
   await page.setViewportSize({ width: 390, height: 844 });
   app.browseItems = await withCovers(page, [[320, 470], [450, 450], [300, 450], [600, 400]]);
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.locator(".bv-cover--ready")).toHaveCount(4);
   for (const frame of await page.locator(".bv-cover--ready").all()) expect(transparent(await frame.evaluate(node => getComputedStyle(node).backgroundColor))).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

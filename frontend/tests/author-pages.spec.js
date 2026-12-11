@@ -46,8 +46,10 @@ const test = base.extend({
   },
 });
 
-const grid = page => page.locator(".bv-book-grid");
+// The author page keeps its own grid of book cards; Discover's grid holds BookCard tiles.
+const grid = page => page.locator(".bv-author-page .bv-book-grid");
 const cards = page => grid(page).locator(".bv-book-card");
+const tiles = page => page.locator(".bv-mybooks-grid .bvb-card--tile");
 const count = page => page.locator(".bv-author-page .bv-page-heading .bv-muted");
 const NOT_FOUND = "This page isn’t on the shelf.";
 
@@ -123,15 +125,15 @@ test("signed out there are no shelf marks and no library lookup", async ({ page,
 });
 
 test("a Browse card links its author to the author page; the card still opens the book; no anchor sits inside another", async ({ page, app: _app }) => {
-  await page.goto("/browse");
-  const link = cards(page).first().getByRole("link", { name: "Ursula Le Guin", exact: true });
+  await page.goto("/browse?view=all");
+  const link = tiles(page).first().getByRole("link", { name: "Ursula Le Guin", exact: true });
   await expect(link).toHaveAttribute("href", "/author/7");
   expect(await page.locator("a a").count()).toBe(0);
   await link.click();
   await expect(page).toHaveURL(/\/author\/7$/);
   await expect(page.getByRole("heading", { level: 1, name: "Ursula Le Guin" })).toBeVisible();
-  await page.goto("/browse");
-  await cards(page).first().getByRole("link", { name: "Le Guin book 1", exact: true }).click();
+  await page.goto("/browse?view=all");
+  await tiles(page).first().getByRole("link", { name: "Le Guin book 1", exact: true }).click();
   await expect(page).toHaveURL(/\/book\/1$/);
 });
 
@@ -150,10 +152,10 @@ test("the book page header links the author, green and weight 600 with no underl
 
 test("on a card the author is plain until hover or keyboard focus, when it turns green with no underline; a name with no id stays text", async ({ page, app }) => {
   app.browseItems = [bookOf(1, [{ id: 7, name: "Ursula Le Guin" }, { name: "No Id Person" }]), bookOf(2)];
-  await page.goto("/browse");
-  const card = cards(page).first();
+  await page.goto("/browse?view=all");
+  const card = tiles(page).first();
   const link = card.getByRole("link", { name: "Ursula Le Guin", exact: true });
-  await expect(card.locator(".bv-author")).toHaveText("Ursula Le Guin, No Id Person");
+  await expect(card.locator(".bvb-card-author")).toHaveText("Ursula Le Guin, No Id Person");
   await expect(card.getByRole("link", { name: "No Id Person" })).toHaveCount(0);
   expect(await link.evaluate(node => getComputedStyle(node).textDecorationLine)).toBe("none");
   const rest = await link.evaluate(node => getComputedStyle(node).color);

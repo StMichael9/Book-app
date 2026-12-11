@@ -1,11 +1,11 @@
 import { asSpeculative } from "./client.js";
 import { likelySignedIn } from "./bookCache.js";
-import { getBookById, getBooks } from "./books.js";
+import { getBookById, getBooks, getDiscover } from "./books.js";
 import { getUpNext } from "./home.js";
 import { getProfile, getStats } from "./profile.js";
 import { getLibraryPage, getReadingCapabilities, getReadingHome, getReadingWorkspace, lookupLibraryBooks } from "./reading.js";
 import { startEarlyRequest } from "./requestCache.js";
-import { browseKey, browseRequestParams, browseScope, readBrowseQuery } from "../components/ui-v2/browseQuery.js";
+import { browseKey, browseRequestParams, browseScope, discoverKey, readBrowseQuery, showsGrid } from "../components/ui-v2/browseQuery.js";
 import { PAGE_SIZE, libraryKey, loadLibraryPage, readLibraryState } from "../components/reading/library/libraryQuery.js";
 
 // A returning reader (the "signed in last time" hint) has a page's data requested together with the account check instead of
@@ -50,7 +50,8 @@ export function startEarly(generation, { pathname = window.location.pathname, se
     go(libraryKey(generation, state, 0), () => loadLibraryPage(state, "", PAGE_SIZE));
   } else if (path === "/browse") {
     const params = new URLSearchParams(search), query = readBrowseQuery(params, true), scope = browseScope(true, generation, 0, 0);
-    go(browseKey(scope, params.toString(), 0), () => getBooks(browseRequestParams(query, scope)));
+    if (showsGrid(query)) go(browseKey(scope, params.toString(), 0), () => getBooks(browseRequestParams(query, scope)));
+    else go(discoverKey(scope, 0), () => getDiscover({ cacheScope: scope }));
   } else if (first === "my-books" && idFrom(second) && !path.split("/")[3]) {
     go(workspaceKey(generation, idFrom(second), 0), () => getReadingWorkspace(idFrom(second)));
   } else if (first === "book" && idFrom(second) && !path.split("/")[3]) {

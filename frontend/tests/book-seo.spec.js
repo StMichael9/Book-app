@@ -81,7 +81,7 @@ test("a book whose text came from Google gets the plain fallback, never the Goog
 });
 
 test("the defaults come back when the reader leaves the book", async ({ page, app: _app }) => {
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   const before = await head(page);
   await page.goto("/book/1", { waitUntil: "commit" });
   await expect(page).toHaveTitle(/Quiet Harbour/);

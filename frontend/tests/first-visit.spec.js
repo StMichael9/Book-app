@@ -54,6 +54,8 @@ const test = base.extend({
         const size = Number(url.searchParams.get("size") || 20), page = Number(url.searchParams.get("page") || 1);
         return reply(200, { items: books.slice((page - 1) * size, page * size), total: books.length, page, size });
       }
+      // Discover's shelves (the "All" tab, no search or filters) come from GET /discover, as slow as the book list.
+      if (path === "/discover") { await wait("books"); return reply(200, { personal: state.authenticated, shelves: [{ key: state.authenticated ? "for_you" : "widely_read", items: books.slice(0, 8), query: state.authenticated ? { for_me: 1 } : { sort: "popular" } }] }); }
       const one = path.match(/^\/books\/(\d+)$/);
       if (one) {
         state.inFlight += 1; state.peak = Math.max(state.peak, state.inFlight);
@@ -86,7 +88,7 @@ const link = (page, name) => page.getByRole("link", { name, exact: true });
 
 test("every card in view is prefetched, not just the first eight, and never more than four at a time", async ({ page, app }) => {
   await page.setViewportSize({ width: 1280, height: 3200 });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(link(page, "Nav Book 20")).toBeVisible();
   await expect.poll(() => new Set(bookRequests(app)).size, { timeout: 15000 }).toBeGreaterThanOrEqual(18);
   expect(app.peak).toBeLessThanOrEqual(4);
@@ -95,7 +97,7 @@ test("every card in view is prefetched, not just the first eight, and never more
 test("nothing is prefetched for cards in view when the reader asked to save data, but a hover still warms its card", async ({ page, app }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, "connection", { value: { saveData: true }, configurable: true }));
   await page.setViewportSize({ width: 1280, height: 3200 });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(link(page, "Nav Book 20")).toBeVisible();
   await page.waitForTimeout(2500);
   expect(bookRequests(app)).toEqual([]);
@@ -105,7 +107,7 @@ test("nothing is prefetched for cards in view when the reader asked to save data
 
 test("a signed-in reader's Home, My Books and first workspaces are fetched once the session is known", async ({ page, app }) => {
   app.authenticated = true;
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(link(page, "Nav Book 1")).toBeVisible();
   await expect.poll(() => ["/me/home", "/me/library", "/me/library/501/reading"].every(path => app.requests.includes(path)), { timeout: 10000 }).toBe(true);
   let release; app.hold.library = new Promise(done => { release = () => { app.hold.library = null; done(); }; });
@@ -116,7 +118,7 @@ test("a signed-in reader's Home, My Books and first workspaces are fetched once 
 
 test("a signed-in reader opens a workspace from My Books without waiting", async ({ page, app }) => {
   app.authenticated = true;
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect.poll(() => app.requests.includes("/me/library/501/reading"), { timeout: 10000 }).toBe(true);
   await page.getByRole("link", { name: "My Books", exact: true }).first().click();
   await expect(page.getByRole("heading", { level: 3, name: "Nav Book 1", exact: true })).toBeVisible();
@@ -126,11 +128,11 @@ test("a signed-in reader opens a workspace from My Books without waiting", async
   release();
 });
 
+// Discover's shelves are warmed on pointing for a signed-out visitor; a signed-in reader's are preloaded when the browser is idle.
 test("pointing at a navigation link warms that page's data", async ({ page, app }) => {
-  app.authenticated = true;
-  await page.goto("/home");
-  await expect(link(page, "Nav Book 1")).toBeVisible();
-  const discoverLists = () => app.requests.filter(path => path === "/books").length;
+  await page.goto("/book/9003");
+  await expect(page.getByRole("heading", { level: 1, name: "Nav Book 3" })).toBeVisible();
+  const discoverLists = () => app.requests.filter(path => path === "/discover").length;
   const before = discoverLists();
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Discover" }).hover();
   await expect.poll(discoverLists).toBe(before + 1);

@@ -29,6 +29,8 @@ async function mock(page, { signedIn = false, isbn13 = ISBN, nextRead = false } 
     if (path === "/me/books") return reply([]);
     if (/^\/books\/\d+$/.test(path)) return reply(book(Number(path.split("/")[2]), isbn13));
     if (path === "/books") return reply({ items: [book(1), book(2)], total: 2, page: 1, page_size: 20, pages: 1 });
+    // Discover's shelves (the "All" tab, no search or filters) come from GET /discover.
+    if (path === "/discover") return reply({ personal: false, shelves: [{ key: "widely_read", items: [book(1), book(2)], query: { sort: "popular" } }] });
     return route.fulfill({ status: 404, json: { detail: "Not found" } });
   });
 }

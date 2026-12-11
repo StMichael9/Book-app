@@ -105,10 +105,17 @@ const test = base.extend({
         return reply(200, item);
       }
       if (path === "/books/more") return reply(200, []);
+      // Discover's shelves (T88 contract): one shelf holding the catalogue in the order the reader's genres give it, so the flows that open Discover still see the same books.
+      if (path === "/discover") {
+        if (state.searchFails) return reply(503, { detail: "Search temporarily unavailable" });
+        const items = [...state.catalogue];
+        if (state.preferenceRanking && state.preferences.some(item => item.tag_id === 3)) items.sort((a, b) => Number(b.id === 3) - Number(a.id === 3));
+        return reply(200, { personal: state.authenticated, shelves: [{ key: "for_you", items, query: { for_me: 1 } }] });
+      }
       if (path === "/books") {
         if (state.searchFails) return reply(503, { detail: "Search temporarily unavailable" });
         let items = state.catalogue.filter((book) =>
-          (!url.searchParams.get("book") || book.title.toLowerCase().includes(url.searchParams.get("book").toLowerCase())) &&
+          (!url.searchParams.get("book") || book.title.toLowerCase().includes(url.searchParams.get("book").toLowerCase()) || book.authors.some((author) => author.name.toLowerCase().includes(url.searchParams.get("book").toLowerCase()))) &&
           (!url.searchParams.get("author") || book.authors.some((author) => author.name.toLowerCase().includes(url.searchParams.get("author").toLowerCase()))) &&
           url.searchParams.getAll("tag").every((tag) => book.tags.some((item) => item.name === tag)));
         if (url.searchParams.get("exclude_owned") === "true") items = items.filter((book) => !state.saved.some((item) => item.book_id === book.id && item.status === "owned"));
@@ -221,17 +228,17 @@ for (const changeAccount of [false, true]) test(`M6 departed preference save inv
       await expect(page).toHaveURL(/\/preferences$/);
     }
     await page.getByRole("link", { name: "Discover", exact: true }).first().click();
-    await expect(page.locator(".bv-book-card h3").first()).toHaveText("Test-only Fantasy");
+    await expect(page.locator(".bvb-card--tile h3").first()).toHaveText("Test-only Fantasy");
     const before = app.requests.filter(request => request.path === "/books").length;
     release(); await (await completed).finished();
     await expect(page).toHaveURL(/\/browse$/);
     if (changeAccount) {
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       expect(app.requests.filter(request => request.path === "/books")).toHaveLength(before);
-      await expect(page.locator(".bv-book-card h3").first()).toHaveText("Test-only Fantasy");
+      await expect(page.locator(".bvb-card--tile h3").first()).toHaveText("Test-only Fantasy");
     } else {
       await expect.poll(() => app.requests.filter(request => request.path === "/books").length).toBeGreaterThan(before);
-      await expect(page.locator(".bv-book-card h3").first()).toHaveText("Test-only Mystery");
+      await expect(page.locator(".bvb-card--tile h3").first()).toHaveText("Test-only Mystery");
     }
     await expect(page.getByText("Your favourite genres are saved.", { exact: true })).toHaveCount(0);
   } finally { release(); }
@@ -242,7 +249,7 @@ for (const status of [404, 503]) for (const keyboard of [false, true]) for (cons
   app.bookFailure = status;
   app.holdBook = new Promise(resolve => { release = resolve; });
   try {
-    await page.goto("/browse");
+    await page.goto("/browse?view=all");
     await page.getByRole("link", { name: "Test-only Fantasy", exact: true }).first().focus();
     await page.keyboard.press("Enter");
     await expect(page.getByRole("heading", { name: "Test-only Fantasy", exact: true })).toBeFocused();
@@ -267,7 +274,7 @@ for (const status of [404, 503]) for (const keyboard of [false, true]) for (cons
 for (const moveFocus of [false, true]) test(`M6 delayed book focus preserves keyboard intent; moved focus=${moveFocus}`, async ({ page, app }) => {
   let release;
   app.holdBook = new Promise(resolve => { release = resolve; });
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await page.getByRole("link", { name: "Test-only Fantasy", exact: true }).first().focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Test-only Fantasy", exact: true })).toBeFocused();
@@ -278,14 +285,14 @@ for (const moveFocus of [false, true]) test(`M6 delayed book focus preserves key
   else await expect(page.getByRole("heading", { name: "Test-only Fantasy", exact: true })).toBeFocused();
 });
 
-for (const filter of ["shelf_status=want", "exclude_owned=true"]) test(`M6 legacy filtered discovery reflects committed shelf writes: ${filter}`, async ({ page, app }) => {
+test("M6 discovery reflects committed shelf writes: the Want to read mark on a card", async ({ page, app }) => {
   // Discover cards carry only the Want to read mark (refresh F, mock 6, approved 6 Dec 2026); book 1 starts on Want to read.
-  await page.goto(`/browse?${filter}`);
-  await page.getByRole("button", { name: "Remove Test-only Fantasy from Want to read", exact: true }).click();
+  // (The Want-only and hide-owned filters were dropped in the Discover redesign, approved by Michael 10 Dec; the write itself is unchanged.)
+  await page.goto("/browse?view=all");
+  await page.getByRole("button", { name: "Want to read: Test-only Fantasy", exact: true }).click();
   await expect.poll(() => app.saved.find(entry => entry.book_id === 1)?.status ?? null).not.toBe("want");
-  await expect.poll(() => app.requests.filter(request => request.path === "/books").length).toBeGreaterThanOrEqual(2);
-  // Only the Want filter loses the book; hiding owned books still shows it.
-  await expect(page.getByRole("link", { name: "Test-only Fantasy", exact: true })).toHaveCount(filter === "shelf_status=want" ? 0 : 1);
+  await expect(page.getByRole("button", { name: "Want to read: Test-only Fantasy", exact: true })).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByRole("link", { name: "Test-only Fantasy", exact: true })).toHaveCount(1);
 });
 
 test("failed preference load cannot overwrite saved preferences; retry restores them", async ({ page, app }) => {
@@ -391,46 +398,44 @@ test("changing status in details is reflected when navigating to My Books", asyn
 
 test("category search, tag removal, reset and browser back follow current controls", async ({ page, app }) => {
   await page.goto("/browse?tag=fantasy");
-  await expect(page.locator(".bv-book-card")).toHaveCount(1);
-  await page.getByRole("button", { name: /Filters/ }).click();
-  await page.getByRole("dialog").getByLabel("Fantasy", { exact: true }).uncheck();
-  await page.getByRole("button", { name: "Apply filters" }).click();
-  await page.getByLabel("Search book titles", { exact: true }).fill("Mystery");
-  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(1);
+  await page.getByRole("tab", { name: "All", exact: true }).click();
+  const field = page.getByRole("combobox", { name: "Search books by title or author" });
+  await field.fill("Mystery");
+  await field.press("Enter");
   await expect(page).toHaveURL(/book=Mystery/);
-  await expect(page.locator(".bv-book-card h3")).toHaveText(["Test-only Mystery"]);
+  await expect(page.locator(".bvb-card--tile h3")).toHaveText(["Test-only Mystery"]);
   const request = app.requests.filter((item) => item.path === "/books").at(-1);
   expect(request.query.get("book")).toBe("Mystery");
   expect(request.query.getAll("tag")).toEqual([]);
-  await page.getByRole("button", { name: "Clear search & filters", exact: true }).click();
+  await field.fill("");
+  await field.press("Enter");
   await expect(page).toHaveURL(/\/browse$/);
-  await expect(page.getByRole("heading", { name: "Find your next chapter.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Discover", level: 1 })).toBeVisible();
   await page.goBack();
   // Check the history step first, so a failure says whether Back landed on the wrong entry or the field didn't follow the URL.
   await expect(page).toHaveURL(/book=Mystery/);
-  await expect(page.getByLabel("Search book titles", { exact: true })).toHaveValue("Mystery");
-  await expect(page.locator(".bv-book-card h3")).toHaveText(["Test-only Mystery"]);
+  await expect(page.getByRole("combobox", { name: "Search books by title or author" })).toHaveValue("Mystery");
+  await expect(page.locator(".bvb-card--tile h3")).toHaveText(["Test-only Mystery"]);
 });
 
-test("direct author search updates a category URL", async ({ page, app }) => {
+test("an author's name typed in the one search field updates a category URL", async ({ page, app }) => {
   await page.goto("/browse?tag=fantasy");
-  await page.getByRole("button", { name: /Filters/ }).click();
-  await page.getByRole("dialog").getByLabel("Fantasy", { exact: true }).uncheck();
-  await page.getByRole("button", { name: "Apply filters" }).click();
-  await page.getByLabel("Search by", { exact: true }).selectOption("author");
-  await page.getByLabel("Search authors", { exact: true }).fill("Another Author");
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  await expect(page.locator(".bv-book-card h3")).toHaveText(["Test-only Science Fiction"]);
-  expect(app.requests.filter((item) => item.path === "/books").at(-1).query.get("author")).toBe("Another Author");
+  await page.getByRole("tab", { name: "All", exact: true }).click();
+  const field = page.getByRole("combobox", { name: "Search books by title or author" });
+  await field.fill("Another Author");
+  await field.press("Enter");
+  await expect(page.locator(".bvb-card--tile h3")).toHaveText(["Test-only Science Fiction"]);
+  expect(app.requests.filter((item) => item.path === "/books").at(-1).query.get("book")).toBe("Another Author");
 });
 
 test("science-fiction genre links and discovery requests use the actual catalogue tag", async ({ page, app }) => {
-  await page.goto("/browse");   // the genre links moved from the landing to the Discover chip row
-  await page.getByRole("radiogroup", { name: "Browse genres" }).getByRole("radio", { name: /^Science fiction/ }).click();
+  await page.goto("/browse?view=all");   // the genre links moved from the landing to the Discover tabs
+  await page.getByRole("tablist", { name: "Genres" }).getByRole("tab", { name: /^Science fiction/ }).click();
   await expect(page).toHaveURL(/tag=science_fiction/);
-  await expect(page.locator(".bv-book-card h3")).toHaveText(["Test-only Science Fiction"]);
+  await expect(page.locator(".bvb-card--tile h3")).toHaveText(["Test-only Science Fiction"]);
   await page.getByRole("navigation", { name: "Main navigation", exact: true }).getByRole("link", { name: "Discover", exact: true }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(3);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(3);
   expect(app.requests.some((request) => request.query.get("tag") === "science fiction")).toBe(false);
 });
 
@@ -562,22 +567,23 @@ test("pagination renders different records and a new search returns to page one"
     ...books[0], id: 100 + index, title: `Pagination-only record ${index + 1}`,
   }));
   await page.goto("/browse?view=all");
-  await expect(page.locator(".bv-book-card")).toHaveCount(20);
-  const firstPage = await page.locator(".bv-book-card h3").allTextContents();
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(20);
+  const firstPage = await page.locator(".bvb-card--tile h3").allTextContents();
   await page.getByRole("button", { name: /^Next/ }).click();
-  await expect(page.locator(".bv-book-card h3").first()).toHaveText("Pagination-only record 21");
-  const secondPage = await page.locator(".bv-book-card h3").allTextContents();
+  await expect(page.locator(".bvb-card--tile h3").first()).toHaveText("Pagination-only record 21");
+  const secondPage = await page.locator(".bvb-card--tile h3").allTextContents();
   expect(firstPage.some((title) => secondPage.includes(title))).toBe(false);
-  await page.getByLabel("Search book titles", { exact: true }).fill("record 4");
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  await expect(page.locator(".bv-book-card")).toHaveCount(4);
+  const field = page.getByRole("combobox", { name: "Search books by title or author" });
+  await field.fill("record 4");
+  await field.press("Enter");
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(4);
   expect(app.requests.filter((request) => request.path === "/books").at(-1).query.get("page")).toBe("1");
 });
 
 test("ordinary authenticated discovery has bounded request counts and one shared library read", async ({ page, app }) => {
-  await page.goto("/browse");
-  await expect(page.locator(".bv-book-card")).toHaveCount(3);
-  await expect(page.getByRole("button", { name: "Remove Test-only Fantasy from Want to read" })).toBeEnabled();
+  await page.goto("/browse?view=all");
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(3);
+  await expect(page.getByRole("button", { name: "Want to read: Test-only Fantasy" })).toBeEnabled();
   expect(app.requests.filter((request) => request.path === "/books").length).toBeLessThanOrEqual(10);
   expect(app.requests.filter((request) => request.path === "/me/books")).toHaveLength(1);
   expect(app.requests.filter((request) => request.path === "/auth/refresh")).toHaveLength(1);
@@ -597,20 +603,20 @@ test("foundations screenshots: landing, browse, book page, login", async ({ page
   test.skip(!shotsEnabled(), "set FOUNDATIONS_SHOTS=before or after to export screenshots");
   app.authenticated = false;
   await shootMatrix(page, "landing", async () => { await page.goto("/"); await expect(page.locator("h1")).toBeVisible(); await expect(page.locator(".bv-hero-covers .bv-cover").first()).toBeVisible(); });
-  await shootMatrix(page, "browse", async () => { await page.goto("/browse"); await expect(page.locator(".bv-book-card").first()).toBeVisible(); });
+  await shootMatrix(page, "browse", async () => { await page.goto("/browse?view=all"); await expect(page.locator(".bvb-card--tile").first()).toBeVisible(); });
   await shootMatrix(page, "login", async () => { await page.goto("/login"); await expect(page.locator("h1")).toBeVisible(); });
   app.authenticated = true;
   await shootMatrix(page, "book", async () => { await page.goto("/book/1"); await expect(page.locator("#bv-book-title")).toBeVisible(); });
 });
 
 test("Discover cards carry one save mark: Want to read on the cover, pressed when saved; no I own it on the card", async ({ page, app }) => {
-  await page.goto("/browse");
-  const cards = page.locator("article.bv-book-card");
+  await page.goto("/browse?view=all");
+  const cards = page.locator(".bvb-card--tile");
   await expect(cards.first()).toBeVisible();
-  await expect(cards.first().locator(".bv-save-mark")).toHaveCount(1);
-  await expect(page.locator('article.bv-book-card [data-shelf="owned"]')).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Remove Test-only Fantasy from Want to read", exact: true })).toHaveAttribute("aria-pressed", "true");
-  const other = cards.filter({ hasNot: page.getByRole("link", { name: "Test-only Fantasy", exact: true }) }).first().locator(".bv-save-mark");
+  await expect(cards.first().locator(".bvb-mark")).toHaveCount(1);
+  await expect(page.locator('.bvb-card--tile [data-shelf="owned"]')).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Want to read: Test-only Fantasy", exact: true })).toHaveAttribute("aria-pressed", "true");
+  const other = cards.filter({ hasNot: page.getByRole("link", { name: "Test-only Fantasy", exact: true }) }).first().locator(".bvb-mark");
   await expect(other).toHaveAttribute("aria-pressed", "false");
   const before = app.saved.length;
   await other.click();

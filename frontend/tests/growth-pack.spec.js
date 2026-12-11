@@ -63,7 +63,7 @@ test("/switch signed in: the button goes straight to the import", async ({ page,
 
 test("leaving /switch puts the page's own description back, and the footer links to it from anywhere", async ({ page, app: _app }) => {
   await page.goto("/switch");
-  await page.goto("/browse");
+  await page.goto("/browse?view=all");
   await expect(page.locator('meta[name="description"]')).not.toHaveAttribute("content", /three steps/);
   const footer = page.locator(".bv-footer").getByRole("link", { name: "Import from Goodreads or StoryGraph", exact: true });
   await expect(footer).toHaveAttribute("href", "/switch");
