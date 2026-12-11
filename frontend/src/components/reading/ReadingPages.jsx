@@ -45,6 +45,9 @@ export function ReadingGate({ children, title }) {
 export { default as ReadingHomePage } from "./home/HomePage.jsx";
 
 // The bar: "My Books" back on the left, and the page's ⋯ on the right.
+// The workspace entry's book can come back without a cover the library entry already had.
+const withSeedCover = (book, seed) => !book || book.cover_image_url || !seed?.book?.cover_image_url ? book : { ...book, cover_image_url: seed.book.cover_image_url, cover_color: book.cover_color ?? seed.book.cover_color };
+
 function Bar({ to, state, menu }) {
   return <div className="bvr-bar"><ButtonLink kind="text" className="bvr-back" to={to} state={state} aria-label="Back to My Books"><ChevronLeft aria-hidden="true" />My Books</ButtonLink>{menu}</div>;
 }
@@ -137,7 +140,7 @@ export function ReadingWorkspacePage() {
   // The saved state of this book, for the controls that go by it (Pin to Up next), when the page is opened directly.
   const { rememberEntries } = library;
   useEffect(() => { if (entry?.book_id) rememberEntries([entry]); }, [entry, rememberEntries]);
-  const book = entry ? displayBook(entry) : null, terminal = attempt && ["finished", "dnf"].includes(attempt.state);
+  const book = entry ? withSeedCover(displayBook(entry), seed) : null, terminal = attempt && ["finished", "dnf"].includes(attempt.state);
   const selected = editing?.attempt;
   useDocumentTitle(book?.title);
   function openDraft(kind, selectedAttempt, savedEntry = entry) {
@@ -191,7 +194,7 @@ export function ReadingWorkspacePage() {
     library.privacyControls && { id: "remove", label: "Remove from My Books", danger: true, onSelect: () => setRemoval({ entry }) }].filter(Boolean) : [];
   const word = attempt ? STATE_WORD[attempt.state] : entry?.is_wanted ? "Want to read" : "Not started";
   const tint = usableTint(book?.cover_color ?? seed?.book?.cover_color);
-  const identity = (shown, ref, key) => { const info = displayBook(shown); return <div key={key} ref={ref} className="bvr-id" aria-busy={key === "seed" || undefined}>
+  const identity = (shown, ref, key) => { const info = shown === entry ? withSeedCover(displayBook(shown), seed) : displayBook(shown); return <div key={key} ref={ref} className="bvr-id" aria-busy={key === "seed" || undefined}>
     <Cover book={info} size="l" priority />
     <div className="bvr-name"><h1 id="bv-reading-book-title" tabIndex={-1}>{info.title}</h1><EnglishTitle book={info} /><p className="bvr-author"><AuthorLinks authors={info.authors} primary /></p><WithClub club={clubWithBook(clubs, shown.book_id ?? info.id)} />
       {key === "entry" && <p className="bvr-state" tabIndex={-1} ref={statusWord}>{word}</p>}</div>

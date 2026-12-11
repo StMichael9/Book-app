@@ -370,3 +370,14 @@ test("a reading that cannot load shows the error with Try again, and the bar's b
   await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Back to My Books" })).toBeVisible();
 });
+
+test("opened from My Books, the reading page keeps the cover when the workspace answers without one", async ({ page, app }) => {
+  app.entry = { ...app.entry, book: { ...app.entry.book, cover_image_url: "/cover.svg" } };
+  // The library entry has the cover; the reading workspace's copy of the same book has none.
+  await page.route("**/me/library/101/reading", route => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ entry: { ...app.entry, book: { ...app.entry.book, cover_image_url: null } }, current_attempt: null, editions: [], progress_days: [], imported_sources_count: 0 }) }));
+  await page.goto("/my-books");
+  await page.getByRole("link", { name: /Hellbent/ }).first().click();
+  await expect(page).toHaveURL(/\/my-books\/101/);
+  await expect(page.getByRole("heading", { level: 1, name: "Hellbent" })).toBeVisible();
+  await expect(page.locator(".bvr-id img[src*='cover.svg']")).toHaveCount(1);
+});
