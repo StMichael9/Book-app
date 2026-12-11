@@ -216,6 +216,17 @@ test.describe("signed in", () => {
     await expect(page.getByText("Try a shorter title, search by author, or remove a genre filter.")).toBeVisible();
   });
 
+  test("a guest answer that started before the access token was renewed is asked for again, and Discover ends on the reader's own shelves", async ({ page, app }) => {
+    app.discoverFirstAsGuest = true;
+    await page.goto("/browse");
+    await expect(shelf(page, "For you")).toBeVisible();
+    await expect(shelf(page, "Because you like Fantasy")).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Historical fiction" })).toBeVisible();
+    // The guest shelves were never shown, and the second answer was asked for once.
+    await expect(shelf(page, "Classics")).toHaveCount(0);
+    expect(app.requests.filter(request => request.path === "/discover")).toHaveLength(2);
+  });
+
   test("a failed load shows today's error and Try again, and retrying brings the shelves", async ({ page, app }) => {
     app.discoverStatus = 503;
     await page.goto("/browse");

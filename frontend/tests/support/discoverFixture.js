@@ -62,6 +62,8 @@ export const test = base.extend({
       if (path === "/me/for-you") return reply(200, { items: [], has_preferences: false });
       if (path === "/discover") {
         if (state.discoverDelay) await new Promise(done => setTimeout(done, state.discoverDelay));
+        // `discoverFirstAsGuest`: the first answer is the guest shelves, as when the request started before an expired access token was renewed.
+        if (state.discoverFirstAsGuest && !state.discoverGuestSent) { state.discoverGuestSent = true; return reply(200, GUEST); }
         return state.discoverStatus === 200 ? reply(200, state.discover) : reply(state.discoverStatus, { detail: "boom" });
       }
       if (path === "/books") {
