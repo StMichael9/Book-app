@@ -255,7 +255,7 @@ export function BrowsePage() {
             : <Empty title="No books found." action={<><Button kind="secondary" onClick={() => { setDraft(""); setParams({}); }}>Clear search & filters</Button><Button kind="text" onClick={() => setSheet(true)}>Adjust filters</Button></>}>Try a shorter title, search by author, or remove a genre filter.{canAddMissing && <p>Not in the catalogue? <ManualBookLink title={book} author={author}>Add it to your library yourself</ManualBookLink></p>}{!auth.isAuthenticated && Boolean(typed.trim() || author.trim()) && <GuestNoResults search={params.toString()} />}</Empty>}
         {merging && visible.length > 0 && canAddMissing && <p className="bv-help">Still missing your book? <ManualBookLink title={book || query} author={author}>Add a book</ManualBookLink></p>}
       </div>
-      {!auth.isAuthenticated && !auth.isLoading && <p className="bv-discover-switch"><TextLink to="/switch">{SWITCH_DISCOVER}</TextLink></p>}
+      <p className="bv-discover-switch"><TextLink to="/switch">{SWITCH_DISCOVER}</TextLink></p>
     </div>
     <Sheet open={sheet} onClose={() => setSheet(false)} title="Sort and filters" bare>
       <DiscoverFilters browse={browse} signedIn={auth.isAuthenticated} onSort={pickSort}

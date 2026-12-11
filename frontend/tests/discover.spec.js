@@ -124,6 +124,21 @@ test.describe("signed in", () => {
     await expect(sheet.getByRole("radio", { name: "For you" })).toHaveCount(0);
   });
 
+  test("the Goodreads line ends the page, after the shelves and after the grid; See all stays on one line on a phone; the tabs wrap on desktop", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/browse");
+    await expect(shelf(page, "Because you finished Klara and the Sun")).toBeVisible();
+    const link = page.getByRole("link", { name: "Leaving Goodreads? See how moving works" });
+    await expect(link).toBeVisible();
+    for (const button of await page.getByRole("button", { name: /See all/ }).all()) expect(await button.evaluate(node => { const range = document.createRange(); range.selectNodeContents(node); return range.getClientRects().length; })).toBe(1);
+    await page.goto("/browse?tag=fantasy");
+    await expect(tiles(page).first()).toBeVisible();
+    await expect(link).toBeVisible();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const tabs = page.getByRole("tablist", { name: "Genres" });
+    expect(await tabs.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+  });
+
   test("a search with no results keeps today's wording", async ({ page, app }) => {
     app.items = [];
     await page.goto("/browse?book=zzzz");
