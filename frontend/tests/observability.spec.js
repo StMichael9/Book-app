@@ -32,7 +32,7 @@ const test = base.extend({
 
 test("without keys there is no visit-counting script and nothing leaves the site", async ({ page, app }) => {
   await page.goto("/browse?view=all");
-  await expect(page.getByRole("heading", { level: 1, name: "Find your next chapter." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Discover", exact: true })).toBeVisible();
   expect(await page.locator("script[data-cf-beacon]").count()).toBe(0);
   expect(await page.locator('script[src*="cloudflareinsights"]').count()).toBe(0);
   expect(app.outside.filter(origin => /cloudflare|sentry/i.test(origin))).toEqual([]);
@@ -52,6 +52,6 @@ test("a page that breaks shows a recoverable message instead of a blank app, and
   await expect(page.getByRole("link", { name: "Discover books", exact: true })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
   await page.getByRole("link", { name: "Discover books", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Find your next chapter." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Discover", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Something went wrong on this page.", exact: true })).toHaveCount(0);
 });

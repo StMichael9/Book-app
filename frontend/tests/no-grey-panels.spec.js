@@ -145,8 +145,8 @@ for (const width of [1440, 390]) test(`while Discover's books load, the skeleton
   await page.route(/\/test-api\/books(\?|$)/, async route => { await held; return route.fallback(); });
   await page.setViewportSize({ width, height: 900 });
   await page.goto("/browse?view=all");
-  await expect(page.getByRole("status", { name: "Loading books" })).toBeVisible();
-  const tops = await page.locator(".bv-skeleton-row > *").evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect()).filter(box => box.height > 0).map(box => Math.round(box.top)));
+  await expect(page.locator(".bvb-loading[role=status]").filter({ has: page.locator(".bvb-loading-covers") })).toBeVisible();
+  const tops = await page.locator(".bvb-loading-covers > *").evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect()).filter(box => box.height > 0).map(box => Math.round(box.top)));
   expect(tops.length).toBeGreaterThan(0);
   expect(new Set(tops).size).toBe(1);
   release();

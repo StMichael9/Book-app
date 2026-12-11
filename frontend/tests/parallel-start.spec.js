@@ -70,6 +70,8 @@ const test = base.extend({
       if (workspace) return reply(200, { entry: entry(OWN[who].id, OWN[who].title, { id: Number(workspace[1]), reading_state: "reading", version: 3 }), current_attempt: reading(who).attempt, editions: [] });
       if (/^\/me\/library\/\d+\/attempts$/.test(path)) return reply(200, { items: [], next_cursor: null });
       if (/\/description$/.test(path)) return reply(404, { detail: "Not found" });
+      // Discover's first view is its shelves (GET /discover); a grid (?view=all, a search, a genre) is GET /books.
+      if (path === "/discover") return reply(200, { personal: true, shelves: [{ key: "for_you", items: Array.from({ length: 8 }, (_, index) => book(9001 + index, `Live Browse ${index + 1}`)), query: { for_me: 1 } }] });
       if (path === "/books") {
         const items = Array.from({ length: 20 }, (_, index) => book(9001 + index, `Live Browse ${index + 1}`));
         return reply(200, { items, total: items.length, page: 1, size: 20 });
@@ -133,6 +135,15 @@ test("Discover: the signed-in /books request starts with the account check and i
   await expect(page.locator(".bvb-card--tile h3", { hasText: "Live Browse 1" }).first()).toBeVisible();
   expect(app.calls("/books").length).toBe(1);
   expect(app.calls("/books")[0].start).toBeLessThan(refreshEnd(app));
+  expect(app.errors).toEqual([]);
+});
+
+test("Discover's shelves: the signed-in /discover request starts with the account check and is made once", async ({ page, app }) => {
+  await withHint(page);
+  await page.goto("/browse");
+  await expect(page.locator(".bvb-card--tile h3", { hasText: "Live Browse 1" }).first()).toBeVisible();
+  expect(app.calls("/discover").length).toBe(1);
+  expect(app.calls("/discover")[0].start).toBeLessThan(refreshEnd(app));
   expect(app.errors).toEqual([]);
 });
 

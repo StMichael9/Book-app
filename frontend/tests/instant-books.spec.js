@@ -47,13 +47,16 @@ const test = base.extend({
 });
 
 const hold = app => { let release; app.holdBooks = new Promise(done => { release = () => { app.holdBooks = null; done(); }; }); return release; };
+// Discover's loading state: one status region with cloth-jacket covers (blocks/Loading.jsx).
+const loadingBooks = page => page.locator(".bvb-loading[role=status]").filter({ has: page.locator(".bvb-loading-covers") });
 const cardTitle = (page, title) => page.getByRole("heading", { level: 3, name: title, exact: true });
 const stored = page => page.evaluate(() => Object.fromEntries(Object.keys(localStorage).map(key => [key, localStorage.getItem(key)])));
 const cacheKeys = async page => Object.keys(await stored(page)).filter(key => key.startsWith("bookvane:books:"));
 // Every book title a card ever showed, in order, so a book that paints and is then swapped out can't go unnoticed.
+// Card titles only (cards are articles): the Sort and filters sheet keeps its own h3 section headings in the page.
 const watchTitles = page => page.addInitScript(() => {
   window.__seen = [];
-  new MutationObserver(() => { for (const node of document.querySelectorAll("h3")) if (node.textContent && !window.__seen.includes(node.textContent)) window.__seen.push(node.textContent); }).observe(document, { childList: true, subtree: true, characterData: true });
+  new MutationObserver(() => { for (const node of document.querySelectorAll("article h3")) if (node.textContent && !window.__seen.includes(node.textContent)) window.__seen.push(node.textContent); }).observe(document, { childList: true, subtree: true, characterData: true });
 });
 const seen = page => page.evaluate(() => window.__seen);
 
@@ -77,13 +80,13 @@ test("with /books held, Discover shows skeletons and no book; the live list then
   await watchTitles(page);
   const release = hold(app);
   await page.goto("/browse?view=all");
-  await expect(page.getByRole("status", { name: "Loading books" })).toBeVisible();
-  await expect(page.locator(".bv-skeleton--cover").first()).toBeVisible();
+  await expect(loadingBooks(page)).toBeVisible();
+  await expect(page.locator(".bvb-loading-covers .bvb-cover").first()).toBeVisible();
   await expect(page.getByRole("heading", { level: 3 })).toHaveCount(0);
   expect(await seen(page)).toEqual([]);
   release();
   await expect(cardTitle(page, "Live One 1")).toBeVisible();
-  await expect(page.getByRole("status", { name: "Loading books" })).toHaveCount(0);
+  await expect(loadingBooks(page)).toHaveCount(0);
   const titles = await seen(page);
   expect(titles.length).toBeGreaterThan(0);
   expect(titles.every(title => /^Live One \d+$/.test(title))).toBe(true);
@@ -105,7 +108,7 @@ test("a return visit shows skeletons too: no book list is stored or read from th
   app.label = "Two";
   const release = hold(app);
   await page.reload();
-  await expect(page.getByRole("status", { name: "Loading books" })).toBeVisible();
+  await expect(loadingBooks(page)).toBeVisible();
   await expect(cardTitle(page, "Live One 1")).toHaveCount(0);
   release();
   await expect(cardTitle(page, "Live Two 1")).toBeVisible();
@@ -118,10 +121,10 @@ test("filtered, searched and later pages also show skeletons, never earlier book
   for (const query of ["?tag=fantasy", "?book=anything", "?page=2"]) {
     const release = hold(app);
     await page.goto(`/browse${query}`);
-    await expect(page.getByRole("status", { name: "Loading books" })).toBeVisible();
+    await expect(loadingBooks(page)).toBeVisible();
     await expect(cardTitle(page, "Live One 1")).toHaveCount(0);
     release();
-    await expect(page.getByRole("status", { name: "Loading books" })).toHaveCount(0);
+    await expect(loadingBooks(page)).toHaveCount(0);
   }
 });
 
@@ -175,11 +178,12 @@ test("blocked storage never breaks the page", async ({ page, app }) => {
   expect(errors).toEqual([]);
 });
 
-test("one genre shows once as the selected chip and once as the heading, with no repeated pill, and Clear stays", async ({ page, app: _app }) => {
+test("one genre shows once as the selected tab and once as the heading, with no repeated pill, and All stays to go back", async ({ page, app: _app }) => {
   await page.goto("/browse?tag=fantasy");
-  await expect(page.getByRole("radio", { name: "Fantasy" })).toBeChecked();
-  await expect(page.getByRole("heading", { level: 2, name: "Fantasy", exact: true })).toBeVisible();
-  const applied = page.getByLabel("Applied filters");
-  await expect(applied.getByText("Fantasy", { exact: true })).toHaveCount(0);
-  await expect(applied.getByRole("button", { name: "Clear search & filters" })).toBeVisible();
+  await expect(page.getByRole("tab", { name: "Fantasy", exact: true })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("heading", { level: 2, name: "Fantasy", exact: true })).toBeAttached();
+  // The genre is the tab only: no active-filter pill repeats it.
+  await expect(page.getByRole("group", { name: "Active filters" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Fantasy/ })).toHaveCount(0);
+  await expect(page.getByRole("tab", { name: "All", exact: true })).toBeVisible();
 });

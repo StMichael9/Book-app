@@ -60,7 +60,7 @@ test("covers from 0.58 to 0.76 fill the frame, anything else is shown whole, and
   // The crop inside the frame is split evenly (top and bottom), not kept to the top.
   await expect(card(page, "Cover 335x500").locator(".bv-cover img")).toHaveCSS("object-position", "50% 50%");
 
-  await page.getByRole("link", { name: "View Cover 335x500" }).click();
+  await card(page, "Cover 335x500").getByRole("link", { name: "Cover 335x500", exact: true }).click();
   await expect(page).toHaveURL(/\/book\/3$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/browse/);
@@ -75,7 +75,7 @@ test("each author's name shows once on a card", async ({ page, app }) => {
     bookOf(3, { title: "Good Omens", authors: [{ name: "Terry Pratchett" }, { name: "Neil Gaiman" }] }),
   ];
   await page.goto("/browse?view=all");
-  await expect(card(page, "Ulysses").locator(".bv-author")).toHaveText("James Joyce");
-  await expect(card(page, "Bleak House").locator(".bv-author")).toHaveText("Charles Dickens");
-  await expect(card(page, "Good Omens").locator(".bv-author")).toHaveText("Terry Pratchett, Neil Gaiman");
+  await expect(card(page, "Ulysses").locator(".bvb-card-author")).toHaveText("James Joyce");
+  await expect(card(page, "Bleak House").locator(".bvb-card-author")).toHaveText("Charles Dickens");
+  await expect(card(page, "Good Omens").locator(".bvb-card-author")).toHaveText("Terry Pratchett, Neil Gaiman");
 });

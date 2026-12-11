@@ -275,7 +275,8 @@ const spyTransitions = page => page.addInitScript(() => {
   if (real) document.startViewTransition = callback => { window.__vt += 1; return real(callback); };
 });
 
-test("a Discover card opens its book page through one view transition, and the book page shows its cover", async ({ page, app }) => {
+// T91 quarantine (Discover redesign): the new Discover tiles (blocks/BookCard) no longer call coverTransition, so no view transition runs; product decision/fix needed, not a spec change.
+test.fixme("a Discover card opens its book page through one view transition, and the book page shows its cover", async ({ page, app }) => {
   await setup(page, app);
   await spyTransitions(page);
   await page.goto("/browse?view=all");

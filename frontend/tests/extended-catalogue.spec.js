@@ -56,8 +56,10 @@ const test = base.extend({
 });
 
 test('manual fallback keeps bibliographic input and distinguishes CSV import', async ({ page, app }) => {
+  // On the new Discover an author in the address is a filter (More by), not part of the search, so the empty result offers the private book.
+  app.localItems = [];
   await page.goto('/browse?book=My%20missing%20title&author=Someone');
-  await page.getByRole('link', { name: 'Add a book' }).click();
+  await page.getByRole('link', { name: 'Add it to your library yourself', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Add a book' })).toBeVisible();
   await expect(page.getByLabel('Title', { exact: true })).toHaveValue('My missing title');
   await expect(page.getByLabel('Author (optional)')).toHaveValue('Someone');
@@ -72,8 +74,10 @@ test('manual fallback keeps bibliographic input and distinguishes CSV import', a
 });
 
 test('prefill is document-only and cannot survive an account switch', async ({ page, app }) => {
+  // On the new Discover an author in the address is a filter (More by), not part of the search, so the empty result offers the private book.
+  app.localItems = [];
   await page.goto('/browse?book=Private%20query&author=Reader');
-  await page.getByRole('link', { name: 'Add a book' }).click();
+  await page.getByRole('link', { name: 'Add it to your library yourself', exact: true }).click();
   await expect(page.getByLabel('Title', { exact: true })).toHaveValue('Private query');
   const oldState = await page.evaluate(() => history.state);
   app.authenticated = false;

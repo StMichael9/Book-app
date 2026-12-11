@@ -33,6 +33,7 @@ const test = base.extend({
       if (path === "/me/lists") return reply(200, []);
       if (path === "/me/up-next") return reply(404, { detail: "Not found" });
       if (path === "/me/preferences") return reply(200, []);
+      if (path === "/discover") return reply(200, { personal: true, shelves: [{ key: "for_you", items: [BOOK], query: { for_me: 1 } }] });
       if (path === "/books") return reply(200, { items: [BOOK], total: 1, page: 1, size: 30 });
       if (path === "/books/more") return reply(200, []);
       if (/^\/books\/\d+$/.test(path)) return reply(200, BOOK);
