@@ -124,3 +124,17 @@ def test_the_balanced_order_is_the_same_all_day(world, app_modules):
     from services import catalogue_cache
     catalogue_cache.drop_prefix(("discover",))
     assert first == [i["id"] for i in keyed(shelves(world))["for_you"]["items"]]
+
+
+def test_a_big_unpopular_genre_loses_to_a_smaller_popular_one(world, app_modules, monkeypatch):
+    from services import discover
+    from auth.dependencies import get_current_user, get_current_user_optional
+    big, small = get_tag(world, "politics_society"), get_tag(world, "fantasy")
+    fill(world, big, 12, "T92 big", 100)                    # many books nobody reads
+    fill(world, small, 4, "T92 small", 900_000)            # few books everybody reads
+    monkeypatch.setattr(discover, "POPULAR_POOL", 6)
+    login(world, app_modules)
+    for dep in (get_current_user, get_current_user_optional):
+        app_modules["main"].app.dependency_overrides.pop(dep, None)
+    keys = [g["key"] for g in shelves(world).json()["genres"]]
+    assert keys.index("fantasy") < keys.index("politics_society")
