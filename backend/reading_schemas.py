@@ -160,6 +160,7 @@ class PrivateEntryCreate(BaseModel):
     is_owned: StrictBool = False
     is_wanted: StrictBool = False
     isbn: str | None = Field(default=None, max_length=20)     # a scanned or typed ISBN: queues a catalogue lookup (T67)
+    confirm_private: StrictBool = False                       # create the private copy even though the catalogue has this book (T87)
 
     @field_validator("isbn")
     @classmethod

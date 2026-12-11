@@ -10,7 +10,8 @@ from time import monotonic
 from sqlalchemy import func, literal, literal_column, select, text
 from sqlalchemy.dialects.postgresql import aggregate_order_by
 
-from models import Author, Book, ImportedLibraryRecord, ImportedReadLink, Loan, ReadingAttempt, ReadingNote, ReadingProgressDay, Tag, UserBook, UserPreference, book_authors
+from models import (Author, Book, Club, ClubBook, ClubPost, ImportedLibraryRecord, ImportedReadLink, Loan, ReadingAttempt, ReadingList, ReadingListItem, ReadingNote,
+                    ReadingProgressDay, Tag, User, UserBook, UserPreference, book_authors)
 
 
 def _line(record):
@@ -65,6 +66,18 @@ def stream_reading_export(engine, user_id, *, batch_size=100):
             (Loan.__table__.c.share_token.is_not(None) & Loan.__table__.c.share_revoked_at.is_(None)).label("link_active"))
             .join(entry, Loan.__table__.c.user_book_id == entry.c.id)
             .where(entry.c.user_id == user_id).order_by(Loan.__table__.c.user_book_id, Loan.__table__.c.created_at)),
+        # Format 2: the reader's own profile, lists (with their books) and club posts and replies. Never another member's text.
+        ("profile", select(User.display_name, User.handle, User.bio, User.avatar_icon, User.avatar_color, User.profile_public, User.email_tips,
+            User.created_at).where(User.id == user_id)),
+        ("list", select(ReadingList.id, ReadingList.name, ReadingList.description, ReadingList.is_public, ReadingList.created_at, ReadingList.updated_at)
+            .where(ReadingList.user_id == user_id).order_by(ReadingList.id)),
+        ("list_book", select(ReadingListItem.list_id, ReadingListItem.book_id, ReadingListItem.position, Book.title.label("catalogue_title"))
+            .join(ReadingList, ReadingList.id == ReadingListItem.list_id).join(Book, Book.id == ReadingListItem.book_id)
+            .where(ReadingList.user_id == user_id).order_by(ReadingListItem.list_id, ReadingListItem.position)),
+        ("club_post", select(ClubPost.id, ClubPost.parent_id, Club.name.label("club_name"), Book.title.label("book_title"), ClubPost.body,
+            ClubPost.created_at, ClubPost.edited_at)
+            .join(ClubBook, ClubBook.id == ClubPost.club_book_id).join(Club, Club.id == ClubBook.club_id).join(Book, Book.id == ClubBook.book_id)
+            .where(ClubPost.user_id == user_id, ClubPost.deleted_at.is_(None)).order_by(ClubPost.id)),
         ("imported_source", select(ImportedLibraryRecord.id, ImportedLibraryRecord.user_book_id,
             ImportedLibraryRecord.source, ImportedLibraryRecord.scope, ImportedLibraryRecord.context,
             ImportedLibraryRecord.removed, ImportedLibraryRecord.created_at, ImportedLibraryRecord.updated_at)
@@ -81,7 +94,7 @@ def stream_reading_export(engine, user_id, *, batch_size=100):
             connection.execute(text("SET LOCAL idle_in_transaction_session_timeout = '60s'"))
             # Establish the snapshot before yielding any response data.
             connection.execute(text("SELECT 1 FROM user_books WHERE user_id = :owner LIMIT 1"), {"owner": user_id})
-            yield _line({"type": "metadata", "format_version": 1, "scope": "reading_library_and_preferences",
+            yield _line({"type": "metadata", "format_version": 2, "scope": "reading_library_and_preferences",
                 "exported_at": datetime.now(timezone.utc).isoformat(), "consistency": "snapshot"})
             for kind, query in queries:
                 count = 0
@@ -96,6 +109,6 @@ def stream_reading_export(engine, user_id, *, batch_size=100):
                         count += 1
                 # Optional record kinds extend format 1 without changing the
                 # original zero-source library export/count contract.
-                if count or kind in ("entry", "reading", "preference"):
+                if kind != "profile" and (count or kind in ("entry", "reading", "preference")):      # the profile is always there, so it is not counted
                     counts[kind] = count
-            yield _line({"type": "complete", "format_version": 1, "counts": counts})
+            yield _line({"type": "complete", "format_version": 2, "counts": counts})

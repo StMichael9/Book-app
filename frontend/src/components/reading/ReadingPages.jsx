@@ -274,7 +274,8 @@ export function PrivateBookPage() {
     command.run(async assertCurrent => {
       if (!confirmed) { const found = await findPrivateMatches(values.title); assertCurrent(); if (found.items.length) return { matches: found.items }; }
       assertCurrent();
-      return { entry: await createPrivateEntry({ ...values, request_id: intent.current.id }) };
+      // confirm_private until the "Is it this one?" screen ships with approved wording (queue 9): the page keeps today's behaviour.
+      return { entry: await createPrivateEntry({ ...values, request_id: intent.current.id, confirm_private: true }) };
     }, result => {
       if (result.matches) setMatches(result.matches);
       else { library.readingChanged(result.entry); go(`/my-books/${result.entry.id}`); }

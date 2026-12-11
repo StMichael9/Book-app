@@ -109,7 +109,7 @@ export function ReadingDataPage() {
     // Only inspect the final bounded slice, not a second full copy in memory.
     const tail = await file.slice(Math.max(0, file.size - 4096)).text();
     const footer = JSON.parse(tail.trimEnd().split("\n").at(-1));
-    if (footer.type !== "complete" || footer.format_version !== 1) throw new Error("The download was interrupted. Please try again.");
+    if (footer.type !== "complete" || ![1, 2].includes(footer.format_version)) throw new Error("The download was interrupted. Please try again.");
     assertCurrent();
     saveFile(file, "bookvane-reading-data.jsonl");
   }

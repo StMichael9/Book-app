@@ -38,7 +38,7 @@ def world(client, db_session, app_modules):
         return row
 
     def person(name=None):
-        row = models.Author(name=name or f"Fy Person {uuid.uuid4().hex[:6]}", source_id=f"/authors/OL7{uuid.uuid4().int % 10**6:06d}A")
+        row = models.Author(name=name or f"Fy Person {uuid.uuid4().hex[:6]}", source_id=f"/authors/OL7{uuid.uuid4().int % 10**18:018d}A")
         db_session.add(row)
         db_session.commit()
         made["authors"].append(row.id)
@@ -47,7 +47,7 @@ def world(client, db_session, app_modules):
     def book(title=None, year=NOW - 1, popularity=50, tags=(), authors=(), complete=True):
         item = models.Book(title=title or f"Fy Book {uuid.uuid4().hex[:6]}", description="d" if complete else None, page_count=250,
                            published_year=year, popularity=popularity, cover_image_url="https://covers.example/x.jpg",
-                           source_id=f"/works/OL7{uuid.uuid4().int % 10**6:06d}W")
+                           source_id=f"/works/OL7{uuid.uuid4().int % 10**18:018d}W")
         item.authors = list(authors) or [person()]
         item.tags = list(tags)
         db_session.add(item)
@@ -237,3 +237,17 @@ def test_preferences_can_be_saved_with_put_and_post_and_change_the_row(world):
     assert world.client.post("/me/preferences", json={"tag_ids": [two.id]}).status_code == 200      # replaces, not adds
     assert row(world)["items"][0]["book"]["id"] == book_two.id
     assert [p["tag_id"] for p in world.client.get("/me/preferences").json()] == [two.id]
+
+
+def test_a_two_genre_reader_with_no_shelf_and_no_taps_gets_a_full_row_from_those_genres(world):
+    """T87: the first Home reads this row for a reader who only answered onboarding."""
+    user = world.reader()
+    fantasy, young, other = world.tag("fytag fantasy"), world.tag("fytag young adult"), world.tag()
+    mine = [world.book(tags=[fantasy if n % 2 else young], year=NOW - 1 - (n % 3), popularity=700_000 - n) for n in range(24)]
+    world.book(tags=[other], popularity=999_999)
+    prefer(world, user, fantasy)
+    prefer(world, user, young)
+    result = row(world, limit=20)
+    assert result["has_preferences"] is True and len(result["items"]) == 20
+    assert {i["book"]["id"] for i in result["items"]} <= {b.id for b in mine}
+    assert {i["reason"]["kind"] for i in result["items"]} == {"genre"}
