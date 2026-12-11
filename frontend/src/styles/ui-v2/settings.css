@@ -3,9 +3,9 @@
 .bv-root .bv-settings .bv-page-heading { padding: var(--bv-space-8) 0 0; }
 .bv-root .bv-settings .bv-page-heading h1 { margin-bottom: 0; }
 .bv-root .bv-settings-head { margin-bottom: var(--bv-gap-head); }
-.bv-root .bv-settings-head h2 { margin: 0; font-size: var(--bv-fs-section); line-height: 1.1; }
+.bv-root .bv-settings-head h2 { margin: 0; font: 600 var(--bv-fs-helper)/1.4 var(--bv-body); color: var(--bv-ink); }
 .bv-root .bv-settings-head p { margin: var(--bv-space-1) 0 0; color: var(--bv-muted); font-size: var(--bv-fs-helper); line-height: 1.45; }
 .bv-root .bv-settings-end { display: grid; justify-items: start; gap: var(--bv-space-1); }
-/* The theme chips scroll inside their group on a phone; they do not bleed past the page edge (at 320px that was a sideways scroll). */
+/* The three theme chips wrap inside their group: no scrolling and no edge fade (at 320px the bleeding row was a sideways scroll). */
 .bv-root .bv-settings-group { min-width: 0; }
-.bv-root .bv-settings-group .bvb-chips { margin-inline: 0; padding-inline: 0; }
+.bv-root .bv-settings-group .bvb-chips { margin-inline: 0; padding-inline: 0; flex-wrap: wrap; overflow: visible; mask-image: none; }
