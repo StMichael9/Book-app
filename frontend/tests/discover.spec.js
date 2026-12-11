@@ -51,7 +51,7 @@ test.describe("signed in", () => {
     const params = new URL(page.url()).searchParams;
     expect(Object.fromEntries(params)).toMatchObject({ view: "all", for_me: "1", min_pages: "60", max_pages: "220" });
     await expect(tiles(page).first()).toBeVisible();
-    expect(books(app, { for_me: "1", min_pages: "60", max_pages: "220" }).length).toBeGreaterThan(0);
+    await expect.poll(() => books(app, { for_me: "1", min_pages: "60", max_pages: "220" }).length).toBeGreaterThan(0);
     await expect(page.getByRole("group", { name: "Active filters" }).getByRole("button", { name: "Remove Short" })).toBeVisible();
     // Clear all returns to the shelves when no genre or search is set.
     await page.getByRole("group", { name: "Active filters" }).getByRole("button", { name: "Clear all" }).click();
@@ -84,7 +84,7 @@ test.describe("signed in", () => {
     await sheet.getByRole("button", { name: "Recent" }).click();
     await sheet.getByRole("button", { name: "Hide books in My Books" }).click();
     await expect(tiles(page).first()).toBeVisible();
-    expect(books(app, { min_pages: "60", max_pages: "220", year_from: "2023", exclude_saved: "true", for_me: "1" }).length).toBeGreaterThan(0);
+    await expect.poll(() => books(app, { min_pages: "60", max_pages: "220", year_from: "2023", exclude_saved: "true", for_me: "1" }).length).toBeGreaterThan(0);
     await expect(sheet.getByRole("button", { name: /Show 412 books/ })).toBeVisible();
     await sheet.getByRole("button", { name: "Clear all" }).click();
     await sheet.getByRole("button", { name: /Show/ }).click();
@@ -93,7 +93,7 @@ test.describe("signed in", () => {
     await page.goto("/browse?min_pages=401&sort=newest");
     await expect(page.getByRole("button", { name: /Sort and filters \(1 active\)/ })).toBeVisible();
     await expect(page.getByRole("status").filter({ hasText: "412 books" })).toBeVisible();
-    expect(books(app, { min_pages: "401", sort: "newest" }).length).toBeGreaterThan(0);
+    await expect.poll(() => books(app, { min_pages: "401", sort: "newest" }).length).toBeGreaterThan(0);
   });
 
   test("the sheet's sort choices go to the catalogue, and Clear all keeps the genre", async ({ page, app }) => {
