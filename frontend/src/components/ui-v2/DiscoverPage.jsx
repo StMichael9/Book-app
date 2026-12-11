@@ -139,11 +139,11 @@ export function BrowsePage() {
   const grid = showsGrid(browse), narrowed = narrowedBy(browse);
   const scope = browseScope(auth.isAuthenticated, auth.sessionGeneration, reader.preferencesVersion, 0);
   // The shelves ("All", no search, no filters) come from /discover; anything else is one grid from /books. The count line always has a total.
-  // An answer started before the access token was renewed can come back as the guest shelves (the API treats an expired token as no account).
-  // When a signed-in reader is holding one, it is asked for once more under its own key, and the guest answer is never shown or kept for them.
+  // An answer started before the access token was renewed can come back as the guest shelves (the API treats an expired token as no account,
+  // and says so with reader:false). When a signed-in reader is holding one, it is asked for once more under its own key, and the guest answer is never shown or kept for them.
   const [recheck, setRecheck] = useState(0);
   const shelfRequest = useRequest(() => getDiscover({ cacheScope: scope }), `${discoverKey(scope, reader.preferencesVersion)}:${recheck}`, !auth.isLoading && !grid);
-  const guestAnswer = auth.isAuthenticated && !auth.isLoading && shelfRequest.data?.personal === false && recheck === 0;
+  const guestAnswer = auth.isAuthenticated && !auth.isLoading && shelfRequest.data?.reader === false && recheck === 0;
   if (guestAnswer) setRecheck(1);
   const everything = useRequest(async () => catalogueResponse(await getBooks({ size: 1, sort: "popular", cacheScope: scope })), `browse-total:${scope}`, !auth.isLoading && !grid);
   const request = useRequest(async () => catalogueResponse(await getBooks(browseRequestParams(browse, scope))), browseKey(scope, queryKey, reader.preferencesVersion), !auth.isLoading && grid);

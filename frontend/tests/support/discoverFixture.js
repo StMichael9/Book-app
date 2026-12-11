@@ -10,7 +10,7 @@ export const card = (id, extra = {}) => ({ id, title: `Book ${id}`, subtitle: nu
 const run = (from, count, extra) => Array.from({ length: count }, (_, index) => card(from + index, typeof extra === "function" ? extra(index) : extra));
 
 export const PERSONAL = {
-  personal: true,
+  personal: true, reader: true,
   genres: [["fantasy", "Fantasy"], ["historical_fiction", "Historical fiction"], ["literary_fiction", "Literary fiction"], ["mystery_crime", "Mystery & crime"], ["romance", "Romance"]].map(([key, label]) => ({ key, label })),
   shelves: [
     { key: "for_you", items: [
@@ -27,7 +27,7 @@ export const PERSONAL = {
   ],
 };
 export const GUEST = {
-  personal: false,
+  personal: false, reader: false,
   genres: [["fantasy", "Fantasy"], ["mystery_crime", "Mystery & crime"], ["romance", "Romance"], ["science_fiction", "Science fiction"], ["thriller", "Thriller"]].map(([key, label]) => ({ key, label })),
   shelves: [
     { key: "widely_read", items: run(80, 8), query: { sort: "popular" } },
