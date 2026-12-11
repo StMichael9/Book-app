@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 
 from sqlalchemy import Integer, and_, cast, exists, false, func, literal, or_, select, true, union_all
 from sqlalchemy.dialects.postgresql import ARRAY
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session, aliased, joinedload
 
 from data.taxonomy import GENRE_KEYS, genre_label
 from models import Author, Book, Tag, TagType, UserBook, UserTaste, book_authors, book_tags
@@ -27,6 +27,7 @@ from services.for_you import ForYouAuthor, ForYouBook, ForYouItem, ForYouReason,
 from services.search import MIX_MODERN_PER_CLASSIC, MODERN_YEARS, classic_floor, derivative_rank, interleave, not_a_poorer_copy
 
 PER_PART = 60              # candidates read per part of the statement
+SMALL_TAG = 2500           # a tag on this many books or fewer is read first and its books looked up by id
 TAG_PART = 100             # ... and per top tag: the genres are what a row runs short of first
 SHELF_SIZE = 12
 CAP_LIKE = 3               # at most this many For you items share the one "because you liked" book
@@ -79,57 +80,86 @@ class Candidate:
 
 # --- the one statement -----------------------------------------------------------------------------------------------------
 
+_COSTLY: tuple | None = None
+
+
+def _costly_checks() -> tuple:
+    """The two checks that are expensive to build and to run (a summary or workbook; a poorer copy of another book). Built once: the
+    expressions never change, and building them for every part cost about 8 ms each."""
+    global _COSTLY
+    if _COSTLY is None:
+        _COSTLY = (derivative_rank() == 0, not_a_poorer_copy())
+    return _COSTLY
+
+
 def read_candidates(db: Session, taste: taste_service.Taste, user_id, *, personal: bool, floor, year: int) -> list[Candidate]:
     """Every part is `eligible books that satisfy a condition, most popular first, at most PER_PART`. Parts: one per top tag, the
     reader's authors (named as a SET, `Book.id IN (...)`, so Postgres starts from the reader's few authors instead of walking the
     catalogue; see the author-fix note in services/for_you.py history), books that share two genre tags with the last finished book,
     recent and short books in the top tags, and a global popular pool (the floor under everything)."""
-    modern = Book.published_year >= year - MODERN_YEARS
-    eligible = [Book.is_listed.is_(True), Book.is_complete.is_(True), derivative_rank() == 0, not_a_poorer_copy()]
-    if user_id is not None:
-        eligible.append(Book.id.not_in(select(UserBook.book_id).where(UserBook.user_id == user_id, UserBook.book_id.is_not(None))))
-        eligible.append(Book.id.not_in(select(UserTaste.book_id).where(UserTaste.user_id == user_id)))
-    if floor is not None:
-        eligible.append(or_(modern, Book.popularity >= floor))
-    top_ids = [tag_id for tag_id, _ in taste.top_tags] if personal else []
-    in_top = exists(select(1).select_from(book_tags).where(book_tags.c.book_id == Book.id, book_tags.c.tag_id.in_(top_ids))
-                    .correlate(Book)) if top_ids else false()
+    def cheap(b):
+        """The filters that are cheap per row (indexed or plain columns): they pick the candidates, most popular first."""
+        conditions = [b.is_listed.is_(True), b.is_complete.is_(True)]
+        if user_id is not None:
+            conditions.append(b.id.not_in(select(UserBook.book_id).where(UserBook.user_id == user_id, UserBook.book_id.is_not(None))))
+            conditions.append(b.id.not_in(select(UserTaste.book_id).where(UserTaste.user_id == user_id)))
+        if floor is not None:
+            conditions.append(or_(b.published_year >= year - MODERN_YEARS, b.popularity >= floor))
+        return conditions
 
-    def part(src: str, ref, condition, limit: int = PER_PART):
+    top_ids = [tag_id for tag_id, _ in taste.top_tags] if personal else []
+    in_top_ids = lambda b: b.id.in_(select(book_tags.c.book_id).where(book_tags.c.tag_id.in_(top_ids)))
+
+    def part(src: str, ref, where, limit: int = PER_PART):
+        """Two stages. The inner query takes the most popular books that pass the cheap filters plus `where` (a few more than needed);
+        only those get the costly checks (not a summary or workbook, not a poorer copy of another book), so the regex and the
+        duplicate probe run on about a hundred books instead of every book the walk meets."""
+        b = aliased(Book)
+        inner = select(b.id.label("id"), b.popularity.label("popularity")).where(*cheap(b), where(b)) \
+            .order_by(b.popularity.desc().nulls_last(), b.id).limit(limit * 3 // 2).offset(0).subquery()
         ref_column = cast(literal(ref), Integer) if ref is not None else cast(literal(None), Integer)
-        query = select(Book.id.label("id"), literal(src).label("src"), ref_column.label("ref"), Book.popularity.label("popularity")) \
-            .where(*eligible, condition).order_by(Book.popularity.desc().nulls_last(), Book.id).limit(limit)
+        query = select(inner.c.id.label("id"), literal(src).label("src"), ref_column.label("ref"), inner.c.popularity.label("popularity")) \
+            .select_from(inner).join(Book, Book.id == inner.c.id).where(*_costly_checks()) \
+            .order_by(inner.c.popularity.desc().nulls_last(), inner.c.id).limit(limit)
         return query.subquery().select()
 
+    anything = lambda b: true()
     parts = []
     if personal:
         for tag_id in top_ids:
-            parts.append(part("tag", tag_id, exists(select(1).select_from(book_tags).where(
-                book_tags.c.book_id == Book.id, book_tags.c.tag_id == tag_id).correlate(Book)), TAG_PART))
+            if taste.tag_sizes.get(tag_id, SMALL_TAG + 1) <= SMALL_TAG:
+                # A rare tag: read its few books first (one index-only read) and look them up by id; walking the popularity index
+                # for a rare tag would meet most of the catalogue.
+                parts.append(part("tag", tag_id, lambda b, t=tag_id: b.id == func.any(func.array(select(book_tags.c.book_id).where(
+                    book_tags.c.tag_id == t).scalar_subquery())), TAG_PART))
+            else:
+                parts.append(part("tag", tag_id, lambda b, t=tag_id: b.id.in_(select(book_tags.c.book_id).where(book_tags.c.tag_id == t)), TAG_PART))
         if taste.top_authors:
-            parts.append(part("author", None, Book.id.in_(select(book_authors.c.book_id).where(
+            parts.append(part("author", None, lambda b: b.id.in_(select(book_authors.c.book_id).where(
                 book_authors.c.author_id.in_([a for a, _ in taste.top_authors])))))
-        if taste.last_finished is not None:
+        if taste.last_finished is not None and (taste.finished_tags or taste.finished_authors):
             # A "like" must share two genre or theme tags with the finished book, or one genre and an author; anything less is not
-            # "because you liked it" and falls back to its own genre reason.
-            def shared_with_finished(types):
-                ft, tt = book_tags.alias("finished_tags"), Tag.__table__.alias("finished_tag_types")
-                wanted = select(ft.c.tag_id).join(tt, tt.c.id == ft.c.tag_id).where(ft.c.book_id == taste.last_finished, tt.c.type.in_(types))
-                return select(func.count()).select_from(book_tags).where(book_tags.c.book_id == Book.id, book_tags.c.tag_id.in_(wanted))                     .correlate(Book).scalar_subquery()
-            same_author = Book.id.in_(select(book_authors.c.book_id).where(book_authors.c.author_id.in_(
-                select(book_authors.c.author_id).where(book_authors.c.book_id == taste.last_finished))))
-            like = or_(shared_with_finished([TagType.genre, TagType.theme]) >= 2,
-                       and_(shared_with_finished([TagType.genre]) >= 1, same_author))
-            parts.append(part("like", taste.last_finished, and_(Book.id != taste.last_finished, like)))
+            # "because you liked it" and falls back to its own genre reason. The finished book's tag and author ids come with the
+            # profile, so this is plain sets of ids, not a count per book.
+            def like(b):
+                options = []
+                if taste.finished_tags:
+                    options.append(b.id.in_(select(book_tags.c.book_id).where(book_tags.c.tag_id.in_(taste.finished_tags))
+                                            .group_by(book_tags.c.book_id).having(func.count() >= 2)))
+                if taste.finished_authors and taste.finished_genres:
+                    options.append(and_(b.id.in_(select(book_authors.c.book_id).where(book_authors.c.author_id.in_(taste.finished_authors))),
+                                        b.id.in_(select(book_tags.c.book_id).where(book_tags.c.tag_id.in_(taste.finished_genres)))))
+                return and_(b.id != taste.last_finished, or_(*options)) if options else false()
+            parts.append(part("like", taste.last_finished, like))
         if top_ids:
-            parts.append(part("recent", None, and_(Book.published_year >= year - RECENT_YEARS, in_top)))
-            parts.append(part("short", None, and_(Book.page_count.between(*SHORT_PAGES), in_top)))
-        parts.append(part("popular", None, true()))
+            parts.append(part("recent", None, lambda b: and_(b.published_year >= year - RECENT_YEARS, in_top_ids(b))))
+            parts.append(part("short", None, lambda b: and_(b.page_count.between(*SHORT_PAGES), in_top_ids(b))))
+        parts.append(part("popular", None, anything))
     else:
-        parts.append(part("popular", None, true()))
-        parts.append(part("recent", None, Book.published_year >= year - RECENT_YEARS))
-        parts.append(part("short", None, Book.page_count.between(*SHORT_PAGES)))
-        parts.append(part("classic", None, Book.published_year <= year - CLASSIC_AGE))
+        parts.append(part("popular", None, anything))
+        parts.append(part("recent", None, lambda b: b.published_year >= year - RECENT_YEARS))
+        parts.append(part("short", None, lambda b: b.page_count.between(*SHORT_PAGES)))
+        parts.append(part("classic", None, lambda b: b.published_year <= year - CLASSIC_AGE))
     pool = union_all(*parts).subquery("pool")
     people = select(func.coalesce(func.json_agg(func.json_build_object("id", Author.id, "name", Author.name)), "[]")).select_from(
         book_authors.join(Author, Author.id == book_authors.c.author_id)).where(book_authors.c.book_id == Book.id) \
