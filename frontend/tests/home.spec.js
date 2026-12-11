@@ -426,7 +426,7 @@ test("On loan is one row per overdue loan with Remind, and no section at all whe
 });
 
 // ---- Up next ----------------------------------------------------------------------------------------------------------------------------------
-test("without pins Up next is Suggested from the shelf: numbered tiles, Start reading on the first only, no Edit", async ({ page, app: _app }) => {
+test("without pins Up next is Suggested from the shelf: its line under the heading, unnumbered tiles, Start reading on the first only, no Edit", async ({ page, app: _app }) => {
   await page.goto("/home");
   const upNext = upNextOf(page);
   await expect(upNext.getByRole("heading", { name: "Up next", level: 2 })).toBeVisible();
@@ -435,7 +435,16 @@ test("without pins Up next is Suggested from the shelf: numbered tiles, Start re
   await expect(upNext.getByRole("button", { name: "Edit", exact: true })).toHaveCount(0);
   const tiles = upNext.locator(".bvb-card--tile");
   await expect(tiles).toHaveCount(6);
-  await expect(tiles.locator(".bvb-rank")).toHaveText(["1", "2", "3", "4", "5", "6"]);
+  // No rank badge squeezes a title, and every tile shows its title, then its author.
+  await expect(tiles.locator(".bvb-rank")).toHaveCount(0);
+  for (const tile of await tiles.all()) {
+    const title = await tile.getByRole("heading").boundingBox(), author = await tile.locator(".bvb-card-author").boundingBox();
+    expect(author.y).toBeGreaterThan(title.y);
+  }
+  // The line sits under the heading, above the chips.
+  const heading = await upNext.getByRole("heading", { name: "Up next", level: 2 }).boundingBox(), line = await upNext.getByText("Suggested from your shelf", { exact: true }).boundingBox(), chips = await chipsOf(page).boundingBox();
+  expect(line.y).toBeGreaterThan(heading.y);
+  expect(line.y).toBeLessThan(chips.y);
   // Owned books first (odd ids are owned), the oldest saved first.
   await expect(tiles.first().getByRole("heading", { name: /Middlemarch/ })).toBeVisible();
   await expect(upNext.getByRole("button", { name: /^Start reading/ })).toHaveCount(1);

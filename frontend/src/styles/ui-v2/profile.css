@@ -222,10 +222,8 @@
 .bv-root .bv-year-chevron { color: var(--bv-muted); font-size: 1.5rem; line-height: 1; }
 .bv-root a.bv-year-card--link:hover .bv-year-chevron { color: var(--bv-green); }
 
-/* The privacy pill and Edit profile share one centred row; on a phone they wrap to two. Edit profile and New list are outline pills. */
+/* The privacy pill and Edit profile share one centred row; on a phone they wrap to two. Edit profile and New list are secondary buttons. */
 .bv-root .bv-profile-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; max-width: 100%; }
-.bv-root .bv-profile-pill { white-space: nowrap; }
-.bv-root .bv-profile-pill svg { width: 16px; height: 16px; }
 /* The Undo link on the ink toast keeps the toast's paper ink. */
 .bv-root .bv-undo-toast .bv-button.bv-inline-action { color: var(--bv-paper); font-weight: 700; }
 
