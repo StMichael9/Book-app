@@ -99,7 +99,7 @@ def read_candidates(db: Session, taste: taste_service.Taste, user_id, *, persona
     recent and short books in the top tags, and a global popular pool (the floor under everything)."""
     def cheap(b):
         """The filters that are cheap per row (indexed or plain columns): they pick the candidates, most popular first."""
-        conditions = [b.is_listed.is_(True), b.is_complete.is_(True)]
+        conditions = [b.is_listed.is_(True), b.is_complete.is_(True), exists().where(book_authors.c.book_id == b.id)]
         if user_id is not None:
             conditions.append(b.id.not_in(select(UserBook.book_id).where(UserBook.user_id == user_id, UserBook.book_id.is_not(None))))
             conditions.append(b.id.not_in(select(UserTaste.book_id).where(UserTaste.user_id == user_id)))
@@ -364,7 +364,8 @@ def popular_genres(db: Session) -> list[dict]:
     cached = catalogue_cache.get(("topgenres",))
     if cached is not None:
         return cached
-    popular = select(Book.id).where(Book.is_listed.is_(True), Book.is_complete.is_(True))         .order_by(Book.popularity.desc().nulls_last(), Book.id).limit(POPULAR_POOL).subquery()
+    popular = select(Book.id).where(Book.is_listed.is_(True), Book.is_complete.is_(True), exists().where(book_authors.c.book_id == Book.id)) \
+        .order_by(Book.popularity.desc().nulls_last(), Book.id).limit(POPULAR_POOL).subquery()
     rows = db.execute(select(Tag.name).select_from(popular).join(book_tags, book_tags.c.book_id == popular.c.id)
                       .join(Tag, Tag.id == book_tags.c.tag_id).where(Tag.type == TagType.genre, Tag.name.in_(GENRE_KEYS))
                       .group_by(Tag.name).order_by(func.count().desc(), Tag.name).limit(TOP_GENRES)).all()
