@@ -142,7 +142,7 @@ export function BrowsePage() {
   // An answer started before the access token was renewed can come back as the guest shelves (the API treats an expired token as no account,
   // and says so with reader:false). When a signed-in reader is holding one, it is asked for once more under its own key, and the guest answer is never shown or kept for them.
   const [recheck, setRecheck] = useState(0);
-  const shelfRequest = useRequest(() => getDiscover({ cacheScope: scope }), `${discoverKey(scope, reader.preferencesVersion)}:${recheck}`, !auth.isLoading && !grid);
+  const shelfRequest = useRequest(() => getDiscover({ cacheScope: scope }), discoverKey(scope, reader.preferencesVersion, recheck), !auth.isLoading && !grid);
   const guestAnswer = auth.isAuthenticated && !auth.isLoading && shelfRequest.data?.reader === false && recheck === 0;
   if (guestAnswer) setRecheck(1);
   const everything = useRequest(async () => catalogueResponse(await getBooks({ size: 1, sort: "popular", cacheScope: scope })), `browse-total:${scope}`, !auth.isLoading && !grid);
