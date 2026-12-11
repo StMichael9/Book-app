@@ -3,7 +3,7 @@ import re
 
 from sqlalchemy import Integer, and_, case, literal_column, cast, func, literal, select, exists, or_, tuple_, union
 from sqlalchemy.orm import Session, aliased
-from models import Book, BookTitleAlias, Author, Tag, User, UserBook, UserBookStatus, UserPreference, book_authors, book_tags
+from models import Book, BookTitleAlias, Author, Tag, User, UserBook, UserBookStatus, book_authors, book_tags
 
 
 FUZZY_FLOOR = 0.4
@@ -154,13 +154,29 @@ class SearchService:
         shelf_status: UserBookStatus | None = None,
         sort: str | None = None,
         fuzzy: bool = False,
+        year_from: int | None = None,
+        year_to: int | None = None,
+        min_pages: int | None = None,
+        max_pages: int | None = None,
+        exclude_saved: bool = False,
+        taste_tags: list[tuple[int, float]] | None = None,
     ):
+        """`self.match` is set to a SQL expression ("title" | "alias" | "author" | "typo") when `book` is given, else None."""
+        self.match = None
         query = (
             select(Book)
             .where(Book.is_listed.is_(True))
             .order_by(Book.id)
         )
         title_rank = None
+        if year_from is not None:
+            query = query.where(Book.published_year >= year_from)
+        if year_to is not None:
+            query = query.where(Book.published_year <= year_to)
+        if min_pages is not None:
+            query = query.where(Book.page_count >= min_pages)
+        if max_pages is not None:
+            query = query.where(Book.page_count <= max_pages)
         if book is not None:
             # Titles, aliases and the reader's words are all folded by the same database function (bookvane_search_key), so
             # "1984", "Nineteen Eighty-Four" and "nineteen eighty four" meet. The key never contains % or _, so a LIKE built
@@ -172,6 +188,7 @@ class SearchService:
                 alias_ids = select(BookTitleAlias.book_id).where(BookTitleAlias.title.ilike(pattern, escape="\\"))
                 query = query.where(Book.id.in_(union(title_ids, alias_ids)))
                 title_rank = case((Book.title.ilike(pattern, escape="\\"), 0), else_=3)
+                self.match = case((Book.title.ilike(pattern, escape="\\"), "title"), else_="alias")
             else:
                 key = func.bookvane_search_key(book)
                 if fuzzy:
@@ -188,10 +205,26 @@ class SearchService:
                     alias_ids = select(BookTitleAlias.book_id).where(or_(
                         BookTitleAlias.title_key == key, BookTitleAlias.title_key.like(key.concat("%")),
                         BookTitleAlias.title_key.like(literal("%").concat(key).concat("%"))))
-                query = query.where(Book.id.in_(union(title_ids, alias_ids)))
-                # A match on the book's own title ranks before one that only an alias gives.
-                title_rank = case((Book.title_key == key, 0), (Book.title_key.like(key.concat("%")), 1),
-                                  (Book.title_key.like(literal("%").concat(key).concat("%")), 2), else_=3)
+                found = union(title_ids, alias_ids)
+                by_title = case((Book.title_key == key, 0), (Book.title_key.like(key.concat("%")), 1),
+                                (Book.title_key.like(literal("%").concat(key).concat("%")), 2), else_=3)
+                if fuzzy:
+                    query = query.where(Book.id.in_(found))
+                    title_rank, self.match = by_title, literal("typo")
+                elif len(book.strip()) >= 3:
+                    # The reader's words may also be an author ("tolkien", "agatha christie"): those rank after every title match.
+                    pattern = "%" + book.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+                    author_ids = (select(book_authors.c.book_id).join(Author, Author.id == book_authors.c.author_id)
+                                  .where(Author.name.ilike(pattern, escape="\\")))
+                    query = query.where(Book.id.in_(union(title_ids, alias_ids, author_ids)))
+                    # A match on the book's own title ranks before one that only an alias gives, then authors.
+                    title_rank = case((by_title < 3, by_title), (Book.id.in_(alias_ids), 3), else_=4)
+                    self.match = case((by_title < 3, "title"), (Book.id.in_(alias_ids), "alias"), else_="author")
+                else:
+                    query = query.where(Book.id.in_(found))
+                    title_rank = by_title
+                if self.match is None:
+                    self.match = case((by_title < 3, "title"), else_="alias")
             if title_rank is not None:
                 query = query.where(not_a_poorer_copy())
             query = query.order_by(None).order_by(title_rank, Book.id)
@@ -226,21 +259,24 @@ class SearchService:
                 )
                 query = query.where(status_match)
 
-            # The reader's subjects are matched inside the same statement; reading them first would cost a round trip.
-            # A reader with no saved subjects matches nothing, so the order is simply by id as before.
-            preference_match = exists(
-                select(book_tags.c.book_id)
-                .where(book_tags.c.book_id == Book.id)
-                .where(book_tags.c.tag_id.in_(
-                    select(UserPreference.tag_id).where(UserPreference.user_id == current_user.id)))
-            )
-            query = query.order_by(None).order_by(
-                *([title_rank] if title_rank is not None else []), preference_match.desc(), Book.id)
+            if exclude_saved:
+                query = query.where(~exists(select(UserBook.id).where(UserBook.book_id == Book.id, UserBook.user_id == current_user.id)))
+
+        # The reader's own taste (top tags and weights, from services.taste) ranks inside the same statement: the sum of the
+        # weights of the tags a book carries. It leads only the default order; an explicit sort or a closest title still wins.
+        taste = (sum((case((exists(select(book_tags.c.book_id).where(book_tags.c.book_id == Book.id, book_tags.c.tag_id == tag_id)),
+                            float(weight)), else_=0.0) for tag_id, weight in taste_tags[:5]), literal(0.0))
+                 if taste_tags and current_user is not None else None)
+        lead = [taste.desc()] if taste is not None else []
+        if taste is not None and sort in (None, "mix") and title_rank is None:
+            query = query.where(Book.is_complete.is_(True), derivative_rank() == 0, not_a_poorer_copy())
+            query = query.order_by(None).order_by(*lead, Book.popularity.desc().nulls_last(), Book.id)
+            return query
 
         if (book is not None or author is not None) and sort is None:
             # A typed search puts the closest title first (exact, prefix, substring, typo), then the most popular.
             query = query.order_by(None).order_by(*([title_rank, derivative_rank()] if title_rank is not None else []),
-                                                  Book.popularity.desc().nulls_last(), Book.id)
+                                                  *lead, Book.popularity.desc().nulls_last(), Book.id)
         if sort == "popular":
             # An explicit sort wins over the reader's subject order; a text match still ranks closest titles first.
             query = query.order_by(None).order_by(*([title_rank, derivative_rank()] if title_rank is not None else []),
@@ -249,4 +285,9 @@ class SearchService:
             # Complete, listed (so covered), no derivatives, one copy of each: then interleaved modern and classic.
             query = query.where(Book.is_complete.is_(True), derivative_rank() == 0, not_a_poorer_copy())
             query = query.order_by(None).order_by(Book.popularity.desc().nulls_last(), Book.id)
+        if sort in ("newest", "title"):
+            if title_rank is None:   # browsing: the same clean list as the mix
+                query = query.where(Book.is_complete.is_(True), derivative_rank() == 0, not_a_poorer_copy())
+            order = ([Book.published_year.desc().nulls_last()] if sort == "newest" else [Book.title_key])
+            query = query.order_by(None).order_by(*order, Book.popularity.desc().nulls_last(), Book.id)
         return query

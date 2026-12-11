@@ -45,9 +45,19 @@ def get_books(
     tag: list[str] = Query(None),
     exclude_owned: bool = False,
     shelf_status: UserBookStatus | None = None,
-    sort: Literal["popular", "mix"] | None = None,
+    sort: Literal["popular", "mix", "newest", "title"] | None = None,
+    year_from: int | None = Query(None, ge=0, le=2200),
+    year_to: int | None = Query(None, ge=0, le=2200),
+    min_pages: int | None = Query(None, ge=0, le=100000),
+    max_pages: int | None = Query(None, ge=0, le=100000),
+    exclude_saved: bool = False,
+    for_me: bool = False,
     params: Params = Depends(),
 ):
+    if year_from is not None and year_to is not None and year_from > year_to:
+        raise HTTPException(status_code=422, detail="year_from is after year_to")
+    if min_pages is not None and max_pages is not None and min_pages > max_pages:
+        raise HTTPException(status_code=422, detail="min_pages is above max_pages")
     cache_if_anonymous(response, current_user)
     # Anonymous pages are the same for everyone, so they are kept for a minute; signed-in pages are personalised.
     if sort is None and current_user is None and not (book or author or tag or exclude_owned or shelf_status):
@@ -66,31 +76,32 @@ def get_books(
         count_search(hit.get("total", 1) if isinstance(hit, dict) else 1)
         return hit
     service = search.SearchService(db)
-    query = service.search_books(
-        book=book,
-        author=author,
-        tags=tag,
-        current_user=current_user,
-        exclude_owned=exclude_owned,
-        shelf_status=shelf_status,
-        sort=sort,
-    )
-    if sort == "mix" and not book:
-        # The guest mix pages each side (modern, older favourites) on its own, so no page sorts the whole catalogue.
-        totals_key = (tuple(sorted(tag or [])), author) if current_user is None and not (exclude_owned or shelf_status) else None
+    taste_tags = None
+    if for_me and current_user is not None and sort in (None, "mix"):
+        from services import taste   # imported here: the taste engine is a separate module
+        profile = taste.get_profile(db, current_user.id)
+        taste_tags = list(profile.top_tags) if profile.has_signal and profile.top_tags else None
+    filters = dict(book=book, author=author, tags=tag, current_user=current_user, exclude_owned=exclude_owned,
+                   shelf_status=shelf_status, sort=sort, year_from=year_from, year_to=year_to, min_pages=min_pages,
+                   max_pages=max_pages, exclude_saved=exclude_saved, taste_tags=taste_tags)
+    query = service.search_books(**filters)
+    match_column = service.match
+    matches = {}
+    if sort == "mix" and not book and not taste_tags:
+        # The mix pages each side (modern, older favourites) on its own, so no page sorts the whole catalogue. Its totals do not
+        # depend on who asks, so they are shared by everyone; a filter that is personal keeps them out of the cache.
+        totals_key = None if (exclude_owned or shelf_status or exclude_saved) else (
+            tuple(sorted(tag or [])), author, year_from, year_to, min_pages, max_pages)
         ids, total = search.mix_page(db, query, params.page, params.size, totals_key)
     else:
         # Page the ids first (with the total counted in the same statement), then load just those books. Selecting full
         # rows before OFFSET evaluates the correlated Own/Want counters for skipped rows on deep catalogue pages.
-        rows = db.execute(
-            query.with_only_columns(Book.id, func.count().over().label("total"))
-            .limit(params.size).offset((params.page - 1) * params.size)
-        ).all()
+        columns = (Book.id, func.count().over().label("total"), *([match_column.label("match")] if match_column is not None else []))
+        rows = db.execute(query.with_only_columns(*columns).limit(params.size).offset((params.page - 1) * params.size)).all()
         if not rows and book and params.page == 1:
             # Nothing matched the words themselves: try a typo-tolerant match once.
-            query = service.search_books(book=book, author=author, tags=tag, current_user=current_user,
-                                         exclude_owned=exclude_owned, shelf_status=shelf_status, sort=sort, fuzzy=True)
-            rows = db.execute(query.with_only_columns(Book.id, func.count().over().label("total"))
+            query = service.search_books(**filters, fuzzy=True)
+            rows = db.execute(query.with_only_columns(Book.id, func.count().over().label("total"), service.match.label("match"))
                               .limit(params.size).offset(0)).all()
         if rows:
             total = rows[0].total
@@ -100,12 +111,16 @@ def get_books(
             total = db.execute(select(func.count()).select_from(
                 query.with_only_columns(Book.id).order_by(None).subquery())).scalar_one()
         ids = [row.id for row in rows]
+        matches = {row.id: row.match for row in rows} if match_column is not None else {}
     if not ids:
         result = Page.create(items=[], total=total, params=params)
     else:
         books = db.execute(select(Book).where(Book.id.in_(ids)).options(*_with_details())).unique().scalars().all()
         by_id = {item.id: item for item in books}
-        result = Page.create(items=[BookSchema.model_validate(by_id[book_id]) for book_id in ids], total=total, params=params)
+        items = [BookSchema.model_validate(by_id[book_id]) for book_id in ids]
+        for item in items:
+            item.match = matches.get(item.id)
+        result = Page.create(items=items, total=total, params=params)
     if cache_key is not None:
         catalogue_cache.put(cache_key, jsonable_encoder(result), catalogue_cache.LIST_TTL)
     count_search(total)

@@ -135,7 +135,7 @@ def test_anonymous_unfiltered_browse_defaults_to_the_mix_and_other_requests_do_n
 
 
 def test_unknown_sort_is_still_rejected(client, pool):
-    assert client.get("/books?sort=newest").status_code == 422
+    assert client.get("/books?sort=bogus").status_code == 422
 
 
 def test_when_one_side_runs_out_the_other_fills_the_page(client, pool):
