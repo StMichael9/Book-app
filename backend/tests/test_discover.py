@@ -194,3 +194,14 @@ def test_statement_counts(world, app_modules):
         for t in targets:
             event.remove(t, "before_cursor_execute", listener)
     assert hit == 1 and miss <= 3, (hit, miss)
+
+
+def test_reader_says_whether_the_answer_was_made_for_a_signed_in_account(world, app_modules):
+    # A signed-in reader with no signal gets personal:false shelves but reader:true, so the page never asks twice for them;
+    # an expired token reads as no account and comes back reader:false, which is what the page re-asks on.
+    login(world, app_modules)
+    fill(world, world.tag("t88 reader flag"), 6, "Flag")
+    signed_in = shelves(world).json()
+    assert signed_in["reader"] is True and signed_in["personal"] is False
+    guest(world, app_modules)
+    assert shelves(world).json()["reader"] is False
