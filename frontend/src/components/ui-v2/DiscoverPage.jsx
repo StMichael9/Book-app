@@ -207,6 +207,8 @@ export function BrowsePage() {
   const tabs = [{ id: "all", label: "All" }, ...(genres || []).map(genre => ({ id: genre.key, label: genre.label }))];
   const tab = tags.length && tabs.some(item => item.id === tags[0]) ? tags[0] : "all";
   const clearAll = () => update(clearFilters, false);
+  // A genre far along the row on a phone is scrolled into view (sideways only, so the page does not move).
+  useEffect(() => { document.querySelector(".bv-discover [role=tab][aria-selected=true]")?.scrollIntoView({ inline: "center", block: "nearest" }); }, [tab, tabs.length]);
   const heading = typed ? "Search results" : tags.length && tags.every(slug => labelFor(slug)) ? tags.map(labelFor).join(" + ") : "Books to explore";
   const loadingGrid = grid ? request.loading : shelfRequest.loading;
   const loadError = grid ? request.error : shelfRequest.error;

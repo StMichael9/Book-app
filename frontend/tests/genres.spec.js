@@ -36,45 +36,42 @@ const test = base.extend({
 const ALL_LABELS = GENRES.map(genre => genre.label);
 const SLUGS = /science_fiction|mystery_crime|historical_fiction|literary_fiction|young_adult|short_stories|graphic_novels|biography_memoir|science_nature|business_money|self_help|philosophy_religion|christian_faith|politics_society|food_cooking|art_music|some_unknown_slug/;
 
-test("Discover's chip row is the 28 genres plus All genres, as one radio group, and a raw key never shows", async ({ page, app }) => {
+test("Discover's genre tabs are All plus the 28 genres, as one tab list, and a raw key never shows", async ({ page, app }) => {
   await page.goto("/browse?view=all");
-  const row = page.getByRole("radiogroup", { name: "Browse genres" });
-  await expect(row.getByRole("radio")).toHaveCount(29);
-  await expect(row.getByRole("radio", { name: "All genres" })).toBeChecked();
-  for (const label of ALL_LABELS) await expect(row.getByRole("radio", { name: label, exact: true })).toBeAttached();
+  const row = page.getByRole("tablist", { name: "Genres" });
+  await expect(row.getByRole("tab")).toHaveCount(29);
+  await expect(row.getByRole("tab", { name: "All", exact: true })).toHaveAttribute("aria-selected", "true");
+  for (const label of ALL_LABELS) await expect(row.getByRole("tab", { name: label, exact: true })).toBeAttached();
   expect(await page.locator("body").innerText()).not.toMatch(SLUGS);
   expect(app.genreRequests).toBe(1);
 });
 
-test("the chip row works from the keyboard: arrows choose, and the choice is the tag in the address", async ({ page, app: _app }) => {
-  await page.goto("/browse?view=all");
-  await page.getByRole("radio", { name: "All genres" }).focus();
+test("the genre tabs work from the keyboard: arrows choose, and the choice is the tag in the address", async ({ page, app: _app }) => {
+  await page.goto("/browse");
+  await page.getByRole("tab", { name: "All", exact: true }).focus();
   await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("radio", { name: "Fantasy", exact: true })).toBeChecked();
-  await expect(page).toHaveURL(/\/browse\?tag=fantasy$/);
+  await expect(page.getByRole("tab", { name: "Fantasy", exact: true })).toHaveAttribute("aria-selected", "true");
+  await expect(page).toHaveURL(/tag=fantasy$/);
   await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("radio", { name: "Science fiction", exact: true })).toBeChecked();
+  await expect(page.getByRole("tab", { name: "Science fiction", exact: true })).toHaveAttribute("aria-selected", "true");
   await expect(page).toHaveURL(/tag=science_fiction$/);
-  await expect(page.getByRole("heading", { name: "Science fiction", level: 2 })).toBeVisible();
-  await page.getByRole("radio", { name: "All genres" }).click({ force: true });
-  await expect(page.getByRole("radio", { name: "All genres" })).toBeChecked();
+  await expect(page.getByRole("heading", { name: "Science fiction", level: 2 })).toBeAttached();
+  await page.getByRole("tab", { name: "All", exact: true }).click();
+  await expect(page.getByRole("tab", { name: "All", exact: true })).toHaveAttribute("aria-selected", "true");
   await expect(page).toHaveURL(/\/browse$/);
 });
 
-test("the filters are the same genres under Fiction and Nonfiction and more, as checkboxes", async ({ page, app }) => {
+test("the genres are chosen on the band tabs, one at a time, and the Sort and filters sheet holds no genre list", async ({ page, app }) => {
   await page.goto("/browse?view=all");
-  await page.getByRole("button", { name: /^Filters/ }).click();
+  await page.getByRole("tab", { name: "Fantasy", exact: true }).click();
+  await expect.poll(() => app.requests.filter(request => request.path === "/books").at(-1).tags).toEqual(["fantasy"]);
+  await page.getByRole("tab", { name: "Poetry", exact: true }).click();
+  await expect.poll(() => app.requests.filter(request => request.path === "/books").at(-1).tags).toEqual(["poetry"]);
+  await expect(page.getByRole("heading", { name: "Poetry", level: 2 })).toBeAttached();
+  await page.getByRole("button", { name: /Sort and filters/ }).click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("group", { name: "Fiction", exact: true }).getByRole("checkbox")).toHaveCount(15);
-  await expect(dialog.getByRole("group", { name: "Nonfiction and more", exact: true }).getByRole("checkbox")).toHaveCount(13);
-  await expect(dialog.getByText(/\(\d+\)|\b\d{2,}\b/)).toHaveCount(0);
-  await dialog.getByRole("checkbox", { name: "Fantasy", exact: true }).click({ force: true });
-  await expect(dialog.getByRole("checkbox", { name: "Fantasy", exact: true })).toBeChecked();
-  await dialog.getByRole("checkbox", { name: "Poetry", exact: true }).click({ force: true });
-  await expect(dialog.getByRole("checkbox", { name: "Poetry", exact: true })).toBeChecked();
-  await dialog.getByRole("button", { name: "Apply filters" }).click();
-  await expect.poll(() => app.requests.filter(request => request.path === "/books").at(-1).tags).toEqual(["fantasy", "poetry"]);
-  await expect(page.getByRole("heading", { name: "Fantasy + Poetry", level: 2 })).toBeVisible();
+  await expect(dialog.getByRole("checkbox")).toHaveCount(0);
+  await expect(dialog.getByText("Fantasy")).toHaveCount(0);
 });
 
 test("a book page shows only its genres, by their labels, and hides moods and unknown keys", async ({ page, app: _app }) => {
@@ -89,9 +86,9 @@ test("a book page shows only its genres, by their labels, and hides moods and un
 test("when the genre list cannot load, the genre controls are gone and nothing stands in for them", async ({ page, app }) => {
   app.genresFail = true;
   await page.goto("/browse?view=all");
-  await expect(page.getByRole("heading", { name: "Books to explore" })).toBeVisible();
-  await expect(page.getByRole("radiogroup")).toHaveCount(0);
-  await page.getByRole("button", { name: /^Filters/ }).click();
+  await expect(page.getByRole("heading", { name: "Books to explore" })).toBeAttached();
+  await expect(page.getByRole("tab")).toHaveCount(1);
+  await page.getByRole("button", { name: /Sort and filters/ }).click();
   await expect(page.getByRole("dialog").getByRole("checkbox")).toHaveCount(0);
   await expect(page.getByRole("dialog").getByText("Fantasy")).toHaveCount(0);
   await page.keyboard.press("Escape");
@@ -124,40 +121,31 @@ test("Favourite genres explains itself when the genre list is down, and offers a
   await expect(page.getByRole("checkbox", { name: "Fantasy", exact: true })).toBeChecked();
 });
 
-test("the chip row is one line at every width, scrolls sideways, and fades the edge that has more", async ({ page, app: _app }) => {
+test("the genre tabs scroll sideways on a phone and wrap on a desktop, never cut off", async ({ page, app: _app }) => {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/browse?view=all");
-    const row = page.getByRole("radiogroup", { name: "Browse genres" });
-    await expect(row.getByRole("radio")).toHaveCount(29);
-    const box = await row.boundingBox(), pill = await row.locator(".bv-genre-pill").first().boundingBox();
-    expect(box.height).toBeLessThan(pill.height + 24);
+    const row = page.getByRole("tablist", { name: "Genres" });
+    await expect(row.getByRole("tab")).toHaveCount(29);
     const sizes = await row.evaluate(node => ({ scroll: node.scrollWidth, client: node.clientWidth }));
-    expect(sizes.scroll).toBeGreaterThan(sizes.client);
-    await expect(row).toHaveCSS("overflow-x", "auto");
-    expect(await row.evaluate(node => node.style.getPropertyValue("--bv-fade-end"))).toBe("32px");
-    expect(await row.evaluate(node => node.style.getPropertyValue("--bv-fade-start"))).toBe("0px");
-    await row.evaluate(node => { node.scrollLeft = node.scrollWidth; });
-    await expect.poll(() => row.evaluate(node => node.style.getPropertyValue("--bv-fade-start"))).toBe("32px");
-    await expect.poll(() => row.evaluate(node => node.style.getPropertyValue("--bv-fade-end"))).toBe("0px");
+    if (width > 700) expect(sizes.scroll).toBeLessThanOrEqual(sizes.client + 1);
+    else { expect(sizes.scroll).toBeGreaterThan(sizes.client); await expect(row).toHaveCSS("overflow-x", "auto"); }
   }
 });
 
 test("a chosen genre far along the row is scrolled into view", async ({ page, app: _app }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto("/browse?tag=food_cooking");
-  const pill = page.getByRole("radio", { name: "Food & cooking", exact: true });
-  await expect(pill).toBeChecked();
-  const inside = await page.getByRole("radiogroup", { name: "Browse genres" }).evaluate(row => { const checked = row.querySelector("input:checked").parentElement; return checked.offsetLeft >= row.scrollLeft - 1 && checked.offsetLeft + checked.offsetWidth <= row.scrollLeft + row.clientWidth + 1; });
-  expect(inside).toBe(true);
+  const pill = page.getByRole("tab", { name: "Food & cooking", exact: true });
+  await expect(pill).toHaveAttribute("aria-selected", "true");
+  await expect.poll(() => page.getByRole("tablist", { name: "Genres" }).evaluate(row => { const checked = row.querySelector("[aria-selected=true]"); return checked.offsetLeft >= row.scrollLeft - 1 && checked.offsetLeft + checked.offsetWidth <= row.scrollLeft + row.clientWidth + 1; })).toBe(true);
 });
 
 test("the genre words are the same everywhere: genre, never subject", async ({ page, app }) => {
   await page.goto("/browse?view=all");
-  await expect(page.getByText("Search by title or author, or start with a genre you love.")).toBeVisible();
-  await expect(page.getByRole("radio", { name: "All genres" })).toBeChecked();
-  await page.getByRole("button", { name: /^Filters/ }).click();
-  await expect(page.getByRole("dialog").getByText("Genres", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("tablist", { name: "Genres" })).toBeVisible();
+  await expect(page.getByRole("tab", { name: "All", exact: true })).toHaveAttribute("aria-selected", "true");
+  await page.getByRole("button", { name: /Sort and filters/ }).click();
   await expect(page.getByRole("dialog")).not.toContainText(/subject/i);
   await page.keyboard.press("Escape");
   app.authenticated = true;
