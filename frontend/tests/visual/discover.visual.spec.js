@@ -43,6 +43,8 @@ for (const [theme, width, height] of VARIANTS) {
   });
   test(`discover, the More genres sheet ${suffix}`, async ({ page }) => {
     await open(page, "/browse");
+    // The sheet lists genres in the order the genre data gives; let every request settle first so the order is the final one.
+    await page.waitForLoadState("networkidle");
     await page.getByRole("button", { name: "More genres" }).click();
     const sheet = page.getByRole("dialog", { name: "Genres" });
     await expect(sheet).toBeVisible();
