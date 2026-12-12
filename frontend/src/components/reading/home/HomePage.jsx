@@ -17,7 +17,7 @@ import ProgressBox from "../ProgressBox.jsx";
 import HomeBand from "./HomeBand.jsx";
 import UpNext from "./UpNext.jsx";
 import WithClub, { clubWithBook, useAfterIdle, useMyClubs } from "../../clubs/WithClub.jsx";
-import { clubReadTo, greetingFor, MAX_PINS, progressOf, shortDate, suggestions, useNarrow } from "./homeLogic.js";
+import { clubReadTo, greetingFor, MAX_PINS, SHELF_SHOWN, progressOf, shortDate, suggestions, useNarrow } from "./homeLogic.js";
 import AuthorLinks from "../../ui-v2/AuthorLinks.jsx";
 import ThumbsPrompt from "../ThumbsPrompt.jsx";
 import "../../../styles/ui-v2/home.css";
@@ -97,7 +97,7 @@ export default function ReadingHomePage() {
   const clubs = useMyClubs(useAfterIdle(Boolean(request.data?.current_reads?.length)));
   // The books the list chip is showing, which the shelf chips leave out. Memoised: a list rebuilt every render would keep redoing that work.
   const pinsNow = override.key === key && override.pins !== undefined ? override.pins : pinned.data, shelfItems = shelf.data?.items;
-  const upNextIds = useMemo(() => (Array.isArray(pinsNow) && pinsNow.length ? pinsNow.slice(0, MAX_PINS) : shelfItems ? suggestions(shelfItems, undefined, lent) : []).map(card => card.entry_id), [pinsNow, shelfItems, lent]);
+  const upNextIds = useMemo(() => (Array.isArray(pinsNow) && pinsNow.length ? [...pinsNow.slice(0, MAX_PINS), ...(shelfItems ? suggestions(shelfItems, undefined, lent).filter(card => !pinsNow.some(pin => String(pin.entry_id) === String(card.entry_id))) : [])].slice(0, Math.max(MAX_PINS, SHELF_SHOWN)) : shelfItems ? suggestions(shelfItems, undefined, lent) : []).map(card => card.entry_id), [pinsNow, shelfItems, lent]);
   // Up next arrives once the shelf is here; a fade only if it wasn't there on the first draw.
   const arrive = useArrival(ready && !shelf.loading);
   if (firstRun) return <FirstRunHome />;
