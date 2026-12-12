@@ -61,7 +61,9 @@ const PAGES = ["/settings", "/home", "/browse", "/book/1", "/profile", "/privacy
 // Every visible link or link-styled button, at rest: no underline. A link inside a sentence is bold instead (the cue that it is a link).
 const sample = page => page.evaluate(() => [...document.querySelectorAll("a, button.bv-link-button, button.bv-inline-action, button.bv-text-link")].filter(node => node.getClientRects().length).map(node => {
   const style = getComputedStyle(node), inSentence = Boolean(node.closest("p, li")) && node.closest("p, li") !== node && !node.closest("nav, header, footer, .bvb-card--tile, .bv-next-card, .bvb-card");
-  return { text: node.textContent.trim().slice(0, 30), line: style.textDecorationLine, weight: Number(style.fontWeight), inSentence };
+  // A list row's link carries its weight on the row title (the block's own 600), so that is what is measured.
+  const title = node.matches(".bvb-row-main") ? node.querySelector(".bvb-row-title") : null;
+  return { text: node.textContent.trim().slice(0, 30), line: style.textDecorationLine, weight: Number(title ? getComputedStyle(title).fontWeight : style.fontWeight), inSentence };
 }));
 
 for (const theme of ["light", "dark"]) test(`no link is underlined at rest, and a sentence link is bold; ${theme}`, async ({ page, app }) => {
@@ -109,22 +111,22 @@ test("the desktop menu marks the current page with a soft pill and no underline;
   for (const name of ["Discover", "My Books"]) expect((await look(nav.getByRole("link", { name, exact: true }))).bg, name).toBe("rgba(0, 0, 0, 0)");
 });
 
-test("Settings destinations are rows: a link with a chevron, 52px tall, and the whole row clicks", async ({ page, app: _app }) => {
+test("Settings destinations are rows: a link with a chevron, at least 56px tall, and the whole row clicks", async ({ page, app: _app }) => {
   await page.goto("/settings");
-  const genres = page.getByRole("link", { name: "Choose genres", exact: true });
+  const genres = page.getByRole("link", { name: /^Favourite genres/ });
   await expect(genres.locator("svg")).toHaveCount(1);
-  const row = await page.locator(".bv-account-row--link").boundingBox();
-  expect(row.height).toBeGreaterThanOrEqual(52);
+  const row = await genres.boundingBox();
+  expect(row.height).toBeGreaterThanOrEqual(56);
   await page.mouse.click(row.x + row.width / 2, row.y + row.height / 2);
   await expect(page).toHaveURL(/\/preferences$/);
   await page.goto("/settings");
-  for (const name of ["Your reading data", "Import from Goodreads or StoryGraph"]) {
-    const link = page.locator(".bv-account-rowlinks").getByRole("link", { name, exact: true });
+  for (const name of [/^Your reading data/, /^Import from Goodreads or StoryGraph/]) {
+    const link = page.getByRole("region", { name: "Your data" }).getByRole("link", { name });
     await expect(link.locator("svg")).toHaveCount(1);
-    expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(52);
+    expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(56);
   }
   await page.mouse.click(0, 0);
-  await page.locator(".bv-account-rowlinks").getByRole("link", { name: "Your reading data", exact: true }).click({ position: { x: 5, y: 20 } });
+  await page.getByRole("link", { name: /^Your reading data/ }).click({ position: { x: 5, y: 20 } });
   await expect(page).toHaveURL(/\/my-data$/);
 });
 
