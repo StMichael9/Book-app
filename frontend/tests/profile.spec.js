@@ -232,7 +232,8 @@ test("Change reveals the username field with a 400 ms availability check: Availa
   await sheet.getByRole("button", { name: "Make public" }).click();
   await expect(sheet).toBeHidden();
   expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ handle: "michael-reads", profile_public: true });
-  await expect(page.getByText("@michael-reads · Reading since 2026")).toBeVisible();
+  await expect(page.getByText("@michael-reads", { exact: true })).toBeVisible();
+  await expect(page.getByText("Reading since 2026")).toBeVisible();
 });
 
 test("if the suggestion can't be fetched the sheet asks for a username as before", async ({ page, app }) => {
@@ -301,7 +302,8 @@ test("Edit profile is a sheet that sends only the changed fields and explains a 
   await expect(sheet).toBeHidden();
   await expect(page.getByRole("heading", { name: "Michael R", level: 1 })).toBeVisible();
   expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ display_name: "Michael R", handle: "michael-reads" });
-  await expect(page.getByText("@michael-reads · Reading since 2026")).toBeVisible();
+  await expect(page.getByText("@michael-reads", { exact: true })).toBeVisible();
+  await expect(page.getByText("Reading since 2026")).toBeVisible();
   await expect(open).toBeFocused();
 });
 
@@ -927,7 +929,8 @@ test("a public profile shows only the public fields, and a guest gets one quiet 
   app.guest = true;
   await page.goto("/u/ada");
   await expect(page.getByRole("heading", { name: "Ada Reader", level: 1 })).toBeVisible();
-  await expect(page.getByText("@ada · Reading since 2025")).toBeVisible();
+  await expect(page.getByText("@ada", { exact: true })).toBeVisible();
+  await expect(page.getByText("Reading since 2025")).toBeVisible();
   await expect(page.getByText("Quiet reader.")).toBeVisible();
   await expect(page.locator(".bv-year-card")).toHaveCount(0); // two finished books: no chart, no empty line
   await expect(page.getByText("Books finished", { exact: true })).toHaveCount(0);
@@ -1030,16 +1033,16 @@ test("profile tab screenshots", async ({ page, app }) => {
   }
 });
 
-test("Settings has the four sections, Sign out only there, and /account goes to it", async ({ page, app }) => {
+test("Settings has the three groups, Sign out only there, and /account goes to it", async ({ page, app }) => {
   await page.goto("/account");
   await expect(page).toHaveURL(/\/settings$/);
   await expect(page.getByRole("heading", { name: "Settings", level: 1 })).toBeVisible();
-  for (const name of ["Favourite genres", "Your data", "Theme"]) await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /^Signed in as /, level: 2 })).toBeVisible();
+  for (const name of ["Reading", "Theme", "Your data"]) await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Delete account", exact: true })).toBeVisible();
   await expect(page.locator("main").getByRole("link", { name: "Import from Goodreads or StoryGraph" })).toHaveAttribute("href", "/my-books/import");
   await expect(page.getByText("Download your books and notes, or delete your account.")).toBeVisible();
   await expect(page.locator(".bv-year-chevron")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Choose genres" })).toHaveAttribute("href", "/preferences");
+  await expect(page.getByRole("link", { name: /^Favourite genres/ })).toHaveAttribute("href", "/preferences");
   await expect(page.getByRole("link", { name: "Your reading data" })).toHaveAttribute("href", "/my-data");
   await expect(page.getByText(/Make yourself at home|View books|A library to call your own|catches your eye/)).toHaveCount(0);
   await page.getByRole("radiogroup", { name: "Theme" }).getByRole("radio", { name: "Dark" }).check({ force: true });

@@ -163,7 +163,7 @@ test("the genre words are the same everywhere: genre, never subject", async ({ p
 test("Back on Favourite genres goes to the page before it, or to Settings on a direct link", async ({ page, app }) => {
   app.authenticated = true;
   await page.goto("/settings");
-  await page.getByRole("link", { name: "Choose genres" }).click();
+  await page.getByRole("link", { name: /^Favourite genres/ }).click();
   await expect(page).toHaveURL(/\/preferences$/);
   await page.getByRole("link", { name: "Back", exact: true }).click();
   await expect(page).toHaveURL(/\/settings$/);

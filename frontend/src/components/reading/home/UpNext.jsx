@@ -12,10 +12,10 @@ import { CHIP_SHOWN, MAX_PINS, SHELF_SHOWN, cardFromPin, coverBook, startReading
 const LOOKUP_FAILED = "We couldn’t look that up just now.";
 const NO_MATCH = "Nothing on your shelf matches that.";
 
-// One shelf tile: the BookCard everywhere. The list chip numbers its books and gives only the first a Start reading; the other chips open the book.
-function Tile({ card, rank, start, onStart, pending, disabled }) {
+// One shelf tile: the BookCard everywhere, title then author. The list chip gives only its first book a Start reading; the other chips open the book.
+function Tile({ card, start, onStart, pending, disabled }) {
   const action = start ? <Button kind="text" size="compact" disabled={disabled} aria-label={`Start reading ${card.title}`} onClick={() => onStart(card)}>{pending ? "Opening…" : "Start reading"}</Button> : undefined;
-  return <li><BookCard book={coverBook(card)} to={`/my-books/${card.entry_id}`} rank={rank} action={action} authors={<AuthorLinks names={card.authors} ids={card.author_ids} />} /></li>;
+  return <li><BookCard book={coverBook(card)} to={`/my-books/${card.entry_id}`} action={action} authors={<AuthorLinks names={card.authors} ids={card.author_ids} />} /></li>;
 }
 
 // Edit pins: a Sheet of rows, each with a ⋯ for Move up, Move down and Unpin, and one "Done". Every change is saved at once.
@@ -47,7 +47,7 @@ export default function UpNext({ pins, suggested, canEdit, readOnly, onPinsChang
   const live = useRef(null);
   const pinned = Array.isArray(pins) && pins.length > 0;
   const pinCards = pinned ? pins.map(cardFromPin) : [];
-  // Pins come first and keep their rank; the rest of the row (six on a desktop) is filled from the suggestions, never repeating a pin.
+  // Pins come first, in their order; the rest of the row (six on a desktop) is filled from the suggestions, never repeating a pin.
   const fill = pinned ? (suggested || []).filter(card => !pins.some(pin => String(pin.entry_id) === String(card.entry_id))).slice(0, Math.max(0, SHELF_SHOWN - pinCards.length)) : [];
   const listCards = pinned ? [...pinCards, ...fill] : suggested;
   const excluded = useMemo(() => new Set(exclude), [exclude]);
@@ -83,7 +83,7 @@ export default function UpNext({ pins, suggested, canEdit, readOnly, onPinsChang
 
   let body;
   if (activeKey === "list") body = <ul className="bv-home-shelf">{listCards.map((card, index) =>
-    <Tile key={card.entry_id} card={card} rank={index < pinCards.length || !pinned ? index + 1 : undefined} start={index === 0 && !lent?.has(card.entry_id)} onStart={start} pending={pending === card.entry_id} disabled={readOnly || command.pending} />)}</ul>;
+    <Tile key={card.entry_id} card={card} start={index === 0 && !lent?.has(card.entry_id)} onStart={start} pending={pending === card.entry_id} disabled={readOnly || command.pending} />)}</ul>;
   else if (activeKey === "foryou") body = forYou.data?.has_preferences === false
     ? <Empty title="Tell us what you like" action={<ButtonLink to="/welcome" kind="secondary" size="compact">Start</ButtonLink>}>Get better picks in under a minute.</Empty>
     : <ForYouShelf items={forYou.data.items} shown={CHIP_SHOWN} />;
@@ -93,12 +93,11 @@ export default function UpNext({ pins, suggested, canEdit, readOnly, onPinsChang
   else body = <ul className={`bv-home-shelf${loading ? " is-busy" : ""}`}>{shown.map(card => <Tile key={card.entry_id} card={card} />)}</ul>;
 
   return <section className={`bv-home-section ${arrive}`.trim()} aria-labelledby="bv-up-next-title">
-    <div className="bv-home-head"><h2 id="bv-up-next-title">Up next</h2>
+    <div className="bv-home-head"><div><h2 id="bv-up-next-title">Up next</h2><p className="bv-home-help" aria-live="polite">{helpLine || " "}</p></div>
       {activeKey === "list" && pinned && canEdit && !readOnly && <Button kind="text" onClick={() => setEditing(true)}>Edit</Button>}</div>
     <ChipRow label="What Up next shows">{chips.map(chip => <Chip key={chip.key} selected={activeKey === chip.key} onClick={() => setChosen(chip.key)}>{chip.text}</Chip>)}</ChipRow>
     <div className="bv-home-shelfbox" aria-live="polite" aria-busy={(shelfChip && loading) || undefined}>
       {body}
-      {(helpLine || (shelfChip && loading)) && <p className="bv-home-help">{helpLine || " "}</p>}
     </div>
     {command.error && <p className="bv-home-error" role="alert">{command.error}</p>}
     {pinned && <EditPins open={editing} pins={pins.map(cardFromPin)} pending={edit.pending} error={edit.error} onMove={move} onUnpin={unpin} onDone={() => setEditing(false)} live={live} />}

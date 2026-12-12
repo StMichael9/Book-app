@@ -71,6 +71,28 @@ def _text(value, limit: int, code: str) -> str | None:
     return value or None
 
 
+RESERVED_NAME_WORDS = frozenset({"bookvane", "admin", "administrator", "moderator", "mod", "support", "staff", "owner", "official"})
+NAME_PUNCTUATION = " '’-."
+
+
+def validate_display_name(value) -> str | None:
+    """The one rule for a display name, used by every path that sets it: spaces trimmed and collapsed, 1-40 characters of letters (any
+    script), digits, spaces and ' - . only (so no @, / or URLs), and none of the reserved words (as the whole name or as a word). Empty
+    or null clears it. Names are not unique."""
+    if value is None:
+        return None
+    if not isinstance(value, str):
+        raise fail(422, "display_name_invalid")
+    value = " ".join(value.split())
+    if not value:
+        return None
+    if len(value) > 40 or not all(c.isalnum() or c in NAME_PUNCTUATION or unicodedata.category(c).startswith("M") for c in value):
+        raise fail(422, "display_name_invalid")
+    if RESERVED_NAME_WORDS & set(re.split(r"[ '’.\-]+", value.casefold())):
+        raise fail(422, "display_name_reserved")
+    return value
+
+
 def _avatar(value, allowed: tuple) -> str | None:
     """A choice from the allow-list; empty or null clears it. Anything else is refused."""
     if value is None or (isinstance(value, str) and not value.strip()):
@@ -139,7 +161,7 @@ def update_profile(db: Session, user: User, changes: dict) -> dict:
     old_handle = user.handle
     values = {}
     if "display_name" in changes:
-        values["display_name"] = _text(changes["display_name"], 40, "display_name_invalid")
+        values["display_name"] = validate_display_name(changes["display_name"])
     if "bio" in changes:
         values["bio"] = _text(changes["bio"], 160, "bio_invalid")
     if "handle" in changes:
