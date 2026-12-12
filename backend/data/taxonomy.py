@@ -87,10 +87,10 @@ SUBJECT_ALIASES: dict[str, tuple[str, ...]] = {
                     "teenage girls -- fiction", "teenage boys -- fiction", "high schools -- fiction", "schools -- fiction",
                     "teens", "ya", "dystopian young adult fiction", "young adult fiction, american", "teenagers",
                     "adolescence -- fiction"),
-    "childrens": ("children's stories", "children's fiction", "children's literature", "juvenile literature", "picture books",
+    "childrens": ("children's stories", "children's fiction", "children's literature", "picture books",
                   "children's books", "children's stories, english", "children's stories, american", "bedtime stories",
                   "fairy tales -- juvenile", "nursery rhymes", "easy readers", "readers (primary)", "children's poetry",
-                  "stories in rhyme", "picture books for children", "juvenile works", "children -- fiction", "juvenile fiction"),
+                  "stories in rhyme", "picture books for children", "children -- fiction"),
     "humor": ("humor", "humour", "humorous stories", "humorous fiction", "comedy", "satire", "wit and humor",
               "american wit and humor", "english wit and humor", "wit and humor, juvenile", "humorous poetry", "parodies",
               "funny stories", "joke books"),
@@ -204,7 +204,9 @@ assert set(PARTIAL_KEYWORDS) == set(GENRE_KEYS)
 
 # Bare subjects that Open Library users add to almost anything (T57): together they count as at most ONE partial hit for a genre,
 # never as an exact alias, and never carry a genre without another, non-weak hit. Strong forms ("travel writing", "humorous stories", "picture books"...) stay exact aliases.
-WEAK_SUBJECTS = frozenset({"travel", "humor", "humour", "juvenile", "juvenile fiction"})
+# T94: "juvenile literature / works / fiction" is a library label for adaptations too (the Odyssey, Twelfth Night), so it is weak for Children's.
+WEAK_SUBJECTS = frozenset({"travel", "humor", "humour", "juvenile", "juvenile fiction", "juvenile literature", "juvenile works"})
+CLASSICS_BEFORE = 1980     # T94: a work first published in or after this year is not a classic
 # Generic theme words readers pile onto popular books (F9: a children's fantasy listing "Monsters", "Vampires", "Supernatural" and
 # "Mystery" is not horror or a mystery). They still map to their genre, but only as a fallback: when the book has no other genre
 # backed by a more specific subject, so a book that is only tagged "Mystery" stays a mystery.
@@ -263,6 +265,7 @@ def _phrase(words) -> re.Pattern:
 
 
 _PARTIAL = {key: _phrase(_subject_key(word) for word in words) for key, words in PARTIAL_KEYWORDS.items()}
+_CHILDRENS_BESIDES_JUVENILE = _phrase(_subject_key(word) for word in PARTIAL_KEYWORDS["childrens"] if word != "juvenile")
 STRONG_MAP = {key: genre for key, genre in SUBJECT_MAP.items() if key not in WEAK_SUBJECTS}
 _NONFICTION = {key for key, _, group in GENRES if group == "nonfiction"} - GUARD_EXEMPT
 
@@ -280,11 +283,13 @@ def _is_fiction(key: str) -> bool:
     return "graphic novel" not in key and "bible" not in key and any(word in FICTION_WORDS for word in key.split())
 
 
-def genres_for_subjects(subjects, mapping: dict[str, str] | None = None) -> list[str]:
+def genres_for_subjects(subjects, mapping: dict[str, str] | None = None, first_year: int | None = None) -> list[str]:
     """The genres of one book from its Open Library subjects: a genre needs one strong exact alias or two partial hits
     (whole words only). Bare noisy subjects (WEAK_SUBJECTS) add at most one hit per genre between them and never carry a genre
     alone: it also needs one non-weak partial hit. On a fiction book a nonfiction genre needs a strong exact alias, partial
-    hits are not enough. Best-supported first (an exact alias counts double), at most three. A custom `mapping` (tests,
+    hits are not enough, and `history` is never kept (a novel set in the past is historical fiction). Young adult wins over
+    Children's. `first_year` (the work's first publication, when known) keeps Classics to works before CLASSICS_BEFORE.
+    Best-supported first (an exact alias counts double), at most three. A custom `mapping` (tests,
     reviewed overrides) is exact-only."""
     exact_map = STRONG_MAP if mapping is None else mapping
     keys = list(dict.fromkeys(_subject_key(item) for item in subjects or [] if isinstance(item, str)))
@@ -302,7 +307,7 @@ def genres_for_subjects(subjects, mapping: dict[str, str] | None = None) -> list
         weak_genres: set[str] = set()
         for key in keys:
             for genre in _partial_genres(key):
-                if key in WEAK_SUBJECTS:
+                if key in WEAK_SUBJECTS or (genre == "childrens" and not _CHILDRENS_BESIDES_JUVENILE.search(key)):   # "X -- Juvenile literature": weak
                     weak_genres.add(genre)
                 else:
                     strong.setdefault(genre, set()).add(key)
@@ -314,8 +319,12 @@ def genres_for_subjects(subjects, mapping: dict[str, str] | None = None) -> list
                     solid.add(genre)
         if any(_is_fiction(key) for key in keys):
             for genre in list(score):
-                if genre in _NONFICTION and genre not in exact:
+                if genre in _NONFICTION and (genre not in exact or genre == "history"):
                     del score[genre]
+    if "young_adult" in score:
+        score.pop("childrens", None)
+    if first_year is not None and first_year >= CLASSICS_BEFORE:
+        score.pop("classics", None)
     if solid & score.keys():          # generic theme words alone never add a genre to a book that already has a better-backed one
         score = {genre: value for genre, value in score.items() if genre in solid}
     order = {key: index for index, key in enumerate(GENRE_KEYS)}

@@ -157,3 +157,66 @@ def test_a_chunk_is_three_write_statements_not_one_per_book(tool, app_modules):
     finally:
         event.remove(engine, "before_cursor_execute", watch)
     assert seen.count("DELETE") == 1 and seen.count("INSERT") <= 3
+
+
+# --- T94 ---------------------------------------------------------------------------------------------------------------------
+
+CLASSIC = ["Classic literature", "Fiction", "English fiction -- 19th century"]
+
+
+def adventure_tag(tool):
+    tool.db.execute(text("INSERT INTO tags (name, type, visible_in_v2) VALUES ('adventure', 'genre', true) ON CONFLICT (name, type) DO NOTHING"))
+    tool.db.commit()
+    return tool.db.scalar(text("SELECT id FROM tags WHERE name = 'adventure' AND type = 'genre'"))
+
+
+def test_r5_the_stray_adventure_genre_is_removed_and_undo_puts_it_back(tool, app_modules):
+    models = app_modules["models"]
+    tag_id = adventure_tag(tool)
+    book = tool.book("Stray Adventure", ["A. Writer"])
+    kept = tool.book("Hand Adventure", ["B. Writer"])
+    tool.link(book, "mystery_crime")
+    for item, managed in ((book, True), (kept, False)):
+        tool.db.execute(models.book_tags.insert().values(book_id=item.id, tag_id=tag_id, source_managed=managed))
+    tool.db.commit()
+    report = run(tool, [(book.source_id, MYSTERY), (kept.source_id, MYSTERY)], apply=True, tag="t94r5")
+    assert tool.genres_of(book) == {"mystery_crime": True}                       # the managed adventure link is gone
+    assert tool.genres_of(kept).get("adventure") is False                        # a hand-made one is left alone
+    assert report["links_removed"].get("adventure") == 1
+    assert run(tool, [(book.source_id, MYSTERY)], tag="t94r5b")["counts"].get("books_changed", 0) == 0     # nothing left to change
+    tool.module.undo(tool.factory, "t94r5")
+    assert tool.genres_of(book).get("adventure") is True
+
+
+def test_r4_a_dump_year_or_the_earliest_edition_year_keeps_modern_books_out_of_classics(tool, app_modules):
+    models = app_modules["models"]
+    modern, old, edition_year, unknown = (tool.book(f"Classic {n}", ["C. Writer"]) for n in "ABCD")
+    tool.db.add(models.Edition(book_id=edition_year.id, source_id="/books/OL94001M", publication_date="March 2015"))
+    tool.db.add(models.Edition(book_id=edition_year.id, source_id="/books/OL94002M", publication_date="2019"))
+    tool.db.commit()
+    run(tool, [(modern.source_id, CLASSIC, 2017), (old.source_id, CLASSIC, 1847), (edition_year.source_id, CLASSIC),
+               (unknown.source_id, CLASSIC)], apply=True, tag="t94r4")
+    assert "classics" not in tool.genres_of(modern) and "classics" in tool.genres_of(old)
+    assert "classics" not in tool.genres_of(edition_year)                         # no dump year: the earliest edition (2015) decides
+    assert "classics" in tool.genres_of(unknown)                                  # neither: today's result stays
+
+
+def test_the_report_has_coverage_rule_samples_and_the_top_books_with_no_genre(tool):
+    novel, odyssey, bare, low = (tool.book(t, ["D. Writer"], popularity=p) for t, p in
+                                 (("Novel", 100), ("Odyssey Retold", 90), ("Bare Book", 80), ("Low Book", 1)))
+    for genre in ("history", "mystery_crime"):
+        tool.link(novel, genre)
+    tool.link(odyssey, "childrens")
+    tool.link(low, "history")
+    rows = [(novel.source_id, MYSTERY + ["History"]), (odyssey.source_id, ["Odyssey", "Juvenile literature"]),
+            (low.source_id, ["History", "World War, 1939-1945"])]
+    report = run(tool, rows, top_n=3, rule_samples=5)
+    assert report["top_n"] == 3 and report["counts"]["top_would_lose_all"] == 1
+    history, childrens, mystery = (report["coverage"][g] for g in ("history", "childrens", "mystery_crime"))
+    assert (history["listed_before"], history["listed_after"], history["top_before"], history["top_after"]) == (2, 1, 1, 0)   # the low book is outside the top
+    assert (childrens["listed_before"], childrens["listed_after"]) == (1, 0) and mystery["listed_after"] == 1
+    assert report["rule_counts"]["R3 no History on fiction"] == 1 and report["rule_counts"]["R2 juvenile is weak for Children's"] == 1
+    assert [v["book_id"] for v in report["rule_samples"]["R3 no History on fiction"]] == [novel.id]
+    assert {v["book_id"] for v in report["top_no_genre"]} == {odyssey.id, bare.id}      # bare was never in the dump: no genre before or after
+    text_ = tool.module.markdown(report)
+    assert "Books per genre, before and after" in text_ and "Odyssey Retold" in text_

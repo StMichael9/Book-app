@@ -26,14 +26,15 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-from sqlalchemy import Integer, column, create_engine, delete, func, insert, select, values
+from sqlalchemy import Integer, cast, column, create_engine, delete, func, insert, select, values
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session, sessionmaker
 
-from data.taxonomy import GENRE_KEYS, MAX_GENRES_PER_BOOK, genres_for_subjects
-from models import Book, CatalogueImportIssue, Tag, TagType, book_tags
+from data.taxonomy import CLASSICS_BEFORE, GENRE_KEYS, MAX_GENRES_PER_BOOK, _is_fiction, _subject_key, genres_for_subjects
+from models import Book, CatalogueImportIssue, Edition, Tag, TagType, book_tags
 
 CODE = "retag_genre"
+DROPPED = ("adventure",)   # T94 R5: a genre-type tag that is not one of the 28; its subject-derived links are removed, never re-added
 CHUNK = 2000  # changed books per write
 TAG = re.compile(r"[A-Za-z0-9_.-]{1,40}")
 BENCHMARK_ID = 1977  # Murder on the Orient Express
@@ -56,14 +57,16 @@ class Plan:
 
 def _plan(book_id: int, work_key: str, current: dict[str, bool], new: list[str]) -> Plan:
     """What the replace does to one book. `current` maps its genre to source_managed."""
+    dropped = [genre for genre, managed in current.items() if managed and genre in DROPPED]
+    before, current = list(current), {genre: managed for genre, managed in current.items() if genre not in dropped}
     kept = [genre for genre, managed in current.items() if not managed]
     room = max(0, MAX_GENRES_PER_BOOK - len(kept))
     target = [genre for genre in new if genre not in kept][:room]
     managed_now = [genre for genre, managed in current.items() if managed]
-    removed = [genre for genre in managed_now if genre not in target]
+    removed = [genre for genre in managed_now if genre not in target] + dropped
     added = [genre for genre in target if genre not in current]
     after = kept + [genre for genre in managed_now if genre in target] + added
-    return Plan(book_id, work_key, list(current), after, removed, added, loses_all=bool(managed_now) and not after)
+    return Plan(book_id, work_key, before, after, removed, added, loses_all=bool(managed_now) and not after)
 
 
 def _detail(tag: str, plan: Plan, removed: list[str], added: list[str]) -> str:
@@ -101,8 +104,38 @@ def _write(factory: sessionmaker, plans: list[Plan], tag_ids: dict[str, int], ta
         return sum(map(len, gone.values())), sum(map(len, new.values()))
 
 
+def _fiction(subjects) -> bool:
+    return any(_is_fiction(_subject_key(item)) for item in subjects)
+
+
+# Which rule explains a change on a top book (a book can show under several): judged from what it lost and its subjects/year.
+RULES = {
+    "R1 young adult wins over Children's": lambda d: "childrens" in d[2].removed and "young_adult" in d[2].after,
+    "R2 juvenile is weak for Children's": lambda d: "childrens" in d[2].removed and "young_adult" not in d[2].after,
+    "R3 no History on fiction": lambda d: "history" in d[2].removed and _fiction(d[0]),
+    "R4 Classics only before 1980": lambda d: "classics" in d[2].removed and (d[1] or 0) >= CLASSICS_BEFORE,
+    "R5 stray adventure dropped": lambda d: "adventure" in d[2].removed,
+}
+
+
+def _coverage(listed: set, top: set, current: dict, after_of: dict) -> dict:
+    """Books per genre, before and after, over every listed book and over the top books. Books not seen in the dump keep their genres."""
+    out = {genre: {"listed_before": 0, "listed_after": 0, "top_before": 0, "top_after": 0} for genre in GENRE_KEYS}
+    for book_id in listed:
+        before = [g for g in current.get(book_id, {}) if g in out]
+        after = [g for g in after_of[book_id] if g in out] if book_id in after_of else before
+        for genre in before:
+            out[genre]["listed_before"] += 1
+            out[genre]["top_before"] += book_id in top
+        for genre in after:
+            out[genre]["listed_after"] += 1
+            out[genre]["top_after"] += book_id in top
+    return out
+
+
 def retag(factory: sessionmaker, rows, *, apply: bool = False, skip_empty: bool = False, tag: str | None = None,
-          samples: int = 50, seed: int = 2026, benchmark_titles=BENCHMARK_TITLES) -> dict:
+          samples: int = 50, seed: int = 2026, benchmark_titles=BENCHMARK_TITLES, top_n: int = 2000,
+          rule_samples: int = 30) -> dict:
     """`rows` yields (work key, subjects). Writes only when `apply` is true."""
     tag = tag or datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
     if not TAG.fullmatch(tag):
@@ -110,8 +143,11 @@ def retag(factory: sessionmaker, rows, *, apply: bool = False, skip_empty: bool 
     with factory() as session:  # the only big read; the session is closed before the dump is streamed
         ids = dict(session.execute(select(Book.source_id, Book.id).where(Book.source_id.is_not(None))).all())
         tag_ids = {name: tag_id for tag_id, name in session.execute(
-            select(Tag.id, Tag.name).where(Tag.type == TagType.genre)).all() if name in GENRE_KEYS}
+            select(Tag.id, Tag.name).where(Tag.type == TagType.genre)).all() if name in GENRE_KEYS or name in DROPPED}
         names = {tag_id: name for name, tag_id in tag_ids.items()}
+        # the earliest year any edition we hold was published: the age of a book whose dump record has no first_publish_date (Classics, R4)
+        edition_year = dict(session.execute(select(Edition.book_id, func.min(cast(func.substring(
+            Edition.publication_date, r"\m(1[0-9]{3}|20[0-9]{2})\M"), Integer))).group_by(Edition.book_id)).all())
         current: dict[int, dict[str, bool]] = {}
         link_rows = session.execute(select(book_tags.c.book_id, book_tags.c.tag_id, book_tags.c.source_managed)
                                     .where(book_tags.c.tag_id.in_(list(names)))).all()
@@ -127,13 +163,19 @@ def retag(factory: sessionmaker, rows, *, apply: bool = False, skip_empty: bool 
                 if title.casefold() not in seen_titles:
                     seen_titles.add(title.casefold())
                     benchmark[book_id] = title
-        rows_read = len(ids) + len(link_rows) + len(benchmark)
+        listed = set(session.scalars(select(Book.id).where(Book.is_listed.is_(True))))
+        top = list(session.scalars(select(Book.id).where(Book.is_listed.is_(True))
+                                   .order_by(Book.popularity.desc().nulls_last(), Book.id).limit(top_n)))
+        rows_read = len(ids) + len(link_rows) + len(benchmark) + len(listed) + len(top)
 
     counts, removed_by, added_by, lost_by = Counter(), Counter(), Counter(), Counter()
     plans: dict[int, Plan] = {}
     subjects_of: dict[int, list] = {}
     final: dict[int, int] = {book_id: len(genres) for book_id, genres in current.items()}
     pending: list[Plan] = []
+    top_set = set(top)
+    after_of: dict[int, list[str]] = {}          # the genres each book ends with (what apply would leave), for the coverage tables
+    top_detail: dict[int, tuple] = {}            # top books that change or end empty: (subjects, year used), for the rule samples
     written = [0, 0]
     done: set[int] = set()
 
@@ -144,14 +186,19 @@ def retag(factory: sessionmaker, rows, *, apply: bool = False, skip_empty: bool 
             written[1] += new
         pending.clear()
 
-    for key, subjects in rows:
+    for key, subjects, *dump_year in rows:
         book_id = ids.get(key)
         if book_id is None or book_id in done:
             continue
         done.add(book_id)
         counts["books_seen"] += 1
         have = current.get(book_id, {})
-        plan = _plan(book_id, key, have, [genre for genre in genres_for_subjects(subjects) if genre in tag_ids])
+        year = (dump_year[0] if dump_year else None) or edition_year.get(book_id)
+        plan = _plan(book_id, key, have, [genre for genre in genres_for_subjects(subjects, first_year=year)
+                                          if genre in GENRE_KEYS and genre in tag_ids])
+        after_of[book_id] = list(have) if (plan.loses_all and skip_empty) else plan.after
+        if book_id in top_set and (plan.removed or plan.added or not plan.after):
+            top_detail[book_id] = ([item for item in subjects if isinstance(item, str)][:15], year, plan)
         if book_id in benchmark:
             subjects_of[book_id] = [item for item in subjects if isinstance(item, str)][:15]
             plans[book_id] = plan
@@ -179,11 +226,6 @@ def retag(factory: sessionmaker, rows, *, apply: bool = False, skip_empty: bool 
                                        min(samples, sum(1 for b, p in plans.items() if (p.removed or p.added) and b not in benchmark)))
     lost_picks = random.Random(seed).sample(sorted(b for b, p in plans.items() if p.loses_all),
                                             min(20, sum(1 for p in plans.values() if p.loses_all)))
-    want = set(picks) | set(lost_picks) | set(benchmark)
-    with factory() as session:
-        titles = dict(session.execute(select(Book.id, Book.title).where(Book.id.in_(want))).all()) if want else {}
-        rows_read += len(titles)
-
     def view(book_id):
         plan = plans.get(book_id)
         return {"book_id": book_id, "title": titles.get(book_id), "before": plan.before if plan else current.get(book_id, []),
@@ -195,12 +237,29 @@ def retag(factory: sessionmaker, rows, *, apply: bool = False, skip_empty: bool 
     counts["non_subject_links_kept"] = unmanaged
     counts["books_over_three_after"] = sum(1 for n in final.values() if n > MAX_GENRES_PER_BOOK)
     counts["books_over_three_before"] = sum(1 for genres in current.values() if len(genres) > MAX_GENRES_PER_BOOK)
+    coverage = _coverage(listed, top_set, current, after_of)
+    rules = {name: [b for b in top if b in top_detail and hit(top_detail[b])] for name, hit in RULES.items()}
+    top_empty = [b for b in top if not (after_of[b] if b in after_of else [g for g in current.get(b, {}) if g in GENRE_KEYS])]
+    counts["top_would_lose_all"] = sum(1 for b in top if b in plans and plans[b].loses_all)
+    want = set(picks) | set(lost_picks) | set(benchmark)
+    rule_picks = {name: random.Random(seed).sample(ids_, min(rule_samples, len(ids_))) for name, ids_ in rules.items()}
+    want |= {b for ids_ in rule_picks.values() for b in ids_} | set(top_empty)
+    with factory() as session:
+        titles = dict(session.execute(select(Book.id, Book.title).where(Book.id.in_(want))).all()) if want else {}
+        rows_read += len(titles)
+    for book_id, (subs, _, plan) in top_detail.items():
+        if book_id in want:
+            subjects_of.setdefault(book_id, subs)
+            plans.setdefault(book_id, plan)
     return {"tag": tag, "applied": apply, "skip_empty": skip_empty, "counts": dict(counts),
             "links_removed": dict(removed_by.most_common()), "links_added": dict(added_by.most_common()),
             "would_lose_by_genre": dict(lost_by.most_common()),
             "db": {"rows_read": rows_read, "links_removed": written[0], "links_added": written[1]},
             "benchmark": [view(b) for b in sorted(benchmark)], "lose_all_samples": [view(b) for b in lost_picks],
-            "samples": [view(b) for b in picks]}
+            "samples": [view(b) for b in picks], "coverage": coverage, "top_n": len(top),
+            "rule_counts": {name: len(ids_) for name, ids_ in rules.items()},
+            "rule_samples": {name: [view(b) for b in ids_] for name, ids_ in rule_picks.items()},
+            "top_no_genre": [view(b) for b in top_empty]}
 
 
 def undo(factory: sessionmaker, tag: str) -> dict:
@@ -209,7 +268,7 @@ def undo(factory: sessionmaker, tag: str) -> dict:
         raise ValueError("tag must be 1-40 letters, digits, dot, dash or underscore")
     with factory() as session:
         tag_ids = {name: tag_id for tag_id, name in session.execute(
-            select(Tag.id, Tag.name).where(Tag.type == TagType.genre)).all() if name in GENRE_KEYS}
+            select(Tag.id, Tag.name).where(Tag.type == TagType.genre)).all() if name in GENRE_KEYS or name in DROPPED}
         details = [json.loads(detail) for detail in session.scalars(select(CatalogueImportIssue.detail).where(
             CatalogueImportIssue.code == CODE, CatalogueImportIssue.detail.like(f'%"tag":"{tag}"%'))
             .order_by(CatalogueImportIssue.id))]
@@ -259,8 +318,33 @@ def markdown(report: dict) -> str:
         lines.append(_line(view))
         if view["subjects"]:
             lines.append(f"    subjects: {view['subjects']}")
+    lines += ["", f"## Books per genre, before and after (listed books / top {report['top_n']})", "",
+              "| Genre | Listed before | Listed after | Top before | Top after |", "|---|---|---|---|---|"]
+    lines += [f"| {g} | {v['listed_before']} | {v['listed_after']} | {v['top_before']} | {v['top_after']} |"
+              for g, v in report["coverage"].items()]
+    lines += ["", f"Top {report['top_n']} books that would be left with no genre by the change: {c.get('top_would_lose_all', 0)}"]
+    for name, picked in report["rule_samples"].items():
+        lines += ["", f"## {name}: {report['rule_counts'][name]} top books, {len(picked)} shown", ""] + [_line(v) for v in picked]
+    lines += ["", f"## Top {report['top_n']} books with no genre after ({len(report['top_no_genre'])})", ""]
+    lines += [_line(v) + (f"  subjects: {v['subjects']}" if v["subjects"] else "") for v in report["top_no_genre"]]
     lines += ["", f"## Random samples of changed books ({len(report['samples'])})", ""] + [_line(v) for v in report["samples"]]
     return "\n".join(lines) + "\n"
+
+
+def works_with_years(config, heartbeat=None):
+    """Like remap_genres.works_from_dump, plus the work's first publication year when the dump record has one."""
+    from data import clean
+    expected = (config.source_manifest.get("files") or {}).get("works")
+    options = {"start_line": 0, "user_agent": config.user_agent, "progress_callback": heartbeat}
+    if expected:
+        options.update(expected_size=expected["size"], expected_md5=expected["md5"])
+    for row in clean.stream_dump(config.works_url, **options):
+        if row.error or not row.record:
+            continue
+        key = clean.work_key(row.record.get("key"))
+        subjects = row.record.get("subjects")
+        if key and isinstance(subjects, list):
+            yield key, subjects, clean.year(row.record.get("first_publish_year")) or clean.year(row.record.get("first_publish_date"))
 
 
 @dataclass
@@ -294,12 +378,11 @@ def main() -> None:
         if args.undo:
             print(json.dumps(undo(factory, args.undo)))
             return
-        from data.remap_genres import works_from_dump
         from data.sources import resolve_snapshot
         user_agent = os.getenv("CATALOGUE_USER_AGENT", "")
         snapshot = resolve_snapshot(args.snapshot, user_agent=user_agent)
         source = DumpSource(snapshot.url("works"), user_agent, snapshot.manifest())
-        report = retag(factory, works_from_dump(source), apply=args.apply, skip_empty=args.skip_empty, tag=args.tag,
+        report = retag(factory, works_with_years(source), apply=args.apply, skip_empty=args.skip_empty, tag=args.tag,
                        samples=args.samples)
         body = f"Snapshot: {snapshot.identifier}\n\n" + markdown(report)
         if args.report:
