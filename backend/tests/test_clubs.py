@@ -28,7 +28,7 @@ def world(client, db_session, app_modules):
     w = W()
     w.client, w.db, w.models, w.made = client, db_session, models, made
 
-    def person(name=None):
+    def person(name="Club Reader"):       # a name is required for clubs (T89); pass None for a reader without one
         item = models.User(email=f"club-{uuid.uuid4().hex[:8]}@club-fixture.org", hashed_password="x", display_name=name)
         db_session.add(item)
         db_session.commit()

@@ -18,7 +18,7 @@ import secrets
 from datetime import date, datetime, timedelta, timezone
 
 from fastapi import HTTPException
-from sqlalchemy import and_, case, func, or_, select, text, union, update
+from sqlalchemy import String, and_, case, cast, func, literal, or_, select, text, union, update
 from sqlalchemy.dialects.postgresql import aggregate_order_by, insert
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session, aliased
@@ -28,7 +28,7 @@ from models import (Author, Book, Club, ClubBook, ClubCheckpoint, ClubInvite, Cl
                     ReadingAttempt, User, UserBook, book_authors)
 from services import entitlements
 from services.event_counts import record_event
-from services.profile import initials
+from services.profile import initials, validate_display_name
 
 FREE_CAP = 25
 MAX_OWNED = 10
@@ -65,6 +65,23 @@ def _count(db: Session, name: str) -> None:
 
 def _name(display_name: str | None) -> str:
     return display_name or "A member"
+
+
+def _initials(name: str | None) -> str:
+    """Initials of a shown name; a fallback `@handle` or `Member 3` is read without its @."""
+    return initials((name or "").lstrip("@"), "member")
+
+
+def require_name(db: Session, user: User, display_name: str | None = None) -> None:
+    """Clubs need a name: 409 `name_required` when the reader has none. A `display_name` sent with the request is validated and set on
+    the user (committed with the caller's transaction) so the app can ask once and retry; a reader who already has a name keeps it."""
+    if user.display_name:
+        return
+    name = validate_display_name(display_name)
+    if name is None:
+        db.rollback()
+        raise fail(409, "name_required")
+    user.display_name = name
 
 
 # --- membership -----------------------------------------------------------------------------------------------------------
@@ -106,7 +123,8 @@ def _full(db: Session, club: Club, count: int | None = None, plus: bool | None =
 
 # --- clubs ---------------------------------------------------------------------------------------------------------------
 
-def create_club(db: Session, user: User, name: str, description: str | None, color: str | None) -> dict:
+def create_club(db: Session, user: User, name: str, description: str | None, color: str | None, display_name: str | None = None) -> dict:
+    require_name(db, user, display_name)
     owned = db.scalar(select(func.count()).select_from(Club).where(Club.owner_id == user.id)) or 0
     if owned >= MAX_OWNED:
         raise fail(409, "too_many_clubs")
@@ -428,14 +446,16 @@ def _progress_rows(db: Session, user_ids: list, book_id: int | None) -> dict:
 
 def members(db: Session, club_id: int, user: User) -> list[dict]:
     me = member_of(db, club_id, user)
-    rows = db.execute(select(ClubMember, User.display_name).join(User, User.id == ClubMember.user_id)
-                      .where(ClubMember.club_id == club_id).order_by(ClubMember.joined_at, ClubMember.user_id)).all()
+    found = db.execute(select(ClubMember, User.display_name, User.handle).join(User, User.id == ClubMember.user_id)
+                       .where(ClubMember.club_id == club_id).order_by(ClubMember.joined_at, ClubMember.user_id)).all()
+    # a legacy member without a name shows as their @handle, else as `Member N` (N = join order in this club)
+    rows = [(m, display_name or (f"@{handle}" if handle else f"Member {n}")) for n, (m, display_name, handle) in enumerate(found, 1)]
     book_id = db.scalar(select(ClubBook.book_id).where(ClubBook.club_id == club_id, ClubBook.status == "current"))
     sharing = [m.user_id for m, _ in rows if m.share_progress or m.user_id == user.id]
     progress = _progress_rows(db, sharing, book_id)
     patrons = entitlements.patron_ids(db, [m.user_id for m, _ in rows])
     rsvps = club_meetings.member_rsvps(db, club_id)
-    return [{"user_id": m.user_id, "name": _name(display_name), "initials": initials(display_name, "member"), "role": m.role,
+    return [{"user_id": m.user_id, "name": _name(display_name), "initials": _initials(display_name), "role": m.role,
              "joined_at": m.joined_at, "patron": m.user_id in patrons, "me": m.user_id == user.id, "rsvp": rsvps.get(m.user_id),
              "shares_progress": m.share_progress,
              "progress": progress.get(m.user_id) if (m.share_progress or m.user_id == user.id) else None} for m, display_name in rows]
@@ -650,13 +670,14 @@ def _preview(db: Session, invite: ClubInvite) -> dict:
             "next_meeting": club_meetings.next_meeting_preview(db, club.id)}
 
 
-def join(db: Session, user: User, token: str) -> dict:
+def join(db: Session, user: User, token: str, display_name: str | None = None) -> dict:
     invite = _valid_invite(db, token, lock=True)
     club = db.scalar(select(Club).where(Club.id == invite.club_id).with_for_update())     # one join at a time per club: the cap holds
     existing = db.get(ClubMember, (club.id, user.id))
     if existing is not None:
         db.rollback()
         return {"id": club.id, "name": club.name, "joined": False}
+    require_name(db, user, display_name)
     if _full(db, club):
         db.rollback()
         raise fail(409, "club_full")
@@ -864,7 +885,7 @@ def _post_view(post: ClubPost, name: str | None, user_id, patrons: set, count: i
     """A readable post, or (when it has a parent) a reply: the same shape, but a reply has no anchor of its own. `role` is the author's role in the
     club, None once they have left."""
     return {"id": post.id, "body": post.body,
-            "author": {"name": _name(name), "initials": initials(name, "member"), "patron": post.user_id in patrons, "role": role},
+            "author": {"name": _name(name), "initials": _initials(name), "patron": post.user_id in patrons, "role": role},
             "mine": post.user_id == user_id, **({} if post.parent_id is not None else {"anchor": {"unit": post.anchor_unit, "value": post.anchor_value} if post.anchor_unit else None}),
             "created_at": post.created_at, "edited_at": post.edited_at, **({"report_count": count, "hidden": post.hidden_at is not None} if count is not None else {})}
 
@@ -875,10 +896,15 @@ REPLY_PAGE = 30
 
 def _author_rows(club_id: int, count_reports: bool = True):
     """The columns every post list reads: the post, its author's name, its reports and the author's role in this club (NULL once they left)."""
-    return (select(ClubPost, User.display_name, func.count(ClubReport.post_id).label("reports"), ClubMember.role)
+    numbered = (select(ClubMember.user_id.label("user_id"), func.row_number().over(order_by=(ClubMember.joined_at, ClubMember.user_id)).label("n"))
+                .where(ClubMember.club_id == club_id).subquery())      # join order, for `Member N`, in this same statement
+    shown = func.coalesce(func.nullif(User.display_name, ""), case((User.handle.is_not(None), literal("@") + User.handle)),
+                          case((numbered.c.n.is_not(None), literal("Member ") + cast(numbered.c.n, String)))).label("display_name")
+    return (select(ClubPost, shown, func.count(ClubReport.post_id).label("reports"), ClubMember.role)
             .outerjoin(User, User.id == ClubPost.user_id).outerjoin(ClubReport, ClubReport.post_id == ClubPost.id)
             .outerjoin(ClubMember, and_(ClubMember.club_id == club_id, ClubMember.user_id == ClubPost.user_id))
-            .group_by(ClubPost.id, User.display_name, ClubMember.role))
+            .outerjoin(numbered, numbered.c.user_id == ClubPost.user_id)
+            .group_by(ClubPost.id, User.display_name, User.handle, numbered.c.n, ClubMember.role))
 
 
 def _readable(post: ClubPost, viewer_id, mod: bool, progress: dict, page_count: int | None) -> bool:
@@ -982,6 +1008,7 @@ def list_replies(db: Session, club_id: int, user: User, post_id: int, after: int
 def create_reply(db: Session, club_id: int, user: User, post_id: int, body: str) -> dict:
     """A reply to a post the member can read. One level only; it takes the post's anchor, so locks and unread counts work as for posts."""
     parent, me = _readable_parent(db, club_id, user, post_id)
+    require_name(db, user)
     if parent.parent_id is not None:
         raise fail(409, "reply_to_reply")
     reply = ClubPost(club_book_id=parent.club_book_id, user_id=user.id, body=body, anchor_unit=parent.anchor_unit, anchor_value=parent.anchor_value, parent_id=parent.id)
@@ -993,6 +1020,7 @@ def create_reply(db: Session, club_id: int, user: User, post_id: int, body: str)
 
 def create_post(db: Session, club_id: int, user: User, club_book_id: int, body: str, unit: str | None, value: int | None) -> dict:
     me = member_of(db, club_id, user)
+    require_name(db, user)
     cb = db.execute(select(ClubBook.book_id, Book.page_count).join(Book, Book.id == ClubBook.book_id)
                     .where(ClubBook.id == club_book_id, ClubBook.club_id == club_id)).first()
     if cb is None:
