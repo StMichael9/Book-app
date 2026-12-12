@@ -199,3 +199,24 @@ def test_r4_a_dump_year_or_the_earliest_edition_year_keeps_modern_books_out_of_c
     assert "classics" not in tool.genres_of(modern) and "classics" in tool.genres_of(old)
     assert "classics" not in tool.genres_of(edition_year)                         # no dump year: the earliest edition (2015) decides
     assert "classics" in tool.genres_of(unknown)                                  # neither: today's result stays
+
+
+def test_the_report_has_coverage_rule_samples_and_the_top_books_with_no_genre(tool):
+    novel, odyssey, bare, low = (tool.book(t, ["D. Writer"], popularity=p) for t, p in
+                                 (("Novel", 100), ("Odyssey Retold", 90), ("Bare Book", 80), ("Low Book", 1)))
+    for genre in ("history", "mystery_crime"):
+        tool.link(novel, genre)
+    tool.link(odyssey, "childrens")
+    tool.link(low, "history")
+    rows = [(novel.source_id, MYSTERY + ["History"]), (odyssey.source_id, ["Odyssey", "Juvenile literature"]),
+            (low.source_id, ["History", "World War, 1939-1945"])]
+    report = run(tool, rows, top_n=3, rule_samples=5)
+    assert report["top_n"] == 3 and report["counts"]["top_would_lose_all"] == 1
+    history, childrens, mystery = (report["coverage"][g] for g in ("history", "childrens", "mystery_crime"))
+    assert (history["listed_before"], history["listed_after"], history["top_before"], history["top_after"]) == (2, 1, 1, 0)   # the low book is outside the top
+    assert (childrens["listed_before"], childrens["listed_after"]) == (1, 0) and mystery["listed_after"] == 1
+    assert report["rule_counts"]["R3 no History on fiction"] == 1 and report["rule_counts"]["R2 juvenile is weak for Children's"] == 1
+    assert [v["book_id"] for v in report["rule_samples"]["R3 no History on fiction"]] == [novel.id]
+    assert {v["book_id"] for v in report["top_no_genre"]} == {odyssey.id, bare.id}      # bare was never in the dump: no genre before or after
+    text_ = tool.module.markdown(report)
+    assert "Books per genre, before and after" in text_ and "Odyssey Retold" in text_
