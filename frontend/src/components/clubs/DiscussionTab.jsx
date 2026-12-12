@@ -7,7 +7,7 @@ import { ConfirmSheet } from "./ClubSheets.jsx";
 import { EditPostSheet, ReportSheet, WritePostSheet } from "./PostSheets.jsx";
 import { ago, anchorPage, partAt, planParts, positionLabel } from "./clubFormat.js";
 import { colourFor } from "./clubPeople.js";
-import { POST_PLACEHOLDER, CANCEL, CANT_UNDO, DELETE_POST, DELETE_POST_TITLE, EDIT_POST, FOR_THE_MEETING, NO_POSTS, OLDER_POSTS, REMOVE_POST, REPLY, REPORTED, REPORT_POST, THIS_WEEK, WRITE_A_POST, YOU, partRange, pinnedBy, removePostTitle, repliesOf, unlockAt, upTo } from "./clubCopy.js";
+import { POST_DELETED, POST_PLACEHOLDER, CANCEL, CANT_UNDO, DELETE_POST, DELETE_POST_TITLE, EDIT_POST, FOR_THE_MEETING, NO_POSTS, OLDER_POSTS, REMOVE_POST, REPLY, REPORTED, REPORT_POST, THIS_WEEK, WRITE_A_POST, YOU, partRange, pinnedBy, removePostTitle, repliesOf, unlockAt, upTo } from "./clubCopy.js";
 
 // The ⋯ menu of a post or a reply, and the sheets behind it: your own can be edited or deleted; other people's reported, and removed too by owners and admins.
 function usePostMenu({ post, clubId, isMod, onChanged, onReported }) {
@@ -46,10 +46,10 @@ function Replies({ post, clubId, isMod, onReported }) {
     } catch { setFailed(true); }
   }
   const show = () => { setOpen(true); if (!full && count > shown.length) load(); };
-  const name = post.author.name;
+  const name = post.author?.name || "";
   return <>
     <div className="bvb-post-actions">
-      <Button kind="text" size="compact" onClick={() => { show(); setWriting(true); }}>{REPLY}</Button>
+      {!post.deleted && <Button kind="text" size="compact" onClick={() => { show(); setWriting(true); }}>{REPLY}</Button>}
       {count > 0 && <Button kind="text" size="compact" aria-expanded={open} onClick={() => (open ? setOpen(false) : show())}>{repliesOf(count)}</Button>}
     </div>
     {open && <div className="bvb-thread">
@@ -70,6 +70,12 @@ function Post({ post, clubId, isMod, reply = false, onChanged, onReported }) {
   return <ListRow full lead={<Avatar name={name} colour={colourFor(post.author.name)} size={reply ? "s" : "m"} />} title={<>{name} <span className="bvb-shape-meta">{meta}</span></>} detail={post.body}
     action={<Menu clear label={`Options for the post by ${name}`} items={items} />}
     after={<><div className="bvb-post-after">{!reply && post.reply_count !== undefined && <Replies post={post} clubId={clubId} isMod={isMod} onReported={onReported} />}</div>{sheets}</>} />;
+}
+
+// A post its author deleted that still has replies: one muted line, no name, avatar or menu, and the replies under it as normal.
+function DeletedPost({ post, clubId, isMod, onReported }) {
+  return <ListRow full title={<span className="bvb-shape-meta">{POST_DELETED}</span>} action={<span />}
+    after={post.reply_count !== undefined && <div className="bvb-post-after"><Replies post={post} clubId={clubId} isMod={isMod} onReported={onReported} /></div>} />;
 }
 
 // The pinned post an owner or admin left, as an announcement: its own card above everything, in the book face, labelled with who pinned it. Not repeated in the feed.
@@ -95,8 +101,8 @@ const lowestUnlock = locked => {
 export default function DiscussionTab({ clubId, book, myPage, myName = "", isMod, refreshKey, onChanged, target = null, questions = [] }) {
   const request = useRequest(() => getPosts(clubId, book.id), `club-posts:${clubId}:${book.id}:${refreshKey}`);
   const [more, setMore] = useState(null), [loadingMore, setLoadingMore] = useState(false), [writing, setWriting] = useState(false), [note, setNote] = useState(""), [error, setError] = useState("");
-  // A deleted post kept for its replies has no author or body yet; it stays out of view until its placeholder screen ships (queue 9).
-  const items = [...(request.data?.items || []), ...(more?.items || [])].filter(post => !post.deleted);
+  // A deleted post kept for its replies has no author or body: it shows as a muted line, with its replies under it.
+  const items = [...(request.data?.items || []), ...(more?.items || [])];
   const next = more ? more.next_before : request.data?.next_before;
   const pin = request.data?.pinned, pinned = pin && !pin.locked && !pin.hidden && pin.body ? pin : null;
   const posts = items.filter(post => !post.locked && !post.hidden && post.id !== pinned?.id), locked = items.filter(post => post.locked);
@@ -109,7 +115,7 @@ export default function DiscussionTab({ clubId, book, myPage, myName = "", isMod
   const refresh = () => { setMore(null); onChanged(); };
   const compose = useRef(null);
   const closeWriter = () => { setWriting(false); requestAnimationFrame(() => compose.current?.focus()); };
-  const row = post => <Post key={post.id} post={post} clubId={clubId} isMod={isMod} onChanged={refresh} onReported={() => setNote(REPORTED)} />;
+  const row = post => post.deleted ? <DeletedPost key={post.id} post={post} clubId={clubId} isMod={isMod} onReported={() => setNote(REPORTED)} /> : <Post key={post.id} post={post} clubId={clubId} isMod={isMod} onChanged={refresh} onReported={() => setNote(REPORTED)} />;
   const partOfPost = post => partAt(parts, anchorPage(post.anchor, book.page_count)), partOfLocked = post => partAt(parts, anchorPage(post.unlocks_at, book.page_count));
   const general = parts.length ? posts.filter(post => !partOfPost(post)) : posts;
   const groups = parts.length ? [...parts].reverse().map(part => ({ part, posts: posts.filter(post => partOfPost(post)?.number === part.number) })).filter(group => group.posts.length > 0) : [];

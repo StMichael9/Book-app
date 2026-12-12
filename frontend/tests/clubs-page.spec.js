@@ -1177,3 +1177,17 @@ test.describe("Books tab with no books", () => {
     await expect(page.getByRole("region", { name: "Choose the next book" })).toHaveCount(0);
   });
 });
+
+// A post deleted by its author that still has replies (queue 9; wording approved by Michael): one muted line, no name or avatar, the replies as normal.
+test("a deleted post with replies shows This post was deleted. with its replies under it, and no name", async ({ page, app }) => {
+  const reply = { id: 61, body: "Still a good question.", author: { name: "Sam", initials: "S", patron: false, role: null }, mine: false, anchor: null, created_at: "2026-11-20T11:00:00Z", edited_at: null };
+  app.posts = [{ id: 30, deleted: true, reply_count: 1, created_at: "2026-11-20T10:00:00Z", replies: [reply] }, ...app.posts.filter(post => post.id === 29)];
+  app.replyStore = { 30: [reply] };
+  await page.goto("/clubs/5");
+  const panel = page.getByRole("region", { name: "Discussion" });
+  await expect(panel.getByText("This post was deleted.", { exact: true })).toBeVisible();
+  await expect(panel.getByRole("button", { name: /Options for the post by/ })).toHaveCount(1); // only the other post has a menu
+  await expect(panel.getByRole("button", { name: "Reply", exact: true })).toHaveCount(0); // nothing to answer on a deleted post
+  await panel.getByRole("button", { name: "1 reply" }).click();
+  await expect(panel.getByText("Still a good question.")).toBeVisible();
+});
