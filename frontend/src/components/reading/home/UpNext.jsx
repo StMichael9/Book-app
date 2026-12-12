@@ -7,7 +7,7 @@ import { useGenres } from "../../ui-v2/useGenres.js";
 import AuthorLinks from "../../ui-v2/AuthorLinks.jsx";
 import { ForYouShelf, useForYou } from "./ForYou.jsx";
 import { shelfChips, usePicks } from "./shelfPicks.js";
-import { CHIP_SHOWN, MAX_PINS, cardFromPin, coverBook, startReading } from "./homeLogic.js";
+import { CHIP_SHOWN, MAX_PINS, SHELF_SHOWN, cardFromPin, coverBook, startReading } from "./homeLogic.js";
 
 const LOOKUP_FAILED = "We couldn’t look that up just now.";
 const NO_MATCH = "Nothing on your shelf matches that.";
@@ -46,7 +46,10 @@ export default function UpNext({ pins, suggested, canEdit, readOnly, onPinsChang
   const [editing, setEditing] = useState(false), [pending, setPending] = useState(null), [chosen, setChosen] = useState(null);
   const live = useRef(null);
   const pinned = Array.isArray(pins) && pins.length > 0;
-  const listCards = pinned ? pins.map(cardFromPin) : suggested;
+  const pinCards = pinned ? pins.map(cardFromPin) : [];
+  // Pins come first and keep their rank; the rest of the row (six on a desktop) is filled from the suggestions, never repeating a pin.
+  const fill = pinned ? (suggested || []).filter(card => !pins.some(pin => String(pin.entry_id) === String(card.entry_id))).slice(0, Math.max(0, SHELF_SHOWN - pinCards.length)) : [];
+  const listCards = pinned ? [...pinCards, ...fill] : suggested;
   const excluded = useMemo(() => new Set(exclude), [exclude]);
   const shelfOnes = shelfChips(shelf, genreLabel, excluded);
   const forYouChip = !forYou.loading && forYou.data && (forYou.data.has_preferences === false || forYou.data.items?.length > 0);
@@ -80,7 +83,7 @@ export default function UpNext({ pins, suggested, canEdit, readOnly, onPinsChang
 
   let body;
   if (activeKey === "list") body = <ul className="bv-home-shelf">{listCards.map((card, index) =>
-    <Tile key={card.entry_id} card={card} rank={index + 1} start={index === 0 && !lent?.has(card.entry_id)} onStart={start} pending={pending === card.entry_id} disabled={readOnly || command.pending} />)}</ul>;
+    <Tile key={card.entry_id} card={card} rank={index < pinCards.length || !pinned ? index + 1 : undefined} start={index === 0 && !lent?.has(card.entry_id)} onStart={start} pending={pending === card.entry_id} disabled={readOnly || command.pending} />)}</ul>;
   else if (activeKey === "foryou") body = forYou.data?.has_preferences === false
     ? <Empty title="Tell us what you like" action={<ButtonLink to="/welcome" kind="secondary" size="compact">Start</ButtonLink>}>Get better picks in under a minute.</Empty>
     : <ForYouShelf items={forYou.data.items} shown={CHIP_SHOWN} />;

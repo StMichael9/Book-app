@@ -17,7 +17,7 @@ import ProgressBox from "../ProgressBox.jsx";
 import HomeBand from "./HomeBand.jsx";
 import UpNext from "./UpNext.jsx";
 import WithClub, { clubWithBook, useAfterIdle, useMyClubs } from "../../clubs/WithClub.jsx";
-import { clubReadTo, greetingFor, MAX_PINS, progressOf, shortDate, suggestions, useNarrow } from "./homeLogic.js";
+import { clubReadTo, greetingFor, MAX_PINS, SHELF_SHOWN, progressOf, shortDate, suggestions, useNarrow } from "./homeLogic.js";
 import AuthorLinks from "../../ui-v2/AuthorLinks.jsx";
 import ThumbsPrompt from "../ThumbsPrompt.jsx";
 import "../../../styles/ui-v2/home.css";
@@ -74,7 +74,8 @@ function FinishedCard({ finished, readOnly, onSaved }) {
 
 export default function ReadingHomePage() {
   const auth = useAuth(), library = useUserBooks(), { profile } = useProfile() || {};
-  const loans = useOpenLoans(library.readingActions && !library.readOnly, `${auth.sessionGeneration}:${library.revision}`);
+  // Loans are asked for with the first wave (with /me/home), not after the reading capabilities: the On loan section then arrives with the page.
+  const loans = useOpenLoans(auth.isAuthenticated, `${auth.sessionGeneration}:${library.revision}`);
   // Books lent out right now: not suggested in Up next, and a pinned one loses its Start reading button.
   const lent = useMemo(() => new Set(loans.loans.filter(loan => loan.direction === "lent").map(loan => loan.entry_id)), [loans.loans]);
   const key = `${auth.sessionGeneration}:${library.revision}`;
@@ -96,7 +97,7 @@ export default function ReadingHomePage() {
   const clubs = useMyClubs(useAfterIdle(Boolean(request.data?.current_reads?.length)));
   // The books the list chip is showing, which the shelf chips leave out. Memoised: a list rebuilt every render would keep redoing that work.
   const pinsNow = override.key === key && override.pins !== undefined ? override.pins : pinned.data, shelfItems = shelf.data?.items;
-  const upNextIds = useMemo(() => (Array.isArray(pinsNow) && pinsNow.length ? pinsNow.slice(0, MAX_PINS) : shelfItems ? suggestions(shelfItems, undefined, lent) : []).map(card => card.entry_id), [pinsNow, shelfItems, lent]);
+  const upNextIds = useMemo(() => (Array.isArray(pinsNow) && pinsNow.length ? [...pinsNow.slice(0, MAX_PINS), ...(shelfItems ? suggestions(shelfItems, undefined, lent).filter(card => !pinsNow.some(pin => String(pin.entry_id) === String(card.entry_id))) : [])].slice(0, Math.max(MAX_PINS, SHELF_SHOWN)) : shelfItems ? suggestions(shelfItems, undefined, lent) : []).map(card => card.entry_id), [pinsNow, shelfItems, lent]);
   // Up next arrives once the shelf is here; a fade only if it wasn't there on the first draw.
   const arrive = useArrival(ready && !shelf.loading);
   if (firstRun) return <FirstRunHome />;
@@ -148,7 +149,7 @@ export default function ReadingHomePage() {
           : request.data.paused_count ? <Empty title="A book can wait for you." action={<ButtonLink to="/my-books?status=paused" kind="text" size="compact">Open paused books</ButtonLink>} />
           : <Empty title="Nothing started yet." action={<ButtonLink to="/browse" kind="text" size="compact">Find a book</ButtonLink>}>Pick something below.</Empty>}</section>}
       {library.readingActions && !library.readOnly && <OnLoanHome loans={loans.loans} onChanged={loans.reload} />}
-      {ready && !shelf.loading && <UpNext arrive={arrive} pins={pins} suggested={shelf.data ? suggestions(shelf.data.items, undefined, lent) : []} lent={lent} canEdit={Array.isArray(pins)} readOnly={library.readOnly}
+      {ready && !shelf.loading && loans.settled && <UpNext arrive={arrive} pins={pins} suggested={shelf.data ? suggestions(shelf.data.items, undefined, lent) : []} lent={lent} canEdit={Array.isArray(pins)} readOnly={library.readOnly}
         shelf={shelf.data} oldest={stats.data?.shelf?.oldest_waiting} exclude={upNextIds} onPinsChanged={result => setOverride({ ...current, pins: Array.isArray(result) ? result : [] })} />}
     </div>
   </div>;

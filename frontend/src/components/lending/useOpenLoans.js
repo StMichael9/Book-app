@@ -12,9 +12,10 @@ export function useOpenLoans(enabled, sessionKey = "") {
   useEffect(() => {
     if (!enabled) return undefined;
     let active = true;
-    listLoans({ state: "open" }).then(result => { if (active) setState({ key, loans: result.items || [] }); }, () => {});
+    listLoans({ state: "open" }).then(result => { if (active) setState({ key, loans: result.items || [] }); }, () => { if (active) setState({ key, loans: [], failed: true }); });
     return () => { active = false; };
   }, [enabled, key]);
-  const ready = enabled && state.key === key;
-  return { loans: ready ? sortOnLoan(state.loans) : [], ready, reload: useCallback(() => setAttempt(value => value + 1), []) };
+  const answered = enabled && state.key === key, ready = answered && !state.failed;
+  // `settled`: the answer is in (or could not be had), so a page can show what sits below it without anything being pushed down later.
+  return { loans: ready ? sortOnLoan(state.loans) : [], ready, settled: !enabled || answered, reload: useCallback(() => setAttempt(value => value + 1), []) };
 }
