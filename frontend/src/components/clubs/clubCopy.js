@@ -38,6 +38,7 @@ export const NO_SPOILERS = "No spoilers";
 export const POST = "Post";
 export const unlockAt = (count, page) => (count === 1 ? `1 post unlocks at ${page}.` : `${count} posts unlock at ${page}.`);
 export const NO_POSTS = "No posts yet.";
+export const POST_DELETED = "This post was deleted.";
 export const POSTS_OPEN_WHEN_BOOK = "Posts open once the club picks a book.";
 export const OLDER_POSTS = "Older posts";
 export const upTo = page => `up to ${page}`;

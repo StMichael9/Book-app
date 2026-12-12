@@ -305,6 +305,9 @@ function ProfileRow({ profile }) {
 }
 
 export function SettingsPage() {
+  const settingsHash = useLocation().hash;
+  // The My data page links to #bv-set-delete: the page opens with the Delete account button in view.
+  useEffect(() => { if (settingsHash === "#bv-set-delete") document.getElementById("bv-set-delete")?.scrollIntoView({ block: "center" }); }, [settingsHash]);
   const auth = useAuth();
   const reader = useReader();
   const library = useUserBooks();
@@ -337,7 +340,7 @@ export function SettingsPage() {
         {importLink ? <ListRow title="Import from Goodreads or StoryGraph" to="/my-books/import" chevron /> : <ListRow title={SWITCH_YOU} to="/switch" chevron />}</ListRows></SettingsGroup>}
     <div className="bvb-shape-out">{name && <span>Signed in as {name}</span>}<BlockButton kind="text" busy={loggingOut} onClick={logout}>{loggingOut ? "Signing out…" : "Sign out"}</BlockButton></div>
     <div className="bv-settings-end">
-      {!library.readOnly && <DeleteAccount />}
+      {!library.readOnly && <div id="bv-set-delete"><DeleteAccount /></div>}
       {error && <p className="bv-field-error" role="alert">{error}</p>}
     </div>
   </div></section>;

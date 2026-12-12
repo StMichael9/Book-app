@@ -126,7 +126,7 @@ export function ReadingDataPage() {
     </section>}
     <section className="bv-section"><h2>Delete my data</h2><p>To delete one reading, open the book in My Books. To remove a whole book and its history, choose Forget this book.</p><TextLink to="/my-books">Open My Books</TextLink>
       <p>Deleted data can stay in our backups for a limited time. Files you’ve already downloaded stay on your device.</p>
-      <p>Email <a className="bv-text-link" href="mailto:support@bookvane.me">support@bookvane.me</a> to delete your account.</p>
+      <p>To delete your account, go to <TextLink to="/settings#bv-set-delete">Settings → Delete account</TextLink>. Your library, reading history and club posts are removed. This can’t be undone.</p>
     </section><TextLink to="/privacy">Read the privacy policy</TextLink></div></section>;
 }
 
