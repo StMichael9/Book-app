@@ -67,9 +67,8 @@ test("a new account lands on /welcome; Skip goes to Home and sends nothing", asy
   await page.getByLabel("Password", { exact: true }).fill("Test-password-123");
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await expect(page).toHaveURL(/\/welcome$/);
-  await expect(page.getByRole("heading", { name: "What do you like to read?" })).toBeVisible();
-  await expect(page.getByText("Step 1 of 2")).toBeVisible();
-  await expect(page.getByText("0 picked")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What should we call you?" })).toBeVisible();
+  await expect(page.getByText("Step 1 of 3")).toBeVisible();
   await page.getByRole("button", { name: "Skip for now" }).click();
   await expect(page).toHaveURL(/\/home$/);
   expect(savedCalls(app)).toHaveLength(0);
@@ -93,11 +92,12 @@ test("guests are sent to sign in", async ({ page, app }) => {
 
 test("step 1 Next saves the genres; step 2 sends the taps once; Back keeps the chips", async ({ page, app }) => {
   await page.goto("/welcome");
+  await page.getByRole("button", { name: "Next", exact: true }).click(); // the name step is skipped with an empty name
   await page.getByText("Fantasy", { exact: true }).click();
   await page.getByText("Romance", { exact: true }).click();
   await expect(page.getByText("2 picked")).toBeVisible();
   await page.getByRole("button", { name: "Next", exact: true }).click();
-  await expect(page.getByText("Step 2 of 2")).toBeVisible();
+  await expect(page.getByText("Step 3 of 3")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Tap a few books you’ve enjoyed" })).toBeVisible();
   expect(savedCalls(app).map(call => call.body.tag_ids)).toEqual([[genreId("fantasy"), genreId("romance")]]);
   // One request per chosen genre, never several tags in one (the API ANDs them).
@@ -121,6 +121,7 @@ test("step 1 Next saves the genres; step 2 sends the taps once; Back keeps the c
 
 test("Show my books sends the tapped ids once", async ({ page, app }) => {
   await page.goto("/welcome");
+  await page.getByRole("button", { name: "Next", exact: true }).click(); // the name step is skipped with an empty name
   await page.getByRole("button", { name: "Next", exact: true }).click();
   expect(savedCalls(app)).toHaveLength(0); // nothing picked: Next skips the save
   expect(app.requests.filter(request => request.path === "/books").at(-1).query.getAll("tag")).toEqual([]);
@@ -133,6 +134,7 @@ test("Show my books sends the tapped ids once", async ({ page, app }) => {
 
 test("Skip on step 2 goes Home without sending the taps", async ({ page, app }) => {
   await page.goto("/welcome");
+  await page.getByRole("button", { name: "Next", exact: true }).click(); // the name step is skipped with an empty name
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByRole("button", { name: "Welcome fixture 03", exact: true }).click();
   await page.getByRole("button", { name: "Skip for now" }).click();
@@ -183,6 +185,7 @@ const pick = (from, to) => books.slice(from, to);
 test("Back, change the genres, Next still shows books", async ({ page, app }) => {
   app.byTag = { fantasy: pick(0, 6), romance: pick(6, 12), horror: pick(12, 18) };
   await page.goto("/welcome");
+  await page.getByRole("button", { name: "Next", exact: true }).click(); // the name step is skipped with an empty name
   await page.getByText("Fantasy", { exact: true }).click();
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(page.getByRole("button", { name: "Welcome fixture 01", exact: true })).toBeVisible();
@@ -197,6 +200,7 @@ test("Back, change the genres, Next still shows books", async ({ page, app }) =>
 test("three genres give a merged, de-duplicated grid with one request per genre", async ({ page, app }) => {
   app.byTag = { fantasy: [books[0], books[1], books[2], books[3]], romance: [books[1], books[4], books[5], books[6]], horror: [books[2], books[7], books[8], books[9]] };
   await page.goto("/welcome");
+  await page.getByRole("button", { name: "Next", exact: true }).click(); // the name step is skipped with an empty name
   for (const name of ["Fantasy", "Romance", "Horror"]) await page.getByText(name, { exact: true }).click();
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(page.locator(".bv-welcome-tile")).toHaveCount(10);
@@ -213,6 +217,7 @@ test("genres with no books fall back to the plain mix", async ({ page, app }) =>
   app.byTag = { fantasy: [], romance: [] };
   app.mix = pick(10, 16);
   await page.goto("/welcome");
+  await page.getByRole("button", { name: "Next", exact: true }).click(); // the name step is skipped with an empty name
   await page.getByText("Fantasy", { exact: true }).click(); await page.getByText("Romance", { exact: true }).click();
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(page.getByRole("button", { name: "Welcome fixture 11", exact: true })).toBeVisible();
@@ -223,6 +228,7 @@ test("genres with no books fall back to the plain mix", async ({ page, app }) =>
 test("a tap on a book no longer in the grid is not sent", async ({ page, app }) => {
   app.byTag = { fantasy: pick(0, 6), romance: pick(6, 12) };
   await page.goto("/welcome");
+  await page.getByRole("button", { name: "Next", exact: true }).click(); // the name step is skipped with an empty name
   await page.getByText("Fantasy", { exact: true }).click();
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByRole("button", { name: "Welcome fixture 01", exact: true }).click();
@@ -240,6 +246,7 @@ test("a tap on a book no longer in the grid is not sent", async ({ page, app }) 
 test("the privacy sheet stays closed on /welcome and on the first Home after it, and appears once a book is finished", async ({ page, app }) => {
   app.showPrompt = true;
   await page.goto("/welcome");
+  await page.getByRole("button", { name: "Next", exact: true }).click(); // the name step is skipped with an empty name
   await expect(page.getByRole("heading", { name: "What do you like to read?" })).toBeVisible();
   await expect(page.getByRole("dialog", { name: "Let friends find you?" })).toHaveCount(0);
   await page.getByRole("button", { name: "Skip for now" }).click();
@@ -263,4 +270,43 @@ test("at 195px wide (200% zoom on a phone) the tab bar fits, with all five items
   await page.goto("/book/1");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test("the first step asks for a name, pre-filled from the @handle, saves it with Next and goes on to the genres", async ({ page, app }) => {
+  const patches = [];
+  await page.route("**/me/profile", async route => {
+    if (route.request().method() === "PATCH") { patches.push(route.request().postDataJSON()); return route.fulfill({ status: 200, json: { display_name: patches.at(-1).display_name, handle: "rae-reads", initials: "R", profile_public: false, show_prompt: false, reading_since: 2026 } }); }
+    return route.fulfill({ status: 200, json: { display_name: null, handle: "rae-reads", initials: "R", profile_public: false, show_prompt: false, reading_since: 2026 } });
+  });
+  await page.goto("/welcome");
+  await expect(page.getByRole("heading", { name: "What should we call you?" })).toBeVisible();
+  await expect(page.getByText("Step 1 of 3")).toBeVisible();
+  await expect(page.getByText("Only people in your clubs see it, and your profile if you make it public.", { exact: true })).toBeVisible();
+  await expect(page.getByText("You can change it any time in Settings.", { exact: true })).toBeVisible();
+  const field = page.getByRole("textbox", { name: "Your name" });
+  await expect(field).toHaveValue("rae-reads");
+  await field.fill("Rae Reads");
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "What do you like to read?" })).toBeVisible();
+  await expect(page.getByText("Step 2 of 3")).toBeVisible();
+  expect(patches).toEqual([{ display_name: "Rae Reads" }]);
+});
+
+test("the name step words a name that is too long or refused, and Skip for now leaves nothing saved", async ({ page }) => {
+  const patches = [];
+  await page.route("**/me/profile", async route => {
+    if (route.request().method() === "PATCH") { patches.push(route.request().postDataJSON()); return route.fulfill({ status: 422, json: { detail: { code: "display_name_reserved" } } }); }
+    return route.fulfill({ status: 200, json: { display_name: null, handle: null, initials: "R", profile_public: false, show_prompt: false, reading_since: 2026 } });
+  });
+  await page.goto("/welcome");
+  const field = page.getByRole("textbox", { name: "Your name" });
+  await field.fill("x".repeat(41));
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByText("Keep it to 40 characters.", { exact: true })).toBeVisible();
+  await field.fill("Admin");
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByText("Pick a different name.", { exact: true })).toBeVisible();
+  expect(patches).toEqual([{ display_name: "Admin" }]);
+  await page.getByRole("button", { name: "Skip for now" }).click();
+  await expect(page).toHaveURL(/\/home$/);
 });

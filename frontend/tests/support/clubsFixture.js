@@ -73,7 +73,8 @@ export const test = base.extend({
       if (path === "/me/library") return reply(200, { items: url.searchParams.get("facet") === "want" ? state.shelfWant || [] : url.searchParams.get("owned") === "true" ? state.shelfOwned || [] : [], counts: { all: 0, owned: 0, want: 0, reading: 0, paused: 0, finished: 0, dnf: 0 }, total: 0, next_cursor: null, facets: {}, index: null });
       if (path === "/me/loans" && method === "GET") return reply(200, { items: [] });
       if (path === "/me/home") return reply(200, { current_reads: [], reading_count: 0, paused_count: 0 });
-      if (path === "/me/profile") return reply(200, { display_name: "Rae", bio: null, initials: "R", handle: null, profile_public: false, show_prompt: false, reading_since: 2026 });
+      if (path === "/me/profile" && method === "PATCH") { state.profilePatches = [...(state.profilePatches || []), body]; if (state.nameRefused) return reply(422, { detail: { code: state.nameRefused } }); state.nameless = false; return reply(200, { display_name: body.display_name, handle: "rae-reads", initials: "R", profile_public: false, show_prompt: false, reading_since: 2026 }); }
+      if (path === "/me/profile") return reply(200, { display_name: state.nameless ? null : "Rae", bio: null, initials: "R", handle: state.nameless ? "rae-reads" : null, profile_public: false, show_prompt: false, reading_since: 2026 });
       if (path === "/me/stats") return reply(200, { year: 2026, books_finished: 0, pages_read: 0, by_month: Array(12).fill(0), top_genres: [], biggest_month: null });
       if (path === "/me/lists") return reply(200, []);
       if (path === "/me/up-next") return reply(200, []);
@@ -95,7 +96,9 @@ export const test = base.extend({
       }
       // clubs
       if (path === "/me/clubs" && method === "GET") return reply(200, { items: state.clubs.map(club => ({ ...club, ...(state.meetingAt ? { next_meeting_at: state.meetingAt } : {}), ...(state.newPosts != null ? { new_posts: state.newPosts } : {}) })) });
-      if (path === "/me/clubs" && method === "POST") { state.newName = body.name; const club = { id: 6, name: body.name, description: body.description, color: body.color, role: "owner", member_count: 1 }; state.clubs.push(club); state.myRole = "owner"; state.count = 1; return reply(201, club); }
+      if (path === "/me/clubs" && method === "POST" && state.nameless && !body.display_name) return reply(409, { detail: { code: "name_required" } });
+      if (path === "/me/clubs" && method === "POST") { if (body.display_name) state.nameless = false; state.newName = body.name; const club = { id: 6, name: body.name, description: body.description, color: body.color, role: "owner", member_count: 1 }; state.clubs.push(club); state.myRole = "owner"; state.count = 1; return reply(201, club); }
+      if (path === "/me/clubs/join" && state.nameless && !body.display_name) return reply(409, { detail: { code: "name_required" } });
       if (path === "/me/clubs/join") return state.joinStatus === 200 ? reply(200, { id: 5, name: "Tuesday Readers", joined: true }) : reply(state.joinStatus, { detail: { code: "club_full" } });
       if (path === `/club-invites/${TOKEN}`) return state.previewStatus === 200 ? reply(200, state.preview) : reply(404, { detail: "Not found" });
       if (path.startsWith("/club-invites/code/")) return ["K7M4QX", "ACTIVE"].includes(decodeURIComponent(path.split("/").at(-1))) ? reply(200, { ...state.preview, token: TOKEN }) : reply(404, { detail: "Not found" });
@@ -184,6 +187,7 @@ export const test = base.extend({
       }
       if (/^\/clubs\/5\/books\/\d+\/posts$/.test(path) && method === "GET") return url.searchParams.get("before") ? reply(200, { items: state.older || [], next_before: null }) : reply(200, { items: state.posts, next_before: state.older ? 28 : null, ...(state.pinned !== undefined ? { pinned: state.pinned } : {}) });
       if (/^\/clubs\/5\/books\/\d+\/posts$/.test(path) && method === "POST") {
+        if (state.nameless) return reply(409, { detail: { code: "name_required" } });
         if (state.aheadError) return reply(422, { detail: { code: "anchor_ahead_of_progress" } });
         return reply(201, { id: 40, body: body.body, author: { name: "Rae", initials: "R", patron: false }, mine: true, anchor: body.anchor_unit && body.anchor_value ? { unit: body.anchor_unit, value: body.anchor_value } : null, created_at: "2026-11-22T10:00:00Z", edited_at: null });
       }
