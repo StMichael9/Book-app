@@ -8,6 +8,7 @@ import { colourFor } from "./clubPeople.js";
 import { localToday } from "../reading/localToday.js";
 import { BACK, ADD_A_BOOK, ADD_PAST_BOOKS, ADD_TO_CLUB, ADD, CHOOSE_WHO_RUNS, FROM_YOUR_SHELVES, LEAVE_AND_HAND_OVER, ROLE_ADMIN, INVITE_CODE, OWNED, SUGGEST_A_BOOK, WANT_TO_READ, CLUB_SIZE, LINK_COPIED, READ_IT_NEXT, READ_IT_NOW, SAVE, SHARE_INVITE_LINK, SIZE_CHOICES, SIZE_HELP, START_HELP, STOP_THIS_LINK, inviteLine } from "./clubCopy.js";
 import "../../styles/ui-v2/club-bits.css";
+import { useClubName } from "./ClubNameSheet.jsx";
 import { CLUB_COLORS, clubColor, codeOf, shortDate } from "./clubFormat.js";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
@@ -25,7 +26,8 @@ export function ConfirmSheet({ title, text, confirmLabel, cancelLabel = "Cancel"
 export function ClubFormSheet({ open, onClose, club, onSaved }) {
   const editing = Boolean(club);
   const [name, setName] = useState(club?.name || ""), [about, setAbout] = useState(club?.description || ""), [color, setColor] = useState(clubColor(club));
-  const [pending, setPending] = useState(false), [error, setError] = useState("");
+  const [pending, setPending] = useState(false), [error, setError] = useState(""), { withName, sheet: nameSheet } = useClubName();
+  const explain = failure => (codeOf(failure) === "too_many_clubs" ? "You’ve reached the limit for clubs you own." : null);
   async function submit(event) {
     event.preventDefault();
     if (pending) return;
@@ -33,8 +35,8 @@ export function ClubFormSheet({ open, onClose, club, onSaved }) {
     setPending(true); setError("");
     try {
       const data = editing ? { name: name.trim(), description: about.trim() || null, color } : { name: name.trim() };
-      const saved = editing ? await updateClub(club.id, data) : await createClub(data);
-      onSaved(saved);
+      if (editing) onSaved(await updateClub(club.id, data));
+      else if (!await withName("Start club", async displayName => onSaved(await createClub(displayName ? { ...data, display_name: displayName } : data)), { explain })) setPending(false);
     } catch (failure) {
       setError(codeOf(failure) === "too_many_clubs" ? "You’ve reached the limit for clubs you own." : SAVE_FAILED);
       setPending(false);
@@ -49,6 +51,7 @@ export function ClubFormSheet({ open, onClose, club, onSaved }) {
         <div className="bvb-swatches"><p className="bvb-field-label">Colour</p><ChipChoiceGroup label="Colour" name="club-color" value={color} onChange={setColor} options={CLUB_COLORS.map(([value, text]) => ({ value, label: <><span className="bvb-swatch" style={{ "--dot": value }} aria-hidden="true" /><span className="bv-sr-only">{text}</span></> }))} /></div></>}
       {error && <p className="bvb-field-error" role="alert">{error}</p>}
     </form>
+    {nameSheet}
   </Sheet>;
 }
 

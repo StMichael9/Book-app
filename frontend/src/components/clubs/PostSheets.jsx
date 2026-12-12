@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createPost, createReply, editPost, reportPost } from "../../api/clubs.js";
 import { ChipChoiceGroup, Sheet, TextField } from "../blocks/index.js";
+import { useClubName } from "./ClubNameSheet.jsx";
 import { codeOf, positionLabel } from "./clubFormat.js";
 import { CANCEL, EDIT_POST, NO_SPOILERS, REPLY, replyTo as replyToLabel, POST, POST_PLACEHOLDER, REACHED_A_PAGE, REPORT, REPORT_PRIVACY, REPORT_THIS_POST, SAVE, SPOILERS_HELP, SPOILERS_UP_TO_PAGE, WHY_OPTIONAL, WRITE_A_POST, YOUR_POST, reachedAPageAt, spoilersFixed } from "./clubCopy.js";
 
@@ -10,14 +11,14 @@ const SAVE_FAILED = "That couldn’t be saved. Please try again.";
 // page, and members who haven't read that far see the post locked. The server reads page 0 as no anchor; an empty page lets it use your own page. A reply has
 // no spoiler choice: it takes its post's part.
 export function WritePostSheet({ clubId, book, myPage, replyTo = null, onClose, onPosted }) {
-  const [text, setText] = useState(""), [page, setPage] = useState(myPage != null ? String(myPage) : ""), [free, setFree] = useState(false), [pending, setPending] = useState(false), [error, setError] = useState("");
+  const [text, setText] = useState(""), [page, setPage] = useState(myPage != null ? String(myPage) : ""), [free, setFree] = useState(false), [pending, setPending] = useState(false), [error, setError] = useState(""), { withName, sheet: nameSheet } = useClubName();
   async function submit(event) {
     event.preventDefault();
     const body = text.trim(), value = Number(page);
     if (!body || pending) return;
     const anchor = free ? { anchor_unit: "pages", anchor_value: 0 } : Number.isInteger(value) && value > 0 ? { anchor_unit: "pages", anchor_value: value } : {};
     setPending(true); setError("");
-    try { onPosted(replyTo ? await createReply(clubId, replyTo.id, body) : await createPost(clubId, book.id, { body, ...anchor })); }
+    try { if (!await withName(POST, async () => onPosted(replyTo ? await createReply(clubId, replyTo.id, body) : await createPost(clubId, book.id, { body, ...anchor })), { saveFirst: true })) setPending(false); }
     catch (failure) { setError(codeOf(failure) === "anchor_ahead_of_progress" ? (myPage != null ? reachedAPageAt(myPage) : REACHED_A_PAGE) : "Your post couldn’t be saved. Please try again."); setPending(false); }
   }
   return <Sheet open onClose={() => { if (!pending) onClose(); }} title={replyTo ? REPLY : WRITE_A_POST} primary={{ label: POST, busy: pending, props: { type: "submit", form: "bv-club-post-form", disabled: !text.trim() } }}>
@@ -28,6 +29,7 @@ export function WritePostSheet({ clubId, book, myPage, replyTo = null, onClose, 
       {!replyTo && !free && <TextField label={SPOILERS_UP_TO_PAGE} labelHidden id="bv-club-post-page" helper={SPOILERS_HELP} inputMode="numeric" autoComplete="off" aria-invalid={error ? "true" : undefined} value={page} onChange={event => { setPage(event.target.value.replace(/\D/g, "").slice(0, 6)); setError(""); }} />}
       {error && <p className="bvb-field-error" role="alert">{error}</p>}
     </form>
+    {nameSheet}
   </Sheet>;
 }
 
