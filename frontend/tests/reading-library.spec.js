@@ -188,8 +188,12 @@ test("a signed-in reader on Discover asks for For you (for_me=1), not the guests
 test("V3 discovery batches visible state and never loads the complete shelf", async ({ page, app }) => {
   await page.goto("/browse?view=all");
   await expect(page.getByRole("button", { name: "Want to read: Library fixture 01", exact: true })).toBeEnabled();
+  // The button can turn on from the snapshot cards a moment before the live results' one lookup is recorded: wait for it, then check it stayed one.
+  const lookupsOf = () => app.requests.filter(request => request.path === "/me/library/lookup");
+  await expect.poll(() => lookupsOf().length).toBe(1);
+  await page.evaluate(() => new Promise(done => setTimeout(done, 300)));
   expect(app.requests.filter(request => request.path === "/me/books")).toHaveLength(0);
-  const lookups = app.requests.filter(request => request.path === "/me/library/lookup");
+  const lookups = lookupsOf();
   expect(lookups).toHaveLength(1);
   expect(lookups[0].body.book_ids).toHaveLength(30);
 });
@@ -504,8 +508,12 @@ test("a cursor the server rejects reloads the list from the start", async ({ pag
   await page.locator(".bv-mybooks-end").scrollIntoViewIfNeeded();
   // The first page after the first is refused; the list starts again from page one, then pages on as before.
   await expect.poll(() => app.badCursor).toBe(false);
-  await page.locator(".bv-mybooks-end").scrollIntoViewIfNeeded();
-  await expect(page.locator(".bvb-card--tile")).toHaveCount(30);
+  // The end marker may already be in view when page one comes back, so no new intersection fires: scroll away and back until it pages on.
+  await expect(async () => {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.locator(".bv-mybooks-end").scrollIntoViewIfNeeded();
+    await expect(page.locator(".bvb-card--tile")).toHaveCount(30, { timeout: 2000 });
+  }).toPass({ timeout: 15000 });
   await expect(page.getByRole("button", { name: "Show more", exact: true })).toHaveCount(0);
 });
 
