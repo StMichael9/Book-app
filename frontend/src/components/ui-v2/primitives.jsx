@@ -14,6 +14,7 @@ import AuthorLinks from "./AuthorLinks.jsx";
 import WhyPrompt from "./WhyPrompt.jsx";
 import { markAsked, wasAsked } from "./whyAsked.js";
 import { useServiceDown } from "../../hooks/useServiceDown.js";
+import { buttonClass } from "../blocks/buttonClass.js";
 
 export function Button({ children, variant = "primary", className = "", ...props }) {
   return <button type="button" className={`bv-button bv-button--${variant} ${className}`} {...props}>{children}</button>;
@@ -144,7 +145,9 @@ export function ShelfNote({ children, mark = false }) {
 
 // `mark`: Discover's one quiet save mark on the cover (refresh F, mock 6, approved by Michael 6 Dec 2026). Want to read only, drawn as a
 // round icon toggle; its name, pressed state, saving state and errors are the same as the button's. I own it stays on the book page.
-export function ShelfActions({ book, compact = false, hideError = false, mark = false }) {
+// `page`: the book page (Book shape, 12 Dec 2026). Want to read is the page's one primary (secondary with a tick once saved), I own it is quiet text,
+// the helper line stays visible, and Add to list is not here (it is in the page's ⋯ menu).
+export function ShelfActions({ book, compact = false, hideError = false, mark = false, page = false }) {
   const location = useLocation();
   const navigate = useNavigate();
   const auth = useAuth();
@@ -214,6 +217,10 @@ export function ShelfActions({ book, compact = false, hideError = false, mark = 
         if (mark) return <button key={value} type="button" className={`bv-save-mark${selected ? " is-on" : ""}`} data-shelf={value} disabled={busy || blocked}
           aria-pressed={Boolean(selected)} aria-describedby={noteHidden ? pageNote || undefined : helperId} aria-busy={busy || undefined} aria-label={action} title={visible}
           onClick={() => saveToShelf(value)}><Bookmark aria-hidden="true" fill={selected ? "currentColor" : "none"} /></button>;
+        if (page) return <button key={value} type="button" className={buttonClass({ kind: value === "owned" ? "text" : selected ? "secondary" : "primary" })}
+          data-shelf={value} disabled={busy || blocked} aria-pressed={Boolean(selected)} aria-describedby={noteHidden ? pageNote || undefined : helperId} aria-busy={busy || undefined}
+          aria-label={action.toLowerCase().includes(visible.toLowerCase()) ? action : `${visible}: ${action}`} onClick={() => saveToShelf(value)}>
+          {value === "want" ? <Icon aria-hidden="true" /> : selected && <Check aria-hidden="true" />}{visible}</button>;
         return <Button key={value}
           variant={selected ? "saved" : compact || value === "owned" ? "secondary" : "primary"}
           data-shelf={value} disabled={busy || blocked} aria-pressed={Boolean(selected)} aria-describedby={noteHidden ? pageNote || undefined : helperId}
@@ -224,12 +231,12 @@ export function ShelfActions({ book, compact = false, hideError = false, mark = 
       })}
     </div>
     {why && <WhyPrompt bookId={book.id} entry={why} onClose={closeWhy} />}
-    {!noteHidden && <span id={helperId} className={compact || library.mode === "v3" ? "bv-sr-only" : "bv-help"}>
+    {!noteHidden && <span id={helperId} className={!page && (compact || library.mode === "v3") ? "bv-sr-only" : "bv-help"}>
       {busy ? (slow ? "Still saving. This is taking longer than usual." : "Updating your shelf…") : down ? "Saving is paused for now" : library.readOnly ? "Your library is available to read. Changes are temporarily paused." : lookupError ? lookupError : blocked ? "Checking your saved books before making changes." : library.mode === "v3" ?
         "Want to read and Owned are separate. Changing one keeps the other." : status ?
         "Choose the other shelf to move this book. Select it again to remove it." : "Want it, or already own it? Choose a shelf for this book."}
     </span>}
-    {!compact && auth.isAuthenticated && <AddToList book={book} />}
+    {!compact && !page && auth.isAuthenticated && <AddToList book={book} />}
     {lookupError && <Button variant="quiet" onClick={() => library.loadVisibleBooks([book.id], true).catch(() => {})}>Try saved status again</Button>}
     {!hideError && reader.saveErrors[book.id] && <p className="bv-field-error" role="alert">{reader.saveErrors[book.id]}</p>}
   </div>;

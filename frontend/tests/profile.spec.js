@@ -887,7 +887,9 @@ test("the Undo toast goes away after six seconds", async ({ page, app: _app }) =
 
 test("Add to list toggles a book on and off a list and can make a new list", async ({ page, app }) => {
   await page.goto("/book/2");
-  await page.getByRole("button", { name: "Add to list" }).click();
+  const options = page.getByRole("button", { name: /^Options for / });
+  await options.click();
+  await page.getByRole("menuitem", { name: "Add to list" }).click();
   const panel = page.getByRole("group", { name: /Add .* to a list/ });
   const box = panel.getByRole("checkbox", { name: "Christie, in order" });
   await expect(box).toBeChecked();
@@ -908,19 +910,22 @@ test("Add to list toggles a book on and off a list and can make a new list", asy
   await expect(box).not.toBeChecked();
   await page.keyboard.press("Escape");
   await expect(panel).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Add to list" })).toBeFocused();
-  await page.getByRole("button", { name: "Add to list" }).click();
+  await expect(options).toBeFocused();
+  await options.click();
+  await page.getByRole("menuitem", { name: "Add to list" }).click();
   await expect(panel).toBeVisible();
-  await page.getByRole("heading", { level: 1 }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Close" }).click();
   await expect(panel).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Add to list" })).toBeFocused();
+  await expect(options).toBeFocused();
 });
 
 test("Add to list is not offered to guests, and book cards never carry it", async ({ page, app }) => {
   app.guest = true;
   await page.goto("/book/2");
   await expect(page.getByRole("button", { name: /Want to read/ }).first()).toBeVisible();
-  await expect(page.getByRole("button", { name: "Add to list" })).toHaveCount(0);
+  await page.getByRole("button", { name: /^Options for / }).click();
+  await expect(page.getByRole("menuitem", { name: "Add to list" })).toHaveCount(0);
+  await page.keyboard.press("Escape");
   await page.goto("/browse?view=all");
   await expect(page.getByRole("button", { name: "Add to list" })).toHaveCount(0);
 });

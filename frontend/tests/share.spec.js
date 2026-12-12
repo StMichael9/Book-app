@@ -57,23 +57,24 @@ async function stub(page, { share = false, clipboard = "ok" } = {}) {
 }
 const recorded = page => page.evaluate(() => window.__share);
 const SHARE = { name: "Share", exact: true };
+// On the book page Share is the last item of the ⋯ menu; it says what happened in a quiet status line under the actions.
+const shareFromMenu = async page => { await page.getByRole("button", { name: /^Options for / }).click(); await page.getByRole("menuitem", SHARE).click(); };
 
 test("book page: Share copies the link with ?ref=share, says Link copied for 2 seconds, then goes back", async ({ page }) => {
   await stub(page);
   await page.goto("/book/1");
-  const button = page.getByRole("button", SHARE);
-  await expect(button).toBeVisible();
-  await expect(button.locator("svg")).toHaveAttribute("width", "18");
-  await button.click();
-  await expect(page.getByRole("button", { name: "Link copied" })).toBeVisible();
+  await expect(page.getByRole("button", SHARE)).toHaveCount(0);
+  await shareFromMenu(page);
+  const status = page.getByRole("status").filter({ hasText: "Link copied" });
+  await expect(status).toBeVisible();
   expect((await recorded(page)).copied).toEqual([`${new URL(page.url()).origin}/book/1?ref=share`]);
-  await expect(page.getByRole("button", SHARE)).toBeVisible({ timeout: 4000 });
+  await expect(status).toHaveCount(0, { timeout: 4000 });
 });
 
 test("book page: the share sheet gets the title, the text and the link when the browser has one", async ({ page }) => {
   await stub(page, { share: true });
   await page.goto("/book/1");
-  await page.getByRole("button", SHARE).click();
+  await shareFromMenu(page);
   const { shared, copied } = await recorded(page);
   expect(shared).toEqual([{ title: "The Left Hand of Darkness", text: "The Left Hand of Darkness by Ursula Le Guin on Bookvane", url: `${new URL(page.url()).origin}/book/1?ref=share` }]);
   expect(copied).toEqual([]);
@@ -82,9 +83,10 @@ test("book page: the share sheet gets the title, the text and the link when the 
 test("a copy that fails says Couldn’t copy the link.", async ({ page }) => {
   await stub(page, { clipboard: "fail" });
   await page.goto("/book/1");
-  await page.getByRole("button", SHARE).click();
-  await expect(page.getByRole("button", { name: "Couldn’t copy the link." })).toBeVisible();
-  await expect(page.getByRole("button", SHARE)).toBeVisible({ timeout: 4000 });
+  await shareFromMenu(page);
+  const status = page.getByRole("status").filter({ hasText: "Couldn’t copy the link." });
+  await expect(status).toBeVisible();
+  await expect(status).toHaveCount(0, { timeout: 4000 });
 });
 
 test("a public profile can be shared; the text names the reader (lists share as a picture)", async ({ page }) => {
