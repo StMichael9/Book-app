@@ -26,14 +26,15 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-from sqlalchemy import Integer, column, create_engine, delete, func, insert, select, values
+from sqlalchemy import Integer, cast, column, create_engine, delete, func, insert, select, values
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session, sessionmaker
 
 from data.taxonomy import GENRE_KEYS, MAX_GENRES_PER_BOOK, genres_for_subjects
-from models import Book, CatalogueImportIssue, Tag, TagType, book_tags
+from models import Book, CatalogueImportIssue, Edition, Tag, TagType, book_tags
 
 CODE = "retag_genre"
+DROPPED = ("adventure",)   # T94 R5: a genre-type tag that is not one of the 28; its subject-derived links are removed, never re-added
 CHUNK = 2000  # changed books per write
 TAG = re.compile(r"[A-Za-z0-9_.-]{1,40}")
 BENCHMARK_ID = 1977  # Murder on the Orient Express
@@ -56,14 +57,16 @@ class Plan:
 
 def _plan(book_id: int, work_key: str, current: dict[str, bool], new: list[str]) -> Plan:
     """What the replace does to one book. `current` maps its genre to source_managed."""
+    dropped = [genre for genre, managed in current.items() if managed and genre in DROPPED]
+    before, current = list(current), {genre: managed for genre, managed in current.items() if genre not in dropped}
     kept = [genre for genre, managed in current.items() if not managed]
     room = max(0, MAX_GENRES_PER_BOOK - len(kept))
     target = [genre for genre in new if genre not in kept][:room]
     managed_now = [genre for genre, managed in current.items() if managed]
-    removed = [genre for genre in managed_now if genre not in target]
+    removed = [genre for genre in managed_now if genre not in target] + dropped
     added = [genre for genre in target if genre not in current]
     after = kept + [genre for genre in managed_now if genre in target] + added
-    return Plan(book_id, work_key, list(current), after, removed, added, loses_all=bool(managed_now) and not after)
+    return Plan(book_id, work_key, before, after, removed, added, loses_all=bool(managed_now) and not after)
 
 
 def _detail(tag: str, plan: Plan, removed: list[str], added: list[str]) -> str:
@@ -110,8 +113,11 @@ def retag(factory: sessionmaker, rows, *, apply: bool = False, skip_empty: bool 
     with factory() as session:  # the only big read; the session is closed before the dump is streamed
         ids = dict(session.execute(select(Book.source_id, Book.id).where(Book.source_id.is_not(None))).all())
         tag_ids = {name: tag_id for tag_id, name in session.execute(
-            select(Tag.id, Tag.name).where(Tag.type == TagType.genre)).all() if name in GENRE_KEYS}
+            select(Tag.id, Tag.name).where(Tag.type == TagType.genre)).all() if name in GENRE_KEYS or name in DROPPED}
         names = {tag_id: name for name, tag_id in tag_ids.items()}
+        # the earliest year any edition we hold was published: the age of a book whose dump record has no first_publish_date (Classics, R4)
+        edition_year = dict(session.execute(select(Edition.book_id, func.min(cast(func.substring(
+            Edition.publication_date, r"\m(1[0-9]{3}|20[0-9]{2})\M"), Integer))).group_by(Edition.book_id)).all())
         current: dict[int, dict[str, bool]] = {}
         link_rows = session.execute(select(book_tags.c.book_id, book_tags.c.tag_id, book_tags.c.source_managed)
                                     .where(book_tags.c.tag_id.in_(list(names)))).all()
@@ -144,14 +150,15 @@ def retag(factory: sessionmaker, rows, *, apply: bool = False, skip_empty: bool 
             written[1] += new
         pending.clear()
 
-    for key, subjects in rows:
+    for key, subjects, *dump_year in rows:
         book_id = ids.get(key)
         if book_id is None or book_id in done:
             continue
         done.add(book_id)
         counts["books_seen"] += 1
         have = current.get(book_id, {})
-        plan = _plan(book_id, key, have, [genre for genre in genres_for_subjects(subjects) if genre in tag_ids])
+        plan = _plan(book_id, key, have, [genre for genre in genres_for_subjects(
+            subjects, first_year=(dump_year[0] if dump_year else None) or edition_year.get(book_id)) if genre in GENRE_KEYS and genre in tag_ids])
         if book_id in benchmark:
             subjects_of[book_id] = [item for item in subjects if isinstance(item, str)][:15]
             plans[book_id] = plan
@@ -209,7 +216,7 @@ def undo(factory: sessionmaker, tag: str) -> dict:
         raise ValueError("tag must be 1-40 letters, digits, dot, dash or underscore")
     with factory() as session:
         tag_ids = {name: tag_id for tag_id, name in session.execute(
-            select(Tag.id, Tag.name).where(Tag.type == TagType.genre)).all() if name in GENRE_KEYS}
+            select(Tag.id, Tag.name).where(Tag.type == TagType.genre)).all() if name in GENRE_KEYS or name in DROPPED}
         details = [json.loads(detail) for detail in session.scalars(select(CatalogueImportIssue.detail).where(
             CatalogueImportIssue.code == CODE, CatalogueImportIssue.detail.like(f'%"tag":"{tag}"%'))
             .order_by(CatalogueImportIssue.id))]
@@ -263,6 +270,22 @@ def markdown(report: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def works_with_years(config, heartbeat=None):
+    """Like remap_genres.works_from_dump, plus the work's first publication year when the dump record has one."""
+    from data import clean
+    expected = (config.source_manifest.get("files") or {}).get("works")
+    options = {"start_line": 0, "user_agent": config.user_agent, "progress_callback": heartbeat}
+    if expected:
+        options.update(expected_size=expected["size"], expected_md5=expected["md5"])
+    for row in clean.stream_dump(config.works_url, **options):
+        if row.error or not row.record:
+            continue
+        key = clean.work_key(row.record.get("key"))
+        subjects = row.record.get("subjects")
+        if key and isinstance(subjects, list):
+            yield key, subjects, clean.year(row.record.get("first_publish_year")) or clean.year(row.record.get("first_publish_date"))
+
+
 @dataclass
 class DumpSource:
     works_url: str
@@ -294,12 +317,11 @@ def main() -> None:
         if args.undo:
             print(json.dumps(undo(factory, args.undo)))
             return
-        from data.remap_genres import works_from_dump
         from data.sources import resolve_snapshot
         user_agent = os.getenv("CATALOGUE_USER_AGENT", "")
         snapshot = resolve_snapshot(args.snapshot, user_agent=user_agent)
         source = DumpSource(snapshot.url("works"), user_agent, snapshot.manifest())
-        report = retag(factory, works_from_dump(source), apply=args.apply, skip_empty=args.skip_empty, tag=args.tag,
+        report = retag(factory, works_with_years(source), apply=args.apply, skip_empty=args.skip_empty, tag=args.tag,
                        samples=args.samples)
         body = f"Snapshot: {snapshot.identifier}\n\n" + markdown(report)
         if args.report:
