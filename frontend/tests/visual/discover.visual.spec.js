@@ -37,7 +37,7 @@ for (const [theme, width, height] of VARIANTS) {
     await page.getByRole("button", { name: /Sort and filters/ }).click();
     const sheet = page.getByRole("dialog", { name: "Sort and filters" });
     await expect(sheet).toBeVisible();
-    await sheet.evaluate(node => Promise.all(node.getAnimations().map(animation => animation.finished)));
+    await sheet.evaluate(node => Promise.all(node.getAnimations({ subtree: true }).map(animation => animation.finished)));
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await shoot(page, "sheet", width, theme, sheet);
   });
@@ -48,7 +48,7 @@ for (const [theme, width, height] of VARIANTS) {
     await expect(sheet).toBeVisible();
     await sheet.getByRole("checkbox", { name: "Poetry", exact: true }).check();
     // Wait for the sheet's open animation to finish (or its reduced-motion fade) so the picture is of the settled sheet.
-    await sheet.evaluate(node => Promise.all(node.getAnimations().map(animation => animation.finished)));
+    await sheet.evaluate(node => Promise.all(node.getAnimations({ subtree: true }).map(animation => animation.finished)));
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await shoot(page, "genres-sheet", width, theme, sheet);
   });
