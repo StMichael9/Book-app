@@ -47,8 +47,8 @@ const test = base.extend({
 });
 
 // The author page keeps its own grid of book cards; Discover's grid holds BookCard tiles.
-const grid = page => page.locator(".bv-author-page .bv-book-grid");
-const cards = page => grid(page).locator(".bv-book-card");
+const grid = page => page.locator(".bv-author-page .bv-mybooks-grid");
+const cards = page => grid(page).locator(".bvb-card--tile");
 const tiles = page => page.locator(".bv-mybooks-grid .bvb-card--tile");
 const count = page => page.locator(".bv-author-page .bv-page-heading .bv-muted");
 const NOT_FOUND = "This page isn’t on the shelf.";
@@ -62,7 +62,7 @@ test("the author page shows the name, N books and the Browse grid, with no bio o
   await expect(page.getByText("Ignored bio.")).toHaveCount(0);
   await expect(page.locator("img[src*='/a/id/']")).toHaveCount(0);
   expect(app.errors).toEqual([]);
-  const gap = await page.evaluate(() => document.querySelector(".bv-author-page .bv-book-grid").getBoundingClientRect().top - document.querySelector(".bv-author-page .bv-page-heading .bv-muted").getBoundingClientRect().bottom);
+  const gap = await page.evaluate(() => document.querySelector(".bv-author-page .bv-mybooks-grid").getBoundingClientRect().top - document.querySelector(".bv-author-page .bv-page-heading .bv-muted").getBoundingClientRect().bottom);
   expect(Math.abs(gap - 24)).toBeLessThanOrEqual(2);
 });
 
@@ -74,7 +74,7 @@ test("one book says 1 book; no books says only the empty line and shows no grid"
   await expect(page.getByRole("heading", { level: 1, name: "Nobody Yet" })).toBeVisible();
   await expect(page.getByText("No books by this author yet.")).toBeVisible();
   await expect(page.getByText(/\b0 books\b/)).toHaveCount(0);
-  await expect(page.locator(".bv-book-card")).toHaveCount(0);
+  await expect(page.locator(".bvb-card--tile")).toHaveCount(0);
 });
 
 test("paging: page 2 loads, the address holds the page, Back returns to page 1, and a page change scrolls to the top", async ({ page, app: _app }) => {
@@ -121,7 +121,7 @@ test("signed out there are no shelf marks and no library lookup", async ({ page,
   await page.goto("/author/7");
   await expect(cards(page)).toHaveCount(24);
   expect(app.requests.some(request => request.path.startsWith("/me/library"))).toBe(false);
-  await expect(page.locator(".bv-book-card").getByRole("button", { pressed: true })).toHaveCount(0);
+  await expect(page.locator(".bvb-card--tile").getByRole("button", { pressed: true })).toHaveCount(0);
 });
 
 test("a Browse card links its author to the author page; the card still opens the book; no anchor sits inside another", async ({ page, app: _app }) => {

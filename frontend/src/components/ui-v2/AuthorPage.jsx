@@ -3,12 +3,15 @@ import { useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getAuthor, getAuthorBooks } from "../../api/books.js";
 import { useAuth } from "../../hooks/AuthContext.jsx";
-import { BookCard, BookSkeletons, Button, EmptyState } from "./primitives.jsx";
+import { BookSkeletons, Button, EmptyState } from "./primitives.jsx";
+import { Tile, useShelfState } from "./DiscoverPage.jsx";
 import { errorText, useDocumentTitle, useRequest } from "./data.js";
 import "../../styles/ui-v2/author-links.css";
+import "../../styles/ui-v2/library.css";
+import "../../styles/ui-v2/discover.css";
 
-// /author/:id: the author's name, how many books they have here, and those books in the Browse grid, 24 to a page.
-// Signed in, each card carries the same shelf marks as Browse. Nothing else: no bio, no photo.
+// /author/:id: the author's name, how many books they have here, and those books as Discover tiles, 24 to a page.
+// Signed in, each tile carries the same save mark as Discover. Nothing else: no bio, no photo.
 export default function AuthorPage({ notFound }) {
   const { id } = useParams();
   const auth = useAuth();
@@ -19,6 +22,7 @@ export default function AuthorPage({ notFound }) {
   const author = useRequest(() => getAuthor(id), `author:${id}`, valid);
   const books = useRequest(() => getAuthorBooks(id, page), `author-books:${scope}:${id}:${page}`, valid && !auth.isLoading);
   const name = author.data?.name;
+  useShelfState((books.data?.items || []).map(book => book.id).filter(Number.isSafeInteger));
   useDocumentTitle(name);
   useEffect(() => { if (valid && !name) document.title = "Author · Bookvane"; }, [valid, name]);
   if (!valid || author.error?.status === 404) return notFound;
@@ -40,7 +44,7 @@ export default function AuthorPage({ notFound }) {
       : books.loading ? <BookSkeletons count={10} />
       : books.error ? <EmptyState title="The books couldn’t load." error action={<Button onClick={books.retry}>Try again</Button>}>{errorText(books.error, "Please try again.")}</EmptyState>
       : items.length ? <>
-        <div className="bv-book-grid">{items.map((book, index) => <BookCard key={book.id} book={book} priority={index < 5} />)}</div>
+        <ul className="bv-mybooks-grid">{items.map((book, index) => <Tile key={book.id} book={book} priority={index < 5} from={`/author/${id}${page > 1 ? `?page=${page}` : ""}`} />)}</ul>
         <div className="bv-pagination"><span>Showing {((page - 1) * size + 1).toLocaleString()}–{Math.min(page * size, total).toLocaleString()} of {total.toLocaleString()}</span>
           {pages > 1 && <nav aria-label="Results pages"><Button variant="secondary" disabled={page <= 1} onClick={() => movePage(page - 1)}><ArrowLeft aria-hidden="true" /><span>Previous</span></Button><span aria-current="page">Page {page} of {pages.toLocaleString()}</span><Button variant="secondary" disabled={page >= pages} onClick={() => movePage(page + 1)}><span>Next</span><ArrowRight aria-hidden="true" /></Button></nav>}
         </div>

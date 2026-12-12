@@ -498,6 +498,7 @@ test("a pin change the server refuses leaves the list as it was and says so", as
 });
 
 test("Edit shows only for Pinned: it is gone on the other chips", async ({ page, app }) => {
+  app.entries = shelf(14); // a shelf big enough that the padded row leaves books for the other chips
   app.pins = [pin(1)];
   await page.goto("/home");
   await expect(upNextOf(page).getByRole("button", { name: "Edit", exact: true })).toBeVisible();
@@ -689,7 +690,7 @@ test("a book that is lent out is left out of Suggested, and a pinned lent book o
   app.pins = [pin(1), pin(2)];
   await page.reload();
   const pinned = upNextOf(page).locator(".bvb-card--tile");
-  await expect(pinned).toHaveCount(2);
+  await expect(pinned).toHaveCount(6); // two pins, then the row is filled from the suggestions
   await expect(pinned.first()).toContainText(TITLES[0]);
   await expect(upNextOf(page).getByRole("button", { name: /^Start reading/ })).toHaveCount(0);
 });

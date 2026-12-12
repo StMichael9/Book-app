@@ -26,7 +26,7 @@ import "../../styles/ui-v2/discover.css";
 const books = count => `${count.toLocaleString()} ${count === 1 ? "book" : "books"}`;
 
 // One tile: the BookCard with the save mark (Want to read) on the cover. The book is warmed while the pointer, a touch or the focus is near.
-function Tile({ book, line, priority, from }) {
+export function Tile({ book, line, priority, from }) {
   const library = useUserBooks(), reader = useReader(), node = useRef(null);
   useEffect(() => {
     if (!node.current || typeof IntersectionObserver === "undefined" || !Number.isSafeInteger(book.id)) return undefined;
@@ -45,7 +45,7 @@ function Tile({ book, line, priority, from }) {
 }
 
 // Which of the visible books the reader already has: asked once per set of books, as everywhere else.
-function useShelfState(ids) {
+export function useShelfState(ids) {
   const auth = useAuth(), library = useUserBooks(), { mode, loadVisibleBooks } = library, key = ids.join(",");
   useEffect(() => { if (auth.isAuthenticated && mode === "v3" && ids.length) loadVisibleBooks(ids).catch(() => {}); }, [auth.isAuthenticated, auth.sessionGeneration, mode, loadVisibleBooks, key]); // eslint-disable-line react-hooks/exhaustive-deps
   const reader = useReader();
