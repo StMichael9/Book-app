@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-// Lending (T75B): the loan block on the book page, its sheets, share and the borrower's page. Every API request is intercepted.
+// Lending (T75B): Lend this book and I borrowed this in the book page's ⋯ menu (Book shape), the loan rows, its sheets, share and the borrower's page. Every API request is intercepted.
 const book = id => ({ id, title: `Lending fixture ${id}`, authors: [{ id: 1, name: "Fixture Author" }], tags: [], isbn13: null, description: "A fixture.",
   published_year: 2001, page_count: 200, cover_image_url: null, english_title: null });
 const SHOTS = "../.bv-shots/lending";
@@ -57,13 +57,18 @@ async function mock(page, { signedIn = true, shelf = { 5: { entry_id: 50, is_own
 const lent = (extra = {}) => ({ id: "loan-a", direction: "lent", person_name: "Sam", started_on: "2026-12-03", due_on: "2027-01-03", overdue: false, said_back: false, has_link: false, entry_id: 50, ended_on: null, title: "Lending fixture 5", book_id: 5, cover_image_url: "/cover.svg", authors: ["Fixture Author"], ...extra });
 const borrowed = (extra = {}) => ({ id: "loan-b", direction: "borrowed", person_name: "Ana", started_on: "2026-11-28", due_on: "2026-12-20", overdue: false, said_back: false, has_link: false, entry_id: 50, ended_on: null, title: "Lending fixture 5", book_id: 5, cover_image_url: "/cover.svg", authors: ["Fixture Author"], ...extra });
 const block = page => page.getByRole("region", { name: "Lending" });
+// The book page keeps lending in its ⋯ menu; the menu closes before the sheet opens.
+const options = page => page.getByRole("button", { name: /^Options for Lending fixture/ });
+const pick = async (page, name) => { await options(page).click(); await page.getByRole("menuitem", { name, exact: true }).click(); };
+const rowMenu = (page, name) => block(page).getByRole("button", { name: `Options for ${name}` });
 
 test("an owned book offers both pills; lending, sharing, stop sharing and returning work end to end", async ({ page }) => {
   const state = await mock(page);
   await page.goto("/book/5");
-  await expect(block(page).getByRole("button", { name: "Lend this book" })).toBeVisible();
-  await expect(block(page).getByRole("button", { name: "I borrowed this" })).toBeVisible();
-  await block(page).getByRole("button", { name: "Lend this book" }).click();
+  await options(page).click();
+  await expect(page.getByRole("menuitem", { name: "Lend this book" })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "I borrowed this" })).toBeVisible();
+  await page.getByRole("menuitem", { name: "Lend this book" }).click();
   const sheet = page.getByRole("dialog", { name: "Lend this book" });
   await expect(sheet.getByText("Only you can see this name.")).toBeVisible();
   await expect(sheet.getByLabel("Who’s borrowing it?")).toBeFocused();
@@ -83,13 +88,17 @@ test("an owned book offers both pills; lending, sharing, stop sharing and return
   await message.getByRole("button", { name: "Close", exact: true }).click();
   await expect(block(page).getByText("Lent to Sam", { exact: true })).toBeVisible();
   await expect(block(page).getByText("since 21 Nov · due back 3 Jan 2027")).toBeVisible();
-  await expect(block(page).getByRole("button", { name: "Lend this book" })).toHaveCount(0);
+  await options(page).click();
+  await expect(page.getByRole("menuitem", { name: "Lend this book" })).toHaveCount(0);
+  await page.keyboard.press("Escape");
   await block(page).getByRole("button", { name: "Stop sharing" }).click();
   await expect(block(page).getByRole("button", { name: "Stop sharing" })).toHaveCount(0);
   expect(state.requests.some(request => request.method === "DELETE" && request.path === "/me/loans/loan-1/share")).toBe(true);
   await block(page).getByRole("button", { name: "Returned" }).click();
-  await expect(block(page).getByRole("button", { name: "Lend this book" })).toBeVisible();
-  await expect(block(page).getByRole("heading", { name: "Past loans" })).toBeVisible();
+  await options(page).click();
+  await expect(page.getByRole("menuitem", { name: "Lend this book" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(block(page).getByText("Past loans", { exact: true })).toBeVisible();
   await expect(block(page).getByText(/^Lent to Sam · .* – /)).toBeVisible();
   expect(state.errors).toEqual([]);
 });
@@ -105,11 +114,14 @@ test("Web Share carries the message when the browser has it", async ({ page }) =
 
 test("a book that isn’t owned offers only I borrowed this; a borrowed book from the page saves it with book_id", async ({ page }) => {
   const state = await mock(page);
-  await page.goto("/book/6");
-  await expect(block(page).getByRole("button", { name: "Lend this book" })).toHaveCount(0);
-  await page.goto("/book/7");
-  await expect(block(page).getByRole("button", { name: "Lend this book" })).toHaveCount(0);
-  await block(page).getByRole("button", { name: "I borrowed this" }).click();
+  for (const id of [6, 7]) {
+    await page.goto(`/book/${id}`);
+    await options(page).click();
+    await expect(page.getByRole("menuitem", { name: "I borrowed this" })).toBeVisible();
+    await expect(page.getByRole("menuitem", { name: "Lend this book" })).toHaveCount(0);
+    await page.keyboard.press("Escape");
+  }
+  await pick(page, "I borrowed this");
   const sheet = page.getByRole("dialog", { name: "I borrowed this" });
   await sheet.getByLabel("Who lent it to you?").fill("Ana");
   await expect(sheet.getByText("Only you can see this name.")).toHaveCount(0);
@@ -120,7 +132,7 @@ test("a book that isn’t owned offers only I borrowed this; a borrowed book fro
   expect(create.body).toMatchObject({ direction: "borrowed", person_name: "Ana", book_id: 7, due_on: "2026-12-20" });
   expect(create.body.entry_id).toBeUndefined();
   await block(page).getByRole("button", { name: "Given back" }).click();
-  await expect(block(page).getByRole("heading", { name: "Past loans" })).toBeVisible();
+  await expect(block(page).getByText("Past loans", { exact: true })).toBeVisible();
 });
 
 test("overdue shows the chip and Remind; said back shows its own card; a retry sends the same request id", async ({ page }) => {
@@ -138,43 +150,43 @@ test("overdue shows the chip and Remind; said back shows its own card; a retry s
   await expect(block(page).getByRole("button", { name: /Send Sam a link|Remind/ })).toHaveCount(0);
 });
 
-test("a lent and a borrowed loan show as two cards, the lent one first; Edit changes the name, Delete removes", async ({ page }) => {
+test("a lent and a borrowed loan show as two rows, the lent one first; Edit changes the name, Delete removes", async ({ page }) => {
   const state = await mock(page, { loans: [borrowed(), lent()] });
   await page.goto("/book/5");
-  const cards = block(page).locator(".bv-loan-card");
-  await expect(cards).toHaveCount(2);
-  await expect(cards.first()).toContainText("Lent to Sam");
-  await expect(cards.last()).toContainText("Borrowed from Ana");
-  await expect(cards.last()).toContainText("since 28 Nov · give back by 20 Dec");
-  await cards.first().getByRole("button", { name: /More actions for Lent to Sam/ }).click();
+  const titles = block(page).getByRole("button", { name: /^Options for (Lent to|Borrowed from) / });
+  await expect(titles).toHaveCount(2);
+  await expect(titles.first()).toHaveAccessibleName("Options for Lent to Sam");
+  await expect(titles.last()).toHaveAccessibleName("Options for Borrowed from Ana");
+  await expect(block(page).getByText("since 28 Nov · give back by 20 Dec")).toBeVisible();
+  await rowMenu(page, "Lent to Sam").click();
   await page.getByRole("menuitem", { name: "Edit" }).click();
   const sheet = page.getByRole("dialog", { name: "Edit" });
   await sheet.getByLabel("Who’s borrowing it?").fill("Samuel");
   await sheet.getByRole("button", { name: "Save", exact: true }).click();
   await expect(block(page).getByText("Lent to Samuel")).toBeVisible();
   expect(state.requests.find(request => request.method === "PATCH").body).toEqual({ person_name: "Samuel" });
-  await cards.last().getByRole("button", { name: /More actions for Borrowed from Ana/ }).click();
+  await rowMenu(page, "Borrowed from Ana").click();
   await page.getByRole("menuitem", { name: "Delete" }).click();
   const confirm = page.getByRole("dialog", { name: "Delete this loan?" });
   await expect(confirm.getByText("This can’t be undone.")).toBeVisible();
   await confirm.getByRole("button", { name: "Cancel" }).click();
-  await expect(cards).toHaveCount(2);
+  await expect(titles).toHaveCount(2);
   expect(state.requests.some(request => request.method === "DELETE" && request.path === "/me/loans/loan-b")).toBe(false);
-  await cards.last().getByRole("button", { name: /More actions for Borrowed from Ana/ }).click();
+  await rowMenu(page, "Borrowed from Ana").click();
   await page.getByRole("menuitem", { name: "Delete" }).click();
   await page.getByRole("dialog", { name: "Delete this loan?" }).getByRole("button", { name: "Delete", exact: true }).click();
-  await expect(cards).toHaveCount(1);
+  await expect(titles).toHaveCount(1);
   expect(state.requests.some(request => request.method === "DELETE" && request.path === "/me/loans/loan-b")).toBe(true);
 });
 
-test("the sheet closes back to the button that opened it, and Escape cancels", async ({ page }) => {
+test("the sheet closes back to the ⋯ button that opened it, and Escape cancels", async ({ page }) => {
   await mock(page);
   await page.goto("/book/5");
-  const open = block(page).getByRole("button", { name: "Lend this book" });
-  await open.click();
+  await pick(page, "Lend this book");
+  await expect(page.getByRole("dialog", { name: "Lend this book" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(open).toBeFocused();
+  await expect(options(page)).toBeFocused();
 });
 
 const privateLoan = (extra = {}) => lent({ id: "loan-p", entry_id: 90, title: "A private diary", book_id: null, cover_image_url: null, authors: ["Me"], person_name: "Lee", ...extra });
@@ -258,11 +270,12 @@ for (const [name, width, height] of [["390", 390, 844], ["1440", 1440, 900]]) {
       await page.emulateMedia({ colorScheme: theme });
       await mock(page, { loans: [lent({ has_link: true }), borrowed()] });
       await page.goto("/book/5");
-      await expect(block(page).locator(".bv-loan-card")).toHaveCount(2);
+      await expect(block(page).getByRole("button", { name: /^Options for (Lent to|Borrowed from) / })).toHaveCount(2);
       expect(await page.evaluate(() => [...document.querySelectorAll("body *")].filter(node => node.getBoundingClientRect().right > window.innerWidth + 1).map(node => `${node.tagName}.${node.className}`).slice(0, 5))).toEqual([]);
       await block(page).screenshot({ path: `${SHOTS}/block-${name}-${theme}.png` });
-      await block(page).getByRole("button", { name: /More actions for Lent to Sam/ }).click();
-      await page.getByRole("menuitem", { name: "Edit" }).click();
+      await rowMenu(page, "Lent to Sam").click();
+      // A phone's menu is a sheet of rows (buttons); a desktop's is a popover of menu items.
+      await (width < 700 ? page.getByRole("button", { name: "Edit", exact: true }) : page.getByRole("menuitem", { name: "Edit" })).click();
       await expect(page.getByRole("dialog", { name: "Edit" })).toBeVisible();
       await page.waitForTimeout(400);
       await page.screenshot({ path: `${SHOTS}/sheet-${name}-${theme}.png` });
@@ -283,11 +296,11 @@ test("320px at 200% text: nothing runs off the page, with the block and an open 
   await mock(page, { loans: [lent({ has_link: true, person_name: "Bartholomew Longname" }), borrowed()] });
   await page.goto("/book/5");
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
-  await expect(block(page).locator(".bv-loan-card")).toHaveCount(2);
+  await expect(block(page).getByRole("button", { name: /^Options for (Lent to|Borrowed from) / })).toHaveCount(2);
   const wide = () => page.evaluate(() => [...document.querySelectorAll("body *")].filter(node => !node.closest("dialog:not([open])") && node.getBoundingClientRect().right > window.innerWidth + 1 && getComputedStyle(node).position !== "fixed").map(node => `${node.tagName}.${node.className}`).slice(0, 5));
   expect(await wide()).toEqual([]);
-  await block(page).getByRole("button", { name: /More actions for Lent to/ }).click();
-  await page.getByRole("menuitem", { name: "Edit" }).click();
+  await block(page).getByRole("button", { name: /^Options for Lent to/ }).click();
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
   await page.waitForTimeout(400);
   expect(await wide()).toEqual([]);
   await expect(page.getByRole("dialog", { name: "Edit" }).getByRole("button", { name: "Save" })).toBeVisible();
@@ -296,7 +309,9 @@ test("320px at 200% text: nothing runs off the page, with the block and an open 
 test("the keyboard alone can lend: Enter opens the sheet, the name field has focus, Enter saves", async ({ page }) => {
   const state = await mock(page);
   await page.goto("/book/5");
-  await block(page).getByRole("button", { name: "Lend this book" }).focus();
+  await options(page).focus();
+  await page.keyboard.press("Enter");
+  await page.getByRole("menuitem", { name: "Lend this book" }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByLabel("Who’s borrowing it?")).toBeFocused();
   await page.keyboard.type("Kim");
@@ -318,7 +333,7 @@ test("the borrower's page says A reader when the lender has no first name", asyn
 test("an empty name shows a field error, takes focus and sends nothing", async ({ page }) => {
   const state = await mock(page);
   await page.goto("/book/5");
-  await block(page).getByRole("button", { name: "Lend this book" }).click();
+  await pick(page, "Lend this book");
   const sheet = page.getByRole("dialog", { name: "Lend this book" });
   await sheet.getByRole("button", { name: "Lend", exact: true }).click();
   await expect(sheet.getByText("Add a name.", { exact: true })).toBeVisible();
@@ -333,7 +348,7 @@ test("a due date the API refuses as before the start says so on the date field",
   const state = await mock(page);
   state.dueBeforeStart = true;
   await page.goto("/book/5");
-  await block(page).getByRole("button", { name: "Lend this book" }).click();
+  await pick(page, "Lend this book");
   const sheet = page.getByRole("dialog", { name: "Lend this book" });
   await sheet.getByLabel("Who’s borrowing it?").fill("Sam");
   await sheet.getByLabel("Due back (optional)").fill("2020-01-01");

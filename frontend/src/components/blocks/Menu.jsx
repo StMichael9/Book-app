@@ -10,12 +10,13 @@ import { useIsPhone } from "./useIsPhone.js";
 // of rows. A destructive item always goes last, in the danger tone, after a divider. Esc and an outside tap close it, and focus returns to
 // the trigger. Trigger names read "Options for {thing}".
 // An item may carry a `detail` line, an `icon` (a row icon on phones) and a `to` (it opens that page instead of calling onSelect).
+// An item with `divider` has a divider above it in the popover (the book page's Share); the phone sheet's rows already separate themselves.
 const ordered = items => [...items.filter(item => !item.danger), ...items.filter(item => item.danger)];
 
 function MenuItems({ items, onPick }) {
   const list = ordered(items);
   return list.map((item, index) => <div key={item.id} role="none">
-    {item.danger && index > 0 && !list[index - 1].danger && <hr className="bvb-menu-divider" role="separator" />}
+    {index > 0 && (item.divider || (item.danger && !list[index - 1].danger)) && <hr className="bvb-menu-divider" role="separator" />}
     <button type="button" role="menuitem" className={`bvb-menu-item bvb-tap${item.danger ? " is-danger" : ""}`} onClick={() => onPick(item)}>
       {item.detail ? <span className="bvb-menu-text"><span>{item.label}</span><small>{item.detail}</small></span> : item.label}</button>
   </div>);
