@@ -118,10 +118,13 @@ test("a reader with no name sees just Home", async ({ page, app }) => {
 test("a book's page offers Pin to Up next and Unpin", async ({ page, app }) => {
   app.pins = [];
   await page.goto("/book/1");
-  await page.getByRole("button", { name: "Pin to Up next" }).click();
+  const options = page.getByRole("button", { name: /^Options for / });
+  await options.click();
+  await page.getByRole("menuitem", { name: "Pin to Up next" }).click();
   await expect.poll(() => app.requests.filter(request => request.method === "PUT").at(-1)?.body).toEqual({ entry_ids: [101] });
-  await expect(page.getByRole("button", { name: "Unpin", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Unpin", exact: true }).click();
+  await options.click();
+  await expect(page.getByRole("menuitem", { name: "Unpin", exact: true })).toBeVisible();
+  await page.getByRole("menuitem", { name: "Unpin", exact: true }).click();
   await expect.poll(() => app.requests.filter(request => request.method === "PUT").at(-1)?.body).toEqual({ entry_ids: [] });
 });
 
