@@ -46,7 +46,7 @@
 .bv-root .bvb-card { min-width: 0; }
 .bv-root .bvb-card--tile { width: var(--bvb-cover-w, var(--bv-cover-m)); display: grid; gap: var(--bv-space-1); align-content: start; }
 .bv-root .bvb-card--tile.bvb-card--compact { --bvb-cover-w: var(--bv-cover-s); }
-.bv-root .bvb-card-coverwrap { position: relative; width: var(--bvb-cover-w, var(--bv-cover-m)); }
+.bv-root .bvb-card-coverwrap { position: relative; }
 .bv-root .bvb-card-cover { display: block; border-radius: var(--bv-r-cover); }
 .bv-root .bvb-card-title { font: 400 var(--bv-fs-title)/1.25 var(--bv-display); margin: 0; overflow-wrap: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .bv-root .bvb-card-title a { color: inherit; display: inline-block; min-height: var(--bv-hit); padding-block: var(--bv-space-2); margin-block: calc(var(--bv-space-2) * -1); }
