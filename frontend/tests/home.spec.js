@@ -215,15 +215,6 @@ test("a cover the image cache refuses falls back to Open Library at once, and a 
 });
 
 
-// T91 quarantine (Discover redesign): the approved Discover spec (section 2) shows the count in every state, so "no catalogue total" is superseded.
-test.fixme("Discover shows no catalogue total", async ({ page, app }) => {
-  await page.goto("/browse?view=all");
-  await expect(page.getByRole("heading", { name: "Books to explore" })).toBeVisible();
-  await expect(page.getByText(/47,248/)).toHaveCount(0);
-  await expect(page.getByText(/Page 1 of/)).toBeVisible();
-  expect(app.errors).toEqual([]);
-});
-
 // Design review: HOME_POLISH_SHOTS=1 writes ../.bv-shots/home-polish.
 
 test("Back on a book page returns to the page before it, and a direct link falls back to Discover", async ({ page, app: _app }) => {
@@ -253,8 +244,7 @@ test("Back on a book page returns to Discover", async ({ page, app: _app }) => {
   await expect(page).toHaveURL(/\/browse\?view=all$/);
 });
 
-// T91 quarantine (Discover redesign): the new Discover tiles drop the approved shelf note and its link from the save mark; needs a product call.
-test.fixme("Discover's shelf note is said once, out of sight", async ({ page, app: _app }) => {
+test("Discover's shelf note is said once, out of sight", async ({ page, app: _app }) => {
   await page.goto("/browse?view=all");
   await expect(page.locator(".bvb-card--tile").first()).toBeVisible();
   await expect(page.getByText("Tap the mark to save a book to Want to read.")).toHaveCount(1);
@@ -726,7 +716,7 @@ test("For you joins the chips once its books arrive: reason lines, the save mark
   await expect(tiles.nth(1)).toContainText("More by Writer 32");
   await expect(tiles.nth(2).locator(".bvb-card-meta")).toHaveCount(0);
   await expect(upNextOf(page).getByRole("button", { name: /^Start reading/ })).toHaveCount(0);
-  await expect(tiles.first().getByRole("link", { name: "Brightly Woven" })).toHaveAttribute("href", "/book/31");
+  await expect(tiles.first().getByRole("link", { name: "Brightly Woven", exact: true })).toHaveAttribute("href", "/book/31");
   const mark = tiles.first().getByRole("button", { name: "Want to read: Brightly Woven" });
   await expect(mark).toHaveAttribute("aria-pressed", "false");
   expect(await page.locator("a a, a button").count()).toBe(0);
