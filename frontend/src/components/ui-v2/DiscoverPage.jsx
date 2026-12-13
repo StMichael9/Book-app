@@ -132,6 +132,13 @@ export function BrowsePage() {
   const typed = book || query;
   const [searchDraft, setSearchDraft] = useState({ typed, value: typed });
   if (searchDraft.typed !== typed) setSearchDraft({ typed, value: typed });
+  // Back and Forward put the search box back to what the address says. The router can skip rendering an in-between page when the reader
+  // goes Back quickly, and then the box would keep the text typed on a page it never showed (empty, with the results of a search).
+  useEffect(() => {
+    const follow = () => { const read = readBrowseQuery(new URLSearchParams(window.location.search), false), now = read.book || read.query; setSearchDraft({ typed: now, value: now }); };
+    window.addEventListener("popstate", follow);
+    return () => window.removeEventListener("popstate", follow);
+  }, []);
   const draft = searchDraft.value;
   const setDraft = value => setSearchDraft(current => ({ ...current, value }));
   const [sheet, setSheet] = useState(false), [genreSheet, setGenreSheet] = useState(false);
