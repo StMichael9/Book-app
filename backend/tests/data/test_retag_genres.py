@@ -190,7 +190,7 @@ def test_r5_the_stray_adventure_genre_is_removed_and_undo_puts_it_back(tool, app
     assert tool.genres_of(book).get("adventure") is True
 
 
-def test_r4_only_a_dump_first_publish_year_takes_classics_away(tool, app_modules):
+def test_r4_is_off_so_classics_is_never_taken_away(tool, app_modules):
     models = app_modules["models"]
     modern, old, edition_year, unknown = (tool.book(f"Classic {n}", ["C. Writer"]) for n in "ABCD")
     tool.db.add(models.Edition(book_id=edition_year.id, source_id="/books/OL94001M", publication_date="March 2015"))
@@ -200,7 +200,7 @@ def test_r4_only_a_dump_first_publish_year_takes_classics_away(tool, app_modules
         tool.link(book, "classics")
     run(tool, [(modern.source_id, CLASSIC, 2017), (old.source_id, CLASSIC, 1847), (edition_year.source_id, CLASSIC),
                (unknown.source_id, CLASSIC)], apply=True, tag="t94r4")
-    assert "classics" not in tool.genres_of(modern) and "classics" in tool.genres_of(old)
+    assert "classics" in tool.genres_of(modern) and "classics" in tool.genres_of(old)    # R4 off: Open Library years are unreliable
     assert "classics" in tool.genres_of(edition_year)                             # a modern edition says nothing of the work's age
     assert "classics" in tool.genres_of(unknown)                                  # no first-publish year: Classics stays
 

@@ -36,6 +36,9 @@ from models import Book, CatalogueImportIssue, Tag, TagType, book_tags
 CODE = "retag_genre"
 DROPPED = ("adventure",)   # T94 R5: a genre-type tag that is not one of the 28; its subject-derived links are removed, never re-added
 CHUNK = 2000  # changed books per write
+# R4 (Classics only before 1980) is off: Open Library's first_publish year is often a reprint year (Wuthering Heights, Othello,
+# Middlemarch all read as modern), so the dry run of 13 Dec stripped real classics. Michael, 13 Dec: apply without it.
+R4_ON = False
 TAG = re.compile(r"[A-Za-z0-9_.-]{1,40}")
 BENCHMARK_ID = 1977  # Murder on the Orient Express
 BENCHMARK_TITLES = (
@@ -71,7 +74,7 @@ def _rule_removals(current: dict[str, bool], new: list[str], subjects, year: int
             gone.append(genre)
         elif genre == "history" and _fiction(subjects):                                            # R3
             gone.append(genre)
-        elif genre == "classics" and year is not None and year >= CLASSICS_BEFORE:                 # R4: a real first-publication year only
+        elif R4_ON and genre == "classics" and year is not None and year >= CLASSICS_BEFORE:                 # R4: a real first-publication year only
             gone.append(genre)
     return gone
 
