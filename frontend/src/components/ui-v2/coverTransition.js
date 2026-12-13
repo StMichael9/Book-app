@@ -9,7 +9,7 @@ export function coverTransition(event, navigate, to, state) {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   if (typeof document === "undefined" || typeof document.startViewTransition !== "function") return;
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-  const cover = event.currentTarget.closest(".bv-book-card")?.querySelector(".bv-cover");
+  const cover = event.currentTarget.closest(".bv-book-card, .bvb-card")?.querySelector(".bv-cover");
   if (!cover) return;
   event.preventDefault();
   // Only the tapped cover carries the name on the way out; the book page's cover takes it on the way in (CSS, under .bv-vt-cover).
