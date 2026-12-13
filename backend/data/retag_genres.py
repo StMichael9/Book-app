@@ -5,13 +5,13 @@
     python -m data.retag_genres --mode production --undo TAG
 
 Reads CATALOGUE_DATABASE_URL. Open Library subjects are not kept in our database, so, like `remap_genres`, this streams the same
-pinned works dump once (never saved) and looks up only the works we hold. For each book it REPLACES the subject-derived genre
-links (`book_tags.source_managed = true`: every path that writes genre links, the importer, the on-demand gate and the remap,
-sets it) with what `data.taxonomy.genres_for_subjects` gives now, at most three in all. Links that are not subject-derived
-(`source_managed = false`) are never touched; they are counted, and they use up part of the cap of three.
+pinned works dump once (never saved) and looks up only the works we hold. It only REMOVES, and only what rules R1-R5 target:
+Children's on a young adult or "juvenile"-only book, History on fiction, Classics on a work first published in or after 1980 (the
+dump's first_publish year only; no year keeps Classics), and the stray `adventure` tag. It never adds a genre and never touches
+any other genre. Only subject-derived links (`book_tags.source_managed = true`) are removed.
 
-A book whose work has no subjects in the dump is left alone and counted. A book whose new result is empty would lose its
-subject-derived genres: a dry run lists those (counts per genre and samples) and `--skip-empty` makes apply leave them as they are.
+A book whose work has no subjects in the dump is left alone and counted. A book that would end with no genre is listed in a dry
+run (counts per genre and samples) and `--skip-empty` makes apply leave it as it is.
 Each changed book writes one `catalogue_import_issues` row (code `retag_genre`) with the genres removed and added, so
 `--undo TAG` can put them back. Nothing here is meant for a public log.
 """
@@ -26,12 +26,12 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-from sqlalchemy import Integer, cast, column, create_engine, delete, func, insert, select, values
+from sqlalchemy import Integer, column, create_engine, delete, func, insert, select, values
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session, sessionmaker
 
 from data.taxonomy import CLASSICS_BEFORE, GENRE_KEYS, MAX_GENRES_PER_BOOK, _is_fiction, _subject_key, genres_for_subjects
-from models import Book, CatalogueImportIssue, Edition, Tag, TagType, book_tags
+from models import Book, CatalogueImportIssue, Tag, TagType, book_tags
 
 CODE = "retag_genre"
 DROPPED = ("adventure",)   # T94 R5: a genre-type tag that is not one of the 28; its subject-derived links are removed, never re-added
@@ -55,18 +55,34 @@ class Plan:
     loses_all: bool = False
 
 
-def _plan(book_id: int, work_key: str, current: dict[str, bool], new: list[str]) -> Plan:
-    """What the replace does to one book. `current` maps its genre to source_managed."""
-    dropped = [genre for genre, managed in current.items() if managed and genre in DROPPED]
-    before, current = list(current), {genre: managed for genre, managed in current.items() if genre not in dropped}
-    kept = [genre for genre, managed in current.items() if not managed]
-    room = max(0, MAX_GENRES_PER_BOOK - len(kept))
-    target = [genre for genre in new if genre not in kept][:room]
+def _juvenile(subjects) -> bool:
+    return any("juvenile" in _subject_key(item) for item in subjects if isinstance(item, str))
+
+
+def _rule_removals(current: dict[str, bool], new: list[str], subjects, year: int | None) -> list[str]:
+    """The subject-derived genres a book loses to rules R1-R5, and nothing else (the clean-up never adds a genre and never removes one
+    a rule does not target). `new` is what the taxonomy gives now, `year` the work's first_publish year from the dump (None if unknown)."""
+    managed = [genre for genre, is_managed in current.items() if is_managed]
+    gone = []
+    for genre in managed:
+        if genre == "adventure":                                                                   # R5
+            gone.append(genre)
+        elif genre == "childrens" and "childrens" not in new and ("young_adult" in new or _juvenile(subjects)):   # R1, R2
+            gone.append(genre)
+        elif genre == "history" and _fiction(subjects):                                            # R3
+            gone.append(genre)
+        elif genre == "classics" and year is not None and year >= CLASSICS_BEFORE:                 # R4: a real first-publication year only
+            gone.append(genre)
+    return gone
+
+
+def _plan(book_id: int, work_key: str, current: dict[str, bool], removals: list[str]) -> Plan:
+    """What the clean-up does to one book: its links minus `removals` (managed links only). Nothing is added."""
+    before = list(current)
+    removed = [genre for genre in removals if current.get(genre)]
+    after = [genre for genre in before if genre not in removed]
     managed_now = [genre for genre, managed in current.items() if managed]
-    removed = [genre for genre in managed_now if genre not in target] + dropped
-    added = [genre for genre in target if genre not in current]
-    after = kept + [genre for genre in managed_now if genre in target] + added
-    return Plan(book_id, work_key, before, after, removed, added, loses_all=bool(managed_now) and not after)
+    return Plan(book_id, work_key, before, after, removed, [], loses_all=bool(managed_now) and not after)
 
 
 def _detail(tag: str, plan: Plan, removed: list[str], added: list[str]) -> str:
@@ -110,10 +126,10 @@ def _fiction(subjects) -> bool:
 
 # Which rule explains a change on a top book (a book can show under several): judged from what it lost and its subjects/year.
 RULES = {
-    "R1 young adult wins over Children's": lambda d: "childrens" in d[2].removed and "young_adult" in d[2].after,
-    "R2 juvenile is weak for Children's": lambda d: "childrens" in d[2].removed and "young_adult" not in d[2].after,
+    "R1 young adult wins over Children's": lambda d: "childrens" in d[2].removed and "young_adult" in d[3],
+    "R2 juvenile is weak for Children's": lambda d: "childrens" in d[2].removed and "young_adult" not in d[3],
     "R3 no History on fiction": lambda d: "history" in d[2].removed and _fiction(d[0]),
-    "R4 Classics only before 1980": lambda d: "classics" in d[2].removed and (d[1] or 0) >= CLASSICS_BEFORE,
+    "R4 Classics only before 1980": lambda d: "classics" in d[2].removed and d[1] is not None and d[1] >= CLASSICS_BEFORE,
     "R5 stray adventure dropped": lambda d: "adventure" in d[2].removed,
 }
 
@@ -145,9 +161,6 @@ def retag(factory: sessionmaker, rows, *, apply: bool = False, skip_empty: bool 
         tag_ids = {name: tag_id for tag_id, name in session.execute(
             select(Tag.id, Tag.name).where(Tag.type == TagType.genre)).all() if name in GENRE_KEYS or name in DROPPED}
         names = {tag_id: name for name, tag_id in tag_ids.items()}
-        # the earliest year any edition we hold was published: the age of a book whose dump record has no first_publish_date (Classics, R4)
-        edition_year = dict(session.execute(select(Edition.book_id, func.min(cast(func.substring(
-            Edition.publication_date, r"\m(1[0-9]{3}|20[0-9]{2})\M"), Integer))).group_by(Edition.book_id)).all())
         current: dict[int, dict[str, bool]] = {}
         link_rows = session.execute(select(book_tags.c.book_id, book_tags.c.tag_id, book_tags.c.source_managed)
                                     .where(book_tags.c.tag_id.in_(list(names)))).all()
@@ -175,7 +188,7 @@ def retag(factory: sessionmaker, rows, *, apply: bool = False, skip_empty: bool 
     pending: list[Plan] = []
     top_set = set(top)
     after_of: dict[int, list[str]] = {}          # the genres each book ends with (what apply would leave), for the coverage tables
-    top_detail: dict[int, tuple] = {}            # top books that change or end empty: (subjects, year used), for the rule samples
+    top_detail: dict[int, tuple] = {}            # top books that change or end empty: (subjects, year used, plan, new genres), for the rule samples
     written = [0, 0]
     done: set[int] = set()
 
@@ -193,12 +206,12 @@ def retag(factory: sessionmaker, rows, *, apply: bool = False, skip_empty: bool 
         done.add(book_id)
         counts["books_seen"] += 1
         have = current.get(book_id, {})
-        year = (dump_year[0] if dump_year else None) or edition_year.get(book_id)
-        plan = _plan(book_id, key, have, [genre for genre in genres_for_subjects(subjects, first_year=year)
-                                          if genre in GENRE_KEYS and genre in tag_ids])
+        year = dump_year[0] if dump_year else None   # R4 uses the dump's first_publish year only; unknown keeps Classics
+        new = [genre for genre in genres_for_subjects(subjects, first_year=year) if genre in GENRE_KEYS]
+        plan = _plan(book_id, key, have, _rule_removals(have, new, subjects, year))
         after_of[book_id] = list(have) if (plan.loses_all and skip_empty) else plan.after
         if book_id in top_set and (plan.removed or plan.added or not plan.after):
-            top_detail[book_id] = ([item for item in subjects if isinstance(item, str)][:15], year, plan)
+            top_detail[book_id] = ([item for item in subjects if isinstance(item, str)][:15], year, plan, new)
         if book_id in benchmark:
             subjects_of[book_id] = [item for item in subjects if isinstance(item, str)][:15]
             plans[book_id] = plan
@@ -247,7 +260,7 @@ def retag(factory: sessionmaker, rows, *, apply: bool = False, skip_empty: bool 
     with factory() as session:
         titles = dict(session.execute(select(Book.id, Book.title).where(Book.id.in_(want))).all()) if want else {}
         rows_read += len(titles)
-    for book_id, (subs, _, plan) in top_detail.items():
+    for book_id, (subs, _, plan, _new) in top_detail.items():
         if book_id in want:
             subjects_of.setdefault(book_id, subs)
             plans.setdefault(book_id, plan)
@@ -301,7 +314,7 @@ def markdown(report: dict) -> str:
              f"- Books found in the dump: {c.get('books_seen', 0)}",
              f"- Books changed: {c.get('books_changed', 0)}",
              f"- Books with more than three genres: before {c.get('books_over_three_before', 0)}, "
-             f"after {c.get('books_over_three_after', 0)} (should be 0)",
+             f"after {c.get('books_over_three_after', 0)} (the clean-up only removes, so a book over three stays over unless a rule touches it)",
              f"- Links kept because they are not subject-derived: {c.get('non_subject_links_kept', 0)}",
              f"- Books with genres that are not in the dump (left unchanged): {c.get('books_not_in_dump_with_genres', 0)}",
              f"- Books that would be left with no genre: {c.get('would_lose_all', 0)}"
