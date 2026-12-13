@@ -64,13 +64,11 @@ for (const scenario of [
   test(`first touch opens book ${scenario.id} via ${scenario.target} with ${scenario.realCover ? "real" : "missing"} cover`, async ({ page, app }) => {
     app.realCover = scenario.realCover;
     app.detailDelay = scenario.delay;
-    // T91 quarantine (Discover redesign): Discover tiles carry the save mark, so the cover is no longer a link (BookCard links the cover only without a mark).
-    test.fixme(scenario.target === "cover", "T91 quarantine (Discover redesign): the cover of a Discover tile with a save mark is not a link");
     await page.goto("/browse?view=all");
     await expect(page.getByRole("link", { name: "Join free", exact: true })).toBeVisible();
     const title = books[scenario.id - 1].title;
     const link = page.getByRole("link", {
-      name: scenario.target === "cover" ? `View ${title}` : title, exact: true,
+      name: scenario.target === "cover" ? `Open ${title}` : title, exact: true,
     });
     await link.scrollIntoViewIfNeeded();
     await link.tap();
