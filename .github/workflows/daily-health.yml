@@ -22,7 +22,7 @@ jobs:
             echo "API answered ${code:-nothing}; retrying in 30s"; sleep 30
           done
           echo "::error::api.bookvane.me/health is not 200"; exit 1
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: backend/data/compute_guard.py
           sparse-checkout-cone-mode: false

@@ -68,7 +68,7 @@ jobs:
       LIMIT: ${{ inputs.limit }}
       SINCE_YEARS: ${{ inputs.since_years }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5

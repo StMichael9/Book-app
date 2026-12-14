@@ -45,7 +45,7 @@ jobs:
       STAGE_RUN_ID: ${{ inputs.stage_run_id }}
       DRY_RUN: ${{ inputs.dry_run }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
