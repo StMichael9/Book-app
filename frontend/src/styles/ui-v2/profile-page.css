@@ -11,7 +11,8 @@
 .bv-root .bvp-bar-end { display: inline-flex; align-items: center; }
 .bv-root .bvp-bar .bvb-menu { display: inline-flex; }
 
-.bv-root .bvp-head { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "ring counts" "name name" "bio bio" "top top" "join join"; align-items: center; column-gap: var(--bv-space-5); row-gap: var(--bv-space-1); }
+.bv-root .bvp-head { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "ring counts" "name name" "bio bio" "top top"; align-items: center; column-gap: var(--bv-space-5); row-gap: var(--bv-space-1); }
+.bv-root .bvp-head--join { grid-template-areas: "ring counts" "name name" "bio bio" "top top" "join join"; }
 .bv-root .bvp-ring { grid-area: ring; }
 .bv-root .bvp-counts { grid-area: counts; display: flex; justify-content: space-around; margin: 0; padding: 0; list-style: none; text-align: center; }
 .bv-root .bvp-counts li, .bv-root .bvp-counts a { display: grid; justify-items: center; color: var(--bv-ink); text-decoration: none; }
@@ -22,7 +23,7 @@
 .bv-root .bvp-bio { grid-area: bio; margin: 0; max-width: 40ch; overflow-wrap: anywhere; }
 .bv-root .bvp-top { grid-area: top; display: flex; gap: var(--bv-space-2); margin-top: var(--bv-space-3); }
 .bv-root .bvp-top > .bvb-btn:not(.bvb-btn--icon), .bv-root .bvp-top > a { flex: 1; }
-.bv-root .bvp-top--visitor { display: none; }
+.bv-root .bvp-head--join .bvp-top--visitor { display: none; }
 .bv-root .bvp-join { grid-area: join; display: flex; margin-top: var(--bv-space-3); }
 .bv-root .bvp-join > a { flex: 1; }
 .bv-root .bvp-dhandle, .bv-root .bvp-dicons { display: none; }
@@ -59,9 +60,11 @@
 @media (min-width: 900px) {
   .bv-root .bvp { max-width: 975px; margin-inline: auto; padding-top: var(--bv-space-10); gap: var(--bv-space-10); }
   .bv-root .bvp-bar { display: none; }
-  .bv-root .bvp-head { grid-template-columns: 240px minmax(0, 1fr); grid-template-areas: "ring top" "ring counts" "ring name" "ring bio" "ring join"; align-content: center; row-gap: var(--bv-space-2); }
-  .bv-root .bvp-ring { justify-self: center; grid-row: 1 / span 5; }
-  .bv-root .bvp-top--visitor { display: flex; }
+  .bv-root .bvp-head { grid-template-columns: 240px minmax(0, 1fr); grid-template-areas: "ring top" "ring counts" "ring name" "ring bio"; align-content: center; row-gap: var(--bv-space-2); }
+  .bv-root .bvp-ring { justify-self: center; grid-row: 1 / span 4; }
+  .bv-root .bvp-head--join { grid-template-areas: "ring top" "ring counts" "ring name" "ring bio" "ring join"; }
+  .bv-root .bvp-head--join .bvp-ring { grid-row: 1 / span 5; }
+  .bv-root .bvp-head--join .bvp-top--visitor { display: flex; }
   .bv-root .bvp-join { margin-top: var(--bv-space-2); }
   .bv-root .bvp-join > a { flex: none; }
   .bv-root .bvp-top { margin-top: 0; align-items: center; gap: var(--bv-space-2); }

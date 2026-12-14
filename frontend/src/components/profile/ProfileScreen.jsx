@@ -89,7 +89,7 @@ export function ProfileScreen({ own = false, person, handle, counts, readingNow 
         : <><ButtonLink kind="icon" clear to={back || "/browse"} aria-label="Back" onClick={event => { if (window.history.length > 1 && !event.metaKey && !event.ctrlKey && !event.shiftKey && event.button === 0 && !back) { event.preventDefault(); navigate(-1); } }}><ArrowLeft aria-hidden="true" /></ButtonLink>
           <span className="bvp-handle">{handle ? handle : name}</span><span className="bvp-bar-end"><VisitorMenu name={name} share={share} /></span></>}
     </div>
-    <header className="bvp-head">
+    <header className={`bvp-head${!own && !signedIn ? " bvp-head--join" : ""}`}>
       <div className="bvp-ring"><AvatarRing person={{ ...person, handle }} reading={reading} onOpen={() => setSheet("reading")} /></div>
       {counts && <Counts counts={counts} own={own} />}
       <h1 className="bvp-name">{name || "Your profile"}</h1>
