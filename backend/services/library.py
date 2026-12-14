@@ -47,7 +47,7 @@ def entry_is_kept():
     (a reading attempt, a note, a loan, an Up next pin, an import link, or a place on one of their reading lists). An entry that
     is neither Own nor Want and holds none of that is just a leftover of an unsaved book."""
     on_a_list = select(ReadingListItem.book_id).join(ReadingList, ReadingList.id == ReadingListItem.list_id).where(
-        ReadingList.user_id == UserBook.user_id, ReadingListItem.book_id == UserBook.book_id).exists()
+        ReadingList.user_id == UserBook.user_id, ReadingList.kind == 'list', ReadingListItem.book_id == UserBook.book_id).exists()
     return or_(UserBook.book_id.is_(None), UserBook.is_owned.is_(True), UserBook.is_wanted.is_(True), UserBook.save_note.is_not(None),
                UserBook.up_next_position.is_not(None), has_history(UserBook.id), has_imports(UserBook.id),
                select(ImportedReadLink.user_book_id).where(ImportedReadLink.user_book_id == UserBook.id).exists(),
@@ -64,7 +64,7 @@ WHERE ub.book_id IS NOT NULL AND NOT ub.is_owned AND NOT ub.is_wanted AND ub.sav
   AND NOT EXISTS (SELECT 1 FROM imported_library_records x WHERE x.user_book_id = ub.id)
   AND NOT EXISTS (SELECT 1 FROM imported_read_links x WHERE x.user_book_id = ub.id)
   AND NOT EXISTS (SELECT 1 FROM reading_list_items i JOIN reading_lists l ON l.id = i.list_id
-                  WHERE l.user_id = ub.user_id AND i.book_id = ub.book_id)
+                  WHERE l.user_id = ub.user_id AND l.kind = 'list' AND i.book_id = ub.book_id)
 """
 
 
