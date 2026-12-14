@@ -46,6 +46,7 @@ class User(Base):
     avatar_icon: Mapped[str | None] = mapped_column(String(20))
     avatar_color: Mapped[str | None] = mapped_column(String(12))
     profile_public: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
+    show_reading_now: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default="true")
     profile_prompted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # T73 G4: the welcome emails. welcome_step is how many have been sent (0 to 3); email_tips is the reader's opt-in (off until they tick it).
     welcome_step: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=0, server_default="0")
@@ -641,23 +642,30 @@ class ReadingNote(Base):
 
 class ReadingList(Base):
     __tablename__ = "reading_lists"
+    # kind 'bookcase' is the hidden list behind the profile's "Your bookcase" (one per reader); it never shows as a list.
+    __table_args__ = (CheckConstraint("kind IN ('list','bookcase')", name="ck_reading_list_kind"),
+                      Index("uq_reading_list_bookcase", "user_id", unique=True, postgresql_where=text("kind = 'bookcase'")))
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     user_id: Mapped[uuid.UUID] = mapped_column(UUID, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     name: Mapped[str] = mapped_column(String(80), nullable=False)
     description: Mapped[str | None] = mapped_column(String(280))
     is_public: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
+    kind: Mapped[str] = mapped_column(String(16), nullable=False, default="list", server_default="list")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
 
 
 class ReadingListItem(Base):
     __tablename__ = "reading_list_items"
-    __table_args__ = (Index("ix_reading_list_items_order", "list_id", "position"),)
+    __table_args__ = (Index("ix_reading_list_items_order", "list_id", "position"),
+                      CheckConstraint("pinned = (pinned_at IS NOT NULL)", name="ck_reading_list_item_pinned"))
 
     list_id: Mapped[int] = mapped_column(Integer, ForeignKey("reading_lists.id", ondelete="CASCADE"), primary_key=True)
     book_id: Mapped[int] = mapped_column(Integer, ForeignKey("books.id", ondelete="RESTRICT"), primary_key=True)
     position: Mapped[int] = mapped_column(Integer, nullable=False)
+    pinned: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
+    pinned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class Author(Base):

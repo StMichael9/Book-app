@@ -100,6 +100,10 @@ class ReadingService(LibraryService):
         return ReadingResult(entry=self.detail(user_id, entry_id),
             attempt=AttemptDetail.model_validate(self._attempt(user_id, attempt_id)))
 
+    def _public_reading_changed(self, user_id):
+        from services import bookcase
+        bookcase.forget_reading_now(self.db, user_id)
+
     def attempt_detail(self, user_id, attempt_id):
         # Capture context and its parent version in one SELECT snapshot. A
         # second version read could incorrectly bless an older note as current.
@@ -157,6 +161,7 @@ class ReadingService(LibraryService):
             self.db.rollback()
             # UUID collisions and database uniqueness are safeguards, not 500s.
             raise HTTPException(409, detail="Reading changed concurrently. Reload before trying again.") from None
+        self._public_reading_changed(user_id)
         return self._result(user_id, entry.id, attempt_id)
 
     def update_attempt(self, user_id, attempt_id, data):
@@ -202,6 +207,7 @@ class ReadingService(LibraryService):
             attempt.updated_at = datetime.now(timezone.utc)
             self._touch(entry)
         self.db.commit()
+        self._public_reading_changed(user_id)
         return self._result(user_id, entry.id, attempt.id)
 
     # --- notes: one row each, with their own dates and the reading's progress when they were written -----------------------
@@ -259,6 +265,7 @@ class ReadingService(LibraryService):
         self.db.delete(attempt)
         self._touch(entry)
         self.db.commit()
+        self._public_reading_changed(user_id)
         return self.detail(user_id, entry.id)
 
     def forget_entry(self, user_id, entry_id, data):
@@ -268,6 +275,7 @@ class ReadingService(LibraryService):
         # preferences, and other readers' shelves are deliberately untouched.
         self.db.delete(entry)
         self.db.commit()
+        self._public_reading_changed(user_id)
 
     def create_private(self, user_id, data, *, catalogue_metadata=None):
         values = data.model_dump(mode="json", exclude={"request_id", "confirm_private"})

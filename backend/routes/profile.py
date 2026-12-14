@@ -7,23 +7,24 @@ from auth.dependencies import get_current_user
 from database import get_db
 from models import User
 from rate_limit import limiter
-from services import profile as service
+from services import bookcase, profile as service
 from services.reading_life import reading_life
 
 router = APIRouter(tags=["profile"])
 PUBLIC_CACHE = "public, max-age=60"  # no stale-while-revalidate: going private must show within a minute
-PROFILE_FIELDS = {"display_name", "bio", "handle", "profile_public", "prompted", "avatar_icon", "avatar_color", "email_tips"}
+PROFILE_FIELDS = {"display_name", "bio", "handle", "profile_public", "prompted", "avatar_icon", "avatar_color", "email_tips", "show_reading_now"}
 
 
 @router.get("/me/profile")
-def get_profile(current_user: User = Depends(get_current_user)):
-    return service.profile_view(current_user)
+def get_profile(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    return {**service.profile_view(current_user), **bookcase.summary(db, current_user)}
 
 
 @router.patch("/me/profile")
 def patch_profile(changes: dict = Body(...), current_user: User = Depends(get_current_user),
                   db: Session = Depends(get_db)):
-    return service.update_profile(db, current_user, {key: value for key, value in changes.items() if key in PROFILE_FIELDS})
+    view = service.update_profile(db, current_user, {key: value for key, value in changes.items() if key in PROFILE_FIELDS})
+    return {**view, **bookcase.summary(db, current_user)}
 
 
 @router.get("/me/profile/handle-suggestion")
@@ -116,3 +117,51 @@ def public_list(handle: str, list_id: int, response: Response, db: Session = Dep
     payload = service.public_list(db, handle, list_id)
     response.headers["Cache-Control"] = PUBLIC_CACHE
     return payload
+
+
+@router.get("/u/{handle}/bookcase")
+def public_bookcase(handle: str, response: Response, offset: int = Query(0, ge=0, le=100000), db: Session = Depends(get_db)):
+    payload = service.public_bookcase(db, handle, offset)
+    response.headers["Cache-Control"] = PUBLIC_CACHE
+    return payload
+
+
+# --- the owner's bookcase (the books shown on the profile) ----------------------------------------------------------------
+
+def _book_ids(body: dict) -> list[int]:
+    ids = body.get("book_ids")
+    if not isinstance(ids, list) or not all(isinstance(item, int) and not isinstance(item, bool) for item in ids):
+        raise service.fail(422, "book_ids_invalid")
+    return ids
+
+
+@router.get("/me/bookcase")
+def get_bookcase(book_id: int | None = Query(None, ge=1), offset: int = Query(0, ge=0, le=100000),
+                 limit: int = Query(bookcase.PAGE, ge=1, le=bookcase.MAX_PAGE), current_user: User = Depends(get_current_user),
+                 db: Session = Depends(get_db)):
+    if book_id is not None:
+        return bookcase.status(db, current_user.id, book_id)
+    return bookcase.books(db, current_user.id, offset, limit)
+
+
+@router.get("/me/bookcase/candidates")
+def get_candidates(offset: int = Query(0, ge=0, le=100000), limit: int = Query(bookcase.PAGE, ge=1, le=bookcase.MAX_PAGE),
+                   current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    return bookcase.candidates(db, current_user.id, offset, limit)
+
+
+@router.post("/me/bookcase/books")
+def post_bookcase_books(body: dict = Body(...), current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    return bookcase.add_books(db, current_user, _book_ids(body))
+
+
+@router.delete("/me/bookcase/books/{book_id}", status_code=204)
+def delete_bookcase_book(book_id: int, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    bookcase.remove_book(db, current_user, book_id)
+    return Response(status_code=204)
+
+
+@router.put("/me/bookcase/books/{book_id}/pin")
+def put_bookcase_pin(book_id: int, body: dict = Body(...), current_user: User = Depends(get_current_user),
+                     db: Session = Depends(get_db)):
+    return bookcase.set_pin(db, current_user, book_id, body.get("pinned"))
