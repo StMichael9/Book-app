@@ -892,3 +892,17 @@ test("the head at 1440: avatar left in its column, the handle with Edit profile 
   expect(edit.x).toBeGreaterThan(avatar.x + avatar.width);
   await expect(page.locator(".bvp-bar")).toBeHidden();
 });
+
+test("signed out on a desktop, Start your own shelf sits under the name and bio, apart from the handle row and its ⋯", async ({ page, app }) => {
+  app.guest = true;
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/u/ada");
+  await expect(page.getByRole("heading", { name: "Ada Reader", level: 1 })).toBeVisible();
+  const join = await page.getByRole("link", { name: "Start your own shelf" }).boundingBox(), bio = await page.getByText("Quiet reader.").boundingBox(), more = await page.getByRole("button", { name: "Options for Ada Reader" }).boundingBox();
+  expect(join.y).toBeGreaterThan(bio.y + bio.height - 1);
+  expect(join.y).toBeGreaterThan(more.y + more.height);
+  expect(Math.abs(join.x - bio.x)).toBeLessThan(2); // the same left edge as the name and bio
+  await page.setViewportSize({ width: 390, height: 844 });
+  const phone = await page.getByRole("link", { name: "Start your own shelf" }).boundingBox();
+  expect(phone.y).toBeGreaterThan((await page.getByText("Quiet reader.").boundingBox()).y);
+});
