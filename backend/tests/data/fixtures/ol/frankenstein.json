@@ -1,0 +1,2472 @@
+{
+ "doc": {
+  "author_key": [
+   "OL25342A"
+  ],
+  "author_name": [
+   "Mary Shelley"
+  ],
+  "cover_i": 12356249,
+  "edition_count": 2187,
+  "first_publish_year": 1818,
+  "key": "/works/OL450063W",
+  "language": [
+   "fre",
+   "dut",
+   "chi",
+   "por",
+   "ger",
+   "ita",
+   "rus",
+   "spa",
+   "eng"
+  ],
+  "number_of_pages_median": 240,
+  "publish_year": [
+   1818,
+   1823,
+   1831,
+   1833,
+   1845,
+   1849,
+   1869,
+   1886,
+   1888,
+   1890,
+   1891,
+   1912,
+   1921,
+   1932,
+   1933,
+   1934,
+   1949,
+   1957,
+   1959,
+   1960,
+   1961,
+   1963,
+   1964,
+   1965,
+   1967,
+   1969,
+   1970,
+   1971,
+   1973,
+   1974,
+   1975,
+   1976,
+   1977,
+   1978,
+   1979,
+   1980,
+   1981,
+   1982,
+   1983,
+   1984,
+   1985,
+   1986,
+   1987,
+   1988,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "ratings_count": 237,
+  "subject": [
+   "Frankenstein (Fictitious character)",
+   "Frankenstein's monster (Fictitious character)",
+   "Fiction",
+   "Victor Frankenstein (Fictitious character)",
+   "Scientists",
+   "Monsters",
+   "Fiction, horror",
+   "Frankenstein (fictitious character), fiction",
+   "Physicians, fiction",
+   "British fiction (fictional works by one author)",
+   "Scientists, fiction",
+   "Geneva (Switzerland), fiction",
+   "Horror stories",
+   "Fiction, science fiction, general",
+   "Fiction, general",
+   "Horror tales",
+   "Frankenstein (Shelley, Mary Wollstonecraft)",
+   "English fiction",
+   "Fiction, gothic",
+   "Monsters, fiction",
+   "English literature",
+   "Shelley, Mary Wollstonecraft, 1797-1851",
+   "English fiction (collections), 19th century",
+   "Literature and fiction, horror and ghost stories",
+   "Readers",
+   "Science fiction, history and criticism",
+   "Horror tales, history and criticism",
+   "Monstrous",
+   "Novela",
+   "Horror fiction",
+   "British and irish fiction (fictional works by one author)",
+   "Fiction, historical, general",
+   "English Science fiction",
+   "English Horror tales",
+   "Scientists in literature",
+   "Monsters in literature",
+   "Science, experiments, fiction",
+   "Reincarnation",
+   "Fiction, science fiction, hard science fiction",
+   "Switzerland, fiction",
+   "Literature and fiction, women authors",
+   "Literature, history and criticism",
+   "Science fiction",
+   "Monstres",
+   "Classic science fiction",
+   "Horror and supernatural fiction",
+   "Classic fiction",
+   "Science in literature",
+   "Illustration",
+   "Gothic fiction",
+   "English language, juvenile literature",
+   "Frankenstein, Victor (Fictitious character) -- Fiction",
+   "Science & technology in literature",
+   "Literary styles & movements - fiction",
+   "English fiction & prose literature - general & miscellaneous - literary criticism",
+   "Horror literature - literary criticism",
+   "Shelley, mary wollstonecraft , 1797-1851",
+   "Classics",
+   "Horror",
+   "Gothic",
+   "Mary shelley",
+   "Mary wollstonecraft shelley",
+   "Women authors",
+   "Ya",
+   "Literature",
+   "Madness",
+   "Mad",
+   "Epistolary fiction",
+   "Drama (dramatic works by one author)",
+   "Gothic literature",
+   "Ghost",
+   "Young Adult",
+   "Juvenile fiction",
+   "Adaptations",
+   "Romans, nouvelles, etc. pour la jeunesse",
+   "Novela juvenil",
+   "Cient̕ficos",
+   "Monstruos",
+   "Ciencia-ficción"
+  ],
+  "title": "Frankenstein; or, The Modern Prometheus"
+ },
+ "editions": [
+  {
+   "covers": [
+    15259816
+   ],
+   "key": "/books/OL62603167M",
+   "publish_date": "1980",
+   "publishers": [
+    "Deutscher Taschenbuch Verlag"
+   ],
+   "title": "Frankenstein oder Der neue Prometheus"
+  },
+  {
+   "covers": [
+    15249765
+   ],
+   "isbn_13": [
+    "9788491058083"
+   ],
+   "key": "/books/OL62501793M",
+   "publish_date": "2026",
+   "publishers": [
+    "Penguin"
+   ],
+   "title": "Frankenstein O el moderno Prometeo"
+  },
+  {
+   "covers": [
+    15228975
+   ],
+   "isbn_13": [
+    "9788576576457"
+   ],
+   "key": "/books/OL62085812M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 336,
+   "physical_format": "Paperback",
+   "publish_date": "31/12/2024",
+   "publishers": [
+    "Aleph"
+   ],
+   "title": "Frankenstein"
+  },
+  {
+   "covers": [
+    15228973
+   ],
+   "isbn_13": [
+    "9788576576464"
+   ],
+   "key": "/books/OL62085811M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 336,
+   "physical_format": "Hardcover",
+   "publish_date": "25/09/2024",
+   "publishers": [
+    "Aleph"
+   ],
+   "title": "Frankenstein"
+  },
+  {
+   "covers": [
+    15166252
+   ],
+   "isbn_13": [
+    "9791041419821"
+   ],
+   "key": "/books/OL61213652M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 320,
+   "physical_format": "Paperback",
+   "publish_date": "2025",
+   "publishers": [
+    "Points"
+   ],
+   "title": "Frankenstein"
+  },
+  {
+   "covers": [
+    15165840
+   ],
+   "isbn_13": [
+    "9789463492515"
+   ],
+   "key": "/books/OL61200468M",
+   "languages": [
+    {
+     "key": "/languages/dut"
+    }
+   ],
+   "number_of_pages": 192,
+   "physical_format": "Hardcover",
+   "publish_date": "April 10, 2019",
+   "publishers": [
+    "Blossom Books"
+   ],
+   "title": "Frankenstein"
+  },
+  {
+   "covers": [
+    15148535
+   ],
+   "isbn_13": [
+    "9781774530511"
+   ],
+   "key": "/books/OL60739655M",
+   "number_of_pages": 242,
+   "physical_format": "eBook",
+   "publish_date": "2020",
+   "publishers": [
+    "Rakuten Kobo"
+   ],
+   "title": "Frankenstein"
+  },
+  {
+   "covers": [
+    8078328
+   ],
+   "isbn_13": [
+    "9788415089452"
+   ],
+   "key": "/books/OL26385062M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    },
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 384,
+   "physical_format": "Paperback",
+   "publish_date": "2013",
+   "publishers": [
+    "Plutón Ediciones"
+   ],
+   "title": "FRANKENSTEIN. Bilingüe"
+  },
+  {
+   "covers": [
+    14928172
+   ],
+   "isbn_13": [
+    "9786580210343"
+   ],
+   "key": "/books/OL58754411M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 328,
+   "physical_format": "Capa Dura",
+   "publish_date": "2023",
+   "publishers": [
+    "Editora Antofágica"
+   ],
+   "title": "Frankenstein"
+  },
+  {
+   "covers": [
+    14845984
+   ],
+   "isbn_13": [
+    "9788413932699"
+   ],
+   "key": "/books/OL57849880M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 290,
+   "physical_format": "Couverture rigide",
+   "publish_date": "2021",
+   "publishers": [
+    "RBA Coleccionables, S.A.U."
+   ],
+   "title": "Frankenstein"
+  },
+  {
+   "covers": [
+    14810195
+   ],
+   "isbn_13": [
+    "9781982146160"
+   ],
+   "key": "/books/OL35860650M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Gallery Books"
+   ],
+   "title": "Frankenstein"
+  },
+  {
+   "covers": [
+    14564456
+   ],
+   "isbn_13": [
+    "9783649646099"
+   ],
+   "key": "/books/OL50534115M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 272,
+   "physical_format": "Taschenbuch",
+   "publish_date": "2023",
+   "publishers": [
+    "Coppenrath"
+   ],
+   "title": "Frankenstein: oder Der neue Prometheus"
+  },
+  {
+   "covers": [
+    14534302
+   ],
+   "isbn_13": [
+    "9783940984791"
+   ],
+   "key": "/books/OL49819414M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 293,
+   "physical_format": "Hardcover",
+   "publish_date": "2009",
+   "publishers": [
+    "Karl Müller"
+   ],
+   "title": "Frankenstein oder Der moderne Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798493105944"
+   ],
+   "key": "/books/OL42692049M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus (illustriert)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798355430788"
+   ],
+   "key": "/books/OL42791198M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus (illustriert)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798355083991"
+   ],
+   "key": "/books/OL42810311M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus (illustriert)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL8367949A"
+    },
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781694855183"
+   ],
+   "key": "/books/OL41512620M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein o el Moderno Prometeo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10937291A"
+    },
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781977092182"
+   ],
+   "key": "/books/OL40710056M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2639425A"
+    },
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798802850183"
+   ],
+   "key": "/books/OL40200742M",
+   "languages": [
+    {
+     "key": "/languages/dut"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein of, de Moderne Prometheus (nieuwe Vertaling) (gemakkelijk Te Lezen, Lettertype: 12 Pt)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798848196788"
+   ],
+   "key": "/books/OL40135074M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus Illustriert"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2639425A"
+    },
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798802822364"
+   ],
+   "key": "/books/OL39716180M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder, der Moderne Prometheus (neue Übersetzung Mit Anmerkungen) (gut Lesbar, Schriftart: 12 Pt)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798844049750"
+   ],
+   "key": "/books/OL39696987M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus (illustriert)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798428346091"
+   ],
+   "key": "/books/OL39724942M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus (illustriert)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798836573461"
+   ],
+   "key": "/books/OL39751668M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus (illustriert)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798827178743"
+   ],
+   "key": "/books/OL39769290M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus (illustriert)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798847120067"
+   ],
+   "key": "/books/OL40125276M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus (illustriert)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798843342203"
+   ],
+   "key": "/books/OL40144140M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus (illustriert)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798848904734"
+   ],
+   "key": "/books/OL40185847M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus (illustriert)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798751269708"
+   ],
+   "key": "/books/OL38975138M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus (illustriert)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9783150205167"
+   ],
+   "key": "/books/OL38573821M",
+   "physical_format": "paperback",
+   "publish_date": "Apr 06, 2018",
+   "publishers": [
+    "Reclam Philipp Jun."
+   ],
+   "title": "Frankenstein oder Der moderne Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798442563917"
+   ],
+   "key": "/books/OL38485105M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus (illustriert)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798427727839"
+   ],
+   "key": "/books/OL38524770M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus (illustriert)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798831520354"
+   ],
+   "key": "/books/OL38471717M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus Illustriert"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798757407975"
+   ],
+   "key": "/books/OL38453156M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus (Annotated)"
+  },
+  {
+   "isbn_13": [
+    "9798780419846"
+   ],
+   "key": "/books/OL38129106M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus (Annotated)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798484037858"
+   ],
+   "key": "/books/OL36519550M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Oder der Moderne Prometheus (Annotated)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    },
+    {
+     "key": "/authors/OL9280057A"
+    }
+   ],
+   "covers": [
+    11456675
+   ],
+   "isbn_13": [
+    "9781542996655"
+   ],
+   "key": "/books/OL32824436M",
+   "number_of_pages": 134,
+   "physical_format": "paperback",
+   "publish_date": "Feb 09, 2017",
+   "publishers": [
+    "Createspace Independent Publishing Platform"
+   ],
+   "title": "Frankenstein o el moderno Prometeo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    },
+    {
+     "key": "/authors/OL8257778A"
+    }
+   ],
+   "covers": [
+    11290183
+   ],
+   "isbn_13": [
+    "9788498047011"
+   ],
+   "key": "/books/OL32662878M",
+   "number_of_pages": 122,
+   "physical_format": "paperback",
+   "publish_date": "Apr 15, 2012",
+   "publishers": [
+    "Castellnou Edicions"
+   ],
+   "title": "Frankenstein o el modern Prometeu"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781511931298"
+   ],
+   "key": "/books/OL43690364M",
+   "publish_date": "2015-04-28",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Frankenstein; Or, The Modern Prometheus (Jefferson Publication)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798840839133"
+   ],
+   "key": "/books/OL42807029M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein : Rr, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10485417A"
+    },
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798756598209"
+   ],
+   "key": "/books/OL42640083M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein : the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798577148027"
+   ],
+   "key": "/books/OL42472909M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798509645341"
+   ],
+   "key": "/books/OL42301701M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798642396520"
+   ],
+   "key": "/books/OL42408932M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    },
+    {
+     "key": "/authors/OL9630334A"
+    }
+   ],
+   "isbn_13": [
+    "9798464536340"
+   ],
+   "key": "/books/OL42572219M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798652801410"
+   ],
+   "key": "/books/OL42125935M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798699456956"
+   ],
+   "key": "/books/OL42051757M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798640453362"
+   ],
+   "key": "/books/OL42113394M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein or the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798745600685"
+   ],
+   "key": "/books/OL42267217M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein or the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798636988458"
+   ],
+   "key": "/books/OL41904049M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781728800738"
+   ],
+   "key": "/books/OL41358383M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781077963344"
+   ],
+   "key": "/books/OL41383251M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL8362105A"
+    },
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781695342439"
+   ],
+   "key": "/books/OL41712624M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein or the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798601844390"
+   ],
+   "key": "/books/OL41788947M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein : or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781674346823"
+   ],
+   "key": "/books/OL41794016M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781678328801"
+   ],
+   "key": "/books/OL41798217M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein or the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798613381883"
+   ],
+   "key": "/books/OL41835914M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781973303107"
+   ],
+   "key": "/books/OL40863881M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; Gold, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781549556975"
+   ],
+   "key": "/books/OL40694941M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781549914638"
+   ],
+   "key": "/books/OL40697823M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781973586128"
+   ],
+   "key": "/books/OL40704401M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781795720762"
+   ],
+   "key": "/books/OL40727604M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781521782613"
+   ],
+   "key": "/books/OL40800725M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10461494A"
+    },
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781520155890"
+   ],
+   "key": "/books/OL40843982M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein or the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9267181A"
+    },
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781983045127"
+   ],
+   "key": "/books/OL40877802M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein, or the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781731080233"
+   ],
+   "key": "/books/OL40883527M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781521160343"
+   ],
+   "key": "/books/OL40915108M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein, or the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781549921087"
+   ],
+   "key": "/books/OL40915772M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein or the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9684042A"
+    },
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781717736703"
+   ],
+   "key": "/books/OL40930844M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein, or the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798833025239"
+   ],
+   "key": "/books/OL39433686M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798443527017"
+   ],
+   "key": "/books/OL38455423M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798452918202"
+   ],
+   "key": "/books/OL37699678M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798475641729"
+   ],
+   "key": "/books/OL37612574M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781703240856"
+   ],
+   "key": "/books/OL37485069M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "FRANKENSTEIN : or, the Modern Prometheus : Large Print Edition"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798708926814"
+   ],
+   "key": "/books/OL36159302M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein: or the Modern Prometheus:(illustrated Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "covers": [
+    12258422
+   ],
+   "isbn_13": [
+    "9786257781459"
+   ],
+   "key": "/books/OL35416512M",
+   "physical_format": "paperback",
+   "publish_date": "Oct 31, 2021",
+   "publishers": [
+    "Koridor Yayincilik"
+   ],
+   "title": "Frankenstein ;Bir Modern Prometheus Hikayesi"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL3166914A"
+    },
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798559478661"
+   ],
+   "key": "/books/OL34244704M",
+   "languages": [
+    {
+     "key": "/languages/dut"
+    }
+   ],
+   "number_of_pages": 135,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; of, de Moderne Prometheus (Dutch-Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "by_statement": "by Mary W. Shelly",
+   "key": "/books/OL43881117M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 201,
+   "publish_date": "1833",
+   "publishers": [
+    "Carey, Lea & Blanchard"
+   ],
+   "title": "Frankenstein, or, The modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "by_statement": "by Mrs. Mary W. Shelley",
+   "key": "/books/OL43881644M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 114,
+   "publish_date": "1845",
+   "publishers": [
+    "H.G. Daggers"
+   ],
+   "title": "Frankenstein, or, The modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781613823484"
+   ],
+   "key": "/books/OL40442036M",
+   "number_of_pages": 226,
+   "physical_format": "paperback",
+   "publish_date": "May 15, 2012",
+   "publishers": [
+    "Simon & Brown"
+   ],
+   "title": "Frankenstein or the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781521850138"
+   ],
+   "key": "/books/OL40638252M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein or the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798768167769"
+   ],
+   "key": "/books/OL39387092M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798458934701"
+   ],
+   "key": "/books/OL39422371M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798427161008"
+   ],
+   "key": "/books/OL38145405M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus Illystrated Edition"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798426784208"
+   ],
+   "key": "/books/OL38536491M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus Illystrated Edition"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798712803590"
+   ],
+   "key": "/books/OL37611462M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798490385639"
+   ],
+   "key": "/books/OL37634835M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10193774A"
+    },
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798685587305"
+   ],
+   "key": "/books/OL37515237M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10193774A"
+    },
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798679547933"
+   ],
+   "key": "/books/OL37515352M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781781398081"
+   ],
+   "key": "/books/OL37230833M",
+   "number_of_pages": 122,
+   "physical_format": "paperback",
+   "publish_date": "Apr 24, 2017",
+   "publishers": [
+    "Benediction Classics"
+   ],
+   "title": "Frankenstein; or, The Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798773146117"
+   ],
+   "key": "/books/OL37553788M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein; or, the Modern Prometheus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9798701906721"
+   ],
+   "key": "/books/OL36952475M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein : (Annotated)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781099470479"
+   ],
+   "key": "/books/OL41308673M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781072805977"
+   ],
+   "key": "/books/OL41342603M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781078076210"
+   ],
+   "key": "/books/OL41401790M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL11083425A"
+    },
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781090603500"
+   ],
+   "key": "/books/OL41412200M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781084120051"
+   ],
+   "key": "/books/OL41417124M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781089488279"
+   ],
+   "key": "/books/OL41420693M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781702341394"
+   ],
+   "key": "/books/OL41438015M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25342A"
+    }
+   ],
+   "isbn_13": [
+    "9781705747520"
+   ],
+   "key": "/books/OL41443194M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Frankenstein"
+  }
+ ],
+ "query": {
+  "author": "Mary Shelley",
+  "title": "Frankenstein"
+ },
+ "slug": "frankenstein",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL25342A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   12356249,
+   10872750,
+   5613131,
+   9910504,
+   8763605,
+   10453892,
+   6930788,
+   6898740,
+   12062741,
+   10849859,
+   12373308,
+   10696133,
+   12370186,
+   12372754,
+   6707228,
+   6707224,
+   10756701,
+   11330642,
+   12370138,
+   10513466,
+   10671926,
+   10756700,
+   10856343,
+   11320365,
+   11954107,
+   12254388,
+   10684910,
+   10696127,
+   10858839,
+   11233298,
+   11441506,
+   11824144,
+   12133036,
+   12324165,
+   3335234,
+   8278696,
+   6717976,
+   11458253,
+   12200213,
+   12464270,
+   12477334,
+   12682069,
+   12752093,
+   12116556,
+   12258422,
+   11290183,
+   11456675
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "*Frankenstein; or, The Modern Prometheus* is an 1818 novel written by English author Mary Shelley. Frankenstein tells the story of Victor Frankenstein, a young scientist who creates a sapient creature in an unorthodox scientific experiment. Shelley started writing the story when she was 18, and the first edition was published anonymously in London on 1 January 1818, when she was 20. Her name first appeared in the second edition, which was published in Paris in 1821."
+  },
+  "first_publish_date": "2006",
+  "key": "/works/OL450063W",
+  "subject_people": [
+   "Victor Frankenstein (Fictitious character)",
+   "Frankenstein's Monster (Fictitious character)"
+  ],
+  "subject_places": [
+   "Geneva (Switzerland)",
+   "St. Petersburgh",
+   "Archangel",
+   "Lucerne",
+   "Switzerland",
+   "Geneva"
+  ],
+  "subject_times": [
+   "1700s"
+  ],
+  "subjects": [
+   "Frankenstein (Fictitious character)",
+   "Frankenstein's monster (Fictitious character)",
+   "Fiction",
+   "Victor Frankenstein (Fictitious character)",
+   "Scientists",
+   "Monsters",
+   "Fiction, horror",
+   "Frankenstein (fictitious character), fiction",
+   "Physicians, fiction",
+   "British fiction (fictional works by one author)",
+   "Scientists, fiction",
+   "Geneva (Switzerland), fiction",
+   "Horror stories",
+   "Fiction, science fiction, general",
+   "Fiction, general",
+   "Horror tales",
+   "Frankenstein (Shelley, Mary Wollstonecraft)",
+   "English fiction",
+   "Fiction, gothic",
+   "Monsters, fiction",
+   "English literature",
+   "Shelley, Mary Wollstonecraft, 1797-1851",
+   "English fiction (collections), 19th century",
+   "Literature and fiction, horror and ghost stories",
+   "Readers",
+   "Science fiction, history and criticism",
+   "Horror tales, history and criticism",
+   "Monstrous",
+   "Novela",
+   "Horror fiction",
+   "British and irish fiction (fictional works by one author)",
+   "Fiction, historical, general",
+   "English Science fiction",
+   "English Horror tales",
+   "Scientists in literature",
+   "Monsters in literature",
+   "Science, experiments, fiction",
+   "Reincarnation",
+   "Fiction, science fiction, hard science fiction",
+   "Switzerland, fiction",
+   "Literature and fiction, women authors",
+   "Literature, history and criticism",
+   "Science fiction",
+   "Monstres",
+   "Classic science fiction",
+   "Horror and supernatural fiction",
+   "Classic fiction",
+   "Science in literature",
+   "Illustration",
+   "Gothic fiction",
+   "English language, juvenile literature",
+   "Frankenstein, Victor (Fictitious character) -- Fiction",
+   "Science & technology in literature",
+   "Literary styles & movements - fiction",
+   "English fiction & prose literature - general & miscellaneous - literary criticism",
+   "Horror literature - literary criticism",
+   "Shelley, mary wollstonecraft , 1797-1851",
+   "Classics",
+   "Horror",
+   "Gothic",
+   "Mary shelley",
+   "Mary wollstonecraft shelley",
+   "Women authors",
+   "Ya",
+   "Literature",
+   "Madness",
+   "Mad",
+   "Epistolary fiction",
+   "Drama (dramatic works by one author)",
+   "Gothic literature",
+   "Ghost",
+   "Young Adult",
+   "Juvenile fiction",
+   "Adaptations",
+   "Romans, nouvelles, etc. pour la jeunesse",
+   "Novela juvenil",
+   "Cient̕ficos",
+   "Monstruos",
+   "Ciencia-ficción"
+  ],
+  "title": "Frankenstein; or, The Modern Prometheus",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

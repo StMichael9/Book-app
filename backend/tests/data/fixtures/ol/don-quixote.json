@@ -1,0 +1,565 @@
+{
+ "doc": {
+  "author_key": [
+   "OL66452A"
+  ],
+  "author_name": [
+   "Miguel de Cervantes Saavedra"
+  ],
+  "edition_count": 24,
+  "first_publish_year": 2020,
+  "key": "/works/OL25543788W",
+  "language": [
+   "eng"
+  ],
+  "number_of_pages_median": 795,
+  "publish_year": [
+   2020,
+   2021,
+   2022
+  ],
+  "ratings_count": 1,
+  "title": "Don Quixote Annotated"
+ },
+ "editions": [
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798458501644"
+   ],
+   "key": "/books/OL38545256M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798512739457"
+   ],
+   "key": "/books/OL38545149M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798769378164"
+   ],
+   "key": "/books/OL38531280M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798425371324"
+   ],
+   "key": "/books/OL38528684M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798705583591"
+   ],
+   "key": "/books/OL38519187M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798442455649"
+   ],
+   "key": "/books/OL38458066M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798527075359"
+   ],
+   "key": "/books/OL38445213M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798537773078"
+   ],
+   "key": "/books/OL38428416M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798543394687"
+   ],
+   "key": "/books/OL38426196M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798440951792"
+   ],
+   "key": "/books/OL38422248M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798777599759"
+   ],
+   "key": "/books/OL37499907M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798637377503"
+   ],
+   "key": "/books/OL36986086M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798788323275"
+   ],
+   "key": "/books/OL36980447M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798703049068"
+   ],
+   "key": "/books/OL36525915M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798516189357"
+   ],
+   "key": "/books/OL36413400M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798451601402"
+   ],
+   "key": "/books/OL36106687M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798547310645"
+   ],
+   "key": "/books/OL35191716M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798529939277"
+   ],
+   "key": "/books/OL35057418M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798596124491"
+   ],
+   "key": "/books/OL34324628M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 795,
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798532426054"
+   ],
+   "key": "/books/OL34313864M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 364,
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798538959884"
+   ],
+   "key": "/books/OL34302064M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 795,
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798563241176"
+   ],
+   "key": "/books/OL34268569M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 795,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798528289090"
+   ],
+   "key": "/books/OL34266612M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 647,
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66452A"
+    }
+   ],
+   "isbn_13": [
+    "9798524564528"
+   ],
+   "key": "/books/OL34261045M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 795,
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Don Quixote Annotated"
+  }
+ ],
+ "query": {
+  "author": "Miguel de Cervantes Saavedra",
+  "title": "Don Quixote"
+ },
+ "slug": "don-quixote",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL66452A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": null,
+  "description": null,
+  "first_publish_date": null,
+  "key": "/works/OL25543788W",
+  "subject_people": null,
+  "subject_places": null,
+  "subject_times": null,
+  "subjects": null,
+  "title": "Don Quixote Annotated",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

@@ -1,0 +1,2492 @@
+{
+ "doc": {
+  "author_key": [
+   "OL23919A"
+  ],
+  "author_name": [
+   "J. K. Rowling"
+  ],
+  "cover_i": 15155833,
+  "edition_count": 401,
+  "first_publish_year": 1997,
+  "key": "/works/OL82563W",
+  "language": [
+   "pol",
+   "dut",
+   "tur",
+   "cze",
+   "gla",
+   "por",
+   "hrv",
+   "urd",
+   "swe",
+   "rus",
+   "lav",
+   "kal",
+   "heb",
+   "fin",
+   "grc",
+   "tib",
+   "gle",
+   "chi",
+   "ice",
+   "nor",
+   "ita",
+   "bul",
+   "hun",
+   "mar",
+   "ara",
+   "alb",
+   "ger",
+   "cat",
+   "lat",
+   "lit",
+   "nep",
+   "dan",
+   "kor",
+   "vie",
+   "hin",
+   "per",
+   "gre",
+   "fre",
+   "tha",
+   "ben",
+   "jpn",
+   "afr",
+   "rum",
+   "spa",
+   "wel",
+   "ltz",
+   "ukr",
+   "eng",
+   "yid"
+  ],
+  "number_of_pages_median": 302,
+  "publish_year": [
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "ratings_count": 1107,
+  "subject": [
+   "series:Harry_Potter",
+   "Ghosts",
+   "Monsters",
+   "Vampires",
+   "Witches",
+   "Challenges and Overcoming Obstacles",
+   "Magic and Supernatural",
+   "Cleverness",
+   "School Life",
+   "Wizards",
+   "Magic",
+   "MAGIA",
+   "MAGOS",
+   "Juvenile fiction",
+   "Fiction",
+   "NOVELAS INGLESAS",
+   "Schools",
+   "England in fiction",
+   "Witches in fiction",
+   "Wizards in fiction",
+   "Alchemy",
+   "New York Times bestseller",
+   "Juvenile literature",
+   "Magic in fiction",
+   "Open Library Staff Picks",
+   "Juvenile audience",
+   "Children's stories",
+   "Juvenile works",
+   "Schools in fiction",
+   "Fantasy",
+   "Hogwarts School of Witchcraft and Wizardry (Imaginary place)",
+   "Harry Potter (Fictitious character)",
+   "Ficción juvenil",
+   "Escuelas",
+   "Hogwarts School of Witchcraft and Wizardry (Imaginary organization)",
+   "Translations from English",
+   "Chinese fiction",
+   "Hermione Granger (Fictitious character)",
+   "Reading Level-Grade 9",
+   "Reading Level-Grade 11",
+   "Reading Level-Grade 10",
+   "Reading Level-Grade 12",
+   "Hogwarts school of witchcraft and wizardry (imaginary organization), fiction",
+   "Children's fiction",
+   "Schools, fiction",
+   "England, fiction",
+   "Potter, harry (fictitious character), fiction",
+   "Wizards, fiction",
+   "Magic, fiction",
+   "Fiction, fantasy, general",
+   "Magier",
+   "Fabeltiere",
+   "Lehrling",
+   "Kinderbuch",
+   "Stein der Weisen",
+   "Ungeheuer",
+   "Junge",
+   "English language",
+   "Translating into Welsh",
+   "Modern history to 20th century: c 1700 to c 1900",
+   "Literary theory",
+   "English literature",
+   "Ron Weasley (Fictitious character)",
+   "Latin language materials",
+   "Romans, nouvelles, etc. pour la jeunesse",
+   "Poudlard, école de sorcellerie (Organisation imaginaire)",
+   "Sorciers",
+   "Sorcières",
+   "Magie",
+   "Internats",
+   "Adventure and adventurers, fiction",
+   "Action & Adventure",
+   "Fantasy & Magic",
+   "Social Themes",
+   "Friendship",
+   "Harry Potter (Fictional character)",
+   "Friendship, fiction",
+   "German language materials",
+   "Witchcraft, fiction",
+   "Wizard",
+   "NOVELAS FANTÁSTICAS",
+   "NOVELAS JUVENILES INGLESAS",
+   "LITERATURA JUVENIL ESTADOUNIDENSE",
+   "Écoles",
+   "Hechicería",
+   "Novela juvenil",
+   "Ingleterra",
+   "Mystery",
+   "English Fantasy literature",
+   "Translations into Marathi",
+   "English fiction",
+   "Translations into Chinese",
+   "Children - harry potter",
+   "Teen fiction",
+   "Children - fiction & literature",
+   "Science fiction & fantasy",
+   "Fiction - people",
+   "Places & cultures",
+   "Adventure",
+   "Supernatural",
+   "harry potter",
+   "j.k rowling",
+   "Spanish language materials",
+   "Roman",
+   "School stories",
+   "Orphans",
+   "Spanish",
+   "Fantasy fiction"
+  ],
+  "title": "Harry Potter and the Philosopher's Stone"
+ },
+ "editions": [
+  {
+   "isbn_13": [
+    "9788384160558"
+   ],
+   "key": "/books/OL63130975M",
+   "publish_date": "2025-10-29",
+   "publishers": [
+    "Media Rodzina"
+   ],
+   "title": "Harry Potter and the Philosopher's Stone"
+  },
+  {
+   "covers": [
+    15251294
+   ],
+   "key": "/books/OL62514708M",
+   "languages": [
+    {
+     "key": "/languages/urd"
+    }
+   ],
+   "number_of_pages": 200,
+   "physical_format": "Paperback",
+   "publish_date": "2002",
+   "publishers": [
+    "Ummat Group of Publications"
+   ],
+   "title": "ہیری پوٹر"
+  },
+  {
+   "covers": [
+    15263570
+   ],
+   "isbn_13": [
+    "9781551927282"
+   ],
+   "key": "/books/OL62439119M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Hardcover",
+   "publish_date": "2004/10/4",
+   "publishers": [
+    "Raincoast Books"
+   ],
+   "title": "Harry Potter and the Philosopher's Stone"
+  },
+  {
+   "covers": [
+    15216547,
+    15216549,
+    -1
+   ],
+   "key": "/books/OL61716306M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audiobook",
+   "publish_date": "2025",
+   "publishers": [
+    "Pottermore Publishing",
+    "Audible Studios"
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone"
+  },
+  {
+   "covers": [
+    15172427
+   ],
+   "key": "/books/OL61362155M",
+   "publish_date": "2019",
+   "publishers": [
+    "Salamandra"
+   ],
+   "title": "Harry Potter y la piedra filosofal"
+  },
+  {
+   "covers": [
+    15168707
+   ],
+   "isbn_13": [
+    "9786586733501"
+   ],
+   "key": "/books/OL61281195M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 336,
+   "physical_format": "hardcover",
+   "publish_date": "2025-04-30",
+   "publishers": [
+    "Rocco"
+   ],
+   "title": "Harry Potter e a Pedra Filosofal"
+  },
+  {
+   "covers": [
+    15168421
+   ],
+   "isbn_13": [
+    "9781781103234"
+   ],
+   "key": "/books/OL61274876M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "physical_format": "audiobook",
+   "publish_date": "2023-10-02",
+   "publishers": [
+    "Pottermore Publishing"
+   ],
+   "title": "Harry Potter e a Pedra Filosofal"
+  },
+  {
+   "covers": [
+    15168420
+   ],
+   "isbn_13": [
+    "9781781103685"
+   ],
+   "key": "/books/OL61274798M",
+   "number_of_pages": 190,
+   "physical_format": "eBook Kindle",
+   "publish_date": "2015-12-08",
+   "publishers": [
+    "Pottermore Publishing"
+   ],
+   "title": "Harry Potter e a Pedra Filosofal"
+  },
+  {
+   "covers": [
+    15163706
+   ],
+   "key": "/books/OL61162613M",
+   "languages": [
+    {
+     "key": "/languages/tur"
+    }
+   ],
+   "number_of_pages": 351,
+   "publish_date": "2002",
+   "publishers": [
+    "YKY"
+   ],
+   "title": "Harry Potter ve felsefe taşı"
+  },
+  {
+   "covers": [
+    15160588
+   ],
+   "isbn_13": [
+    "9788204086600"
+   ],
+   "key": "/books/OL60413146M",
+   "languages": [
+    {
+     "key": "/languages/nor"
+    }
+   ],
+   "publish_date": "2011",
+   "publishers": [
+    "Cappelen Damm"
+   ],
+   "title": "Harry Potter og De vises stein"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "isbn_13": [
+    "9788983925329"
+   ],
+   "key": "/books/OL60375367M",
+   "publish_date": "2014-12-18",
+   "publishers": [
+    "Mun-hag Sucheob Publishing Company"
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "isbn_13": [
+    "9780807281185"
+   ],
+   "key": "/books/OL60346015M",
+   "publish_date": "1999",
+   "publishers": [
+    "Random House"
+   ],
+   "title": "Harry Potter and the Sorcerers Stone"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "key": "/books/OL60331364M",
+   "publish_date": "1999",
+   "publishers": [
+    "Scholastic Paperbacks,1999."
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone (Harry Potters) by Rowling, J.K. (1999) Paperback"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    },
+    {
+     "key": "/authors/OL15582001A"
+    }
+   ],
+   "key": "/books/OL59391421M",
+   "languages": [
+    {
+     "key": "/languages/yid"
+    }
+   ],
+   "number_of_pages": 396,
+   "publish_date": "2020",
+   "publishers": [
+    "Olniansky Tekst"
+   ],
+   "title": "Harry Potter un der filosofisher shteyn"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "covers": [
+    15159585,
+    -1
+   ],
+   "isbn_13": [
+    "9781408855652"
+   ],
+   "key": "/books/OL59004869M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 332,
+   "physical_format": "Paperback",
+   "publish_date": "2014-09-01",
+   "publishers": [
+    "Bloomsbury"
+   ],
+   "title": "Harry Potter and the Philosopher's Stone"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "covers": [
+    15235364,
+    15160019
+   ],
+   "key": "/books/OL58730299M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 326,
+   "publish_date": "1998",
+   "publishers": [
+    "Arthur A. Levine Books"
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "by_statement": "[Je. Ke. Roliṅ ; anuvāda, Śleshā Thapaliyā ra Vijaya Adhikārī ; sampādana, Kedāra Śarmā, Vijaya Adhikārī ra Aditi Adhikārī",
+   "contributions": [
+    "Thapaliyā, Śleshā",
+    "Adhikārī, Vijaya",
+    "Śarmā, Kedāra",
+    "Adhikārī, Aditi"
+   ],
+   "isbn_13": [
+    "9789937813709"
+   ],
+   "key": "/books/OL53497028M",
+   "languages": [
+    {
+     "key": "/languages/nep"
+    }
+   ],
+   "number_of_pages": 245,
+   "publish_date": "2009",
+   "publishers": [
+    "Sanabarḍa Pablisiṅa Hāusa"
+   ],
+   "title": "Hyārī Poṭara ra pārasamaṇi"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "isbn_13": [
+    "9798855115574"
+   ],
+   "key": "/books/OL53345945M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 246,
+   "publish_date": "2015",
+   "publishers": [
+    "Bound to Stay Bound Books"
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone (il. Ed. )"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    },
+    {
+     "key": "/authors/OL2703953A"
+    }
+   ],
+   "covers": [
+    14744999
+   ],
+   "isbn_13": [
+    "9781546148500"
+   ],
+   "key": "/books/OL53326469M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 320,
+   "publish_date": "2024",
+   "publishers": [
+    "Scholastic, Incorporated"
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone (Stenciled Edges) (Harry Potter, Book 1)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "covers": [
+    15157474
+   ],
+   "isbn_13": [
+    "9783551313119"
+   ],
+   "key": "/books/OL47682314M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 338,
+   "publish_date": "2013",
+   "publishers": [
+    "Carlsen"
+   ],
+   "title": "Harry Potter und der Stein der Weisen"
+  },
+  {
+   "covers": [
+    15284498,
+    15157544
+   ],
+   "isbn_13": [
+    "9789129675351"
+   ],
+   "key": "/books/OL47682303M",
+   "languages": [
+    {
+     "key": "/languages/swe"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "Rabén & Sjögren"
+   ],
+   "title": "Harry Potter och de vises sten"
+  },
+  {
+   "covers": [
+    15157560
+   ],
+   "isbn_13": [
+    "9789934112249"
+   ],
+   "key": "/books/OL47682279M",
+   "languages": [
+    {
+     "key": "/languages/lav"
+    }
+   ],
+   "number_of_pages": 300,
+   "publish_date": "2012",
+   "publishers": [
+    "Jumava"
+   ],
+   "title": "Harijs Poters un Filozofu akmens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "by_statement": "(Ying)J.K. Luolin zhu ; Ma Aixin deng yi",
+   "contributions": [
+    "Ma, Aixin"
+   ],
+   "covers": [
+    15212346,
+    15177757,
+    12870284
+   ],
+   "isbn_13": [
+    "9787020052936"
+   ],
+   "key": "/books/OL39471692M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "publish_date": "2005",
+   "publishers": [
+    "Ren min wen xue chu ban she"
+   ],
+   "title": "哈利. 波特与魔法石"
+  },
+  {
+   "covers": [
+    8477955
+   ],
+   "key": "/books/OL26818282M",
+   "languages": [
+    {
+     "key": "/languages/pol"
+    }
+   ],
+   "publish_date": "2003",
+   "publishers": [
+    "Media Rodzina"
+   ],
+   "title": "Harry Potter i kamień filozoficzny"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "covers": [
+    13952106
+   ],
+   "isbn_13": [
+    "9788380087590"
+   ],
+   "key": "/books/OL47359726M",
+   "number_of_pages": 352,
+   "physical_format": "paperback",
+   "publish_date": "Apr 13, 2020",
+   "publishers": [
+    "Media Rodzina"
+   ],
+   "title": "Harry Potter i kamień filozoficzny"
+  },
+  {
+   "covers": [
+    14420592
+   ],
+   "isbn_13": [
+    "9788382655636"
+   ],
+   "key": "/books/OL49371344M",
+   "publish_date": "2023",
+   "publishers": [
+    "Media Rodzina"
+   ],
+   "title": "Harry Potter i Kamień Filozoficzny"
+  },
+  {
+   "covers": [
+    15159968
+   ],
+   "key": "/books/OL61068165M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2000",
+   "publishers": [
+    "Media Rodzina"
+   ],
+   "title": "Harry Potter i kamień filozoficzny"
+  },
+  {
+   "covers": [
+    15160730
+   ],
+   "isbn_13": [
+    "9783551317254"
+   ],
+   "key": "/books/OL61090737M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Carlsen"
+   ],
+   "title": "Harry Potter und der Stein der Weisen"
+  },
+  {
+   "covers": [
+    15160587
+   ],
+   "isbn_13": [
+    "9788000007885"
+   ],
+   "key": "/books/OL61088926M",
+   "languages": [
+    {
+     "key": "/languages/cze"
+    }
+   ],
+   "publish_date": "2000",
+   "publishers": [
+    "Albatros"
+   ],
+   "title": "Harry Potter a kámen mudrců"
+  },
+  {
+   "covers": [
+    15160586
+   ],
+   "key": "/books/OL61088892M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 309,
+   "physical_format": "paperback",
+   "publish_date": "1999",
+   "publishers": [
+    "Scholastic Inc."
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone"
+  },
+  {
+   "covers": [
+    15158675
+   ],
+   "isbn_13": [
+    "9757501956008"
+   ],
+   "key": "/books/OL61057835M",
+   "languages": [
+    {
+     "key": "/languages/tur"
+    }
+   ],
+   "publish_date": "1999",
+   "publishers": [
+    "D"
+   ],
+   "title": "Harry Potter büyülü taş"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "covers": [
+    15158575
+   ],
+   "isbn_13": [
+    "9783551553003"
+   ],
+   "key": "/books/OL9064566M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "2002",
+   "publishers": [
+    "Carlsen"
+   ],
+   "title": "Harry Potter und der Stein der Weisen"
+  },
+  {
+   "covers": [
+    15156818
+   ],
+   "isbn_13": [
+    "9780807281956"
+   ],
+   "key": "/books/OL61041706M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2008",
+   "publishers": [
+    "Midwest Tape"
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone"
+  },
+  {
+   "covers": [
+    15156816
+   ],
+   "key": "/books/OL61041705M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2000",
+   "publishers": [
+    "Listening Library"
+   ],
+   "title": "Harry Potter and the Sorcerer’s Stone"
+  },
+  {
+   "covers": [
+    15156773
+   ],
+   "isbn_13": [
+    "9781524721251"
+   ],
+   "key": "/books/OL61041678M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1999",
+   "publishers": [
+    "Listening Library"
+   ],
+   "title": "Harry Potter and the Sorcerer’s Stone"
+  },
+  {
+   "covers": [
+    15156766
+   ],
+   "isbn_13": [
+    "9780807286005"
+   ],
+   "key": "/books/OL61041672M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2000",
+   "publishers": [
+    "Listening Library"
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone"
+  },
+  {
+   "covers": [
+    15156764
+   ],
+   "key": "/books/OL61041671M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1999",
+   "publishers": [
+    "Listening Library"
+   ],
+   "title": "Harry Potter and the Sorcerer’s Stone"
+  },
+  {
+   "covers": [
+    15156761
+   ],
+   "isbn_13": [
+    "9780807281956"
+   ],
+   "key": "/books/OL61041669M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1999",
+   "publishers": [
+    "Listening Library"
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone"
+  },
+  {
+   "covers": [
+    15156301
+   ],
+   "key": "/books/OL61038029M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1999",
+   "publishers": [
+    "Listening Library"
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone"
+  },
+  {
+   "covers": [
+    15155844
+   ],
+   "isbn_13": [
+    "9782070584628"
+   ],
+   "key": "/books/OL61027605M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Gallimard Jeuness"
+   ],
+   "title": "Harry Potter a l'ecole des sorciers"
+  },
+  {
+   "covers": [
+    15155841
+   ],
+   "key": "/books/OL61027604M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Letras de Bolsillo"
+   ],
+   "title": "Harry Potter y la piedra filosofal"
+  },
+  {
+   "covers": [
+    15155835
+   ],
+   "key": "/books/OL61027603M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1997",
+   "publishers": [
+    "Bloomsbury"
+   ],
+   "title": "Harry Potter and the Philosopher's Stone"
+  },
+  {
+   "covers": [
+    15155834
+   ],
+   "key": "/books/OL61027602M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1997",
+   "publishers": [
+    "Bloomsbury"
+   ],
+   "title": "Harry Potter and the Philosopher's Stone"
+  },
+  {
+   "covers": [
+    15155833
+   ],
+   "key": "/books/OL61027601M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1997",
+   "publishers": [
+    "Bloomsbury"
+   ],
+   "title": "Harry Potter and the Philosopher's Stone"
+  },
+  {
+   "covers": [
+    15116676
+   ],
+   "isbn_13": [
+    "9781781101315"
+   ],
+   "key": "/books/OL59922337M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 278,
+   "physical_format": "eBook",
+   "publish_date": "08/08/2015",
+   "publishers": [
+    "Pottermore Publishing"
+   ],
+   "title": "Harry Potter y la piedra filosofal"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "by_statement": "Joanne K. Rowlingová ; [přeložil Vladimír Medek ; ilustrovala Mary GrandPré]",
+   "contributions": [
+    "Medek, Vladimír",
+    "GrandPré, Mary"
+   ],
+   "key": "/books/OL56375531M",
+   "languages": [
+    {
+     "key": "/languages/cze"
+    }
+   ],
+   "number_of_pages": 282,
+   "publish_date": "2003",
+   "publishers": [
+    "Albatros"
+   ],
+   "title": "Harry Potter a Kámen mudrců"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "isbn_13": [
+    "9798855115550"
+   ],
+   "key": "/books/OL53332934M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 309,
+   "publish_date": "1998",
+   "publishers": [
+    "Bound to Stay Bound Books"
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "covers": [
+    15091534
+   ],
+   "isbn_13": [
+    "9788862561686"
+   ],
+   "key": "/books/OL52369838M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "number_of_pages": 302,
+   "publish_date": "2011-04-21",
+   "publishers": [
+    "French and European Publishing, Inc."
+   ],
+   "title": "Harry Potter e la pietra filosofale"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "isbn_13": [
+    "9798890981882"
+   ],
+   "key": "/books/OL52227733M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "Publicaciones y Ediciones Salamandra, S.A."
+   ],
+   "title": "Harry Potter y la Piedra Filosofal / Harry Potter and the Sorcerer's Stone"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "isbn_13": [
+    "9781536489378"
+   ],
+   "key": "/books/OL53327594M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 288,
+   "publish_date": "2024",
+   "publishers": [
+    "Publicaciones y Ediciones Salamandra, S.A."
+   ],
+   "title": "Harry Potter y la Piedra Filosofal (Harry Potter and the Sorcerer's Stone)"
+  },
+  {
+   "isbn_13": [
+    "9786073800280"
+   ],
+   "key": "/books/OL50528577M",
+   "publish_date": "08/12/2020",
+   "publishers": [
+    "Salamandra",
+    "Salamandra Bolsillo"
+   ],
+   "title": "Harry Potter y la piedra filosofal ( Harry Potter 1 )"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "covers": [
+    15091493
+   ],
+   "isbn_13": [
+    "9788418173004"
+   ],
+   "key": "/books/OL43846173M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 288,
+   "physical_format": "mass market paperback",
+   "publish_date": "Jun 04, 2020",
+   "publishers": [
+    "Salamandra Bolsillo"
+   ],
+   "title": "Harry Potter y la piedra filosofal"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "covers": [
+    15091495
+   ],
+   "isbn_13": [
+    "9789722365543"
+   ],
+   "key": "/books/OL40229551M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 368,
+   "physical_format": "flexibound",
+   "publish_date": "Nov 01, 2020",
+   "publishers": [
+    "Editorial Presença"
+   ],
+   "title": "Harry Potter e a Pedra Filosofal"
+  },
+  {
+   "covers": [
+    14512053
+   ],
+   "isbn_13": [
+    "9788532511010"
+   ],
+   "key": "/books/OL49810015M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 223,
+   "physical_format": "Paperback",
+   "publish_date": "2000",
+   "publishers": [
+    "EDITORA ROCCO LTDA."
+   ],
+   "title": "Harry Potter e a Pedra Filosofal"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    },
+    {
+     "key": "/authors/OL8741607A"
+    }
+   ],
+   "covers": [
+    13926593
+   ],
+   "isbn_13": [
+    "9788416367122"
+   ],
+   "key": "/books/OL47338193M",
+   "number_of_pages": 256,
+   "physical_format": "hardcover",
+   "publish_date": "Oct 07, 2015",
+   "publishers": [
+    "Editorial Empúries"
+   ],
+   "title": "Harry Potter i la pedra filosofal"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    },
+    {
+     "key": "/authors/OL8741607A"
+    }
+   ],
+   "covers": [
+    15154903
+   ],
+   "isbn_13": [
+    "9788475966410"
+   ],
+   "key": "/books/OL47338145M",
+   "languages": [
+    {
+     "key": "/languages/cat"
+    }
+   ],
+   "number_of_pages": 272,
+   "physical_format": "paperback",
+   "publish_date": "2001",
+   "publishers": [
+    "Editorial Empúries"
+   ],
+   "title": "Harry Potter i la pedra filosofal"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    },
+    {
+     "key": "/authors/OL8741607A"
+    }
+   ],
+   "covers": [
+    13925921
+   ],
+   "isbn_13": [
+    "9788475968339"
+   ],
+   "key": "/books/OL47337632M",
+   "number_of_pages": 286,
+   "physical_format": "hardcover",
+   "publish_date": "Oct 01, 2001",
+   "publishers": [
+    "Editorial Empúries"
+   ],
+   "title": "Harry Potter i la pedra filosofal"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    },
+    {
+     "key": "/authors/OL8741607A"
+    },
+    {
+     "key": "/authors/OL8002686A"
+    }
+   ],
+   "covers": [
+    13925749
+   ],
+   "isbn_13": [
+    "9788417016678"
+   ],
+   "key": "/books/OL47337475M",
+   "number_of_pages": 384,
+   "physical_format": "paperback",
+   "publish_date": "Dec 01, 2018",
+   "publishers": [
+    "Editorial Empúries"
+   ],
+   "title": "Harry Potter i la pedra filosofal"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    },
+    {
+     "key": "/authors/OL8741607A"
+    },
+    {
+     "key": "/authors/OL8002686A"
+    }
+   ],
+   "covers": [
+    13925745
+   ],
+   "isbn_13": [
+    "9788417016685"
+   ],
+   "key": "/books/OL47337471M",
+   "number_of_pages": 384,
+   "physical_format": "paperback",
+   "publish_date": "Dec 01, 2018",
+   "publishers": [
+    "Editorial Empúries"
+   ],
+   "title": "Harry Potter i la pedra filosofal"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    },
+    {
+     "key": "/authors/OL8741607A"
+    },
+    {
+     "key": "/authors/OL8002686A"
+    }
+   ],
+   "covers": [
+    13925744
+   ],
+   "isbn_13": [
+    "9788417016708"
+   ],
+   "key": "/books/OL47337470M",
+   "number_of_pages": 384,
+   "physical_format": "paperback",
+   "publish_date": "Dec 01, 2018",
+   "publishers": [
+    "Editorial Empúries"
+   ],
+   "title": "Harry Potter i la pedra filosofal"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    },
+    {
+     "key": "/authors/OL8741607A"
+    },
+    {
+     "key": "/authors/OL8002686A"
+    }
+   ],
+   "covers": [
+    13925742
+   ],
+   "isbn_13": [
+    "9788417016692"
+   ],
+   "key": "/books/OL47337468M",
+   "number_of_pages": 384,
+   "physical_format": "paperback",
+   "publish_date": "Dec 01, 2018",
+   "publishers": [
+    "Editorial Empúries"
+   ],
+   "title": "Harry Potter i la pedra filosofal"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    },
+    {
+     "key": "/authors/OL8741607A"
+    }
+   ],
+   "covers": [
+    13526834
+   ],
+   "isbn_13": [
+    "9788499301518"
+   ],
+   "key": "/books/OL47132792M",
+   "number_of_pages": 304,
+   "physical_format": "mass market paperback",
+   "publish_date": "Nov 09, 2016",
+   "publishers": [
+    "labutxaca"
+   ],
+   "title": "Harry Potter i la pedra filosofal"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    },
+    {
+     "key": "/authors/OL8741607A"
+    }
+   ],
+   "covers": [
+    13523564
+   ],
+   "isbn_13": [
+    "9788417420734"
+   ],
+   "key": "/books/OL47130834M",
+   "number_of_pages": 304,
+   "physical_format": "mass market paperback",
+   "publish_date": "Nov 04, 2020",
+   "publishers": [
+    "labutxaca"
+   ],
+   "title": "Harry Potter i la pedra filosofal"
+  },
+  {
+   "key": "/books/OL51723233M",
+   "publish_date": "2017",
+   "publishers": [
+    "Rocco"
+   ],
+   "title": "Harry Potter e a Pedra Filosofal"
+  },
+  {
+   "covers": [
+    14348601
+   ],
+   "isbn_13": [
+    "9780590353403"
+   ],
+   "key": "/books/OL48118497M",
+   "publish_date": "26 June 1997",
+   "publishers": [
+    "Bloomsbury Publishing (IN)"
+   ],
+   "title": "Harry Potter and Philospher's Stone"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    },
+    {
+     "key": "/authors/OL2456431A"
+    },
+    {
+     "key": "/authors/OL1870372A"
+    }
+   ],
+   "covers": [
+    14171595
+   ],
+   "isbn_13": [
+    "9788498389395"
+   ],
+   "key": "/books/OL47552677M",
+   "number_of_pages": 256,
+   "physical_format": "paperback",
+   "publish_date": "Mar 21, 2019",
+   "publishers": [
+    "Salamandra Infantil y Juvenil"
+   ],
+   "title": "Harry Potter y la piedra filosofal"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "covers": [
+    14171624
+   ],
+   "isbn_13": [
+    "9788498386318"
+   ],
+   "key": "/books/OL47552701M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 264,
+   "physical_format": "paperback",
+   "publish_date": "Dec 04, 2014",
+   "publishers": [
+    "Salamandra Infantil y Juvenil"
+   ],
+   "title": "Harry Potter y la piedra filosofal"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "covers": [
+    14171623
+   ],
+   "isbn_13": [
+    "9788498386318"
+   ],
+   "key": "/books/OL47552699M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 264,
+   "physical_format": "paperback",
+   "publish_date": "Dec 04, 2014",
+   "publishers": [
+    "Salamandra Infantil y Juvenil"
+   ],
+   "title": "Harry Potter y la piedra filosofal"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "covers": [
+    14171622
+   ],
+   "isbn_13": [
+    "9788498386318"
+   ],
+   "key": "/books/OL47552700M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 264,
+   "physical_format": "paperback",
+   "publish_date": "Dec 04, 2014",
+   "publishers": [
+    "Salamandra Infantil y Juvenil"
+   ],
+   "title": "Harry Potter y la piedra filosofal"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    },
+    {
+     "key": "/authors/OL2456431A"
+    },
+    {
+     "key": "/authors/OL1870372A"
+    }
+   ],
+   "covers": [
+    14171594
+   ],
+   "isbn_13": [
+    "9788498389395"
+   ],
+   "key": "/books/OL47552674M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 256,
+   "physical_format": "paperback",
+   "publish_date": "Mar 21, 2019",
+   "publishers": [
+    "Salamandra Infantil y Juvenil"
+   ],
+   "title": "Harry Potter y la piedra filosofal"
+  },
+  {
+   "covers": [
+    14812238
+   ],
+   "key": "/books/OL53613995M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "publish_date": "17 ottobre 2023",
+   "publishers": [
+    "Salani Editore"
+   ],
+   "title": "Harry Potter"
+  },
+  {
+   "key": "/books/OL53613994M",
+   "publish_date": "17 ottobre 2023",
+   "publishers": [
+    "Salani Editore"
+   ],
+   "title": "Harry Potter and the Philosopher's Stone"
+  },
+  {
+   "covers": [
+    14811037,
+    14811036
+   ],
+   "isbn_13": [
+    "9789878000107"
+   ],
+   "key": "/books/OL53546557M",
+   "publish_date": "2020",
+   "publishers": [
+    "Salamandra"
+   ],
+   "title": "Harry Potter y la piedra filosofal"
+  },
+  {
+   "isbn_13": [
+    "9789604533084"
+   ],
+   "key": "/books/OL51489344M",
+   "publish_date": "2020-01",
+   "publishers": [
+    "Ψυχογιός"
+   ],
+   "title": "Ο Χάρι Πότερ και η Φιλοσοφική Λίθος"
+  },
+  {
+   "covers": [
+    14602064
+   ],
+   "isbn_13": [
+    "9789604533084"
+   ],
+   "key": "/books/OL51489397M",
+   "languages": [
+    {
+     "key": "/languages/gre"
+    }
+   ],
+   "number_of_pages": 349,
+   "physical_format": "paperback",
+   "publish_date": "2020-01",
+   "publishers": [
+    "Ψυχογιός"
+   ],
+   "title": "Ο Χάρι Πότερ και η Φιλοσοφική Λίθος"
+  },
+  {
+   "covers": [
+    14573304
+   ],
+   "isbn_13": [
+    "9783551354013"
+   ],
+   "key": "/books/OL50716172M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 335,
+   "physical_format": "Taschenbuch",
+   "publish_date": "January 1, 2000",
+   "publishers": [
+    "Carlsen"
+   ],
+   "title": "Harry Potter und der Stein der Weisen"
+  },
+  {
+   "covers": [
+    14564094
+   ],
+   "isbn_13": [
+    "9781781101032"
+   ],
+   "key": "/books/OL50533832M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "physical_format": "eBook",
+   "publish_date": "8 décembre 2015",
+   "publishers": [
+    "Pottermore Publishing"
+   ],
+   "title": "Harry Potter à l’École des sorciers"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "isbn_13": [
+    "9780747541189"
+   ],
+   "key": "/books/OL48612222M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1998",
+   "publishers": [
+    "Bloomsbury Publishing Plc"
+   ],
+   "title": "Harry Potter and the Philosopher's Stone"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "isbn_13": [
+    "9781408865606"
+   ],
+   "key": "/books/OL48661486M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "Bloomsbury Publishing Plc"
+   ],
+   "title": "Harry Potter and the Philosopher's Stone"
+  },
+  {
+   "covers": [
+    13741661
+   ],
+   "isbn_13": [
+    "9780736690003"
+   ],
+   "key": "/books/OL7893441M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 6,
+   "physical_format": "Audio cassette",
+   "publish_date": "1999",
+   "publishers": [
+    "Random House Books On Tape"
+   ],
+   "title": "Harry Potter And The Sorcer's Stone (The Sorcerer's Stone)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "covers": [
+    13297866
+   ],
+   "isbn_13": [
+    "9780320094200"
+   ],
+   "key": "/books/OL46543230M",
+   "number_of_pages": 302,
+   "physical_format": "hardcover",
+   "publish_date": "Apr 18, 2017",
+   "publishers": [
+    "French and European Publications Inc"
+   ],
+   "title": "Harry Potter e la pietra filosofale vol. 1 [ Harry Potter and the Sorcerer's Stone - Italian ]"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "covers": [
+    13174593
+   ],
+   "isbn_13": [
+    "9780939173341"
+   ],
+   "key": "/books/OL46529583M",
+   "number_of_pages": 450,
+   "physical_format": "paperback",
+   "publish_date": "Mar 01, 1999",
+   "publishers": [
+    "Scholastic Paperbacks"
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    },
+    {
+     "key": "/authors/OL11716475A"
+    }
+   ],
+   "covers": [
+    13188354
+   ],
+   "isbn_13": [
+    "9788983925312"
+   ],
+   "key": "/books/OL44048966M",
+   "languages": [
+    {
+     "key": "/languages/kor"
+    }
+   ],
+   "number_of_pages": 243,
+   "physical_format": "staple bound",
+   "publish_date": "Dec 16, 2014",
+   "publishers": [
+    "Munhaksuchup"
+   ],
+   "title": "Harry Potter and the Sorcerers Stone"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    },
+    {
+     "key": "/authors/OL2703953A"
+    }
+   ],
+   "isbn_13": [
+    "9781338878929"
+   ],
+   "key": "/books/OL39466674M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "Scholastic, Incorporated"
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone"
+  },
+  {
+   "covers": [
+    14532860
+   ],
+   "key": "/books/OL49812360M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "Bloomsbury"
+   ],
+   "title": "Harry Potter and the Philosopher`s Stone"
+  },
+  {
+   "covers": [
+    14367783
+   ],
+   "isbn_13": [
+    "9781408883730"
+   ],
+   "key": "/books/OL48587862M",
+   "number_of_pages": 352,
+   "physical_format": "Paperback",
+   "publish_date": "2017",
+   "publishers": [
+    "Bloomsbury"
+   ],
+   "title": "Harry Potter and the Philosopher's Stone"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "covers": [
+    13642116
+   ],
+   "isbn_13": [
+    "9781907545016"
+   ],
+   "key": "/books/OL47210308M",
+   "physical_format": "audio cd",
+   "publish_date": "Mar 19, 2010",
+   "publishers": [
+    "BBC Audiobooks"
+   ],
+   "title": "Harry Potter and the Philosopher's Stone"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    },
+    {
+     "key": "/authors/OL12008464A"
+    }
+   ],
+   "covers": [
+    13119111
+   ],
+   "isbn_13": [
+    "9781782012061"
+   ],
+   "key": "/books/OL44989153M",
+   "number_of_pages": 324,
+   "physical_format": "paperback",
+   "publish_date": "Aug 01, 2018",
+   "publishers": [
+    "Evertype"
+   ],
+   "title": "Harry Potter a me ka Pōhaku Akeakamai"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "covers": [
+    13168448
+   ],
+   "isbn_13": [
+    "9787020103294"
+   ],
+   "key": "/books/OL41455994M",
+   "number_of_pages": 242,
+   "physical_format": "paperback",
+   "publish_date": "Jan 01, 2015",
+   "publishers": [
+    "People's Literature Press",
+    "People s Literature Press"
+   ],
+   "title": "Harry Potter and the Philosopher's Stone 1"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "isbn_13": [
+    "9780557741250"
+   ],
+   "key": "/books/OL39850991M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "isbn_13": [
+    "9780557944880"
+   ],
+   "key": "/books/OL39855430M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "isbn_13": [
+    "9780557911769"
+   ],
+   "key": "/books/OL39859241M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "isbn_13": [
+    "9780557986873"
+   ],
+   "key": "/books/OL39874637M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2011",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Harry Potter and the Sorcerer's Stone"
+  },
+  {
+   "by_statement": "Joseph Ventrella",
+   "isbn_13": [
+    "9783161484100"
+   ],
+   "key": "/books/OL46835778M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 309,
+   "physical_format": "Hardcover",
+   "publish_date": "2022",
+   "publishers": [
+    "J.K. Rowling"
+   ],
+   "title": "Harry Potter and the sorcerer's stone"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "by_statement": "J.K. Rowling ; [traducción Alicia Dellepiane]",
+   "covers": [
+    -1
+   ],
+   "isbn_13": [
+    "9788478886548"
+   ],
+   "key": "/books/OL24368924M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 254,
+   "publish_date": "2001",
+   "publishers": [
+    "Salamandra"
+   ],
+   "title": "Harry Potter y la piedra filosofal"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "by_statement": "G'e. Ḳe. Roling ; me-Anglit, Gili Bar-Hilel ; iyurim, Meri Granpreh.",
+   "contributions": [
+    "Bar-Hilel, Gili.",
+    "GrandPré, Mary."
+   ],
+   "covers": [
+    14844703,
+    9326631,
+    14829110
+   ],
+   "isbn_13": [
+    "9789654487658"
+   ],
+   "key": "/books/OL23979009M",
+   "languages": [
+    {
+     "key": "/languages/heb"
+    }
+   ],
+   "number_of_pages": 351,
+   "publish_date": "2001",
+   "publishers": [
+    "Yediʻot Aḥronot",
+    "Sifre ḥemed",
+    "Sifre ʻaliyat ha-gag"
+   ],
+   "title": "הארי פוטר וחדר הסודות"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "by_statement": "J.K. Rōringu saku ; Matsuoka Yūko yaku.",
+   "contributions": [
+    "Matsuoka, Yuko."
+   ],
+   "key": "/books/OL16355404M",
+   "languages": [
+    {
+     "key": "/languages/jpn"
+    }
+   ],
+   "number_of_pages": 462,
+   "publish_date": "1999",
+   "publishers": [
+    "Seizansha"
+   ],
+   "title": "Harī Pottā to kenja no ishi ="
+  },
+  {
+   "covers": [
+    14320056
+   ],
+   "isbn_13": [
+    "9787020033430"
+   ],
+   "key": "/books/OL47774304M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 191,
+   "physical_format": "paperback",
+   "publish_date": "2009",
+   "publishers": [
+    "Ren min wen xue chu ban she"
+   ],
+   "title": "哈利・波特与魔法石"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23919A"
+    }
+   ],
+   "by_statement": "aus dem Englischen von Klaus Fritz.",
+   "key": "/books/OL20176009M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 335,
+   "publish_date": "2002",
+   "publishers": [
+    "Carlsen"
+   ],
+   "title": "Harry Potter und der Stein der Weisen"
+  },
+  {
+   "covers": [
+    14320054
+   ],
+   "key": "/books/OL47774298M",
+   "languages": [
+    {
+     "key": "/languages/gre"
+    }
+   ],
+   "publish_date": "2001",
+   "publishers": [
+    "Psychogios"
+   ],
+   "title": "Ο Χάρι Πότερ και η Φιλοσοφική Λίθος"
+  }
+ ],
+ "query": {
+  "author": "J. K. Rowling",
+  "title": "Harry Potter and the Philosopher's Stone"
+ },
+ "slug": "harry-potter-1",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL23919A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   15155833,
+   10521270,
+   13188354,
+   13174593,
+   13297866,
+   13741661,
+   14171594,
+   14171595,
+   13523564,
+   15091493,
+   15091534,
+   8477955,
+   13952106,
+   12870284,
+   15139093,
+   14473682
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "Turning the envelope over, his hand trembling, Harry saw a purple wax seal bearing a coat of arms; a lion, an eagle, a badger and a snake surrounding a large letter 'H'.\r\n\r\nHARRY POTTER has never even heard of Hogwarts when the LETTERS start dropping on the doormat at number four, Privet Drive. Addressed in GREEN INK on yellowish parchment with a PURPLE SEAL, they are swiftly confiscated by his GRISLY aunt and uncle. Then, on Harry's eleventh birthday, a great beetle-eyed giant of a man called RUBEUS HAGRID bursts in with some ASTONISHING news: Harry Potter is a wizard, and he has a place at Hogwarts School of Witchcraft and Wizardry. An incredible adventure is about to begin!"
+  },
+  "first_publish_date": null,
+  "key": "/works/OL82563W",
+  "subject_people": [
+   "Harry Potter",
+   "Ron Weasley",
+   "Hermione Granger",
+   "Neville Longbottom",
+   "Rubeus Hagrid",
+   "Albus Dumbledore",
+   "Minerva McGonagall",
+   "Nicolas Flamel",
+   "Norbert",
+   "Sorting Hat",
+   "Severus Snape",
+   "Quirinus Quirrell",
+   "Petunia Dursley",
+   "Draco Malfoy",
+   "Argus Filch",
+   "Vernon Dursley",
+   "Dudley Dursley",
+   "Fred Weasley",
+   "George Weasley",
+   "Ginny Weasley",
+   "Molly Weasley",
+   "Percy Weasley",
+   "Vincent Crabbe",
+   "Gregory Goyle",
+   "Lee Jordan",
+   "Scabbers",
+   "Hannah Abbott",
+   "Bloody Baron",
+   "Susan Bones",
+   "Terry Boot",
+   "Mandy Brocklehurst",
+   "Lavender Brown",
+   "Millicent Bulstrode",
+   "Nearly Headless Nick",
+   "Fat Friar",
+   "Fat Lady",
+   "Justin Finch-Fetchley",
+   "Seamus Finnigan",
+   "Morag MacDougal",
+   "Lily Moon",
+   "Pansy Parkinson",
+   "Padma Patil",
+   "Parvati Patil",
+   "Peeves",
+   "Dean Thomas",
+   "Lisa Turpin",
+   "Blaise Zabini",
+   "Harry Potter (Fictitious character)"
+  ],
+  "subject_places": [
+   "England",
+   "Hogwarts School of Witchcraft and Wizardry",
+   "4 Privet Drive",
+   "Diagon Alley",
+   "Leaky Cauldron",
+   "Gringotts Wizarding Bank",
+   "Forbidden Forest",
+   "King's Cross Station",
+   "Platform Nine and Three-quarters",
+   "London"
+  ],
+  "subject_times": [
+   "Late 1990s"
+  ],
+  "subjects": [
+   "series:Harry_Potter",
+   "Ghosts",
+   "Monsters",
+   "Vampires",
+   "Witches",
+   "Challenges and Overcoming Obstacles",
+   "Magic and Supernatural",
+   "Cleverness",
+   "School Life",
+   "Wizards",
+   "Magic",
+   "MAGIA",
+   "MAGOS",
+   "Juvenile fiction",
+   "Fiction",
+   "NOVELAS INGLESAS",
+   "Schools",
+   "England in fiction",
+   "Witches in fiction",
+   "Wizards in fiction",
+   "Alchemy",
+   "New York Times bestseller",
+   "Juvenile literature",
+   "Magic in fiction",
+   "Open Library Staff Picks",
+   "Juvenile audience",
+   "Children's stories",
+   "Juvenile works",
+   "Schools in fiction",
+   "Fantasy",
+   "Hogwarts School of Witchcraft and Wizardry (Imaginary place)",
+   "Harry Potter (Fictitious character)",
+   "Ficción juvenil",
+   "Escuelas",
+   "Hogwarts School of Witchcraft and Wizardry (Imaginary organization)",
+   "Translations from English",
+   "Chinese fiction",
+   "Hermione Granger (Fictitious character)",
+   "Reading Level-Grade 9",
+   "Reading Level-Grade 11",
+   "Reading Level-Grade 10",
+   "Reading Level-Grade 12",
+   "Hogwarts school of witchcraft and wizardry (imaginary organization), fiction",
+   "Children's fiction",
+   "Schools, fiction",
+   "England, fiction",
+   "Potter, harry (fictitious character), fiction",
+   "Wizards, fiction",
+   "Magic, fiction",
+   "Fiction, fantasy, general",
+   "Magier",
+   "Fabeltiere",
+   "Lehrling",
+   "Kinderbuch",
+   "Stein der Weisen",
+   "Ungeheuer",
+   "Junge",
+   "English language",
+   "Translating into Welsh",
+   "Modern history to 20th century: c 1700 to c 1900",
+   "Literary theory",
+   "English literature",
+   "Ron Weasley (Fictitious character)",
+   "Latin language materials",
+   "Romans, nouvelles, etc. pour la jeunesse",
+   "Poudlard, école de sorcellerie (Organisation imaginaire)",
+   "Sorciers",
+   "Sorcières",
+   "Magie",
+   "Internats",
+   "Adventure and adventurers, fiction",
+   "Action & Adventure",
+   "Fantasy & Magic",
+   "Social Themes",
+   "Friendship",
+   "Harry Potter (Fictional character)",
+   "Friendship, fiction",
+   "German language materials",
+   "Witchcraft, fiction",
+   "Wizard",
+   "NOVELAS FANTÁSTICAS",
+   "NOVELAS JUVENILES INGLESAS",
+   "LITERATURA JUVENIL ESTADOUNIDENSE",
+   "Écoles",
+   "Hechicería",
+   "Novela juvenil",
+   "Ingleterra",
+   "Mystery",
+   "English Fantasy literature",
+   "Translations into Marathi",
+   "English fiction",
+   "Translations into Chinese",
+   "Children - harry potter",
+   "Teen fiction",
+   "Children - fiction & literature",
+   "Science fiction & fantasy",
+   "Fiction - people",
+   "Places & cultures",
+   "Adventure",
+   "Supernatural",
+   "harry potter",
+   "j.k rowling",
+   "Spanish language materials",
+   "Roman",
+   "School stories",
+   "Orphans",
+   "Spanish",
+   "Fantasy fiction"
+  ],
+  "title": "Harry Potter and the Philosopher's Stone",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

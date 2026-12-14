@@ -1,0 +1,2813 @@
+{
+ "doc": {
+  "author_key": [
+   "OL25963A"
+  ],
+  "author_name": [
+   "Robert Louis Stevenson"
+  ],
+  "cover_i": 13859660,
+  "edition_count": 1993,
+  "first_publish_year": 1880,
+  "key": "/works/OL24034W",
+  "language": [
+   "heb",
+   "slv",
+   "chi",
+   "guj",
+   "lat",
+   "fin",
+   "cat",
+   "fre",
+   "ger",
+   "yid",
+   "mul",
+   "alb",
+   "cor",
+   "sco",
+   "gle",
+   "dut",
+   "spa",
+   "ita",
+   "und",
+   "eng",
+   "rus",
+   "ice",
+   "jpn",
+   "dan"
+  ],
+  "number_of_pages_median": 248,
+  "publish_year": [
+   1880,
+   1883,
+   1884,
+   1885,
+   1886,
+   1890,
+   1892,
+   1894,
+   1895,
+   1896,
+   1898,
+   1900,
+   1902,
+   1903,
+   1904,
+   1905,
+   1906,
+   1907,
+   1908,
+   1909,
+   1910,
+   1911,
+   1912,
+   1913,
+   1914,
+   1915,
+   1916,
+   1918,
+   1919,
+   1921,
+   1922,
+   1923,
+   1924,
+   1925,
+   1926,
+   1927,
+   1928,
+   1929,
+   1930,
+   1932,
+   1933,
+   1934,
+   1935,
+   1936,
+   1937,
+   1938,
+   1939,
+   1941,
+   1945,
+   1946,
+   1947,
+   1948,
+   1949,
+   1950,
+   1951,
+   1952,
+   1954,
+   1955,
+   1956,
+   1957,
+   1959,
+   1960,
+   1961,
+   1962,
+   1963,
+   1964,
+   1965,
+   1966,
+   1967,
+   1968,
+   1969,
+   1970,
+   1971,
+   1972,
+   1973,
+   1974,
+   1975,
+   1976,
+   1977,
+   1978,
+   1979,
+   1980,
+   1981,
+   1982,
+   1983,
+   1984,
+   1985,
+   1986,
+   1987,
+   1988,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2024,
+   2025,
+   2026
+  ],
+  "ratings_count": 113,
+  "subject": [
+   "Fiction",
+   "Treasure Island (Imaginary place)",
+   "Treasure-trove",
+   "Pirates",
+   "Treasure troves",
+   "Children's fiction",
+   "Adventure and adventurers, fiction",
+   "Pirates, fiction",
+   "Buried treasure, fiction",
+   "Voyages and travels, fiction",
+   "Treasure island (imaginary place), fiction",
+   "Literature",
+   "British and irish fiction (fictional works by one author)",
+   "Asventure and adventures",
+   "Adventure and adventures",
+   "Buried treasure",
+   "Caribbean area, fiction",
+   "Literature and fiction, juvenile",
+   "Adventure and adventurers",
+   "Juvenile fiction",
+   "Adventure stories",
+   "History",
+   "Treasure troves -- Juvenile fiction",
+   "Children: Grades 4-6",
+   "Classic Literature",
+   "Juvenile literature",
+   "Boys",
+   "Treasure maps",
+   "Long John Silver (Fictitious character)",
+   "Action & Adventure",
+   "Sea stories",
+   "Piratas",
+   "Tesoros ocultos",
+   "Ficción",
+   "Relatos de aventura",
+   "Treasuretrove",
+   "Adventure fiction",
+   "Children: Grades 3-4",
+   "Cartoons and comics",
+   "Fiction, action & adventure",
+   "Fiction, sea stories",
+   "English literature, history and criticism, 19th century",
+   "Large type books",
+   "England, fiction",
+   "Stevenson, robert louis, 1850-1894",
+   "Adventures and adventurers",
+   "Medieval and modern Latin language",
+   "Remedial teaching",
+   "Reading interests",
+   "Reading",
+   "Reading (Secondary)",
+   "Comic books, strips",
+   "Translations into Scots language",
+   "Report writing",
+   "Composition and exercises",
+   "English language",
+   "Readers",
+   "Treasue Island (Imaginary place)",
+   "Textbooks for foreign speakers",
+   "Readers for new literates",
+   "Alice (Fictitious character : Carroll)",
+   "Fantasy",
+   "AR 8.0.",
+   "Romans, nouvelles, etc. pour la jeunesse",
+   "Child and youth fiction",
+   "Collected works (single author, multi-form)",
+   "Poetry (poetic works by one author)",
+   "Adaptations",
+   "Graphic novels",
+   "Teenage boys",
+   "Kidnapping",
+   "Voyages around the world",
+   "Disinheritance",
+   "Shipwrecks",
+   "Dictionaries",
+   "Spanish",
+   "French",
+   "German",
+   "Treasure Island: Robert Louis Stevenson",
+   "Henry Charles Pitz",
+   "Classic Novel",
+   "buccaneers",
+   "buried gold",
+   "Classics",
+   "New York Times reviewed",
+   "Roman écossais",
+   "High interest-low vocabulary books",
+   "Reading comprehension",
+   "Problems, exercises",
+   "English fiction",
+   "Fiction, historical, general",
+   "Novela",
+   "Aventuras y aventureros",
+   "Novela inglesa",
+   "Education, great britain",
+   "Ficción juvenil",
+   "Spanish language books",
+   "Spanish language",
+   "Literary Criticism",
+   "Nonfiction",
+   "Thriller",
+   "Spanish language materials",
+   "Novela juvenil",
+   "Aventuras",
+   "Trésors",
+   "Romans, nouvelles",
+   "Recherche",
+   "Isla del Tesoro (Lugares imaginarios)",
+   "Tesoros enterrado",
+   "Buried treasure--Fiction",
+   "Pirates--Fiction",
+   "Adventure and adventurers--Fiction",
+   "Fiction, thrillers, general",
+   "Ocean travel",
+   "Mutiny",
+   "Children's stories, Scottish",
+   "Translations into Irish",
+   "Male authors",
+   "Children's stories, English",
+   "Scottish authors",
+   "Scottish Adventure stories",
+   "Illustrated children's books",
+   "Specimens",
+   "Language readers",
+   "Critique et interprétation",
+   "Children's literature, French",
+   "Historical fiction",
+   "English",
+   "Languages & Literatures",
+   "Children's literature",
+   "Long Now Manual for Civilization",
+   "Treasure",
+   "Livres en gros caractères",
+   "Large print books",
+   "Littérature anglaise",
+   "Treasure hunts",
+   "Angol irodalom",
+   "Regény",
+   "Joy",
+   "New words",
+   "English literature",
+   "Suspense",
+   "Fear"
+  ],
+  "title": "Treasure Island"
+ },
+ "editions": [
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9783737202268"
+   ],
+   "key": "/books/OL40895089M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "Vero Verlag GmbH & Company KG"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781494437534"
+   ],
+   "key": "/books/OL40895209M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2013",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781519430526"
+   ],
+   "key": "/books/OL40895887M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781318500116"
+   ],
+   "key": "/books/OL40895905M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "HardPress"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    },
+    {
+     "key": "/authors/OL9260450A"
+    }
+   ],
+   "isbn_13": [
+    "9781522775652"
+   ],
+   "key": "/books/OL40895913M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "Edibook"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    },
+    {
+     "key": "/authors/OL532139A"
+    }
+   ],
+   "isbn_13": [
+    "9781297902048"
+   ],
+   "key": "/books/OL40896336M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    },
+    {
+     "key": "/authors/OL8040165A"
+    },
+    {
+     "key": "/authors/OL7900570A"
+    }
+   ],
+   "isbn_13": [
+    "9780997731736"
+   ],
+   "key": "/books/OL40896569M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Caribe House Press, LLC"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    },
+    {
+     "key": "/authors/OL8341760A"
+    }
+   ],
+   "isbn_13": [
+    "9781535014601"
+   ],
+   "key": "/books/OL40896570M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781535156141"
+   ],
+   "key": "/books/OL40896653M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781356213771"
+   ],
+   "key": "/books/OL40896690M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781357577032"
+   ],
+   "key": "/books/OL40896692M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781536893205"
+   ],
+   "key": "/books/OL40896863M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781537169354"
+   ],
+   "key": "/books/OL40896873M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781537325378"
+   ],
+   "key": "/books/OL40896888M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781357003418"
+   ],
+   "key": "/books/OL40897055M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781539303817"
+   ],
+   "key": "/books/OL40897147M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781539864356"
+   ],
+   "key": "/books/OL40897633M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781374566897"
+   ],
+   "key": "/books/OL40897699M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781540355287"
+   ],
+   "key": "/books/OL40897835M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781539868798"
+   ],
+   "key": "/books/OL40897837M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781540502964"
+   ],
+   "key": "/books/OL40897904M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781371421809"
+   ],
+   "key": "/books/OL40897961M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781540722874"
+   ],
+   "key": "/books/OL40898068M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    },
+    {
+     "key": "/authors/OL10988981A"
+    },
+    {
+     "key": "/authors/OL3451960A"
+    }
+   ],
+   "isbn_13": [
+    "9781542382205"
+   ],
+   "key": "/books/OL40899681M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781520937366"
+   ],
+   "key": "/books/OL40903920M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781544832869"
+   ],
+   "key": "/books/OL40903965M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781544832852"
+   ],
+   "key": "/books/OL40903966M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781544832845"
+   ],
+   "key": "/books/OL40903967M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781544733371"
+   ],
+   "key": "/books/OL40903969M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781544736136"
+   ],
+   "key": "/books/OL40903970M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781545080276"
+   ],
+   "key": "/books/OL40904346M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781545346044"
+   ],
+   "key": "/books/OL40905072M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781547181582"
+   ],
+   "key": "/books/OL40908224M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781548065768"
+   ],
+   "key": "/books/OL40908642M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    },
+    {
+     "key": "/authors/OL8345929A"
+    }
+   ],
+   "isbn_13": [
+    "9781548429003"
+   ],
+   "key": "/books/OL40910061M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781548751265"
+   ],
+   "key": "/books/OL40910666M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781973798118"
+   ],
+   "key": "/books/OL40911346M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781974091034"
+   ],
+   "key": "/books/OL40911883M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781974054749"
+   ],
+   "key": "/books/OL40912406M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781974671779"
+   ],
+   "key": "/books/OL40913320M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781975946142"
+   ],
+   "key": "/books/OL40914366M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781976233296"
+   ],
+   "key": "/books/OL40914809M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    },
+    {
+     "key": "/authors/OL8346329A"
+    }
+   ],
+   "isbn_13": [
+    "9781976334801"
+   ],
+   "key": "/books/OL40915257M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781976415401"
+   ],
+   "key": "/books/OL40915264M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781978018112"
+   ],
+   "key": "/books/OL40916492M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781977713766"
+   ],
+   "key": "/books/OL40916495M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781977864000"
+   ],
+   "key": "/books/OL40916885M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781973367086"
+   ],
+   "key": "/books/OL40918971M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781981363346"
+   ],
+   "key": "/books/OL40920224M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781976878497"
+   ],
+   "key": "/books/OL40920904M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781976785511"
+   ],
+   "key": "/books/OL40922992M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781987544756"
+   ],
+   "key": "/books/OL40923903M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781980761105"
+   ],
+   "key": "/books/OL40926040M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781721175819"
+   ],
+   "key": "/books/OL40928959M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781722655266"
+   ],
+   "key": "/books/OL40930554M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781725935495"
+   ],
+   "key": "/books/OL40932505M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781726161763"
+   ],
+   "key": "/books/OL40932506M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781726464116"
+   ],
+   "key": "/books/OL40932971M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781717763495"
+   ],
+   "key": "/books/OL40934726M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781724169228"
+   ],
+   "key": "/books/OL40837491M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781505581829"
+   ],
+   "key": "/books/OL40839940M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781505581805"
+   ],
+   "key": "/books/OL40839941M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    },
+    {
+     "key": "/authors/OL6057662A"
+    }
+   ],
+   "isbn_13": [
+    "9781498003711"
+   ],
+   "key": "/books/OL40840101M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "Literary Licensing, LLC"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781505366327"
+   ],
+   "key": "/books/OL40840109M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    },
+    {
+     "key": "/authors/OL8337000A"
+    }
+   ],
+   "isbn_13": [
+    "9781512204025"
+   ],
+   "key": "/books/OL40840172M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "The Perfect Library"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781515066170"
+   ],
+   "key": "/books/OL40840357M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781519126146"
+   ],
+   "key": "/books/OL40840556M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781519400574"
+   ],
+   "key": "/books/OL40841201M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781522719007"
+   ],
+   "key": "/books/OL40841228M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781522855088"
+   ],
+   "key": "/books/OL40841249M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781523634156"
+   ],
+   "key": "/books/OL40841546M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781530616374"
+   ],
+   "key": "/books/OL40841592M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781297594458"
+   ],
+   "key": "/books/OL40841635M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781533294203"
+   ],
+   "key": "/books/OL40841727M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781537163710"
+   ],
+   "key": "/books/OL40842136M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781537350455"
+   ],
+   "key": "/books/OL40842163M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781356393817"
+   ],
+   "key": "/books/OL40842171M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781537654393"
+   ],
+   "key": "/books/OL40842382M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781539588368"
+   ],
+   "key": "/books/OL40842743M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781539752288"
+   ],
+   "key": "/books/OL40842823M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    },
+    {
+     "key": "/authors/OL6057662A"
+    }
+   ],
+   "isbn_13": [
+    "9781358735134"
+   ],
+   "key": "/books/OL40842925M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781541162280"
+   ],
+   "key": "/books/OL40844014M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781541390744"
+   ],
+   "key": "/books/OL40844621M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    },
+    {
+     "key": "/authors/OL3785374A"
+    }
+   ],
+   "isbn_13": [
+    "9781541330368"
+   ],
+   "key": "/books/OL40844623M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781520372860"
+   ],
+   "key": "/books/OL40845096M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781520394053"
+   ],
+   "key": "/books/OL40845320M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781542971904"
+   ],
+   "key": "/books/OL40846313M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781544815442"
+   ],
+   "key": "/books/OL40848889M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781544730820"
+   ],
+   "key": "/books/OL40848892M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781544862934"
+   ],
+   "key": "/books/OL40849370M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781544832685"
+   ],
+   "key": "/books/OL40849371M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781545388082"
+   ],
+   "key": "/books/OL40850511M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781546688969"
+   ],
+   "key": "/books/OL40852272M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781546737094"
+   ],
+   "key": "/books/OL40852273M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781546949824"
+   ],
+   "key": "/books/OL40853102M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781547140084"
+   ],
+   "key": "/books/OL40853492M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781548087630"
+   ],
+   "key": "/books/OL40853888M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781548070304"
+   ],
+   "key": "/books/OL40853889M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781548138349"
+   ],
+   "key": "/books/OL40854377M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25963A"
+    }
+   ],
+   "isbn_13": [
+    "9781548329419"
+   ],
+   "key": "/books/OL40854802M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Treasure Island"
+  }
+ ],
+ "query": {
+  "author": "Robert Louis Stevenson",
+  "title": "Treasure Island"
+ },
+ "slug": "treasure-island",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL25963A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   13859660,
+   8229197,
+   7073537,
+   5884962,
+   5808518,
+   3335216,
+   2273664,
+   3326513,
+   5000700,
+   848739,
+   2338324,
+   1607943,
+   368446,
+   2583998,
+   2629340,
+   2983849,
+   3352357,
+   2293990,
+   2293860,
+   2111093,
+   5080120,
+   3005651,
+   759394,
+   4859159,
+   4804966,
+   6690871,
+   950865,
+   2555874,
+   1758996,
+   2400419,
+   748269,
+   274794,
+   2999285,
+   615972,
+   5070195,
+   105770,
+   4575070,
+   2324500,
+   276955,
+   8235979,
+   2659796,
+   603128,
+   5188397,
+   1968225,
+   401721,
+   902072,
+   1067336,
+   1983449,
+   908725,
+   4938231,
+   2389763,
+   5134781,
+   2661216,
+   295318,
+   875334,
+   106316,
+   3354115,
+   2339143,
+   1260615,
+   5266400,
+   6169390,
+   7103444,
+   489053,
+   103534,
+   5643740,
+   6571024,
+   2418403,
+   1407788,
+   1283885,
+   1035980,
+   6374039,
+   6792892,
+   6821464,
+   6986574,
+   6797659,
+   6857919,
+   6962569,
+   7127269,
+   7101817,
+   7122685,
+   7122364,
+   7503679,
+   7776083,
+   7785407,
+   7828636,
+   7923813,
+   7938695,
+   7977204,
+   7977205,
+   8003329,
+   8008537,
+   8016456,
+   8025683,
+   8026507,
+   8026964,
+   8030501,
+   8040947,
+   8128555,
+   8312455,
+   8356471,
+   8357211,
+   8384810,
+   8584141,
+   8729503,
+   8729504,
+   8729505,
+   8740547,
+   8740552,
+   8770724,
+   8819879,
+   9081886,
+   9085896,
+   9020361,
+   9185824,
+   10619859,
+   10369740,
+   10448049,
+   10510272,
+   10659244,
+   10720230,
+   10863459,
+   11009846,
+   11134338,
+   11236442,
+   11296557,
+   11327212,
+   10649180,
+   11488645,
+   11750514,
+   12048360,
+   12259825,
+   12373179,
+   11750575,
+   11609688,
+   12322607,
+   12641155,
+   11663680,
+   12478922,
+   12731392,
+   12812747,
+   5276055,
+   10220416,
+   12803713,
+   10924869,
+   11336751,
+   11984757,
+   12098036,
+   12336781,
+   12339811,
+   7168500,
+   12621820,
+   11438101,
+   12035045,
+   381586,
+   9804960,
+   10792702,
+   11732330,
+   968680,
+   8676704,
+   976549,
+   10781437,
+   10967863,
+   11322458,
+   11732327,
+   7825058,
+   9912534,
+   4778093,
+   12640962,
+   11092102,
+   5002394
+  ],
+  "description": "Traditionally considered a coming-of-age story, Treasure Island is an adventure tale known for its atmosphere, characters and action, and also as a wry commentary on the ambiguity of morality — as seen in Long John Silver — unusual for children's literature then and now. It is one of the most frequently dramatized of all novels. The influence of Treasure Island on popular perceptions of pirates is enormous, including treasure maps marked with an \"X\", schooners, the Black Spot, tropical islands, and one-legged seamen carrying parrots on their shoulders",
+  "first_publish_date": "1910",
+  "key": "/works/OL24034W",
+  "subject_people": null,
+  "subject_places": [
+   "Caribbean Area",
+   "Spanish Main",
+   "England",
+   "Ireland",
+   "Caribbean Sea"
+  ],
+  "subject_times": [
+   "18th century",
+   "Siglo XIX",
+   "19th century",
+   "21st century"
+  ],
+  "subjects": [
+   "Fiction",
+   "Treasure Island (Imaginary place)",
+   "Treasure-trove",
+   "Pirates",
+   "Treasure troves",
+   "Children's fiction",
+   "Adventure and adventurers, fiction",
+   "Pirates, fiction",
+   "Buried treasure, fiction",
+   "Voyages and travels, fiction",
+   "Treasure island (imaginary place), fiction",
+   "Literature",
+   "British and irish fiction (fictional works by one author)",
+   "Asventure and adventures",
+   "Adventure and adventures",
+   "Buried treasure",
+   "Caribbean area, fiction",
+   "Literature and fiction, juvenile",
+   "Adventure and adventurers",
+   "Juvenile fiction",
+   "Adventure stories",
+   "History",
+   "Treasure troves -- Juvenile fiction",
+   "Children: Grades 4-6",
+   "Classic Literature",
+   "Juvenile literature",
+   "Boys",
+   "Treasure maps",
+   "Long John Silver (Fictitious character)",
+   "Action & Adventure",
+   "Sea stories",
+   "Piratas",
+   "Tesoros ocultos",
+   "Ficción",
+   "Relatos de aventura",
+   "Treasuretrove",
+   "Adventure fiction",
+   "Children: Grades 3-4",
+   "Cartoons and comics",
+   "Fiction, action & adventure",
+   "Fiction, sea stories",
+   "English literature, history and criticism, 19th century",
+   "Large type books",
+   "England, fiction",
+   "Stevenson, robert louis, 1850-1894",
+   "Adventures and adventurers",
+   "Medieval and modern Latin language",
+   "Remedial teaching",
+   "Reading interests",
+   "Reading",
+   "Reading (Secondary)",
+   "Comic books, strips",
+   "Translations into Scots language",
+   "Report writing",
+   "Composition and exercises",
+   "English language",
+   "Readers",
+   "Treasue Island (Imaginary place)",
+   "Textbooks for foreign speakers",
+   "Readers for new literates",
+   "Alice (Fictitious character : Carroll)",
+   "Fantasy",
+   "AR 8.0.",
+   "Romans, nouvelles, etc. pour la jeunesse",
+   "Child and youth fiction",
+   "Collected works (single author, multi-form)",
+   "Poetry (poetic works by one author)",
+   "Adaptations",
+   "Graphic novels",
+   "Teenage boys",
+   "Kidnapping",
+   "Voyages around the world",
+   "Disinheritance",
+   "Shipwrecks",
+   "Dictionaries",
+   "Spanish",
+   "French",
+   "German",
+   "Treasure Island: Robert Louis Stevenson",
+   "Henry Charles Pitz",
+   "Classic Novel",
+   "buccaneers",
+   "buried gold",
+   "Classics",
+   "New York Times reviewed",
+   "Roman écossais",
+   "High interest-low vocabulary books",
+   "Reading comprehension",
+   "Problems, exercises",
+   "English fiction",
+   "Fiction, historical, general",
+   "Novela",
+   "Aventuras y aventureros",
+   "Novela inglesa",
+   "Education, great britain",
+   "Ficción juvenil",
+   "Spanish language books",
+   "Spanish language",
+   "Literary Criticism",
+   "Nonfiction",
+   "Thriller",
+   "Spanish language materials",
+   "Novela juvenil",
+   "Aventuras",
+   "Trésors",
+   "Romans, nouvelles",
+   "Recherche",
+   "Isla del Tesoro (Lugares imaginarios)",
+   "Tesoros enterrado",
+   "Buried treasure--Fiction",
+   "Pirates--Fiction",
+   "Adventure and adventurers--Fiction",
+   "Fiction, thrillers, general",
+   "Ocean travel",
+   "Mutiny",
+   "Children's stories, Scottish",
+   "Translations into Irish",
+   "Male authors",
+   "Children's stories, English",
+   "Scottish authors",
+   "Scottish Adventure stories",
+   "Illustrated children's books",
+   "Specimens",
+   "Language readers",
+   "Critique et interprétation",
+   "Children's literature, French",
+   "Historical fiction",
+   "English",
+   "Languages & Literatures",
+   "Children's literature",
+   "Long Now Manual for Civilization",
+   "Treasure",
+   "Livres en gros caractères",
+   "Large print books",
+   "Littérature anglaise",
+   "Treasure hunts",
+   "Angol irodalom",
+   "Regény",
+   "Joy",
+   "New words",
+   "English literature",
+   "Suspense",
+   "Fear"
+  ],
+  "title": "Treasure Island",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

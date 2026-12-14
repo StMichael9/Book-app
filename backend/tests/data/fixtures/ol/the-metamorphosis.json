@@ -1,0 +1,130 @@
+{
+ "doc": {
+  "author_key": [
+   "OL33146A"
+  ],
+  "author_name": [
+   "Franz Kafka"
+  ],
+  "cover_i": 6889547,
+  "edition_count": 4,
+  "first_publish_year": 1996,
+  "key": "/works/OL15176533W",
+  "language": [
+   "eng"
+  ],
+  "number_of_pages_median": 96,
+  "publish_year": [
+   2009,
+   2002,
+   1996
+  ],
+  "ratings_count": 1,
+  "subject": [
+   "Fiction",
+   "Literature",
+   "Continental european fiction (fictional works by one author)",
+   "Fiction, short stories (single author)",
+   "Translations into English",
+   "Translations into english"
+  ],
+  "title": "The Metamorphosis and Other Stories"
+ },
+ "editions": [
+  {
+   "key": "/books/OL24308313M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "eBook",
+   "publish_date": "2002",
+   "publishers": [
+    "Barnes & Noble World Digital Library"
+   ],
+   "title": "The Metamorphosis and Other Stories"
+  },
+  {
+   "key": "/books/OL25440466M",
+   "publish_date": "1996",
+   "publishers": [
+    "Dover drift"
+   ],
+   "title": "Metamorphosis and other stories"
+  },
+  {
+   "covers": [
+    6889547
+   ],
+   "isbn_13": [
+    "9780486290300"
+   ],
+   "key": "/books/OL24549085M",
+   "number_of_pages": 96,
+   "physical_format": "Paperback",
+   "publish_date": "April 12, 1996",
+   "publishers": [
+    "Dover Publications"
+   ],
+   "title": "The Metamorphosis and Other Stories"
+  },
+  {
+   "covers": [
+    6684206
+   ],
+   "key": "/books/OL24603735M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2009",
+   "publishers": [
+    "Penguin Books"
+   ],
+   "title": "Metamorphosis and Other Stories"
+  }
+ ],
+ "query": {
+  "author": "Franz Kafka",
+  "title": "The Metamorphosis"
+ },
+ "slug": "the-metamorphosis",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL33146A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   6889547
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "Gregor Samsa hates his job. He works himself to exhaustion as a traveling salesman to support a family that takes him for granted. One morning, his whole life changes. He wakes up to discover that he has turned into a giant insect. As he and his family come to grips with the fantastical event, The Metamorphosis explores themes of alienation, family loyalty, and unconditional love."
+  },
+  "first_publish_date": null,
+  "key": "/works/OL15176533W",
+  "subject_people": null,
+  "subject_places": null,
+  "subject_times": null,
+  "subjects": [
+   "Fiction",
+   "Literature",
+   "Continental european fiction (fictional works by one author)",
+   "Fiction, short stories (single author)",
+   "Translations into English",
+   "Translations into english"
+  ],
+  "title": "The Metamorphosis and Other Stories",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

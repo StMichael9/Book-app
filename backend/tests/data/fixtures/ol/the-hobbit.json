@@ -1,0 +1,2652 @@
+{
+ "doc": {
+  "author_key": [
+   "OL26320A"
+  ],
+  "author_name": [
+   "J.R.R. Tolkien"
+  ],
+  "cover_i": 14627509,
+  "edition_count": 483,
+  "first_publish_year": 1937,
+  "key": "/works/OL27482W",
+  "language": [
+   "heb",
+   "slv",
+   "chi",
+   "por",
+   "lat",
+   "fin",
+   "epo",
+   "nob",
+   "rum",
+   "cat",
+   "tur",
+   "fre",
+   "haw",
+   "ger",
+   "yid",
+   "cor",
+   "srd",
+   "gle",
+   "dut",
+   "spa",
+   "ita",
+   "bre",
+   "swe",
+   "vie",
+   "eng",
+   "cze",
+   "rus",
+   "ukr",
+   "jpn",
+   "lez",
+   "bul",
+   "dan",
+   "pol"
+  ],
+  "number_of_pages_median": 310,
+  "publish_year": [
+   1937,
+   1938,
+   1946,
+   1951,
+   1956,
+   1957,
+   1960,
+   1961,
+   1965,
+   1966,
+   1967,
+   1968,
+   1969,
+   1970,
+   1971,
+   1972,
+   1973,
+   1974,
+   1975,
+   1976,
+   1977,
+   1978,
+   1979,
+   1980,
+   1981,
+   1982,
+   1983,
+   1984,
+   1985,
+   1986,
+   1987,
+   1988,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "ratings_count": 516,
+  "subject": [
+   "Fantasy",
+   "Arkenstone",
+   "Battle of Five Armies",
+   "invisibility",
+   "thrushes",
+   "hobbits",
+   "wizards",
+   "dwarves",
+   "elves",
+   "trolls",
+   "giant spiders",
+   "the one ring",
+   "juvenile fantasy",
+   "Fantasy fiction",
+   "Juvenile fiction",
+   "Fiction",
+   "Classics",
+   "General",
+   "Media Tie-In",
+   "Teen & Young Adult literature",
+   "English Fantasy fiction",
+   "Specimens",
+   "Juvenile Fantasy fiction",
+   "Toy and movable books",
+   "Magic in fiction",
+   "Open Library Staff Picks",
+   "Pictorial works",
+   "Magic",
+   "Quests (Expeditions)",
+   "Graphic novels",
+   "Dragons in fiction",
+   "Children's stories",
+   "Ficción fantástica inglesa",
+   "Fantasy in fiction",
+   "Translations into Russian",
+   "Ficción",
+   "Middle Earth (Imaginary place)",
+   "Tierra Media (Lugar imaginario)",
+   "Bilbo Baggins (Fictitious character)",
+   "Dwarfs",
+   "Comic books, strips",
+   "Reading Level-Grade 11",
+   "Reading Level-Grade 12",
+   "British and irish fiction (fictional works by one author)",
+   "Fiction, fantasy, general",
+   "Middle earth (imaginary place), fiction",
+   "Comics & graphic novels, fantasy",
+   "Science fiction, fantasy, horror",
+   "Child and youth fiction",
+   "Gollum (Fictitious character)",
+   "Hobbits (Fictitious characters)",
+   "Baggins, bilbo (fictitious character), fiction",
+   "Children's fiction",
+   "Gandalf (fictitious character), fiction",
+   "Baggins, frodo (fictitious character), fiction",
+   "Characters",
+   "Characters and characteristics",
+   "Hobbit, an unexpected journey (Motion picture)",
+   "Hobbit (Tolkien, J.R.R.)",
+   "YOUNG ADULT FICTION / Classics",
+   "YOUNG ADULT FICTION / Fantasy / General",
+   "YOUNG ADULT FICTION / Media Tie-In",
+   "Motion pictures",
+   "Fiction, fantasy, epic",
+   "English literature",
+   "Fiction, media tie-in",
+   "Courage",
+   "Literatura angielska dla młodzieży",
+   "Tłumaczenia polskie",
+   "Novela Inglesa",
+   "Spanish language materials",
+   "Untranslated",
+   "Terre du Milieu (Lieu imaginaire)",
+   "Romans, nouvelles",
+   "Hobbits (Personnages fictifs)",
+   "Novela fantástica",
+   "Magiciens",
+   "Schultheater",
+   "Fiction, fairy tales, folk tales, legends & mythology",
+   "Fiction, fantasy, dragons & mythical creatures",
+   "Comics & graphic novels, fantasy, general",
+   "Good and evil",
+   "English Fantasy literature",
+   "English fiction",
+   "Adventure stories",
+   "Eagles",
+   "Goblins",
+   "Juvenile works",
+   "Men",
+   "Children's books",
+   "Dragons",
+   "Young adult fiction",
+   "Juvenile literature",
+   "Dwarfs (Folklore)",
+   "Rings",
+   "Folklore",
+   "Imaginary wars and battles"
+  ],
+  "title": "The Hobbit"
+ },
+ "editions": [
+  {
+   "covers": [
+    15767655
+   ],
+   "isbn_13": [
+    "9791280385130"
+   ],
+   "key": "/books/OL63861672M",
+   "languages": [
+    {
+     "key": "/languages/srd"
+    }
+   ],
+   "number_of_pages": 384,
+   "physical_format": "Paperback",
+   "publish_date": "2026",
+   "publishers": [
+    "Archivi del Sud"
+   ],
+   "title": "Su Hobbit"
+  },
+  {
+   "covers": [
+    15261276
+   ],
+   "isbn_13": [
+    "9788611171982"
+   ],
+   "key": "/books/OL62623719M",
+   "languages": [
+    {
+     "key": "/languages/slv"
+    }
+   ],
+   "number_of_pages": 380,
+   "physical_format": "paperback",
+   "publish_date": "2011",
+   "publishers": [
+    "Mladinska knjiga"
+   ],
+   "title": "Hobit ali Tja in spet nazaj"
+  },
+  {
+   "covers": [
+    15231842
+   ],
+   "isbn_13": [
+    "9786176642145"
+   ],
+   "key": "/books/OL62190138M",
+   "languages": [
+    {
+     "key": "/languages/ukr"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Астролябія"
+   ],
+   "title": "Гобіт, або туди і звідти"
+  },
+  {
+   "by_statement": "edited by Christopher Tolkien",
+   "covers": [
+    15214278
+   ],
+   "isbn_13": [
+    "9780345339683"
+   ],
+   "key": "/books/OL61641547M",
+   "number_of_pages": 306,
+   "physical_format": "Paperback",
+   "publish_date": "1937",
+   "publishers": [
+    "The Random House Publishing Group"
+   ],
+   "title": "The Hobbit"
+  },
+  {
+   "isbn_13": [
+    "9780345339683"
+   ],
+   "key": "/books/OL61640017M",
+   "publish_date": "1937",
+   "publishers": [
+    "Del Rey Books"
+   ],
+   "title": "The Hobbit"
+  },
+  {
+   "by_statement": "VERTAALD DOOR MAX SCHUCHART",
+   "covers": [
+    15108076
+   ],
+   "isbn_13": [
+    "9789460923821"
+   ],
+   "key": "/books/OL59691274M",
+   "languages": [
+    {
+     "key": "/languages/dut"
+    }
+   ],
+   "physical_format": "ebook",
+   "publish_date": "2003",
+   "publishers": [
+    "Uitgeverij Meulenhoff"
+   ],
+   "title": "De hobbit"
+  },
+  {
+   "covers": [
+    15108065
+   ],
+   "key": "/books/OL59690711M",
+   "languages": [
+    {
+     "key": "/languages/dut"
+    }
+   ],
+   "physical_format": "paperback",
+   "publish_date": "1984",
+   "publishers": [
+    "Uitgeverij Het Spectrum"
+   ],
+   "title": "De Hobbit"
+  },
+  {
+   "covers": [
+    15027388
+   ],
+   "isbn_13": [
+    "9788595084742"
+   ],
+   "key": "/books/OL58964146M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 336,
+   "physical_format": "Capa Dura",
+   "publish_date": "15 julho 2019",
+   "publishers": [
+    "HarperCollins"
+   ],
+   "title": "O Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "by J. R. R. Tolkien.",
+   "key": "/books/OL5526619M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 287,
+   "publish_date": "1966",
+   "publishers": [
+    "Ballantine Books"
+   ],
+   "title": "The hobbit, or, There and back again"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "isbn_13": [
+    "9780063417069"
+   ],
+   "key": "/books/OL51388456M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "HarperCollins Publishers"
+   ],
+   "title": "Hobbit Deluxe Illustrated Edition"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "isbn_13": [
+    "9780063396203"
+   ],
+   "key": "/books/OL50965438M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "HarperCollins Publishers"
+   ],
+   "title": "Hobbit Collector's Edition"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "isbn_13": [
+    "9780063388468"
+   ],
+   "key": "/books/OL50718853M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "HarperCollins Publishers"
+   ],
+   "title": "Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "isbn_13": [
+    "9780063388475"
+   ],
+   "key": "/books/OL50730520M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "HarperCollins Publishers"
+   ],
+   "title": "Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "...turgam me-ʾAnglit ba-ʻavodah meshutefet shel ṭayase Ḥel ha-ʾaṿir ṿa-ḥavrehem ba-shevi ha-Mitsri Kele ʻAbasiyeh",
+   "key": "/books/OL50255736M",
+   "languages": [
+    {
+     "key": "/languages/heb"
+    }
+   ],
+   "number_of_pages": 242,
+   "publish_date": "1977",
+   "publishers": [
+    "Zemorah, Bitan, Modan"
+   ],
+   "title": "Hobiṭ"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "isbn_13": [
+    "9780008118044"
+   ],
+   "key": "/books/OL50226013M",
+   "publish_date": "2014-11-25",
+   "publishers": [
+    "HarperCollins"
+   ],
+   "title": "Harpercollins The Hobbit (Film Tie-In Edition)"
+  },
+  {
+   "covers": [
+    14545977
+   ],
+   "isbn_13": [
+    "9788845271403"
+   ],
+   "key": "/books/OL49948384M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "publish_date": "2012",
+   "publishers": [
+    "Bompiani"
+   ],
+   "title": "Lo Hobbit annotato"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "key": "/books/OL49805819M",
+   "publish_date": "1968-01-01",
+   "publishers": [
+    "Ballantine Books"
+   ],
+   "title": "The Hobbit (Ballantine Books, U7039)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "isbn_13": [
+    "9780063347540"
+   ],
+   "key": "/books/OL48826368M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "HarperCollins Publishers"
+   ],
+   "title": "Hobbit Illustrated by the Author"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "isbn_13": [
+    "9780007172733"
+   ],
+   "key": "/books/OL48608134M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2003",
+   "publishers": [
+    "Zondervan"
+   ],
+   "title": "Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    14627535
+   ],
+   "isbn_13": [
+    "9781782011200"
+   ],
+   "key": "/books/OL47793582M",
+   "languages": [
+    {
+     "key": "/languages/yid"
+    }
+   ],
+   "number_of_pages": 255,
+   "physical_format": "hardcover",
+   "publish_date": "2015",
+   "publishers": [
+    "Evertype"
+   ],
+   "title": "Der hobit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    14143350
+   ],
+   "isbn_13": [
+    "9782356414915"
+   ],
+   "key": "/books/OL47527256M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 614,
+   "physical_format": "audio cd",
+   "publish_date": "Dec 06, 2012",
+   "publishers": [
+    "French and European Publications Inc",
+    "AUDIOLIB"
+   ],
+   "title": "Le Hobbitt - LIvre audio 2 CD MP3"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL12198630A"
+    }
+   ],
+   "covers": [
+    14626140
+   ],
+   "isbn_13": [
+    "9785878600125"
+   ],
+   "key": "/books/OL45667604M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "number_of_pages": 542,
+   "physical_format": "paperback",
+   "publish_date": "1993",
+   "publishers": [
+    "Olimp"
+   ],
+   "title": "Хоббит"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "isbn_13": [
+    "9785170075300"
+   ],
+   "key": "/books/OL44428942M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "physical_format": "hardcover",
+   "publish_date": "Dec 18, 2002",
+   "publishers": [
+    "Der Kurier der Zarin"
+   ],
+   "title": "Chobbit ili Tuda i obratno"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    14849956,
+    14625674
+   ],
+   "isbn_13": [
+    "9788595086081"
+   ],
+   "key": "/books/OL43069192M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 320,
+   "publish_date": "2019",
+   "publishers": [
+    "HarperCollins"
+   ],
+   "title": "O Hobbit"
+  },
+  {
+   "covers": [
+    14597944
+   ],
+   "isbn_13": [
+    "9788320717501"
+   ],
+   "key": "/books/OL42989611M",
+   "languages": [
+    {
+     "key": "/languages/pol"
+    }
+   ],
+   "number_of_pages": 315,
+   "physical_format": "paperback",
+   "publish_date": "2004",
+   "publishers": [
+    "Iskry"
+   ],
+   "title": "Hobbit, czyli tam i z powrotem"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    },
+    {
+     "key": "/authors/OL4910027A"
+    }
+   ],
+   "isbn_13": [
+    "9781782010890"
+   ],
+   "key": "/books/OL40039753M",
+   "languages": [
+    {
+     "key": "/languages/cor"
+    }
+   ],
+   "number_of_pages": 282,
+   "physical_format": "paperback",
+   "publish_date": "Oct 25, 2014",
+   "publishers": [
+    "Evertype"
+   ],
+   "title": "An Hobys, pò, An Fordh Dy ha Tre Arta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "kākau a kaha kiʻi ʻia e J.R.R. Tolkien ; unuhi ʻia ma ka ʻōlelo Hawaiʻi e R. Keao NeSmith",
+   "contributions": [
+    "NeSmith, Keao, translator"
+   ],
+   "covers": [
+    14842720,
+    14842552,
+    14625965
+   ],
+   "isbn_13": [
+    "9781782010913"
+   ],
+   "key": "/books/OL39202180M",
+   "languages": [
+    {
+     "key": "/languages/haw"
+    }
+   ],
+   "number_of_pages": 273,
+   "physical_format": "paperback",
+   "publish_date": "2016",
+   "publishers": [
+    "Evertype"
+   ],
+   "title": "Ka hopita"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    },
+    {
+     "key": "/authors/OL29807A"
+    }
+   ],
+   "isbn_13": [
+    "9780007485949"
+   ],
+   "key": "/books/OL37948109M",
+   "languages": [
+    {
+     "key": "/languages/lat"
+    }
+   ],
+   "publish_date": "2012",
+   "publishers": [
+    "HarperCollins Publishers Limited"
+   ],
+   "title": "Hobbitus Ille"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "isbn_13": [
+    "9780544120020"
+   ],
+   "key": "/books/OL37398256M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1938",
+   "publishers": [
+    "Houghton Mifflin Harcourt Publishing Company"
+   ],
+   "title": "Hobbit (1 Year)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "isbn_13": [
+    "9780007488513"
+   ],
+   "key": "/books/OL36199536M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2012",
+   "publishers": [
+    "HarperCollins Publishers Limited"
+   ],
+   "title": "Hobbit (Part 1 and 2) Slipcase"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    },
+    {
+     "key": "/authors/OL52415A"
+    },
+    {
+     "key": "/authors/OL4910027A"
+    }
+   ],
+   "covers": [
+    11352603
+   ],
+   "isbn_13": [
+    "9781904808909"
+   ],
+   "key": "/books/OL32725577M",
+   "languages": [
+    {
+     "key": "/languages/gle"
+    }
+   ],
+   "number_of_pages": 284,
+   "physical_format": "hardcover",
+   "publish_date": "Mar 25, 2012",
+   "publishers": [
+    "Evertype"
+   ],
+   "title": "An Hobad, nó Anonn agus Ar Ais Arís"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    },
+    {
+     "key": "/authors/OL52415A"
+    },
+    {
+     "key": "/authors/OL4910027A"
+    }
+   ],
+   "covers": [
+    12565139
+   ],
+   "isbn_13": [
+    "9781782010333"
+   ],
+   "key": "/books/OL36679073M",
+   "number_of_pages": 284,
+   "physical_format": "paperback",
+   "publish_date": "Mar 25, 2013",
+   "publishers": [
+    "Evertype"
+   ],
+   "title": "An Hobad, nó Anonn Agus ar Ais Arís"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    10831713
+   ],
+   "isbn_13": [
+    "9786066093682"
+   ],
+   "key": "/books/OL32170262M",
+   "languages": [
+    {
+     "key": "/languages/rum"
+    }
+   ],
+   "physical_format": "paperback",
+   "publish_date": "Apr 03, 2011",
+   "publishers": [
+    "Editura Rao"
+   ],
+   "title": "Hobbitul"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "J.R.R. Tolkien ; Đinh Thị Hương dịch",
+   "key": "/books/OL30733835M",
+   "languages": [
+    {
+     "key": "/languages/vie"
+    }
+   ],
+   "number_of_pages": 440,
+   "publish_date": "2009",
+   "publishers": [
+    "Văn hóa-Thông tin"
+   ],
+   "title": "Hobbit, Ra đi va trở về"
+  },
+  {
+   "covers": [
+    10293565
+   ],
+   "isbn_13": [
+    "9789022543207"
+   ],
+   "key": "/books/OL28345239M",
+   "physical_format": "hardcover",
+   "publish_date": "2008-12",
+   "title": "De Hobbit"
+  },
+  {
+   "covers": [
+    14624642
+   ],
+   "key": "/books/OL26456609M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 300,
+   "physical_format": "paperback",
+   "publish_date": "1966",
+   "publishers": [
+    "Mariner Books"
+   ],
+   "title": "The Hobbit"
+  },
+  {
+   "covers": [
+    6392156
+   ],
+   "key": "/books/OL24244614M",
+   "languages": [
+    {
+     "key": "/languages/fin"
+    }
+   ],
+   "number_of_pages": 307,
+   "physical_format": "Hardcover",
+   "publish_date": "2001",
+   "publishers": [
+    "WSOY"
+   ],
+   "title": "Hobitti"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL4380217A"
+    }
+   ],
+   "key": "/books/OL13896990M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1987",
+   "publishers": [
+    "Unwin Hyman"
+   ],
+   "title": "The hobbit 50th anniversary 1937-1987"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    5203712
+   ],
+   "key": "/books/OL12617847M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "number_of_pages": 444,
+   "physical_format": "Hardcover",
+   "publish_date": "2003",
+   "publishers": [
+    "OLMA PRESS Education"
+   ],
+   "title": "Hobbit, Ili Tuda I Obratno"
+  },
+  {
+   "covers": [
+    7013820
+   ],
+   "key": "/books/OL25175071M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "physical_format": "Hardcover",
+   "publish_date": "1983",
+   "publishers": [
+    "Circulo de Lectores"
+   ],
+   "title": "El Hobbit"
+  },
+  {
+   "covers": [
+    7002664
+   ],
+   "isbn_13": [
+    "9783608938180"
+   ],
+   "key": "/books/OL25159204M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 384,
+   "physical_format": "gebundene Ausgabe",
+   "publish_date": "2010",
+   "publishers": [
+    "Klett-Cotta"
+   ],
+   "title": "Der Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "J.R.R. Tōrukin ; Seta Teiji yaku = The Hobbit / by J.R.R. Tolkien.",
+   "contributions": [
+    "Seta, Teiji, 1916-"
+   ],
+   "key": "/books/OL23032214M",
+   "languages": [
+    {
+     "key": "/languages/jpn"
+    }
+   ],
+   "publish_date": "1999",
+   "publishers": [
+    "Iwanami Shoten"
+   ],
+   "title": "ホビットの冒険"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "J.R.R. Tolkien ; [přeložil František Vrba ; ilustroval, Jiří Šalamoun.]",
+   "key": "/books/OL22940107M",
+   "languages": [
+    {
+     "key": "/languages/cze"
+    }
+   ],
+   "number_of_pages": 379,
+   "publish_date": "1991",
+   "publishers": [
+    "Odeon"
+   ],
+   "title": "Hobit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "J.R.R. Tolkien ; [traducción de Manuel Figueroa].",
+   "key": "/books/OL22942197M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 315,
+   "publish_date": "1985",
+   "publishers": [
+    "Minotauro"
+   ],
+   "title": "El hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "Dzhon Ronalʹd Ruėl Tolkin ; [per. s angl. K. Koroleva ; ill. I. Oleĭnikova].",
+   "contributions": [
+    "Tolkien, J. R. R. 1892-1973."
+   ],
+   "key": "/books/OL23037147M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "number_of_pages": 382,
+   "publish_date": "2003",
+   "publishers": [
+    "Izd-vo AST"
+   ],
+   "title": "Khobbit, ili, Tuda i obratno"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    13810047
+   ],
+   "isbn_13": [
+    "9780785922056"
+   ],
+   "key": "/books/OL11038748M",
+   "physical_format": "Paperback",
+   "publish_date": "January 1, 1988",
+   "publishers": [
+    "French & European Pubns"
+   ],
+   "title": "Bilbo le Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    1052113
+   ],
+   "isbn_13": [
+    "9789505470631"
+   ],
+   "key": "/books/OL9137994M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 309,
+   "physical_format": "Paperback",
+   "publish_date": "January 30, 2005",
+   "publishers": [
+    "Minotauro"
+   ],
+   "title": "El Hobbit / The Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    5080667
+   ],
+   "isbn_13": [
+    "9780606244268"
+   ],
+   "key": "/books/OL10925422M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "physical_format": "Turtleback",
+   "publish_date": "April 2002",
+   "publishers": [
+    "Turtleback Books Distributed by Demco Media"
+   ],
+   "title": "El Hobbit / the Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "isbn_13": [
+    "9782010147807"
+   ],
+   "key": "/books/OL9403108M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "physical_format": "Unknown Binding",
+   "publishers": [
+    "Hachette"
+   ],
+   "title": "Bilbo Le Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    },
+    {
+     "key": "/authors/OL3114056A"
+    }
+   ],
+   "covers": [
+    980929
+   ],
+   "isbn_13": [
+    "9782267013177"
+   ],
+   "key": "/books/OL8890613M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 314,
+   "physical_format": "Paperback",
+   "publish_date": "October 16, 2002",
+   "publishers": [
+    "Christian Bourgois"
+   ],
+   "title": "Bilbo le Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "contributions": [
+    "Seta, Teiji."
+   ],
+   "key": "/books/OL23029810M",
+   "languages": [
+    {
+     "key": "/languages/jpn"
+    }
+   ],
+   "publish_date": "1979",
+   "publishers": [
+    "Iwanami"
+   ],
+   "title": "Hobbito no bōken / J.R.R. Tōrukin saku ; Seta Teiji yaku."
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    1047600
+   ],
+   "isbn_13": [
+    "9788445070376"
+   ],
+   "key": "/books/OL9131849M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 368,
+   "physical_format": "Hardcover",
+   "publish_date": "2000",
+   "publishers": [
+    "Ediciones Minotauro"
+   ],
+   "title": "El Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "key": "/books/OL20319069M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "publish_date": "2001",
+   "publishers": [
+    "Adelphi Edizioni"
+   ],
+   "title": "Hobbum, ulu Tuda u obramno."
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "traduit de l'anglais par Francis Ledoux.",
+   "covers": [
+    -1
+   ],
+   "key": "/books/OL21755817M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "1969",
+   "publishers": [
+    "Stock"
+   ],
+   "title": "Bilbo le Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "Dzhon R.R. Tolkien ; [perevod s angl.].",
+   "contributions": [
+    "Tolkien, J. R. R. 1892-1973."
+   ],
+   "covers": [
+    13711613
+   ],
+   "key": "/books/OL23070303M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "number_of_pages": 668,
+   "publish_date": "2003",
+   "publishers": [
+    "Azbuka-klassika",
+    "EKSMO"
+   ],
+   "title": "Khobbit, ili, Tuda i obratno"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "J.R.R. Tolkien ; tłumaczyła Maria Skibniewska.",
+   "contributions": [
+    "Skibniewska, Maria."
+   ],
+   "covers": [
+    13678785
+   ],
+   "key": "/books/OL23040293M",
+   "languages": [
+    {
+     "key": "/languages/pol"
+    }
+   ],
+   "number_of_pages": 233,
+   "publish_date": "1991",
+   "publishers": [
+    "Iskry"
+   ],
+   "title": "Hobbit, czyli, Tam i z powrotem"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "key": "/books/OL22146871M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 301,
+   "publishers": [
+    "DTV"
+   ],
+   "title": "Der Kleine Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "Dzh. R.R. Tolkin ; risunki, M. Belominskogo ; [perevod s angliĭskogo, N. Rakhmanovoĭ].",
+   "contributions": [
+    "Belomlinskiĭ, M."
+   ],
+   "key": "/books/OL22950280M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "number_of_pages": 252,
+   "publish_date": "1991",
+   "publishers": [
+    "\"Detskai︠a︡ lit-ra\""
+   ],
+   "title": "Khobbit, ili, Tuda i obratno"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "J.R.R. Tolkien ; translated from English by Francis Ledoux.",
+   "key": "/books/OL22735149M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 371,
+   "publish_date": "1989",
+   "publishers": [
+    "Le livre de poche"
+   ],
+   "title": "Bilbo le hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    873604
+   ],
+   "isbn_13": [
+    "9781594970719"
+   ],
+   "key": "/books/OL8880047M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 136,
+   "physical_format": "Hardcover",
+   "publish_date": "June 25, 2004",
+   "publishers": [
+    "Public Square Books"
+   ],
+   "title": "El Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "Dzhon Ronalʹd Ruėl Tolkien ; perevod [s angl.]  V.A.M.",
+   "contributions": [
+    "Tolkien, J. R. R. 1892-1973.",
+    "Tolkien, J. R. R. 1892-1973."
+   ],
+   "key": "/books/OL23070273M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "number_of_pages": 1374,
+   "publish_date": "2004",
+   "publishers": [
+    "ĖKSMO"
+   ],
+   "title": "Khobbit, ili, Tuda i obratno"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "John Ronald R. Tolkien ; illustriert von Klaus Ensikat",
+   "contributions": [
+    "Tolkien, J. R. R. 1892-1973."
+   ],
+   "covers": [
+    9360580
+   ],
+   "key": "/books/OL14449234M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 301,
+   "publish_date": "1974",
+   "publishers": [
+    "Deutscher Taschenbuch Verlag"
+   ],
+   "title": "Der kleine Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    6300174,
+    6300175,
+    6300174
+   ],
+   "isbn_13": [
+    "9780061756269"
+   ],
+   "key": "/books/OL24085138M",
+   "number_of_pages": 272,
+   "physical_format": "Paperback",
+   "publish_date": "June 9, 2009",
+   "publishers": [
+    "Rayo"
+   ],
+   "title": "El hobbit (Spanish Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    1002701
+   ],
+   "isbn_13": [
+    "9783423071512"
+   ],
+   "key": "/books/OL9032161M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 381,
+   "physical_format": "Paperback",
+   "publish_date": "March 2002",
+   "publishers": [
+    "Distribooks"
+   ],
+   "title": "Der Kleine Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "illustriert von Klaus Ensikat ; aus dem Englischen von Walter Scherf.",
+   "key": "/books/OL21826254M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "1974",
+   "publishers": [
+    "Deutscher Taschenbuch"
+   ],
+   "title": "Der kleine Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    1002785
+   ],
+   "isbn_13": [
+    "9783423085595"
+   ],
+   "key": "/books/OL9032213M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 331,
+   "physical_format": "Paperback",
+   "publish_date": "June 2004",
+   "publishers": [
+    "Deutscher Taschenbuch Verlag GmbH & Co."
+   ],
+   "title": "Der Kleine Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "J.R.R. Tōrukin saku ; Seta Teiji yaku.",
+   "covers": [
+    10291172
+   ],
+   "key": "/books/OL16355411M",
+   "languages": [
+    {
+     "key": "/languages/jpn"
+    }
+   ],
+   "number_of_pages": 330,
+   "publish_date": "2002",
+   "publishers": [
+    "Iwanami Shoten"
+   ],
+   "title": "Hobbito no bōken"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    },
+    {
+     "key": "/authors/OL459696A"
+    },
+    {
+     "key": "/authors/OL2453782A"
+    }
+   ],
+   "isbn_13": [
+    "9782723436106"
+   ],
+   "key": "/books/OL9786395M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 133,
+   "physical_format": "Board book",
+   "publish_date": "May 17, 2001",
+   "publishers": [
+    "Glénat"
+   ],
+   "title": "Bilbo le Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    10612061
+   ],
+   "isbn_13": [
+    "9788445073803"
+   ],
+   "key": "/books/OL9131936M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 288,
+   "physical_format": "Hardcover",
+   "publish_date": "September 2002",
+   "publishers": [
+    "Minotauro"
+   ],
+   "title": "El Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    2154274
+   ],
+   "isbn_13": [
+    "9782267014143"
+   ],
+   "key": "/books/OL9604991M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 300,
+   "physical_format": "Hardcover",
+   "publish_date": "October 16, 2002",
+   "publishers": [
+    "Christian Bourgois"
+   ],
+   "title": "Bilbo le Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    },
+    {
+     "key": "/authors/OL1755865A"
+    }
+   ],
+   "covers": [
+    2143333
+   ],
+   "isbn_13": [
+    "9782203553934"
+   ],
+   "key": "/books/OL9443590M",
+   "number_of_pages": 10,
+   "physical_format": "Hardcover",
+   "publish_date": "November 30, 1999",
+   "publishers": [
+    "Casterman"
+   ],
+   "title": "Bilbo le Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "J.R.R. Tolkien ; illustreret af forfatteren ; paa dansk ved Ida Nyrop Ludvigsen.",
+   "key": "/books/OL20889660M",
+   "languages": [
+    {
+     "key": "/languages/dan"
+    }
+   ],
+   "number_of_pages": 267,
+   "publish_date": "1975",
+   "publishers": [
+    "Gyldendal"
+   ],
+   "title": "Hobitten eller Ud og hjem igen"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    996169
+   ],
+   "isbn_13": [
+    "9783125777705"
+   ],
+   "key": "/books/OL9018092M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 364,
+   "physical_format": "Paperback",
+   "publish_date": "December 1, 2001",
+   "publishers": [
+    "Klett"
+   ],
+   "title": "The Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "isbn_13": [
+    "9780044408123"
+   ],
+   "key": "/books/OL9228308M",
+   "number_of_pages": 46,
+   "physical_format": "Paperback",
+   "publish_date": "November 22, 1990",
+   "publishers": [
+    "Grafton"
+   ],
+   "title": "The Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "annotated by Douglas A. Anderson. The hobbit, or, There and back again / J.R.R. Tolkien ; illustrated by the author.",
+   "contributions": [
+    "Anderson, Douglas A. 1959-"
+   ],
+   "covers": [
+    15287876
+   ],
+   "key": "/books/OL23246795M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 398,
+   "publish_date": "2002",
+   "publishers": [
+    "Houghton Mifflin"
+   ],
+   "title": "The annotated hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "J.R.R. Tolkien.",
+   "covers": [
+    541023
+   ],
+   "key": "/books/OL3567009M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 483,
+   "publish_date": "2003",
+   "publishers": [
+    "Thorndike Press"
+   ],
+   "title": "The hobbit, or, There and back again"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "contributions": [
+    "Rob Inglis (Narrator)"
+   ],
+   "covers": [
+    751410
+   ],
+   "isbn_13": [
+    "9781402536946"
+   ],
+   "key": "/books/OL8373889M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio Cassette",
+   "publish_date": "November 2002",
+   "publishers": [
+    "Recorded Books"
+   ],
+   "title": "The Hobbit [UNABRIDGED]"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "contributions": [
+    "Michael Hague (Illustrator)"
+   ],
+   "covers": [
+    7010270
+   ],
+   "isbn_13": [
+    "9780048232731"
+   ],
+   "key": "/books/OL9228732M",
+   "number_of_pages": 299,
+   "physical_format": "Hardcover",
+   "publish_date": "October 4, 1984",
+   "publishers": [
+    "Grafton",
+    "Allen & Unwin"
+   ],
+   "title": "The Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "contributions": [
+    "David Wenzel (Illustrator)"
+   ],
+   "covers": [
+    5080697
+   ],
+   "isbn_13": [
+    "9780606212342"
+   ],
+   "key": "/books/OL10925146M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Turtleback",
+   "publish_date": "February 2002",
+   "publishers": [
+    "Turtleback Books Distributed by Demco Media"
+   ],
+   "title": "The Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    13518328
+   ],
+   "isbn_13": [
+    "9780812415834"
+   ],
+   "key": "/books/OL11346306M",
+   "number_of_pages": 306,
+   "physical_format": "Hardcover",
+   "publish_date": "July 1977",
+   "publishers": [
+    "Perfection Learning Prebound",
+    "Perfection Learning"
+   ],
+   "title": "The Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "isbn_13": [
+    "9780708980651"
+   ],
+   "key": "/books/OL9386429M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 380,
+   "physical_format": "Hardcover",
+   "publish_date": "June 1982",
+   "publishers": [
+    "Ulverscroft Large Print"
+   ],
+   "title": "The Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "contributions": [
+    "Peter Sis (Illustrator)"
+   ],
+   "isbn_13": [
+    "9780613881654"
+   ],
+   "key": "/books/OL7602066M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "September 2001",
+   "publishers": [
+    "Tandem Library"
+   ],
+   "title": "Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "by J.R.R. Tolkien ; illustrated by the author.",
+   "key": "/books/OL18360267M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 255,
+   "publish_date": "1997",
+   "publishers": [
+    "Houghton Mifflin Co."
+   ],
+   "title": "The hobbit, or, There and back again"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "isbn_13": [
+    "9780345008619"
+   ],
+   "key": "/books/OL10680912M",
+   "physical_format": "Mass Market Paperback",
+   "publish_date": "September 1988",
+   "publishers": [
+    "Ballantine Books"
+   ],
+   "title": "The Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "by J. R. R. Tolkien ; illustrated by the author.",
+   "covers": [
+    9261037
+   ],
+   "key": "/books/OL22452236M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 285,
+   "publish_date": "1993",
+   "publishers": [
+    "CollinsEducational"
+   ],
+   "title": "The hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "contributions": [
+    "John Howe (Illustrator)",
+    "Andrew Baron (Illustrator)"
+   ],
+   "covers": [
+    444682
+   ],
+   "isbn_13": [
+    "9780694014361"
+   ],
+   "key": "/books/OL7759555M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 10,
+   "physical_format": "Hardcover",
+   "publish_date": "October 1999",
+   "publishers": [
+    "HarperFestival"
+   ],
+   "title": "The Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "contributions": [
+    "Martin Shaw (Narrator)"
+   ],
+   "covers": [
+    28
+   ],
+   "isbn_13": [
+    "9780001046764"
+   ],
+   "key": "/books/OL9209105M",
+   "physical_format": "Audio Cassette",
+   "publish_date": "May 24, 1993",
+   "publishers": [
+    "HarperCollins Audio"
+   ],
+   "title": "The Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    13742224
+   ],
+   "isbn_13": [
+    "9780883657461"
+   ],
+   "key": "/books/OL8181272M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 220,
+   "physical_format": "Hardcover",
+   "publish_date": "September 1993",
+   "publishers": [
+    "BBS Publishing Corporation",
+    "Brand: Galahad Books",
+    "Galahad Books"
+   ],
+   "title": "The Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "contributions": [
+    "Charles Dixon (Illustrator)"
+   ],
+   "isbn_13": [
+    "9780913035801"
+   ],
+   "key": "/books/OL8321425M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "September 1989",
+   "publishers": [
+    "Eclipse Books"
+   ],
+   "title": "Hobbit or There and Back Again"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    5082430
+   ],
+   "isbn_13": [
+    "9780613536844"
+   ],
+   "key": "/books/OL10952411M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "School & Library Binding",
+   "publish_date": "December 2003",
+   "publishers": [
+    "Tandem Library"
+   ],
+   "title": "Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "by J. R. R.Tolkien.",
+   "key": "/books/OL22788094M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 279,
+   "publish_date": "1968",
+   "publishers": [
+    "Longmans"
+   ],
+   "title": "The hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "covers": [
+    13943210
+   ],
+   "isbn_13": [
+    "9785170162710"
+   ],
+   "key": "/books/OL12538901M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "number_of_pages": 318,
+   "physical_format": "Mass Market Paperback",
+   "publish_date": "2006",
+   "publishers": [
+    "AST"
+   ],
+   "title": "The Hobbit"
+  },
+  {
+   "covers": [
+    6671651
+   ],
+   "key": "/books/OL24486716M",
+   "languages": [
+    {
+     "key": "/languages/swe"
+    }
+   ],
+   "physical_format": "Hardcover",
+   "publish_date": "2000",
+   "publishers": [
+    "PAN/Rabén & Sjögren"
+   ],
+   "title": "Bilbo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "text by J. R. R. Tolkien ; and ill. from the film by Arthur Rankin, Jr. and Jules Bass, [illustrators, Lester Abrams ... et al.].",
+   "contributions": [
+    "Abrams, Lester."
+   ],
+   "covers": [
+    10290623
+   ],
+   "key": "/books/OL4564473M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 220,
+   "publish_date": "1977",
+   "publishers": [
+    "H. N. Abrams"
+   ],
+   "title": "The hobbit, or, There and back again"
+  },
+  {
+   "covers": [
+    6617573
+   ],
+   "key": "/books/OL24374464M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 478,
+   "physical_format": "Paperback",
+   "publish_date": "2001",
+   "publishers": [
+    "dtv"
+   ],
+   "title": "Der kleine Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "by J.R.R. Tolkien ; illustrated by David Wenzel ; adapted by Charles Dixon with Sean Deming.",
+   "contributions": [
+    "Wenzel, David, 1950-",
+    "Deming, Sean.",
+    "Tolkien, J. R. R. 1892-1973.",
+    "Dixon, Chuck, 1954-"
+   ],
+   "key": "/books/OL18565780M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 133,
+   "publish_date": "1990",
+   "publishers": [
+    "Eclipse Books",
+    "Ballantine Books"
+   ],
+   "title": "The Hobbit, or, There and back again"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "isbn_13": [
+    "9785550277683"
+   ],
+   "key": "/books/OL12552002M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio Cassette",
+   "publish_date": "October 1982",
+   "publishers": [
+    "Soundelux Audio Publishing"
+   ],
+   "title": "The Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "contributions": [
+    "Martin Shaw (Contributor)"
+   ],
+   "covers": [
+    683157
+   ],
+   "isbn_13": [
+    "9780886463564"
+   ],
+   "key": "/books/OL8195345M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio Cassette",
+   "publish_date": "November 1994",
+   "publishers": [
+    "DH Audio"
+   ],
+   "title": "The Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "by_statement": "J.R.R. Tolkien.",
+   "covers": [
+    9261044
+   ],
+   "isbn_13": [
+    "9780618968633"
+   ],
+   "key": "/books/OL18291983M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 320,
+   "physical_format": "Hardcover",
+   "publish_date": "2012",
+   "publishers": [
+    "Houghton Mifflin",
+    "Houghton Mifflin Co."
+   ],
+   "title": "The Hobbit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26320A"
+    }
+   ],
+   "isbn_13": [
+    "9780807205266"
+   ],
+   "key": "/books/OL7946036M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio CD",
+   "publish_date": "February 2001",
+   "publishers": [
+    "Listening Library"
+   ],
+   "title": "The Hobbit"
+  }
+ ],
+ "query": {
+  "author": "J. R. R. Tolkien",
+  "title": "The Hobbit"
+ },
+ "slug": "the-hobbit",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL26320A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   14627509
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "The Hobbit is a tale of high adventure, undertaken by a company of dwarves in search of dragon-guarded gold. A reluctant partner in this perilous quest is Bilbo Baggins, a comfort-loving unambitious hobbit, who surprises even himself by his resourcefulness and skill as a burglar.\r\n\r\nEncounters with trolls, goblins, dwarves, elves, and giant spiders, conversations with the dragon, Smaug, and a rather unwilling presence at the Battle of Five Armies are just some of the adventures that befall Bilbo.\r\n\r\nBilbo Baggins has taken his place among the ranks of the immortals of children’s fiction. Written by Professor Tolkien for his children, The Hobbit met with instant critical acclaim when published."
+  },
+  "first_publish_date": "January 1938",
+  "key": "/works/OL27482W",
+  "subject_people": [
+   "Bilbo Baggins",
+   "Gandalf",
+   "Thorin Oakenshield",
+   "Fili",
+   "Kili",
+   "Balin",
+   "Dwalin",
+   "Oin",
+   "Gloin",
+   "Dori",
+   "Nori",
+   "Ori",
+   "Bifur",
+   "Bofur",
+   "Bombur",
+   "Lake-men",
+   "Smaug",
+   "Wargs",
+   "Wood-elves",
+   "Beorn",
+   "Bard the Bowman",
+   "Elrond",
+   "The Elvenking",
+   "Gollum",
+   "J. R. R. Tolkien (1892-1973)"
+  ],
+  "subject_places": [
+   "Middle-earth",
+   "Lonely Mountain",
+   "Lake-town",
+   "Rivendell",
+   "Iron Hills",
+   "Misty Mountains",
+   "Mirkwood",
+   "the Shire"
+  ],
+  "subject_times": [
+   "Third-Age"
+  ],
+  "subjects": [
+   "Fantasy",
+   "Arkenstone",
+   "Battle of Five Armies",
+   "invisibility",
+   "thrushes",
+   "hobbits",
+   "wizards",
+   "dwarves",
+   "elves",
+   "trolls",
+   "giant spiders",
+   "the one ring",
+   "juvenile fantasy",
+   "Fantasy fiction",
+   "Juvenile fiction",
+   "Fiction",
+   "Classics",
+   "General",
+   "Media Tie-In",
+   "Teen & Young Adult literature",
+   "English Fantasy fiction",
+   "Specimens",
+   "Juvenile Fantasy fiction",
+   "Toy and movable books",
+   "Magic in fiction",
+   "Open Library Staff Picks",
+   "Pictorial works",
+   "Magic",
+   "Quests (Expeditions)",
+   "Graphic novels",
+   "Dragons in fiction",
+   "Children's stories",
+   "Ficción fantástica inglesa",
+   "Fantasy in fiction",
+   "Translations into Russian",
+   "Ficción",
+   "Middle Earth (Imaginary place)",
+   "Tierra Media (Lugar imaginario)",
+   "Bilbo Baggins (Fictitious character)",
+   "Dwarfs",
+   "Comic books, strips",
+   "Reading Level-Grade 11",
+   "Reading Level-Grade 12",
+   "British and irish fiction (fictional works by one author)",
+   "Fiction, fantasy, general",
+   "Middle earth (imaginary place), fiction",
+   "Comics & graphic novels, fantasy",
+   "Science fiction, fantasy, horror",
+   "Child and youth fiction",
+   "Gollum (Fictitious character)",
+   "Hobbits (Fictitious characters)",
+   "Baggins, bilbo (fictitious character), fiction",
+   "Children's fiction",
+   "Gandalf (fictitious character), fiction",
+   "Baggins, frodo (fictitious character), fiction",
+   "Characters",
+   "Characters and characteristics",
+   "Hobbit, an unexpected journey (Motion picture)",
+   "Hobbit (Tolkien, J.R.R.)",
+   "YOUNG ADULT FICTION / Classics",
+   "YOUNG ADULT FICTION / Fantasy / General",
+   "YOUNG ADULT FICTION / Media Tie-In",
+   "Motion pictures",
+   "Fiction, fantasy, epic",
+   "English literature",
+   "Fiction, media tie-in",
+   "Courage",
+   "Literatura angielska dla młodzieży",
+   "Tłumaczenia polskie",
+   "Novela Inglesa",
+   "Spanish language materials",
+   "Untranslated",
+   "Terre du Milieu (Lieu imaginaire)",
+   "Romans, nouvelles",
+   "Hobbits (Personnages fictifs)",
+   "Novela fantástica",
+   "Magiciens",
+   "Schultheater",
+   "Fiction, fairy tales, folk tales, legends & mythology",
+   "Fiction, fantasy, dragons & mythical creatures",
+   "Comics & graphic novels, fantasy, general",
+   "Good and evil",
+   "English Fantasy literature",
+   "English fiction",
+   "Adventure stories",
+   "Eagles",
+   "Goblins",
+   "Juvenile works",
+   "Men",
+   "Children's books",
+   "Dragons",
+   "Young adult fiction",
+   "Juvenile literature",
+   "Dwarfs (Folklore)",
+   "Rings",
+   "Folklore",
+   "Imaginary wars and battles"
+  ],
+  "title": "The Hobbit",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

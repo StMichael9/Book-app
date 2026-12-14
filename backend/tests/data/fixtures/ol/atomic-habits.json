@@ -1,0 +1,990 @@
+{
+ "doc": {
+  "author_key": [
+   "OL7422948A"
+  ],
+  "author_name": [
+   "James Clear"
+  ],
+  "cover_i": 12539702,
+  "edition_count": 42,
+  "first_publish_year": 2016,
+  "key": "/works/OL17930368W",
+  "language": [
+   "tur",
+   "spa",
+   "fre",
+   "ger",
+   "ind",
+   "eng",
+   "por"
+  ],
+  "number_of_pages_median": 322,
+  "publish_year": [
+   2016,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "ratings_count": 1531,
+  "subject": [
+   "Habit",
+   "Habit breaking",
+   "Behavior modification",
+   "Self-actualization (psychology)",
+   "Business",
+   "psychology",
+   "Personal Growth",
+   "New York Times bestseller",
+   "BUSINESS & ECONOMICS / Organizational Behavior",
+   "PSYCHOLOGY / Social Psychology",
+   "SELF-HELP / Personal Growth / General."
+  ],
+  "title": "Atomic Habits"
+ },
+ "editions": [
+  {
+   "covers": [
+    15247577,
+    15182812,
+    -1
+   ],
+   "key": "/books/OL57360656M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 320,
+   "publish_date": "October 18, 2018",
+   "publishers": [
+    "Random Hause Business"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "covers": [
+    15246990
+   ],
+   "isbn_13": [
+    "9788411192477"
+   ],
+   "key": "/books/OL62451445M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 448,
+   "physical_format": "Paperback",
+   "publish_date": "June 11, 2025",
+   "publishers": [
+    "Diana"
+   ],
+   "title": "Hábitos atómicos - Edición especial"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "isbn_13": [
+    "9798998881152"
+   ],
+   "key": "/books/OL60898952M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Mind Quest Inc"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "isbn_13": [
+    "9786075696140"
+   ],
+   "key": "/books/OL50964528M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "Editorial Planeta, S. A."
+   ],
+   "title": "Hábitos atómicos. Edición Especial / Atomic Habits"
+  },
+  {
+   "covers": [
+    15125764,
+    15237820,
+    15237819,
+    15073719,
+    14591837,
+    14587942
+   ],
+   "isbn_13": [
+    "9786075696140"
+   ],
+   "key": "/books/OL51155019M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 448,
+   "physical_format": "Hardcover",
+   "publish_date": "January 23, 2024",
+   "publishers": [
+    "Ediciones Paidós"
+   ],
+   "title": "Hábitos Atómicos"
+  },
+  {
+   "covers": [
+    14578697,
+    15103058,
+    -1
+   ],
+   "isbn_13": [
+    "9786020667188",
+    "9786020667201"
+   ],
+   "key": "/books/OL51012520M",
+   "languages": [
+    {
+     "key": "/languages/ind"
+    }
+   ],
+   "number_of_pages": 352,
+   "physical_format": "Hardcover",
+   "publish_date": "Januari, 2023",
+   "publishers": [
+    "Gramedia Pustaka Utama"
+   ],
+   "title": "Kebiasaan Atom"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL12540298A"
+    }
+   ],
+   "covers": [
+    15486857
+   ],
+   "isbn_13": [
+    "9789584277954"
+   ],
+   "key": "/books/OL47105018M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 326,
+   "physical_format": "paperback",
+   "publish_date": "Mar 16, 2019",
+   "publishers": [
+    "PAIDOS"
+   ],
+   "title": "HABITOS ATOMICOS"
+  },
+  {
+   "covers": [
+    10552969,
+    -1
+   ],
+   "key": "/books/OL31876422M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Paidós"
+   ],
+   "title": "Hábitos atómicos"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL12540298A"
+    }
+   ],
+   "covers": [
+    13480646,
+    -1
+   ],
+   "isbn_13": [
+    "9789584277954"
+   ],
+   "key": "/books/OL47105017M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 326,
+   "physical_format": "paperback",
+   "publish_date": "Mar 16, 2019",
+   "publishers": [
+    "Paidós"
+   ],
+   "title": "Hábitos atómicos"
+  },
+  {
+   "key": "/books/OL47691490M",
+   "publish_date": "2016",
+   "publishers": [
+    "Portfolio "
+   ],
+   "title": "Atomic habits"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9829018A"
+    }
+   ],
+   "covers": [
+    13326873
+   ],
+   "isbn_13": [
+    "9798545118748"
+   ],
+   "key": "/books/OL35106148M",
+   "languages": [
+    {
+     "key": "/languages/tur"
+    }
+   ],
+   "number_of_pages": 333,
+   "physical_format": "Hardcover",
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Atomic Habits : How to Build Good Habits and Break Bad Ones"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    },
+    {
+     "key": "/authors/OL7953501A"
+    }
+   ],
+   "covers": [
+    -1
+   ],
+   "isbn_13": [
+    "9788418928710"
+   ],
+   "key": "/books/OL47372259M",
+   "number_of_pages": 320,
+   "physical_format": "paperback",
+   "publish_date": "Oct 03, 2022",
+   "publishers": [
+    "Ara Llibres"
+   ],
+   "title": "Hàbits atòmics"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    },
+    {
+     "key": "/authors/OL7953501A"
+    }
+   ],
+   "covers": [
+    13966602,
+    -1
+   ],
+   "isbn_13": [
+    "9788418928710"
+   ],
+   "key": "/books/OL47372260M",
+   "number_of_pages": 320,
+   "physical_format": "paperback",
+   "publish_date": "Oct 03, 2022",
+   "publishers": [
+    "Ara Llibres"
+   ],
+   "title": "Hàbits atòmics"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "covers": [
+    13249133
+   ],
+   "isbn_13": [
+    "9786075694122"
+   ],
+   "key": "/books/OL46205052M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "Editorial Planeta, S. A."
+   ],
+   "title": "Hábitos atómicos (Atomic Habits)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "covers": [
+    13807253
+   ],
+   "isbn_13": [
+    "9789390085255"
+   ],
+   "key": "/books/OL47004996M",
+   "number_of_pages": 258,
+   "publish_date": "2020-01-01",
+   "publishers": [
+    "Manjul Publishing House"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "covers": [
+    13270549
+   ],
+   "isbn_13": [
+    "9782035969200"
+   ],
+   "key": "/books/OL39108296M",
+   "number_of_pages": 320,
+   "physical_format": "paperback",
+   "publish_date": "May 09, 2019",
+   "publishers": [
+    "Larousse",
+    "LAROUSSE"
+   ],
+   "title": "Un rien peut tout changer"
+  },
+  {
+   "key": "/books/OL45542030M",
+   "publish_date": "2018",
+   "publishers": [
+    "editora alta books"
+   ],
+   "title": "Hábitos Atômicos"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "covers": [
+    14578682,
+    13123773
+   ],
+   "isbn_13": [
+    "9786020633176"
+   ],
+   "key": "/books/OL45208572M",
+   "number_of_pages": 351,
+   "physical_format": "paperback",
+   "publish_date": "Sep 16, 2019",
+   "publishers": [
+    "Gramedia Pustaka Utama"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "key": "/books/OL43029154M",
+   "publish_date": "2018-10-16",
+   "publishers": [
+    "Penguin Audio"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "isbn_13": [
+    "9781698414683"
+   ],
+   "key": "/books/OL41548398M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Habitudes Atomiques"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL4680306A"
+    }
+   ],
+   "covers": [
+    15087154,
+    15073742,
+    12989147,
+    -1
+   ],
+   "isbn_13": [
+    "9788550807560"
+   ],
+   "key": "/books/OL40216430M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 322,
+   "physical_format": "paperback",
+   "publish_date": "Oct 27, 2019",
+   "publishers": [
+    "Alta Books",
+    "Editora Alta Life"
+   ],
+   "title": "Hábitos Atômicos"
+  },
+  {
+   "covers": [
+    15246993,
+    12794465
+   ],
+   "isbn_13": [
+    "9788418118036"
+   ],
+   "key": "/books/OL38278752M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 333,
+   "physical_format": "Paperback",
+   "publish_date": "September 8, 2020",
+   "publishers": [
+    "Diana"
+   ],
+   "title": "Hábitos atómicos"
+  },
+  {
+   "isbn_13": [
+    "ISBN 22"
+   ],
+   "key": "/books/OL38573910M",
+   "publish_date": "2018",
+   "publishers": [
+    "Penguin Random house"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "covers": [
+    15435538
+   ],
+   "isbn_13": [
+    "9780735211308"
+   ],
+   "key": "/books/OL38290995M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "eBook",
+   "publish_date": "2018",
+   "publishers": [
+    "Penguin random house"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "key": "/books/OL38290299M",
+   "publish_date": "2018",
+   "publishers": [
+    "James clear"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "key": "/books/OL38290297M",
+   "publish_date": "2018",
+   "publishers": [
+    "James clear"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "covers": [
+    11646973,
+    15103841,
+    15103538,
+    15101458,
+    15096200,
+    15092391,
+    15091461,
+    15088148,
+    15074501,
+    -1
+   ],
+   "isbn_13": [
+    "9783442178582"
+   ],
+   "key": "/books/OL33000520M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 368,
+   "physical_format": "perfect paperback",
+   "publish_date": "Apr 27, 2020",
+   "publishers": [
+    "Goldmann Verlag"
+   ],
+   "title": "Die 1%-Methode"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "covers": [
+    15246981
+   ],
+   "isbn_13": [
+    "9786077476719"
+   ],
+   "key": "/books/OL30941750M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 328,
+   "physical_format": "Paperback",
+   "publish_date": "Jun 11, 2019",
+   "publishers": [
+    "Planeta Publishing"
+   ],
+   "title": "Hábitos atómicos"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "covers": [
+    12225471
+   ],
+   "isbn_13": [
+    "9786052998380"
+   ],
+   "key": "/books/OL35382683M",
+   "languages": [
+    {
+     "key": "/languages/tur"
+    }
+   ],
+   "physical_format": "paperback",
+   "publish_date": "Oct 29, 2021",
+   "publishers": [
+    "Pegasus"
+   ],
+   "title": "Atomik Alışkanlıklar"
+  },
+  {
+   "covers": [
+    12824693,
+    -1
+   ],
+   "isbn_13": [
+    "97820359692"
+   ],
+   "key": "/books/OL39107844M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Larousse"
+   ],
+   "title": "Un rien peut tout changer !"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "isbn_13": [
+    "9781804225783"
+   ],
+   "key": "/books/OL38090984M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Random House, Incorporated"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "covers": [
+    12539702
+   ],
+   "isbn_13": [
+    "9781804220207"
+   ],
+   "key": "/books/OL36647151M",
+   "number_of_pages": 168,
+   "physical_format": "hardcover",
+   "publish_date": "Oct 16, 2018",
+   "publishers": [
+    "James Clear"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "covers": [
+    12386570
+   ],
+   "isbn_13": [
+    "9781804222133"
+   ],
+   "key": "/books/OL35684085M",
+   "number_of_pages": 168,
+   "physical_format": "paperback",
+   "publish_date": "Oct 16, 2018",
+   "publishers": [
+    "James Clear"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "covers": [
+    12075605
+   ],
+   "isbn_13": [
+    "9786067891744"
+   ],
+   "key": "/books/OL35261119M",
+   "physical_format": "paperback",
+   "publish_date": "May 16, 2019",
+   "publishers": [
+    "Lifestyle Publishing"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "isbn_13": [
+    "9781473537804"
+   ],
+   "key": "/books/OL33607132M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Penguin Random House"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "covers": [
+    12886417,
+    -1
+   ],
+   "isbn_13": [
+    "9780735211292"
+   ],
+   "key": "/books/OL32336498M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 320,
+   "physical_format": "Hardcover",
+   "publish_date": "2018",
+   "publishers": [
+    "Avery, an Imprint of Penguin Random House LLC"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    },
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "covers": [
+    10618651
+   ],
+   "isbn_13": [
+    "9780593207093"
+   ],
+   "key": "/books/OL31936190M",
+   "physical_format": "audio cd",
+   "publish_date": "Sep 10, 2019",
+   "publishers": [
+    "Penguin Audio"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "covers": [
+    14640011,
+    10457042
+   ],
+   "isbn_13": [
+    "9780593189641"
+   ],
+   "key": "/books/OL30515574M",
+   "number_of_pages": 324,
+   "physical_format": "paperback",
+   "publish_date": "Oct 01, 2019",
+   "publishers": [
+    "Avery",
+    "Penguin Random House USA"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "covers": [
+    10457043
+   ],
+   "isbn_13": [
+    "9780593189641"
+   ],
+   "key": "/books/OL30515575M",
+   "number_of_pages": 320,
+   "physical_format": "paperback",
+   "publish_date": "Oct 01, 2019",
+   "publishers": [
+    "Avery",
+    "Penguin Random House USA"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "covers": [
+    10538014
+   ],
+   "isbn_13": [
+    "9781847941848"
+   ],
+   "key": "/books/OL31844060M",
+   "physical_format": "paperback",
+   "publish_date": "Jan 07, 2020",
+   "publishers": [
+    "Random House Business Books"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "covers": [
+    15267567,
+    15217381,
+    15267501,
+    14622877,
+    15108516,
+    15144377,
+    -1
+   ],
+   "isbn_13": [
+    "9781847941831"
+   ],
+   "key": "/books/OL27918581M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 320,
+   "physical_format": "Paperback",
+   "publish_date": "2018",
+   "publishers": [
+    "Random House Business"
+   ],
+   "title": "Atomic Habits"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7422948A"
+    }
+   ],
+   "covers": [
+    8260535
+   ],
+   "isbn_13": [
+    "9780735211292"
+   ],
+   "key": "/books/OL26502528M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 320,
+   "publish_date": "Oct 16, 2018",
+   "publishers": [
+    "Avery"
+   ],
+   "title": "Atomic Habits"
+  }
+ ],
+ "query": {
+  "author": "James Clear",
+  "title": "Atomic Habits"
+ },
+ "slug": "atomic-habits",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL7422948A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   12539702,
+   10457042,
+   10958382,
+   8260535,
+   12225471,
+   10510589,
+   11646973
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "No matter your goals, Atomic Habits offers a proven framework for improving every day. James Clear, one of the world's leading experts on habit formation, reveals practical strategies that will teach you exactly how to form good habits, break bad ones, and master the tiny behaviors that lead to remarkable results."
+  },
+  "first_publish_date": null,
+  "key": "/works/OL17930368W",
+  "subject_people": null,
+  "subject_places": null,
+  "subject_times": null,
+  "subjects": [
+   "Habit",
+   "Habit breaking",
+   "Behavior modification",
+   "Self-actualization (psychology)",
+   "Business",
+   "psychology",
+   "Personal Growth",
+   "New York Times bestseller",
+   "BUSINESS & ECONOMICS / Organizational Behavior",
+   "PSYCHOLOGY / Social Psychology",
+   "SELF-HELP / Personal Growth / General."
+  ],
+  "title": "Atomic Habits",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

@@ -1,0 +1,2886 @@
+{
+ "doc": {
+  "author_key": [
+   "OL9388A"
+  ],
+  "author_name": [
+   "William Shakespeare"
+  ],
+  "cover_i": 8281954,
+  "edition_count": 2489,
+  "first_publish_year": 1603,
+  "key": "/works/OL9170454W",
+  "language": [
+   "slo",
+   "heb",
+   "sin",
+   "srp",
+   "tgl",
+   "tib",
+   "chi",
+   "guj",
+   "por",
+   "tlh",
+   "epo",
+   "fin",
+   "cat",
+   "rum",
+   "fry",
+   "tur",
+   "fre",
+   "kur",
+   "ger",
+   "yid",
+   "mul",
+   "alb",
+   "san",
+   "fao",
+   "lit",
+   "dut",
+   "spa",
+   "wel",
+   "ita",
+   "ina",
+   "arm",
+   "und",
+   "swe",
+   "gre",
+   "eng",
+   "urd",
+   "cze",
+   "rus",
+   "ukr",
+   "mlt",
+   "ice",
+   "ara",
+   "jpn",
+   "hun",
+   "amh",
+   "per",
+   "bul",
+   "dan",
+   "baq",
+   "pol"
+  ],
+  "number_of_pages_median": 189,
+  "publish_year": [
+   1603,
+   1604,
+   1605,
+   1611,
+   1625,
+   1637,
+   1676,
+   1683,
+   1695,
+   1703,
+   1710,
+   1712,
+   1718,
+   1720,
+   1723,
+   1731,
+   1734,
+   1737,
+   1739,
+   1741,
+   1743,
+   1746,
+   1747,
+   1750,
+   1751,
+   1756,
+   1757,
+   1762,
+   1763,
+   1765,
+   1767,
+   1768,
+   1772,
+   1773,
+   1774,
+   1776,
+   1777,
+   1779,
+   1782,
+   1784,
+   1785,
+   1786,
+   1787,
+   1788,
+   1789,
+   1790,
+   1793,
+   1794,
+   1796,
+   1798,
+   1799,
+   1800,
+   1802,
+   1803,
+   1804,
+   1805,
+   1806,
+   1810,
+   1811,
+   1814,
+   1815,
+   1816,
+   1818,
+   1819,
+   1820,
+   1825,
+   1828,
+   1832,
+   1839,
+   1842,
+   1844,
+   1846,
+   1848,
+   1849,
+   1850,
+   1852,
+   1856,
+   1857,
+   1858,
+   1859,
+   1860,
+   1864,
+   1865,
+   1866,
+   1868,
+   1869,
+   1870,
+   1872,
+   1873,
+   1874,
+   1875,
+   1876,
+   1877,
+   1878,
+   1879,
+   1880,
+   1881,
+   1882,
+   1883,
+   1884,
+   1885,
+   1886,
+   1887,
+   1890,
+   1891,
+   1892,
+   1893,
+   1894,
+   1895,
+   1896,
+   1897,
+   1898,
+   1899,
+   1900,
+   1901,
+   1902,
+   1903,
+   1904,
+   1905,
+   1906,
+   1908,
+   1909,
+   1910,
+   1911,
+   1912,
+   1913,
+   1914,
+   1916,
+   1917,
+   1918,
+   1919,
+   1920,
+   1921,
+   1922,
+   1923,
+   1924,
+   1925,
+   1927,
+   1928,
+   1929,
+   1930,
+   1931,
+   1932,
+   1933,
+   1934,
+   1935,
+   1936,
+   1937,
+   1938,
+   1939,
+   1940,
+   1941,
+   1942,
+   1943,
+   1944,
+   1945,
+   1946,
+   1947,
+   1948,
+   1949,
+   1950,
+   1951,
+   1952,
+   1953,
+   1954,
+   1955,
+   1956,
+   1957,
+   1958,
+   1959,
+   1960,
+   1961,
+   1962,
+   1963,
+   1964,
+   1965,
+   1966,
+   1967,
+   1968,
+   1969,
+   1970,
+   1971,
+   1972,
+   1973,
+   1974,
+   1975,
+   1976,
+   1977,
+   1978,
+   1979,
+   1980,
+   1981,
+   1982,
+   1983,
+   1984,
+   1985,
+   1986,
+   1987,
+   1988,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "ratings_count": 183,
+  "subject": [
+   "performing arts",
+   "Stage history",
+   "Reyes, reinas, soberanos",
+   "Venganza",
+   "History and criticism",
+   "Criticism and interpretation",
+   "LITERARY CRITICISM",
+   "Succession",
+   "Fathers",
+   "Regicide",
+   "Tragedy",
+   "fathers succession",
+   "quartos",
+   "English literature",
+   "Britons",
+   "English plays",
+   "ageing parents",
+   "scripts",
+   "English language",
+   "open_syllabus_project",
+   "Drama",
+   "Princes",
+   "English drama (Tragedy)",
+   "English drama",
+   "Texts",
+   "Kings and rulers",
+   "Murder victims' families",
+   "Revenge",
+   "Plays",
+   "Death",
+   "Homicide",
+   "Drama texts, plays",
+   "Drama texts: from c 1900 -",
+   "Fiction",
+   "Murder victims'   families",
+   "Shakespeare",
+   "Children's plays",
+   "Drama texts",
+   "Shakespeare plays",
+   "Tragedies",
+   "Victims of crimes",
+   "Readers",
+   "Adaptations",
+   "Hamlet (Shakespeare, William)",
+   "Quelle",
+   "Edition",
+   "Textual Criticism",
+   "Critique textuelle",
+   "British and irish drama (dramatic works by one author)",
+   "English literature, history and criticism",
+   "Shakespeare, william, 1564-1616",
+   "English literature, outlines, syllabi, etc.",
+   "English literature, study and teaching",
+   "Theatre",
+   "Literature",
+   "Shakespeare, william, 1564-1616, adaptations",
+   "british and irish\"",
+   "Miscellanea",
+   "Bibliography",
+   "Motion pictures",
+   "Hamlet (Motion picture : 1948)",
+   "Sources",
+   "Miniature books",
+   "Specimens",
+   "Outlines, syllabi",
+   "Study and teaching",
+   "Problems, exercises",
+   "Hamlet (Motion picture : 1996)",
+   "English drama, history and criticism, 17th century",
+   "Readers for new literates",
+   "Study guides",
+   "Children's literature",
+   "Dramatic production",
+   "Theater",
+   "Shakespeare, william, 1564-1616, criticism and interpretation",
+   "Children's fiction",
+   "Denmark, fiction",
+   "Fiction, historical, general",
+   "Comic books, strips, etc.",
+   "Drama (dramatic works by one author)",
+   "Early modern and Elizabethan",
+   "Vengeance",
+   "Hamlet",
+   "Hamlet (legendary character)--drama",
+   "Princes--denmark--drama",
+   "Pr2807.a2 b46 1988",
+   "General",
+   "Mathematics, study and teaching",
+   "Outlines, syllabi, etc",
+   "Kings and rulers -- Succession -- Drama",
+   "Murder victims' families -- Drama",
+   "Fathers -- Death -- Drama",
+   "Revenge -- Drama",
+   "Princes -- Drama",
+   "Denmark -- Drama",
+   "Princes in literature",
+   "Curricula",
+   "Harvard University",
+   "Legends",
+   "Early works to 1800",
+   "English Verse drama",
+   "collection:Name",
+   "Juvenile drama",
+   "English",
+   "Literature, collections",
+   "Roycroft Shop. 1902",
+   "Textbooks for foreign speakers",
+   "Reading",
+   "Promptbooks",
+   "Shakespeare, william, 1564-1616, hamlet",
+   "In literature",
+   "Hamlet (Legendary character)",
+   "Comic books, strips",
+   "Juvenile fiction",
+   "Graphic novels",
+   "Translations into Russian",
+   "Modern Literature",
+   "Philosophy",
+   "Periodicals",
+   "Film adaptations",
+   "English literature, history and criticism, early modern, 1500-1700",
+   "Weak Leadership",
+   "War and Politics",
+   "Loyalty and Betrayal",
+   "Theater programs",
+   "King of Denmark Claudius (Fictitious character)",
+   "Polonius (Fictitious character : Shakespeare)",
+   "Horatio (Fictitious character : Shakespeare)",
+   "Laertes (Fictitious character : Shakespeare)",
+   "Technique",
+   "World War, 1939-1945",
+   "Jews",
+   "Translations of Shakespeare",
+   "Translations into French",
+   "Pharmaceutical Preparations",
+   "Ju ben",
+   "Bei ju",
+   "Suo xie ben",
+   "Illustrations",
+   "Artists' books",
+   "Shorthand",
+   "Pitman",
+   "First American editions",
+   "Esperanto",
+   "Works in Esperanto",
+   "English Young adult drama",
+   "Fathers and daughters",
+   "Inheritance and succession",
+   "Production and direction",
+   "Regicides",
+   "Classic Literature",
+   "Juvenile literature"
+  ],
+  "title": "Hamlet"
+ },
+ "editions": [
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2413491A"
+    }
+   ],
+   "by_statement": "by Louis Calvert ; edited by Metcalfe Wood.",
+   "contributions": [
+    "Shakespeare, William, 1564-1616."
+   ],
+   "key": "/books/OL18693403M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 242,
+   "publish_date": "1912",
+   "publishers": [
+    "Mills & Boon"
+   ],
+   "title": "An actor's Hamlet"
+  },
+  {
+   "covers": [
+    15265800
+   ],
+   "isbn_13": [
+    "9786020669151"
+   ],
+   "key": "/books/OL62694627M",
+   "number_of_pages": 208,
+   "publish_date": "21 Feb 2023",
+   "publishers": [
+    "Gramedia Pustaka Utama"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "by_statement": "Shakespeare",
+   "key": "/books/OL62630047M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 168,
+   "publish_date": "1985",
+   "publishers": [
+    "Império"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "by_statement": "By John Hunter",
+   "key": "/books/OL62585210M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 163,
+   "publish_date": "1874",
+   "publishers": [
+    "printed by Spottiswoode"
+   ],
+   "title": "[Tragedy of Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "by_statement": "Shashibiya zhu ; Zhu Shenghao yi ; Wu Xinghua jiao",
+   "key": "/books/OL62581315M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 160,
+   "publish_date": "1977",
+   "publishers": [
+    "Ren min wen xue chu ban she"
+   ],
+   "title": "哈姆莱特"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "by_statement": "By William Shakespeare",
+   "key": "/books/OL62381139M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 82,
+   "publish_date": "1703",
+   "publishers": [
+    "Printed for Rich. Wellington, at the Dolphin and Crown in Paul's Church-Yard, and E. Rumball in Covent-Garden."
+   ],
+   "title": "The tragedy of Hamlet Prince of Denmark"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL51706589M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1932",
+   "publishers": [
+    "Copp Clark"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "covers": [
+    14907557
+   ],
+   "key": "/books/OL50999989M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 126,
+   "publish_date": "1964",
+   "publishers": [
+    "San Marino, CA"
+   ],
+   "title": "Shakespeare's Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781517268862"
+   ],
+   "key": "/books/OL50994149M",
+   "number_of_pages": 172,
+   "publish_date": "2015-09-08",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781722503697"
+   ],
+   "key": "/books/OL50869841M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "Ascent Audio"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2832629A"
+    },
+    {
+     "key": "/authors/OL529020A"
+    }
+   ],
+   "isbn_13": [
+    "9781587314384"
+   ],
+   "key": "/books/OL50660857M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "University of Chicago Press"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "key": "/books/OL49651134M",
+   "publish_date": "2022",
+   "publishers": [
+    "Liese. Outside The Box, Andreas"
+   ],
+   "title": "Hamlet, Prince of Denmark"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2832629A"
+    }
+   ],
+   "key": "/books/OL47797630M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1946",
+   "publishers": [
+    "J.M. Dent"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2832629A"
+    }
+   ],
+   "isbn_13": [
+    "9782070304301"
+   ],
+   "key": "/books/OL47738472M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    },
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2008-08-01",
+   "publishers": [
+    "Gallimard Education"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL47696724M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1962-01-01",
+   "publishers": [
+    "Barrons"
+   ],
+   "title": "Hamlet, the first quarto, 1603"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2832629A"
+    },
+    {
+     "key": "/authors/OL12637147A"
+    }
+   ],
+   "covers": [
+    13919410
+   ],
+   "isbn_13": [
+    "9788494773440"
+   ],
+   "key": "/books/OL47332704M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 256,
+   "physical_format": "hardcover",
+   "publish_date": "Mar 14, 2018",
+   "publishers": [
+    "Libros del Zorro Rojo"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "key": "/books/OL46977435M",
+   "number_of_pages": 188,
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Shakespeare's Tragedy of Hamlet, Prince of Denmark"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2832629A"
+    }
+   ],
+   "isbn_13": [
+    "9781500340865"
+   ],
+   "key": "/books/OL45800843M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 76,
+   "publish_date": "2014-06-28",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "The tragedy of Hamlet, Prince of Denmark"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "by_statement": "by William Shakespeare",
+   "contributions": [
+    "Virginia Arts of the Book Center"
+   ],
+   "key": "/books/OL44570118M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 68,
+   "publish_date": "2015",
+   "publishers": [
+    "Lately, a production of the Virginia Arts of the Book Center, at Charlottesville printed for posterity"
+   ],
+   "title": "The bad quarto"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL43459008M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1976",
+   "publishers": [
+    "Penguin Shakespeare"
+   ],
+   "title": "Hamlet, Prince of Denmark"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2832629A"
+    }
+   ],
+   "isbn_13": [
+    "9780439598033"
+   ],
+   "key": "/books/OL43383572M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2012",
+   "publishers": [
+    "SCHOLASTIC"
+   ],
+   "title": "HAMLET"
+  },
+  {
+   "key": "/books/OL43192146M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Blurb"
+   ],
+   "title": "Hamlet, Prince of Denmark"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781793155870"
+   ],
+   "key": "/books/OL40940600M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781976935626"
+   ],
+   "key": "/books/OL40814488M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781549654152"
+   ],
+   "key": "/books/OL40804615M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781520959016"
+   ],
+   "key": "/books/OL40631156M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet, Prince of Denmark"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "contributions": [
+    "Mamoulian, Rouben"
+   ],
+   "key": "/books/OL40252971M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 263,
+   "publish_date": "1965",
+   "publishers": [
+    "Bobbs-Merrill"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9780557032891"
+   ],
+   "key": "/books/OL39843134M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2008",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9780486132570"
+   ],
+   "key": "/books/OL38357398M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2012",
+   "publishers": [
+    "Dover Publications, Incorporated"
+   ],
+   "title": "Hamlet First Quarto"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798490197027"
+   ],
+   "key": "/books/OL37731269M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet by William Shakespeare Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798403732055"
+   ],
+   "key": "/books/OL37712894M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "HAMLET - William Shakespeare"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "by_statement": "(ying)Sha shi bi ya zhu;Zhu sheng hao yi,",
+   "contributions": [
+    "Zhu,Shenghao (1912-1944) Yi"
+   ],
+   "covers": [
+    12514222
+   ],
+   "isbn_13": [
+    "9787519013325"
+   ],
+   "key": "/books/OL36620902M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 129,
+   "physical_format": "Zhuan zhu.",
+   "publish_date": "2016",
+   "publishers": [
+    "Zhong guo wen lian chu ban she"
+   ],
+   "title": "Ha mu lai te"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798451224533"
+   ],
+   "key": "/books/OL36518461M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798540723138"
+   ],
+   "key": "/books/OL36495265M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798524922342"
+   ],
+   "key": "/books/OL36460293M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet:( Illustrated Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798727271438"
+   ],
+   "key": "/books/OL36169723M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798719915944"
+   ],
+   "key": "/books/OL36168915M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798512467091"
+   ],
+   "key": "/books/OL36120915M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798479038976"
+   ],
+   "key": "/books/OL36041817M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781983300790"
+   ],
+   "key": "/books/OL35964192M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2965820A"
+    }
+   ],
+   "covers": [
+    12370899
+   ],
+   "isbn_13": [
+    "9788582850145"
+   ],
+   "key": "/books/OL35665295M",
+   "number_of_pages": 320,
+   "physical_format": "paperback",
+   "publish_date": "12 agosto 2015",
+   "publishers": [
+    "Penguin-Companhia"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2832629A"
+    }
+   ],
+   "covers": [
+    -1
+   ],
+   "isbn_13": [
+    "9789876277754"
+   ],
+   "key": "/books/OL35630365M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "physical_format": "paperback",
+   "publish_date": "Nov 03, 2014",
+   "publishers": [
+    "Bruguera"
+   ],
+   "title": "HAMLET"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "by_statement": "(ying) sha shi bi ya zhu ; zhu sheng hao yi",
+   "contributions": [
+    "Zhu, Shenghao"
+   ],
+   "covers": [
+    8744899
+   ],
+   "isbn_13": [
+    "9787807365716"
+   ],
+   "key": "/books/OL27240880M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 143,
+   "publish_date": "2013",
+   "publishers": [
+    "San qin chu ban she"
+   ],
+   "title": "Ha mu lei te"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "by_statement": "(ying) sha shi bi ya zhu ; bian zhi lin yi",
+   "contributions": [
+    "Bian, Zhilin"
+   ],
+   "covers": [
+    9131860
+   ],
+   "isbn_13": [
+    "9787533933746"
+   ],
+   "key": "/books/OL27693623M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 173,
+   "publish_date": "2013",
+   "publishers": [
+    "Zhejiang wen yi chu ban she"
+   ],
+   "title": "Ha mu lei te"
+  },
+  {
+   "covers": [
+    15265803
+   ],
+   "isbn_13": [
+    "9786020669151"
+   ],
+   "key": "/books/OL62694630M",
+   "number_of_pages": 208,
+   "publish_date": "21 Feb 2023",
+   "publishers": [
+    "Gramedia Pustaka Utama"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781544792378"
+   ],
+   "key": "/books/OL56046284M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 174,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781546515609"
+   ],
+   "key": "/books/OL56050011M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 152,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781977782762"
+   ],
+   "key": "/books/OL55986786M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 82,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781719465724"
+   ],
+   "key": "/books/OL55994635M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 204,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781718997004"
+   ],
+   "key": "/books/OL55995747M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 138,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781986018234"
+   ],
+   "key": "/books/OL55957761M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 204,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781717450913"
+   ],
+   "key": "/books/OL55959424M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 204,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781722090050"
+   ],
+   "key": "/books/OL55961965M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 286,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781983734946"
+   ],
+   "key": "/books/OL55827751M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 204,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781981484256"
+   ],
+   "key": "/books/OL55824751M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 326,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781979226806"
+   ],
+   "key": "/books/OL55750127M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 154,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781977719201"
+   ],
+   "key": "/books/OL55721136M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 82,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781977760609"
+   ],
+   "key": "/books/OL55465994M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 202,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781540435576"
+   ],
+   "key": "/books/OL55459736M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 236,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781973733157"
+   ],
+   "key": "/books/OL55433673M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 82,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781975689100"
+   ],
+   "key": "/books/OL55434307M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 82,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781544822433"
+   ],
+   "key": "/books/OL55336103M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 190,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "covers": [
+    15024947
+   ],
+   "key": "/books/OL47847694M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 266,
+   "publish_date": "1950-01-01",
+   "publishers": [
+    "Oxford At The Clarendon Press"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "covers": [
+    13916581
+   ],
+   "isbn_13": [
+    "9788373272521"
+   ],
+   "key": "/books/OL47330544M",
+   "number_of_pages": 184,
+   "physical_format": "hardcover",
+   "publish_date": "Jan 01, 2016",
+   "publishers": [
+    "Greg"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL47063725M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    },
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1945-01-01",
+   "publishers": [
+    "Pantheon Books"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781973137849"
+   ],
+   "key": "/books/OL40753491M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet (Annotated)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781772268515"
+   ],
+   "key": "/books/OL36359685M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "AD Classic"
+   ],
+   "title": "Hamlet (100 Copy Collector's Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781772267938"
+   ],
+   "key": "/books/OL36340239M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Engage Books"
+   ],
+   "title": "Hamlet (100 Copy Limited Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781772262445"
+   ],
+   "key": "/books/OL36316757M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "AD Classic"
+   ],
+   "title": "Hamlet (1000 Copy Limited Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798473545678"
+   ],
+   "key": "/books/OL36057855M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet (Annotated)"
+  },
+  {
+   "covers": [
+    15171356
+   ],
+   "isbn_13": [
+    "9786555522068"
+   ],
+   "key": "/books/OL61344979M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 112,
+   "publish_date": "26/04/2021",
+   "publishers": [
+    "Principis"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "by_statement": "Vertaald en toegelicht door A.S. Kok",
+   "key": "/books/OL60555873M",
+   "languages": [
+    {
+     "key": "/languages/dut"
+    }
+   ],
+   "publish_date": "1873",
+   "publishers": [
+    "G.L. Funke"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL60555914M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 68,
+   "publish_date": "1849",
+   "publishers": [
+    "Webster etc."
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL2936780A"
+    },
+    {
+     "key": "/authors/OL13891028A"
+    }
+   ],
+   "by_statement": "by William Shakespeare, 1564-1616 ; presented in commemoration of the 391st anniversary of his birth",
+   "key": "/books/OL60579071M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1955",
+   "publishers": [
+    "[s.n.]"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "covers": [
+    15131535
+   ],
+   "key": "/books/OL60465923M",
+   "publish_date": "2000",
+   "publishers": [
+    "Penguin Publishing Group"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL2016925A"
+    }
+   ],
+   "by_statement": "By William Shakespeare",
+   "key": "/books/OL60477064M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 192,
+   "publish_date": "1886",
+   "publishers": [
+    "The Cassell publishing co."
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL15893230A"
+    }
+   ],
+   "by_statement": "Fryske oersetting fen T.E. Holtrop",
+   "key": "/books/OL60490392M",
+   "languages": [
+    {
+     "key": "/languages/fry"
+    }
+   ],
+   "publish_date": "1925",
+   "publishers": [
+    "Utjown by J. Kamminga to Dokkum"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798724106788"
+   ],
+   "key": "/books/OL48291259M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798407814702"
+   ],
+   "key": "/books/OL46677724M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781638435037"
+   ],
+   "key": "/books/OL48229887M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Carpentino, Michela"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781638435051"
+   ],
+   "key": "/books/OL48236880M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Carpentino, Michela"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798712496372"
+   ],
+   "key": "/books/OL42396552M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798508253677"
+   ],
+   "key": "/books/OL42577700M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL59082259M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 362,
+   "publish_date": "1939",
+   "publishers": [
+    "ginn and company"
+   ],
+   "title": "the tragedy of hamlet prince of denmark"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL15479352A"
+    }
+   ],
+   "covers": [
+    15457023
+   ],
+   "key": "/books/OL59082265M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 274,
+   "publish_date": "1963",
+   "publishers": [
+    "a signet classic"
+   ],
+   "title": "the tragedy of hamlet prince of denmark"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL58862070M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 204,
+   "publish_date": "1947",
+   "publishers": [
+    "Vision Press Ltd"
+   ],
+   "title": "hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL58862071M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 232,
+   "publish_date": "1947",
+   "publishers": [
+    "Doubleday"
+   ],
+   "title": "hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL58862060M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 198,
+   "publish_date": "1897",
+   "publishers": [
+    "houghton, mifflin"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL646380A"
+    },
+    {
+     "key": "/authors/OL15698065A"
+    },
+    {
+     "key": "/authors/OL1755865A"
+    },
+    {
+     "key": "/authors/OL15217161A"
+    },
+    {
+     "key": "/authors/OL15599786A"
+    },
+    {
+     "key": "/authors/OL12016681A"
+    },
+    {
+     "key": "/authors/OL15219277A"
+    }
+   ],
+   "by_statement": "by William Shakspeare ; with the stage business, cast of characters, costumes, relative positions, &c",
+   "key": "/books/OL59703351M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 78,
+   "publish_date": "1848",
+   "publishers": [
+    "M. Douglas, publisher"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2627750A"
+    },
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL58712851M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 274,
+   "publish_date": "1972",
+   "publishers": [
+    "The Composing Room, Inc."
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL59232622M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 91,
+   "publish_date": "1820",
+   "publishers": [
+    "Simpkin"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL58634139M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 92,
+   "publish_date": "1972",
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL58634144M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 110,
+   "publish_date": "1972",
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781021045324"
+   ],
+   "key": "/books/OL50827774M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Hamlet Prince de Danemark"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798711842767"
+   ],
+   "key": "/books/OL42492932M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798724106924"
+   ],
+   "key": "/books/OL48354213M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798790582356"
+   ],
+   "key": "/books/OL37525001M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798707147968"
+   ],
+   "key": "/books/OL48311956M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798721063817"
+   ],
+   "key": "/books/OL42558839M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798724115971"
+   ],
+   "key": "/books/OL48333368M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Hamlet"
+  }
+ ],
+ "query": {
+  "author": "William Shakespeare",
+  "title": "Hamlet"
+ },
+ "slug": "hamlet",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL9388A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   8281954,
+   10965676,
+   3114625,
+   1737610,
+   8813641,
+   9171641,
+   9178472,
+   9182779,
+   9214042,
+   9379786,
+   2702605,
+   10092680,
+   10141346,
+   10187564,
+   10351276,
+   10647517,
+   10560135,
+   10875722,
+   10536229,
+   10536230,
+   -1,
+   8462044,
+   9131352,
+   10300369,
+   11194513,
+   11311838,
+   11360161,
+   11426751,
+   11407569,
+   11452457,
+   11544656,
+   11669342,
+   12361380,
+   12238899,
+   12320426,
+   12482384,
+   12513623,
+   12622256,
+   12123489,
+   13330863,
+   5174713,
+   8885140,
+   11988147,
+   11966334,
+   11878056,
+   12252081,
+   12300985,
+   12334057,
+   12542888,
+   13539065,
+   12710456,
+   12828341,
+   12307814,
+   12344973,
+   12964408,
+   12973927,
+   14902911,
+   13563558,
+   14218074,
+   10567765,
+   13916764,
+   1893094,
+   11465270,
+   11946020,
+   12292870,
+   13447851,
+   13185933,
+   12216510,
+   12342224,
+   12521909,
+   13916581,
+   15024947,
+   8744899,
+   12337335,
+   12370899,
+   12514222,
+   13919410,
+   14907557
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "In this quintessential Shakespeare tragedy, a young prince's halting pursuit of revenge for the murder of his father unfolds in a series of highly charged confrontations that have held audiences spellbound for nearly four centuries. Those fateful exchanges, and the anguished soliloquies that precede and follow them, probe depths of human feeling rarely sounded in any art. \r\n\r\nThe title role of Hamlet, perhaps the most demanding in all of Western drama, has provided generations of leading actors their greatest challenge. Yet all the roles in this towering drama are superbly delineated, and each of the key scenes offers actors a rare opportunity to create theatrical magic.\r\n\r\nHamlet is a unique pleasure to read as well as to see and hear performed."
+  },
+  "first_publish_date": "1950",
+  "key": "/works/OL9170454W",
+  "subject_people": [
+   "Claudius",
+   "Hamlet",
+   "Polonius",
+   "Horatio",
+   "Laertes",
+   "Voltimand",
+   "Cornelius",
+   "Rosencrantz",
+   "Guildenstern",
+   "Osric",
+   "Gentleman",
+   "Priest",
+   "Marcellus",
+   "Bernardo",
+   "Francisco",
+   "Reynaldo",
+   "Players",
+   "Two Clowns",
+   "Fortinbras",
+   "Captain",
+   "English Ambassadors",
+   "Gertrude",
+   "Ophelia",
+   "Lords",
+   "Ladies",
+   "Officers",
+   "Soldiers",
+   "Sailors",
+   "Messengers",
+   "Attendants",
+   "Ghost of Hamlet's father",
+   "William Shakespeare (1564-1616)",
+   "Hamlet (Legendary character)",
+   "Queen of Denmark Gertrude (Fictitious character)",
+   "King of Denmark Claudius (Fictitious character)",
+   "Laertes (Fictitious character : Shakespeare)",
+   "Horatio (Fictitious character : Shakespeare)",
+   "Polonius (Fictitious character : Shakespeare)",
+   "Revenge and Justice",
+   "Shenghao Zhu"
+  ],
+  "subject_places": [
+   "Denmark",
+   "Norway",
+   "Great Britain",
+   "Russia",
+   "Israel",
+   "Prince Hamlet",
+   "King Claudius",
+   "Queen Gertrude",
+   "Ophelia",
+   "Ying guo",
+   "Zhong shi ji"
+  ],
+  "subject_times": [
+   "1500-1700",
+   "17 w.",
+   "1600-1601",
+   "Zhong shi ji",
+   "Yingguo"
+  ],
+  "subjects": [
+   "performing arts",
+   "Stage history",
+   "Reyes, reinas, soberanos",
+   "Venganza",
+   "History and criticism",
+   "Criticism and interpretation",
+   "LITERARY CRITICISM",
+   "Succession",
+   "Fathers",
+   "Regicide",
+   "Tragedy",
+   "fathers succession",
+   "quartos",
+   "English literature",
+   "Britons",
+   "English plays",
+   "ageing parents",
+   "scripts",
+   "English language",
+   "open_syllabus_project",
+   "Drama",
+   "Princes",
+   "English drama (Tragedy)",
+   "English drama",
+   "Texts",
+   "Kings and rulers",
+   "Murder victims' families",
+   "Revenge",
+   "Plays",
+   "Death",
+   "Homicide",
+   "Drama texts, plays",
+   "Drama texts: from c 1900 -",
+   "Fiction",
+   "Murder victims'   families",
+   "Shakespeare",
+   "Children's plays",
+   "Drama texts",
+   "Shakespeare plays",
+   "Tragedies",
+   "Victims of crimes",
+   "Readers",
+   "Adaptations",
+   "Hamlet (Shakespeare, William)",
+   "Quelle",
+   "Edition",
+   "Textual Criticism",
+   "Critique textuelle",
+   "British and irish drama (dramatic works by one author)",
+   "English literature, history and criticism",
+   "Shakespeare, william, 1564-1616",
+   "English literature, outlines, syllabi, etc.",
+   "English literature, study and teaching",
+   "Theatre",
+   "Literature",
+   "Shakespeare, william, 1564-1616, adaptations",
+   "british and irish\"",
+   "Miscellanea",
+   "Bibliography",
+   "Motion pictures",
+   "Hamlet (Motion picture : 1948)",
+   "Sources",
+   "Miniature books",
+   "Specimens",
+   "Outlines, syllabi",
+   "Study and teaching",
+   "Problems, exercises",
+   "Hamlet (Motion picture : 1996)",
+   "English drama, history and criticism, 17th century",
+   "Readers for new literates",
+   "Study guides",
+   "Children's literature",
+   "Dramatic production",
+   "Theater",
+   "Shakespeare, william, 1564-1616, criticism and interpretation",
+   "Children's fiction",
+   "Denmark, fiction",
+   "Fiction, historical, general",
+   "Comic books, strips, etc.",
+   "Drama (dramatic works by one author)",
+   "Early modern and Elizabethan",
+   "Vengeance",
+   "Hamlet",
+   "Hamlet (legendary character)--drama",
+   "Princes--denmark--drama",
+   "Pr2807.a2 b46 1988",
+   "General",
+   "Mathematics, study and teaching",
+   "Outlines, syllabi, etc",
+   "Kings and rulers -- Succession -- Drama",
+   "Murder victims' families -- Drama",
+   "Fathers -- Death -- Drama",
+   "Revenge -- Drama",
+   "Princes -- Drama",
+   "Denmark -- Drama",
+   "Princes in literature",
+   "Curricula",
+   "Harvard University",
+   "Legends",
+   "Early works to 1800",
+   "English Verse drama",
+   "collection:Name",
+   "Juvenile drama",
+   "English",
+   "Literature, collections",
+   "Roycroft Shop. 1902",
+   "Textbooks for foreign speakers",
+   "Reading",
+   "Promptbooks",
+   "Shakespeare, william, 1564-1616, hamlet",
+   "In literature",
+   "Hamlet (Legendary character)",
+   "Comic books, strips",
+   "Juvenile fiction",
+   "Graphic novels",
+   "Translations into Russian",
+   "Modern Literature",
+   "Philosophy",
+   "Periodicals",
+   "Film adaptations",
+   "English literature, history and criticism, early modern, 1500-1700",
+   "Weak Leadership",
+   "War and Politics",
+   "Loyalty and Betrayal",
+   "Theater programs",
+   "King of Denmark Claudius (Fictitious character)",
+   "Polonius (Fictitious character : Shakespeare)",
+   "Horatio (Fictitious character : Shakespeare)",
+   "Laertes (Fictitious character : Shakespeare)",
+   "Technique",
+   "World War, 1939-1945",
+   "Jews",
+   "Translations of Shakespeare",
+   "Translations into French",
+   "Pharmaceutical Preparations",
+   "Ju ben",
+   "Bei ju",
+   "Suo xie ben",
+   "Illustrations",
+   "Artists' books",
+   "Shorthand",
+   "Pitman",
+   "First American editions",
+   "Esperanto",
+   "Works in Esperanto",
+   "English Young adult drama",
+   "Fathers and daughters",
+   "Inheritance and succession",
+   "Production and direction",
+   "Regicides",
+   "Classic Literature",
+   "Juvenile literature"
+  ],
+  "title": "Hamlet",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

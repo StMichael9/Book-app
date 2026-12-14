@@ -1,0 +1,417 @@
+{
+ "doc": {
+  "author_key": [
+   "OL6819624A"
+  ],
+  "author_name": [
+   "Alexandre Dumas"
+  ],
+  "cover_i": 8851690,
+  "edition_count": 16,
+  "first_publish_year": 1920,
+  "key": "/works/OL20201553W",
+  "language": [
+   "eng"
+  ],
+  "number_of_pages_median": 1156,
+  "publish_year": [
+   1920,
+   2017,
+   2018,
+   1988,
+   2025,
+   1969,
+   2005,
+   2010,
+   2012,
+   2013,
+   2014
+  ],
+  "ratings_count": 1,
+  "title": "The Count of Monte Cristo"
+ },
+ "editions": [
+  {
+   "authors": [
+    {
+     "key": "/authors/OL6819624A"
+    }
+   ],
+   "covers": [
+    15456851
+   ],
+   "isbn_13": [
+    "9780329407742"
+   ],
+   "key": "/books/OL63562024M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 534,
+   "publish_date": "2005",
+   "publishers": [
+    "Signet Classics"
+   ],
+   "title": "The Count of Monte Cristo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL6819624A"
+    }
+   ],
+   "covers": [
+    15456525
+   ],
+   "isbn_13": [
+    "9780329208042"
+   ],
+   "key": "/books/OL63561608M",
+   "number_of_pages": 532,
+   "publish_date": "1988",
+   "title": "The Count of monte cristo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL6819624A"
+    }
+   ],
+   "covers": [
+    15344999
+   ],
+   "key": "/books/OL63407063M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 582,
+   "publish_date": "1969",
+   "publishers": [
+    "Nelson DoubleDay , Inc."
+   ],
+   "title": "The Count of Monte Cristo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL6819624A"
+    }
+   ],
+   "isbn_13": [
+    "9780785847625"
+   ],
+   "key": "/books/OL60839344M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 1200,
+   "publish_date": "2025",
+   "publishers": [
+    "Book Sales, Incorporated"
+   ],
+   "title": "Count of Monte Cristo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    10371108
+   ],
+   "isbn_13": [
+    "9789626341346"
+   ],
+   "key": "/books/OL28998887M",
+   "physical_format": "audio cd",
+   "publish_date": "Jul 06, 2010",
+   "publishers": [
+    "Naxos AudioBooks",
+    "Brand: Naxos AudioBooks"
+   ],
+   "title": "The Count of Monte Cristo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    },
+    {
+     "key": "/authors/OL8349355A"
+    }
+   ],
+   "isbn_13": [
+    "9781986964333"
+   ],
+   "key": "/books/OL34916950M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Count of Monte Cristo"
+  },
+  {
+   "covers": [
+    8851690
+   ],
+   "isbn_13": [
+    "9781626927353"
+   ],
+   "key": "/books/OL27388816M",
+   "number_of_pages": 274,
+   "physical_format": "paperback",
+   "publish_date": "Dec 19, 2017",
+   "publishers": [
+    "Seven Seas"
+   ],
+   "title": "The Count of Monte Cristo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    },
+    {
+     "key": "/authors/OL28950A"
+    }
+   ],
+   "isbn_13": [
+    "9781616510749"
+   ],
+   "key": "/books/OL29584392M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 88,
+   "publish_date": "2010",
+   "publishers": [
+    "Saddleback Educational Publishing, Incorporated"
+   ],
+   "title": "Count of Monte Cristo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9781607108566"
+   ],
+   "key": "/books/OL29669217M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 1112,
+   "publish_date": "2013",
+   "publishers": [
+    "Printers Row Publishing Group"
+   ],
+   "title": "Count of Monte Cristo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9781467775304"
+   ],
+   "key": "/books/OL29778472M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 1302,
+   "publish_date": "2014",
+   "publishers": [
+    "Lerner Publishing Group"
+   ],
+   "title": "Count of Monte Cristo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9781467775298"
+   ],
+   "key": "/books/OL29779678M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 1302,
+   "publish_date": "2014",
+   "publishers": [
+    "Lerner Publishing Group"
+   ],
+   "title": "Count of Monte Cristo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9781467775281"
+   ],
+   "key": "/books/OL29780536M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 1302,
+   "publish_date": "2014",
+   "publishers": [
+    "Lerner Publishing Group"
+   ],
+   "title": "Count of Monte Cristo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9781467758222"
+   ],
+   "key": "/books/OL29700009M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 1302,
+   "publish_date": "2014",
+   "publishers": [
+    "Lerner Publishing Group"
+   ],
+   "title": "Count of Monte Cristo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9781447907602"
+   ],
+   "key": "/books/OL29132729M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 1,
+   "publish_date": "2012",
+   "publishers": [
+    "Pearson Education, Limited"
+   ],
+   "title": "Count of Monte Cristo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9781322018027"
+   ],
+   "key": "/books/OL29272435M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 1306,
+   "publish_date": "2014",
+   "publishers": [
+    "Lerner Publishing Group"
+   ],
+   "title": "Count of Monte Cristo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9780593081501"
+   ],
+   "key": "/books/OL29487605M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 1240,
+   "publish_date": "1920",
+   "publishers": [
+    "Penguin Random House"
+   ],
+   "title": "Count of Monte Cristo"
+  }
+ ],
+ "query": {
+  "author": "Alexandre Dumas",
+  "title": "The Count of Monte Cristo"
+ },
+ "slug": "monte-cristo",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL6819624A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   8851690
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "The Count of Monte Cristo is a timeless tale of adventure, revenge, and redemption.\r\n\r\nPublished in 1844, it follows Edmond Dantès, a young sailor falsely imprisoned for treason. After escaping from prison and discovering a hidden fortune, Dantès reinvents himself as the mysterious Count of Monte Cristo, seeking vengeance against those who wronged him.\r\n\r\nFilled with intrigue, complex characters, and thrilling plot twists, this classic novel explores themes of justice, betrayal, and the transformative power of hope."
+  },
+  "first_publish_date": null,
+  "key": "/works/OL20201553W",
+  "subject_people": null,
+  "subject_places": null,
+  "subject_times": null,
+  "subjects": null,
+  "title": "The Count of Monte Cristo",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}
