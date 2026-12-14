@@ -1,0 +1,2437 @@
+{
+ "doc": {
+  "author_key": [
+   "OL18236A"
+  ],
+  "author_name": [
+   "Alexandre Dumas"
+  ],
+  "cover_i": 11929973,
+  "edition_count": 1105,
+  "first_publish_year": 1844,
+  "key": "/works/OL36861W",
+  "language": [
+   "dut",
+   "tur",
+   "glg",
+   "fre",
+   "gre",
+   "fin",
+   "hun",
+   "vie",
+   "alb",
+   "heb",
+   "ger",
+   "und",
+   "ukr",
+   "ita",
+   "por",
+   "eng",
+   "rus",
+   "chi",
+   "wel",
+   "mon",
+   "enm",
+   "spa",
+   "pol",
+   "swe"
+  ],
+  "number_of_pages_median": 555,
+  "publish_year": [
+   1844,
+   1845,
+   1846,
+   1849,
+   1850,
+   1853,
+   1855,
+   1859,
+   1860,
+   1863,
+   1869,
+   1880,
+   1885,
+   1888,
+   1889,
+   1890,
+   1893,
+   1894,
+   1895,
+   1896,
+   1898,
+   1900,
+   1901,
+   1902,
+   1903,
+   1904,
+   1906,
+   1907,
+   1909,
+   1910,
+   1911,
+   1915,
+   1917,
+   1920,
+   1922,
+   1923,
+   1925,
+   1926,
+   1928,
+   1929,
+   1930,
+   1931,
+   1932,
+   1933,
+   1935,
+   1936,
+   1937,
+   1938,
+   1939,
+   1940,
+   1941,
+   1943,
+   1944,
+   1945,
+   1946,
+   1948,
+   1949,
+   1950,
+   1952,
+   1953,
+   1954,
+   1955,
+   1956,
+   1957,
+   1958,
+   1959,
+   1960,
+   1961,
+   1962,
+   1963,
+   1964,
+   1965,
+   1966,
+   1967,
+   1968,
+   1969,
+   1970,
+   1971,
+   1972,
+   1973,
+   1974,
+   1976,
+   1977,
+   1978,
+   1979,
+   1980,
+   1981,
+   1982,
+   1983,
+   1984,
+   1985,
+   1986,
+   1987,
+   1988,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "ratings_count": 30,
+  "subject": [
+   "History",
+   "Fiction",
+   "Swordsmen",
+   "France in fiction",
+   "Vietnamese language books",
+   "Swordplay",
+   "Adventure and adventurers",
+   "Spanish language materials",
+   "Romans, nouvelles, etc. pour la jeunesse",
+   "Histoire",
+   "Combat au sabre",
+   "Historia",
+   "Adventure fiction",
+   "Spanish language",
+   "Reading materials",
+   "Fiction, historical",
+   "France, fiction",
+   "Continental european fiction (fictional works by one author)",
+   "Three musketeers (fictitious characters), fiction",
+   "Fiction, action & adventure",
+   "French language materials",
+   "Social conditions",
+   "Adventure stories",
+   "General",
+   "French fiction",
+   "Ying yu",
+   "Yu yan du wu",
+   "Chang pian xiao shuo",
+   "Romance literature",
+   "Fiction, historical, general",
+   "Adventure and adventurers, fiction",
+   "Paris (france), fiction",
+   "Mongolian literature",
+   "Historical fiction",
+   "Abenteuerroman",
+   "Russian language materials",
+   "Classic Literature",
+   "New York Times reviewed",
+   "France",
+   "France -- History -- Louis XIII, 1610-1643 -- Fiction",
+   "Adventure and adventurers -- Fiction",
+   "Swordsmen -- Fiction",
+   "Épéistes",
+   "Fiction, general",
+   "France -- History -- Louis XIII, 1610-1643 -- Fiction.",
+   "Fiction, romance, historical, general",
+   "Continental european drama (dramatic works by one author)",
+   "French language",
+   "Readers",
+   "Man-woman relationships",
+   "Romans, nouvelles",
+   "Swords",
+   "Long Now Manual for Civilization"
+  ],
+  "title": "Les trois Mousquetaires"
+ },
+ "editions": [
+  {
+   "covers": [
+    15247561
+   ],
+   "key": "/books/OL62456971M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 739,
+   "physical_format": "Taschenbuch",
+   "publish_date": "2002",
+   "publishers": [
+    "Insel Verlag"
+   ],
+   "title": "Die drei Musketiere"
+  },
+  {
+   "covers": [
+    15179605
+   ],
+   "key": "/books/OL61396350M",
+   "languages": [
+    {
+     "key": "/languages/ukr"
+    }
+   ],
+   "publish_date": "1929",
+   "publishers": [
+    "Державне видавництво України"
+   ],
+   "title": "Три мушкетери"
+  },
+  {
+   "covers": [
+    15166255
+   ],
+   "isbn_13": [
+    "9782757899571"
+   ],
+   "key": "/books/OL61213718M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 871,
+   "physical_format": "Paperback",
+   "publish_date": "2023",
+   "publishers": [
+    "Points"
+   ],
+   "title": "Les Trois Mousquetaires"
+  },
+  {
+   "covers": [
+    15136610
+   ],
+   "isbn_13": [
+    "9788419087867"
+   ],
+   "key": "/books/OL60549090M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 780,
+   "physical_format": "Hardcover",
+   "publish_date": "2023",
+   "publishers": [
+    "Plutón Ediciones"
+   ],
+   "title": "Los Tres Mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    12370448
+   ],
+   "isbn_13": [
+    "9788537802786"
+   ],
+   "key": "/books/OL35664839M",
+   "physical_format": "hardcover",
+   "publish_date": "Jan 01, 2010",
+   "publishers": [
+    "Zahar"
+   ],
+   "title": "Tres Mosqueteiros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    12370030
+   ],
+   "isbn_13": [
+    "9788537806043"
+   ],
+   "key": "/books/OL35664308M",
+   "physical_format": "hardcover",
+   "publish_date": "Nov 13, 2011",
+   "publishers": [
+    "Zahar"
+   ],
+   "title": "Os Três Mosqueteiros - Coleção Clássicos Zahar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL164363A"
+    }
+   ],
+   "contributions": [
+    "Dario Xohan Cabana (Translator)"
+   ],
+   "isbn_13": [
+    "9788483024799"
+   ],
+   "key": "/books/OL9728451M",
+   "languages": [
+    {
+     "key": "/languages/glg"
+    }
+   ],
+   "number_of_pages": 360,
+   "physical_format": "Paperback",
+   "title": "Os Tres Mosqueteiros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL164363A"
+    }
+   ],
+   "contributions": [
+    "Dario Xohan Cabana (Translator)"
+   ],
+   "isbn_13": [
+    "9788483024782"
+   ],
+   "key": "/books/OL9143964M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 352,
+   "physical_format": "Paperback",
+   "title": "OS Tres Mosqueteiros (Infantil E Xuvenil)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    13894910
+   ],
+   "isbn_13": [
+    "9788324030910"
+   ],
+   "key": "/books/OL47325922M",
+   "number_of_pages": 688,
+   "physical_format": "hardcover",
+   "publish_date": "Apr 11, 2014",
+   "publishers": [
+    "Znak"
+   ],
+   "title": "Trzej muszkieterowie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9788311152151"
+   ],
+   "key": "/books/OL45885023M",
+   "publish_date": "2018-01-01",
+   "publishers": [
+    "Bellona"
+   ],
+   "title": "Trzej muszkieterowie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "by_statement": "Aleksander Dumas ; tłumaczył Stanisław Sierosławski",
+   "key": "/books/OL40240284M",
+   "languages": [
+    {
+     "key": "/languages/pol"
+    }
+   ],
+   "number_of_pages": 724,
+   "publish_date": "1900",
+   "publishers": [
+    "Paryski"
+   ],
+   "title": "Trzej muszkieterowie"
+  },
+  {
+   "covers": [
+    9298621
+   ],
+   "isbn_13": [
+    "9788375177572"
+   ],
+   "key": "/books/OL27926811M",
+   "number_of_pages": 518,
+   "publish_date": "2018",
+   "publishers": [
+    "Wydawnictwo Greg",
+    "Greg"
+   ],
+   "title": "Trzej muszkieterowie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    13894914
+   ],
+   "isbn_13": [
+    "9788360946374"
+   ],
+   "key": "/books/OL47325923M",
+   "number_of_pages": 0,
+   "physical_format": "cd-rom",
+   "publish_date": "Apr 11, 2012",
+   "publishers": [
+    "Audio Liber"
+   ],
+   "title": "Trzej Muszkieterowie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    13894915
+   ],
+   "isbn_13": [
+    "9788365875884"
+   ],
+   "key": "/books/OL47325924M",
+   "number_of_pages": 784,
+   "physical_format": "hardcover",
+   "publish_date": "Apr 11, 2017",
+   "publishers": [
+    "BOOKS"
+   ],
+   "title": "Trzej muszkieterowie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    13894919
+   ],
+   "isbn_13": [
+    "9788375177589"
+   ],
+   "key": "/books/OL47325926M",
+   "number_of_pages": 520,
+   "physical_format": "hardcover",
+   "publish_date": "Apr 11, 2018",
+   "publishers": [
+    "Greg"
+   ],
+   "title": "Trzej muszkieterowie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    13894921
+   ],
+   "isbn_13": [
+    "9788375177602"
+   ],
+   "key": "/books/OL47325928M",
+   "physical_format": "hardcover",
+   "publishers": [
+    "Greg"
+   ],
+   "title": "Trzej muszkieterowie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    13894925
+   ],
+   "isbn_13": [
+    "9788377793954"
+   ],
+   "key": "/books/OL47325929M",
+   "number_of_pages": 652,
+   "physical_format": "hardcover",
+   "publish_date": "Apr 11, 2017",
+   "publishers": [
+    "Wydawnictwo MG"
+   ],
+   "title": "Trzej muszkieterowie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    13894931
+   ],
+   "isbn_13": [
+    "9788377917190"
+   ],
+   "key": "/books/OL47325930M",
+   "number_of_pages": 540,
+   "physical_format": "paperback",
+   "publish_date": "Apr 11, 2017",
+   "publishers": [
+    "SiedmiorÃ³g"
+   ],
+   "title": "Trzej muszkieterowie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    13894932
+   ],
+   "isbn_13": [
+    "9788378879411"
+   ],
+   "key": "/books/OL47325931M",
+   "number_of_pages": 464,
+   "physical_format": "paperback",
+   "publishers": [
+    "Dragon"
+   ],
+   "title": "Trzej Muszkieterowie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    13894933
+   ],
+   "isbn_13": [
+    "9788378879428"
+   ],
+   "key": "/books/OL47325932M",
+   "number_of_pages": 464,
+   "physical_format": "hardcover",
+   "publish_date": "Apr 11, 2019",
+   "publishers": [
+    "Dragon"
+   ],
+   "title": "Trzej Muszkieterowie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    2206782
+   ],
+   "isbn_13": [
+    "9783458328315"
+   ],
+   "key": "/books/OL9627469M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 739,
+   "physical_format": "Paperback",
+   "publish_date": "January 1, 2000",
+   "publishers": [
+    "Insel, Frankfurt"
+   ],
+   "title": "Die drei Musketiere."
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9783842421769"
+   ],
+   "key": "/books/OL48698568M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2012",
+   "publishers": [
+    "tredition Verlag"
+   ],
+   "title": "Die Drei Musketiere"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "key": "/books/OL47930990M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publishers": [
+    "Franck'sche Verlagshandlung"
+   ],
+   "title": "Die drei Musketiere"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    13777565
+   ],
+   "isbn_13": [
+    "9783958701564"
+   ],
+   "key": "/books/OL47312831M",
+   "number_of_pages": 316,
+   "physical_format": "paperback",
+   "publish_date": "Feb 08, 2015",
+   "publishers": [
+    "nexx verlag"
+   ],
+   "title": "Die drei Musketiere"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9798717521444"
+   ],
+   "key": "/books/OL43116914M",
+   "publish_date": "2021-03-06",
+   "publishers": [
+    "Independently published"
+   ],
+   "title": "Die drei Musketiere"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    8925538
+   ],
+   "isbn_13": [
+    "9783401095080"
+   ],
+   "key": "/books/OL27467082M",
+   "physical_format": "hardcover",
+   "publish_date": "Jul 01, 2011",
+   "publishers": [
+    "Arena Verlag GmbH"
+   ],
+   "title": "Die drei Musketiere"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9783773556325"
+   ],
+   "key": "/books/OL12875069M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "December 1, 1995",
+   "publishers": [
+    "Delphin Verlag"
+   ],
+   "title": "Die drei Musketiere. Klassiker der Kinderliteratur."
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    },
+    {
+     "key": "/authors/OL7618949A"
+    },
+    {
+     "key": "/authors/OL2737049A"
+    }
+   ],
+   "by_statement": "(Fa) da zhong ma (Alexandre. Dumas) zhu ; jin hai yi",
+   "covers": [
+    12673885
+   ],
+   "isbn_13": [
+    "9787535424952"
+   ],
+   "key": "/books/OL37763391M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 654,
+   "publish_date": "2007",
+   "publishers": [
+    "Chang jiang wen yi chu ban she"
+   ],
+   "title": "San ge huo qiang shou"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    },
+    {
+     "key": "/authors/OL7720089A"
+    }
+   ],
+   "by_statement": "Da zhong ma, li shan",
+   "covers": [
+    14568598
+   ],
+   "isbn_13": [
+    "9787505607866"
+   ],
+   "key": "/books/OL27581093M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "publish_date": "2006",
+   "publishers": [
+    "Lian huan hua chu ban she"
+   ],
+   "title": "三个火枪手"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    },
+    {
+     "key": "/authors/OL7515440A"
+    }
+   ],
+   "by_statement": "Da zhong ma, li zhi, yang jing",
+   "contributions": [
+    "Li zhi"
+   ],
+   "covers": [
+    14568603
+   ],
+   "isbn_13": [
+    "9787560343495"
+   ],
+   "key": "/books/OL37794856M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "Ha er bin gong ye ta xue chu ban she"
+   ],
+   "title": "三个火枪手"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    },
+    {
+     "key": "/authors/OL10818905A"
+    }
+   ],
+   "by_statement": "Da zhong ma, he jia",
+   "contributions": [
+    "Dumas, A., pere"
+   ],
+   "covers": [
+    14568596
+   ],
+   "isbn_13": [
+    "9787540518318"
+   ],
+   "key": "/books/OL40228244M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "publish_date": "1998",
+   "publishers": [
+    "Xin shi ji chu ban she"
+   ],
+   "title": "三个火枪手"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "by_statement": "Aleksandr Di︠u︡ma ; [perevod s frant︠s︡uzskogo ; red. i vstup. statʹi︠a︡ M.S. Treskunova]",
+   "key": "/books/OL44911667M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "number_of_pages": 673,
+   "publish_date": "1956",
+   "publishers": [
+    "Gos. izd-vo khudozh. lit-ry"
+   ],
+   "title": "Tri mushketera"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "by_statement": "Dazhongma zhu ; Wuwo yi shu",
+   "contributions": [
+    "Wuwo"
+   ],
+   "key": "/books/OL43980490M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 118,
+   "publish_date": "1917",
+   "publishers": [
+    "Tai dong tu shu ju"
+   ],
+   "title": "Xia gu zhong hun"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "contributions": [
+    "Levanon, Yitsḥaḳ"
+   ],
+   "key": "/books/OL43478294M",
+   "languages": [
+    {
+     "key": "/languages/heb"
+    }
+   ],
+   "publish_date": "1949",
+   "publishers": [
+    "מ. ניומן"
+   ],
+   "title": "Sheloshet ha-musḳiṭirim"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9798556698840"
+   ],
+   "key": "/books/OL42375529M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Trois Mousquetaires"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10111335A"
+    },
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9798769859663"
+   ],
+   "key": "/books/OL36613478M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "3 Mousquetaires - Alexandre Dumas : Oeuvre Illustrée - Edition Intégrale - Dimensions"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7093600A"
+    }
+   ],
+   "by_statement": "Dazhongma zhu ; Wu Guangjian yi",
+   "contributions": [
+    "Wu, Guangjian, 1867-1943"
+   ],
+   "isbn_13": [
+    "9789570527278"
+   ],
+   "key": "/books/OL27138060M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 693,
+   "publish_date": "2012",
+   "publishers": [
+    "Taiwan shang wu yin shu guan gu fen you xian gong si"
+   ],
+   "title": "San jian ke"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7093600A"
+    }
+   ],
+   "by_statement": "Aleksandr D︠i︡uma ; khudozhnik A. Mitrofanov",
+   "contributions": [
+    "Mitrofanov, A. (A. A.)"
+   ],
+   "isbn_13": [
+    "9785779303033"
+   ],
+   "key": "/books/OL27117004M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "number_of_pages": 47,
+   "publish_date": "2006",
+   "publishers": [
+    "Belyĭ gorod"
+   ],
+   "title": "Tri mushketëra"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "contributions": [
+    "Rouben Mamoulian Collection (Library of Congress)"
+   ],
+   "key": "/books/OL24826723M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 592,
+   "publish_date": "1904",
+   "publishers": [
+    "P.F. Collier and Son"
+   ],
+   "title": "The three guardsmen"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "by_statement": "introduction de Roger Nimier.",
+   "key": "/books/OL18555723M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 699,
+   "publish_date": "1961",
+   "publishers": [
+    "Le Livre de Poche"
+   ],
+   "title": "Les Trios mousquetaires"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "by_statement": "Alexandre Dumas.",
+   "key": "/books/OL22902978M",
+   "languages": [
+    {
+     "key": "/languages/hun"
+    }
+   ],
+   "publish_date": "1958",
+   "publishers": [
+    "Svédorszagi Magyar Könyokiadó"
+   ],
+   "title": "A három testör"
+  },
+  {
+   "covers": [
+    14565739
+   ],
+   "key": "/books/OL50538021M",
+   "languages": [
+    {
+     "key": "/languages/hun"
+    }
+   ],
+   "publish_date": "1969",
+   "publishers": [
+    "EURÓPA KÖNYVKIADÓ"
+   ],
+   "title": "A három testör"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "key": "/books/OL22902976M",
+   "languages": [
+    {
+     "key": "/languages/swe"
+    }
+   ],
+   "number_of_pages": 549,
+   "publish_date": "1894",
+   "publishers": [
+    "Aktiebolaget Hiertas bokförlag"
+   ],
+   "title": "De tre musketörerne"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "by_statement": "Addasiad gan J.E.B. Jones.",
+   "contributions": [
+    "Jones, J. E. B."
+   ],
+   "key": "/books/OL19588806M",
+   "languages": [
+    {
+     "key": "/languages/wel"
+    }
+   ],
+   "number_of_pages": 71,
+   "publish_date": "1965",
+   "publishers": [
+    "Hughes"
+   ],
+   "title": "Y tri mysgedwr"
+  },
+  {
+   "key": "/books/OL16351912M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "physical_format": "[chinese]",
+   "title": "San jian ke"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "by_statement": "Dazhongma zhu ; [yi zhe Li Yumin].",
+   "contributions": [
+    "Li, Yumin."
+   ],
+   "key": "/books/OL23080381M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 738,
+   "publish_date": "2005",
+   "publishers": [
+    "Shang zhou chu ban"
+   ],
+   "title": "San jian ke ="
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9788431005542"
+   ],
+   "key": "/books/OL13232229M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 187,
+   "physical_format": "Paperback",
+   "publish_date": "January 1998",
+   "publishers": [
+    "Span Press"
+   ],
+   "title": "Los Tres Mosqueteros (Novelas Famosas)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9786073902809"
+   ],
+   "key": "/books/OL49595570M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "Editorial Planeta, S. A."
+   ],
+   "title": "Los Tres Mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9781081559502"
+   ],
+   "key": "/books/OL48938387M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Los Tres Mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9788415422839"
+   ],
+   "key": "/books/OL47418383M",
+   "physical_format": "paperback",
+   "publish_date": "May 24, 2012",
+   "publishers": [
+    "Ediciones de la Isla de Siltolá, S.L."
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9788415422839"
+   ],
+   "key": "/books/OL47418382M",
+   "physical_format": "paperback",
+   "publish_date": "May 24, 2012",
+   "publishers": [
+    "Ediciones de la Isla de Siltolá, S.L."
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    13984862
+   ],
+   "isbn_13": [
+    "9788416574971"
+   ],
+   "key": "/books/OL47389131M",
+   "number_of_pages": 50,
+   "physical_format": "hardcover",
+   "publish_date": "Apr 12, 2021",
+   "publishers": [
+    "ILUSBOOKS"
+   ],
+   "title": "LOS TRES MOSQUETEROS"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    13984863
+   ],
+   "isbn_13": [
+    "9788416574971"
+   ],
+   "key": "/books/OL47389132M",
+   "number_of_pages": 50,
+   "physical_format": "hardcover",
+   "publish_date": "Apr 12, 2021",
+   "publishers": [
+    "ILUSBOOKS"
+   ],
+   "title": "LOS TRES MOSQUETEROS"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    },
+    {
+     "key": "/authors/OL7934569A"
+    }
+   ],
+   "covers": [
+    14083423
+   ],
+   "isbn_13": [
+    "9788497943574"
+   ],
+   "key": "/books/OL47476202M",
+   "number_of_pages": 432,
+   "physical_format": "hardcover",
+   "publish_date": "Jun 14, 2016",
+   "publishers": [
+    "EDIMAT LIBROS"
+   ],
+   "title": "LOS TRES MOSQUETEROS"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    },
+    {
+     "key": "/authors/OL7934569A"
+    }
+   ],
+   "covers": [
+    14083424
+   ],
+   "isbn_13": [
+    "9788497943574"
+   ],
+   "key": "/books/OL47476201M",
+   "number_of_pages": 432,
+   "physical_format": "hardcover",
+   "publish_date": "Jun 14, 2016",
+   "publishers": [
+    "EDIMAT LIBROS"
+   ],
+   "title": "LOS TRES MOSQUETEROS"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    },
+    {
+     "key": "/authors/OL7934569A"
+    }
+   ],
+   "covers": [
+    14083513
+   ],
+   "isbn_13": [
+    "9788497944212"
+   ],
+   "key": "/books/OL47476278M",
+   "number_of_pages": 432,
+   "physical_format": "hardcover",
+   "publish_date": "Apr 01, 2018",
+   "publishers": [
+    "EDIMAT LIBROS"
+   ],
+   "title": "LOS TRES MOSQUETEROS"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    },
+    {
+     "key": "/authors/OL7934569A"
+    }
+   ],
+   "covers": [
+    14083512
+   ],
+   "isbn_13": [
+    "9788497944212"
+   ],
+   "key": "/books/OL47476279M",
+   "number_of_pages": 432,
+   "physical_format": "hardcover",
+   "publish_date": "Apr 01, 2018",
+   "publishers": [
+    "EDIMAT LIBROS"
+   ],
+   "title": "LOS TRES MOSQUETEROS"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    },
+    {
+     "key": "/authors/OL7934569A"
+    }
+   ],
+   "covers": [
+    14083628
+   ],
+   "isbn_13": [
+    "9788497944038"
+   ],
+   "key": "/books/OL47476374M",
+   "number_of_pages": 432,
+   "physical_format": "paperback",
+   "publish_date": "Apr 01, 2018",
+   "publishers": [
+    "EDIMAT LIBROS"
+   ],
+   "title": "LOS TRES MOSQUETEROS"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    },
+    {
+     "key": "/authors/OL7934569A"
+    }
+   ],
+   "covers": [
+    14083629
+   ],
+   "isbn_13": [
+    "9788497944038"
+   ],
+   "key": "/books/OL47476375M",
+   "number_of_pages": 432,
+   "physical_format": "paperback",
+   "publish_date": "Apr 01, 2018",
+   "publishers": [
+    "EDIMAT LIBROS"
+   ],
+   "title": "LOS TRES MOSQUETEROS"
+  },
+  {
+   "covers": [
+    13618335
+   ],
+   "isbn_13": [
+    "9782090341447"
+   ],
+   "key": "/books/OL47193398M",
+   "number_of_pages": 64,
+   "physical_format": "paperback",
+   "publish_date": "Oct 10, 2005",
+   "publishers": [
+    "enClave-ELE"
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "covers": [
+    13990993
+   ],
+   "isbn_13": [
+    "9788494277870"
+   ],
+   "key": "/books/OL47394369M",
+   "number_of_pages": 571,
+   "physical_format": "hardcover",
+   "publish_date": "Jul 10, 2015",
+   "publishers": [
+    "Hispamérica Books, S.L."
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "covers": [
+    13990994
+   ],
+   "isbn_13": [
+    "9788494277870"
+   ],
+   "key": "/books/OL47394370M",
+   "number_of_pages": 571,
+   "physical_format": "hardcover",
+   "publish_date": "Jul 10, 2015",
+   "publishers": [
+    "Hispamérica Books, S.L."
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "isbn_13": [
+    "9788412375343"
+   ],
+   "key": "/books/OL47410878M",
+   "number_of_pages": 592,
+   "physical_format": "paperback",
+   "publish_date": "Apr 20, 2021",
+   "publishers": [
+    "Ediciones Rubeo"
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "isbn_13": [
+    "9788412375343"
+   ],
+   "key": "/books/OL47410879M",
+   "number_of_pages": 592,
+   "physical_format": "paperback",
+   "publish_date": "Apr 20, 2021",
+   "publishers": [
+    "Ediciones Rubeo"
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "isbn_13": [
+    "9798575649724"
+   ],
+   "key": "/books/OL48329299M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Los Tres Mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    },
+    {
+     "key": "/authors/OL7952758A"
+    }
+   ],
+   "covers": [
+    13455380
+   ],
+   "isbn_13": [
+    "9788413626727"
+   ],
+   "key": "/books/OL47088259M",
+   "number_of_pages": 880,
+   "physical_format": "paperback",
+   "publish_date": "Feb 24, 2022",
+   "publishers": [
+    "Alianza",
+    "Alianza Editorial"
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL12566325A"
+    },
+    {
+     "key": "/authors/OL18236A"
+    },
+    {
+     "key": "/authors/OL12566426A"
+    }
+   ],
+   "covers": [
+    13574652
+   ],
+   "isbn_13": [
+    "9788469808412"
+   ],
+   "key": "/books/OL47164015M",
+   "number_of_pages": 160,
+   "physical_format": "paperback",
+   "publish_date": "Feb 18, 2016",
+   "publishers": [
+    "ANAYA INFANTIL Y JUVENIL"
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    },
+    {
+     "key": "/authors/OL12581544A"
+    }
+   ],
+   "covers": [
+    13620735
+   ],
+   "isbn_13": [
+    "9788426143532"
+   ],
+   "key": "/books/OL47195179M",
+   "number_of_pages": 760,
+   "physical_format": "paperback",
+   "publish_date": "Apr 01, 2016",
+   "publishers": [
+    "Editorial Juventud, S.A."
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL6721825A"
+    },
+    {
+     "key": "/authors/OL18236A"
+    },
+    {
+     "key": "/authors/OL7228135A"
+    },
+    {
+     "key": "/authors/OL3214203A"
+    }
+   ],
+   "covers": [
+    13639038
+   ],
+   "isbn_13": [
+    "9788469890974"
+   ],
+   "key": "/books/OL47208414M",
+   "number_of_pages": 216,
+   "physical_format": "hardcover",
+   "publish_date": "Oct 06, 2022",
+   "publishers": [
+    "ANAYA INFANTIL Y JUVENIL"
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    13776892
+   ],
+   "isbn_13": [
+    "9788408269519"
+   ],
+   "key": "/books/OL47312126M",
+   "number_of_pages": 720,
+   "physical_format": "hardcover",
+   "publish_date": "Mar 15, 2023",
+   "publishers": [
+    "Austral"
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9781015729476"
+   ],
+   "key": "/books/OL46221211M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Los Tres Mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9780274704453"
+   ],
+   "key": "/books/OL42722013M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Los Tres Mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9798682867592"
+   ],
+   "key": "/books/OL42239883M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Los Tres Mosqueteros"
+  },
+  {
+   "isbn_13": [
+    "9789681822231"
+   ],
+   "key": "/books/OL13116808M",
+   "physical_format": "Paperback",
+   "publish_date": "1988",
+   "publishers": [
+    "Editorial Limusa"
+   ],
+   "title": "Los Tres Mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9780353720367"
+   ],
+   "key": "/books/OL39772823M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Los Tres Mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    12339398
+   ],
+   "isbn_13": [
+    "9789875710306"
+   ],
+   "key": "/books/OL35632426M",
+   "physical_format": "paperback",
+   "publish_date": "Nov 03, 2014",
+   "publishers": [
+    "GRADIFCO SRL"
+   ],
+   "title": "TRES MOSQUETEROS, EDICION INTEGRA"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    12338475
+   ],
+   "isbn_13": [
+    "9788494821400"
+   ],
+   "key": "/books/OL35631505M",
+   "physical_format": "paperback",
+   "publish_date": "Nov 03, 2014",
+   "publishers": [
+    "BIBLOK"
+   ],
+   "title": "TRES MOSQUETEROS. LOS"
+  },
+  {
+   "covers": [
+    10534160
+   ],
+   "isbn_13": [
+    "9788448700034"
+   ],
+   "key": "/books/OL31836513M",
+   "physical_format": "paperback",
+   "publish_date": "Dec 30, 1993",
+   "publishers": [
+    "Altaya"
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "covers": [
+    11433070
+   ],
+   "isbn_13": [
+    "9781519796851"
+   ],
+   "key": "/books/OL32800381M",
+   "number_of_pages": 618,
+   "physical_format": "paperback",
+   "publish_date": "Dec 10, 2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Los Tres Mosqueteros"
+  },
+  {
+   "covers": [
+    11509604
+   ],
+   "isbn_13": [
+    "9781535176637"
+   ],
+   "key": "/books/OL32877573M",
+   "number_of_pages": 448,
+   "physical_format": "paperback",
+   "publish_date": "Jul 09, 2016",
+   "publishers": [
+    "Createspace Independent Publishing Platform",
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Los Tres Mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    -1
+   ],
+   "isbn_13": [
+    "9789688901250"
+   ],
+   "key": "/books/OL13126152M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "physical_format": "Hardcover",
+   "publish_date": "April 1996",
+   "publishers": [
+    "Diana/Mexico"
+   ],
+   "title": "Los M.P.B.Tres Mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9789990029833"
+   ],
+   "key": "/books/OL13216880M",
+   "physical_format": "Hardcover",
+   "publish_date": "December 31, 1999",
+   "publishers": [
+    "Arte Grafico Editorial Argentino"
+   ],
+   "title": "UN Aventura De Los Tres Mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9789990029949"
+   ],
+   "key": "/books/OL13216891M",
+   "physical_format": "Hardcover",
+   "publish_date": "December 31, 1999",
+   "publishers": [
+    "Arte Grafico Editorial Argentino"
+   ],
+   "title": "Una Aventura De Los Tres Mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    2270483
+   ],
+   "isbn_13": [
+    "9788439282198"
+   ],
+   "key": "/books/OL9485410M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 400,
+   "physical_format": "Hardcover",
+   "publish_date": "1998",
+   "publishers": [
+    "Everest Pub"
+   ],
+   "title": "Los Tres Mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "by_statement": "Alejandro Dumas ; compendio, Guillermo Sánchez Cano.",
+   "contributions": [
+    "Sánchez Cano, Guillermo."
+   ],
+   "key": "/books/OL23078820M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 560,
+   "publish_date": "2005",
+   "publishers": [
+    "Editores Mexicanos Unidos"
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    4993171
+   ],
+   "isbn_13": [
+    "9788439209287"
+   ],
+   "key": "/books/OL9601519M",
+   "physical_format": "Hardcover",
+   "publish_date": "June 2000",
+   "publishers": [
+    "Everest De Ediciones Y Distribucion"
+   ],
+   "title": "Los Tres Mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "by_statement": "Alejandro Dumas ; [ilustraciones, Miguel Angel Leyva].",
+   "contributions": [
+    "Leyva, Miguel Angel."
+   ],
+   "key": "/books/OL16177662M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 251,
+   "publish_date": "1988",
+   "publishers": [
+    "Fernandez"
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "by_statement": "Alejandro Dumas ; prólogo de Salvador Reyes Nevares.",
+   "key": "/books/OL22902986M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 372,
+   "publish_date": "1967",
+   "publishers": [
+    "Editorial Porrúa"
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9782036990036"
+   ],
+   "key": "/books/OL12389178M",
+   "physical_format": "Paperback",
+   "publish_date": "February 1983",
+   "publishers": [
+    "E P Dutton"
+   ],
+   "title": "Los Tres Mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9781561037681"
+   ],
+   "key": "/books/OL9570347M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 64,
+   "physical_format": "Paperback",
+   "publish_date": "December 1994",
+   "publishers": [
+    "Lake Publishing Company (CA)"
+   ],
+   "title": "Los Tres Mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9780685373279"
+   ],
+   "key": "/books/OL11135889M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "physical_format": "Paperback",
+   "publish_date": "December 1990",
+   "publishers": [
+    "Silver Burdett Press"
+   ],
+   "title": "Los Tres Mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "by_statement": "Alejandro Dumas.",
+   "key": "/books/OL22977432M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 388,
+   "publish_date": "1984",
+   "publishers": [
+    "Ediciones Gaviota"
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "by_statement": "Alejandro Dumas ; [traducción, Alejandro Ferrer].",
+   "key": "/books/OL22931047M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 654,
+   "publish_date": "1994",
+   "publishers": [
+    "Ediciones B"
+   ],
+   "title": "Los tres mosqueteros"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "covers": [
+    2039703
+   ],
+   "isbn_13": [
+    "9781847027030"
+   ],
+   "key": "/books/OL8965198M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 796,
+   "physical_format": "Paperback",
+   "publish_date": "May 15, 2006",
+   "publishers": [
+    "Echo Library"
+   ],
+   "title": "The Three Musketeers (Large Print)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "contributions": [
+    "Michael Page (Narrator)"
+   ],
+   "isbn_13": [
+    "9781567405828"
+   ],
+   "key": "/books/OL8673920M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio Cassette",
+   "publish_date": "June 1, 1998",
+   "publishers": [
+    "Unabridged Library Edition"
+   ],
+   "title": "Three Musketeers, The (Bookcassette Classic Collection)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9780804901277"
+   ],
+   "key": "/books/OL7931316M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "June 1979",
+   "publishers": [
+    "Airmont Pub Co"
+   ],
+   "title": "The Three Musketeers (Classic Series)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "isbn_13": [
+    "9780883014684"
+   ],
+   "key": "/books/OL11229382M",
+   "physical_format": "Paperback",
+   "publish_date": "June 1974",
+   "publishers": [
+    "Pendulum Pr"
+   ],
+   "title": "Los Tres Mosqueteros (Original Title the Three Musketeers)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "contributions": [
+    "Michael Page (Reader)"
+   ],
+   "covers": [
+    2965888
+   ],
+   "isbn_13": [
+    "9781596009738"
+   ],
+   "key": "/books/OL12440185M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "MP3 CD",
+   "publish_date": "July 25, 2005",
+   "publishers": [
+    "Brilliance Audio on MP3-CD Lib Ed"
+   ],
+   "title": "Three Musketeers, The (The Classic Collection)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "contributions": [
+    "Bill Homewood (Narrator)"
+   ],
+   "isbn_13": [
+    "9789626342343"
+   ],
+   "key": "/books/OL13077568M",
+   "physical_format": "Audio CD",
+   "publish_date": "September 2001",
+   "publishers": [
+    "Naxos AudioBooks,Hong Kong"
+   ],
+   "title": "The Three Musketeers (Naxos Audio)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL18236A"
+    }
+   ],
+   "by_statement": "Alexandre Dumas.",
+   "covers": [
+    6330389,
+    14560514,
+    -1
+   ],
+   "key": "/books/OL24152170M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 754,
+   "publish_date": "xxxx",
+   "publishers": [
+    "Grosset & Dunlap"
+   ],
+   "title": "The Three Musketeers"
+  }
+ ],
+ "query": {
+  "author": "Alexandre Dumas",
+  "title": "Les trois Mousquetaires"
+ },
+ "slug": "les-trois-mousquetaires",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL18236A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   11929973,
+   2272148,
+   9034870,
+   12673885,
+   8925538,
+   13777565,
+   9298621,
+   13894910,
+   12370030,
+   12370448
+  ],
+  "description": "During the reign of France's King Louis XIV, D'Artagnan and three musketeers unite to defend the honor of Anne of Austria against the plots of Cardinal Richeliu.",
+  "first_publish_date": "September 1973",
+  "key": "/works/OL36861W",
+  "subject_people": null,
+  "subject_places": [
+   "France",
+   "Fa guo",
+   "Swordsmen",
+   "Great Britain"
+  ],
+  "subject_times": [
+   "Louis XIII, 1610-1643",
+   "17th century",
+   "Jin dai",
+   "Louis XIV, 1643-1715",
+   "Charles I, 1625-1649",
+   "Jin dai .",
+   "1610-1643"
+  ],
+  "subjects": [
+   "History",
+   "Fiction",
+   "Swordsmen",
+   "France in fiction",
+   "Vietnamese language books",
+   "Swordplay",
+   "Adventure and adventurers",
+   "Spanish language materials",
+   "Romans, nouvelles, etc. pour la jeunesse",
+   "Histoire",
+   "Combat au sabre",
+   "Historia",
+   "Adventure fiction",
+   "Spanish language",
+   "Reading materials",
+   "Fiction, historical",
+   "France, fiction",
+   "Continental european fiction (fictional works by one author)",
+   "Three musketeers (fictitious characters), fiction",
+   "Fiction, action & adventure",
+   "French language materials",
+   "Social conditions",
+   "Adventure stories",
+   "General",
+   "French fiction",
+   "Ying yu",
+   "Yu yan du wu",
+   "Chang pian xiao shuo",
+   "Romance literature",
+   "Fiction, historical, general",
+   "Adventure and adventurers, fiction",
+   "Paris (france), fiction",
+   "Mongolian literature",
+   "Historical fiction",
+   "Abenteuerroman",
+   "Russian language materials",
+   "Classic Literature",
+   "New York Times reviewed",
+   "France",
+   "France -- History -- Louis XIII, 1610-1643 -- Fiction",
+   "Adventure and adventurers -- Fiction",
+   "Swordsmen -- Fiction",
+   "Épéistes",
+   "Fiction, general",
+   "France -- History -- Louis XIII, 1610-1643 -- Fiction.",
+   "Fiction, romance, historical, general",
+   "Continental european drama (dramatic works by one author)",
+   "French language",
+   "Readers",
+   "Man-woman relationships",
+   "Romans, nouvelles",
+   "Swords",
+   "Long Now Manual for Civilization"
+  ],
+  "title": "Les trois Mousquetaires",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

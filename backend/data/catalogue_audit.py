@@ -112,26 +112,59 @@ def _python_checks(db, samples: int) -> dict:
 
 
 def _golden(db, path: Path) -> dict:
-    """Each golden book: found once (when it must be), year within one, pages in range, genres that must and must not appear."""
+    """Each golden book: found once (when it must be), year within one, pages in range, genres that must and must not appear.
+
+    A row whose `source` is `unverified` (its year could not be checked against a reference) is still run, but its result is counted
+    apart and never as a failure. A book that is not found is sorted: found_unlisted (in the catalogue, not listed),
+    found_foreign_title (listed under another language's title; the English title is one of its aliases), only_retellings (only a
+    book by another author has the title) or missing."""
     with open(path, encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
+    args = {"titles": [r["title"] for r in rows], "idx": list(range(len(rows)))}
     found = db.execute(text(
-        "SELECT g.i, b.id, b.title, b.published_year, b.page_count, "
+        "SELECT g.i, b.id, b.title, b.published_year, b.page_count, b.is_listed, "
         "(SELECT array_agg(a.name) FROM book_authors ba JOIN authors a ON a.id = ba.author_id WHERE ba.book_id = b.id) AS authors, "
         "(SELECT coalesce(array_agg(t.name), '{}') FROM book_tags bt JOIN tags t ON t.id = bt.tag_id AND t.type = 'genre' WHERE bt.book_id = b.id) AS genres "
         "FROM unnest(CAST(:titles AS text[]), CAST(:idx AS int[])) AS g(title, i) "
-        "JOIN books b ON b.title_key = bookvane_search_key(g.title) AND b.is_listed"),
-        {"titles": [r["title"] for r in rows], "idx": list(range(len(rows)))}).all()
+        "JOIN books b ON b.title_key = bookvane_search_key(g.title)"), args).all()
+    aliased = db.execute(text(
+        "SELECT g.i, b.id, b.is_listed, "
+        "(SELECT array_agg(a.name) FROM book_authors ba JOIN authors a ON a.id = ba.author_id WHERE ba.book_id = b.id) AS authors "
+        "FROM unnest(CAST(:titles AS text[]), CAST(:idx AS int[])) AS g(title, i) "
+        "JOIN book_title_aliases al ON al.title_key = bookvane_search_key(g.title) JOIN books b ON b.id = al.book_id"),
+        args).all()
     by_row: dict[int, list] = {}
     for item in found:
         by_row.setdefault(item.i, []).append(item)
-    passed, failed, missing = 0, [], 0
+    alias_by_row: dict[int, list] = {}
+    for item in aliased:
+        alias_by_row.setdefault(item.i, []).append(item)
+    passed, failed, not_found = 0, [], {"found_unlisted": [], "found_foreign_title": [], "only_retellings": [], "missing": []}
+    unverified = {"total": 0, "passed": 0, "failed": [], "not_found": 0}
     for index, row in enumerate(rows):
+        loose = (row.get("source") or "unverified").strip().lower() == "unverified"
+        bucket = unverified if loose else None
+        if loose:
+            unverified["total"] += 1
         surname = cleaner.name_tokens(row["author"])[-1:] or [""]
-        mine = [b for b in by_row.get(index, []) if any(surname[0] in cleaner.name_tokens(n) for n in b.authors or [])]
+        by_author = lambda items: [b for b in items if any(surname[0] in cleaner.name_tokens(n) for n in b.authors or [])]
+        everything = by_row.get(index, [])
+        mine = by_author([b for b in everything if b.is_listed])
         if not mine:
-            missing += 1
-            failed.append({"title": row["title"], "author": row["author"], "why": ["not found"]})
+            entry = {"title": row["title"], "author": row["author"], "why": ["not found"]}
+            if by_author([b for b in everything if not b.is_listed]):
+                kind = "found_unlisted"
+            elif by_author([a for a in alias_by_row.get(index, [])]):
+                kind = "found_foreign_title"
+            elif [b for b in everything if b.is_listed]:
+                kind = "only_retellings"
+            else:
+                kind = "missing"
+            if loose:
+                unverified["not_found"] += 1
+            else:
+                not_found[kind].append(entry)
+                failed.append({**entry, "why": [f"not found ({kind})"]})
             continue
         problems = []
         if row["single_copy"] == "1" and len(mine) > 1:
@@ -146,11 +179,17 @@ def _golden(db, path: Path) -> dict:
         for bad in filter(None, row["genres_not"].split(";")):
             if bad in book.genres:
                 problems.append(f"has {bad}")
-        if problems:
+        if bucket is not None:
+            if problems:
+                bucket["failed"].append({"title": row["title"], "author": row["author"], "book_id": book.id, "why": problems})
+            else:
+                bucket["passed"] += 1
+        elif problems:
             failed.append({"title": row["title"], "author": row["author"], "book_id": book.id, "why": problems})
         else:
             passed += 1
-    return {"total": len(rows), "passed": passed, "failed": failed, "not_found": missing}
+    return {"total": len(rows) - unverified["total"], "passed": passed, "failed": failed, "unverified": unverified,
+            "not_found": {k: len(v) for k, v in not_found.items()}, "not_found_titles": not_found}
 
 
 def audit(factory: sessionmaker, *, samples: int = 20, golden: Path | None = GOLDEN) -> dict:
@@ -169,7 +208,10 @@ def counts(report: dict) -> dict:
     """Only numbers: safe for a public log and for the baseline file."""
     gold = report.get("golden")
     return {"listed": report["listed"], "checks": {name: item["count"] for name, item in report["checks"].items()},
-            "golden": None if gold is None else {"total": gold["total"], "passed": gold["passed"], "failed": len(gold["failed"])}}
+            "golden": None if gold is None else {"total": gold["total"], "passed": gold["passed"], "failed": len(gold["failed"]),
+                                                 "not_found": gold["not_found"],
+                                                 "unverified": {"total": gold["unverified"]["total"], "passed": gold["unverified"]["passed"],
+                                                                "failed": len(gold["unverified"]["failed"]), "not_found": gold["unverified"]["not_found"]}}}
 
 
 def compare(now: dict, before: dict) -> dict:
@@ -186,7 +228,12 @@ def markdown(report: dict, *, counts_only: bool = False, baseline: dict | None =
         lines.append(f"| {name} | {item['count']}{before} | {item['meaning']} |")
     gold = report.get("golden")
     if gold:
-        lines += ["", f"Golden list: {gold['passed']} of {gold['total']} pass, {len(gold['failed'])} fail ({gold['not_found']} not found)"]
+        nf = gold["not_found"]
+        lines += ["", f"Golden list (verified rows): {gold['passed']} of {gold['total']} pass, {len(gold['failed'])} fail",
+                  f"Not found: found_unlisted {nf['found_unlisted']}, found_foreign_title {nf['found_foreign_title']}, "
+                  f"only_retellings {nf['only_retellings']}, missing {nf['missing']}",
+                  f"Unverified rows (not counted as failures): {gold['unverified']['total']}, {gold['unverified']['passed']} pass, "
+                  f"{len(gold['unverified']['failed'])} fail, {gold['unverified']['not_found']} not found"]
     if "by_reason" in report["checks"].get("non_books", {}):
         lines += ["", "Non-books by reason: " + ", ".join(f"{k} {v}" for k, v in sorted(report["checks"]["non_books"]["by_reason"].items()))]
     if counts_only:
@@ -198,6 +245,9 @@ def markdown(report: dict, *, counts_only: bool = False, baseline: dict | None =
     if gold and gold["failed"]:
         lines += ["", "## Golden list failures", ""]
         lines += [f"- {f['title']} ({f['author']}): {'; '.join(f['why'])}" for f in gold["failed"]]
+    if gold and gold["unverified"]["failed"]:
+        lines += ["", "## Unverified rows that disagree with the catalogue (check the row before the book)", ""]
+        lines += [f"- {f['title']} ({f['author']}): {'; '.join(f['why'])}" for f in gold["unverified"]["failed"]]
     return "\n".join(lines) + "\n"
 
 

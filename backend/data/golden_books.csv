@@ -1,478 +1,478 @@
-title,author,first_year,pages_min,pages_max,genres_must,genres_not,single_copy
-Pride and Prejudice,Jane Austen,1813,192,595,classics,drama;childrens,1
-Emma,Jane Austen,1815,220,680,classics,drama;childrens,1
-Sense and Sensibility,Jane Austen,1811,192,595,classics,drama;childrens,1
-Persuasion,Jane Austen,1817,137,425,classics,drama;childrens,1
-Northanger Abbey,Jane Austen,1817,137,425,classics,drama;childrens,1
-Jane Eyre,Charlotte Brontë,1847,247,765,classics,drama;childrens,1
-Wuthering Heights,Emily Brontë,1847,192,595,classics,drama;childrens,1
-The Tenant of Wildfell Hall,Anne Brontë,1848,247,765,classics,drama,1
-Great Expectations,Charles Dickens,1861,264,816,classics,drama;childrens,1
-Oliver Twist,Charles Dickens,1838,231,714,classics,drama;childrens,1
-A Tale of Two Cities,Charles Dickens,1859,214,663,classics,drama;childrens,1
-David Copperfield,Charles Dickens,1850,440,1360,classics,drama;childrens,1
-Bleak House,Charles Dickens,1853,495,1530,classics,drama;childrens,1
-Hard Times,Charles Dickens,1854,165,510,classics,drama;childrens,1
-A Christmas Carol,Charles Dickens,1843,66,204,classics,drama;childrens,1
-Middlemarch,George Eliot,1872,412,1275,classics,drama;childrens,1
-The Mill on the Floss,George Eliot,1860,275,850,classics,drama;childrens,1
-Silas Marner,George Eliot,1861,110,340,classics,drama;childrens,1
-Tess of the d'Urbervilles,Thomas Hardy,1891,247,765,classics,drama;childrens,1
-Far from the Madding Crowd,Thomas Hardy,1874,220,680,classics,drama;childrens,1
-Jude the Obscure,Thomas Hardy,1895,247,765,classics,drama;childrens,1
-Dracula,Bram Stoker,1897,214,663,horror,drama,1
-Frankenstein,Mary Shelley,1818,137,425,classics,drama,1
-The Strange Case of Dr Jekyll and Mr Hyde,Robert Louis Stevenson,1886,66,204,classics,drama;childrens,1
-Treasure Island,Robert Louis Stevenson,1883,137,425,classics,drama,1
-Kidnapped,Robert Louis Stevenson,1886,165,510,classics,drama,1
-The Picture of Dorian Gray,Oscar Wilde,1890,137,425,classics,drama;childrens,1
-The Importance of Being Earnest,Oscar Wilde,1895,44,136,drama,,1
-Heart of Darkness,Joseph Conrad,1899,66,204,classics,drama;childrens,1
-Lord Jim,Joseph Conrad,1900,192,595,classics,drama;childrens,1
-Robinson Crusoe,Daniel Defoe,1719,165,510,classics,drama,1
-Gulliver's Travels,Jonathan Swift,1726,165,510,classics,drama,1
-Vanity Fair,William Makepeace Thackeray,1848,440,1360,classics,drama;childrens,1
-The Count of Monte Cristo,Alexandre Dumas,1844,660,2040,classics,drama;childrens,1
-The Three Musketeers,Alexandre Dumas,1844,385,1190,classics,drama;childrens,1
-Les Misérables,Victor Hugo,1862,660,2040,classics,drama;childrens,1
-The Hunchback of Notre-Dame,Victor Hugo,1831,275,850,classics,drama;childrens,1
-Madame Bovary,Gustave Flaubert,1857,192,595,classics,drama;childrens,1
-Around the World in Eighty Days,Jules Verne,1872,137,425,classics,drama,1
-Twenty Thousand Leagues Under the Seas,Jules Verne,1870,220,680,classics,drama,1
-Journey to the Center of the Earth,Jules Verne,1864,137,425,classics,drama,1
-The Time Machine,H. G. Wells,1895,66,204,science_fiction,drama,1
-The War of the Worlds,H. G. Wells,1898,110,340,science_fiction,drama;childrens,1
-The Invisible Man,H. G. Wells,1897,110,340,science_fiction,drama;childrens,1
-The Island of Doctor Moreau,H. G. Wells,1896,82,255,science_fiction,drama;childrens,1
-Crime and Punishment,Fyodor Dostoevsky,1866,302,935,classics,drama;childrens,1
-The Brothers Karamazov,Fyodor Dostoevsky,1880,440,1360,classics,drama;childrens,1
-The Idiot,Fyodor Dostoevsky,1869,330,1020,classics,drama;childrens,1
-Notes from Underground,Fyodor Dostoevsky,1864,82,255,classics,drama;childrens,1
-War and Peace,Leo Tolstoy,1869,660,2040,classics,drama;childrens,1
-Anna Karenina,Leo Tolstoy,1878,467,1445,classics,drama;childrens,1
-The Death of Ivan Ilyich,Leo Tolstoy,1886,55,170,classics,drama;childrens,1
-Dead Souls,Nikolai Gogol,1842,220,680,classics,drama;childrens,1
-Fathers and Sons,Ivan Turgenev,1862,137,425,classics,drama;childrens,1
-The Master and Margarita,Mikhail Bulgakov,1967,220,680,,drama,1
-Doctor Zhivago,Boris Pasternak,1957,302,935,,drama,1
-Moby-Dick,Herman Melville,1851,302,935,classics,drama;childrens,1
-"Bartleby, the Scrivener",Herman Melville,1853,44,136,classics,drama,1
-The Scarlet Letter,Nathaniel Hawthorne,1850,137,425,classics,drama;childrens,1
-The House of the Seven Gables,Nathaniel Hawthorne,1851,165,510,classics,drama;childrens,1
-Adventures of Huckleberry Finn,Mark Twain,1884,165,510,classics,drama;childrens,1
-The Adventures of Tom Sawyer,Mark Twain,1876,137,425,classics,drama;childrens,1
-The Prince and the Pauper,Mark Twain,1881,137,425,classics,drama;childrens,1
-Little Women,Louisa May Alcott,1868,275,850,classics,drama,1
-The Call of the Wild,Jack London,1903,55,170,classics,drama,1
-White Fang,Jack London,1906,137,425,classics,drama,1
-The Red Badge of Courage,Stephen Crane,1895,110,340,classics,drama;childrens,1
-The Age of Innocence,Edith Wharton,1920,165,510,classics,drama;childrens,1
-Ethan Frome,Edith Wharton,1911,66,204,classics,drama;childrens,1
-The House of Mirth,Edith Wharton,1905,192,595,classics,drama;childrens,1
-The Great Gatsby,F. Scott Fitzgerald,1925,110,340,classics,drama;childrens,1
-Tender Is the Night,F. Scott Fitzgerald,1934,192,595,,drama,1
-The Sun Also Rises,Ernest Hemingway,1926,137,425,,drama,1
-A Farewell to Arms,Ernest Hemingway,1929,192,595,,drama,1
-For Whom the Bell Tolls,Ernest Hemingway,1940,275,850,,drama,1
-The Old Man and the Sea,Ernest Hemingway,1952,66,204,,drama,1
-The Grapes of Wrath,John Steinbeck,1939,275,850,,drama,1
-Of Mice and Men,John Steinbeck,1937,66,204,,drama,1
-East of Eden,John Steinbeck,1952,330,1020,,drama,1
-Cannery Row,John Steinbeck,1945,110,340,,drama,1
-The Sound and the Fury,William Faulkner,1929,192,595,,drama,1
-As I Lay Dying,William Faulkner,1930,137,425,,drama,1
-To Kill a Mockingbird,Harper Lee,1960,176,544,,drama,1
-The Catcher in the Rye,J. D. Salinger,1951,137,425,,drama,1
-Their Eyes Were Watching God,Zora Neale Hurston,1937,137,425,,drama,1
-Invisible Man,Ralph Ellison,1952,275,850,,drama,1
-Native Son,Richard Wright,1940,247,765,,drama,1
-Beloved,Toni Morrison,1987,176,544,,drama,1
-Song of Solomon,Toni Morrison,1977,192,595,,drama,1
-The Bluest Eye,Toni Morrison,1970,137,425,,drama,1
-1984,George Orwell,1949,181,561,science_fiction,drama;childrens,1
-Animal Farm,George Orwell,1945,66,204,,drama,1
-Brave New World,Aldous Huxley,1932,165,510,science_fiction,drama;childrens,1
-Fahrenheit 451,Ray Bradbury,1953,110,340,science_fiction,drama;childrens,1
-Lord of the Flies,William Golding,1954,137,425,,drama,1
-Catch-22,Joseph Heller,1961,275,850,,drama,1
-Slaughterhouse-Five,Kurt Vonnegut,1969,121,374,science_fiction,drama;childrens,1
-One Flew Over the Cuckoo's Nest,Ken Kesey,1962,192,595,,drama,1
-On the Road,Jack Kerouac,1957,176,544,,drama,1
-Lolita,Vladimir Nabokov,1955,176,544,,drama,1
-A Clockwork Orange,Anthony Burgess,1962,110,340,,drama,1
-The Trial,Franz Kafka,1925,137,425,,drama,1
-The Metamorphosis,Franz Kafka,1915,55,170,,drama,1
-The Stranger,Albert Camus,1942,71,221,,drama,1
-The Plague,Albert Camus,1947,165,510,,drama,1
-Ulysses,James Joyce,1922,467,1445,,drama,1
-Dubliners,James Joyce,1914,137,425,,drama,1
-A Portrait of the Artist as a Young Man,James Joyce,1916,137,425,,drama,1
-Mrs Dalloway,Virginia Woolf,1925,110,340,,drama,1
-To the Lighthouse,Virginia Woolf,1927,137,425,,drama,1
-Orlando,Virginia Woolf,1928,137,425,,drama,1
-A Room of One's Own,Virginia Woolf,1929,82,255,,drama,1
-Rebecca,Daphne du Maurier,1938,220,680,,drama,1
-Brideshead Revisited,Evelyn Waugh,1945,192,595,,drama,1
-Things Fall Apart,Chinua Achebe,1958,110,340,,drama,1
-One Hundred Years of Solitude,Gabriel García Márquez,1967,247,765,,drama,1
-Love in the Time of Cholera,Gabriel García Márquez,1985,220,680,,drama,1
-Don Quixote,Miguel de Cervantes,1605,495,1530,classics,drama;childrens,1
-The Odyssey,Homer,,220,680,classics,drama;childrens,1
-The Iliad,Homer,,330,1020,classics,drama;childrens,1
-The Aeneid,Virgil,,220,680,classics,drama;childrens,1
-Hamlet,William Shakespeare,1603,110,340,drama,,1
-Macbeth,William Shakespeare,1606,82,255,drama,,1
-Romeo and Juliet,William Shakespeare,1597,110,340,drama,,1
-Othello,William Shakespeare,1622,110,340,drama,,1
-King Lear,William Shakespeare,1608,137,425,drama,,1
-A Midsummer Night's Dream,William Shakespeare,1600,82,255,drama,,1
-The Tempest,William Shakespeare,1611,82,255,drama,,1
-Paradise Lost,John Milton,1667,220,680,poetry,drama,1
-The Canterbury Tales,Geoffrey Chaucer,1400,275,850,classics,drama;childrens,1
-Candide,Voltaire,1759,66,204,classics,drama;childrens,1
-The Little Prince,Antoine de Saint-Exupéry,1943,55,170,,drama,1
-The Wind in the Willows,Kenneth Grahame,1908,137,425,childrens,drama,1
-Alice's Adventures in Wonderland,Lewis Carroll,1865,82,255,childrens,drama,1
-Peter Pan,J. M. Barrie,1911,110,340,childrens,drama,1
-The Secret Garden,Frances Hodgson Burnett,1911,165,510,childrens,drama,1
-Anne of Green Gables,L. M. Montgomery,1908,192,595,classics,drama,1
-Black Beauty,Anna Sewell,1877,137,425,classics,drama,1
-Heidi,Johanna Spyri,1881,165,510,childrens,drama,1
-The Wonderful Wizard of Oz,L. Frank Baum,1900,110,340,childrens,drama,1
-The Hobbit,J. R. R. Tolkien,1937,170,527,fantasy,drama,1
-The Fellowship of the Ring,J. R. R. Tolkien,1954,231,714,fantasy,drama,1
-The Two Towers,J. R. R. Tolkien,1954,192,595,fantasy,drama,1
-The Return of the King,J. R. R. Tolkien,1955,231,714,fantasy,drama,1
-The Silmarillion,J. R. R. Tolkien,1977,220,680,fantasy,drama,1
-"The Lion, the Witch and the Wardrobe",C. S. Lewis,1950,110,340,fantasy,drama,1
-Prince Caspian,C. S. Lewis,1951,137,425,fantasy,drama,1
-Harry Potter and the Philosopher's Stone,J. K. Rowling,1997,176,544,fantasy,drama,1
-Harry Potter and the Chamber of Secrets,J. K. Rowling,1998,192,595,fantasy,drama,1
-Harry Potter and the Prisoner of Azkaban,J. K. Rowling,1999,236,731,fantasy,drama,1
-Harry Potter and the Goblet of Fire,J. K. Rowling,2000,357,1105,fantasy,drama,1
-Harry Potter and the Order of the Phoenix,J. K. Rowling,2003,440,1360,fantasy,drama,1
-Harry Potter and the Half-Blood Prince,J. K. Rowling,2005,302,935,fantasy,drama,1
-Harry Potter and the Deathly Hallows,J. K. Rowling,2007,357,1105,fantasy,drama,1
-A Game of Thrones,George R. R. Martin,1996,440,1360,fantasy,drama,1
-A Clash of Kings,George R. R. Martin,1998,495,1530,fantasy,drama,1
-A Storm of Swords,George R. R. Martin,2000,550,1700,fantasy,drama,1
-A Feast for Crows,George R. R. Martin,2005,412,1275,fantasy,drama,1
-A Dance with Dragons,George R. R. Martin,2011,550,1700,fantasy,drama,1
-The Name of the Wind,Patrick Rothfuss,2007,385,1190,fantasy,drama,1
-The Wise Man's Fear,Patrick Rothfuss,2011,550,1700,fantasy,drama,1
-The Way of Kings,Brandon Sanderson,2010,550,1700,fantasy,drama,1
-Words of Radiance,Brandon Sanderson,2014,605,1870,fantasy,drama,1
-Mistborn: The Final Empire,Brandon Sanderson,2006,357,1105,fantasy,drama,1
-Elantris,Brandon Sanderson,2005,330,1020,fantasy,drama,1
-Warbreaker,Brandon Sanderson,2009,357,1105,fantasy,drama,1
-The Eye of the World,Robert Jordan,1990,440,1360,fantasy,drama,1
-The Great Hunt,Robert Jordan,1990,385,1190,fantasy,drama,1
-A Wizard of Earthsea,Ursula K. Le Guin,1968,110,340,fantasy,drama,1
-The Blade Itself,Joe Abercrombie,2006,286,884,fantasy,drama,1
-Assassin's Apprentice,Robin Hobb,1995,247,765,fantasy,drama,1
-Gardens of the Moon,Steven Erikson,1999,357,1105,fantasy,drama,1
-The Lies of Locke Lamora,Scott Lynch,2006,275,850,fantasy,drama,1
-Prince of Thorns,Mark Lawrence,2011,192,595,fantasy,drama,1
-The Priory of the Orange Tree,Samantha Shannon,2019,440,1360,fantasy,drama,1
-The Fifth Season,N. K. Jemisin,2015,247,765,fantasy,drama,1
-The Poppy War,R. F. Kuang,2018,302,935,fantasy,drama,1
-Babel,R. F. Kuang,2022,302,935,fantasy,drama,1
-Piranesi,Susanna Clarke,2020,137,425,fantasy,drama,1
-Jonathan Strange & Mr Norrell,Susanna Clarke,2004,467,1445,fantasy,drama,1
-The Night Circus,Erin Morgenstern,2011,220,680,fantasy,drama,1
-The Starless Sea,Erin Morgenstern,2019,275,850,fantasy,drama,1
-Good Omens,Terry Pratchett,1990,220,680,fantasy,drama,1
-The Colour of Magic,Terry Pratchett,1983,137,425,fantasy,drama,1
-Mort,Terry Pratchett,1987,137,425,fantasy,drama,1
-Guards! Guards!,Terry Pratchett,1989,192,595,fantasy,drama,1
-American Gods,Neil Gaiman,2001,275,850,fantasy,drama,1
-Neverwhere,Neil Gaiman,1996,192,595,fantasy,drama,1
-Stardust,Neil Gaiman,1999,137,425,fantasy,drama,1
-Coraline,Neil Gaiman,2002,88,272,,drama,1
-The Ocean at the End of the Lane,Neil Gaiman,2013,137,425,fantasy,drama,1
-The Lightning Thief,Rick Riordan,2005,209,646,fantasy,drama,1
-Northern Lights,Philip Pullman,1995,220,680,fantasy,drama,1
-Eragon,Christopher Paolini,2002,275,850,fantasy,drama,1
-The Princess Bride,William Goldman,1973,220,680,fantasy,drama,1
-Howl's Moving Castle,Diana Wynne Jones,1986,192,595,fantasy,drama,1
-Circe,Madeline Miller,2018,220,680,fantasy,drama,1
-The Song of Achilles,Madeline Miller,2011,220,680,,drama,1
-A Court of Thorns and Roses,Sarah J. Maas,2015,231,714,fantasy,drama,1
-Throne of Glass,Sarah J. Maas,2012,220,680,fantasy,drama,1
-Fourth Wing,Rebecca Yarros,2023,275,850,fantasy,drama,1
-Shadow and Bone,Leigh Bardugo,2012,192,595,fantasy,drama,1
-Six of Crows,Leigh Bardugo,2015,275,850,fantasy,drama,1
-The Cruel Prince,Holly Black,2018,220,680,fantasy,drama,1
-Children of Blood and Bone,Tomi Adeyemi,2018,302,935,fantasy,drama,1
-Dune,Frank Herbert,1965,330,1020,science_fiction,drama;childrens,1
-Dune Messiah,Frank Herbert,1969,165,510,science_fiction,drama;childrens,1
-Foundation,Isaac Asimov,1951,137,425,science_fiction,drama;childrens,1
-"I, Robot",Isaac Asimov,1950,137,425,science_fiction,drama;childrens,1
-Ender's Game,Orson Scott Card,1985,176,544,science_fiction,drama;childrens,1
-Neuromancer,William Gibson,1984,148,459,science_fiction,drama;childrens,1
-Snow Crash,Neal Stephenson,1992,275,850,science_fiction,drama;childrens,1
-Cryptonomicon,Neal Stephenson,1999,495,1530,,drama,1
-The Left Hand of Darkness,Ursula K. Le Guin,1969,165,510,science_fiction,drama;childrens,1
-The Dispossessed,Ursula K. Le Guin,1974,220,680,science_fiction,drama;childrens,1
-Hyperion,Dan Simmons,1989,275,850,science_fiction,drama;childrens,1
-Do Androids Dream of Electric Sheep?,Philip K. Dick,1968,137,425,science_fiction,drama;childrens,1
-The Man in the High Castle,Philip K. Dick,1962,137,425,science_fiction,drama;childrens,1
-Ubik,Philip K. Dick,1969,121,374,science_fiction,drama;childrens,1
-2001: A Space Odyssey,Arthur C. Clarke,1968,137,425,science_fiction,drama;childrens,1
-Rendezvous with Rama,Arthur C. Clarke,1973,137,425,science_fiction,drama;childrens,1
-Childhood's End,Arthur C. Clarke,1953,121,374,science_fiction,drama;childrens,1
-Stranger in a Strange Land,Robert A. Heinlein,1961,275,850,science_fiction,drama;childrens,1
-Starship Troopers,Robert A. Heinlein,1959,154,476,science_fiction,drama;childrens,1
-The Moon Is a Harsh Mistress,Robert A. Heinlein,1966,220,680,science_fiction,drama;childrens,1
-The Hitchhiker's Guide to the Galaxy,Douglas Adams,1979,110,340,science_fiction,drama;childrens,1
-The Martian,Andy Weir,2011,220,680,science_fiction,drama;childrens,1
-Project Hail Mary,Andy Weir,2021,264,816,science_fiction,drama;childrens,1
-Ready Player One,Ernest Cline,2011,220,680,science_fiction,drama;childrens,1
-The Three-Body Problem,Liu Cixin,2008,220,680,science_fiction,drama;childrens,1
-Leviathan Wakes,James S. A. Corey,2011,319,986,science_fiction,drama;childrens,1
-Red Rising,Pierce Brown,2014,220,680,science_fiction,drama;childrens,1
-Children of Time,Adrian Tchaikovsky,2015,330,1020,science_fiction,drama;childrens,1
-Station Eleven,Emily St. John Mandel,2014,181,561,,drama,1
-Klara and the Sun,Kazuo Ishiguro,2021,165,510,,drama,1
-Never Let Me Go,Kazuo Ishiguro,2005,165,510,,drama,1
-The Handmaid's Tale,Margaret Atwood,1985,181,561,science_fiction,drama;childrens,1
-Oryx and Crake,Margaret Atwood,2003,220,680,science_fiction,drama;childrens,1
-Annihilation,Jeff VanderMeer,2014,110,340,,drama,1
-Kindred,Octavia E. Butler,1979,165,510,,drama,1
-Parable of the Sower,Octavia E. Butler,1993,181,561,science_fiction,drama;childrens,1
-Recursion,Blake Crouch,2019,181,561,science_fiction,drama;childrens,1
-Dark Matter,Blake Crouch,2016,192,595,science_fiction,drama;childrens,1
-The Hunger Games,Suzanne Collins,2008,209,646,,drama,1
-Catching Fire,Suzanne Collins,2009,220,680,,drama,1
-Mockingjay,Suzanne Collins,2010,220,680,,drama,1
-Divergent,Veronica Roth,2011,264,816,,drama,1
-The Maze Runner,James Dashner,2009,209,646,,drama,1
-Jurassic Park,Michael Crichton,1990,247,765,,drama,1
-Gone Girl,Gillian Flynn,2012,231,714,thriller,drama;childrens,1
-Sharp Objects,Gillian Flynn,2006,165,510,thriller,drama;childrens,1
-The Girl on the Train,Paula Hawkins,2015,220,680,thriller,drama;childrens,1
-The Girl with the Dragon Tattoo,Stieg Larsson,2005,330,1020,thriller,drama;childrens,1
-The Da Vinci Code,Dan Brown,2003,330,1020,thriller,drama;childrens,1
-Angels & Demons,Dan Brown,2000,330,1020,thriller,drama;childrens,1
-Inferno,Dan Brown,2013,330,1020,thriller,drama;childrens,1
-The Silence of the Lambs,Thomas Harris,1988,192,595,thriller,drama;childrens,1
-Red Dragon,Thomas Harris,1981,220,680,thriller,drama;childrens,1
-The Talented Mr. Ripley,Patricia Highsmith,1955,165,510,thriller,drama;childrens,1
-The Silent Patient,Alex Michaelides,2019,181,561,thriller,drama;childrens,1
-The Woman in the Window,A. J. Finn,2018,247,765,thriller,drama;childrens,1
-Behind Closed Doors,B. A. Paris,2016,165,510,thriller,drama;childrens,1
-The Guest List,Lucy Foley,2020,192,595,,drama,1
-Big Little Lies,Liane Moriarty,2014,247,765,,drama,1
-The Bourne Identity,Robert Ludlum,1980,330,1020,thriller,drama;childrens,1
-The Hunt for Red October,Tom Clancy,1984,247,765,thriller,drama;childrens,1
-The Day of the Jackal,Frederick Forsyth,1971,220,680,thriller,drama;childrens,1
-The Firm,John Grisham,1991,247,765,thriller,drama;childrens,1
-The Pelican Brief,John Grisham,1992,247,765,thriller,drama;childrens,1
-A Time to Kill,John Grisham,1989,275,850,thriller,drama;childrens,1
-Killing Floor,Lee Child,1997,275,850,thriller,drama;childrens,1
-And Then There Were None,Agatha Christie,1939,137,425,mystery_crime,drama;childrens,1
-Murder on the Orient Express,Agatha Christie,1934,137,425,mystery_crime,drama;childrens,1
-The Murder of Roger Ackroyd,Agatha Christie,1926,137,425,mystery_crime,drama;childrens,1
-Death on the Nile,Agatha Christie,1937,192,595,mystery_crime,drama;childrens,1
-The A.B.C. Murders,Agatha Christie,1936,137,425,mystery_crime,drama;childrens,1
-The Mysterious Affair at Styles,Agatha Christie,1920,137,425,mystery_crime,drama;childrens,1
-The Hound of the Baskervilles,Arthur Conan Doyle,1902,137,425,mystery_crime,drama,1
-A Study in Scarlet,Arthur Conan Doyle,1887,82,255,mystery_crime,drama,1
-The Adventures of Sherlock Holmes,Arthur Conan Doyle,1892,165,510,mystery_crime,drama,1
-The Maltese Falcon,Dashiell Hammett,1930,121,374,mystery_crime,drama;childrens,1
-The Big Sleep,Raymond Chandler,1939,137,425,mystery_crime,drama;childrens,1
-The Moonstone,Wilkie Collins,1868,275,850,mystery_crime,drama;childrens,1
-The Woman in White,Wilkie Collins,1859,330,1020,,drama,1
-The Name of the Rose,Umberto Eco,1980,275,850,,drama,1
-In the Woods,Tana French,2007,275,850,mystery_crime,drama;childrens,1
-The Thursday Murder Club,Richard Osman,2020,209,646,mystery_crime,drama;childrens,1
-A Gentleman in Moscow,Amor Towles,2016,253,782,,drama,1
-Wolf Hall,Hilary Mantel,2009,357,1105,,drama,1
-The Pillars of the Earth,Ken Follett,1989,550,1700,historical_fiction,drama,1
-All the Light We Cannot See,Anthony Doerr,2014,291,901,historical_fiction,drama,1
-The Nightingale,Kristin Hannah,2015,247,765,historical_fiction,drama,1
-The Book Thief,Markus Zusak,2005,302,935,,drama,1
-The Kite Runner,Khaled Hosseini,2003,203,629,,drama,1
-A Thousand Splendid Suns,Khaled Hosseini,2007,220,680,,drama,1
-The Help,Kathryn Stockett,2009,247,765,,drama,1
-Gone with the Wind,Margaret Mitchell,1936,550,1700,,drama,1
-Outlander,Diana Gabaldon,1991,440,1360,,drama,1
-The Seven Husbands of Evelyn Hugo,Taylor Jenkins Reid,2017,220,680,,drama,1
-Where the Crawdads Sing,Delia Owens,2018,203,629,,drama,1
-The Midnight Library,Matt Haig,2020,165,510,,drama,1
-Normal People,Sally Rooney,2018,148,459,,drama,1
-A Little Life,Hanya Yanagihara,2015,440,1360,,drama,1
-The Goldfinch,Donna Tartt,2013,429,1326,,drama,1
-The Secret History,Donna Tartt,1992,286,884,,drama,1
-Life of Pi,Yann Martel,2001,176,544,,drama,1
-The Remains of the Day,Kazuo Ishiguro,1989,137,425,,drama,1
-Atonement,Ian McEwan,2001,192,595,,drama,1
-Cloud Atlas,David Mitchell,2004,286,884,,drama,1
-The Road,Cormac McCarthy,2006,159,493,,drama,1
-No Country for Old Men,Cormac McCarthy,2005,165,510,,drama,1
-Americanah,Chimamanda Ngozi Adichie,2013,264,816,,drama,1
-Half of a Yellow Sun,Chimamanda Ngozi Adichie,2006,236,731,,drama,1
-Pachinko,Min Jin Lee,2017,275,850,,drama,1
-Educated,Tara Westover,2018,192,595,biography_memoir,drama,1
-Becoming,Michelle Obama,2018,247,765,biography_memoir,drama,1
-Born a Crime,Trevor Noah,2016,165,510,biography_memoir,drama,1
-I Know Why the Caged Bird Sings,Maya Angelou,1969,165,510,biography_memoir,drama,1
-The Diary of a Young Girl,Anne Frank,1947,165,510,biography_memoir,drama,1
-Long Walk to Freedom,Nelson Mandela,1994,412,1275,biography_memoir,drama,1
-Steve Jobs,Walter Isaacson,2011,357,1105,biography_memoir,drama,1
-The Glass Castle,Jeannette Walls,2005,165,510,biography_memoir,drama,1
-Wild,Cheryl Strayed,2012,176,544,biography_memoir,drama,1
-Into the Wild,Jon Krakauer,1996,137,425,,drama,1
-Unbroken,Laura Hillenbrand,2010,275,850,,drama,1
-Seabiscuit,Laura Hillenbrand,2001,220,680,,drama,1
-Sapiens,Yuval Noah Harari,2011,247,765,history,drama,1
-Homo Deus,Yuval Noah Harari,2015,247,765,,drama,1
-21 Lessons for the 21st Century,Yuval Noah Harari,2018,220,680,,drama,1
-"Guns, Germs, and Steel",Jared Diamond,1997,264,816,history,drama,1
-Collapse,Jared Diamond,2005,319,986,,drama,1
-A Brief History of Time,Stephen Hawking,1988,110,340,science_nature,drama,1
-The Selfish Gene,Richard Dawkins,1976,192,595,science_nature,drama,1
-Cosmos,Carl Sagan,1980,220,680,science_nature,drama,1
-Pale Blue Dot,Carl Sagan,1994,220,680,science_nature,drama,1
-The Emperor of All Maladies,Siddhartha Mukherjee,2010,330,1020,science_nature,drama,1
-Astrophysics for People in a Hurry,Neil deGrasse Tyson,2017,121,374,science_nature,drama,1
-The Immortal Life of Henrietta Lacks,Rebecca Skloot,2010,209,646,,drama,1
-Silent Spring,Rachel Carson,1962,192,595,science_nature,drama,1
-On the Origin of Species,Charles Darwin,1859,275,850,science_nature,drama,1
-Bad Blood,John Carreyrou,2018,192,595,,drama,1
-A Short History of Nearly Everything,Bill Bryson,2003,302,935,science_nature,drama,1
-The Righteous Mind,Jonathan Haidt,2012,247,765,,drama,1
-"Thinking, Fast and Slow",Daniel Kahneman,2011,275,850,psychology,drama,1
-Man's Search for Meaning,Viktor E. Frankl,1946,93,289,psychology,drama,1
-The Body Keeps the Score,Bessel van der Kolk,2014,247,765,psychology,drama,1
-Quiet,Susan Cain,2012,181,561,,drama,1
-Grit,Angela Duckworth,2016,181,561,,drama,1
-Predictably Irrational,Dan Ariely,2008,165,510,,drama,1
-Flow,Mihaly Csikszentmihalyi,1990,165,510,psychology,drama,1
-Atomic Habits,James Clear,2018,176,544,self_help,drama,1
-The 7 Habits of Highly Effective People,Stephen R. Covey,1989,220,680,self_help,drama,1
-How to Win Friends and Influence People,Dale Carnegie,1936,154,476,self_help,drama,1
-The Subtle Art of Not Giving a F*ck,Mark Manson,2016,121,374,self_help,drama,1
-The Power of Now,Eckhart Tolle,1997,126,391,,drama,1
-Daring Greatly,Brené Brown,2012,165,510,,drama,1
-Deep Work,Cal Newport,2016,165,510,,drama,1
-Can't Hurt Me,David Goggins,2018,198,612,,drama,1
-The Four Agreements,Don Miguel Ruiz,1997,82,255,,drama,1
-The 5 AM Club,Robin Sharma,2018,165,510,,drama,1
-Rich Dad Poor Dad,Robert T. Kiyosaki,1997,137,425,business_money,drama,1
-The Lean Startup,Eric Ries,2011,165,510,business_money,drama,1
-Zero to One,Peter Thiel,2014,121,374,business_money,drama,1
-Good to Great,Jim Collins,2001,176,544,business_money,drama,1
-The Psychology of Money,Morgan Housel,2020,137,425,business_money,drama,1
-Think and Grow Rich,Napoleon Hill,1937,137,425,,drama,1
-The Intelligent Investor,Benjamin Graham,1949,330,1020,business_money,drama,1
-Principles,Ray Dalio,2017,330,1020,,drama,1
-Shoe Dog,Phil Knight,2016,220,680,,drama,1
-Start with Why,Simon Sinek,2009,137,425,,drama,1
-The Prince,Niccolò Machiavelli,1532,82,255,,drama,1
-The Art of War,Sun Tzu,,82,255,,drama,1
-Meditations,Marcus Aurelius,,137,425,philosophy_religion,drama,1
-Thus Spoke Zarathustra,Friedrich Nietzsche,1883,192,595,philosophy_religion,drama,1
-Beyond Good and Evil,Friedrich Nietzsche,1886,137,425,philosophy_religion,drama,1
-The Myth of Sisyphus,Albert Camus,1942,82,255,,drama,1
-Sophie's World,Jostein Gaarder,1991,275,850,,drama,1
-Mere Christianity,C. S. Lewis,1952,137,425,christian_faith,drama,1
-The Screwtape Letters,C. S. Lewis,1942,110,340,,drama,1
-The Purpose Driven Life,Rick Warren,2002,192,595,christian_faith,drama,1
-The Pilgrim's Progress,John Bunyan,1678,165,510,,drama,1
-The Wealth of Nations,Adam Smith,1776,495,1530,,drama,1
-The Communist Manifesto,Karl Marx,1848,55,170,politics_society,drama,1
-Capital in the Twenty-First Century,Thomas Piketty,2013,385,1190,,drama,1
-The Second Sex,Simone de Beauvoir,1949,440,1360,,drama,1
-Between the World and Me,Ta-Nehisi Coates,2015,88,272,,drama,1
-The New Jim Crow,Michelle Alexander,2010,165,510,,drama,1
-Why Nations Fail,Daron Acemoglu,2012,275,850,,drama,1
-Persepolis,Marjane Satrapi,2000,82,255,graphic_novels,drama,1
-Maus,Art Spiegelman,1986,165,510,graphic_novels,drama,1
-Watchmen,Alan Moore,1986,220,680,graphic_novels,drama,1
-V for Vendetta,Alan Moore,1988,165,510,graphic_novels,drama,1
-Saga,Brian K. Vaughan,2012,82,255,graphic_novels,drama,1
-Fun Home,Alison Bechdel,2006,132,408,graphic_novels,drama,1
-Heartstopper,Alice Oseman,2019,165,510,graphic_novels,drama,1
-Eat Pray Love,Elizabeth Gilbert,2006,192,595,,drama,1
-A Walk in the Woods,Bill Bryson,1998,165,510,travel,drama,1
-Into Thin Air,Jon Krakauer,1997,192,595,,drama,1
-Under the Tuscan Sun,Frances Mayes,1996,165,510,,drama,1
-A Year in Provence,Peter Mayle,1989,137,425,,drama,1
-"Salt, Fat, Acid, Heat",Samin Nosrat,2017,247,765,food_cooking,drama,1
-Kitchen Confidential,Anthony Bourdain,2000,176,544,,drama,1
-Mastering the Art of French Cooking,Julia Child,1961,385,1190,food_cooking,drama,1
-Jerusalem,Yotam Ottolenghi,2012,176,544,food_cooking,drama,1
-The Story of Art,E. H. Gombrich,1950,330,1020,,drama,1
-Ways of Seeing,John Berger,1972,93,289,,drama,1
-Steal Like an Artist,Austin Kleon,2012,88,272,,drama,1
-Wonder,R. J. Palacio,2012,176,544,,drama,1
-The Fault in Our Stars,John Green,2012,176,544,,drama,1
-Looking for Alaska,John Green,2005,137,425,,drama,1
-Paper Towns,John Green,2008,165,510,,drama,1
-Twilight,Stephenie Meyer,2005,275,850,,drama,1
-Eleanor & Park,Rainbow Rowell,2013,176,544,,drama,1
-The Perks of Being a Wallflower,Stephen Chbosky,1999,121,374,,drama,1
-Thirteen Reasons Why,Jay Asher,2007,165,510,,drama,1
-The Hate U Give,Angie Thomas,2017,247,765,,drama,1
-Speak,Laurie Halse Anderson,1999,110,340,,drama,1
-The Giver,Lois Lowry,1993,110,340,,drama,1
-Holes,Louis Sachar,1998,132,408,,drama,1
-Hatchet,Gary Paulsen,1987,110,340,,drama,1
-Charlotte's Web,E. B. White,1952,110,340,childrens,drama,1
-Matilda,Roald Dahl,1988,137,425,childrens,drama,1
-Charlie and the Chocolate Factory,Roald Dahl,1964,99,306,childrens,drama,1
-James and the Giant Peach,Roald Dahl,1961,82,255,childrens,drama,1
-The BFG,Roald Dahl,1982,121,374,childrens,drama,1
-The Very Hungry Caterpillar,Eric Carle,1969,14,44,childrens,drama,1
-Where the Wild Things Are,Maurice Sendak,1963,22,68,childrens,drama,1
-Green Eggs and Ham,Dr. Seuss,1960,34,105,childrens,drama,1
-The Cat in the Hat,Dr. Seuss,1957,33,103,childrens,drama,1
-Goodnight Moon,Margaret Wise Brown,1947,16,51,childrens,drama,1
-The Gruffalo,Julia Donaldson,1999,17,54,childrens,drama,1
-Bridge to Terabithia,Katherine Paterson,1977,110,340,,drama,1
-A Wrinkle in Time,Madeleine L'Engle,1962,137,425,,drama,1
-Winnie-the-Pooh,A. A. Milne,1926,88,272,childrens,drama,1
-The Phantom Tollbooth,Norton Juster,1961,137,425,,drama,1
-Pet Sematary,Stephen King,1983,247,765,horror,drama;childrens,1
-The Shining,Stephen King,1977,247,765,horror,drama;childrens,1
-It,Stephen King,1986,605,1870,horror,drama;childrens,1
-Carrie,Stephen King,1974,137,425,horror,drama;childrens,1
-Misery,Stephen King,1987,192,595,horror,drama;childrens,1
-The Stand,Stephen King,1978,605,1870,,drama,1
-'Salem's Lot,Stephen King,1975,247,765,horror,drama;childrens,1
-The Haunting of Hill House,Shirley Jackson,1959,137,425,horror,drama;childrens,1
-We Have Always Lived in the Castle,Shirley Jackson,1962,110,340,,drama,1
-Interview with the Vampire,Anne Rice,1976,192,595,horror,drama;childrens,1
-Rosemary's Baby,Ira Levin,1967,137,425,horror,drama;childrens,1
-The Exorcist,William Peter Blatty,1971,192,595,horror,drama;childrens,1
-Mexican Gothic,Silvia Moreno-Garcia,2020,165,510,horror,drama;childrens,1
-House of Leaves,Mark Z. Danielewski,2000,385,1190,,drama,1
-Bird Box,Josh Malerman,2014,148,459,,drama,1
-Me Before You,Jojo Moyes,2012,247,765,romance,drama,1
-Beach Read,Emily Henry,2020,203,629,romance,drama,1
-Book Lovers,Emily Henry,2022,209,646,romance,drama,1
-It Ends with Us,Colleen Hoover,2016,209,646,romance,drama,1
-The Notebook,Nicholas Sparks,1996,110,340,romance,drama,1
-The Hating Game,Sally Thorne,2016,209,646,romance,drama,1
-The Love Hypothesis,Ali Hazelwood,2021,209,646,romance,drama,1
-"Red, White & Royal Blue",Casey McQuiston,2019,231,714,romance,drama,1
-The Kiss Quotient,Helen Hoang,2018,176,544,romance,drama,1
-Fifty Shades of Grey,E. L. James,2011,275,850,romance,drama,1
-Bridget Jones's Diary,Helen Fielding,1996,176,544,,drama,1
-Three Men in a Boat,Jerome K. Jerome,1889,110,340,,drama,1
-Bossypants,Tina Fey,2011,154,476,,drama,1
-Me Talk Pretty One Day,David Sedaris,2000,148,459,,drama,1
-Leaves of Grass,Walt Whitman,1855,247,765,poetry,drama,1
-Milk and Honey,Rupi Kaur,2014,110,340,poetry,drama,1
-The Waste Land,T. S. Eliot,1922,44,136,poetry,drama,1
-Ariel,Sylvia Plath,1965,49,153,poetry,drama,1
-Howl,Allen Ginsberg,1956,33,102,poetry,drama,1
-Death of a Salesman,Arthur Miller,1949,82,255,drama,,1
-The Crucible,Arthur Miller,1953,82,255,drama,,1
-A Streetcar Named Desire,Tennessee Williams,1947,82,255,drama,,1
-Waiting for Godot,Samuel Beckett,1953,55,170,drama,,1
-A Doll's House,Henrik Ibsen,1879,55,170,drama,,1
-Pygmalion,George Bernard Shaw,1913,66,204,drama,,1
-Our Town,Thornton Wilder,1938,55,170,drama,,1
-Interpreter of Maladies,Jhumpa Lahiri,1999,110,340,short_stories,drama,1
+title,author,first_year,pages_min,pages_max,genres_must,genres_not,single_copy,source
+Pride and Prejudice,Jane Austen,1813,192,595,classics,drama;childrens,1,unverified
+Emma,Jane Austen,1815,220,680,classics,drama;childrens,1,unverified
+Sense and Sensibility,Jane Austen,1811,192,595,classics,drama;childrens,1,unverified
+Persuasion,Jane Austen,1817,137,425,classics,drama;childrens,1,unverified
+Northanger Abbey,Jane Austen,1817,137,425,classics,drama;childrens,1,unverified
+Jane Eyre,Charlotte Brontë,1847,247,765,classics,drama;childrens,1,unverified
+Wuthering Heights,Emily Brontë,1847,192,595,classics,drama;childrens,1,unverified
+The Tenant of Wildfell Hall,Anne Brontë,1848,247,765,classics,drama,1,unverified
+Great Expectations,Charles Dickens,1861,264,816,classics,drama;childrens,1,unverified
+Oliver Twist,Charles Dickens,1838,231,714,classics,drama;childrens,1,unverified
+A Tale of Two Cities,Charles Dickens,1859,214,663,classics,drama;childrens,1,unverified
+David Copperfield,Charles Dickens,1850,440,1360,classics,drama;childrens,1,unverified
+Bleak House,Charles Dickens,1853,495,1530,classics,drama;childrens,1,unverified
+Hard Times,Charles Dickens,1854,165,510,classics,drama;childrens,1,unverified
+A Christmas Carol,Charles Dickens,1843,66,204,classics,drama;childrens,1,unverified
+Middlemarch,George Eliot,1872,412,1275,classics,drama;childrens,1,unverified
+The Mill on the Floss,George Eliot,1860,275,850,classics,drama;childrens,1,unverified
+Silas Marner,George Eliot,1861,110,340,classics,drama;childrens,1,unverified
+Tess of the d'Urbervilles,Thomas Hardy,1891,247,765,classics,drama;childrens,1,unverified
+Far from the Madding Crowd,Thomas Hardy,1874,220,680,classics,drama;childrens,1,unverified
+Jude the Obscure,Thomas Hardy,1895,247,765,classics,drama;childrens,1,unverified
+Dracula,Bram Stoker,1897,214,663,horror,drama,1,unverified
+Frankenstein,Mary Shelley,1818,137,425,classics,drama,1,unverified
+The Strange Case of Dr Jekyll and Mr Hyde,Robert Louis Stevenson,1886,66,204,classics,drama;childrens,1,unverified
+Treasure Island,Robert Louis Stevenson,1883,137,425,classics,drama,1,unverified
+Kidnapped,Robert Louis Stevenson,1886,165,510,classics,drama,1,unverified
+The Picture of Dorian Gray,Oscar Wilde,1890,137,425,classics,drama;childrens,1,unverified
+The Importance of Being Earnest,Oscar Wilde,1895,44,136,drama,,1,unverified
+Heart of Darkness,Joseph Conrad,1899,66,204,classics,drama;childrens,1,unverified
+Lord Jim,Joseph Conrad,1900,192,595,classics,drama;childrens,1,unverified
+Robinson Crusoe,Daniel Defoe,1719,165,510,classics,drama,1,unverified
+Gulliver's Travels,Jonathan Swift,1726,165,510,classics,drama,1,unverified
+Vanity Fair,William Makepeace Thackeray,1848,440,1360,classics,drama;childrens,1,unverified
+The Count of Monte Cristo,Alexandre Dumas,1844,660,2040,classics,drama;childrens,1,unverified
+The Three Musketeers,Alexandre Dumas,1844,385,1190,classics,drama;childrens,1,unverified
+Les Misérables,Victor Hugo,1862,660,2040,classics,drama;childrens,1,unverified
+The Hunchback of Notre-Dame,Victor Hugo,1831,275,850,classics,drama;childrens,1,unverified
+Madame Bovary,Gustave Flaubert,1857,192,595,classics,drama;childrens,1,unverified
+Around the World in Eighty Days,Jules Verne,1872,137,425,classics,drama,1,unverified
+Twenty Thousand Leagues Under the Seas,Jules Verne,1870,220,680,classics,drama,1,unverified
+Journey to the Center of the Earth,Jules Verne,1864,137,425,classics,drama,1,unverified
+The Time Machine,H. G. Wells,1895,66,204,science_fiction,drama,1,unverified
+The War of the Worlds,H. G. Wells,1898,110,340,science_fiction,drama;childrens,1,unverified
+The Invisible Man,H. G. Wells,1897,110,340,science_fiction,drama;childrens,1,unverified
+The Island of Doctor Moreau,H. G. Wells,1896,82,255,science_fiction,drama;childrens,1,unverified
+Crime and Punishment,Fyodor Dostoevsky,1866,302,935,classics,drama;childrens,1,unverified
+The Brothers Karamazov,Fyodor Dostoevsky,1880,440,1360,classics,drama;childrens,1,unverified
+The Idiot,Fyodor Dostoevsky,1869,330,1020,classics,drama;childrens,1,unverified
+Notes from Underground,Fyodor Dostoevsky,1864,82,255,classics,drama;childrens,1,unverified
+War and Peace,Leo Tolstoy,1869,660,2040,classics,drama;childrens,1,unverified
+Anna Karenina,Leo Tolstoy,1878,467,1445,classics,drama;childrens,1,unverified
+The Death of Ivan Ilyich,Leo Tolstoy,1886,55,170,classics,drama;childrens,1,unverified
+Dead Souls,Nikolai Gogol,1842,220,680,classics,drama;childrens,1,unverified
+Fathers and Sons,Ivan Turgenev,1862,137,425,classics,drama;childrens,1,unverified
+The Master and Margarita,Mikhail Bulgakov,1967,220,680,,drama,1,unverified
+Doctor Zhivago,Boris Pasternak,1957,302,935,,drama,1,unverified
+Moby-Dick,Herman Melville,1851,302,935,classics,drama;childrens,1,unverified
+"Bartleby, the Scrivener",Herman Melville,1853,44,136,classics,drama,1,unverified
+The Scarlet Letter,Nathaniel Hawthorne,1850,137,425,classics,drama;childrens,1,unverified
+The House of the Seven Gables,Nathaniel Hawthorne,1851,165,510,classics,drama;childrens,1,unverified
+Adventures of Huckleberry Finn,Mark Twain,1884,165,510,classics,drama;childrens,1,unverified
+The Adventures of Tom Sawyer,Mark Twain,1876,137,425,classics,drama;childrens,1,unverified
+The Prince and the Pauper,Mark Twain,1881,137,425,classics,drama;childrens,1,unverified
+Little Women,Louisa May Alcott,1868,275,850,classics,drama,1,unverified
+The Call of the Wild,Jack London,1903,55,170,classics,drama,1,unverified
+White Fang,Jack London,1906,137,425,classics,drama,1,unverified
+The Red Badge of Courage,Stephen Crane,1895,110,340,classics,drama;childrens,1,unverified
+The Age of Innocence,Edith Wharton,1920,165,510,classics,drama;childrens,1,unverified
+Ethan Frome,Edith Wharton,1911,66,204,classics,drama;childrens,1,unverified
+The House of Mirth,Edith Wharton,1905,192,595,classics,drama;childrens,1,unverified
+The Great Gatsby,F. Scott Fitzgerald,1925,110,340,classics,drama;childrens,1,unverified
+Tender Is the Night,F. Scott Fitzgerald,1934,192,595,,drama,1,unverified
+The Sun Also Rises,Ernest Hemingway,1926,137,425,,drama,1,unverified
+A Farewell to Arms,Ernest Hemingway,1929,192,595,,drama,1,unverified
+For Whom the Bell Tolls,Ernest Hemingway,1940,275,850,,drama,1,unverified
+The Old Man and the Sea,Ernest Hemingway,1952,66,204,,drama,1,unverified
+The Grapes of Wrath,John Steinbeck,1939,275,850,,drama,1,unverified
+Of Mice and Men,John Steinbeck,1937,66,204,,drama,1,unverified
+East of Eden,John Steinbeck,1952,330,1020,,drama,1,unverified
+Cannery Row,John Steinbeck,1945,110,340,,drama,1,unverified
+The Sound and the Fury,William Faulkner,1929,192,595,,drama,1,unverified
+As I Lay Dying,William Faulkner,1930,137,425,,drama,1,unverified
+To Kill a Mockingbird,Harper Lee,1960,176,544,,drama,1,unverified
+The Catcher in the Rye,J. D. Salinger,1951,137,425,,drama,1,unverified
+Their Eyes Were Watching God,Zora Neale Hurston,1937,137,425,,drama,1,unverified
+Invisible Man,Ralph Ellison,1952,275,850,,drama,1,unverified
+Native Son,Richard Wright,1940,247,765,,drama,1,unverified
+Beloved,Toni Morrison,1987,176,544,,drama,1,unverified
+Song of Solomon,Toni Morrison,1977,192,595,,drama,1,unverified
+The Bluest Eye,Toni Morrison,1970,137,425,,drama,1,unverified
+1984,George Orwell,1949,181,561,science_fiction,drama;childrens,1,unverified
+Animal Farm,George Orwell,1945,66,204,,drama,1,unverified
+Brave New World,Aldous Huxley,1932,165,510,science_fiction,drama;childrens,1,unverified
+Fahrenheit 451,Ray Bradbury,1953,110,340,science_fiction,drama;childrens,1,unverified
+Lord of the Flies,William Golding,1954,137,425,,drama,1,unverified
+Catch-22,Joseph Heller,1961,275,850,,drama,1,unverified
+Slaughterhouse-Five,Kurt Vonnegut,1969,121,374,science_fiction,drama;childrens,1,unverified
+One Flew Over the Cuckoo's Nest,Ken Kesey,1962,192,595,,drama,1,unverified
+On the Road,Jack Kerouac,1957,176,544,,drama,1,unverified
+Lolita,Vladimir Nabokov,1955,176,544,,drama,1,unverified
+A Clockwork Orange,Anthony Burgess,1962,110,340,,drama,1,unverified
+The Trial,Franz Kafka,1925,137,425,,drama,1,unverified
+The Metamorphosis,Franz Kafka,1915,55,170,,drama,1,unverified
+The Stranger,Albert Camus,1942,71,221,,drama,1,unverified
+The Plague,Albert Camus,1947,165,510,,drama,1,unverified
+Ulysses,James Joyce,1922,467,1445,,drama,1,unverified
+Dubliners,James Joyce,1914,137,425,,drama,1,unverified
+A Portrait of the Artist as a Young Man,James Joyce,1916,137,425,,drama,1,unverified
+Mrs Dalloway,Virginia Woolf,1925,110,340,,drama,1,unverified
+To the Lighthouse,Virginia Woolf,1927,137,425,,drama,1,unverified
+Orlando,Virginia Woolf,1928,137,425,,drama,1,unverified
+A Room of One's Own,Virginia Woolf,1929,82,255,,drama,1,unverified
+Rebecca,Daphne du Maurier,1938,220,680,,drama,1,unverified
+Brideshead Revisited,Evelyn Waugh,1945,192,595,,drama,1,unverified
+Things Fall Apart,Chinua Achebe,1958,110,340,,drama,1,unverified
+One Hundred Years of Solitude,Gabriel García Márquez,1967,247,765,,drama,1,unverified
+Love in the Time of Cholera,Gabriel García Márquez,1985,220,680,,drama,1,unverified
+Don Quixote,Miguel de Cervantes,1605,495,1530,classics,drama;childrens,1,unverified
+The Odyssey,Homer,,220,680,classics,drama;childrens,1,unverified
+The Iliad,Homer,,330,1020,classics,drama;childrens,1,unverified
+The Aeneid,Virgil,,220,680,classics,drama;childrens,1,unverified
+Hamlet,William Shakespeare,1603,110,340,drama,,1,unverified
+Macbeth,William Shakespeare,1606,82,255,drama,,1,unverified
+Romeo and Juliet,William Shakespeare,1597,110,340,drama,,1,unverified
+Othello,William Shakespeare,1622,110,340,drama,,1,unverified
+King Lear,William Shakespeare,1608,137,425,drama,,1,unverified
+A Midsummer Night's Dream,William Shakespeare,1600,82,255,drama,,1,unverified
+The Tempest,William Shakespeare,1611,82,255,drama,,1,unverified
+Paradise Lost,John Milton,1667,220,680,poetry,drama,1,unverified
+The Canterbury Tales,Geoffrey Chaucer,1400,275,850,classics,drama;childrens,1,unverified
+Candide,Voltaire,1759,66,204,classics,drama;childrens,1,unverified
+The Little Prince,Antoine de Saint-Exupéry,1943,55,170,,drama,1,unverified
+The Wind in the Willows,Kenneth Grahame,1908,137,425,childrens,drama,1,unverified
+Alice's Adventures in Wonderland,Lewis Carroll,1865,82,255,childrens,drama,1,unverified
+Peter Pan,J. M. Barrie,1911,110,340,childrens,drama,1,unverified
+The Secret Garden,Frances Hodgson Burnett,1911,165,510,childrens,drama,1,unverified
+Anne of Green Gables,L. M. Montgomery,1908,192,595,classics,drama,1,unverified
+Black Beauty,Anna Sewell,1877,137,425,classics,drama,1,unverified
+Heidi,Johanna Spyri,1881,165,510,childrens,drama,1,unverified
+The Wonderful Wizard of Oz,L. Frank Baum,1900,110,340,childrens,drama,1,unverified
+The Hobbit,J. R. R. Tolkien,1937,170,527,fantasy,drama,1,unverified
+The Fellowship of the Ring,J. R. R. Tolkien,1954,231,714,fantasy,drama,1,unverified
+The Two Towers,J. R. R. Tolkien,1954,192,595,fantasy,drama,1,unverified
+The Return of the King,J. R. R. Tolkien,1955,231,714,fantasy,drama,1,unverified
+The Silmarillion,J. R. R. Tolkien,1977,220,680,fantasy,drama,1,unverified
+"The Lion, the Witch and the Wardrobe",C. S. Lewis,1950,110,340,fantasy,drama,1,unverified
+Prince Caspian,C. S. Lewis,1951,137,425,fantasy,drama,1,unverified
+Harry Potter and the Philosopher's Stone,J. K. Rowling,1997,176,544,fantasy,drama,1,unverified
+Harry Potter and the Chamber of Secrets,J. K. Rowling,1998,192,595,fantasy,drama,1,unverified
+Harry Potter and the Prisoner of Azkaban,J. K. Rowling,1999,236,731,fantasy,drama,1,unverified
+Harry Potter and the Goblet of Fire,J. K. Rowling,2000,357,1105,fantasy,drama,1,unverified
+Harry Potter and the Order of the Phoenix,J. K. Rowling,2003,440,1360,fantasy,drama,1,unverified
+Harry Potter and the Half-Blood Prince,J. K. Rowling,2005,302,935,fantasy,drama,1,unverified
+Harry Potter and the Deathly Hallows,J. K. Rowling,2007,357,1105,fantasy,drama,1,unverified
+A Game of Thrones,George R. R. Martin,1996,440,1360,fantasy,drama,1,unverified
+A Clash of Kings,George R. R. Martin,1998,495,1530,fantasy,drama,1,unverified
+A Storm of Swords,George R. R. Martin,2000,550,1700,fantasy,drama,1,unverified
+A Feast for Crows,George R. R. Martin,2005,412,1275,fantasy,drama,1,unverified
+A Dance with Dragons,George R. R. Martin,2011,550,1700,fantasy,drama,1,unverified
+The Name of the Wind,Patrick Rothfuss,2007,385,1190,fantasy,drama,1,unverified
+The Wise Man's Fear,Patrick Rothfuss,2011,550,1700,fantasy,drama,1,unverified
+The Way of Kings,Brandon Sanderson,2010,550,1700,fantasy,drama,1,unverified
+Words of Radiance,Brandon Sanderson,2014,605,1870,fantasy,drama,1,unverified
+Mistborn: The Final Empire,Brandon Sanderson,2006,357,1105,fantasy,drama,1,unverified
+Elantris,Brandon Sanderson,2005,330,1020,fantasy,drama,1,unverified
+Warbreaker,Brandon Sanderson,2009,357,1105,fantasy,drama,1,unverified
+The Eye of the World,Robert Jordan,1990,440,1360,fantasy,drama,1,unverified
+The Great Hunt,Robert Jordan,1990,385,1190,fantasy,drama,1,unverified
+A Wizard of Earthsea,Ursula K. Le Guin,1968,110,340,fantasy,drama,1,unverified
+The Blade Itself,Joe Abercrombie,2006,286,884,fantasy,drama,1,unverified
+Assassin's Apprentice,Robin Hobb,1995,247,765,fantasy,drama,1,unverified
+Gardens of the Moon,Steven Erikson,1999,357,1105,fantasy,drama,1,unverified
+The Lies of Locke Lamora,Scott Lynch,2006,275,850,fantasy,drama,1,unverified
+Prince of Thorns,Mark Lawrence,2011,192,595,fantasy,drama,1,unverified
+The Priory of the Orange Tree,Samantha Shannon,2019,440,1360,fantasy,drama,1,unverified
+The Fifth Season,N. K. Jemisin,2015,247,765,fantasy,drama,1,unverified
+The Poppy War,R. F. Kuang,2018,302,935,fantasy,drama,1,unverified
+Babel,R. F. Kuang,2022,302,935,fantasy,drama,1,unverified
+Piranesi,Susanna Clarke,2020,137,425,fantasy,drama,1,unverified
+Jonathan Strange & Mr Norrell,Susanna Clarke,2004,467,1445,fantasy,drama,1,unverified
+The Night Circus,Erin Morgenstern,2011,220,680,fantasy,drama,1,unverified
+The Starless Sea,Erin Morgenstern,2019,275,850,fantasy,drama,1,unverified
+Good Omens,Terry Pratchett,1990,220,680,fantasy,drama,1,unverified
+The Colour of Magic,Terry Pratchett,1983,137,425,fantasy,drama,1,unverified
+Mort,Terry Pratchett,1987,137,425,fantasy,drama,1,unverified
+Guards! Guards!,Terry Pratchett,1989,192,595,fantasy,drama,1,unverified
+American Gods,Neil Gaiman,2001,275,850,fantasy,drama,1,unverified
+Neverwhere,Neil Gaiman,1996,192,595,fantasy,drama,1,unverified
+Stardust,Neil Gaiman,1999,137,425,fantasy,drama,1,unverified
+Coraline,Neil Gaiman,2002,88,272,,drama,1,unverified
+The Ocean at the End of the Lane,Neil Gaiman,2013,137,425,fantasy,drama,1,unverified
+The Lightning Thief,Rick Riordan,2005,209,646,fantasy,drama,1,unverified
+Northern Lights,Philip Pullman,1995,220,680,fantasy,drama,1,unverified
+Eragon,Christopher Paolini,2002,275,850,fantasy,drama,1,unverified
+The Princess Bride,William Goldman,1973,220,680,fantasy,drama,1,unverified
+Howl's Moving Castle,Diana Wynne Jones,1986,192,595,fantasy,drama,1,unverified
+Circe,Madeline Miller,2018,220,680,fantasy,drama,1,unverified
+The Song of Achilles,Madeline Miller,2011,220,680,,drama,1,unverified
+A Court of Thorns and Roses,Sarah J. Maas,2015,231,714,fantasy,drama,1,unverified
+Throne of Glass,Sarah J. Maas,2012,220,680,fantasy,drama,1,unverified
+Fourth Wing,Rebecca Yarros,2023,275,850,fantasy,drama,1,unverified
+Shadow and Bone,Leigh Bardugo,2012,192,595,fantasy,drama,1,unverified
+Six of Crows,Leigh Bardugo,2015,275,850,fantasy,drama,1,unverified
+The Cruel Prince,Holly Black,2018,220,680,fantasy,drama,1,unverified
+Children of Blood and Bone,Tomi Adeyemi,2018,302,935,fantasy,drama,1,unverified
+Dune,Frank Herbert,1965,330,1020,science_fiction,drama;childrens,1,unverified
+Dune Messiah,Frank Herbert,1969,165,510,science_fiction,drama;childrens,1,unverified
+Foundation,Isaac Asimov,1951,137,425,science_fiction,drama;childrens,1,unverified
+"I, Robot",Isaac Asimov,1950,137,425,science_fiction,drama;childrens,1,unverified
+Ender's Game,Orson Scott Card,1985,176,544,science_fiction,drama;childrens,1,unverified
+Neuromancer,William Gibson,1984,148,459,science_fiction,drama;childrens,1,unverified
+Snow Crash,Neal Stephenson,1992,275,850,science_fiction,drama;childrens,1,unverified
+Cryptonomicon,Neal Stephenson,1999,495,1530,,drama,1,unverified
+The Left Hand of Darkness,Ursula K. Le Guin,1969,165,510,science_fiction,drama;childrens,1,unverified
+The Dispossessed,Ursula K. Le Guin,1974,220,680,science_fiction,drama;childrens,1,unverified
+Hyperion,Dan Simmons,1989,275,850,science_fiction,drama;childrens,1,unverified
+Do Androids Dream of Electric Sheep?,Philip K. Dick,1968,137,425,science_fiction,drama;childrens,1,unverified
+The Man in the High Castle,Philip K. Dick,1962,137,425,science_fiction,drama;childrens,1,unverified
+Ubik,Philip K. Dick,1969,121,374,science_fiction,drama;childrens,1,unverified
+2001: A Space Odyssey,Arthur C. Clarke,1968,137,425,science_fiction,drama;childrens,1,unverified
+Rendezvous with Rama,Arthur C. Clarke,1973,137,425,science_fiction,drama;childrens,1,unverified
+Childhood's End,Arthur C. Clarke,1953,121,374,science_fiction,drama;childrens,1,unverified
+Stranger in a Strange Land,Robert A. Heinlein,1961,275,850,science_fiction,drama;childrens,1,unverified
+Starship Troopers,Robert A. Heinlein,1959,154,476,science_fiction,drama;childrens,1,unverified
+The Moon Is a Harsh Mistress,Robert A. Heinlein,1966,220,680,science_fiction,drama;childrens,1,unverified
+The Hitchhiker's Guide to the Galaxy,Douglas Adams,1979,110,340,science_fiction,drama;childrens,1,unverified
+The Martian,Andy Weir,2011,220,680,science_fiction,drama;childrens,1,unverified
+Project Hail Mary,Andy Weir,2021,264,816,science_fiction,drama;childrens,1,unverified
+Ready Player One,Ernest Cline,2011,220,680,science_fiction,drama;childrens,1,unverified
+The Three-Body Problem,Liu Cixin,2008,220,680,science_fiction,drama;childrens,1,unverified
+Leviathan Wakes,James S. A. Corey,2011,319,986,science_fiction,drama;childrens,1,unverified
+Red Rising,Pierce Brown,2014,220,680,science_fiction,drama;childrens,1,unverified
+Children of Time,Adrian Tchaikovsky,2015,330,1020,science_fiction,drama;childrens,1,unverified
+Station Eleven,Emily St. John Mandel,2014,181,561,,drama,1,unverified
+Klara and the Sun,Kazuo Ishiguro,2021,165,510,,drama,1,unverified
+Never Let Me Go,Kazuo Ishiguro,2005,165,510,,drama,1,unverified
+The Handmaid's Tale,Margaret Atwood,1985,181,561,science_fiction,drama;childrens,1,unverified
+Oryx and Crake,Margaret Atwood,2003,220,680,science_fiction,drama;childrens,1,unverified
+Annihilation,Jeff VanderMeer,2014,110,340,,drama,1,unverified
+Kindred,Octavia E. Butler,1979,165,510,,drama,1,unverified
+Parable of the Sower,Octavia E. Butler,1993,181,561,science_fiction,drama;childrens,1,unverified
+Recursion,Blake Crouch,2019,181,561,science_fiction,drama;childrens,1,unverified
+Dark Matter,Blake Crouch,2016,192,595,science_fiction,drama;childrens,1,unverified
+The Hunger Games,Suzanne Collins,2008,209,646,,drama,1,unverified
+Catching Fire,Suzanne Collins,2009,220,680,,drama,1,unverified
+Mockingjay,Suzanne Collins,2010,220,680,,drama,1,unverified
+Divergent,Veronica Roth,2011,264,816,,drama,1,unverified
+The Maze Runner,James Dashner,2009,209,646,,drama,1,unverified
+Jurassic Park,Michael Crichton,1990,247,765,,drama,1,unverified
+Gone Girl,Gillian Flynn,2012,231,714,thriller,drama;childrens,1,unverified
+Sharp Objects,Gillian Flynn,2006,165,510,thriller,drama;childrens,1,unverified
+The Girl on the Train,Paula Hawkins,2015,220,680,thriller,drama;childrens,1,unverified
+The Girl with the Dragon Tattoo,Stieg Larsson,2005,330,1020,thriller,drama;childrens,1,unverified
+The Da Vinci Code,Dan Brown,2003,330,1020,thriller,drama;childrens,1,unverified
+Angels & Demons,Dan Brown,2000,330,1020,thriller,drama;childrens,1,unverified
+Inferno,Dan Brown,2013,330,1020,thriller,drama;childrens,1,unverified
+The Silence of the Lambs,Thomas Harris,1988,192,595,thriller,drama;childrens,1,unverified
+Red Dragon,Thomas Harris,1981,220,680,thriller,drama;childrens,1,unverified
+The Talented Mr. Ripley,Patricia Highsmith,1955,165,510,thriller,drama;childrens,1,unverified
+The Silent Patient,Alex Michaelides,2019,181,561,thriller,drama;childrens,1,unverified
+The Woman in the Window,A. J. Finn,2018,247,765,thriller,drama;childrens,1,unverified
+Behind Closed Doors,B. A. Paris,2016,165,510,thriller,drama;childrens,1,unverified
+The Guest List,Lucy Foley,2020,192,595,,drama,1,unverified
+Big Little Lies,Liane Moriarty,2014,247,765,,drama,1,unverified
+The Bourne Identity,Robert Ludlum,1980,330,1020,thriller,drama;childrens,1,unverified
+The Hunt for Red October,Tom Clancy,1984,247,765,thriller,drama;childrens,1,unverified
+The Day of the Jackal,Frederick Forsyth,1971,220,680,thriller,drama;childrens,1,unverified
+The Firm,John Grisham,1991,247,765,thriller,drama;childrens,1,unverified
+The Pelican Brief,John Grisham,1992,247,765,thriller,drama;childrens,1,unverified
+A Time to Kill,John Grisham,1989,275,850,thriller,drama;childrens,1,unverified
+Killing Floor,Lee Child,1997,275,850,thriller,drama;childrens,1,unverified
+And Then There Were None,Agatha Christie,1939,137,425,mystery_crime,drama;childrens,1,unverified
+Murder on the Orient Express,Agatha Christie,1934,137,425,mystery_crime,drama;childrens,1,unverified
+The Murder of Roger Ackroyd,Agatha Christie,1926,137,425,mystery_crime,drama;childrens,1,unverified
+Death on the Nile,Agatha Christie,1937,192,595,mystery_crime,drama;childrens,1,unverified
+The A.B.C. Murders,Agatha Christie,1936,137,425,mystery_crime,drama;childrens,1,unverified
+The Mysterious Affair at Styles,Agatha Christie,1920,137,425,mystery_crime,drama;childrens,1,unverified
+The Hound of the Baskervilles,Arthur Conan Doyle,1902,137,425,mystery_crime,drama,1,unverified
+A Study in Scarlet,Arthur Conan Doyle,1887,82,255,mystery_crime,drama,1,unverified
+The Adventures of Sherlock Holmes,Arthur Conan Doyle,1892,165,510,mystery_crime,drama,1,unverified
+The Maltese Falcon,Dashiell Hammett,1930,121,374,mystery_crime,drama;childrens,1,unverified
+The Big Sleep,Raymond Chandler,1939,137,425,mystery_crime,drama;childrens,1,unverified
+The Moonstone,Wilkie Collins,1868,275,850,mystery_crime,drama;childrens,1,unverified
+The Woman in White,Wilkie Collins,1859,330,1020,,drama,1,unverified
+The Name of the Rose,Umberto Eco,1980,275,850,,drama,1,unverified
+In the Woods,Tana French,2007,275,850,mystery_crime,drama;childrens,1,unverified
+The Thursday Murder Club,Richard Osman,2020,209,646,mystery_crime,drama;childrens,1,unverified
+A Gentleman in Moscow,Amor Towles,2016,253,782,,drama,1,unverified
+Wolf Hall,Hilary Mantel,2009,357,1105,,drama,1,unverified
+The Pillars of the Earth,Ken Follett,1989,550,1700,historical_fiction,drama,1,unverified
+All the Light We Cannot See,Anthony Doerr,2014,291,901,historical_fiction,drama,1,unverified
+The Nightingale,Kristin Hannah,2015,247,765,historical_fiction,drama,1,unverified
+The Book Thief,Markus Zusak,2005,302,935,,drama,1,unverified
+The Kite Runner,Khaled Hosseini,2003,203,629,,drama,1,unverified
+A Thousand Splendid Suns,Khaled Hosseini,2007,220,680,,drama,1,unverified
+The Help,Kathryn Stockett,2009,247,765,,drama,1,unverified
+Gone with the Wind,Margaret Mitchell,1936,550,1700,,drama,1,unverified
+Outlander,Diana Gabaldon,1991,440,1360,,drama,1,unverified
+The Seven Husbands of Evelyn Hugo,Taylor Jenkins Reid,2017,220,680,,drama,1,unverified
+Where the Crawdads Sing,Delia Owens,2018,203,629,,drama,1,unverified
+The Midnight Library,Matt Haig,2020,165,510,,drama,1,unverified
+Normal People,Sally Rooney,2018,148,459,,drama,1,unverified
+A Little Life,Hanya Yanagihara,2015,440,1360,,drama,1,unverified
+The Goldfinch,Donna Tartt,2013,429,1326,,drama,1,unverified
+The Secret History,Donna Tartt,1992,286,884,,drama,1,unverified
+Life of Pi,Yann Martel,2001,176,544,,drama,1,unverified
+The Remains of the Day,Kazuo Ishiguro,1989,137,425,,drama,1,unverified
+Atonement,Ian McEwan,2001,192,595,,drama,1,unverified
+Cloud Atlas,David Mitchell,2004,286,884,,drama,1,unverified
+The Road,Cormac McCarthy,2006,159,493,,drama,1,unverified
+No Country for Old Men,Cormac McCarthy,2005,165,510,,drama,1,unverified
+Americanah,Chimamanda Ngozi Adichie,2013,264,816,,drama,1,unverified
+Half of a Yellow Sun,Chimamanda Ngozi Adichie,2006,236,731,,drama,1,unverified
+Pachinko,Min Jin Lee,2017,275,850,,drama,1,unverified
+Educated,Tara Westover,2018,192,595,biography_memoir,drama,1,unverified
+Becoming,Michelle Obama,2018,247,765,biography_memoir,drama,1,unverified
+Born a Crime,Trevor Noah,2016,165,510,biography_memoir,drama,1,unverified
+I Know Why the Caged Bird Sings,Maya Angelou,1969,165,510,biography_memoir,drama,1,unverified
+The Diary of a Young Girl,Anne Frank,1947,165,510,biography_memoir,drama,1,unverified
+Long Walk to Freedom,Nelson Mandela,1994,412,1275,biography_memoir,drama,1,unverified
+Steve Jobs,Walter Isaacson,2011,357,1105,biography_memoir,drama,1,unverified
+The Glass Castle,Jeannette Walls,2005,165,510,biography_memoir,drama,1,unverified
+Wild,Cheryl Strayed,2012,176,544,biography_memoir,drama,1,unverified
+Into the Wild,Jon Krakauer,1996,137,425,,drama,1,unverified
+Unbroken,Laura Hillenbrand,2010,275,850,,drama,1,unverified
+Seabiscuit,Laura Hillenbrand,2001,220,680,,drama,1,unverified
+Sapiens,Yuval Noah Harari,2011,247,765,history,drama,1,unverified
+Homo Deus,Yuval Noah Harari,2015,247,765,,drama,1,unverified
+21 Lessons for the 21st Century,Yuval Noah Harari,2018,220,680,,drama,1,unverified
+"Guns, Germs, and Steel",Jared Diamond,1997,264,816,history,drama,1,unverified
+Collapse,Jared Diamond,2005,319,986,,drama,1,unverified
+A Brief History of Time,Stephen Hawking,1988,110,340,science_nature,drama,1,unverified
+The Selfish Gene,Richard Dawkins,1976,192,595,science_nature,drama,1,unverified
+Cosmos,Carl Sagan,1980,220,680,science_nature,drama,1,unverified
+Pale Blue Dot,Carl Sagan,1994,220,680,science_nature,drama,1,unverified
+The Emperor of All Maladies,Siddhartha Mukherjee,2010,330,1020,science_nature,drama,1,unverified
+Astrophysics for People in a Hurry,Neil deGrasse Tyson,2017,121,374,science_nature,drama,1,unverified
+The Immortal Life of Henrietta Lacks,Rebecca Skloot,2010,209,646,,drama,1,unverified
+Silent Spring,Rachel Carson,1962,192,595,science_nature,drama,1,unverified
+On the Origin of Species,Charles Darwin,1859,275,850,science_nature,drama,1,unverified
+Bad Blood,John Carreyrou,2018,192,595,,drama,1,unverified
+A Short History of Nearly Everything,Bill Bryson,2003,302,935,science_nature,drama,1,unverified
+The Righteous Mind,Jonathan Haidt,2012,247,765,,drama,1,unverified
+"Thinking, Fast and Slow",Daniel Kahneman,2011,275,850,psychology,drama,1,unverified
+Man's Search for Meaning,Viktor E. Frankl,1946,93,289,psychology,drama,1,unverified
+The Body Keeps the Score,Bessel van der Kolk,2014,247,765,psychology,drama,1,unverified
+Quiet,Susan Cain,2012,181,561,,drama,1,unverified
+Grit,Angela Duckworth,2016,181,561,,drama,1,unverified
+Predictably Irrational,Dan Ariely,2008,165,510,,drama,1,unverified
+Flow,Mihaly Csikszentmihalyi,1990,165,510,psychology,drama,1,unverified
+Atomic Habits,James Clear,2018,176,544,self_help,drama,1,unverified
+The 7 Habits of Highly Effective People,Stephen R. Covey,1989,220,680,self_help,drama,1,unverified
+How to Win Friends and Influence People,Dale Carnegie,1936,154,476,self_help,drama,1,unverified
+The Subtle Art of Not Giving a F*ck,Mark Manson,2016,121,374,self_help,drama,1,unverified
+The Power of Now,Eckhart Tolle,1997,126,391,,drama,1,unverified
+Daring Greatly,Brené Brown,2012,165,510,,drama,1,unverified
+Deep Work,Cal Newport,2016,165,510,,drama,1,unverified
+Can't Hurt Me,David Goggins,2018,198,612,,drama,1,unverified
+The Four Agreements,Don Miguel Ruiz,1997,82,255,,drama,1,unverified
+The 5 AM Club,Robin Sharma,2018,165,510,,drama,1,unverified
+Rich Dad Poor Dad,Robert T. Kiyosaki,1997,137,425,business_money,drama,1,unverified
+The Lean Startup,Eric Ries,2011,165,510,business_money,drama,1,unverified
+Zero to One,Peter Thiel,2014,121,374,business_money,drama,1,unverified
+Good to Great,Jim Collins,2001,176,544,business_money,drama,1,unverified
+The Psychology of Money,Morgan Housel,2020,137,425,business_money,drama,1,unverified
+Think and Grow Rich,Napoleon Hill,1937,137,425,,drama,1,unverified
+The Intelligent Investor,Benjamin Graham,1949,330,1020,business_money,drama,1,unverified
+Principles,Ray Dalio,2017,330,1020,,drama,1,unverified
+Shoe Dog,Phil Knight,2016,220,680,,drama,1,unverified
+Start with Why,Simon Sinek,2009,137,425,,drama,1,unverified
+The Prince,Niccolò Machiavelli,1532,82,255,,drama,1,unverified
+The Art of War,Sun Tzu,,82,255,,drama,1,unverified
+Meditations,Marcus Aurelius,,137,425,philosophy_religion,drama,1,unverified
+Thus Spoke Zarathustra,Friedrich Nietzsche,1883,192,595,philosophy_religion,drama,1,unverified
+Beyond Good and Evil,Friedrich Nietzsche,1886,137,425,philosophy_religion,drama,1,unverified
+The Myth of Sisyphus,Albert Camus,1942,82,255,,drama,1,unverified
+Sophie's World,Jostein Gaarder,1991,275,850,,drama,1,unverified
+Mere Christianity,C. S. Lewis,1952,137,425,christian_faith,drama,1,unverified
+The Screwtape Letters,C. S. Lewis,1942,110,340,,drama,1,unverified
+The Purpose Driven Life,Rick Warren,2002,192,595,christian_faith,drama,1,unverified
+The Pilgrim's Progress,John Bunyan,1678,165,510,,drama,1,unverified
+The Wealth of Nations,Adam Smith,1776,495,1530,,drama,1,unverified
+The Communist Manifesto,Karl Marx,1848,55,170,politics_society,drama,1,unverified
+Capital in the Twenty-First Century,Thomas Piketty,2013,385,1190,,drama,1,unverified
+The Second Sex,Simone de Beauvoir,1949,440,1360,,drama,1,unverified
+Between the World and Me,Ta-Nehisi Coates,2015,88,272,,drama,1,unverified
+The New Jim Crow,Michelle Alexander,2010,165,510,,drama,1,unverified
+Why Nations Fail,Daron Acemoglu,2012,275,850,,drama,1,unverified
+Persepolis,Marjane Satrapi,2000,82,255,graphic_novels,drama,1,unverified
+Maus,Art Spiegelman,1986,165,510,graphic_novels,drama,1,unverified
+Watchmen,Alan Moore,1986,220,680,graphic_novels,drama,1,unverified
+V for Vendetta,Alan Moore,1988,165,510,graphic_novels,drama,1,unverified
+Saga,Brian K. Vaughan,2012,82,255,graphic_novels,drama,1,unverified
+Fun Home,Alison Bechdel,2006,132,408,graphic_novels,drama,1,unverified
+Heartstopper,Alice Oseman,2019,165,510,graphic_novels,drama,1,unverified
+Eat Pray Love,Elizabeth Gilbert,2006,192,595,,drama,1,unverified
+A Walk in the Woods,Bill Bryson,1998,165,510,travel,drama,1,unverified
+Into Thin Air,Jon Krakauer,1997,192,595,,drama,1,unverified
+Under the Tuscan Sun,Frances Mayes,1996,165,510,,drama,1,unverified
+A Year in Provence,Peter Mayle,1989,137,425,,drama,1,unverified
+"Salt, Fat, Acid, Heat",Samin Nosrat,2017,247,765,food_cooking,drama,1,unverified
+Kitchen Confidential,Anthony Bourdain,2000,176,544,,drama,1,wikidata
+Mastering the Art of French Cooking,Julia Child,1961,385,1190,food_cooking,drama,1,unverified
+Jerusalem,Yotam Ottolenghi,2012,176,544,food_cooking,drama,1,unverified
+The Story of Art,E. H. Gombrich,1950,330,1020,,drama,1,unverified
+Ways of Seeing,John Berger,1972,93,289,,drama,1,wikidata
+Steal Like an Artist,Austin Kleon,2012,88,272,,drama,1,wikidata
+Wonder,R. J. Palacio,2012,176,544,,drama,1,wikidata
+The Fault in Our Stars,John Green,2012,176,544,,drama,1,wikidata
+Looking for Alaska,John Green,2005,137,425,,drama,1,wikidata
+Paper Towns,John Green,2008,165,510,,drama,1,wikidata
+Twilight,Stephenie Meyer,2005,275,850,,drama,1,wikidata
+Eleanor & Park,Rainbow Rowell,2013,176,544,,drama,1,wikidata
+The Perks of Being a Wallflower,Stephen Chbosky,1999,121,374,,drama,1,wikidata
+Thirteen Reasons Why,Jay Asher,2007,165,510,,drama,1,wikidata
+The Hate U Give,Angie Thomas,2017,247,765,,drama,1,wikidata
+Speak,Laurie Halse Anderson,1999,110,340,,drama,1,wikidata
+The Giver,Lois Lowry,1993,110,340,,drama,1,wikidata
+Holes,Louis Sachar,1998,132,408,,drama,1,wikidata
+Hatchet,Gary Paulsen,1987,110,340,,drama,1,wikidata
+Charlotte's Web,E. B. White,1952,110,340,childrens,drama,1,wikidata
+Matilda,Roald Dahl,1988,137,425,childrens,drama,1,unverified
+Charlie and the Chocolate Factory,Roald Dahl,1964,99,306,childrens,drama,1,wikidata
+James and the Giant Peach,Roald Dahl,1961,82,255,childrens,drama,1,wikidata
+The BFG,Roald Dahl,1982,121,374,childrens,drama,1,wikidata
+The Very Hungry Caterpillar,Eric Carle,1969,14,44,childrens,drama,1,wikidata
+Where the Wild Things Are,Maurice Sendak,1963,22,68,childrens,drama,1,wikidata
+Green Eggs and Ham,Dr. Seuss,1960,34,105,childrens,drama,1,wikidata
+The Cat in the Hat,Dr. Seuss,1957,33,103,childrens,drama,1,wikidata
+Goodnight Moon,Margaret Wise Brown,1947,16,51,childrens,drama,1,wikidata
+The Gruffalo,Julia Donaldson,1999,17,54,childrens,drama,1,wikidata
+Bridge to Terabithia,Katherine Paterson,1977,110,340,,drama,1,wikidata
+A Wrinkle in Time,Madeleine L'Engle,1962,137,425,,drama,1,wikidata
+Winnie-the-Pooh,A. A. Milne,1926,88,272,childrens,drama,1,wikidata
+The Phantom Tollbooth,Norton Juster,1961,137,425,,drama,1,wikidata
+Pet Sematary,Stephen King,1983,247,765,horror,drama;childrens,1,wikidata
+The Shining,Stephen King,1977,247,765,horror,drama;childrens,1,wikidata
+It,Stephen King,1986,605,1870,horror,drama;childrens,1,wikidata
+Carrie,Stephen King,1974,137,425,horror,drama;childrens,1,wikidata
+Misery,Stephen King,1987,192,595,horror,drama;childrens,1,wikidata
+The Stand,Stephen King,1978,605,1870,,drama,1,wikidata
+'Salem's Lot,Stephen King,1975,247,765,horror,drama;childrens,1,wikidata
+The Haunting of Hill House,Shirley Jackson,1959,137,425,horror,drama;childrens,1,wikidata
+We Have Always Lived in the Castle,Shirley Jackson,1962,110,340,,drama,1,wikidata
+Interview with the Vampire,Anne Rice,1976,192,595,horror,drama;childrens,1,wikidata
+Rosemary's Baby,Ira Levin,1967,137,425,horror,drama;childrens,1,wikidata
+The Exorcist,William Peter Blatty,1971,192,595,horror,drama;childrens,1,wikidata
+Mexican Gothic,Silvia Moreno-Garcia,2020,165,510,horror,drama;childrens,1,wikidata
+House of Leaves,Mark Z. Danielewski,2000,385,1190,,drama,1,wikidata
+Bird Box,Josh Malerman,2014,148,459,,drama,1,wikidata
+Me Before You,Jojo Moyes,2012,247,765,romance,drama,1,unverified
+Beach Read,Emily Henry,2020,203,629,romance,drama,1,wikidata
+Book Lovers,Emily Henry,2022,209,646,romance,drama,1,wikidata
+It Ends with Us,Colleen Hoover,2016,209,646,romance,drama,1,wikidata
+The Notebook,Nicholas Sparks,1996,110,340,romance,drama,1,wikidata
+The Hating Game,Sally Thorne,2016,209,646,romance,drama,1,wikidata
+The Love Hypothesis,Ali Hazelwood,2021,209,646,romance,drama,1,unverified
+"Red, White & Royal Blue",Casey McQuiston,2019,231,714,romance,drama,1,wikidata
+The Kiss Quotient,Helen Hoang,2018,176,544,romance,drama,1,wikidata
+Fifty Shades of Grey,E. L. James,2011,275,850,romance,drama,1,wikidata
+Bridget Jones's Diary,Helen Fielding,1996,176,544,,drama,1,wikidata
+Three Men in a Boat,Jerome K. Jerome,1889,110,340,,drama,1,wikidata
+Bossypants,Tina Fey,2011,154,476,,drama,1,unverified
+Me Talk Pretty One Day,David Sedaris,2000,148,459,,drama,1,wikidata
+Leaves of Grass,Walt Whitman,1855,247,765,poetry,drama,1,wikidata
+Milk and Honey,Rupi Kaur,2014,110,340,poetry,drama,1,wikidata
+The Waste Land,T. S. Eliot,1922,44,136,poetry,drama,1,wikidata
+Ariel,Sylvia Plath,1965,49,153,poetry,drama,1,wikidata
+Howl,Allen Ginsberg,1956,33,102,poetry,drama,1,unverified
+Death of a Salesman,Arthur Miller,1949,82,255,drama,,1,wikidata
+The Crucible,Arthur Miller,1953,82,255,drama,,1,unverified
+A Streetcar Named Desire,Tennessee Williams,1947,82,255,drama,,1,wikidata
+Waiting for Godot,Samuel Beckett,1953,55,170,drama,,1,wikidata
+A Doll's House,Henrik Ibsen,1879,55,170,drama,,1,wikidata
+Pygmalion,George Bernard Shaw,1913,66,204,drama,,1,wikidata
+Our Town,Thornton Wilder,1938,55,170,drama,,1,wikidata
+Interpreter of Maladies,Jhumpa Lahiri,1999,110,340,short_stories,drama,1,wikidata

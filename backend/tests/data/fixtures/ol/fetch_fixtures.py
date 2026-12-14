@@ -31,6 +31,10 @@ WORKS = {  # slug: (title, author)
     "treasure-island": ("Treasure Island", "Robert Louis Stevenson"), "les-miserables": ("Les Miserables", "Victor Hugo"),
     "maus": ("Maus", "Art Spiegelman"), "dune": ("Dune", "Frank Herbert"),
     "very-hungry-caterpillar": ("The Very Hungry Caterpillar", "Eric Carle"), "oliver-twist": ("Oliver Twist", "Charles Dickens"),
+    # foreign-titled works whose English editions carry the English title, and retellings that borrow a famous title
+    "les-trois-mousquetaires": ("Les trois Mousquetaires", "Alexandre Dumas"), "vingt-mille-lieues": ("Vingt mille lieues sous les mers", "Jules Verne"),
+    "tour-du-monde": ("Le Tour du Monde en Quatre-Vingts Jours", "Jules Verne"), "monte-cristo": ("The Count of Monte Cristo", "Alexandre Dumas"),
+    "retelling-monte-cristo": ("The Count of Monte Cristo", "Karen Holmes"), "retelling-around-the-world": ("Around the World", "Jane Bingham"),
 }
 DOC_FIELDS = ("key,title,author_name,author_key,first_publish_year,number_of_pages_median,subject,language,edition_count,cover_i,"
               "publish_year,ratings_count")

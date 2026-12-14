@@ -1,0 +1,2386 @@
+{
+ "doc": {
+  "author_key": [
+   "OL113611A"
+  ],
+  "author_name": [
+   "Jules Verne"
+  ],
+  "cover_i": 6573517,
+  "edition_count": 384,
+  "first_publish_year": 1870,
+  "key": "/works/OL1099280W",
+  "language": [
+   "tur",
+   "fre",
+   "spa",
+   "ita",
+   "ger",
+   "yid",
+   "hun",
+   "chi",
+   "eng",
+   "guj",
+   "vie",
+   "rus",
+   "pol"
+  ],
+  "number_of_pages_median": 324,
+  "publish_year": [
+   1870,
+   1871,
+   1873,
+   1875,
+   1883,
+   1892,
+   1900,
+   1902,
+   1912,
+   1916,
+   1917,
+   1920,
+   1922,
+   1925,
+   1928,
+   1932,
+   1935,
+   1936,
+   1937,
+   1946,
+   1949,
+   1950,
+   1952,
+   1953,
+   1954,
+   1955,
+   1956,
+   1957,
+   1958,
+   1960,
+   1962,
+   1963,
+   1964,
+   1965,
+   1966,
+   1967,
+   1968,
+   1969,
+   1971,
+   1972,
+   1973,
+   1974,
+   1975,
+   1976,
+   1977,
+   1978,
+   1979,
+   1980,
+   1981,
+   1982,
+   1983,
+   1984,
+   1985,
+   1986,
+   1987,
+   1989,
+   1990,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2023,
+   2024,
+   2025
+  ],
+  "ratings_count": 72,
+  "subject": [
+   "Toy and movable books",
+   "Fiction",
+   "Specimens",
+   "Underwater exploration",
+   "French language",
+   "Submarine boats",
+   "Translations from French",
+   "Submarines",
+   "Children's stories, French",
+   "Underwater exploration in fiction",
+   "Sea stories",
+   "Adaptations",
+   "Open Library Staff Picks",
+   "Children's stories, English",
+   "Submarinos",
+   "Science fiction",
+   "Submarines (Ships)",
+   "Adventure stories",
+   "French fiction",
+   "French Adventure stories",
+   "Juvenile fiction",
+   "Translations into English",
+   "Verne, Jules,",
+   "Ficción juvenil",
+   "Exploraciones submarinas",
+   "Long Now Manual for Civilization",
+   "Adventure and adventurers",
+   "French Science fiction",
+   "Reading Level-Grade 11",
+   "Reading Level-Grade 10",
+   "Reading Level-Grade 12",
+   "Continental european fiction (fictional works by one author)",
+   "Fiction, fantasy, general",
+   "Fiction, action & adventure",
+   "Fiction, sea stories",
+   "Fiction, science fiction, general",
+   "Children's fiction",
+   "Submarines (ships), fiction",
+   "Literature and fiction, juvenile",
+   "Juvenile literature",
+   "Ship captains",
+   "Walt Disney",
+   "Movies",
+   "Adventure",
+   "Films",
+   "Disney",
+   "Classic Literature",
+   "Thriller",
+   "Science Fiction & Fantasy",
+   "Maritime fiction",
+   "Comics & graphic novels, science fiction",
+   "Readers",
+   "Sea",
+   "Adventure and adventurers, fiction",
+   "Readers for new literates",
+   "Romance literature",
+   "Underwater exploration, fiction",
+   "High interest-low vocabulary books",
+   "Récits de mer",
+   "Sous-marins",
+   "Romans, nouvelles",
+   "Anglais (Langue)",
+   "Lectures et morceaux choisis pour nouveaux alphabétisés",
+   "Livres de lecture facile",
+   "Illustraties",
+   "Frans",
+   "Motion pictures",
+   "Young adult fiction"
+  ],
+  "title": "Vingt mille lieues sous les mers"
+ },
+ "editions": [
+  {
+   "covers": [
+    15225616,
+    15225619,
+    15225618,
+    15225617,
+    -1
+   ],
+   "isbn_13": [
+    "9781774022382"
+   ],
+   "key": "/books/OL62083263M",
+   "number_of_pages": 501,
+   "physical_format": "Hardcover",
+   "publish_date": "2025",
+   "publishers": [
+    "Paper Mill Press"
+   ],
+   "title": "Twenty Thousand Leagues Under The Sea"
+  },
+  {
+   "covers": [
+    15131415
+   ],
+   "isbn_13": [
+    "9783649646082"
+   ],
+   "key": "/books/OL60464236M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "physical_format": "hardcover",
+   "publish_date": "2023",
+   "publishers": [
+    "Coppenrath"
+   ],
+   "title": "20000 Meilen unter den Meeren"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10812740A"
+    }
+   ],
+   "covers": [
+    14846002
+   ],
+   "isbn_13": [
+    "9782848100203"
+   ],
+   "key": "/books/OL50978054M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 58,
+   "physical_format": "Paperback",
+   "publish_date": "2004-08-19",
+   "publishers": [
+    "Emmanuel Proust"
+   ],
+   "title": "Voyage sous les eaux"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781502849700"
+   ],
+   "key": "/books/OL54899838M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 338,
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea : Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781787247697"
+   ],
+   "key": "/books/OL51035705M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Bollinger, Max"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781172318759"
+   ],
+   "key": "/books/OL51317184M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781459011700"
+   ],
+   "key": "/books/OL51317332M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2009",
+   "publishers": [
+    "General Books LLC"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781446522004"
+   ],
+   "key": "/books/OL51317699M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2011",
+   "publishers": [
+    "Read Books"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781281857842"
+   ],
+   "key": "/books/OL51317962M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781236727169"
+   ],
+   "key": "/books/OL51318059M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2013",
+   "publishers": [
+    "General Books LLC"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL13633616A"
+    },
+    {
+     "key": "/authors/OL1482044A"
+    },
+    {
+     "key": "/authors/OL2624136A"
+    }
+   ],
+   "isbn_13": [
+    "9781909829060"
+   ],
+   "key": "/books/OL51319660M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "Four Corners Books"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781448619542"
+   ],
+   "key": "/books/OL51327603M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2009",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781500807863"
+   ],
+   "key": "/books/OL51328245M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty-Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781500785611"
+   ],
+   "key": "/books/OL51328826M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781500808686"
+   ],
+   "key": "/books/OL51328830M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781500808662"
+   ],
+   "key": "/books/OL51330644M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty-Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781500130275"
+   ],
+   "key": "/books/OL51330650M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL8192535A"
+    }
+   ],
+   "isbn_13": [
+    "9781499611496"
+   ],
+   "key": "/books/OL51331233M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781492729143"
+   ],
+   "key": "/books/OL51331310M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2013",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL6657689A"
+    }
+   ],
+   "isbn_13": [
+    "9781548448592"
+   ],
+   "key": "/books/OL51332696M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL8241225A"
+    }
+   ],
+   "covers": [
+    15587917
+   ],
+   "isbn_13": [
+    "9781974392773"
+   ],
+   "key": "/books/OL51332776M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 166,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781978365766"
+   ],
+   "key": "/books/OL51333019M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781983786938"
+   ],
+   "key": "/books/OL51333036M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL8241225A"
+    }
+   ],
+   "isbn_13": [
+    "9781986841115"
+   ],
+   "key": "/books/OL51333084M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781512382570"
+   ],
+   "key": "/books/OL51333207M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL8027660A"
+    },
+    {
+     "key": "/authors/OL8130608A"
+    }
+   ],
+   "isbn_13": [
+    "9780756940522"
+   ],
+   "key": "/books/OL51333217M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2001",
+   "publishers": [
+    "Perfection Learning Corporation"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781720780267"
+   ],
+   "key": "/books/OL51333444M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781533593429"
+   ],
+   "key": "/books/OL51333451M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781522201281"
+   ],
+   "key": "/books/OL51333491M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Repressed Publishing LLC"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL8241225A"
+    }
+   ],
+   "isbn_13": [
+    "9781973996019"
+   ],
+   "key": "/books/OL51333600M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL8241225A"
+    }
+   ],
+   "isbn_13": [
+    "9781981998050"
+   ],
+   "key": "/books/OL51333608M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781502888518"
+   ],
+   "key": "/books/OL51333720M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL8241225A"
+    },
+    {
+     "key": "/authors/OL8344990A"
+    },
+    {
+     "key": "/authors/OL8344991A"
+    }
+   ],
+   "isbn_13": [
+    "9781984095961"
+   ],
+   "key": "/books/OL51333871M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL8349355A"
+    }
+   ],
+   "isbn_13": [
+    "9781986963640"
+   ],
+   "key": "/books/OL51333929M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL4436468A"
+    }
+   ],
+   "isbn_13": [
+    "9781717363312"
+   ],
+   "key": "/books/OL51333975M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781515280606"
+   ],
+   "key": "/books/OL51334005M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781523347902"
+   ],
+   "key": "/books/OL51334038M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781519300782"
+   ],
+   "key": "/books/OL51334043M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL8241225A"
+    }
+   ],
+   "isbn_13": [
+    "9781544652375"
+   ],
+   "key": "/books/OL51334111M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL8241225A"
+    }
+   ],
+   "isbn_13": [
+    "9781544255736"
+   ],
+   "key": "/books/OL51334116M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1870",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL8262446A"
+    }
+   ],
+   "isbn_13": [
+    "9781535256421"
+   ],
+   "key": "/books/OL51334363M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781534806252"
+   ],
+   "key": "/books/OL51334374M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781725010529"
+   ],
+   "key": "/books/OL51334413M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781548624699"
+   ],
+   "key": "/books/OL51334457M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781320734066"
+   ],
+   "key": "/books/OL51334518M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "Blurb"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781723366628"
+   ],
+   "key": "/books/OL51334729M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781723365676"
+   ],
+   "key": "/books/OL51334735M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781721880300"
+   ],
+   "key": "/books/OL51334807M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781986819909"
+   ],
+   "key": "/books/OL51334809M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "covers": [
+    14891090
+   ],
+   "key": "/books/OL50985813M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 252,
+   "publish_date": "1950",
+   "publishers": [
+    "Dean & Son Ltd"
+   ],
+   "title": "Twenty Thousand Leagues Under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "covers": [
+    14916256
+   ],
+   "key": "/books/OL51002413M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 432,
+   "publish_date": "1960",
+   "publishers": [
+    "Scribner's"
+   ],
+   "title": "Twenty Thousand Leagues Under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781665934268"
+   ],
+   "key": "/books/OL51054180M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "Simon & Schuster Children's Publishing"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781665934282"
+   ],
+   "key": "/books/OL51097744M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "Simon & Schuster Children's Publishing"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781665934275"
+   ],
+   "key": "/books/OL51103061M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "Simon & Schuster Children's Publishing"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "key": "/books/OL51154174M",
+   "publish_date": "1962",
+   "publishers": [
+    "MacMillan"
+   ],
+   "title": "Twenty thousand leagues under the sea."
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9780900948183"
+   ],
+   "key": "/books/OL51171091M",
+   "publish_date": "1968",
+   "publishers": [
+    "Heron"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798702680774"
+   ],
+   "key": "/books/OL48294500M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798501351165"
+   ],
+   "key": "/books/OL48394902M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798711885405"
+   ],
+   "key": "/books/OL48405031M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798450318714"
+   ],
+   "key": "/books/OL49073663M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "key": "/books/OL47054797M",
+   "publish_date": "1993-01-01",
+   "publishers": [
+    "The World`s Best Reading / The Reader`s Digest Association; London"
+   ],
+   "title": "Twenty Thousand Leagues Under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "key": "/books/OL47066039M",
+   "publishers": [
+    "Ward, Lock & Co",
+    "THAMES"
+   ],
+   "title": "Twenty Thousand Leagues Under The Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781678699284"
+   ],
+   "key": "/books/OL46819972M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "covers": [
+    15084145
+   ],
+   "key": "/books/OL46974390M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 384,
+   "publish_date": "1957-01-01",
+   "publishers": [
+    "Heritage Press"
+   ],
+   "title": "Twenty Thousand Leagues Under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "key": "/books/OL45844491M",
+   "publish_date": "1932-01-01",
+   "publishers": [
+    "John C Winston Company"
+   ],
+   "title": "Twenty Thousand Leagues Under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "key": "/books/OL45903556M",
+   "publish_date": "1962-01-01",
+   "publishers": [
+    "MacMillan"
+   ],
+   "title": "Twenty thousand leagues under the sea."
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "key": "/books/OL45906086M",
+   "publish_date": "1969-01-01",
+   "publishers": [
+    "Dean"
+   ],
+   "title": "Twenty Thousand Leagues Under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "key": "/books/OL45621350M",
+   "publish_date": "1956-01-01",
+   "publishers": [
+    "Nelson Doubleday Inc",
+    "Heritage Press"
+   ],
+   "title": "Twenty Thousand Leagues Under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "key": "/books/OL45623458M",
+   "publish_date": "1916-01-01",
+   "publishers": [
+    "C. Scribner's Sons"
+   ],
+   "title": "Twenty thousand leagues under the sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "key": "/books/OL45754628M",
+   "publish_date": "1936-01-01",
+   "publishers": [
+    "Rand McNally"
+   ],
+   "title": "Twenty Thousand Leagues Under The Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "key": "/books/OL45796077M",
+   "publish_date": "1965-01-01",
+   "publishers": [
+    "Washington Square Press"
+   ],
+   "title": "Twenty thousand leagues under the sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798502206402"
+   ],
+   "key": "/books/OL42397631M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "key": "/books/OL45666268M",
+   "publish_date": "1956-01-01",
+   "publishers": [
+    "Heritage"
+   ],
+   "title": "Twenty Thousand Leagues Under The Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781083143471"
+   ],
+   "key": "/books/OL41389773M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781080511723"
+   ],
+   "key": "/books/OL41403942M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781730935114"
+   ],
+   "key": "/books/OL40556441M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781730948671"
+   ],
+   "key": "/books/OL40557167M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781520262321"
+   ],
+   "key": "/books/OL40572010M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798568587835"
+   ],
+   "key": "/books/OL40146905M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798766154150"
+   ],
+   "key": "/books/OL40174939M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798504416380"
+   ],
+   "key": "/books/OL40187361M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "covers": [
+    12786513
+   ],
+   "isbn_13": [
+    "9781604596496"
+   ],
+   "key": "/books/OL38242567M",
+   "number_of_pages": 312,
+   "physical_format": "paperback",
+   "publish_date": "Mar 26, 2009",
+   "publishers": [
+    "Wilder Publications"
+   ],
+   "title": "Twenty Thousand Leagues Under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781306335829"
+   ],
+   "key": "/books/OL38281470M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2012",
+   "publishers": [
+    "Dover Publications, Incorporated"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9780486824918"
+   ],
+   "key": "/books/OL38381973M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Dover Publications, Incorporated"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798463782571"
+   ],
+   "key": "/books/OL36543987M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798787402278"
+   ],
+   "key": "/books/OL39444463M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL8548181A"
+    }
+   ],
+   "covers": [
+    12046109
+   ],
+   "isbn_13": [
+    "9781774021712"
+   ],
+   "key": "/books/OL34678539M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 512,
+   "physical_format": "paperback",
+   "publish_date": "May 20, 2020",
+   "publishers": [
+    "Paper Mill Press"
+   ],
+   "title": "Twenty Thousand Leagues Under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL8370471A"
+    }
+   ],
+   "covers": [
+    14711906
+   ],
+   "isbn_13": [
+    "9781513221007"
+   ],
+   "key": "/books/OL33923743M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 276,
+   "publish_date": "2021",
+   "publishers": [
+    "West Margin Press"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9591546A"
+    },
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "covers": [
+    13742853
+   ],
+   "isbn_13": [
+    "9780027916409"
+   ],
+   "key": "/books/OL33970775M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1962",
+   "publishers": [
+    "Simon & Schuster Books For Young Readers",
+    "The Macmillan Company"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2933635A"
+    },
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798451280942"
+   ],
+   "key": "/books/OL35177858M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798547776267"
+   ],
+   "key": "/books/OL35193105M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2933635A"
+    },
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798456338686"
+   ],
+   "key": "/books/OL35201970M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Twenty Thousand Leagues under the Sea"
+  },
+  {
+   "covers": [
+    8595668
+   ],
+   "key": "/books/OL27002582M",
+   "publish_date": "2019",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Twenty Thousand Leagues Under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "key": "/books/OL43008727M",
+   "publishers": [
+    "Dean & Son"
+   ],
+   "title": "Twenty Thousand Leagues Under the Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "key": "/books/OL43050647M",
+   "publish_date": "1965-01-01",
+   "publishers": [
+    "Washington Square Press"
+   ],
+   "title": "Twenty thousand leagues under the sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "key": "/books/OL43055687M",
+   "publishers": [
+    "Ward, Lock & Co"
+   ],
+   "title": "Twenty Thousand Leagues Under The Sea"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "key": "/books/OL43068912M",
+   "publish_date": "1966-01-01",
+   "publishers": [
+    "Parents' Magazine's Cultural Institute"
+   ],
+   "title": "Twenty thousand leagues under the sea"
+  },
+  {
+   "covers": [
+    14380445
+   ],
+   "key": "/books/OL48815899M",
+   "publish_date": "2006",
+   "publishers": [
+    "Atlas"
+   ],
+   "title": "Vingt mille lieues sous les mers"
+  },
+  {
+   "covers": [
+    14367145
+   ],
+   "key": "/books/OL48587623M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 422,
+   "physical_format": "Hardcover",
+   "publish_date": "1990",
+   "publishers": [
+    "Verlag Neues Leben"
+   ],
+   "title": "20 000 Meilen unter dem Meer"
+  },
+  {
+   "covers": [
+    14361786
+   ],
+   "key": "/books/OL48577414M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "1964",
+   "publishers": [
+    "Consul Books"
+   ],
+   "title": "20,000 leagues under the sea"
+  }
+ ],
+ "query": {
+  "author": "Jules Verne",
+  "title": "Vingt mille lieues sous les mers"
+ },
+ "slug": "vingt-mille-lieues",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL113611A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   6573517,
+   8236368,
+   1893213,
+   535118,
+   295713,
+   6380451,
+   368447,
+   5290318,
+   6845069,
+   12140162,
+   6745956,
+   8260655,
+   8005289,
+   8738524,
+   9319219,
+   9184061,
+   10170418,
+   10459619,
+   10726200,
+   10726199,
+   615974,
+   8435631,
+   8468539,
+   8761625,
+   8990180,
+   9106653,
+   9140246,
+   10306398,
+   10360730,
+   10385180,
+   10451418,
+   5258241,
+   5275688,
+   5234723,
+   8083792,
+   -1,
+   8595668,
+   13742853,
+   12046109,
+   14846007
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "A nineteenth-century science fiction tale of an electric submarine, its eccentric captain, and undersea world, which anticipated many of the scientific achievements of the twentieth century."
+  },
+  "first_publish_date": null,
+  "key": "/works/OL1099280W",
+  "subject_people": [
+   "Captain Nemo"
+  ],
+  "subject_places": null,
+  "subject_times": [
+   "1870",
+   "19th century"
+  ],
+  "subjects": [
+   "Toy and movable books",
+   "Fiction",
+   "Specimens",
+   "Underwater exploration",
+   "French language",
+   "Submarine boats",
+   "Translations from French",
+   "Submarines",
+   "Children's stories, French",
+   "Underwater exploration in fiction",
+   "Sea stories",
+   "Adaptations",
+   "Open Library Staff Picks",
+   "Children's stories, English",
+   "Submarinos",
+   "Science fiction",
+   "Submarines (Ships)",
+   "Adventure stories",
+   "French fiction",
+   "French Adventure stories",
+   "Juvenile fiction",
+   "Translations into English",
+   "Verne, Jules,",
+   "Ficción juvenil",
+   "Exploraciones submarinas",
+   "Long Now Manual for Civilization",
+   "Adventure and adventurers",
+   "French Science fiction",
+   "Reading Level-Grade 11",
+   "Reading Level-Grade 10",
+   "Reading Level-Grade 12",
+   "Continental european fiction (fictional works by one author)",
+   "Fiction, fantasy, general",
+   "Fiction, action & adventure",
+   "Fiction, sea stories",
+   "Fiction, science fiction, general",
+   "Children's fiction",
+   "Submarines (ships), fiction",
+   "Literature and fiction, juvenile",
+   "Juvenile literature",
+   "Ship captains",
+   "Walt Disney",
+   "Movies",
+   "Adventure",
+   "Films",
+   "Disney",
+   "Classic Literature",
+   "Thriller",
+   "Science Fiction & Fantasy",
+   "Maritime fiction",
+   "Comics & graphic novels, science fiction",
+   "Readers",
+   "Sea",
+   "Adventure and adventurers, fiction",
+   "Readers for new literates",
+   "Romance literature",
+   "Underwater exploration, fiction",
+   "High interest-low vocabulary books",
+   "Récits de mer",
+   "Sous-marins",
+   "Romans, nouvelles",
+   "Anglais (Langue)",
+   "Lectures et morceaux choisis pour nouveaux alphabétisés",
+   "Livres de lecture facile",
+   "Illustraties",
+   "Frans",
+   "Motion pictures",
+   "Young adult fiction"
+  ],
+  "title": "Vingt mille lieues sous les mers",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

@@ -122,8 +122,8 @@ def golden_file(tmp, rows):
     path = tmp / "golden.csv"
     with open(path, "w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["title", "author", "first_year", "pages_min", "pages_max", "genres_must", "genres_not", "single_copy"])
-        writer.writerows(rows)
+        writer.writerow(["title", "author", "first_year", "pages_min", "pages_max", "genres_must", "genres_not", "single_copy", "source"])
+        writer.writerows([[*r, "wikipedia"] if len(r) == 8 else r for r in rows])
     return path
 
 
@@ -135,19 +135,42 @@ def test_the_golden_list_passes_and_fails_for_the_right_reasons(world):
     world.book("Golden Drama", authors=["Goldie Smithson"], year=1900, pages=300, genres=["classics", "drama"])
     world.book("Golden Twice", authors=["Goldie Smithson"], year=1900, pages=300, genres=["classics"])
     world.book("Golden Twice", authors=["Goldie Smithson"], year=1900, pages=300, genres=["classics"])
+    world.book("Golden Unverified", authors=["Goldie Smithson"], year=1950, pages=300, genres=["classics"])
     rows = [[f"Golden Good {t}", f"Goldie Smithson {t}", 1861, 300, 700, "classics", "drama", 1],
             [f"Golden Wrong Year {t}", f"Goldie Smithson {t}", 1861, 300, 700, "classics", "drama", 1],
             [f"Golden Short {t}", f"Goldie Smithson {t}", 1900, 100, 700, "", "", 1],
             [f"Golden Drama {t}", f"Goldie Smithson {t}", 1900, 100, 700, "classics", "drama", 1],
             [f"Golden Twice {t}", f"Goldie Smithson {t}", 1900, 100, 700, "", "", 1],
-            [f"Golden Missing {t}", f"Goldie Smithson {t}", 1900, 100, 700, "", "", 1]]
+            [f"Golden Missing {t}", f"Goldie Smithson {t}", 1900, 100, 700, "", "", 1],
+            [f"Golden Unverified {t}", f"Goldie Smithson {t}", 1861, 100, 700, "", "", 1, "unverified"]]
     report = world.audit.audit(world.factory, golden=golden_file(world.tmp, rows))
     gold = report["golden"]
-    assert gold["total"] == 6 and gold["passed"] == 1 and gold["not_found"] == 1
+    assert gold["total"] == 6 and gold["passed"] == 1                      # the unverified row is not in the verified total
+    assert gold["unverified"]["total"] == 1 and len(gold["unverified"]["failed"]) == 1 and gold["unverified"]["passed"] == 0
     why = {f["title"].removesuffix(f" {t}"): f["why"] for f in gold["failed"]}
+    assert "Golden Unverified" not in why                                  # a disagreeing unverified row is never a failure
     assert "year 1950, expected 1861" in why["Golden Wrong Year"]
     assert any("pages" in p for p in why["Golden Short"])
-    assert "has drama" in why["Golden Drama"] and "2 copies" in why["Golden Twice"] and why["Golden Missing"] == ["not found"]
+    assert "has drama" in why["Golden Drama"] and "2 copies" in why["Golden Twice"] and why["Golden Missing"] == ["not found (missing)"]
+    assert gold["not_found"]["missing"] == 1
+
+
+def test_a_book_that_is_not_found_is_sorted_by_why(world):
+    t = world.token
+    world.book("Sorted Unlisted", authors=["Una Lister"], cover=False)
+    foreign = world.book("Le Titre Etranger", authors=["Fay Foreign"])
+    world.db.add(world.models.BookTitleAlias(book_id=foreign.id, title=f"Sorted Foreign {t}", source="openlibrary_edition"))
+    world.db.commit()
+    world.book("Sorted Retold", authors=["Rita Retell"])
+    rows = [[f"Sorted Unlisted {t}", f"Una Lister {t}", 1900, 100, 700, "", "", 1],
+            [f"Sorted Foreign {t}", f"Fay Foreign {t}", 1900, 100, 700, "", "", 1],
+            [f"Sorted Retold {t}", "Real Author", 1900, 100, 700, "", "", 1],
+            [f"Sorted Nowhere {t}", f"Nobody {t}", 1900, 100, 700, "", "", 1]]
+    gold = world.audit.audit(world.factory, golden=golden_file(world.tmp, rows))["golden"]
+    assert gold["not_found"] == {"found_unlisted": 1, "found_foreign_title": 1, "only_retellings": 1, "missing": 1}, gold["not_found"]
+    world.db.rollback()
+    world.db.execute(text("DELETE FROM book_title_aliases WHERE book_id = :i"), {"i": foreign.id})
+    world.db.commit()
 
 
 def test_the_screen_output_has_no_titles_and_a_baseline_comparison_flags_what_got_worse(world):
@@ -167,10 +190,11 @@ def test_golden_books_csv_is_well_formed(app_modules):
     from data import catalogue_audit, taxonomy
     with open(catalogue_audit.GOLDEN, encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
-    assert len(rows) >= 300
+    assert len(rows) >= 300 and sum(r["source"] != "unverified" for r in rows) >= 50
     assert len({(r["title"], r["author"]) for r in rows}) == len(rows)
     for r in rows:
         assert r["title"] and r["author"] and 0 < int(r["pages_min"]) < int(r["pages_max"]) and r["single_copy"] in ("0", "1"), r
+        assert r["source"] in ("wikidata", "wikipedia", "unverified"), r          # where the first year was checked, or that it was not
         if r["first_year"]:
             assert 1000 <= int(r["first_year"]) <= 2030, r
         assert not r["genres_must"] or r["genres_must"] in taxonomy.GENRE_KEYS, r
