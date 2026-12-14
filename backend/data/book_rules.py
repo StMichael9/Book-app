@@ -29,6 +29,7 @@ CLASSIC_POPULAR_RATINGS = 50    # ... or at least this many readers rated it
 YEAR_WINDOW = 5                 # two editions this close to the year corroborate it
 MIN_DATED_EDITIONS = 5          # fewer dated editions than this is too thin to trust a year
 FIRST_YEAR, LAST_YEAR = 1400, 2100
+MIN_FOREIGN_EDITIONS = 2        # with no English edition's page count, at least this many other editions must give one
 ABRIDGED_SHARE = 0.30           # an edition under this share of the typical length is an abridged reader
 PAGES_FLOOR, ADULT_FICTION_FLOOR, PAGES_CEILING = 16, 48, 3000
 GRAPHIC_SHARE = 0.12            # a work is a comic only when this share of its subjects say so (adaptations carry a few)
@@ -37,8 +38,6 @@ NONFICTION_ON_FICTION_EXACT = 3  # a nonfiction genre stays on a novel only with
 _ADULT_FICTION = frozenset({"literary_fiction", "mystery_crime", "thriller", "romance", "fantasy", "science_fiction", "horror",
                             "historical_fiction", "classics", "fiction_adult"})
 _SHORT_FORMS = frozenset({"childrens", "drama", "poetry", "short_stories", "graphic_novels", "humor"})
-_PLAY_MARKER = re.compile(r"(?<![a-z0-9])(plays?|tragedies|tragedy|comedies|one act plays|stage plays|drama texts)(?![a-z0-9])")
-_PLAY_ONLY = {"tragedy", "tragedies", "comedies", "one act plays", "stage plays"}
 _CONFERENCE_WORDS = frozenset("conference workshop symposium congress seminar meeting colloquium convegno proceedings".split())
 _BOX = re.compile(r"box(ed)?[ -]?sets?|gift[ -]?sets?|boxset|collector'?s set|gift (box|pack)|\bset of \d+\b|slipcase", re.IGNORECASE)
 _OMNIBUS = re.compile(r"^works\s*\[|\bomnibus\b|\bcomplete works\b|\bcollected works\b|^works of\b|\bcomplete (novels|stories)\b", re.IGNORECASE)
@@ -138,11 +137,28 @@ def work_year(work: dict | None, editions: list | None, doc: dict | None) -> Fac
     return Fact(None, False, "uncorroborated", suggestion=cluster)
 
 
+def new_book_year(work: dict | None, editions: list | None, doc: dict | None) -> int | None:
+    """The year for a book we do not hold yet (nothing to leave unchanged): the trusted year; else, when the evidence is only thin
+    (a recent book with few editions), the search document's `first_publish_year` if plausible; never the work record's own date."""
+    fact = work_year(work, editions, doc)
+    if fact.trusted:
+        return fact.value
+    candidate = _int((doc or {}).get("first_publish_year"))
+    if fact.reason == "thin_evidence" and candidate and FIRST_YEAR <= candidate <= LAST_YEAR:
+        return candidate
+    if candidate is None and not (doc or {}) and not _dated_years(editions, doc):
+        # No search document and no edition dates at all: the work record's own date is all there is for a new book.
+        match = _YEAR.search(str((work or {}).get("first_publish_date") or ""))
+        if match and FIRST_YEAR <= int(match.group(1)) <= LAST_YEAR:
+            return int(match.group(1))
+    return None
+
+
 # --- pages ------------------------------------------------------------------------------------------------------------------
 
 def work_pages(work: dict | None, editions: list | None, doc: dict | None, *, genres=()) -> Fact:
     """The work's typical page count. Open Library's `number_of_pages_median` over all editions; else the median over the English
-    editions (all editions if none is English), ignoring editions under 30% of that median (abridged readers). Never below 16 pages,
+    editions (all editions if none is English), ignoring editions under 30% of that median (abridged readers). With no English edition's count, two other editions are needed. Never below 16 pages,
     never below 48 for adult fiction (unless the genres say a picture book, play, poem, short story, comic or humour), never over 3000."""
     median_value = _int((doc or {}).get("number_of_pages_median"))
     source = "search_median"
@@ -152,6 +168,8 @@ def work_pages(work: dict | None, editions: list | None, doc: dict | None, *, ge
         pages = [e["number_of_pages"] for e in (english or pool)]
         if not pages:
             return Fact(None, False, "no_pages")
+        if not english and len(pages) < MIN_FOREIGN_EDITIONS:
+            return Fact(None, False, "no_english_pages")     # one or two non-English editions are not the work's length
         typical = _median_up(pages)
         kept = [p for p in pages if p >= typical * ABRIDGED_SHARE]
         median_value, source = _median_up(kept), "english_editions" if english else "editions"
@@ -171,22 +189,6 @@ def _subjects(work: dict | None, doc: dict | None) -> list[str]:
     return [s for s in items if isinstance(s, str)]
 
 
-PLAY_SUBJECTS_NEEDED = 3        # a novel carries one "Plays" subject from a stage adaptation; a play carries several
-
-
-def _has_play_signal(keys: list[str]) -> bool:
-    """Several subjects that say plays, tragedies, comedies or drama texts (children's plays and motion-picture plays do not count)."""
-    return sum(1 for key in keys if _PLAY_MARKER.search(key) and "children" not in key and "motion picture" not in key) >= PLAY_SUBJECTS_NEEDED
-
-
-_FICTION = re.compile(r"(?<![a-z])(fiction|novels?|short stories|romance|fantasy|mystery|thrillers?|horror)(?![a-z])")
-_NOT_FICTION = re.compile(r"non[ -]?fiction")
-
-
-def _is_fiction_work(keys: list[str]) -> bool:
-    return any(_FICTION.search(key) and not _NOT_FICTION.search(key) for key in keys)
-
-
 def genres(work: dict | None, editions: list | None, doc: dict | None, *, year: Fact | None = None) -> list[str]:
     """The book's genres (at most three), best first. taxonomy's ranking with these fixes:
 
@@ -204,10 +206,10 @@ def genres(work: dict | None, editions: list | None, doc: dict | None, *, year: 
     keys = list(dict.fromkeys(taxonomy._subject_key(s) for s in subjects))
     year = year if year is not None else work_year(work, editions, doc)
     ranked = taxonomy.rank_genres(subjects, first_year=year.value if year.trusted else None)
-    fiction = _is_fiction_work(keys)
+    fiction = taxonomy.is_fiction_work(keys)
     out = []
     for genre in ranked:
-        if genre == "drama" and not _has_play_signal(keys):
+        if genre == "drama" and not taxonomy.drama_is_real(keys):
             continue
         if genre == "graphic_novels" and sum(1 for key in keys if genre in _hits(key)) < GRAPHIC_SHARE * len(keys):
             continue

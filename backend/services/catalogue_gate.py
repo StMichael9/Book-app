@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
-from data import clean, cleaner
+from data import book_rules, clean, cleaner
 from data.staging import DERIVATIVE_PATTERN
 from database import settings
 from models import Author, Book, CatalogueImportIssue, Edition, EditionISBN, Tag, TagType, book_authors, book_tags
@@ -102,6 +102,8 @@ def vet(db: Session, work: dict):
     if not title or _PLACEHOLDER.match(title) or re.fullmatch(r"[0-9Xx\- ]{9,17}", title):
         return Rejected("bad_title")
     if work.get("english") is False:
+        if _foreign_duplicate(db, work):
+            return Rejected("foreign_duplicate")        # a foreign-language copy of an author's work we already hold in English
         return Rejected("not_english")      # no English edition: Bookvane lists English books first
     if not listed:
         return Rejected("no_author")
@@ -111,6 +113,8 @@ def vet(db: Session, work: dict):
         return Rejected("no_author")
     if _DERIVATIVE.search(title) or cleaner.is_derivative(title):
         return Rejected("derivative")
+    if reason := book_rules.is_non_book(title, authors, work.get("subjects")):
+        return Rejected(f"non_book_{reason}")           # proceedings, box sets, omnibus records, toy books, study aids
     if not work.get("cover_image_url"):
         return Rejected("no_cover")
     if not work.get("published_year"):
@@ -125,6 +129,19 @@ def vet(db: Session, work: dict):
     if promoted_today(db) >= settings.catalogue_promote_daily_cap or not _capacity(db):
         return Deferred("daily_cap" if promoted_today(db) >= settings.catalogue_promote_daily_cap else "capacity")
     return Accepted({**work, "source_id": key, "title": title, "authors": authors, "description": description})
+
+
+def _foreign_duplicate(db: Session, work: dict) -> bool:
+    """True when this non-English record shares an author key and an ISBN or first year with an English book we hold."""
+    keys = [clean.author_key(k) for k in work.get("author_keys") or [] if k]
+    if not keys or not work.get("languages"):
+        return False
+    rows = db.execute(select(Book.id, Book.published_year, Book.isbn13).join(book_authors, book_authors.c.book_id == Book.id)
+                      .join(Author, Author.id == book_authors.c.author_id).where(Author.source_id.in_(keys))).all()
+    held = [{"id": r.id, "language": "eng", "author_keys": keys, "year": r.published_year, "isbns": [r.isbn13] if r.isbn13 else []}
+            for r in rows]
+    candidate = {"languages": work["languages"], "author_keys": keys, "year": work.get("published_year"), "isbns": work.get("isbns") or []}
+    return book_rules.foreign_duplicate_of(candidate, held) is not None
 
 
 def log_rejection(db: Session, work: dict, reason: str) -> None:
