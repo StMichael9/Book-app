@@ -7,7 +7,7 @@ import { useGenres } from "../../ui-v2/useGenres.js";
 import AuthorLinks from "../../ui-v2/AuthorLinks.jsx";
 import { ForYouShelf, useForYou } from "./ForYou.jsx";
 import { shelfChips, usePicks } from "./shelfPicks.js";
-import { CHIP_SHOWN, MAX_PINS, SHELF_SHOWN, cardFromPin, coverBook, startReading } from "./homeLogic.js";
+import { CHIP_SHOWN, MAX_PINS, cardFromPin, coverBook, startReading } from "./homeLogic.js";
 
 const LOOKUP_FAILED = "We couldn’t look that up just now.";
 const NO_MATCH = "Nothing on your shelf matches that.";
@@ -47,9 +47,8 @@ export default function UpNext({ pins, suggested, canEdit, readOnly, onPinsChang
   const live = useRef(null);
   const pinned = Array.isArray(pins) && pins.length > 0;
   const pinCards = pinned ? pins.map(cardFromPin) : [];
-  // Pins come first, in their order; the rest of the row (six on a desktop) is filled from the suggestions, never repeating a pin.
-  const fill = pinned ? (suggested || []).filter(card => !pins.some(pin => String(pin.entry_id) === String(card.entry_id))).slice(0, Math.max(0, SHELF_SHOWN - pinCards.length)) : [];
-  const listCards = pinned ? [...pinCards, ...fill] : suggested;
+  // Pinned shows the reader's pins only, in their order, so "3 of 5" always matches what is on the row. Suggestions have their own chips.
+  const listCards = pinned ? pinCards : suggested;
   const excluded = useMemo(() => new Set(exclude), [exclude]);
   const shelfOnes = shelfChips(shelf, genreLabel, excluded);
   const forYouChip = !forYou.loading && forYou.data && (forYou.data.has_preferences === false || forYou.data.items?.length > 0);

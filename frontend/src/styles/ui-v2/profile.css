@@ -238,7 +238,8 @@
 .bv-root .bv-profile-back-actions { display: inline-flex; align-items: center; gap: 12px; }
 .bv-root .bv-share-list svg { width: 18px; height: 18px; }
 .bv-root .bv-share-error { margin: 0 8px; padding: 6px 10px; }
-/* On the green band the reader's avatar takes the band's own tones (cream disc, band-green initial), so it never melts into the band. */
+/* The reader's avatar keeps its own colour everywhere (the same avatar as on their profile). On the green band a cream ring
+   outlines it, so it never melts into the band, whatever its colour. */
 .bv-root .bv-header--band:not(.is-collapsed) .bv-header-avatar .bvb-avatar,
-.bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-header-avatar .bvb-avatar { background: var(--bv-on-band); color: var(--bv-band); }
+.bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-header-avatar .bvb-avatar { box-shadow: 0 0 0 2px var(--bv-on-band); }
 .bv-root .bv-mobile-nav .bvb-avatar svg { width: 44%; height: 44%; }
