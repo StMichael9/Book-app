@@ -1214,3 +1214,14 @@ test("the same reader shows the same initial in the header and on the profile", 
   await expect(page.locator(".bv-header-avatar .bvb-avatar")).toHaveText("S"); // display name first
   await expect(page.locator(".bv-profile-head .bvb-avatar")).toHaveText("S");
 });
+
+test("the new profile payload: a private card reads as not found, and a page without reading_since shows no Reading since line", async ({ page, app }) => {
+  app.publicProfile = { private: true, display_name: "Ada Reader", handle: "ada", initials: "AR", avatar_color: "plum", avatar_icon: "feather" };
+  await page.goto("/u/ada");
+  await expect(page.getByRole("heading", { name: "This page isn’t on the shelf." })).toBeVisible();
+  app.publicProfile = { display_name: "Ada Reader", handle: "ada", initials: "AR", avatar_color: "plum", avatar_icon: "feather", bio: null,
+    counts: { books: 0, lists: 0, books_finished: 0, year: 2026 }, lists: [], bookcase: { total: 0, books: [] } };
+  await page.goto("/u/ada");
+  await expect(page.getByRole("heading", { name: "Ada Reader" })).toBeVisible();
+  await expect(page.getByText(/Reading since/)).toHaveCount(0);
+});
