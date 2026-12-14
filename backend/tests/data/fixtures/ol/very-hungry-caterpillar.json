@@ -1,0 +1,2494 @@
+{
+ "doc": {
+  "author_key": [
+   "OL34330A"
+  ],
+  "author_name": [
+   "Eric Carle"
+  ],
+  "cover_i": 7835968,
+  "edition_count": 178,
+  "first_publish_year": 1969,
+  "key": "/works/OL52987W",
+  "language": [
+   "fre",
+   "tha",
+   "dut",
+   "jpn",
+   "guj",
+   "chi",
+   "ara",
+   "ger",
+   "som",
+   "ita",
+   "rus",
+   "spa",
+   "wel",
+   "vie",
+   "kir",
+   "per",
+   "heb",
+   "eng"
+  ],
+  "number_of_pages_median": 26,
+  "publish_year": [
+   1969,
+   1970,
+   1972,
+   1974,
+   1976,
+   1979,
+   1981,
+   1983,
+   1986,
+   1987,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2023
+  ],
+  "ratings_count": 110,
+  "subject": [
+   "Children's fiction",
+   "Caterpillars, fiction",
+   "Toy and movable books",
+   "Fiction",
+   "Caterpillars",
+   "German language materials",
+   "Italian language materials",
+   "Specimens",
+   "Translations into Chinese",
+   "Chinese language edition",
+   "Caterpillar",
+   "Translations into Vietnamese",
+   "Metamorphosis",
+   "Spanish language materials",
+   "Children's stories, American",
+   "Open Library Staff Picks",
+   "Children's stories, English",
+   "Butterflies",
+   "Juvenile",
+   "Juvenile fiction",
+   "Board books",
+   "Translations into Urdu",
+   "Children's stories, Chinese",
+   "Libros de juguete y movibles",
+   "Muestras",
+   "Orugas",
+   "Especímenes",
+   "Novela juvenil",
+   "Libros de juguete y móviles",
+   "Butterflies, fiction",
+   "Picture books for children",
+   "Flowers, fiction",
+   "Fiction..",
+   "Littérature de jeunesse anglaise",
+   "Chenilles",
+   "Caterpillers",
+   "Papillons",
+   "Metamorphis",
+   "Ouvrages illustrés",
+   "Métamorphose",
+   "nyt:picture-books=2009-04-05",
+   "New York Times bestseller",
+   "Metamorfosis (Biología)",
+   "Mariposas",
+   "Ficción juvenil",
+   "Bilingual",
+   "Child and youth fiction",
+   "Picture books",
+   "Animals",
+   "Children's stories",
+   "Pictorial works",
+   "Touch",
+   "Textured books",
+   "Histoires pour enfants",
+   "Livres tout carton",
+   "Toucher",
+   "Livres tactiles",
+   "Children's Books/Baby-Preschool",
+   "Ouvrages pour la jeunesse",
+   "Children's stories, Kyrgyz",
+   "JUVENILE FICTION / Animals / Insects, Spiders",
+   "JUVENILE FICTION / Classics",
+   "JUVENILE FICTION / Concepts",
+   "Espagnol (Langue)"
+  ],
+  "title": "The Very Hungry Caterpillar"
+ },
+ "editions": [
+  {
+   "isbn_13": [
+    "9780399226908"
+   ],
+   "key": "/books/OL56971309M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Board book",
+   "publish_date": "2019",
+   "publishers": [
+    "World of Eric Carle",
+    "Penguin Random House"
+   ],
+   "title": "The Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    14596269
+   ],
+   "isbn_13": [
+    "9789025755348"
+   ],
+   "key": "/books/OL42863153M",
+   "number_of_pages": 26,
+   "physical_format": "hardcover",
+   "publish_date": "Sep 27, 2013",
+   "publishers": [
+    "Gottmer Uitgevers Groep b.v.",
+    "Gottmer"
+   ],
+   "title": "Rupsje Nooitgenoeg"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    10363132
+   ],
+   "isbn_13": [
+    "9783836957618"
+   ],
+   "key": "/books/OL28946293M",
+   "physical_format": "hardcover",
+   "publish_date": "Jul 01, 2013",
+   "publishers": [
+    "Gerstenberg Verlag"
+   ],
+   "title": "Die Kleine Raupe Nimmersatt - Mein Klein"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    14596314
+   ],
+   "isbn_13": [
+    "9780448455976"
+   ],
+   "key": "/books/OL28747538M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 7,
+   "publish_date": "2011",
+   "publishers": [
+    "Penguin Young Readers Group"
+   ],
+   "title": "Very Hungry Caterpillar's Finger Puppet Book"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7921737A"
+    }
+   ],
+   "covers": [
+    14596339
+   ],
+   "isbn_13": [
+    "9788416126835"
+   ],
+   "key": "/books/OL37680283M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 8,
+   "physical_format": "rag book",
+   "publish_date": "May 24, 2017",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "La oruga libro de tela para abrazar"
+  },
+  {
+   "covers": [
+    7255381,
+    7255380,
+    7255379
+   ],
+   "isbn_13": [
+    "9788492750139"
+   ],
+   "key": "/books/OL25425719M",
+   "publish_date": "2010",
+   "publishers": [
+    "Kokinos"
+   ],
+   "title": "La pequeña oruga glotona"
+  },
+  {
+   "covers": [
+    7275771
+   ],
+   "isbn_13": [
+    "9788496629684"
+   ],
+   "key": "/books/OL25441577M",
+   "publish_date": "2013",
+   "publishers": [
+    "Kókinos"
+   ],
+   "title": "La pequeña oruga glotona"
+  },
+  {
+   "isbn_13": [
+    "9788492750139"
+   ],
+   "key": "/books/OL25425718M",
+   "publish_date": "2010",
+   "publishers": [
+    "Kokinos"
+   ],
+   "title": "La pequeña oruga glotona"
+  },
+  {
+   "covers": [
+    7280517
+   ],
+   "isbn_13": [
+    "9788488342348"
+   ],
+   "key": "/books/OL25445696M",
+   "publish_date": "2013",
+   "publishers": [
+    "Kókinos"
+   ],
+   "title": "La pequeña oruga glotona"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9787533256739"
+   ],
+   "key": "/books/OL47761408M",
+   "publish_date": "2008-06-01",
+   "publishers": [
+    "Ming Tian Chu Ban She"
+   ],
+   "title": "The Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9780141376004"
+   ],
+   "key": "/books/OL48586906M",
+   "publish_date": "2016-06-02",
+   "publishers": [
+    "Puffin"
+   ],
+   "title": "The Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7969585A"
+    }
+   ],
+   "covers": [
+    14194121
+   ],
+   "isbn_13": [
+    "9788417074616"
+   ],
+   "key": "/books/OL47573132M",
+   "number_of_pages": 30,
+   "physical_format": "hardcover",
+   "publish_date": "Feb 20, 2019",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda 50 aniversario"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7969585A"
+    }
+   ],
+   "covers": [
+    14194120
+   ],
+   "isbn_13": [
+    "9788417074616"
+   ],
+   "key": "/books/OL47573130M",
+   "number_of_pages": 30,
+   "physical_format": "hardcover",
+   "publish_date": "Feb 20, 2019",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda 50 aniversario"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7969585A"
+    }
+   ],
+   "covers": [
+    14194123
+   ],
+   "isbn_13": [
+    "9788417074616"
+   ],
+   "key": "/books/OL47573133M",
+   "number_of_pages": 30,
+   "physical_format": "hardcover",
+   "publish_date": "Feb 20, 2019",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda 50 aniversario"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7969585A"
+    }
+   ],
+   "covers": [
+    14194122
+   ],
+   "isbn_13": [
+    "9788417074616"
+   ],
+   "key": "/books/OL47573131M",
+   "number_of_pages": 30,
+   "physical_format": "hardcover",
+   "publish_date": "Feb 20, 2019",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda 50 aniversario"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL12576745A"
+    },
+    {
+     "key": "/authors/OL12541822A"
+    }
+   ],
+   "covers": [
+    14194115
+   ],
+   "isbn_13": [
+    "9788417074753"
+   ],
+   "key": "/books/OL47573125M",
+   "number_of_pages": 30,
+   "physical_format": "hardcover",
+   "publish_date": "Feb 20, 2019",
+   "publishers": [
+    "KÓKINOS",
+    "Editorial Kókinos"
+   ],
+   "title": "A eiruguiña comellona 50 aniversario"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL12576745A"
+    },
+    {
+     "key": "/authors/OL12541822A"
+    }
+   ],
+   "covers": [
+    14194114
+   ],
+   "isbn_13": [
+    "9788417074753"
+   ],
+   "key": "/books/OL47573124M",
+   "number_of_pages": 30,
+   "physical_format": "hardcover",
+   "publish_date": "Feb 20, 2019",
+   "publishers": [
+    "KÓKINOS",
+    "Editorial Kókinos"
+   ],
+   "title": "A eiruguiña comellona 50 aniversario"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL12576745A"
+    },
+    {
+     "key": "/authors/OL12541822A"
+    }
+   ],
+   "covers": [
+    14194113
+   ],
+   "isbn_13": [
+    "9788417074753"
+   ],
+   "key": "/books/OL47573123M",
+   "number_of_pages": 30,
+   "physical_format": "hardcover",
+   "publish_date": "Feb 20, 2019",
+   "publishers": [
+    "KÓKINOS",
+    "Editorial Kókinos"
+   ],
+   "title": "A eiruguiña comellona 50 aniversario"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL12576745A"
+    },
+    {
+     "key": "/authors/OL12541822A"
+    }
+   ],
+   "covers": [
+    14194112
+   ],
+   "isbn_13": [
+    "9788417074753"
+   ],
+   "key": "/books/OL47573122M",
+   "number_of_pages": 30,
+   "physical_format": "hardcover",
+   "publish_date": "Feb 20, 2019",
+   "publishers": [
+    "KÓKINOS",
+    "Editorial Kókinos"
+   ],
+   "title": "A eiruguiña comellona 50 aniversario"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7969585A"
+    }
+   ],
+   "covers": [
+    14194047
+   ],
+   "isbn_13": [
+    "9788496629523"
+   ],
+   "key": "/books/OL47573066M",
+   "number_of_pages": 32,
+   "physical_format": "hardcover",
+   "publish_date": "Sep 27, 2007",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7969585A"
+    }
+   ],
+   "covers": [
+    14194235
+   ],
+   "isbn_13": [
+    "9788492750689"
+   ],
+   "key": "/books/OL47573245M",
+   "number_of_pages": 26,
+   "physical_format": "hardcover",
+   "publish_date": "Feb 08, 2012",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7969585A"
+    }
+   ],
+   "covers": [
+    14194233
+   ],
+   "isbn_13": [
+    "9788492750689"
+   ],
+   "key": "/books/OL47573243M",
+   "number_of_pages": 26,
+   "physical_format": "hardcover",
+   "publish_date": "Feb 08, 2012",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7969585A"
+    }
+   ],
+   "covers": [
+    14194234
+   ],
+   "isbn_13": [
+    "9788492750689"
+   ],
+   "key": "/books/OL47573244M",
+   "number_of_pages": 26,
+   "physical_format": "hardcover",
+   "publish_date": "Feb 08, 2012",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7969585A"
+    }
+   ],
+   "covers": [
+    14194046
+   ],
+   "isbn_13": [
+    "9788496629523"
+   ],
+   "key": "/books/OL47573065M",
+   "number_of_pages": 32,
+   "physical_format": "hardcover",
+   "publish_date": "Sep 27, 2007",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7969585A"
+    }
+   ],
+   "covers": [
+    14194048
+   ],
+   "isbn_13": [
+    "9788496629523"
+   ],
+   "key": "/books/OL47573067M",
+   "number_of_pages": 32,
+   "physical_format": "hardcover",
+   "publish_date": "Sep 27, 2007",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7969585A"
+    }
+   ],
+   "covers": [
+    14194049
+   ],
+   "isbn_13": [
+    "9788496629523"
+   ],
+   "key": "/books/OL47573068M",
+   "number_of_pages": 32,
+   "physical_format": "hardcover",
+   "publish_date": "Sep 27, 2007",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7921737A"
+    }
+   ],
+   "covers": [
+    14194026
+   ],
+   "isbn_13": [
+    "9788416126606"
+   ],
+   "key": "/books/OL47573045M",
+   "number_of_pages": 26,
+   "physical_format": "hardcover",
+   "publish_date": "Sep 22, 2016",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda amb peluix"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7921737A"
+    }
+   ],
+   "covers": [
+    14194025
+   ],
+   "isbn_13": [
+    "9788416126606"
+   ],
+   "key": "/books/OL47573044M",
+   "number_of_pages": 26,
+   "physical_format": "hardcover",
+   "publish_date": "Sep 22, 2016",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda amb peluix"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7969585A"
+    }
+   ],
+   "covers": [
+    14194014
+   ],
+   "isbn_13": [
+    "9788416126729"
+   ],
+   "key": "/books/OL47573033M",
+   "number_of_pages": 30,
+   "physical_format": "hardcover",
+   "publish_date": "May 15, 2017",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda cartoné mediana"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7969585A"
+    }
+   ],
+   "covers": [
+    14194015
+   ],
+   "isbn_13": [
+    "9788416126729"
+   ],
+   "key": "/books/OL47573034M",
+   "number_of_pages": 30,
+   "physical_format": "hardcover",
+   "publish_date": "May 15, 2017",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda cartoné mediana"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7969585A"
+    }
+   ],
+   "covers": [
+    14194016
+   ],
+   "isbn_13": [
+    "9788416126729"
+   ],
+   "key": "/books/OL47573035M",
+   "number_of_pages": 30,
+   "physical_format": "hardcover",
+   "publish_date": "May 15, 2017",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda cartoné mediana"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7969585A"
+    }
+   ],
+   "covers": [
+    14194001
+   ],
+   "isbn_13": [
+    "9788416126828"
+   ],
+   "key": "/books/OL47573021M",
+   "number_of_pages": 26,
+   "physical_format": "board book",
+   "publish_date": "Feb 03, 2017",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda grande cartoné"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7969585A"
+    }
+   ],
+   "covers": [
+    14194000
+   ],
+   "isbn_13": [
+    "9788416126828"
+   ],
+   "key": "/books/OL47573024M",
+   "number_of_pages": 26,
+   "physical_format": "board book",
+   "publish_date": "Feb 03, 2017",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "L'erugueta goluda grande cartoné"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7969585A"
+    }
+   ],
+   "covers": [
+    13776530
+   ],
+   "isbn_13": [
+    "9788417074388"
+   ],
+   "key": "/books/OL47311741M",
+   "number_of_pages": 10,
+   "physical_format": "hardcover",
+   "publish_date": "Jan 16, 2019",
+   "publishers": [
+    "Editorial Kókinos",
+    "KÓKINOS"
+   ],
+   "title": "L'erugueta goluda desplegable"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    13772401
+   ],
+   "isbn_13": [
+    "9783806740349"
+   ],
+   "key": "/books/OL47307773M",
+   "physical_format": "perfect paperback",
+   "publish_date": "Mar 26, 1991",
+   "publishers": [
+    "Gerstenberg"
+   ],
+   "title": "Die Kleine Raupe Nimmersatt"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9780241631409"
+   ],
+   "key": "/books/OL46065698M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "Penguin Books, Limited"
+   ],
+   "title": "Very Hungry Caterpillar Cloth Book"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "by_statement": "Karl Ėrik",
+   "isbn_13": [
+    "9789967244030"
+   ],
+   "key": "/books/OL45202506M",
+   "languages": [
+    {
+     "key": "/languages/kir"
+    },
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 28,
+   "publish_date": "2007",
+   "publishers": [
+    "[s.n.]"
+   ],
+   "title": "Abdan achka kȯpȯlȯk kurt"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    14214361
+   ],
+   "isbn_13": [
+    "9780399250453"
+   ],
+   "key": "/books/OL44234450M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "publish_date": "2008",
+   "publishers": [
+    "Penguin Publishing Group",
+    "Philomel Books"
+   ],
+   "title": "Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9780399251900"
+   ],
+   "key": "/books/OL44234469M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2008",
+   "publishers": [
+    "Penguin Publishing Group"
+   ],
+   "title": "Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    13171103
+   ],
+   "isbn_13": [
+    "9783836958578"
+   ],
+   "key": "/books/OL43354059M",
+   "publish_date": "2015-06-01",
+   "publishers": [
+    "Gerstenberg Verlag"
+   ],
+   "title": "Die kleine Raupe Nimmersatt"
+  },
+  {
+   "key": "/books/OL43252404M",
+   "title": "The Very Hungry Caterpilar/La Oruga Muy Hambrienta[ THE VERY HUNGRY CATERPILAR/LA ORUGA MUY HAMBRIENTA ] by Carle, Eric (Author) May-12-11[ Hardcover ]"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9788970983554"
+   ],
+   "key": "/books/OL43247524M",
+   "publish_date": "2007-01-01",
+   "publishers": [
+    "Deo Keun/ Tsai Fong Books"
+   ],
+   "title": "The Very Hungry Caterpillar (Korean Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9780399242496"
+   ],
+   "key": "/books/OL43224521M",
+   "publish_date": "2001-02-01",
+   "publishers": [
+    "Shang Yi Publishing Co/Tsai Fong Books"
+   ],
+   "title": "The Very Hungry Caterpillar ('The Very Hungry Caterpillar', in traditional Chinese, NOT in English)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    14416230
+   ],
+   "isbn_13": [
+    "9789607846662"
+   ],
+   "key": "/books/OL43113754M",
+   "publish_date": "2006-01-01",
+   "publishers": [
+    "Kaleidoskopio"
+   ],
+   "title": "mia kampia poly peinasmeni"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9781844448791"
+   ],
+   "key": "/books/OL43101272M",
+   "number_of_pages": 20,
+   "publish_date": "1992-01-01",
+   "publishers": [
+    "Mantra Lingua/Tsai Fong"
+   ],
+   "title": "The Very Hungry Caterpillar (Punjabi Edition)"
+  },
+  {
+   "isbn_13": [
+    "9780590188043"
+   ],
+   "key": "/books/OL7885051M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "physical_format": "Paperback",
+   "publish_date": "1987",
+   "publishers": [
+    "Scholastic"
+   ],
+   "title": "The Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "by_statement": "Ėrik Karl ; [perevod s angliĭskogo ︠I︡ana Shapiro]",
+   "isbn_13": [
+    "9785903497775"
+   ],
+   "key": "/books/OL27132554M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "publish_date": "2011",
+   "publishers": [
+    "Rozovyĭ zhiraf"
+   ],
+   "title": "Ochenʹ golodna︠i︡a guseni︠t︡sa"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "by_statement": "Erich Karl",
+   "key": "/books/OL27107689M",
+   "languages": [
+    {
+     "key": "/languages/per"
+    }
+   ],
+   "publish_date": "1986",
+   "title": "Kerm-e abrisham"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL3330466A"
+    }
+   ],
+   "covers": [
+    2243417
+   ],
+   "isbn_13": [
+    "9783806742596"
+   ],
+   "key": "/books/OL9811882M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 32,
+   "physical_format": "Hardcover",
+   "publish_date": "February 1998",
+   "publishers": [
+    "European Schoolbooks"
+   ],
+   "title": "Die Kleine Raupe Nimmersatt"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9952924A"
+    }
+   ],
+   "covers": [
+    12351712
+   ],
+   "isbn_13": [
+    "9789757549215"
+   ],
+   "key": "/books/OL35644646M",
+   "number_of_pages": 32,
+   "physical_format": "pamphlet",
+   "publish_date": "Nov 07, 2010",
+   "publishers": [
+    "Mavi Bulut Yaynclk",
+    "Mavi Bulut Yayincilik"
+   ],
+   "title": "Ac Tirtil"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9780399254376"
+   ],
+   "key": "/books/OL40429403M",
+   "number_of_pages": 40,
+   "physical_format": "paperback",
+   "publish_date": "Nov 14, 2008",
+   "publishers": [
+    "unknown"
+   ],
+   "title": "The Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    14766485
+   ],
+   "isbn_13": [
+    "9780141385778"
+   ],
+   "key": "/books/OL38811043M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Penguin Books, Limited"
+   ],
+   "title": "Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9780399256738"
+   ],
+   "key": "/books/OL37065454M",
+   "number_of_pages": 32,
+   "physical_format": "paperback",
+   "publish_date": "Oct 28, 2010",
+   "publishers": [
+    "Philomel Books"
+   ],
+   "title": "The Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "contributions": [
+    "Gita Patel (Translator)"
+   ],
+   "isbn_13": [
+    "9781852691271"
+   ],
+   "key": "/books/OL11956434M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    },
+    {
+     "key": "/languages/guj"
+    }
+   ],
+   "number_of_pages": 28,
+   "physical_format": "Paperback",
+   "publish_date": "July 1992",
+   "publishers": [
+    "Aims International+books Inc"
+   ],
+   "title": "Very Hungry Caterpillar Gujarati English"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    12307629
+   ],
+   "isbn_13": [
+    "9789753101998"
+   ],
+   "key": "/books/OL35601486M",
+   "number_of_pages": 24,
+   "physical_format": "hardcover",
+   "publish_date": "Jan 01, 2015",
+   "publishers": [
+    "Mavi Bulut Yayıncılık"
+   ],
+   "title": "Aç Tırtıl"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7921737A"
+    }
+   ],
+   "covers": [
+    11201899
+   ],
+   "isbn_13": [
+    "9788488342331"
+   ],
+   "key": "/books/OL32555462M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 26,
+   "physical_format": "hardcover",
+   "publish_date": "Sep 08, 2008",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "La pequeña oruga glotona cartoné pequeña"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7921737A"
+    }
+   ],
+   "covers": [
+    11196681
+   ],
+   "isbn_13": [
+    "9788416126347"
+   ],
+   "key": "/books/OL32549372M",
+   "number_of_pages": 30,
+   "physical_format": "hardcover",
+   "publish_date": "Sep 15, 2015",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "La pequeña oruga glotona cartoné mediana"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7921737A"
+    }
+   ],
+   "covers": [
+    11045897
+   ],
+   "isbn_13": [
+    "9788417074371"
+   ],
+   "key": "/books/OL32381626M",
+   "number_of_pages": 10,
+   "physical_format": "hardcover",
+   "publish_date": "Jan 16, 2019",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "La pequeña oruga glotona desplegable"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    10957179
+   ],
+   "isbn_13": [
+    "9782871424574"
+   ],
+   "key": "/books/OL32335176M",
+   "physical_format": "board book",
+   "publish_date": "May 25, 2013",
+   "publishers": [
+    "MIJADE",
+    "French and European Publications Inc"
+   ],
+   "title": "Le Chenille Qui Fait des Trous"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7921737A"
+    }
+   ],
+   "covers": [
+    10554521
+   ],
+   "isbn_13": [
+    "9788416126026"
+   ],
+   "key": "/books/OL31879308M",
+   "number_of_pages": 28,
+   "physical_format": "hardcover",
+   "publish_date": "May 20, 2014",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "La pequeña oruga glotona edición especial"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9780241448267"
+   ],
+   "key": "/books/OL29477416M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 10,
+   "publish_date": "2020",
+   "publishers": [
+    "Penguin Books, Limited"
+   ],
+   "title": "Very Hungry Caterpillar's Magnet Book"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL7921737A"
+    }
+   ],
+   "covers": [
+    10135057,
+    -1
+   ],
+   "isbn_13": [
+    "9788417074609"
+   ],
+   "key": "/books/OL28199435M",
+   "number_of_pages": 30,
+   "physical_format": "hardcover",
+   "publish_date": "Feb 27, 2019",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "La pequeña oruga glotona 50 aniversario"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    9032697
+   ],
+   "isbn_13": [
+    "9789025754624"
+   ],
+   "key": "/books/OL27578446M",
+   "number_of_pages": 12,
+   "physical_format": "hardcover",
+   "publish_date": "2013",
+   "publishers": [
+    "Gottmer Uitgevers Groep"
+   ],
+   "title": "Rupsje Nooitgenoeg voelboek"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "by_statement": "Erikku Kāru saku ; Mori Hisashi yaku = the very hungry catarpillar / by Eric Carle",
+   "contributions": [
+    "Carle, Eric",
+    "Morikubo, Sentarō, 1917- translator"
+   ],
+   "covers": [
+    15279517
+   ],
+   "isbn_13": [
+    "9784033283203"
+   ],
+   "key": "/books/OL27213813M",
+   "languages": [
+    {
+     "key": "/languages/jpn"
+    },
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 25,
+   "publish_date": "2006-10",
+   "publishers": [
+    "偕成社"
+   ],
+   "title": "はらぺこあおむし"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "by_statement": "Erikku Kāru saku ; Mori Hisashi yaku",
+   "contributions": [
+    "Morikubo, Sentarō, 1917-"
+   ],
+   "isbn_13": [
+    "9784032371109"
+   ],
+   "key": "/books/OL27174131M",
+   "languages": [
+    {
+     "key": "/languages/jpn"
+    }
+   ],
+   "number_of_pages": 24,
+   "publish_date": "1997",
+   "publishers": [
+    "Kaiseisha"
+   ],
+   "title": "Harapeko aomushi"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "by_statement": "katav ṿe-tsiyer Eriḳ Ḳarl ; me-Anglit,ʻEdnah Ḳramer",
+   "key": "/books/OL27107514M",
+   "languages": [
+    {
+     "key": "/languages/heb"
+    }
+   ],
+   "publish_date": "1999",
+   "publishers": [
+    "Sifriyat Poʻalim"
+   ],
+   "title": "ha-Zaḥal ha-raʻev"
+  },
+  {
+   "covers": [
+    7474999
+   ],
+   "isbn_13": [
+    "9780141329949"
+   ],
+   "key": "/books/OL25965939M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 14,
+   "publish_date": "2010",
+   "publishers": [
+    "Puffin Books"
+   ],
+   "title": "The Very Hungry Caterpillars Finger Puppet Book"
+  },
+  {
+   "covers": [
+    7368423
+   ],
+   "isbn_13": [
+    "9788492750986"
+   ],
+   "key": "/books/OL25771843M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2013",
+   "publishers": [
+    "Kókinos"
+   ],
+   "title": "Leer y tocar. Libro juego"
+  },
+  {
+   "covers": [
+    7350862
+   ],
+   "isbn_13": [
+    "9788494176500"
+   ],
+   "key": "/books/OL25683784M",
+   "publish_date": "2014",
+   "publishers": [
+    "Kókinos"
+   ],
+   "title": "La pequeña oruga glotona: desplegable mini"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "contributions": [
+    "Cynthia Saunders Davies (Translator)"
+   ],
+   "isbn_13": [
+    "9781855960886"
+   ],
+   "key": "/books/OL12002071M",
+   "languages": [
+    {
+     "key": "/languages/wel"
+    }
+   ],
+   "number_of_pages": 28,
+   "physical_format": "Paperback",
+   "publish_date": "June 1993",
+   "publishers": [
+    "Gwasg y Dref Wen"
+   ],
+   "title": "Lindysyn Llwglyd Iawn"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    2243420
+   ],
+   "isbn_13": [
+    "9783806743371"
+   ],
+   "key": "/books/OL9754776M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "June 1, 1999",
+   "publishers": [
+    "Gerstenberg, Hildesh."
+   ],
+   "title": "Die kleine Raupe Nimmersatt. Riesenausgabe."
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9781626547056"
+   ],
+   "key": "/books/OL36800026M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Echo Point Books & Media, LLC."
+   ],
+   "title": "Very Hungry Caterpillar (Picture Puffins)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL3671120A"
+    }
+   ],
+   "isbn_13": [
+    "9781784231279"
+   ],
+   "key": "/books/OL35541132M",
+   "languages": [
+    {
+     "key": "/languages/wel"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Dref Wen"
+   ],
+   "title": "Lindysyn Llwglyd Iawn, y / Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    10868064
+   ],
+   "isbn_13": [
+    "9780007161515"
+   ],
+   "key": "/books/OL32232055M",
+   "physical_format": "audio cd",
+   "publish_date": "May 06, 2003",
+   "publishers": [
+    "HarperCollins Publishers",
+    "Collins Audio"
+   ],
+   "title": "Very Hungry Caterpillar CD"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    10708931
+   ],
+   "isbn_13": [
+    "9780399251825"
+   ],
+   "key": "/books/OL32042625M",
+   "number_of_pages": 32,
+   "physical_format": "hardcover",
+   "publish_date": "Sep 18, 2008",
+   "publishers": [
+    "Philomel"
+   ],
+   "title": "The Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9780241329917"
+   ],
+   "key": "/books/OL29400890M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 10,
+   "publish_date": "2018",
+   "publishers": [
+    "Penguin Books, Limited"
+   ],
+   "title": "Very Hungry Caterpillar Book and Snuggle Blanket"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9780241372661"
+   ],
+   "key": "/books/OL28707437M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "publish_date": "2019",
+   "publishers": [
+    "Penguin Books, Limited"
+   ],
+   "title": "Very Hungry Caterpillar 50th Anniversary Collector's Edition"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9780723288961"
+   ],
+   "key": "/books/OL28530111M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 8,
+   "publish_date": "2014",
+   "publishers": [
+    "Penguin Books, Limited"
+   ],
+   "title": "Very Hungry Caterpillar Cloth Book"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9780141338484"
+   ],
+   "key": "/books/OL28470676M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 24,
+   "publish_date": "2011",
+   "publishers": [
+    "Penguin Books, Limited"
+   ],
+   "title": "Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9780718199029"
+   ],
+   "key": "/books/OL28484762M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "publish_date": "2012",
+   "publishers": [
+    "Penguin Books, Limited"
+   ],
+   "title": "Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9780141352220"
+   ],
+   "key": "/books/OL28520988M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 16,
+   "publish_date": "2014",
+   "publishers": [
+    "Penguin Books, Limited"
+   ],
+   "title": "Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    14748974
+   ],
+   "isbn_13": [
+    "9780723297857"
+   ],
+   "key": "/books/OL28544425M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "publish_date": "2014",
+   "publishers": [
+    "Penguin Books, Limited"
+   ],
+   "title": "Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL5134415A"
+    }
+   ],
+   "isbn_13": [
+    "9780399173172"
+   ],
+   "key": "/books/OL28564902M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 24,
+   "publish_date": "2017",
+   "publishers": [
+    "Penguin Publishing Group"
+   ],
+   "title": "Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    9079300
+   ],
+   "isbn_13": [
+    "9780141339672"
+   ],
+   "key": "/books/OL27631516M",
+   "number_of_pages": 24,
+   "physical_format": "hardcover",
+   "publish_date": "Aug 01, 2011",
+   "publishers": [
+    "Puffin Books"
+   ],
+   "title": "The Very Hungry Caterpillar. Eric Carle"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    8824619
+   ],
+   "isbn_13": [
+    "9780525516194"
+   ],
+   "key": "/books/OL27361526M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 40,
+   "physical_format": "hardcover",
+   "publish_date": "Oct 09, 2018",
+   "publishers": [
+    "Philomel Books"
+   ],
+   "title": "The Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "by_statement": "door Eric Carle",
+   "isbn_13": [
+    "9789025754990"
+   ],
+   "key": "/books/OL26948985M",
+   "languages": [
+    {
+     "key": "/languages/dut"
+    }
+   ],
+   "number_of_pages": 22,
+   "publish_date": "2014",
+   "title": "Rupsje Nooitgenoeg"
+  },
+  {
+   "covers": [
+    7835968
+   ],
+   "isbn_13": [
+    "9780399256059"
+   ],
+   "key": "/books/OL26157820M",
+   "publish_date": "2011",
+   "publishers": [
+    "Philomel Books"
+   ],
+   "title": "The Very Hungry CaterpillarLa Oruga Muy Hambrienta"
+  },
+  {
+   "covers": [
+    7770416
+   ],
+   "isbn_13": [
+    "9780141385068"
+   ],
+   "key": "/books/OL26123990M",
+   "number_of_pages": 16,
+   "publish_date": "2009",
+   "publishers": [
+    "Puffin Bks"
+   ],
+   "title": "The Very Hungry Caterpillar PopUp Book"
+  },
+  {
+   "covers": [
+    7740870
+   ],
+   "isbn_13": [
+    "9780399250392"
+   ],
+   "key": "/books/OL26108439M",
+   "publish_date": "2009",
+   "publishers": [
+    "Philomel Books"
+   ],
+   "title": "The Very Hungry Caterpillar Popup Book"
+  },
+  {
+   "covers": [
+    7593270
+   ],
+   "isbn_13": [
+    "9780399256042"
+   ],
+   "key": "/books/OL26029636M",
+   "publish_date": "2011",
+   "publishers": [
+    "Philomel Books"
+   ],
+   "title": "The Very Hungry Caterpillar La Oruga Muy Hambrienta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "by_statement": "by Eric Carle",
+   "covers": [
+    15138671,
+    6955340
+   ],
+   "isbn_13": [
+    "9780590030298",
+    "9780399208539"
+   ],
+   "key": "/books/OL24961834M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 24,
+   "publish_date": "1987",
+   "publishers": [
+    "Scholastic"
+   ],
+   "title": "The Very Hungry Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9780399236419"
+   ],
+   "key": "/books/OL10176202M",
+   "number_of_pages": 1,
+   "physical_format": "Hardcover",
+   "publish_date": "September 25, 2000",
+   "publishers": [
+    "Philomel"
+   ],
+   "title": "Very Hungry Cat Prem"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    13855793
+   ],
+   "isbn_13": [
+    "9789577620989"
+   ],
+   "key": "/books/OL13064328M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "physical_format": "Board book",
+   "publish_date": "February 1, 2001",
+   "publishers": [
+    "Shang yi wen hua",
+    "Shang Yi Publishing Co/Tsai Fong Books"
+   ],
+   "title": "The Very Hungry Caterpillar ('The Very Hungry Caterpillar', in traditional Chinese, NOT in English)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9780399238642"
+   ],
+   "key": "/books/OL10176205M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Hardcover",
+   "publish_date": "October 1, 2001",
+   "publishers": [
+    "Philomel"
+   ],
+   "title": "Very Hungry Caterpillar Plush (revised)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "isbn_13": [
+    "9789579691000"
+   ],
+   "key": "/books/OL9149924M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "physical_format": "Board book",
+   "publish_date": "July 1, 2000",
+   "publishers": [
+    "Shang yi wen hua"
+   ],
+   "title": "The Very Hungry Caterpillar ('Hao e mao mao chong', in traditional Chinese, NOT in English)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    259990
+   ],
+   "isbn_13": [
+    "9780399237720"
+   ],
+   "key": "/books/OL7471485M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 13,
+   "publish_date": "October 1, 2001",
+   "publishers": [
+    "Philomel"
+   ],
+   "title": "The Very Hungry Caterpillar Giant Board Book and Plush package"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    13197464
+   ],
+   "isbn_13": [
+    "9780399218705"
+   ],
+   "key": "/books/OL10176111M",
+   "physical_format": "Hardcover",
+   "publish_date": "October 21, 1992",
+   "publishers": [
+    "Philomel"
+   ],
+   "title": "Very Hungry Caterpillar FRN (Very Hungry Caterpillar French Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    2413514
+   ],
+   "isbn_13": [
+    "9780399220494"
+   ],
+   "key": "/books/OL10176128M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "physical_format": "Hardcover",
+   "publish_date": "September 18, 1991",
+   "publishers": [
+    "Philomel"
+   ],
+   "title": "The Very Hungry Caterpillar Book with Plush Caterpillar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    }
+   ],
+   "covers": [
+    260147
+   ],
+   "isbn_13": [
+    "9780399242052"
+   ],
+   "key": "/books/OL7471548M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 24,
+   "publish_date": "August 30, 2002",
+   "publishers": [
+    "Philomel"
+   ],
+   "title": "The Very Hungry Caterpillar Board Book and Plush (Book&Toy)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34330A"
+    },
+    {
+     "key": "/authors/OL3314597A"
+    }
+   ],
+   "isbn_13": [
+    "9780785949169"
+   ],
+   "key": "/books/OL9761047M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 488,
+   "physical_format": "Board book",
+   "publish_date": "October 1, 2005",
+   "publishers": [
+    "French & European Pubns"
+   ],
+   "title": "La Chenille Qui Fait des Trous (French edition of The Very Hungry Caterpillar Board Book)"
+  }
+ ],
+ "query": {
+  "author": "Eric Carle",
+  "title": "The Very Hungry Caterpillar"
+ },
+ "slug": "very-hungry-caterpillar",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL34330A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   7835968,
+   3267602,
+   105565,
+   2183464,
+   260054,
+   1199640,
+   5383260,
+   6681609,
+   8353393,
+   8353392,
+   259377,
+   108879,
+   260147,
+   259990,
+   7593278,
+   7740881,
+   7770432,
+   7835970,
+   8824619,
+   9079300,
+   10708931,
+   10868064,
+   7475006,
+   9032697,
+   10135057,
+   10554521,
+   10957179,
+   11045897,
+   11196681,
+   11201899,
+   12307629,
+   12351712,
+   2243417,
+   13171103,
+   14214361,
+   13772401,
+   13776530,
+   14194000,
+   14194001,
+   14194014,
+   14194025,
+   14194026,
+   14194046,
+   14194047,
+   14194112,
+   14194113,
+   14194114,
+   14194115,
+   14194122,
+   14194123,
+   14194120,
+   14194121,
+   7280517,
+   10363132
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "One sunny day, a caterpillar pops out of an egg. He is very hungry and begins searching for food.  He eats his way through ten very sweet pages and gets a tummy ache before finally finding a good, healthy leaf, which makes him sleepy. Then something really amazing happens. But you will have to read it your self to find out what!"
+  },
+  "first_publish_date": null,
+  "key": "/works/OL52987W",
+  "subject_people": null,
+  "subject_places": null,
+  "subject_times": null,
+  "subjects": [
+   "Children's fiction",
+   "Caterpillars, fiction",
+   "Toy and movable books",
+   "Fiction",
+   "Caterpillars",
+   "German language materials",
+   "Italian language materials",
+   "Specimens",
+   "Translations into Chinese",
+   "Chinese language edition",
+   "Caterpillar",
+   "Translations into Vietnamese",
+   "Metamorphosis",
+   "Spanish language materials",
+   "Children's stories, American",
+   "Open Library Staff Picks",
+   "Children's stories, English",
+   "Butterflies",
+   "Juvenile",
+   "Juvenile fiction",
+   "Board books",
+   "Translations into Urdu",
+   "Children's stories, Chinese",
+   "Libros de juguete y movibles",
+   "Muestras",
+   "Orugas",
+   "Especímenes",
+   "Novela juvenil",
+   "Libros de juguete y móviles",
+   "Butterflies, fiction",
+   "Picture books for children",
+   "Flowers, fiction",
+   "Fiction..",
+   "Littérature de jeunesse anglaise",
+   "Chenilles",
+   "Caterpillers",
+   "Papillons",
+   "Metamorphis",
+   "Ouvrages illustrés",
+   "Métamorphose",
+   "nyt:picture-books=2009-04-05",
+   "New York Times bestseller",
+   "Metamorfosis (Biología)",
+   "Mariposas",
+   "Ficción juvenil",
+   "Bilingual",
+   "Child and youth fiction",
+   "Picture books",
+   "Animals",
+   "Children's stories",
+   "Pictorial works",
+   "Touch",
+   "Textured books",
+   "Histoires pour enfants",
+   "Livres tout carton",
+   "Toucher",
+   "Livres tactiles",
+   "Children's Books/Baby-Preschool",
+   "Ouvrages pour la jeunesse",
+   "Children's stories, Kyrgyz",
+   "JUVENILE FICTION / Animals / Insects, Spiders",
+   "JUVENILE FICTION / Classics",
+   "JUVENILE FICTION / Concepts",
+   "Espagnol (Langue)"
+  ],
+  "title": "The Very Hungry Caterpillar",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

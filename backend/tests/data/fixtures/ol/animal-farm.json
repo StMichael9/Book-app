@@ -1,0 +1,2361 @@
+{
+ "doc": {
+  "author_key": [
+   "OL118077A"
+  ],
+  "author_name": [
+   "George Orwell"
+  ],
+  "cover_i": 11261770,
+  "edition_count": 657,
+  "first_publish_year": 1945,
+  "key": "/works/OL1168007W",
+  "language": [
+   "pol",
+   "dut",
+   "tur",
+   "por",
+   "tel",
+   "rus",
+   "urd",
+   "mal",
+   "swe",
+   "tib",
+   "chi",
+   "nor",
+   "ita",
+   "und",
+   "tam",
+   "mul",
+   "hun",
+   "ara",
+   "ger",
+   "cat",
+   "som",
+   "dan",
+   "kor",
+   "vie",
+   "gre",
+   "fre",
+   "jpn",
+   "spa",
+   "ukr",
+   "eng",
+   "yid"
+  ],
+  "number_of_pages_median": 128,
+  "publish_year": [
+   1945,
+   1946,
+   1947,
+   1948,
+   1949,
+   1950,
+   1951,
+   1952,
+   1954,
+   1956,
+   1958,
+   1959,
+   1960,
+   1962,
+   1963,
+   1964,
+   1965,
+   1966,
+   1968,
+   1969,
+   1970,
+   1971,
+   1972,
+   1973,
+   1974,
+   1975,
+   1976,
+   1977,
+   1980,
+   1981,
+   1982,
+   1983,
+   1984,
+   1985,
+   1986,
+   1987,
+   1988,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "ratings_count": 634,
+  "subject": [
+   "British and Irish fiction (fictional works by one author)",
+   "classic",
+   "animal drama",
+   "Fiction, political",
+   "English literature: literary criticism",
+   "For National Curriculum Key Stage 4 & GCSE",
+   "Fiction, satire",
+   "English literature",
+   "Fiction",
+   "Literature",
+   "Drama (dramatic works by one author)",
+   "Animals, fiction",
+   "Behavior, fiction",
+   "Totalitarianism",
+   "Domestic animals",
+   "Large type books",
+   "Zhong pian xiao shuo",
+   "Lectures et morceaux choisis",
+   "Roman",
+   "English Political satire",
+   "Animales domésticos",
+   "Ficción",
+   "Totalitarismo",
+   "Translations into Chinese",
+   "Animals in literature",
+   "Animals",
+   "Power (Social sciences)",
+   "Fiction, science fiction, general",
+   "Farms",
+   "Livestock",
+   "Political corruption",
+   "Englischunterricht",
+   "Skönlitteratur",
+   "Fiction, general",
+   "Political science",
+   "Fables",
+   "Satire",
+   "Political fiction",
+   "Politique-fiction",
+   "Animaux domestiques",
+   "Romans, nouvelles",
+   "Totalitarisme",
+   "In literature",
+   "Allegories",
+   "Englisch",
+   "Regensburg",
+   "Political satire",
+   "Long Now Manual for Civilization"
+  ],
+  "title": "Animal Farm"
+ },
+ "editions": [
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "covers": [
+    15048450
+   ],
+   "key": "/books/OL48123489M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 138,
+   "publish_date": "1946-01-01",
+   "publishers": [
+    "Generic"
+   ],
+   "title": "Rare George Orwell ANIMAL FARM Harcourt, Brace, & Co 1946 HC Early BCE"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "key": "/books/OL58559245M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 130,
+   "publish_date": "1959",
+   "publishers": [
+    "The New American Library"
+   ],
+   "title": "Animal Farm By George Orwell (A Signet Classic)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "covers": [
+    14870112
+   ],
+   "key": "/books/OL49810784M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 130,
+   "publish_date": "1952",
+   "publishers": [
+    "Penguin Books"
+   ],
+   "title": "Animal Farm. A fairy story (Penguin Books. No. 838.)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "covers": [
+    14870119
+   ],
+   "key": "/books/OL40267373M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 134,
+   "publish_date": "1946-01-01",
+   "publishers": [
+    "Harcourt, Brace and Co."
+   ],
+   "title": "ANIMAL FARM A Story of Politicay Satire"
+  },
+  {
+   "covers": [
+    15258669
+   ],
+   "isbn_13": [
+    "9781398864528"
+   ],
+   "key": "/books/OL62597685M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 96,
+   "physical_format": "Hardback",
+   "publish_date": "2026",
+   "publishers": [
+    "Arcturus"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "covers": [
+    15235963
+   ],
+   "key": "/books/OL62253548M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "1965",
+   "publishers": [
+    "Penguin"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "covers": [
+    15233817
+   ],
+   "isbn_13": [
+    "9780547370224"
+   ],
+   "key": "/books/OL62207750M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "July 1, 2009",
+   "publishers": [
+    "Mariner Books Classics"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "covers": [
+    15225419
+   ],
+   "isbn_13": [
+    "9789897786280"
+   ],
+   "key": "/books/OL62083001M",
+   "physical_format": "eBook",
+   "publish_date": "December 30, 2020",
+   "publishers": [
+    "Pandora's Box"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "covers": [
+    15214776
+   ],
+   "isbn_13": [
+    "9786073115773"
+   ],
+   "key": "/books/OL61651047M",
+   "number_of_pages": 144,
+   "physical_format": "Tapa blanda",
+   "publish_date": "2013",
+   "publishers": [
+    "Debolsillo"
+   ],
+   "title": "Rebelión en la granja"
+  },
+  {
+   "covers": [
+    15212926
+   ],
+   "isbn_13": [
+    "9789722071598"
+   ],
+   "key": "/books/OL61605091M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 160,
+   "physical_format": "Ebook",
+   "publish_date": "Janeiro de 2021",
+   "publishers": [
+    "Dom Quixote"
+   ],
+   "title": "O Triunfo Dos Porcos"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781784878986"
+   ],
+   "key": "/books/OL57547604M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 144,
+   "publish_date": "2025",
+   "publishers": [
+    "Penguin Random House"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781956861372"
+   ],
+   "key": "/books/OL57609892M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2025",
+   "publishers": [
+    "Namya Press"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    },
+    {
+     "key": "/authors/OL8270207A"
+    }
+   ],
+   "isbn_13": [
+    "9781788505079"
+   ],
+   "key": "/books/OL57745344M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 80,
+   "publish_date": "2025",
+   "publishers": [
+    "Hern Books, Limited, Nick"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    },
+    {
+     "key": "/authors/OL8270207A"
+    }
+   ],
+   "isbn_13": [
+    "9781839040627"
+   ],
+   "key": "/books/OL57747952M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 80,
+   "publish_date": "2025",
+   "publishers": [
+    "Hern Books, Limited, Nick"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "key": "/books/OL58622222M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 118,
+   "publish_date": "1954",
+   "title": "animal farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "key": "/books/OL58644300M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 130,
+   "publish_date": "1946",
+   "title": "Animal Farm"
+  },
+  {
+   "covers": [
+    15152948
+   ],
+   "key": "/books/OL60964883M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 118,
+   "publish_date": "1946",
+   "publishers": [
+    "Harcourt, Brace and Company"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781977688101"
+   ],
+   "key": "/books/OL56400545M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 68,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    },
+    {
+     "key": "/authors/OL9600475A"
+    }
+   ],
+   "isbn_13": [
+    "9781501027277"
+   ],
+   "key": "/books/OL56435442M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 46,
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781548021924"
+   ],
+   "key": "/books/OL56509579M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 56,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781535061636"
+   ],
+   "key": "/books/OL56554893M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 112,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781517738150"
+   ],
+   "key": "/books/OL56605834M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 76,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781975963453"
+   ],
+   "key": "/books/OL56616347M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 56,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781535128995"
+   ],
+   "key": "/books/OL56673158M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 112,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781542304504"
+   ],
+   "key": "/books/OL55332524M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 68,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781519719843"
+   ],
+   "key": "/books/OL55424361M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 96,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781547187768"
+   ],
+   "key": "/books/OL55462953M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 46,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781979429016"
+   ],
+   "key": "/books/OL55467006M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 134,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781503138612"
+   ],
+   "key": "/books/OL55478495M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 78,
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781976587313"
+   ],
+   "key": "/books/OL55497126M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 134,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781721273379"
+   ],
+   "key": "/books/OL55505022M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 76,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781548880156"
+   ],
+   "key": "/books/OL55582805M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 90,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781721557929"
+   ],
+   "key": "/books/OL55610234M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 202,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781802633894"
+   ],
+   "key": "/books/OL54066642M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 128,
+   "publish_date": "2024",
+   "publishers": [
+    "Sweet Cherry Publishing"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781503311244"
+   ],
+   "key": "/books/OL54624808M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 46,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781722837273"
+   ],
+   "key": "/books/OL54728534M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 80,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781542525268"
+   ],
+   "key": "/books/OL54751047M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 84,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781721009442"
+   ],
+   "key": "/books/OL54852396M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 176,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    },
+    {
+     "key": "/authors/OL14469993A"
+    }
+   ],
+   "isbn_13": [
+    "9781502364395"
+   ],
+   "key": "/books/OL54945203M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 76,
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781983510175"
+   ],
+   "key": "/books/OL55029804M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 56,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781979512176"
+   ],
+   "key": "/books/OL55090614M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 542,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781537553467"
+   ],
+   "key": "/books/OL55162701M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 46,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "key": "/books/OL49652588M",
+   "publish_date": "2024",
+   "publishers": [
+    "Penguin Books, Limited"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9789386538284"
+   ],
+   "key": "/books/OL51008083M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 152,
+   "publish_date": "2017-01-12",
+   "publishers": [
+    "Fingerprint! Publishing"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9783962725365"
+   ],
+   "key": "/books/OL51110550M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Liese. Outside The Box, Andreas"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781456635817"
+   ],
+   "key": "/books/OL52111739M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "eBookit.com"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798562406538"
+   ],
+   "key": "/books/OL48795431M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798456842077"
+   ],
+   "key": "/books/OL48848643M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798456659804"
+   ],
+   "key": "/books/OL48849476M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798465190732"
+   ],
+   "key": "/books/OL48921750M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798456710727"
+   ],
+   "key": "/books/OL48926068M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798455923234"
+   ],
+   "key": "/books/OL48935064M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798455906602"
+   ],
+   "key": "/books/OL48948703M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798457213630"
+   ],
+   "key": "/books/OL48950137M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798560332440"
+   ],
+   "key": "/books/OL48951244M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798696441177"
+   ],
+   "key": "/books/OL48967032M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798464955127"
+   ],
+   "key": "/books/OL48970723M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798481857411"
+   ],
+   "key": "/books/OL48991742M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798463043238"
+   ],
+   "key": "/books/OL49001708M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798554856396"
+   ],
+   "key": "/books/OL49013840M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798708366054"
+   ],
+   "key": "/books/OL49028985M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL13063702A"
+    },
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798468777275"
+   ],
+   "key": "/books/OL49048064M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798474147475"
+   ],
+   "key": "/books/OL49058511M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798459539189"
+   ],
+   "key": "/books/OL49061089M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798459177145"
+   ],
+   "key": "/books/OL49067103M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798486143489"
+   ],
+   "key": "/books/OL49080209M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798707120640"
+   ],
+   "key": "/books/OL49087780M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798548079770"
+   ],
+   "key": "/books/OL49087874M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781447847342"
+   ],
+   "key": "/books/OL49097604M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798502494618"
+   ],
+   "key": "/books/OL49098883M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798468126387"
+   ],
+   "key": "/books/OL49113968M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798461008819"
+   ],
+   "key": "/books/OL49117394M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798510454192"
+   ],
+   "key": "/books/OL49118242M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798451275719"
+   ],
+   "key": "/books/OL49118783M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798473543490"
+   ],
+   "key": "/books/OL49120592M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798483689201"
+   ],
+   "key": "/books/OL49121358M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798472175500"
+   ],
+   "key": "/books/OL49129195M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798540415842"
+   ],
+   "key": "/books/OL49129817M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798701079586"
+   ],
+   "key": "/books/OL49140161M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798485211271"
+   ],
+   "key": "/books/OL49140426M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798515933043"
+   ],
+   "key": "/books/OL49143881M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798588113489"
+   ],
+   "key": "/books/OL49147565M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798513361992"
+   ],
+   "key": "/books/OL49148451M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798506210146"
+   ],
+   "key": "/books/OL49158445M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798514555413"
+   ],
+   "key": "/books/OL49163166M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798553389024"
+   ],
+   "key": "/books/OL49193249M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798471504325"
+   ],
+   "key": "/books/OL49194678M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781637942116"
+   ],
+   "key": "/books/OL49308415M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Christ the King Books"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781784042882"
+   ],
+   "key": "/books/OL47706521M",
+   "publish_date": "2014-01-01",
+   "publishers": [
+    "n/a"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798761504646"
+   ],
+   "key": "/books/OL47732068M",
+   "publish_date": "2021-11-07",
+   "publishers": [
+    "Independently published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9780329059873"
+   ],
+   "key": "/books/OL48108815M",
+   "publish_date": "1996-01-01",
+   "publishers": [
+    "New American Library"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798689469263"
+   ],
+   "key": "/books/OL48246403M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798738214875"
+   ],
+   "key": "/books/OL48286388M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798732318562"
+   ],
+   "key": "/books/OL48332497M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798744373313"
+   ],
+   "key": "/books/OL48354751M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7488131A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    },
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798748090384"
+   ],
+   "key": "/books/OL48394620M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798713327569"
+   ],
+   "key": "/books/OL48764232M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798613618040"
+   ],
+   "key": "/books/OL46795564M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "key": "/books/OL46963404M",
+   "publish_date": "2021-11-08",
+   "publishers": [
+    "Intra S.r.l.s."
+   ],
+   "title": "Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "key": "/books/OL46993158M",
+   "publish_date": "1962-01-01",
+   "publishers": [
+    "Signet"
+   ],
+   "title": "Animal Farm"
+  }
+ ],
+ "query": {
+  "author": "George Orwell",
+  "title": "Animal Farm"
+ },
+ "slug": "animal-farm",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL118077A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   11261770,
+   8600818,
+   297300,
+   10550889,
+   11227698,
+   10550735,
+   10828845,
+   10828846,
+   10863035,
+   11547586,
+   11548512,
+   9075815,
+   12217689,
+   12348107,
+   12564318,
+   12384602,
+   11682698,
+   12226837,
+   13523420,
+   13124215,
+   14870119,
+   14870112,
+   15048450
+  ],
+  "description": "Animal Farm is a brilliant political satire and a powerful and affecting story of revolutions and idealism, power and corruption. 'All animals are equal. But some animals are more equal than others.' Mr Jones of Manor Farm is so lazy and drunken that one day he forgets to feed his livestock. The ensuing rebellion under the leadership of the pigs Napoleon and Snowball leads to the animals taking over the farm. Vowing to eliminate the terrible inequities of the farmyard, the renamed Animal Farm is organised to benefit all who walk on four legs. But as time passes, the ideals of the rebellion are corrupted, then forgotten. And something new and unexpected emerges..",
+  "first_publish_date": "1997",
+  "key": "/works/OL1168007W",
+  "subject_people": [
+   "George Orwell (1903-1950)"
+  ],
+  "subject_places": [
+   "United Kingdom"
+  ],
+  "subject_times": null,
+  "subjects": [
+   "British and Irish fiction (fictional works by one author)",
+   "classic",
+   "animal drama",
+   "Fiction, political",
+   "English literature: literary criticism",
+   "For National Curriculum Key Stage 4 & GCSE",
+   "Fiction, satire",
+   "English literature",
+   "Fiction",
+   "Literature",
+   "Drama (dramatic works by one author)",
+   "Animals, fiction",
+   "Behavior, fiction",
+   "Totalitarianism",
+   "Domestic animals",
+   "Large type books",
+   "Zhong pian xiao shuo",
+   "Lectures et morceaux choisis",
+   "Roman",
+   "English Political satire",
+   "Animales domésticos",
+   "Ficción",
+   "Totalitarismo",
+   "Translations into Chinese",
+   "Animals in literature",
+   "Animals",
+   "Power (Social sciences)",
+   "Fiction, science fiction, general",
+   "Farms",
+   "Livestock",
+   "Political corruption",
+   "Englischunterricht",
+   "Skönlitteratur",
+   "Fiction, general",
+   "Political science",
+   "Fables",
+   "Satire",
+   "Political fiction",
+   "Politique-fiction",
+   "Animaux domestiques",
+   "Romans, nouvelles",
+   "Totalitarisme",
+   "In literature",
+   "Allegories",
+   "Englisch",
+   "Regensburg",
+   "Political satire",
+   "Long Now Manual for Civilization"
+  ],
+  "title": "Animal Farm",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

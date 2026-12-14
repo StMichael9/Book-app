@@ -529,7 +529,7 @@ def test_missing_pages_cover_and_year_come_from_one_search_of_the_matching_work(
     ol.routes["/isbn/9780306406157.json"] = {**edition, "number_of_pages": 300, "covers": [5]}
     ol.routes["/works/OL77W.json"] = work_json(description="Text.", covers=(5,), date="2011")
     resolve(world.db, isbn="9780306406157")
-    assert "/search.json" not in [call[0] for call in ol.calls]  # nothing missing, so no extra call
+    assert [call[0] for call in ol.calls].count("/search.json") == 1   # still one search: the work's typical length, never one edition's
 
 
 @pytest.mark.parametrize("raw,sent", [

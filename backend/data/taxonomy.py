@@ -259,6 +259,31 @@ def subject_map() -> dict[str, str]:
 
 SUBJECT_MAP = subject_map()
 MOOD_THEME_MAP = {_subject_key(alias): target for alias, target in MOOD_THEME_ALIASES.items()}
+# --- Drama needs a play signal (catalogue clean-up, 14 Dec) --------------------------------------------------------------------
+# Open Library adds the bare subject "Drama" (and one "Plays") to a novel for each stage or film adaptation, so Great Expectations,
+# Moby-Dick and Dracula read as Drama & plays. A play carries several play subjects; a novel carries one. `data.book_rules` and every
+# importer get this through `rank_genres`.
+PLAY_SUBJECTS_NEEDED = 3
+_PLAY_MARKER = re.compile(r"(?<![a-z0-9])(plays?|tragedies|tragedy|comedies|one act plays|stage plays|drama texts)(?![a-z0-9])")
+_FICTION_WORK = re.compile(r"(?<![a-z])(fiction|novels?|short stories|romance|fantasy|mystery|thrillers?|horror)(?![a-z])")
+_NOT_FICTION = re.compile(r"non[ -]?fiction")
+
+
+def play_subjects(keys) -> int:
+    """How many normalised subjects say plays, tragedies, comedies or drama texts (children's and motion-picture plays do not count)."""
+    return sum(1 for key in keys if _PLAY_MARKER.search(key) and "children" not in key and "motion picture" not in key)
+
+
+def is_fiction_work(keys) -> bool:
+    return any(_FICTION_WORK.search(key) and not _NOT_FICTION.search(key) for key in keys)
+
+
+def drama_is_real(keys) -> bool:
+    """Several play subjects, or at least one (or the bare "Drama") on a work with no novel or fiction subject at all."""
+    plays = play_subjects(keys)
+    return plays >= PLAY_SUBJECTS_NEEDED or (not is_fiction_work(keys) and (plays >= 1 or "drama" in keys))
+
+
 def _phrase(words) -> re.Pattern:
     return re.compile(r"(?<![a-z0-9])(?:" + "|".join(re.escape(word) for word in sorted(words, key=len, reverse=True))
                       + r")(?:s|es)?(?![a-z0-9])")
@@ -284,7 +309,12 @@ def _is_fiction(key: str) -> bool:
 
 
 def genres_for_subjects(subjects, mapping: dict[str, str] | None = None, first_year: int | None = None) -> list[str]:
-    """The genres of one book from its Open Library subjects: a genre needs one strong exact alias or two partial hits
+    """The best-supported genres, at most MAX_GENRES_PER_BOOK (see `rank_genres` for the rules)."""
+    return rank_genres(subjects, mapping, first_year)[:MAX_GENRES_PER_BOOK]
+
+
+def rank_genres(subjects, mapping: dict[str, str] | None = None, first_year: int | None = None) -> list[str]:
+    """Every genre the subjects support, best first (`data.book_rules` filters this list, then keeps three). The genres of one book from its Open Library subjects: a genre needs one strong exact alias or two partial hits
     (whole words only). Bare noisy subjects (WEAK_SUBJECTS) add at most one hit per genre between them and never carry a genre
     alone: it also needs one non-weak partial hit. On a fiction book a nonfiction genre needs a strong exact alias, partial
     hits are not enough, and `history` is never kept (a novel set in the past is historical fiction). Young adult wins over
@@ -321,6 +351,8 @@ def genres_for_subjects(subjects, mapping: dict[str, str] | None = None, first_y
             for genre in list(score):
                 if genre in _NONFICTION and (genre not in exact or genre == "history"):
                     del score[genre]
+    if mapping is None and "drama" in score and not drama_is_real(keys):
+        del score["drama"]
     if "young_adult" in score:
         score.pop("childrens", None)
     if first_year is not None and first_year >= CLASSICS_BEFORE:
@@ -328,7 +360,7 @@ def genres_for_subjects(subjects, mapping: dict[str, str] | None = None, first_y
     if solid & score.keys():          # generic theme words alone never add a genre to a book that already has a better-backed one
         score = {genre: value for genre, value in score.items() if genre in solid}
     order = {key: index for index, key in enumerate(GENRE_KEYS)}
-    return [genre for genre, _ in sorted(score.items(), key=lambda item: (-item[1], order.get(item[0], 99)))][:MAX_GENRES_PER_BOOK]
+    return [genre for genre, _ in sorted(score.items(), key=lambda item: (-item[1], order.get(item[0], 99)))]
 
 
 def genre_label(key: str | None) -> str | None:

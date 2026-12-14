@@ -1,0 +1,451 @@
+"""The one rulebook for what a book's facts are (catalogue clean-up plan, 14 Dec). Pure functions: no database, no network, no clock.
+
+Every import path (bulk load, the gate, on-demand), the clean-up job and the weekly audit call these functions, so a rule is fixed once.
+Inputs are what Open Library gives for one work: the work JSON (`/works/OLxxW.json`), its editions (`.../editions.json` entries) and its
+search document (`/search.json` with `number_of_pages_median`, `first_publish_year`, `publish_year`, `subject`, `language`, ...).
+Any of them may be missing ({} or []).
+
+Uncertain means unchanged: a rule that is not sure returns an untrusted `Fact` (value None) with the reason, and the caller leaves the
+book alone and puts it on a review list. Nothing here guesses.
+
+    work_year   first publication, only when corroborated (the work record's own date is the reprint trap: Great Expectations "1950")
+    work_pages  the work's typical length (Open Library's median over all editions), never one edition's
+    genres      taxonomy's ranked genres with the play, comic, children's and nonfiction-on-fiction fixes, then Classics
+    real_authors / author_links / contributors   the work's author list is the truth; introduction writers, translators and so on go
+    is_non_book proceedings, box and gift sets, omnibus records, toy books, study aids
+    foreign_duplicate_of / best_cover
+    english_title / is_retelling   the English title a foreign-titled work goes by; a short retelling that borrows a famous title
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from statistics import median
+
+from data import cleaner, taxonomy
+
+CLASSICS_UP_TO = 1925           # a popular work first published in or before this year is a classic (once the year is trusted)
+CLASSIC_POPULAR_EDITIONS = 30   # "popular": Open Library lists at least this many editions of the work ...
+CLASSIC_POPULAR_RATINGS = 50    # ... or at least this many readers rated it
+YEAR_WINDOW = 5                 # two editions this close to the year corroborate it
+MIN_DATED_EDITIONS = 5          # fewer dated editions than this is too thin to trust a year
+FIRST_YEAR, LAST_YEAR = 1400, 2100
+MIN_FOREIGN_EDITIONS = 2        # with no English edition's page count, at least this many other editions must give one
+ABRIDGED_SHARE = 0.30           # an edition under this share of the typical length is an abridged reader
+PAGES_FLOOR, ADULT_FICTION_FLOOR, PAGES_CEILING = 16, 48, 3000
+GRAPHIC_SHARE = 0.12            # a work is a comic only when this share of its subjects say so (adaptations carry a few)
+NONFICTION_ON_FICTION_EXACT = 3  # a nonfiction genre stays on a novel only with this many exact subject aliases
+
+_ADULT_FICTION = frozenset({"literary_fiction", "mystery_crime", "thriller", "romance", "fantasy", "science_fiction", "horror",
+                            "historical_fiction", "classics", "fiction_adult"})
+_SHORT_FORMS = frozenset({"childrens", "drama", "poetry", "short_stories", "graphic_novels", "humor"})
+_CONFERENCE_WORDS = frozenset("conference workshop symposium congress seminar meeting colloquium convegno proceedings".split())
+_BOX = re.compile(r"box(ed)?[ -]?sets?|gift[ -]?sets?|boxset|collector'?s set|gift (box|pack)|\bset of \d+\b|slipcase", re.IGNORECASE)
+_OMNIBUS = re.compile(r"^works\s*\[|\bomnibus\b|\bcomplete works\b|\bcollected works\b|^works of\b|\bcomplete (novels|stories)\b", re.IGNORECASE)
+_TOY = re.compile(r"(finger|hand|glove|stick) puppets?|puppet book|\btoy book\b|\bbath book\b", re.IGNORECASE)
+_STUDY = re.compile(r"sparknotes|cliffsnotes|cliffs notes|study guide|summary of|workbook for|\bgcse\b.*\bguide\b", re.IGNORECASE)
+_PROCEEDINGS = re.compile(r"^proceedings\b|\bproceedings of the\b|\bconference proceedings\b", re.IGNORECASE)
+_YEAR = re.compile(r"(?<!\d)(1[4-9]\d\d|20\d\d)(?!\d)")
+
+
+@dataclass(frozen=True)
+class Fact:
+    """One rule's answer: `value` only when `trusted`; `reason` says why not; `suggestion` is a likely value for the review list."""
+    value: int | None
+    trusted: bool
+    reason: str = ""
+    source: str = ""
+    suggestion: int | None = None
+
+
+@dataclass(frozen=True)
+class Author:
+    key: str | None
+    name: str | None
+
+
+@dataclass
+class AuthorVerdict:
+    keep: list[dict] = field(default_factory=list)
+    drop: list[tuple[dict, str]] = field(default_factory=list)
+    review: bool = False
+
+
+# --- helpers ----------------------------------------------------------------------------------------------------------------
+
+def _int(value) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else None
+
+
+def _is_english(edition: dict) -> bool:
+    return any(isinstance(lang, dict) and str(lang.get("key", "")).endswith("/eng") for lang in edition.get("languages") or [])
+
+
+def _edition_years(editions) -> list[int]:
+    years = []
+    for edition in editions or []:
+        match = _YEAR.search(str(edition.get("publish_date") or ""))
+        if match:
+            years.append(int(match.group(1)))
+    return years
+
+
+def _dated_years(editions, doc) -> list[int]:
+    """Every edition year Open Library knows: the search document's list covers all editions, the sample of editions only some."""
+    listed = [y for y in (doc or {}).get("publish_year") or [] if isinstance(y, int) and FIRST_YEAR <= y <= LAST_YEAR]
+    return sorted(listed or [y for y in _edition_years(editions) if FIRST_YEAR <= y <= LAST_YEAR])
+
+
+def _median_up(values: list[int]) -> int:
+    values = sorted(values)
+    middle = len(values) // 2
+    return values[middle] if len(values) % 2 else (values[middle - 1] + values[middle] + 1) // 2
+
+
+def _earliest_cluster(years: list[int]) -> int | None:
+    """The earliest year with at least two editions dated within YEAR_WINDOW years after it (itself included)."""
+    for year in sorted(set(years)):
+        if sum(1 for y in years if year <= y <= year + YEAR_WINDOW) >= 2:
+            return year
+    return None
+
+
+# --- year -------------------------------------------------------------------------------------------------------------------
+
+def work_year(work: dict | None, editions: list | None, doc: dict | None) -> Fact:
+    """The work's first publication year, trusted only when the editions agree with it.
+
+    The candidate is the search document's `first_publish_year`; the work record's `first_publish_date` is never used alone (it is
+    often a reprint: Great Expectations "January 1950", Wuthering Heights "2000"). It is trusted when at least two editions are dated
+    within five years of it, or it is the earliest edition date (and not a bare placeholder century such as 1800). With fewer than
+    five dated editions the evidence is too thin. An earlier corroborated cluster than the candidate is a conflict, not a fix."""
+    years = _dated_years(editions, doc)
+    candidate = _int((doc or {}).get("first_publish_year"))
+    cluster = _earliest_cluster(years)
+    if candidate is None:
+        return Fact(None, False, "no_year", suggestion=cluster) if cluster is None or len(years) < MIN_DATED_EDITIONS else \
+            Fact(cluster, True, "editions_agree", source="editions")
+    if not FIRST_YEAR <= candidate <= LAST_YEAR:
+        return Fact(None, False, "implausible", suggestion=cluster)
+    if len(years) < MIN_DATED_EDITIONS:
+        return Fact(None, False, "thin_evidence")
+    near = sum(1 for y in years if abs(y - candidate) <= YEAR_WINDOW)
+    placeholder = candidate % 100 == 0
+    if near >= 2 or (candidate == min(years) and not placeholder):
+        if cluster is not None and cluster <= candidate - 3:
+            return Fact(None, False, "earlier_cluster", suggestion=cluster)
+        return Fact(candidate, True, "corroborated" if near >= 2 else "earliest_edition", source="search_doc")
+    return Fact(None, False, "uncorroborated", suggestion=cluster)
+
+
+def new_book_year(work: dict | None, editions: list | None, doc: dict | None) -> int | None:
+    """The year for a book we do not hold yet (nothing to leave unchanged): the trusted year; else, when the evidence is only thin
+    (a recent book with few editions), the search document's `first_publish_year` if plausible; never the work record's own date."""
+    fact = work_year(work, editions, doc)
+    if fact.trusted:
+        return fact.value
+    candidate = _int((doc or {}).get("first_publish_year"))
+    if fact.reason == "thin_evidence" and candidate and FIRST_YEAR <= candidate <= LAST_YEAR:
+        return candidate
+    if candidate is None and not (doc or {}) and not _dated_years(editions, doc):
+        # No search document and no edition dates at all: the work record's own date is all there is for a new book.
+        match = _YEAR.search(str((work or {}).get("first_publish_date") or ""))
+        if match and FIRST_YEAR <= int(match.group(1)) <= LAST_YEAR:
+            return int(match.group(1))
+    return None
+
+
+def fallback_year(work: dict | None, editions: list | None, doc: dict | None) -> int | None:
+    """A year for a reader's book when `new_book_year` could not trust one (a reader's book is never refused): where the editions
+    cluster, else the earliest edition's date, else Open Library's own year unless it is a bare placeholder century (1800, 1900).
+    The caller marks the value for review."""
+    fact = work_year(work, editions, doc)
+    if fact.suggestion:
+        return fact.suggestion
+    years = _edition_years(editions)
+    if years:
+        return min(years)
+    raw = _int((doc or {}).get("first_publish_year"))
+    return raw if raw and FIRST_YEAR <= raw <= LAST_YEAR and raw % 100 else None
+
+
+def fallback_pages(editions: list | None, doc: dict | None) -> int | None:
+    """A page count for a reader's book when `work_pages` could not trust one: the scanned edition's own count, else Open Library's
+    typical length. The caller marks the value for review."""
+    for edition in editions or []:
+        pages = _int((edition or {}).get("number_of_pages"))
+        if pages and pages > 0:
+            return pages
+    pages = _int((doc or {}).get("number_of_pages_median"))
+    return pages if pages and pages > 0 else None
+
+
+# --- pages ------------------------------------------------------------------------------------------------------------------
+
+def work_pages(work: dict | None, editions: list | None, doc: dict | None, *, genres=()) -> Fact:
+    """The work's typical page count. Open Library's `number_of_pages_median` over all editions; else the median over the English
+    editions (all editions if none is English), ignoring editions under 30% of that median (abridged readers). With no English edition's count, two other editions are needed. Never below 16 pages,
+    never below 48 for adult fiction (unless the genres say a picture book, play, poem, short story, comic or humour), never over 3000."""
+    median_value = _int((doc or {}).get("number_of_pages_median"))
+    source = "search_median"
+    if median_value is None:
+        pool = [e for e in editions or [] if _int(e.get("number_of_pages"))]
+        english = [e for e in pool if _is_english(e)]
+        pages = [e["number_of_pages"] for e in (english or pool)]
+        if not pages:
+            return Fact(None, False, "no_pages")
+        if not english and len(pages) < MIN_FOREIGN_EDITIONS:
+            return Fact(None, False, "no_english_pages")     # one or two non-English editions are not the work's length
+        typical = _median_up(pages)
+        kept = [p for p in pages if p >= typical * ABRIDGED_SHARE]
+        median_value, source = _median_up(kept), "english_editions" if english else "editions"
+    wanted = set(genres or ())
+    floor = ADULT_FICTION_FLOOR if wanted & _ADULT_FICTION and not wanted & _SHORT_FORMS else PAGES_FLOOR
+    if median_value < floor:
+        return Fact(None, False, "below_floor", source=source)
+    if median_value > PAGES_CEILING:
+        return Fact(None, False, "above_ceiling", source=source)
+    return Fact(median_value, True, "typical_length", source=source)
+
+
+# --- genres -----------------------------------------------------------------------------------------------------------------
+
+def _subjects(work: dict | None, doc: dict | None) -> list[str]:
+    items = (doc or {}).get("subject") or (work or {}).get("subjects") or []
+    return [s for s in items if isinstance(s, str)]
+
+
+def genres(work: dict | None, editions: list | None, doc: dict | None, *, year: Fact | None = None) -> list[str]:
+    """The book's genres (at most three), best first. taxonomy's ranking with these fixes:
+
+    - drama needs a play signal (a subject that says plays, tragedies, comedies, drama texts); a bare "Drama" next to novel subjects
+      is a stage adaptation, not the book;
+    - graphic_novels only when the subjects mostly say so (a novel with a comic-book adaptation is not a comic);
+    - childrens does not come from "children of ..." (Maus);
+    - on a fiction work a nonfiction genre needs three exact aliases (a psychological novel is not psychology, a fable about animals
+      is not science);
+    - Classics for a popular work first published in or before 1925, when that year is trusted.
+    """
+    subjects = _subjects(work, doc)
+    if not subjects:
+        return []
+    keys = list(dict.fromkeys(taxonomy._subject_key(s) for s in subjects))
+    year = year if year is not None else work_year(work, editions, doc)
+    ranked = taxonomy.rank_genres(subjects, first_year=year.value if year.trusted else None)
+    fiction = taxonomy.is_fiction_work(keys)
+    out = []
+    for genre in ranked:
+        if genre == "drama" and not taxonomy.drama_is_real(keys):
+            continue
+        if genre == "graphic_novels" and sum(1 for key in keys if genre in _hits(key)) < GRAPHIC_SHARE * len(keys):
+            continue
+        if genre == "childrens" and not any("childrens" in _hits(key) and not re.search(r"\bchildren of\b", key) for key in keys):
+            continue
+        if genre in taxonomy._NONFICTION and fiction and sum(1 for key in keys if taxonomy.STRONG_MAP.get(key) == genre) < NONFICTION_ON_FICTION_EXACT:
+            continue
+        out.append(genre)
+    if year.trusted and year.value <= CLASSICS_UP_TO and _is_popular(doc) and (fiction or "drama" in out):
+        rest = [genre for genre in out if genre != "classics"]
+        out = rest[:taxonomy.MAX_GENRES_PER_BOOK - 1] + ["classics"] + rest[taxonomy.MAX_GENRES_PER_BOOK - 1:]
+    return out[:taxonomy.MAX_GENRES_PER_BOOK]
+
+
+def _hits(key: str) -> set[str]:
+    """The genres one normalised subject points at, exact alias or keyword."""
+    found = set(taxonomy._partial_genres(key))
+    if key in taxonomy.STRONG_MAP:
+        found.add(taxonomy.STRONG_MAP[key])
+    return found
+
+
+def _is_popular(doc: dict | None) -> bool:
+    doc = doc or {}
+    return (_int(doc.get("edition_count")) or 0) >= CLASSIC_POPULAR_EDITIONS or (_int(doc.get("ratings_count")) or 0) >= CLASSIC_POPULAR_RATINGS
+
+
+# --- authors ----------------------------------------------------------------------------------------------------------------
+
+def _author_key(value) -> str | None:
+    key = value.get("author", value) if isinstance(value, dict) else None
+    key = key.get("key") if isinstance(key, dict) else key
+    if not isinstance(key, str) or not key:
+        return None
+    return key if key.startswith("/authors/") else "/authors/" + key.removeprefix("/authors/")
+
+
+def real_authors(work: dict | None, editions: list | None, doc: dict | None) -> list[Author]:
+    """The work's own author list (Open Library's work record), with names from the search document where it gives them."""
+    names = {}
+    for key, name in zip((doc or {}).get("author_key") or [], (doc or {}).get("author_name") or []):
+        names[_author_key({"key": key})] = name
+    out, seen = [], set()
+    for item in (work or {}).get("authors") or []:
+        key = _author_key(item)
+        if key and key not in seen:
+            seen.add(key)
+            out.append(Author(key, names.get(key)))
+    return out
+
+
+_ROLE_PATTERNS = (
+    ("introduction", re.compile(r"(?:introduction|foreword|preface|afterword|commentary|notes)\s+by\s+(.+)", re.IGNORECASE)),
+    ("translator", re.compile(r"translat(?:ed|ion)\s+(?:from [^;]*? )?by\s+(.+)", re.IGNORECASE)),
+    ("illustrator", re.compile(r"illustrat(?:ed|ions)\s+by\s+(.+)", re.IGNORECASE)),
+    ("narrator", re.compile(r"(?:read|narrated|performed)\s+by\s+(.+)", re.IGNORECASE)),
+    ("editor", re.compile(r"edited\s+by\s+(.+)", re.IGNORECASE)),
+)
+_CONTRIBUTION = re.compile(r"^(.*?)\s*\((editor|translator|illustrator|narrator|introduction|foreword|reader)\)\s*$", re.IGNORECASE)
+
+
+def contributors(editions: list | None) -> dict[str, str]:
+    """People the editions credit as something other than author, from `by_statement` ("... ; with an introduction by X") and
+    `contributions` ("X (Editor)"): {name: role}. The first role seen for a name wins."""
+    found: dict[str, str] = {}
+    for edition in editions or []:
+        for part in re.split(r"\s*;\s*", str(edition.get("by_statement") or "")):
+            for role, pattern in _ROLE_PATTERNS:
+                match = pattern.search(part)
+                if match:
+                    name = " ".join(match.group(1).split()).strip(" .,")
+                    if name:
+                        found.setdefault(name, role)
+                    break
+        for item in edition.get("contributions") or []:
+            match = _CONTRIBUTION.match(str(item))
+            if match:
+                role = match.group(2).lower()
+                found.setdefault(match.group(1).strip(), {"reader": "narrator", "foreword": "introduction"}.get(role, role))
+    return found
+
+
+def author_links(work: dict | None, editions: list | None, doc: dict | None, linked: list[dict]) -> AuthorVerdict:
+    """Sort the authors a book is linked to ({"key", "name"}) into keep and drop. The work's authors are kept. Someone the editions
+    credit as introduction writer, translator, illustrator or narrator (and who is not on the work) is dropped with that role.
+    Anyone else is kept and the book goes to review. A book never ends with no author."""
+    real = real_authors(work, editions, doc)
+    real_keys = {a.key for a in real}
+    real_names = [a.name for a in real if a.name]
+    roles = contributors(editions)
+    verdict = AuthorVerdict()
+    for link in linked:
+        name = link.get("name") or ""
+        if (link.get("key") and link["key"] in real_keys) or any(cleaner.same_person(name, other) or cleaner.same_person(other, name) for other in real_names):
+            verdict.keep.append(link)
+            continue
+        role = next((r for who, r in roles.items() if cleaner.same_person(name, who) or cleaner.same_person(who, name)), None)
+        if role:
+            verdict.drop.append((link, role))
+        else:
+            verdict.keep.append(link)
+            verdict.review = True
+    if not verdict.keep:                      # everything would go: change nothing
+        verdict.keep = [link for link, _ in verdict.drop]
+        verdict.drop, verdict.review = [], True
+    elif not real:
+        verdict.review = verdict.review or bool(verdict.drop)
+    return verdict
+
+
+# --- non-books --------------------------------------------------------------------------------------------------------------
+
+def is_non_book(title: str | None, authors: list[str] | None = None, subjects: list[str] | None = None) -> str | None:
+    """The reason a record is not a book (conference, box_set, omnibus, toy_book, study_aid), else None."""
+    title = " ".join((title or "").split())
+    for author in authors or []:
+        if any(token in _CONFERENCE_WORDS for token in cleaner._whole_tokens(author)):
+            return "conference"
+    if _PROCEEDINGS.search(title):
+        return "conference"
+    if _BOX.search(title):
+        return "box_set"
+    if _OMNIBUS.search(title):
+        return "omnibus"
+    if _TOY.search(title):
+        return "toy_book"
+    if _STUDY.search(title):
+        return "study_aid"
+    return None
+
+
+# --- foreign duplicates and covers --------------------------------------------------------------------------------------------
+
+def foreign_duplicate_of(candidate: dict, held: list[dict]) -> dict | None:
+    """The held English work a non-English record duplicates, or None. A record counts only when its languages are known and none is
+    English; the held work must share an author key and either an ISBN or the same first year. Titles are never compared: a German
+    title and its English one share nothing but the rest of the evidence."""
+    languages = [str(lang) for lang in candidate.get("languages") or []]
+    if not languages or "eng" in languages:
+        return None
+    authors, isbns, year = set(candidate.get("author_keys") or []), set(candidate.get("isbns") or []), candidate.get("year")
+    for item in held:
+        if item.get("language") != "eng" or not authors & set(item.get("author_keys") or []):
+            continue
+        if isbns & set(item.get("isbns") or []) or (year and year == item.get("year")):
+            return item
+    return None
+
+
+def best_cover(work: dict | None, editions: list | None, doc: dict | None) -> int | None:
+    """An Open Library cover id from an English edition, the search document's when it is one of them; never another language's."""
+    english = [c for e in editions or [] if _is_english(e) for c in e.get("covers") or [] if isinstance(c, int) and c > 0]
+    if not english:
+        return None
+    wanted = _int((doc or {}).get("cover_i"))
+    return wanted if wanted in english else english[0]
+
+
+# --- titles and retellings ----------------------------------------------------------------------------------------------------
+
+_FOREIGN_WORDS = frozenset("los las el la le les die der das drei tres des du un une et y und di il lo gli dos em os do van het een "
+                           "von zu mit sur sous au aux".split())
+_EDITION_NOISE = re.compile(r"\([^)]*\)|\[[^\]]*\]|\s*[:;-]\s*(large print|illustrated|annotated|unabridged|abridged|complete).*$", re.IGNORECASE)
+_RETELLING_WORDS = re.compile(r"retold|retelling|adapted|adaptation|abridged|juvenile|children's|young readers|easy reader|graded reader",
+                              re.IGNORECASE)
+RETELLING_MAX_PAGES = 150       # a same-title book this short by another author is a retelling (with a children's or retelling subject)
+RETELLING_SHARE = 0.35          # ... or this share of the famous work's length, whatever the subjects say
+
+
+def _article_free(title: str) -> str:
+    words = cleaner.name_tokens(re.sub(r",\s*(the|a|an)\s*$", "", title or "", flags=re.IGNORECASE))
+    return " ".join(words[1:] if words and words[0] in ("the", "a", "an") else words)
+
+
+def english_title(work: dict | None, editions: list | None, doc: dict | None) -> str | None:
+    """The title the work goes by in English: the commonest title (edition noise and casing folded) among the editions Open Library marks
+    English, ignoring titles that are plainly another language. None unless at least two English editions agree (uncertain means
+    unchanged). Les trois Mousquetaires -> The Three Musketeers."""
+    groups: dict[str, list[str]] = {}
+    for edition in editions or []:
+        title = " ".join(str(edition.get("title") or "").split())
+        if not _is_english(edition) or not title:
+            continue
+        clean_title = _EDITION_NOISE.sub("", title).strip(" ,;:")
+        words = cleaner.name_tokens(clean_title)
+        if not words or any(w in _FOREIGN_WORDS for w in words) or not all(c.isascii() for c in clean_title):
+            continue
+        groups.setdefault(_article_free(clean_title), []).append(clean_title)
+    if not groups:
+        return None
+    key, titles = max(groups.items(), key=lambda item: (len(item[1]), -len(item[0])))
+    if len(titles) < 2:
+        return None
+    shown = max(set(titles), key=lambda t: (titles.count(t), t != t.upper(), t))
+    return re.sub(r"^(.*),\s*(The|A|An)$", r"\2 \1", shown)
+
+
+def is_retelling(candidate: dict, famous: list[dict]) -> dict | None:
+    """The famous work a record only retells, or None. Same title as a famous work, a different author, and either a short or
+    children's length with a retelling subject (retold, adapted, abridged, juvenile) or well under the famous work's length.
+    candidate: {title, authors, pages, subjects}; famous: [{title, authors, pages}]."""
+    key = _article_free(candidate.get("title") or "")
+    pages, subjects = candidate.get("pages"), " | ".join(s for s in candidate.get("subjects") or [] if isinstance(s, str))
+    for work in famous:
+        if _article_free(work.get("title") or "") != key or not key:
+            continue
+        if any(cleaner.same_person(a, b) or cleaner.same_person(b, a) for a in candidate.get("authors") or [] for b in work.get("authors") or []):
+            continue
+        short = bool(pages) and pages <= RETELLING_MAX_PAGES and bool(_RETELLING_WORDS.search(subjects))
+        small = bool(pages) and bool(work.get("pages")) and pages <= work["pages"] * RETELLING_SHARE
+        if short or small:
+            return work
+    return None

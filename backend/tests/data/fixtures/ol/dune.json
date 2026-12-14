@@ -1,0 +1,2594 @@
+{
+ "doc": {
+  "author_key": [
+   "OL79034A"
+  ],
+  "author_name": [
+   "Frank Herbert"
+  ],
+  "cover_i": 11481354,
+  "edition_count": 155,
+  "first_publish_year": 1965,
+  "key": "/works/OL893414W",
+  "language": [
+   "eng",
+   "rum",
+   "ger",
+   "ita",
+   "spa",
+   "tur",
+   "por",
+   "gre",
+   "dut",
+   "rus",
+   "ukr",
+   "heb",
+   "fre",
+   "pol"
+  ],
+  "number_of_pages_median": 605,
+  "publish_year": [
+   1965,
+   1966,
+   1967,
+   1968,
+   1969,
+   1970,
+   1972,
+   1974,
+   1975,
+   1976,
+   1977,
+   1978,
+   1979,
+   1980,
+   1982,
+   1983,
+   1984,
+   1985,
+   1987,
+   1989,
+   1990,
+   1992,
+   1993,
+   1995,
+   1997,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2024
+  ],
+  "ratings_count": 471,
+  "subject": [
+   "Dune (Imaginary place)",
+   "Fiction",
+   "Fiction, science fiction, general",
+   "Dune (imaginary place), fiction",
+   "New York Times reviewed",
+   "Science fiction",
+   "Science-fiction",
+   "American literature",
+   "nyt:mass-market-monthly=2021-11-07",
+   "New York Times bestseller",
+   "award:nebula_award=novel",
+   "nyt:trade-fiction-paperback=2021-11-07",
+   "Hugo Award Winner",
+   "award:hugo_award=1966",
+   "award:hugo_award=novel",
+   "American Science fiction",
+   "Long Now Manual for Civilization",
+   "Ecology",
+   "Fantasy fiction",
+   "Large type books",
+   "Dune (Lieu imaginaire)",
+   "Romans, nouvelles"
+  ],
+  "title": "Dune"
+ },
+ "editions": [
+  {
+   "covers": [
+    15246488
+   ],
+   "isbn_13": [
+    "9786064312617"
+   ],
+   "key": "/books/OL62445412M",
+   "languages": [
+    {
+     "key": "/languages/rum"
+    }
+   ],
+   "number_of_pages": 734,
+   "physical_format": "Paperback",
+   "publish_date": "2021",
+   "publishers": [
+    "Nemira Publishing House"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    },
+    {
+     "key": "/authors/OL14733713A"
+    }
+   ],
+   "by_statement": "Franḳ Herberṭ ; tirgem me-Anglit ʻImanuʾel Loṭem",
+   "key": "/books/OL58201616M",
+   "languages": [
+    {
+     "key": "/languages/heb"
+    }
+   ],
+   "publish_date": "1989",
+   "publishers": [
+    "ʻAm-ʻoved"
+   ],
+   "title": "Ḥolit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15287376
+   ],
+   "isbn_13": [
+    "9780575122796"
+   ],
+   "key": "/books/OL48154015M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 800,
+   "publish_date": "2012",
+   "publishers": [
+    "Orion Publishing Group, Limited"
+   ],
+   "title": "Dune Ebook Collection"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "key": "/books/OL58816437M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 550,
+   "publish_date": "1965",
+   "publishers": [
+    "Chilton Book Company"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15244952
+   ],
+   "key": "/books/OL43283259M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Hardcover",
+   "publish_date": "1965-01-01",
+   "publishers": [
+    "Chilton Book Company"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15287378
+   ],
+   "isbn_13": [
+    "9780450035692"
+   ],
+   "key": "/books/OL38247617M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "paperback",
+   "publish_date": "Jun 14, 1965",
+   "publishers": [
+    "Ace"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15247496
+   ],
+   "isbn_13": [
+    "9789997516787"
+   ],
+   "key": "/books/OL39220318M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 412,
+   "physical_format": "Hardcover",
+   "publish_date": "1965",
+   "publishers": [
+    "Chilton Book Company"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15270053
+   ],
+   "isbn_13": [
+    "9781399611176"
+   ],
+   "key": "/books/OL39551956M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 624,
+   "publish_date": "2022",
+   "publishers": [
+    "Orion Publishing Group, Limited"
+   ],
+   "title": "Dune"
+  },
+  {
+   "isbn_13": [
+    "9780340765906"
+   ],
+   "key": "/books/OL10630547M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 604,
+   "physical_format": "Paperback",
+   "publish_date": "2005",
+   "publishers": [
+    "Hodder"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    },
+    {
+     "key": "/authors/OL1846639A"
+    }
+   ],
+   "covers": [
+    14841443
+   ],
+   "isbn_13": [
+    "9782266307307"
+   ],
+   "key": "/books/OL57671241M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 895,
+   "physical_format": "pocket book",
+   "publish_date": "Oct 01, 2020",
+   "publishers": [
+    "Pocket",
+    "POCKET"
+   ],
+   "title": "Dune - Collector"
+  },
+  {
+   "covers": [
+    15228531
+   ],
+   "isbn_13": [
+    "9788576574941"
+   ],
+   "key": "/books/OL62085090M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 680,
+   "physical_format": "Hardcover",
+   "publish_date": "20/10/2021",
+   "publishers": [
+    "Aleph"
+   ],
+   "title": "Duna"
+  },
+  {
+   "covers": [
+    15228506
+   ],
+   "isbn_13": [
+    "9786586064698"
+   ],
+   "key": "/books/OL62085058M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 680,
+   "physical_format": "Hardcover",
+   "publish_date": "20/10/2021",
+   "publishers": [
+    "Aleph"
+   ],
+   "title": "Duna"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15278237
+   ],
+   "isbn_13": [
+    "9788466363402"
+   ],
+   "key": "/books/OL50732450M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 784,
+   "publish_date": "2024",
+   "publishers": [
+    "Penguin Random House Grupo Editorial"
+   ],
+   "title": "Dune / Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15278270
+   ],
+   "isbn_13": [
+    "9780575104419"
+   ],
+   "key": "/books/OL48138703M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 624,
+   "publish_date": "2010",
+   "publishers": [
+    "Orion Publishing Group, Limited"
+   ],
+   "title": "Dune #1"
+  },
+  {
+   "covers": [
+    14020316
+   ],
+   "isbn_13": [
+    "9780736692403"
+   ],
+   "key": "/books/OL7893461M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio CD",
+   "publish_date": "2003",
+   "publishers": [
+    "Books on Tape, inc.",
+    "Books onTape, inc."
+   ],
+   "title": "Dune (Unabridged Audio CD)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    },
+    {
+     "key": "/authors/OL12696184A"
+    }
+   ],
+   "covers": [
+    14092069
+   ],
+   "isbn_13": [
+    "9788466356954"
+   ],
+   "key": "/books/OL47483482M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 784,
+   "physical_format": "mass market paperback",
+   "publish_date": "Nov 12, 2020",
+   "publishers": [
+    "Debolsillo",
+    "DEBOLSILLO"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    },
+    {
+     "key": "/authors/OL12696183A"
+    }
+   ],
+   "covers": [
+    14092068
+   ],
+   "isbn_13": [
+    "9788466356954"
+   ],
+   "key": "/books/OL47483483M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 784,
+   "physical_format": "mass market paperback",
+   "publish_date": "Nov 12, 2020",
+   "publishers": [
+    "Debolsillo"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15286125
+   ],
+   "isbn_13": [
+    "8936024912741"
+   ],
+   "key": "/books/OL47693473M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 658,
+   "publish_date": "2009-02-01",
+   "publishers": [
+    "Nha Nam - Hoi Nha Van"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    },
+    {
+     "key": "/authors/OL5020171A"
+    }
+   ],
+   "covers": [
+    13934500
+   ],
+   "isbn_13": [
+    "9788412363357"
+   ],
+   "key": "/books/OL47345006M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 768,
+   "physical_format": "hardcover",
+   "publish_date": "Nov 03, 2021",
+   "publishers": [
+    "MAIMÉS",
+    "Mai Més"
+   ],
+   "title": "Dune / Duna"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    13916320
+   ],
+   "isbn_13": [
+    "9788381880572"
+   ],
+   "key": "/books/OL47330344M",
+   "languages": [
+    {
+     "key": "/languages/pol"
+    }
+   ],
+   "number_of_pages": 784,
+   "physical_format": "paperback",
+   "publish_date": "Apr 12, 2020",
+   "publishers": [
+    "Rebis"
+   ],
+   "title": "Diuna"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    13816755
+   ],
+   "isbn_13": [
+    "9786064304834"
+   ],
+   "key": "/books/OL47317022M",
+   "languages": [
+    {
+     "key": "/languages/rum"
+    }
+   ],
+   "number_of_pages": 736,
+   "physical_format": "paperback",
+   "publish_date": "Apr 12, 2019",
+   "publishers": [
+    "Nemira Publishing House"
+   ],
+   "title": "Dune. Seria Dune, Vol. 1"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "key": "/books/OL46913349M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1965-01-01",
+   "publishers": [
+    "Chilton"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    13556124
+   ],
+   "isbn_13": [
+    "9788466362818"
+   ],
+   "key": "/books/OL47152294M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 784,
+   "physical_format": "mass market paperback",
+   "publish_date": "Jul 07, 2022",
+   "publishers": [
+    "DEBOLSILLO"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15285058
+   ],
+   "isbn_13": [
+    "9781101948712"
+   ],
+   "key": "/books/OL42921531M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 563,
+   "publish_date": "2018-11-01",
+   "publishers": [
+    "Penguin Proprietary"
+   ],
+   "title": "Dune - Exclusive Gold Cover"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "isbn_13": [
+    "9789603063957"
+   ],
+   "key": "/books/OL40225407M",
+   "languages": [
+    {
+     "key": "/languages/gre"
+    }
+   ],
+   "physical_format": "paperback",
+   "publish_date": "Oct 30, 2006",
+   "publishers": [
+    "Anubis"
+   ],
+   "title": "dune : i archi tou thrylikou epous / dune"
+  },
+  {
+   "covers": [
+    15286640
+   ],
+   "isbn_13": [
+    "9781402523809"
+   ],
+   "key": "/books/OL8373842M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio CD",
+   "publish_date": "1965",
+   "publishers": [
+    "Recorded Books, LLC"
+   ],
+   "title": "Dune (Dune by Frank Herbert, Narrated by George Guidall)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "key": "/books/OL43012960M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1965-01-01",
+   "publishers": [
+    "Chilton Book Company"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "key": "/books/OL43013026M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2006-12-31",
+   "publishers": [
+    "Macmillan Audio"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    12981475
+   ],
+   "isbn_13": [
+    "9786171276895"
+   ],
+   "key": "/books/OL40212545M",
+   "languages": [
+    {
+     "key": "/languages/ukr"
+    }
+   ],
+   "number_of_pages": 656,
+   "publish_date": "11.03.2020",
+   "publishers": [
+    "Клуб Сімейного Дозвілля"
+   ],
+   "title": "Дюна"
+  },
+  {
+   "covers": [
+    12819203,
+    12780703
+   ],
+   "isbn_13": [
+    "9788412363371"
+   ],
+   "key": "/books/OL38237349M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 768,
+   "publish_date": "2021",
+   "publishers": [
+    "Raig Verd Editorial"
+   ],
+   "title": "Dune"
+  },
+  {
+   "covers": [
+    12804560
+   ],
+   "isbn_13": [
+    "9781529347869"
+   ],
+   "key": "/books/OL38566665M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 582,
+   "publish_date": "2021",
+   "publishers": [
+    "Hodder"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    },
+    {
+     "key": "/authors/OL1846639A"
+    },
+    {
+     "key": "/authors/OL10716413A"
+    },
+    {
+     "key": "/authors/OL8741879A"
+    }
+   ],
+   "covers": [
+    13823878
+   ],
+   "isbn_13": [
+    "9782266320481"
+   ],
+   "key": "/books/OL39811097M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 928,
+   "physical_format": "paperback",
+   "publish_date": "Aug 26, 2021",
+   "publishers": [
+    "POCKET"
+   ],
+   "title": "Dune - tome 1"
+  },
+  {
+   "covers": [
+    12575304
+   ],
+   "isbn_13": [
+    "9785170103560"
+   ],
+   "key": "/books/OL9039841M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "number_of_pages": 732,
+   "physical_format": "Hardcover",
+   "publish_date": "2005",
+   "publishers": [
+    "AST"
+   ],
+   "title": "Dyuna"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    12410029
+   ],
+   "isbn_13": [
+    "9783453321229"
+   ],
+   "key": "/books/OL35704536M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 797,
+   "physical_format": "paperback",
+   "publish_date": "Aug 09, 2021",
+   "publishers": [
+    "Heyne Verlag"
+   ],
+   "title": "Dune – Der Wüstenplanet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    10565022
+   ],
+   "isbn_13": [
+    "9782221252055"
+   ],
+   "key": "/books/OL31884887M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 630,
+   "physical_format": "paperback",
+   "publish_date": "Jan 21, 2021",
+   "publishers": [
+    "ROBERT LAFFONT"
+   ],
+   "title": "Dune - tome 1 - NE 2021"
+  },
+  {
+   "covers": [
+    8763616
+   ],
+   "isbn_13": [
+    "9789029002578"
+   ],
+   "key": "/books/OL27281911M",
+   "languages": [
+    {
+     "key": "/languages/dut"
+    }
+   ],
+   "physical_format": "paperback",
+   "publishers": [
+    "Meulenhoff"
+   ],
+   "title": "Duin"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    8741528
+   ],
+   "isbn_13": [
+    "9781410477736"
+   ],
+   "key": "/books/OL27104381M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 861,
+   "publish_date": "Feb 04, 2015",
+   "publishers": [
+    "Thorndike Press"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    14565843,
+    284314
+   ],
+   "isbn_13": [
+    "9780441013593"
+   ],
+   "key": "/books/OL7524304M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 544,
+   "publish_date": "August 2, 2005",
+   "publishers": [
+    "Ace Trade"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "contributions": [
+    "George Guidall (Narrator)"
+   ],
+   "covers": [
+    15202649
+   ],
+   "isbn_13": [
+    "9781402523601"
+   ],
+   "key": "/books/OL11636763M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio Cassette",
+   "publish_date": "2002",
+   "publishers": [
+    "Borders"
+   ],
+   "title": "Dune (A Borders Audio Exclusive Presentation: Unabridged on 13 Cassettes)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "isbn_13": [
+    "9780340822548"
+   ],
+   "key": "/books/OL10676668M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 563,
+   "physical_format": "Paperback",
+   "publish_date": "June 2001",
+   "publishers": [
+    "New English Library Ltd"
+   ],
+   "title": "Dune Aus Special Promo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    380097
+   ],
+   "isbn_13": [
+    "9780575073340"
+   ],
+   "key": "/books/OL7878673M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 448,
+   "physical_format": "Hardcover",
+   "publish_date": "October 25, 2001",
+   "publishers": [
+    "Gollancz",
+    "Orion Publishing Group, Limited"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "contributions": [
+    "John Schoenherr (Illustrator)"
+   ],
+   "covers": [
+    15250487
+   ],
+   "key": "/books/OL10256517M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Mass Market Paperback",
+   "publish_date": "1967",
+   "publishers": [
+    "Ace Books, Inc."
+   ],
+   "title": "DUNE"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    258358
+   ],
+   "isbn_13": [
+    "9780399128967"
+   ],
+   "key": "/books/OL7470646M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 517,
+   "publish_date": "April 16, 1984",
+   "publishers": [
+    "Putnam Adult"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    677696
+   ],
+   "isbn_13": [
+    "9780881036367"
+   ],
+   "key": "/books/OL8136410M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 896,
+   "physical_format": "School & Library Binding",
+   "publish_date": "October 1999",
+   "publishers": [
+    "Tandem Library",
+    "Turtleback Books",
+    "Brand: Turtleback"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    9705237
+   ],
+   "isbn_13": [
+    "9780425038918"
+   ],
+   "key": "/books/OL7500941M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 533,
+   "publish_date": "August 1, 1978",
+   "publishers": [
+    "Berkley"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "isbn_13": [
+    "9780426038917"
+   ],
+   "key": "/books/OL9309587M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "June 1, 1979",
+   "publishers": [
+    "Perigee Trade"
+   ],
+   "title": "Illustrated Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15257424,
+    8015404
+   ],
+   "isbn_13": [
+    "9780425103814"
+   ],
+   "key": "/books/OL7502823M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 535,
+   "physical_format": "Paperback",
+   "publish_date": "February 15, 1987",
+   "publishers": [
+    "Berkley"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15287389
+   ],
+   "isbn_13": [
+    "9780441172665"
+   ],
+   "key": "/books/OL7525228M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 535,
+   "physical_format": "Paperback",
+   "publish_date": "June 1987",
+   "publishers": [
+    "Ace Books"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    9499649
+   ],
+   "isbn_13": [
+    "9780425071601"
+   ],
+   "key": "/books/OL7501953M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 535,
+   "physical_format": "Paperback",
+   "publish_date": "January 15, 1984",
+   "publishers": [
+    "Berkley"
+   ],
+   "title": "Dune"
+  },
+  {
+   "covers": [
+    -1
+   ],
+   "key": "/books/OL28415017M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 544,
+   "physical_format": "paperback",
+   "publish_date": "1974",
+   "publishers": [
+    "Ace Books"
+   ],
+   "title": "Dune"
+  },
+  {
+   "covers": [
+    8638619
+   ],
+   "isbn_13": [
+    "978-2-266-00856-0"
+   ],
+   "key": "/books/OL27031626M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 410,
+   "physical_format": "paperback",
+   "publish_date": "1984",
+   "publishers": [
+    "Presse Poket"
+   ],
+   "title": "Dune 2"
+  },
+  {
+   "covers": [
+    15245289,
+    12802823
+   ],
+   "isbn_13": [
+    "9780441172719"
+   ],
+   "key": "/books/OL26790943M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 883,
+   "physical_format": "Paperback",
+   "publish_date": "2010",
+   "publishers": [
+    "Ace Books"
+   ],
+   "title": "Dune"
+  },
+  {
+   "key": "/books/OL26627491M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 541,
+   "physical_format": "Mass Market Paperback",
+   "publish_date": "1967",
+   "publishers": [
+    "Ace Books"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    284504
+   ],
+   "isbn_13": [
+    "9780441172719"
+   ],
+   "key": "/books/OL7525230M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 535,
+   "physical_format": "Paperback",
+   "publish_date": "September 1990",
+   "publishers": [
+    "Ace Books"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    10208978
+   ],
+   "key": "/books/OL7569255M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 510,
+   "publish_date": "1976",
+   "publishers": [
+    "New English Library"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15202647
+   ],
+   "isbn_13": [
+    "9780792748663"
+   ],
+   "key": "/books/OL9385813M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio CD",
+   "publish_date": "June 2007",
+   "publishers": [
+    "Sound Library"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    9692762
+   ],
+   "isbn_13": [
+    "9780441010622"
+   ],
+   "key": "/books/OL7524214M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 563,
+   "publish_date": "2002",
+   "publishers": [
+    "The Berkley Publishing Group"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "by_statement": "Frank Herbert.",
+   "covers": [
+    14856017,
+    14816213,
+    12181264
+   ],
+   "key": "/books/OL17952222M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 528,
+   "physical_format": "Hardcover",
+   "publish_date": "2005",
+   "publishers": [
+    "Ace Books"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15287384
+   ],
+   "isbn_13": [
+    "9780425046876"
+   ],
+   "key": "/books/OL7501231M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "May 15, 1980",
+   "publishers": [
+    "Berkley"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15202652
+   ],
+   "isbn_13": [
+    "9788401469312"
+   ],
+   "key": "/books/OL9112090M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "January 1, 1995",
+   "publishers": [
+    "Plaza & Janés"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "by_statement": "Frank Herbert.",
+   "key": "/books/OL118251M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 517,
+   "publish_date": "1999",
+   "publishers": [
+    "Ace Books"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15202648
+   ],
+   "isbn_13": [
+    "9780441013593"
+   ],
+   "key": "/books/OL23126473M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 528,
+   "physical_format": "Paperback",
+   "publish_date": "2005",
+   "publishers": [
+    "Ace Books"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "by_statement": "by Frank Herbert.",
+   "key": "/books/OL21963593M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 535,
+   "publish_date": "1984",
+   "publishers": [
+    "Berkley Books"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "by_statement": "Frank Herbert.",
+   "covers": [
+    15277583
+   ],
+   "key": "/books/OL20171394M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 517,
+   "publish_date": "1965",
+   "publishers": [
+    "Putnam"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "contributions": [
+    "Scott Brick (Narrator)",
+    "Orlagh Cassidy (Narrator)",
+    "Euan Morton (Narrator)",
+    "Simon Vance (Narrator)"
+   ],
+   "covers": [
+    1847148
+   ],
+   "isbn_13": [
+    "9781427201430"
+   ],
+   "key": "/books/OL8536852M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio CD",
+   "publish_date": "May 29, 2007",
+   "publishers": [
+    "Audio Renaissance"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    12375564
+   ],
+   "key": "/books/OL13634897M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 507,
+   "physical_format": "Hardcover",
+   "publish_date": "1965",
+   "publishers": [
+    "Chilton Books"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    5723834
+   ],
+   "isbn_13": [
+    "9780425036983"
+   ],
+   "key": "/books/OL7500872M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 517,
+   "publish_date": "August 15, 1977",
+   "publishers": [
+    "Berkley"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "by_statement": "by Frank Herbert.",
+   "covers": [
+    10183307
+   ],
+   "key": "/books/OL20665557M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 412,
+   "publish_date": "1972",
+   "publishers": [
+    "Chilton Book Company"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    9697727
+   ],
+   "isbn_13": [
+    "9780425064344"
+   ],
+   "key": "/books/OL7501754M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 547,
+   "publish_date": "May 15, 1983",
+   "publishers": [
+    "Berkley"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "by_statement": "Frank Herbert.",
+   "covers": [
+    13206065
+   ],
+   "key": "/books/OL21445672M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 510,
+   "publish_date": "1968",
+   "publishers": [
+    "New English Library"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "by_statement": "Frank Herbert.",
+   "key": "/books/OL22213678M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 535,
+   "publish_date": "1987",
+   "publishers": [
+    "Ace"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "by_statement": "Frank Herbert.",
+   "covers": [
+    15278245
+   ],
+   "key": "/books/OL22041443M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 605,
+   "publish_date": "1968",
+   "publishers": [
+    "Hodder and Stoughton"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    10091006
+   ],
+   "key": "/books/OL21444121M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "1969",
+   "publishers": [
+    "New English Library"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    2402172,
+    206088
+   ],
+   "isbn_13": [
+    "9780340839935"
+   ],
+   "key": "/books/OL10677120M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 608,
+   "physical_format": "Paperback",
+   "publish_date": "June 5, 2006",
+   "publishers": [
+    "Hodder & Stoughton"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "by_statement": "read by the author.",
+   "covers": [
+    15285004
+   ],
+   "key": "/books/OL20729653M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 54,
+   "publish_date": "1977",
+   "publishers": [
+    "Caedmon"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "key": "/books/OL18383188M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publishers": [
+    "Ace"
+   ],
+   "title": "DUNE"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "by_statement": "by Frank Herbert.",
+   "covers": [
+    15202639,
+    13051923
+   ],
+   "key": "/books/OL22497443M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 445,
+   "publish_date": "1966",
+   "publishers": [
+    "Gollancz",
+    "Orion Publishing Group, Limited"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    9256648,
+    -1
+   ],
+   "key": "/books/OL22316662M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 510,
+   "physical_format": "Paperback",
+   "publish_date": "1978",
+   "publishers": [
+    "New English Library"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "by_statement": "by Frank Herbert.",
+   "covers": [
+    9719751
+   ],
+   "key": "/books/OL22275832M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 517,
+   "publish_date": "1984",
+   "publishers": [
+    "Putnam"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "by_statement": "(by) Frank Herbert.",
+   "covers": [
+    13969950
+   ],
+   "key": "/books/OL22347514M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 430,
+   "publish_date": "1974",
+   "publishers": [
+    "Gollancz",
+    "Littlehampton Book Services Ltd",
+    "Orion Publishing Group, Limited"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "by_statement": "Frank Herbert.",
+   "key": "/books/OL23743739M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 533,
+   "publish_date": "1982",
+   "publishers": [
+    "Berkley Books"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15286638
+   ],
+   "key": "/books/OL13715426M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1972",
+   "publishers": [
+    "New English Library"
+   ],
+   "title": "Dune."
+  },
+  {
+   "covers": [
+    6390607
+   ],
+   "isbn_13": [
+    "9783453186835"
+   ],
+   "key": "/books/OL24235819M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 880,
+   "physical_format": "Paperback",
+   "publish_date": "2001",
+   "publishers": [
+    "Wilhelm Heyne Verlag"
+   ],
+   "title": "Der Wüstenplanet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    14538254
+   ],
+   "isbn_13": [
+    "9788470021817"
+   ],
+   "key": "/books/OL9134534M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 731,
+   "physical_format": "Paperback",
+   "publish_date": "June 1975",
+   "publishers": [
+    "Acervo",
+    "Brand: Acervo"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    10535009,
+    9740175
+   ],
+   "key": "/books/OL5949994M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 412,
+   "publish_date": "1965",
+   "publishers": [
+    "Chilton Books"
+   ],
+   "title": "Dune."
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "isbn_13": [
+    "9780425043769"
+   ],
+   "key": "/books/OL7501101M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "August 15, 1977",
+   "publishers": [
+    "Berkley"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "by_statement": "Frank Herbert.",
+   "covers": [
+    15166231
+   ],
+   "key": "/books/OL22597282M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 535,
+   "publish_date": "1987",
+   "publishers": [
+    "Ace Books"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    291296
+   ],
+   "isbn_13": [
+    "9780450011849"
+   ],
+   "key": "/books/OL7569171M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 608,
+   "publish_date": "February 1, 1982",
+   "publishers": [
+    "Hodder & Stoughton Ltd"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    13236726
+   ],
+   "isbn_13": [
+    "9780425054710"
+   ],
+   "key": "/books/OL7501460M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 533,
+   "physical_format": "Paperback",
+   "publish_date": "January 1, 1982",
+   "publishers": [
+    "Berkley"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15279362
+   ],
+   "isbn_13": [
+    "9780425053133"
+   ],
+   "key": "/books/OL7501408M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "April 1, 1982",
+   "publishers": [
+    "Berkley Trade"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "by_statement": "Frank Herbert.",
+   "covers": [
+    258357
+   ],
+   "key": "/books/OL3173729M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 517,
+   "publish_date": "1984",
+   "publishers": [
+    "Putnam"
+   ],
+   "title": "Dune"
+  },
+  {
+   "contributions": [
+    "George Guidall (Narrator)"
+   ],
+   "covers": [
+    15202653
+   ],
+   "isbn_13": [
+    "9781556909337"
+   ],
+   "key": "/books/OL8597269M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio cassette",
+   "publish_date": "1993",
+   "publishers": [
+    "Recorded Books Inc"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    6399933
+   ],
+   "isbn_13": [
+    "9781436233286",
+    "9780441013593",
+    "9781436233316"
+   ],
+   "key": "/books/OL24275728M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 704,
+   "physical_format": "Electronic resource",
+   "publish_date": "2009",
+   "publishers": [
+    "Penguin USA, Inc."
+   ],
+   "title": "Dune"
+  },
+  {
+   "contributions": [
+    "Connor O'Brien (Narrator)"
+   ],
+   "covers": [
+    463238
+   ],
+   "isbn_13": [
+    "9780736637633"
+   ],
+   "key": "/books/OL7893239M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio cassette",
+   "publish_date": "August 21, 1997",
+   "publishers": [
+    "Books on Tape, Inc.",
+    "Brand: Books on Tape, Inc."
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    11157826
+   ],
+   "isbn_13": [
+    "9780425027066"
+   ],
+   "key": "/books/OL7500578M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 535,
+   "publish_date": "1975-09",
+   "publishers": [
+    "Berkley"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "by_statement": "Frank Herbert",
+   "covers": [
+    14838515,
+    6978883
+   ],
+   "isbn_13": [
+    "9780425046876"
+   ],
+   "key": "/books/OL24949851M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 535,
+   "publish_date": "1977",
+   "publishers": [
+    "Berkley Books",
+    "Berkley"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15092781,
+    7910196
+   ],
+   "key": "/books/OL26242482M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 541,
+   "publish_date": "1965",
+   "publishers": [
+    "Ace Books"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    15263351,
+    8440265
+   ],
+   "isbn_13": [
+    "9780575081505"
+   ],
+   "key": "/books/OL26787281M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 448,
+   "publish_date": "Mar 15, 2007",
+   "publishers": [
+    "Gollancz Paperback"
+   ],
+   "title": "Dune (S.F. Masterworks)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    8535871
+   ],
+   "isbn_13": [
+    "9780425080023"
+   ],
+   "key": "/books/OL26843308M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 536,
+   "publish_date": "Nov 15, 1984",
+   "publishers": [
+    "Berkley"
+   ],
+   "title": "Dune"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL79034A"
+    }
+   ],
+   "covers": [
+    8570801
+   ],
+   "isbn_13": [
+    "9780575116788"
+   ],
+   "key": "/books/OL26876865M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 624,
+   "publish_date": "Sep 01, 2011",
+   "publishers": [
+    "Gollancz",
+    "Orion Publishing Group, Limited"
+   ],
+   "title": "Dune"
+  }
+ ],
+ "query": {
+  "author": "Frank Herbert",
+  "title": "Dune"
+ },
+ "slug": "dune",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL79034A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   11481354,
+   12375564,
+   11157826,
+   284314,
+   380097,
+   258358,
+   8015404,
+   1847148,
+   6978883,
+   7910196,
+   8440265,
+   8535871,
+   8570801,
+   8741978,
+   8792030,
+   1009420,
+   1009408,
+   974774,
+   1009426,
+   10358100,
+   4917636,
+   11290747,
+   7508914,
+   8740512,
+   8740672,
+   8742737,
+   8771989,
+   10431758,
+   10500426,
+   7103828,
+   10488703,
+   11481180,
+   8741528,
+   8763616,
+   -1,
+   10368109,
+   10565022,
+   10777069,
+   12410029,
+   12575304,
+   13823878,
+   14488766,
+   13556124,
+   13816755,
+   13916320,
+   13934500,
+   14020316,
+   11944617
+  ],
+  "description": "Set on the desert planet Arrakis, Dune is the story of the boy Paul Atreides, heir to a noble family tasked with ruling an inhospitable world where the only thing of value is the \"spice\" melange, a drug capable of extending life and enhancing consciousness. Coveted across the known universe, melange is a prize worth killing for...\r\n\r\nWhen House Atreides is betrayed, the destruction of Paul's family will set the boy on a journey toward a destiny greater than he could ever have imagined. And as he evolves into the mysterious man known as Muad'Dib, he will bring to fruition humankind's most ancient and unattainable dream.\r\n\r\nA stunning blend of adventure and mysticism, environmentalism and politics, Dune won the first Nebula Award, shared the Hugo Award, and formed the basis of what is undoubtedly the grandest epic in science fiction.",
+  "first_publish_date": null,
+  "key": "/works/OL893414W",
+  "subject_people": null,
+  "subject_places": null,
+  "subject_times": null,
+  "subjects": [
+   "Dune (Imaginary place)",
+   "Fiction",
+   "Fiction, science fiction, general",
+   "Dune (imaginary place), fiction",
+   "New York Times reviewed",
+   "Science fiction",
+   "Science-fiction",
+   "American literature",
+   "nyt:mass-market-monthly=2021-11-07",
+   "New York Times bestseller",
+   "award:nebula_award=novel",
+   "nyt:trade-fiction-paperback=2021-11-07",
+   "Hugo Award Winner",
+   "award:hugo_award=1966",
+   "award:hugo_award=novel",
+   "American Science fiction",
+   "Long Now Manual for Civilization",
+   "Ecology",
+   "Fantasy fiction",
+   "Large type books",
+   "Dune (Lieu imaginaire)",
+   "Romans, nouvelles"
+  ],
+  "title": "Dune",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

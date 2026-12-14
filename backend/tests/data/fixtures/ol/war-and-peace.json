@@ -1,0 +1,2728 @@
+{
+ "doc": {
+  "author_key": [
+   "OL26783A"
+  ],
+  "author_name": [
+   "Leo Tolstoy"
+  ],
+  "cover_i": 12621906,
+  "edition_count": 647,
+  "first_publish_year": 1845,
+  "key": "/works/OL267171W",
+  "language": [
+   "tur",
+   "jpn",
+   "fre",
+   "spa",
+   "ger",
+   "hun",
+   "ita",
+   "und",
+   "chi",
+   "eng",
+   "por",
+   "gre",
+   "rus",
+   "ukr",
+   "hin",
+   "dut"
+  ],
+  "number_of_pages_median": 696,
+  "publish_year": [
+   1845,
+   1864,
+   1868,
+   1884,
+   1885,
+   1886,
+   1887,
+   1889,
+   1898,
+   1900,
+   1901,
+   1903,
+   1904,
+   1911,
+   1912,
+   1914,
+   1917,
+   1920,
+   1921,
+   1922,
+   1929,
+   1930,
+   1931,
+   1932,
+   1933,
+   1934,
+   1935,
+   1937,
+   1938,
+   1939,
+   1940,
+   1941,
+   1942,
+   1943,
+   1944,
+   1945,
+   1946,
+   1947,
+   1948,
+   1949,
+   1950,
+   1951,
+   1952,
+   1953,
+   1954,
+   1955,
+   1956,
+   1957,
+   1958,
+   1959,
+   1960,
+   1961,
+   1962,
+   1963,
+   1964,
+   1965,
+   1966,
+   1967,
+   1968,
+   1969,
+   1970,
+   1971,
+   1972,
+   1973,
+   1974,
+   1975,
+   1976,
+   1977,
+   1978,
+   1979,
+   1980,
+   1981,
+   1982,
+   1983,
+   1984,
+   1985,
+   1988,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "ratings_count": 46,
+  "subject": [
+   "Classic",
+   "History",
+   "Russian Empire",
+   "Fiction",
+   "Russia",
+   "Russia (federation), fiction",
+   "Fiction, historical",
+   "Classic Literature",
+   "Historical Fiction",
+   "Napoleon I, Emperor of the French, 1769-1821 in fiction",
+   "Textual Criticism",
+   "Campaigns",
+   "Napoléan in fiction",
+   "Military campaigns",
+   "Open Library Staff Picks",
+   "Invasion of Russia, 1812",
+   "Napoleonic Wars, 1800-1814 in fiction",
+   "English fiction",
+   "Napoleonic Wars, 1800-1815 in fiction",
+   "open_syllabus_project",
+   "Russia in fiction",
+   "Napoleonic Wars (1800-1815) fast (OCoLC)fst01032683",
+   "Social life and customs",
+   "Napoleon in fiction",
+   "Voǐna i mir",
+   "Napoleonic Wars in fiction",
+   "Social conditions",
+   "Napoleonic Wars, 1800-1815",
+   "Napoleonic Wars, 1800-1814",
+   "Long Now Manual for Civilization",
+   "Continental european fiction (fictional works by one author)",
+   "Soviet union, fiction",
+   "Fiction, war & military",
+   "Napoleonic wars, 1800-1815, fiction",
+   "Classics",
+   "Russian literature",
+   "Aristocracy (Social class)",
+   "Slavic philology",
+   "Fiction, historical, general",
+   "Literature and fiction (general)",
+   "Romans, nouvelles",
+   "Histoire",
+   "Guerres napoléoniennes, 1800-1815",
+   "Campagnes et batailles",
+   "Literature",
+   "Napoleon I",
+   "Napoleon I, Emperor of the French, 1769-1821",
+   "Russian language materials",
+   "Mœurs et coutumes",
+   "Manners and customs",
+   "Fiction, general",
+   "Napoleonic wars, 1800-1815--campaigns",
+   "Napoleonic wars, 1800-1815--campaigns--russia--fiction",
+   "Pg3366 .v6 1996",
+   "891.73/3",
+   "Russian fiction, translations into english",
+   "Parodies, imitations",
+   "Russian fiction",
+   "Translations into English",
+   "War stories",
+   "Napoleonic wars"
+  ],
+  "title": "War and Peace"
+ },
+ "editions": [
+  {
+   "covers": [
+    15253507
+   ],
+   "isbn_13": [
+    "9782070105632"
+   ],
+   "key": "/books/OL62542416M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 1696,
+   "physical_format": "relié",
+   "publish_date": "1845",
+   "publishers": [
+    "La Pléiade"
+   ],
+   "title": "La Guerre et la Paix"
+  },
+  {
+   "covers": [
+    15249306
+   ],
+   "isbn_13": [
+    "9789750512322"
+   ],
+   "key": "/books/OL62496166M",
+   "languages": [
+    {
+     "key": "/languages/tur"
+    }
+   ],
+   "number_of_pages": 1822,
+   "physical_format": "paperback",
+   "publish_date": "2003",
+   "publishers": [
+    "İletişim Yayıncılık"
+   ],
+   "title": "Savaş ve Barış"
+  },
+  {
+   "covers": [
+    15249305
+   ],
+   "isbn_13": [
+    "9789750512322"
+   ],
+   "key": "/books/OL62496150M",
+   "publish_date": "2003",
+   "publishers": [
+    "Iletisim Yayincilik"
+   ],
+   "title": "Savaş ve Barış"
+  },
+  {
+   "covers": [
+    15229302
+   ],
+   "key": "/books/OL61839187M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Ebook",
+   "publish_date": "2020",
+   "publishers": [
+    "Standard Ebooks"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "covers": [
+    15226362
+   ],
+   "key": "/books/OL62083489M",
+   "publish_date": "1966",
+   "publishers": [
+    "Dell"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7885719A"
+    }
+   ],
+   "covers": [
+    13671894
+   ],
+   "isbn_13": [
+    "9788494745829"
+   ],
+   "key": "/books/OL47231328M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 961,
+   "physical_format": "paperback",
+   "publish_date": "2017",
+   "publishers": [
+    "Get a Book Editions, S.L."
+   ],
+   "title": "Guerra y paz"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9898377A"
+    }
+   ],
+   "covers": [
+    12236669
+   ],
+   "isbn_13": [
+    "9786055541590"
+   ],
+   "key": "/books/OL35394117M",
+   "languages": [
+    {
+     "key": "/languages/tur"
+    }
+   ],
+   "number_of_pages": 192,
+   "physical_format": "paperback",
+   "publish_date": "Oct 29, 2014",
+   "publishers": [
+    "Yordam Kitap"
+   ],
+   "title": "Savaş ve Barış"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "covers": [
+    11808825
+   ],
+   "isbn_13": [
+    "9781974130627"
+   ],
+   "key": "/books/OL33105298M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 314,
+   "physical_format": "paperback",
+   "publish_date": "Aug 01, 2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Guerra y Paz"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10876872A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9798561524158"
+   ],
+   "key": "/books/OL42460692M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Guerre et la Paix"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "covers": [
+    13125333
+   ],
+   "isbn_13": [
+    "9782253088974"
+   ],
+   "key": "/books/OL45284148M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 992,
+   "physical_format": "pocket book",
+   "publish_date": "Aug 25, 2010",
+   "publishers": [
+    "Livre de Poche"
+   ],
+   "title": "La Guerre Et La Paix"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "key": "/books/OL47778630M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "1965",
+   "publishers": [
+    "Le Livre de Poche"
+   ],
+   "title": "La Guerre et La Paix"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "key": "/books/OL47703260M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1972",
+   "publishers": [
+    "Heron Books"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "covers": [
+    14831645
+   ],
+   "isbn_13": [
+    "9781535299534"
+   ],
+   "key": "/books/OL47697033M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 498,
+   "publish_date": "2016-07-14",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "War And Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "key": "/books/OL47679181M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1949",
+   "publishers": [
+    "Literary Guild of America"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781521074978"
+   ],
+   "key": "/books/OL40688085M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Guerre et la Paix"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10424741A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9798816009034"
+   ],
+   "key": "/books/OL38955422M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10027662A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9798461972400"
+   ],
+   "key": "/books/OL42575681M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Guerre et Paix"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9798849785530"
+   ],
+   "key": "/books/OL44355607M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Guerre et la Paix"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "covers": [
+    13115992
+   ],
+   "isbn_13": [
+    "9789028292086"
+   ],
+   "key": "/books/OL44920347M",
+   "languages": [
+    {
+     "key": "/languages/dut"
+    }
+   ],
+   "physical_format": "hardcover",
+   "publish_date": "May 10, 2019",
+   "publishers": [
+    "Uitgeverij Van Oorschot"
+   ],
+   "title": "Oorlog en vrede"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10491908A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9798732077407"
+   ],
+   "key": "/books/OL46638127M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Guerra y Paz"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL7934569A"
+    }
+   ],
+   "covers": [
+    14083357
+   ],
+   "isbn_13": [
+    "9788497945417"
+   ],
+   "key": "/books/OL47476139M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 640,
+   "physical_format": "hardcover",
+   "publish_date": "Oct 01, 2022",
+   "publishers": [
+    "EDIMAT LIBROS"
+   ],
+   "title": "GUERRA Y PAZ"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "key": "/books/OL45888616M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "1961",
+   "publishers": [
+    "Rencontre"
+   ],
+   "title": "La guerre et la paix tome 1"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "key": "/books/OL46998102M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1960",
+   "publishers": [
+    "Modern Library Giant"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10027662A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9798461952860"
+   ],
+   "key": "/books/OL42551461M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Guerra e Paz"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9783423590853"
+   ],
+   "key": "/books/OL39815849M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "physical_format": "paperback",
+   "publish_date": "Dec 01, 2011",
+   "publishers": [
+    "dtv Verlagsgesellschaft"
+   ],
+   "title": "Krieg und Frieden"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL7819803A"
+    }
+   ],
+   "isbn_13": [
+    "9781976878718"
+   ],
+   "key": "/books/OL40648236M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Guerre et la Paix"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "covers": [
+    10547440
+   ],
+   "isbn_13": [
+    "9781514367667"
+   ],
+   "key": "/books/OL31865829M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 484,
+   "physical_format": "paperback",
+   "publish_date": "Jun 16, 2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "La Guerre et la Paix"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "covers": [
+    10547439
+   ],
+   "isbn_13": [
+    "9781514367667"
+   ],
+   "key": "/books/OL31865828M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 484,
+   "physical_format": "paperback",
+   "publish_date": "Jun 16, 2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "La Guerre et la Paix"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10876872A"
+    },
+    {
+     "key": "/authors/OL10876873A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781976871689"
+   ],
+   "key": "/books/OL40539089M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Guerre et la Paix"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL10876872A"
+    },
+    {
+     "key": "/authors/OL7819803A"
+    }
+   ],
+   "isbn_13": [
+    "9781976890727"
+   ],
+   "key": "/books/OL40813118M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Guerre et la Paix"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9645484A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9798707272790"
+   ],
+   "key": "/books/OL42398289M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Guerra y la Paz"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9627032A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9798587720527"
+   ],
+   "key": "/books/OL46705034M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Guerra y la Paz"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL12693810A"
+    }
+   ],
+   "covers": [
+    14083430
+   ],
+   "isbn_13": [
+    "9788497943536"
+   ],
+   "key": "/books/OL47476207M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 640,
+   "physical_format": "hardcover",
+   "publish_date": "Jun 14, 2016",
+   "publishers": [
+    "EDIMAT LIBROS"
+   ],
+   "title": "GUERRA Y PAZ"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL7934569A"
+    }
+   ],
+   "covers": [
+    14083358
+   ],
+   "isbn_13": [
+    "9788497945417"
+   ],
+   "key": "/books/OL47476138M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 640,
+   "physical_format": "hardcover",
+   "publish_date": "Oct 01, 2022",
+   "publishers": [
+    "EDIMAT LIBROS"
+   ],
+   "title": "GUERRA Y PAZ"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL12693811A"
+    }
+   ],
+   "covers": [
+    14083431
+   ],
+   "isbn_13": [
+    "9788497943536"
+   ],
+   "key": "/books/OL47476208M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 640,
+   "physical_format": "hardcover",
+   "publish_date": "Jun 14, 2016",
+   "publishers": [
+    "EDIMAT LIBROS"
+   ],
+   "title": "GUERRA Y PAZ"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9788497648998"
+   ],
+   "key": "/books/OL43291798M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2006",
+   "publishers": [
+    "EDIMAT"
+   ],
+   "title": "GUERRA Y PAZ"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781539504825"
+   ],
+   "key": "/books/OL40218296M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 244,
+   "physical_format": "paperback",
+   "publish_date": "Oct 13, 2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Guerra Y Paz"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "covers": [
+    13278754
+   ],
+   "isbn_13": [
+    "9781542645591"
+   ],
+   "key": "/books/OL37338008M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 244,
+   "physical_format": "paperback",
+   "publish_date": "Jan 21, 2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Guerra y Paz"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL3338903A"
+    }
+   ],
+   "isbn_13": [
+    "9780341883005"
+   ],
+   "key": "/books/OL39004446M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Creative Media Partners"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL3338903A"
+    }
+   ],
+   "isbn_13": [
+    "9780344061479"
+   ],
+   "key": "/books/OL39038653M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Creative Media Partners"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL215955A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781016075336"
+   ],
+   "key": "/books/OL46300295M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL215955A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9780342513024"
+   ],
+   "key": "/books/OL42764017M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "War and Peace, Volumes 3-4"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "covers": [
+    1036022
+   ],
+   "isbn_13": [
+    "9783895086908"
+   ],
+   "key": "/books/OL9015195M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 1500,
+   "physical_format": "Hardcover",
+   "publish_date": "December 2000",
+   "publishers": [
+    "Konemann"
+   ],
+   "title": "War & Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "contributions": [
+    "Neville Jason (Narrator)"
+   ],
+   "covers": [
+    1053259
+   ],
+   "isbn_13": [
+    "9789626344347"
+   ],
+   "key": "/books/OL9161107M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "25 Audio CDs",
+   "publish_date": "May 22, 2007",
+   "publishers": [
+    "Naxos Audiobooks"
+   ],
+   "title": "War & Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "contributions": [
+    "Constance Black Garnett (Translator)"
+   ],
+   "isbn_13": [
+    "9781879329027"
+   ],
+   "key": "/books/OL8676674M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 1216,
+   "physical_format": "Hardcover",
+   "publish_date": "May 1991",
+   "publishers": [
+    "Time Warner Libraries"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781087318851"
+   ],
+   "key": "/books/OL42475291M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Evergreen literature"
+   ],
+   "title": "WAR and PEACE"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "by_statement": "lie fu.tuo er si tai zhu ; zhang jie yi",
+   "contributions": [
+    "Tolstoy, Leo graf, 1828-1910",
+    "Zhang, Jie"
+   ],
+   "covers": [
+    14653521,
+    8752876
+   ],
+   "isbn_13": [
+    "9787806574584"
+   ],
+   "key": "/books/OL27263243M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 1670,
+   "publish_date": "2003",
+   "publishers": [
+    "Yi lin"
+   ],
+   "title": "Zhan zheng yu he ping"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9787298A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781641815642"
+   ],
+   "key": "/books/OL34941467M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "iBoo Press House"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9787298A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781641815659"
+   ],
+   "key": "/books/OL34922691M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "iBoo Press House"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "covers": [
+    12076994
+   ],
+   "isbn_13": [
+    "9781547097654"
+   ],
+   "key": "/books/OL35262590M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 828,
+   "physical_format": "paperback",
+   "publish_date": "Jun 02, 2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "War and peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9780007396993"
+   ],
+   "key": "/books/OL35479116M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "HarperCollins"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL7863483A"
+    }
+   ],
+   "covers": [
+    12375670
+   ],
+   "isbn_13": [
+    "9780451516619"
+   ],
+   "key": "/books/OL35674068M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "mass market paperback",
+   "publish_date": "Aug 01, 1968",
+   "publishers": [
+    "Signet Classics"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "key": "/books/OL16356975M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "physical_format": "[In Russian].",
+   "publish_date": "2002",
+   "title": "Voina i mir"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL10267999A"
+    }
+   ],
+   "isbn_13": [
+    "9781547296545"
+   ],
+   "key": "/books/OL37866282M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 592,
+   "physical_format": "paperback",
+   "publish_date": "Jun 13, 2017",
+   "publishers": [
+    "Createspace Independent Publishing Platform"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL7326455A"
+    }
+   ],
+   "isbn_13": [
+    "9781784977993"
+   ],
+   "key": "/books/OL39922686M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Head of Zeus"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL8370471A"
+    }
+   ],
+   "covers": [
+    14711723
+   ],
+   "isbn_13": [
+    "9781513134437"
+   ],
+   "key": "/books/OL37985228M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "West Margin Press"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL8133217A"
+    }
+   ],
+   "isbn_13": [
+    "9781667202518"
+   ],
+   "key": "/books/OL38059765M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publishers": [
+    "Printers Row Publishing Group"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781490971216"
+   ],
+   "key": "/books/OL39803725M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 590,
+   "physical_format": "paperback",
+   "publish_date": "Jul 15, 2013",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "covers": [
+    2756776
+   ],
+   "isbn_13": [
+    "9781406793246"
+   ],
+   "key": "/books/OL11680815M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 592,
+   "physical_format": "Paperback",
+   "publish_date": "2006",
+   "publishers": [
+    "Pomona Press"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "by_statement": "[E]Liefu Tuo'ersitai zhu ; Li Xiaobo yi",
+   "contributions": [
+    "Li, Xiaobo"
+   ],
+   "covers": [
+    8759472
+   ],
+   "isbn_13": [
+    "9787500113713"
+   ],
+   "key": "/books/OL27276157M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 171,
+   "publish_date": "2005",
+   "publishers": [
+    "Zhongguo dui wai fan yi chu ban gong si"
+   ],
+   "title": "Zhan zheng yu he ping"
+  },
+  {
+   "covers": [
+    13046093
+   ],
+   "isbn_13": [
+    "9781950255153"
+   ],
+   "key": "/books/OL43901783M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Pawsitivity"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10267999A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "covers": [
+    15641514
+   ],
+   "isbn_13": [
+    "9798551169109"
+   ],
+   "key": "/books/OL34353050M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 213,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10949553A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "covers": [
+    13308425
+   ],
+   "isbn_13": [
+    "9781549872808"
+   ],
+   "key": "/books/OL40752694M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 792,
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL215955A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9798847766548"
+   ],
+   "key": "/books/OL46769034M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23911A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781015845459"
+   ],
+   "key": "/books/OL46169753M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL215955A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781016216463"
+   ],
+   "key": "/books/OL46274823M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL8370471A"
+    }
+   ],
+   "isbn_13": [
+    "9781513134413"
+   ],
+   "key": "/books/OL37993662M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "West Margin Press"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL8133217A"
+    }
+   ],
+   "isbn_13": [
+    "9781645178880"
+   ],
+   "key": "/books/OL39368748M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Printers Row Publishing Group"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL8370471A"
+    }
+   ],
+   "covers": [
+    14764034
+   ],
+   "isbn_13": [
+    "9781513263380"
+   ],
+   "key": "/books/OL34182129M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 530,
+   "publish_date": "2020",
+   "publishers": [
+    "West Margin Press"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL215955A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "covers": [
+    10889616
+   ],
+   "isbn_13": [
+    "9780342513031"
+   ],
+   "key": "/books/OL32260445M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 836,
+   "physical_format": "hardcover",
+   "publish_date": "Oct 11, 2018",
+   "publishers": [
+    "Franklin Classics"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL8370471A"
+    }
+   ],
+   "covers": [
+    14786477
+   ],
+   "isbn_13": [
+    "9781513134420"
+   ],
+   "key": "/books/OL38006355M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "West Margin Press"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL8370471A"
+    }
+   ],
+   "isbn_13": [
+    "9781513134406"
+   ],
+   "key": "/books/OL37989490M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "West Margin Press"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "key": "/books/OL47789968M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1967",
+   "publishers": [
+    "Washington Square Press"
+   ],
+   "title": "War And Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL8370471A"
+    }
+   ],
+   "covers": [
+    14795004
+   ],
+   "isbn_13": [
+    "9781513281827"
+   ],
+   "key": "/books/OL33924326M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 414,
+   "publish_date": "2021",
+   "publishers": [
+    "West Margin Press"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL11275184A"
+    },
+    {
+     "key": "/authors/OL11275185A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9798575027508"
+   ],
+   "key": "/books/OL42338047M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "key": "/books/OL46909848M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1967",
+   "publishers": [
+    "Penguin Books"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "key": "/books/OL42930435M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1965",
+   "publishers": [
+    "Penguin Books"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL478743A"
+    }
+   ],
+   "covers": [
+    11710931
+   ],
+   "isbn_13": [
+    "9781602528680"
+   ],
+   "key": "/books/OL33029498M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "preloaded digital audio player",
+   "publish_date": "Nov 01, 2007",
+   "publishers": [
+    "Naxos Audiobooks"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL8370471A"
+    }
+   ],
+   "covers": [
+    12401843
+   ],
+   "isbn_13": [
+    "9781513281834"
+   ],
+   "key": "/books/OL33924321M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 122,
+   "publish_date": "2021",
+   "publishers": [
+    "West Margin Press"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL7326455A"
+    },
+    {
+     "key": "/authors/OL18317A"
+    }
+   ],
+   "covers": [
+    11788077
+   ],
+   "isbn_13": [
+    "9781537492704"
+   ],
+   "key": "/books/OL33086667M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 624,
+   "physical_format": "paperback",
+   "publish_date": "Sep 06, 2016",
+   "publishers": [
+    "Createspace Independent Publishing Platform"
+   ],
+   "title": "War and peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7326455A"
+    },
+    {
+     "key": "/authors/OL10679952A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781549995293"
+   ],
+   "key": "/books/OL40534966M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    },
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7326455A"
+    },
+    {
+     "key": "/authors/OL10679952A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781549995316"
+   ],
+   "key": "/books/OL40699234M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    },
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL2769432A"
+    },
+    {
+     "key": "/authors/OL2913279A"
+    },
+    {
+     "key": "/authors/OL2658261A"
+    }
+   ],
+   "isbn_13": [
+    "9781411433717"
+   ],
+   "key": "/books/OL40510958M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2009",
+   "publishers": [
+    "Barnes & Noble"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "key": "/books/OL46975330M",
+   "publish_date": "1981-01-01",
+   "publishers": [
+    "Easton Press"
+   ],
+   "title": "War & Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "key": "/books/OL46919858M",
+   "publish_date": "1965-01-01",
+   "publishers": [
+    "Milestone Editions"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "key": "/books/OL47005859M",
+   "publish_date": "1960-01-01",
+   "publishers": [
+    "International Collectors Library"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781515138327"
+   ],
+   "key": "/books/OL46876133M",
+   "number_of_pages": 474,
+   "publish_date": "2015-07-19",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "War and Peace, Volume 2"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "key": "/books/OL46861043M",
+   "publish_date": "1968-01-01",
+   "publishers": [
+    "Scholastic Book Services"
+   ],
+   "title": "War and Peace (Campus Classic.T500)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781017084863"
+   ],
+   "key": "/books/OL46454690M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "War and Peace; Volume 1"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781515138310"
+   ],
+   "key": "/books/OL46876138M",
+   "number_of_pages": 464,
+   "publish_date": "2015-07-19",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "War and Peace, Volume 1"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781016771511"
+   ],
+   "key": "/books/OL46280148M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "War and Peace; Volume 3"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781016250085"
+   ],
+   "key": "/books/OL46249205M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "War and Peace; Volume 2"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781016245784"
+   ],
+   "key": "/books/OL46326935M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "War and Peace; Volume 2"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23911A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781015395435"
+   ],
+   "key": "/books/OL46193037M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL23911A"
+    },
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781015400405"
+   ],
+   "key": "/books/OL46245212M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL3338903A"
+    }
+   ],
+   "isbn_13": [
+    "9781016801232"
+   ],
+   "key": "/books/OL46306789M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    },
+    {
+     "key": "/authors/OL3338903A"
+    }
+   ],
+   "covers": [
+    13835225
+   ],
+   "isbn_13": [
+    "9781016795791"
+   ],
+   "key": "/books/OL46306903M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 314,
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners, LLC",
+    "Legare Street Press"
+   ],
+   "title": "War and Peace"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "isbn_13": [
+    "9781016767217"
+   ],
+   "key": "/books/OL46150595M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "War and Peace; Volume 3"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "key": "/books/OL45945218M",
+   "publish_date": "1942-01-01",
+   "publishers": [
+    "Humphrey Milford Oxford University Press"
+   ],
+   "title": "War And Peace Volumes I & Ii"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL26783A"
+    }
+   ],
+   "key": "/books/OL45867221M",
+   "publish_date": "1958-01-01",
+   "publishers": [
+    "J.M. Dent & Sons"
+   ],
+   "title": "War and Peace Volume Two"
+  }
+ ],
+ "query": {
+  "author": "Leo Tolstoy",
+  "title": "War and Peace"
+ },
+ "slug": "war-and-peace",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL26783A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   12621906,
+   8236285,
+   7241324,
+   107499,
+   3352360,
+   8236286,
+   1934456,
+   5966846,
+   2983392,
+   252531,
+   2422977,
+   5747909,
+   5749226,
+   1012425,
+   2203302,
+   8392276,
+   8930391,
+   7015764,
+   8099454,
+   8360219,
+   8863676,
+   10213346,
+   10213620,
+   869665,
+   10385750,
+   10451435,
+   10821115,
+   12776741,
+   13868044,
+   13333757,
+   2560335,
+   13548663,
+   2756775,
+   2756774,
+   2980373,
+   2476615,
+   2751819,
+   2751820,
+   2751821,
+   2747631,
+   2747633,
+   2747634,
+   1827082,
+   7663088,
+   10915361,
+   10637608,
+   10889291,
+   11264616,
+   11318025,
+   11336379,
+   11996330,
+   12000092,
+   12012521,
+   13450190,
+   13807161,
+   13806629,
+   12374557,
+   12506523,
+   12507537,
+   13673148,
+   12736340,
+   13264387,
+   13715799,
+   13835225
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "War and Peace delineates in graphic detail events surrounding the French invasion of Russia, and the impact of the Napoleonic era on Tsarist society, as seen through the eyes of five Russian aristocratic families.\r\nThe novel begins in the year 1805 during the reign of Tsar Alexander I and leads up to the 1812 French invasion of Russia by Napoleon. The era of Catherine the Great (1762–1796), when the royal court in Paris was the centre of western European civilization,[16] is still fresh in the minds of older people. Catherine, fluent in French and wishing to reshape Russia into a great European nation, made French the language of her royal court. For the next one hundred years, it became a social requirement for members of the Russian nobility to speak French and understand French culture.[16] This historical and cultural context in the aristocracy is reflected in War and Peace. Catherine's grandson, Alexander I, came to the throne in 1801 at the age of 24. In the novel, his mother, Marya Feodorovna, is the most powerful woman in the Russian court.\r\n\r\nWar and Peace tells the story of five aristocratic families — the Bezukhovs, the Bolkonskys, the Rostovs, the Kuragins and the Drubetskoys—and the entanglements of their personal lives with the history of 1805–1813, principally Napoleon's invasion of Russia in 1812. The Bezukhovs, while very rich, are a fragmented family as the old Count, Kirill Vladimirovich, has fathered dozens of illegitimate sons. The Bolkonskys are an old established and wealthy family based at Bald Hills. Old Prince Bolkonsky, Nikolai Andreevich, served as a general under Catherine the Great, in earlier wars. The Moscow Rostovs have many estates, but never enough cash. They are a closely knit, loving family who live for the moment regardless of their financial situation. The Kuragin family has three children, who are all of questionable character. The Drubetskoy family is of impoverished nobility, and consists of an elderly mother and her only son, Boris, whom she wishes to push up the career ladder."
+  },
+  "first_publish_date": "April 1970",
+  "key": "/works/OL267171W",
+  "subject_people": [
+   "Napoleon I Emperor of the French (1769-1821) (1812)",
+   "Napoleon I Emperor of the French (1769-1821)",
+   "Napoléan I",
+   "Leo Tolstoy graf (1828-1910)",
+   "Napoleon I Emperor of the French (1769-1821); Alexander I Czar of the Russian (1801-1825)",
+   "Napoléon I"
+  ],
+  "subject_places": [
+   "Russia",
+   "Soviet Union",
+   "1800-1815 Napoleonic Wars",
+   "Russia (Federation)",
+   "St.Peterbourgh;",
+   "Russia: Moscow",
+   "Moscow",
+   "St. Petersburg (Russia)",
+   "Russie"
+  ],
+  "subject_times": [
+   "1805-1812",
+   "Alexander I, 1801-1825",
+   "Invasion of Russia",
+   "Invasion of Russia, 1812",
+   "1801-1917",
+   "1533-1917",
+   "1812",
+   "from 1802 to 1815 during Napoleon's campaign to conquer the russian empire (from Austerlitz to the coming back to France)",
+   "1801-1825 (Alexandre Ier)"
+  ],
+  "subjects": [
+   "Classic",
+   "History",
+   "Russian Empire",
+   "Fiction",
+   "Russia",
+   "Russia (federation), fiction",
+   "Fiction, historical",
+   "Classic Literature",
+   "Historical Fiction",
+   "Napoleon I, Emperor of the French, 1769-1821 in fiction",
+   "Textual Criticism",
+   "Campaigns",
+   "Napoléan in fiction",
+   "Military campaigns",
+   "Open Library Staff Picks",
+   "Invasion of Russia, 1812",
+   "Napoleonic Wars, 1800-1814 in fiction",
+   "English fiction",
+   "Napoleonic Wars, 1800-1815 in fiction",
+   "open_syllabus_project",
+   "Russia in fiction",
+   "Napoleonic Wars (1800-1815) fast (OCoLC)fst01032683",
+   "Social life and customs",
+   "Napoleon in fiction",
+   "Voǐna i mir",
+   "Napoleonic Wars in fiction",
+   "Social conditions",
+   "Napoleonic Wars, 1800-1815",
+   "Napoleonic Wars, 1800-1814",
+   "Long Now Manual for Civilization",
+   "Continental european fiction (fictional works by one author)",
+   "Soviet union, fiction",
+   "Fiction, war & military",
+   "Napoleonic wars, 1800-1815, fiction",
+   "Classics",
+   "Russian literature",
+   "Aristocracy (Social class)",
+   "Slavic philology",
+   "Fiction, historical, general",
+   "Literature and fiction (general)",
+   "Romans, nouvelles",
+   "Histoire",
+   "Guerres napoléoniennes, 1800-1815",
+   "Campagnes et batailles",
+   "Literature",
+   "Napoleon I",
+   "Napoleon I, Emperor of the French, 1769-1821",
+   "Russian language materials",
+   "Mœurs et coutumes",
+   "Manners and customs",
+   "Fiction, general",
+   "Napoleonic wars, 1800-1815--campaigns",
+   "Napoleonic wars, 1800-1815--campaigns--russia--fiction",
+   "Pg3366 .v6 1996",
+   "891.73/3",
+   "Russian fiction, translations into english",
+   "Parodies, imitations",
+   "Russian fiction",
+   "Translations into English",
+   "War stories",
+   "Napoleonic wars"
+  ],
+  "title": "War and Peace",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

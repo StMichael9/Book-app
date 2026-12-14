@@ -1,0 +1,2345 @@
+{
+ "doc": {
+  "author_key": [
+   "OL24528A"
+  ],
+  "author_name": [
+   "George Eliot"
+  ],
+  "cover_i": 252882,
+  "edition_count": 332,
+  "first_publish_year": 1800,
+  "key": "/works/OL20867W",
+  "language": [
+   "eng",
+   "spa",
+   "und",
+   "rus",
+   "pol"
+  ],
+  "number_of_pages_median": 783,
+  "publish_year": [
+   1800,
+   1871,
+   1872,
+   1873,
+   1874,
+   1876,
+   1878,
+   1880,
+   1881,
+   1887,
+   1890,
+   1894,
+   1895,
+   1899,
+   1900,
+   1901,
+   1902,
+   1904,
+   1905,
+   1906,
+   1907,
+   1908,
+   1910,
+   1911,
+   1925,
+   1930,
+   1947,
+   1950,
+   1956,
+   1959,
+   1961,
+   1962,
+   1963,
+   1964,
+   1965,
+   1967,
+   1968,
+   1972,
+   1973,
+   1976,
+   1977,
+   1978,
+   1979,
+   1981,
+   1984,
+   1985,
+   1986,
+   1987,
+   1988,
+   1991,
+   1992,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "ratings_count": 29,
+  "subject": [
+   "Young women",
+   "Married people",
+   "City and town life",
+   "Fiction",
+   "Social life and customs",
+   "Married women",
+   "England",
+   "Readers",
+   "English literature",
+   "Triangles (Interpersonal relations)",
+   "English language",
+   "Text-books for foreigners",
+   "Women authors",
+   "Social reformers",
+   "Older men",
+   "Scholars",
+   "Long Now Manual for Civilization",
+   "Reading Level-Grade 7",
+   "Reading Level-Grade 9",
+   "Reading Level-Grade 8",
+   "Reading Level-Grade 11",
+   "Reading Level-Grade 10",
+   "Reading Level-Grade 12",
+   "British and irish fiction (fictional works by one author)",
+   "England, fiction",
+   "Young women, fiction",
+   "Married people, fiction",
+   "Fiction, general",
+   "Eliot, george, 1819-1880",
+   "English fiction, history and criticism, 19th century",
+   "England, in literature",
+   "English fiction, women authors",
+   "City and town life in literature",
+   "Fiction, historical",
+   "Cities and towns in literature",
+   "Manners and customs",
+   "Coming of age",
+   "Modern Literature",
+   "English",
+   "Medicine in Literature",
+   "Bildungsromans",
+   "Domestic fiction",
+   "Fiction, coming of age",
+   "Fiction, family life",
+   "Fiction, family life, general",
+   "Fathers and daughters",
+   "Adopted children",
+   "Romans, nouvelles",
+   "Mœurs et coutumes",
+   "Vie urbaine",
+   "Jeunes femmes",
+   "Pères et filles",
+   "Enfants adoptés",
+   "Literature and fiction, mystery and suspense",
+   "English language, textbooks for foreign speakers",
+   "Literature",
+   "English fiction",
+   "Moeurs et coutumes",
+   "Great britain, social life and customs, fiction",
+   "Didactic fiction",
+   "City and town life -- Fiction",
+   "England -- Fiction",
+   "Young women -- Fiction",
+   "Love stories",
+   "Married people -- Fiction",
+   "Powieść angielska",
+   "Tłumaczenia polskie",
+   "Riverside editions",
+   "Middlemarch (Eliot, George)",
+   "Eliot, George, 1819-1880. Middlemarch",
+   "City and town life -- England -- Fiction",
+   "Vie urbaine -- Angleterre -- Romans, nouvelles, etc",
+   "Social conditions",
+   "City and town life--fiction",
+   "Married people--fiction",
+   "Young women--fiction",
+   "Pr4662.a2 c37 2008",
+   "823.8",
+   "Classic Literature",
+   "Physicians",
+   "History, 19th Century",
+   "Manners and customs in fiction",
+   "Women in fiction",
+   "FICTION / Classics",
+   "FICTION / Literary",
+   "FICTION / Psychological",
+   "Great Britain -- Social life and customs -- Fiction",
+   "Great Britain",
+   "Literature, collections",
+   "Modern & contemporary fiction (post c 1945)"
+  ],
+  "title": "Middlemarch"
+ },
+ "editions": [
+  {
+   "by_statement": "Coles Editorial Board.",
+   "contributions": [
+    "Eliot, George, 1819-1880."
+   ],
+   "key": "/books/OL18187719M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 108,
+   "publish_date": "1979",
+   "publishers": [
+    "Coles Publishing Company"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "by_statement": "[presented by] Kevin Jackson.",
+   "contributions": [
+    "Jackson, Kevin.",
+    "Eliot, George, 1819-1880."
+   ],
+   "key": "/books/OL20149012M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 40,
+   "physical_format": "Videorecording",
+   "publish_date": "1994",
+   "publishers": [
+    "BBC"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "by_statement": "by George Eliot",
+   "key": "/books/OL62456995M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 621,
+   "publish_date": "1874",
+   "publishers": [
+    "W. Blackwood and Sons"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL62435073M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1878",
+   "publishers": [
+    "W. Blackwood and sons"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "by_statement": "by George Eliot",
+   "key": "/books/OL61973144M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 410,
+   "publish_date": "1872",
+   "publishers": [
+    "A. Asher & Co."
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL61326858M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1900",
+   "publishers": [
+    "Rand, McNally & co."
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL61260502M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 761,
+   "publish_date": "1881",
+   "publishers": [
+    "J.W. Lovell"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "by_statement": "Illustrated cabinet ed",
+   "key": "/books/OL61259242M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1890",
+   "publishers": [
+    "Merrill and Baker"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL59733136M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1800",
+   "publishers": [
+    "Allison"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL59947355M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1880",
+   "publishers": [
+    "J.W. Lovell Co."
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL59976128M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1905",
+   "publishers": [
+    "Stitt publishing co."
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "by_statement": "[by] George Eliot",
+   "key": "/books/OL59982459M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 795,
+   "publish_date": "1984",
+   "publishers": [
+    "Modern Library"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    },
+    {
+     "key": "/authors/OL6353542A"
+    }
+   ],
+   "by_statement": "by George Eliot; biographical introduction by Esther Wood",
+   "key": "/books/OL60073646M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1901",
+   "publishers": [
+    "Doubleday, Page & Co."
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL58686040M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 642,
+   "publish_date": "1968",
+   "publishers": [
+    "Houghton Mifflin Company"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL58725278M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 832,
+   "publish_date": "1964",
+   "title": "Middle March "
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL58734220M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 832,
+   "publish_date": "1964",
+   "title": "MIddlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL58946201M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 482,
+   "publish_date": "1976",
+   "publishers": [
+    "Europa Konyvkiado"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL58946203M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 642,
+   "publish_date": "1956",
+   "publishers": [
+    "houghton mifflin company"
+   ],
+   "title": "middlemarch "
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL58946223M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 918,
+   "publish_date": "1961-01-01",
+   "publishers": [
+    "Oxford University Press"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9780460008549"
+   ],
+   "key": "/books/OL60385684M",
+   "publishers": [
+    "Littlehampton Book Services Ltd"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL58646768M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 668,
+   "publish_date": "1911",
+   "title": "middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL58946212M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 916,
+   "publish_date": "1967",
+   "publishers": [
+    "oxford university press"
+   ],
+   "title": "middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "by_statement": "George Eliot [Mary Ann Evans]",
+   "contributions": [
+    "NetLibrary, Inc",
+    "University of Virginia. Library. Electronic Text Center"
+   ],
+   "key": "/books/OL57634476M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "[electronic resource] :",
+   "publish_date": "1996",
+   "publishers": [
+    "University of Virginia Library",
+    "NetLibrary"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL58140477M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 795,
+   "publish_date": "1967",
+   "publishers": [
+    "Zodiac Press"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "by_statement": "by George Eliot",
+   "key": "/books/OL58335375M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1907",
+   "publishers": [
+    "W. Blackwood"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "by_statement": "by George Eliot",
+   "key": "/books/OL58572787M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1906",
+   "publishers": [
+    "T. Nelson"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "by_statement": "by George Eliot",
+   "key": "/books/OL58573116M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1910",
+   "publishers": [
+    "Dana Estes"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "by_statement": "by George Eliot",
+   "key": "/books/OL53080492M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1930",
+   "publishers": [
+    "Dent",
+    "Dutton"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL53693723M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1900",
+   "publishers": [
+    "International Book Co."
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL54795349M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "[n.d.]",
+   "publishers": [
+    "W.L. Allison"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "by_statement": "by George Eliot",
+   "contributions": [
+    "Bishop, Elizabeth, 1911-1979, former owner"
+   ],
+   "key": "/books/OL57464819M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 446,
+   "publish_date": "19uu",
+   "publishers": [
+    "A.L. Burt"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9789358563139"
+   ],
+   "key": "/books/OL51099169M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "Prakash Book Depot"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798595414906"
+   ],
+   "key": "/books/OL52300835M",
+   "publish_date": "2021-01-28",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798574782804"
+   ],
+   "key": "/books/OL49187826M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL49238135M",
+   "publish_date": "1992-01-01",
+   "publishers": [
+    "Book-of-the-Month-Club"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9780359308620"
+   ],
+   "key": "/books/OL49699761M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    },
+    {
+     "key": "/authors/OL9655723A"
+    }
+   ],
+   "isbn_13": [
+    "9780393877199"
+   ],
+   "key": "/books/OL50648371M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "Norton & Company Limited, W. W."
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9781618955692"
+   ],
+   "key": "/books/OL47736808M",
+   "publish_date": "2019-07-06",
+   "publishers": [
+    "Bibliotech Press"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL47757537M",
+   "publish_date": "1910-01-01",
+   "publishers": [
+    "A.L. Burt Company"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL47774615M",
+   "publish_date": "1961-01-01",
+   "publishers": [
+    "Oxford University Press"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL12440091A"
+    },
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9781960358004"
+   ],
+   "key": "/books/OL46636053M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "Saguaro Press"
+   ],
+   "title": "Middlemarch (annotated)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL12440091A"
+    },
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9781960358011"
+   ],
+   "key": "/books/OL46684127M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "Saguaro Press"
+   ],
+   "title": "Middlemarch (annotated)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798569199570"
+   ],
+   "key": "/books/OL46261893M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798410701327"
+   ],
+   "key": "/books/OL46353683M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9781644399194"
+   ],
+   "key": "/books/OL46397852M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "IndoEuropeanPublishing.com"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9781644399200"
+   ],
+   "key": "/books/OL46421090M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "IndoEuropeanPublishing.com"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "covers": [
+    14583603
+   ],
+   "isbn_13": [
+    "9781016525916"
+   ],
+   "key": "/books/OL46251831M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 388,
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Middlemarch; a Study of Provincial Life"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9781016521246"
+   ],
+   "key": "/books/OL46277592M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Middlemarch; a Study of Provincial Life"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9780554030234"
+   ],
+   "key": "/books/OL45955990M",
+   "publish_date": "2007-04-05",
+   "publishers": [
+    "BiblioBazaar"
+   ],
+   "title": "Middlemarch   Volume 1"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9781015478800"
+   ],
+   "key": "/books/OL46245783M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Middlemarch; Volume 1"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9781015473805"
+   ],
+   "key": "/books/OL46297729M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Middlemarch; Volume 1"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL43374698M",
+   "publishers": [
+    "John W Lovell Company. New York"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL43536729M",
+   "publish_date": "1907-01-01",
+   "publishers": [
+    "Harper & Brothers"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL43014085M",
+   "publish_date": "1950-01-01",
+   "publishers": [
+    "Zodiac P"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    },
+    {
+     "key": "/authors/OL2357845A"
+    }
+   ],
+   "covers": [
+    13173831
+   ],
+   "isbn_13": [
+    "9781491573181"
+   ],
+   "key": "/books/OL43187041M",
+   "physical_format": "audio cd",
+   "publish_date": "Jan 06, 2015",
+   "publishers": [
+    "Classic Collection",
+    "The Classic Collection"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798594077973"
+   ],
+   "key": "/books/OL42318850M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch by George Eliot"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798596347937"
+   ],
+   "key": "/books/OL42416549M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch by George Eliot"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798721757754"
+   ],
+   "key": "/books/OL42624964M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch by George Eliot"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798590056880"
+   ],
+   "key": "/books/OL42666336M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch by George Eliot"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798517437518"
+   ],
+   "key": "/books/OL46708107M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch by George Eliot"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798583478842"
+   ],
+   "key": "/books/OL42306905M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798697751848"
+   ],
+   "key": "/books/OL42459081M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798722804112"
+   ],
+   "key": "/books/OL42524610M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798411957266"
+   ],
+   "key": "/books/OL42603086M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798795197531"
+   ],
+   "key": "/books/OL42603389M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798405485102"
+   ],
+   "key": "/books/OL42614885M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    },
+    {
+     "key": "/authors/OL2645984A"
+    }
+   ],
+   "covers": [
+    14053875
+   ],
+   "isbn_13": [
+    "9780393876727"
+   ],
+   "key": "/books/OL39558139M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "Norton & Company Limited, W. W.",
+    "W. W. Norton & Company"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798831371529"
+   ],
+   "key": "/books/OL40129865M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798744123383"
+   ],
+   "key": "/books/OL40149909M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798564274203"
+   ],
+   "key": "/books/OL40151688M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798595414944"
+   ],
+   "key": "/books/OL40177947M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798731066006"
+   ],
+   "key": "/books/OL40178211M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9783423281935"
+   ],
+   "key": "/books/OL40214718M",
+   "physical_format": "hardcover",
+   "publish_date": "Aug 23, 2019",
+   "publishers": [
+    "dtv Verlagsgesellschaft"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9788478098385"
+   ],
+   "key": "/books/OL40268391M",
+   "physical_format": "hardcover",
+   "publish_date": "Feb 01, 2002",
+   "publishers": [
+    "Columna"
+   ],
+   "title": "MIDDLEMARCH"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798610446660"
+   ],
+   "key": "/books/OL41989724M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    },
+    {
+     "key": "/authors/OL2645984A"
+    }
+   ],
+   "isbn_13": [
+    "9780393885552"
+   ],
+   "key": "/books/OL42732822M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "Norton & Company, Incorporated, W. W."
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10482461A"
+    },
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798814073518"
+   ],
+   "key": "/books/OL38514608M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7800001A"
+    },
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9781520802282"
+   ],
+   "key": "/books/OL40794545M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9781521900826"
+   ],
+   "key": "/books/OL40856075M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798572987348"
+   ],
+   "key": "/books/OL42238146M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798574539774"
+   ],
+   "key": "/books/OL42368782M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798501347489"
+   ],
+   "key": "/books/OL42428565M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798711913832"
+   ],
+   "key": "/books/OL42461162M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798847299572"
+   ],
+   "key": "/books/OL44331108M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798552125531"
+   ],
+   "key": "/books/OL46761523M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798712592180"
+   ],
+   "key": "/books/OL48416077M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798781493098"
+   ],
+   "key": "/books/OL38503314M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798710503317"
+   ],
+   "key": "/books/OL38524242M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798749018936"
+   ],
+   "key": "/books/OL38450938M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch by George Eliot"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798596584516"
+   ],
+   "key": "/books/OL38468106M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch by George Eliot"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798542877198"
+   ],
+   "key": "/books/OL36509692M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch (Annotated)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "isbn_13": [
+    "9798755125697"
+   ],
+   "key": "/books/OL36577113M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Middlemarch (Annotated)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    },
+    {
+     "key": "/authors/OL29264A"
+    }
+   ],
+   "isbn_13": [
+    "9780062467379"
+   ],
+   "key": "/books/OL35937615M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "HarperCollins Publishers"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "by_statement": "by George Eliot",
+   "key": "/books/OL60519518M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 569,
+   "publish_date": "1800",
+   "publishers": [
+    "U. S. Book Co."
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL60660185M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1890",
+   "publishers": [
+    "Blackwood"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "by_statement": "George Eliot",
+   "key": "/books/OL60710395M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 841,
+   "publish_date": "1800",
+   "publishers": [
+    "A.L. Burt"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "key": "/books/OL60731594M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 738,
+   "publish_date": "1890",
+   "publishers": [
+    "A.L. Burt"
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "by_statement": "The only large type ed",
+   "key": "/books/OL60794888M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1890",
+   "publishers": [
+    "Worthington co."
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "by_statement": "George Eliot",
+   "key": "/books/OL60986966M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1910",
+   "publishers": [
+    "Century Co."
+   ],
+   "title": "Middlemarch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL24528A"
+    }
+   ],
+   "by_statement": "by George Eliot",
+   "key": "/books/OL61140924M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 738,
+   "publish_date": "1887",
+   "publishers": [
+    "Hurst"
+   ],
+   "title": "Middlemarch"
+  }
+ ],
+ "query": {
+  "author": "George Eliot",
+  "title": "Middlemarch"
+ },
+ "slug": "middlemarch",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL24528A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   252882,
+   295293,
+   6042876,
+   6947969,
+   6933965,
+   8334772,
+   8890136,
+   9284287,
+   10182969,
+   11222597,
+   11276800,
+   13173828,
+   12858775,
+   12622028,
+   12934077,
+   14325508,
+   2560827,
+   2841122,
+   2843476,
+   1826721,
+   1826722,
+   2822050,
+   9021033,
+   14053875,
+   13173831,
+   14583603
+  ],
+  "description": "Eliot’s epic of 19th century provincial social life, set in a fictitious Midlands town in the years 1830-32, has several interlocking storylines blended effortlessly together to form a fully coherent narrative. Its main themes are the status of women, social expectations and hypocrisy, religion, political reform and education. It has often been called the greatest novel in the English language.",
+  "first_publish_date": "December 19, 1999",
+  "key": "/works/OL20867W",
+  "subject_people": [
+   "George Eliot (1819-1880)"
+  ],
+  "subject_places": [
+   "England",
+   "Grande-Bretagne",
+   "Angleterre (GB)"
+  ],
+  "subject_times": [
+   "19th century",
+   "1830-32",
+   "1870-1914"
+  ],
+  "subjects": [
+   "Young women",
+   "Married people",
+   "City and town life",
+   "Fiction",
+   "Social life and customs",
+   "Married women",
+   "England",
+   "Readers",
+   "English literature",
+   "Triangles (Interpersonal relations)",
+   "English language",
+   "Text-books for foreigners",
+   "Women authors",
+   "Social reformers",
+   "Older men",
+   "Scholars",
+   "Long Now Manual for Civilization",
+   "Reading Level-Grade 7",
+   "Reading Level-Grade 9",
+   "Reading Level-Grade 8",
+   "Reading Level-Grade 11",
+   "Reading Level-Grade 10",
+   "Reading Level-Grade 12",
+   "British and irish fiction (fictional works by one author)",
+   "England, fiction",
+   "Young women, fiction",
+   "Married people, fiction",
+   "Fiction, general",
+   "Eliot, george, 1819-1880",
+   "English fiction, history and criticism, 19th century",
+   "England, in literature",
+   "English fiction, women authors",
+   "City and town life in literature",
+   "Fiction, historical",
+   "Cities and towns in literature",
+   "Manners and customs",
+   "Coming of age",
+   "Modern Literature",
+   "English",
+   "Medicine in Literature",
+   "Bildungsromans",
+   "Domestic fiction",
+   "Fiction, coming of age",
+   "Fiction, family life",
+   "Fiction, family life, general",
+   "Fathers and daughters",
+   "Adopted children",
+   "Romans, nouvelles",
+   "Mœurs et coutumes",
+   "Vie urbaine",
+   "Jeunes femmes",
+   "Pères et filles",
+   "Enfants adoptés",
+   "Literature and fiction, mystery and suspense",
+   "English language, textbooks for foreign speakers",
+   "Literature",
+   "English fiction",
+   "Moeurs et coutumes",
+   "Great britain, social life and customs, fiction",
+   "Didactic fiction",
+   "City and town life -- Fiction",
+   "England -- Fiction",
+   "Young women -- Fiction",
+   "Love stories",
+   "Married people -- Fiction",
+   "Powieść angielska",
+   "Tłumaczenia polskie",
+   "Riverside editions",
+   "Middlemarch (Eliot, George)",
+   "Eliot, George, 1819-1880. Middlemarch",
+   "City and town life -- England -- Fiction",
+   "Vie urbaine -- Angleterre -- Romans, nouvelles, etc",
+   "Social conditions",
+   "City and town life--fiction",
+   "Married people--fiction",
+   "Young women--fiction",
+   "Pr4662.a2 c37 2008",
+   "823.8",
+   "Classic Literature",
+   "Physicians",
+   "History, 19th Century",
+   "Manners and customs in fiction",
+   "Women in fiction",
+   "FICTION / Classics",
+   "FICTION / Literary",
+   "FICTION / Psychological",
+   "Great Britain -- Social life and customs -- Fiction",
+   "Great Britain",
+   "Literature, collections",
+   "Modern & contemporary fiction (post c 1945)"
+  ],
+  "title": "Middlemarch",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

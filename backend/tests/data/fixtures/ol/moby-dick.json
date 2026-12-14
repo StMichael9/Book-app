@@ -1,0 +1,2620 @@
+{
+ "doc": {
+  "author_key": [
+   "OL29497A"
+  ],
+  "author_name": [
+   "Herman Melville"
+  ],
+  "cover_i": 10544254,
+  "edition_count": 1138,
+  "first_publish_year": 1851,
+  "key": "/works/OL102749W",
+  "language": [
+   "heb",
+   "kor",
+   "new",
+   "chi",
+   "por",
+   "cat",
+   "tur",
+   "fre",
+   "ger",
+   "dut",
+   "spa",
+   "ita",
+   "und",
+   "swe",
+   "gre",
+   "eng",
+   "rus",
+   "hin",
+   "ara",
+   "jpn",
+   "pol"
+  ],
+  "number_of_pages_median": 450,
+  "publish_year": [
+   1851,
+   1892,
+   1900,
+   1901,
+   1920,
+   1921,
+   1922,
+   1923,
+   1925,
+   1926,
+   1928,
+   1929,
+   1930,
+   1931,
+   1933,
+   1934,
+   1936,
+   1937,
+   1941,
+   1942,
+   1943,
+   1946,
+   1947,
+   1949,
+   1950,
+   1951,
+   1952,
+   1953,
+   1954,
+   1955,
+   1956,
+   1957,
+   1958,
+   1959,
+   1960,
+   1961,
+   1962,
+   1964,
+   1965,
+   1966,
+   1967,
+   1968,
+   1969,
+   1970,
+   1971,
+   1972,
+   1973,
+   1974,
+   1975,
+   1976,
+   1977,
+   1978,
+   1979,
+   1980,
+   1981,
+   1982,
+   1983,
+   1984,
+   1985,
+   1986,
+   1987,
+   1988,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2024
+  ],
+  "ratings_count": 201,
+  "subject": [
+   "American Sea stories",
+   "Mentally ill",
+   "Whaling",
+   "Science Fiction & Fantasy",
+   "Whales",
+   "great_books_of_the_western_world",
+   "Translations into French",
+   "Literature",
+   "Captain Ahab (Fictitious character)",
+   "American Adventure stories",
+   "Sailors",
+   "Sea stories",
+   "Classic Literature",
+   "Whaling in literature",
+   "Open Library Staff Picks",
+   "open_syllabus_project",
+   "Fiction",
+   "Ship captains",
+   "Whaling ships",
+   "Chasse",
+   "Whales in literature",
+   "Shipwrecks",
+   "Baleines",
+   "Long Now Manual for Civilization",
+   "General",
+   "American fiction (fictional works by one author)",
+   "Ahab, captain (fictitious character), fiction",
+   "Whaling, fiction",
+   "Whales, fiction",
+   "Fiction, action & adventure",
+   "Fiction, psychological",
+   "Literature and fiction (general)",
+   "Fiction, sea stories",
+   "Fiction, fantasy, epic",
+   "Poetry (poetic works by one author)",
+   "American literature, history and criticism",
+   "Sea stories, history and criticism",
+   "Literature and fiction, action and adventure",
+   "Illustrations",
+   "Pictorial works",
+   "Drama (dramatic works by one author)",
+   "Picture-writing in literature",
+   "Readers (Primary)",
+   "Readers for new literates",
+   "Adventure and adventurers, fiction",
+   "Ballenas",
+   "Ficción",
+   "Capitanes de barcos",
+   "Enfermos mentales",
+   "Naufragios",
+   "Cuentos de mar",
+   "Novela psicológica",
+   "Romance literature",
+   "Epic literature",
+   "Adventure fiction",
+   "Allegories",
+   "Whalers (Persons)",
+   "Drama",
+   "Revenge",
+   "Prohibition",
+   "Achab (Personnage fictif)",
+   "Romans, nouvelles",
+   "Capitaines de navire",
+   "Personnes vivant avec un trouble de santé mentale",
+   "Action & Adventure",
+   "Walfang",
+   "Moby Dick (Melville, Herman)",
+   "Fiction, historical, general",
+   "Fiction, general",
+   "Moby Dick",
+   "Literatura infantil",
+   "Ahab, captain (fictitious character)",
+   "Ahab, captain (fictitious character)--fiction",
+   "Whales--fiction",
+   "Whaling--fiction",
+   "Whaling ships--fiction",
+   "Ship captains--fiction",
+   "Mentally ill--fiction",
+   "Shipwrecks--fiction",
+   "Sailors--fiction",
+   "Fate and fatalism",
+   "Symbolism",
+   "Récits de mer",
+   "Academic Literacy",
+   "Reading Level-Grade 8",
+   "Reading Level-Grade 9",
+   "Reading Level-Grade 10",
+   "Reading Level-Grade 11",
+   "Reading Level-Grade 12",
+   "Psychology",
+   "Psychological fiction",
+   "History",
+   "Swedish Artists",
+   "Human-animal relationships",
+   "Obsessive-compulsive disorder",
+   "Metaphorical tales",
+   "Fictional works"
+  ],
+  "title": "Moby Dick"
+ },
+ "editions": [
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16806826A"
+    },
+    {
+     "key": "/authors/OL3892640A"
+    },
+    {
+     "key": "/authors/OL16613777A"
+    },
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "by_statement": "des. Chiqui de la Fuente",
+   "key": "/books/OL63431975M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 46,
+   "publish_date": "1986",
+   "publishers": [
+    "Civilização"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL16622053A"
+    },
+    {
+     "key": "/authors/OL16623302A"
+    }
+   ],
+   "by_statement": "Herman Melville",
+   "key": "/books/OL63282465M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 191,
+   "publish_date": "1991",
+   "publishers": [
+    "Verbo"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16813666A"
+    },
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL1211214A"
+    }
+   ],
+   "by_statement": "adapt. de Giusieppe Orliani",
+   "key": "/books/OL63278906M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 47,
+   "publish_date": "1981",
+   "publishers": [
+    "Publica"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2726079A"
+    },
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL8311131A"
+    },
+    {
+     "key": "/authors/OL11300469A"
+    }
+   ],
+   "by_statement": "Herman Melville",
+   "key": "/books/OL63266758M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 61,
+   "publish_date": "1983",
+   "publishers": [
+    "Publica"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL5760074A"
+    },
+    {
+     "key": "/authors/OL10716835A"
+    },
+    {
+     "key": "/authors/OL21051A"
+    }
+   ],
+   "by_statement": "Herman Melville",
+   "key": "/books/OL63237867M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 536,
+   "publish_date": "1941",
+   "publishers": [
+    "Gallimard"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL16601392A"
+    },
+    {
+     "key": "/authors/OL16601376A"
+    }
+   ],
+   "by_statement": "Herman Melville",
+   "key": "/books/OL63222303M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 337,
+   "publish_date": "1990",
+   "publishers": [
+    "Relógio d'Água"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL16601392A"
+    },
+    {
+     "key": "/authors/OL16601376A"
+    }
+   ],
+   "by_statement": "Herman Melville",
+   "key": "/books/OL63210400M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 655,
+   "publish_date": "1975",
+   "publishers": [
+    "Editores Associados"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2220505A"
+    }
+   ],
+   "contributions": [
+    "Harrington, William Clark.",
+    "Melville, Herman, 1819-1891."
+   ],
+   "key": "/books/OL18313607M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 69,
+   "publish_date": "1971",
+   "publishers": [
+    "Fairfield Music Co."
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "by_statement": "Herman Melville",
+   "key": "/books/OL63205289M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 251,
+   "publish_date": "1973",
+   "publishers": [
+    "J. and H. International (Europe)"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "key": "/books/OL58642783M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 434,
+   "publish_date": "1955",
+   "publishers": [
+    "Pocket Books."
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "key": "/books/OL58660254M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 194,
+   "publish_date": "2014",
+   "publishers": [
+    "bendon"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "covers": [
+    15185902
+   ],
+   "key": "/books/OL58723483M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 596,
+   "publish_date": "1926",
+   "publishers": [
+    "The Modern Library"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "key": "/books/OL58888958M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 686,
+   "publish_date": "2018",
+   "publishers": [
+    "Paper Mill Press"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "key": "/books/OL58889946M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 382,
+   "publish_date": "2014",
+   "publishers": [
+    "Black & White Classics"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "key": "/books/OL58949514M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 868,
+   "publish_date": "1930-01-01",
+   "publishers": [
+    "Random House"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "key": "/books/OL58949520M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 602,
+   "publish_date": "1950",
+   "publishers": [
+    "Random House"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "key": "/books/OL58949524M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 598,
+   "publish_date": "1926",
+   "publishers": [
+    "New York"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "covers": [
+    15014445
+   ],
+   "key": "/books/OL47852185M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 446,
+   "publish_date": "1949-01-01",
+   "publishers": [
+    "Pocket Books, New York, 1949"
+   ],
+   "title": "Möby Dick"
+  },
+  {
+   "covers": [
+    14597625
+   ],
+   "isbn_13": [
+    "9782261402427"
+   ],
+   "key": "/books/OL43691397M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2008-06-16",
+   "publishers": [
+    "ROUGE & OR"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "isbn_13": [
+    "9781454956655"
+   ],
+   "key": "/books/OL51634307M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "Sterling Publishing Co., Inc."
+   ],
+   "title": "Moby-Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "covers": [
+    15018624
+   ],
+   "key": "/books/OL51721503M",
+   "number_of_pages": 546,
+   "publish_date": "1966",
+   "publishers": [
+    "Harper and Row"
+   ],
+   "title": "Moby Dick;"
+  },
+  {
+   "key": "/books/OL51734237M",
+   "publish_date": "1929",
+   "publishers": [
+    "Macmillan Co."
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "isbn_13": [
+    "9781519279026"
+   ],
+   "key": "/books/OL53801442M",
+   "number_of_pages": 276,
+   "publish_date": "2015-11-11",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "covers": [
+    15182221
+   ],
+   "isbn_13": [
+    "9789352766949"
+   ],
+   "key": "/books/OL61405331M",
+   "publish_date": "2019",
+   "publishers": [
+    "Om Books International"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "covers": [
+    15130719
+   ],
+   "key": "/books/OL60453230M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 632,
+   "physical_format": "Paperback",
+   "publish_date": "1979",
+   "publishers": [
+    "Bruguera"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "covers": [
+    14828198
+   ],
+   "isbn_13": [
+    "9781853260087"
+   ],
+   "key": "/books/OL57081967M",
+   "number_of_pages": 544,
+   "physical_format": "Paperback",
+   "publish_date": "2002",
+   "publishers": [
+    "Wordsworth Editions"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "covers": [
+    10860984
+   ],
+   "isbn_13": [
+    "9789871784578"
+   ],
+   "key": "/books/OL32215182M",
+   "physical_format": "paperback",
+   "publish_date": "Apr 16, 2014",
+   "publishers": [
+    "SALIM"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "covers": [
+    11098834
+   ],
+   "isbn_13": [
+    "9781034765578"
+   ],
+   "key": "/books/OL32438979M",
+   "number_of_pages": 446,
+   "physical_format": "paperback",
+   "publish_date": "Apr 11, 2021",
+   "publishers": [
+    "Anibesa Press"
+   ],
+   "title": "ዓሣ ነባሪው"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "covers": [
+    11138515
+   ],
+   "isbn_13": [
+    "9780369000019"
+   ],
+   "key": "/books/OL32483388M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 476,
+   "physical_format": "paperback",
+   "publish_date": "Dec 20, 2020",
+   "publishers": [
+    "Eonia Publishing"
+   ],
+   "title": "白鲸迪克"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "covers": [
+    11358399
+   ],
+   "isbn_13": [
+    "9781034328438"
+   ],
+   "key": "/books/OL32731695M",
+   "languages": [
+    {
+     "key": "/languages/hin"
+    }
+   ],
+   "number_of_pages": 456,
+   "physical_format": "paperback",
+   "publish_date": "Apr 06, 2021",
+   "publishers": [
+    "Baagh Press"
+   ],
+   "title": "व्हेल"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9780194639163"
+   ],
+   "key": "/books/OL33545407M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Oxford University Press"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL2659522A"
+    }
+   ],
+   "isbn_13": [
+    "9781407447926"
+   ],
+   "key": "/books/OL33540348M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2009",
+   "publishers": [
+    "Howes Limited, W. F."
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL7933943A"
+    }
+   ],
+   "covers": [
+    11978426
+   ],
+   "isbn_13": [
+    "9781091287808"
+   ],
+   "key": "/books/OL33527613M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 508,
+   "physical_format": "paperback",
+   "publish_date": "Mar 22, 2019",
+   "publishers": [
+    "Independently published",
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781407066196"
+   ],
+   "key": "/books/OL33416007M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Penguin Random House"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781408441909"
+   ],
+   "key": "/books/OL33409904M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2009",
+   "publishers": [
+    "Chivers Press"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781408441916"
+   ],
+   "key": "/books/OL33399347M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "AudioGo"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781404373228"
+   ],
+   "key": "/books/OL33378448M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2003",
+   "publishers": [
+    "IndyPublish.com"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL4064612A"
+    }
+   ],
+   "isbn_13": [
+    "9783791535340"
+   ],
+   "key": "/books/OL33373693M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 281,
+   "publish_date": "1997",
+   "publishers": [
+    "Dressler, Cecilie, Verlag"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9788828601494"
+   ],
+   "key": "/books/OL33369144M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "publish_date": "1995",
+   "publishers": [
+    "Einaudi Scuola"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781840224481"
+   ],
+   "key": "/books/OL33369143M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2003",
+   "publishers": [
+    "Wordsworth Editions, Limited"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781404373235"
+   ],
+   "key": "/books/OL33369142M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2003",
+   "publishers": [
+    "IndyPublish.com"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781598184174"
+   ],
+   "key": "/books/OL33359960M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2005",
+   "publishers": [
+    "Rodgers Books, Alan"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL4401280A"
+    }
+   ],
+   "covers": [
+    13859423
+   ],
+   "isbn_13": [
+    "9780075556145"
+   ],
+   "key": "/books/OL33341051M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1951",
+   "publishers": [
+    "McGraw-Hill Education",
+    "McGraw-Hill College"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "covers": [
+    11825374
+   ],
+   "isbn_13": [
+    "9781978217805"
+   ],
+   "key": "/books/OL33121329M",
+   "number_of_pages": 650,
+   "physical_format": "paperback",
+   "publish_date": "Oct 17, 2017",
+   "publishers": [
+    "Createspace Independent Publishing Platform",
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Moby-Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL582086A"
+    }
+   ],
+   "covers": [
+    11585365
+   ],
+   "isbn_13": [
+    "9781433205507"
+   ],
+   "key": "/books/OL32972595M",
+   "number_of_pages": 6,
+   "physical_format": "audio cd",
+   "publish_date": "Nov 01, 2007",
+   "publishers": [
+    "Blackstone Audiobooks",
+    "Blackstone Audio, Inc."
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "covers": [
+    11572879
+   ],
+   "isbn_13": [
+    "9781731702678"
+   ],
+   "key": "/books/OL32959780M",
+   "number_of_pages": 488,
+   "physical_format": "hardcover",
+   "publish_date": "Oct 31, 2018",
+   "publishers": [
+    "Simon & Brown"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "covers": [
+    11519428
+   ],
+   "isbn_13": [
+    "9782070400669"
+   ],
+   "key": "/books/OL32887681M",
+   "number_of_pages": 752,
+   "physical_format": "pocket book",
+   "publish_date": "May 01, 1996",
+   "publishers": [
+    "Gallimard Education"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "covers": [
+    11516973
+   ],
+   "isbn_13": [
+    "9781799011033"
+   ],
+   "key": "/books/OL32885738M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 398,
+   "physical_format": "paperback",
+   "publish_date": "Mar 07, 2019",
+   "publishers": [
+    "Independently published",
+    "Independently Published"
+   ],
+   "title": "Moby-Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL1537067A"
+    }
+   ],
+   "covers": [
+    11510691
+   ],
+   "isbn_13": [
+    "9781515441472"
+   ],
+   "key": "/books/OL32879076M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 488,
+   "physical_format": "paperback",
+   "publish_date": "Aug 06, 2019",
+   "publishers": [
+    "Wilder Publications"
+   ],
+   "title": "Moby-Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "covers": [
+    11386586
+   ],
+   "isbn_13": [
+    "9781073676408"
+   ],
+   "key": "/books/OL32759775M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 637,
+   "physical_format": "paperback",
+   "publish_date": "Jun 13, 2019",
+   "publishers": [
+    "Independently published",
+    "Independently Published"
+   ],
+   "title": "Moby-Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "covers": [
+    11420104
+   ],
+   "isbn_13": [
+    "9780342191536"
+   ],
+   "key": "/books/OL32787609M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 568,
+   "physical_format": "paperback",
+   "publish_date": "Oct 10, 2018",
+   "publishers": [
+    "Franklin Classics"
+   ],
+   "title": "Moby Dick, Or, the White Whale"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798668105793"
+   ],
+   "key": "/books/OL34257344M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 531,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798515375256"
+   ],
+   "key": "/books/OL34253253M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 653,
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798668105878"
+   ],
+   "key": "/books/OL34243449M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 531,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798593010216"
+   ],
+   "key": "/books/OL34193653M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 555,
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798670441865"
+   ],
+   "key": "/books/OL34188221M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 389,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798667690290"
+   ],
+   "key": "/books/OL34187125M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 102,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798666890141"
+   ],
+   "key": "/books/OL34186803M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 102,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798669471873"
+   ],
+   "key": "/books/OL34178361M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 391,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798552918218"
+   ],
+   "key": "/books/OL34177822M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 345,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798579710765"
+   ],
+   "key": "/books/OL34169316M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "number_of_pages": 233,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798686996489"
+   ],
+   "key": "/books/OL34160302M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 738,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL7903890A"
+    }
+   ],
+   "isbn_13": [
+    "9788418008085"
+   ],
+   "key": "/books/OL34159889M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 496,
+   "publish_date": "2021",
+   "publishers": [
+    "Editorial Alma"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798670434416"
+   ],
+   "key": "/books/OL34158311M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 389,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798635093689"
+   ],
+   "key": "/books/OL34156832M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 432,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798749420685"
+   ],
+   "key": "/books/OL34152823M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 661,
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798669000158"
+   ],
+   "key": "/books/OL34148398M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 374,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798669450182"
+   ],
+   "key": "/books/OL34148386M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 391,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798723358799"
+   ],
+   "key": "/books/OL34144470M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 499,
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798685591197"
+   ],
+   "key": "/books/OL34139879M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 494,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798669491697"
+   ],
+   "key": "/books/OL34128586M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 102,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798699847631"
+   ],
+   "key": "/books/OL34128516M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 328,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798552914838"
+   ],
+   "key": "/books/OL34128130M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 345,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL8370471A"
+    }
+   ],
+   "covers": [
+    12414459
+   ],
+   "isbn_13": [
+    "9781513220789"
+   ],
+   "key": "/books/OL34122941M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 554,
+   "publish_date": "2020",
+   "publishers": [
+    "West Margin Press"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9798673222003"
+   ],
+   "key": "/books/OL34117501M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 109,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781644527894"
+   ],
+   "key": "/books/OL34106751M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Tritech Digital Media LLC"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781948582346"
+   ],
+   "key": "/books/OL34091588M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Shakespeare & Co."
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9780368535062"
+   ],
+   "key": "/books/OL34083260M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Blurb, Incorporated"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781520064406"
+   ],
+   "key": "/books/OL34069297M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Dreamscape Media, LLC"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "covers": [
+    12022194
+   ],
+   "isbn_13": [
+    "9781774378885"
+   ],
+   "key": "/books/OL34065389M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 552,
+   "physical_format": "hardcover",
+   "publish_date": "Nov 29, 2020",
+   "publishers": [
+    "Engage Classics"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9788363035242"
+   ],
+   "key": "/books/OL34064422M",
+   "languages": [
+    {
+     "key": "/languages/pol"
+    }
+   ],
+   "publish_date": "2013",
+   "publishers": [
+    "Global Metro"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781520064390"
+   ],
+   "key": "/books/OL34058684M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Dreamscape Media, LLC"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL551893A"
+    },
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781680690231"
+   ],
+   "key": "/books/OL34047563M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 52,
+   "publish_date": "2016",
+   "publishers": [
+    "Playscripts, Incorporated"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781772752335"
+   ],
+   "key": "/books/OL34043546M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 490,
+   "publish_date": "2016",
+   "publishers": [
+    "Joe Books Inc."
+   ],
+   "title": "Moby-Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781300954316"
+   ],
+   "key": "/books/OL34030299M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2013",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781613421956"
+   ],
+   "key": "/books/OL34028391M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "Cornerstone Book Publishers"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781682280072"
+   ],
+   "key": "/books/OL34017540M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "Plympton"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781300169499"
+   ],
+   "key": "/books/OL34014212M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2013",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL30119A"
+    }
+   ],
+   "isbn_13": [
+    "9780191572487"
+   ],
+   "key": "/books/OL34012886M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1998",
+   "publishers": [
+    "Oxford University Press"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781449263652"
+   ],
+   "key": "/books/OL34012682M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "El Cid Editor Incorporated"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781938357121"
+   ],
+   "key": "/books/OL34012177M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "FPP"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781625000064"
+   ],
+   "key": "/books/OL34007640M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2012",
+   "publishers": [
+    "Cricket House Books LLC"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL2659522A"
+    }
+   ],
+   "isbn_13": [
+    "9780788714054"
+   ],
+   "key": "/books/OL34006882M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2002",
+   "publishers": [
+    "Recorded Books, Inc."
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL2659522A"
+    }
+   ],
+   "isbn_13": [
+    "9781402570964"
+   ],
+   "key": "/books/OL34006791M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2004",
+   "publishers": [
+    "Recorded Books, Inc."
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781620790069"
+   ],
+   "key": "/books/OL34004092M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2012",
+   "publishers": [
+    "Cherry Hill Publishing, LLC"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL2659522A"
+    }
+   ],
+   "isbn_13": [
+    "9781449819934"
+   ],
+   "key": "/books/OL33998522M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Recorded Books, Inc."
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781618830142"
+   ],
+   "key": "/books/OL33997953M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2011",
+   "publishers": [
+    "Copia Interactive, LLC"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    },
+    {
+     "key": "/authors/OL2659522A"
+    }
+   ],
+   "isbn_13": [
+    "9780788721519"
+   ],
+   "key": "/books/OL33993090M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2003",
+   "publishers": [
+    "Recorded Books, Inc."
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9781619490499"
+   ],
+   "key": "/books/OL33992626M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2011",
+   "publishers": [
+    "Empire Books"
+   ],
+   "title": "Moby Dick"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL29497A"
+    }
+   ],
+   "isbn_13": [
+    "9780486114347"
+   ],
+   "key": "/books/OL33987523M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 464,
+   "publish_date": "2012",
+   "publishers": [
+    "Dover Publications, Incorporated"
+   ],
+   "title": "Moby-Dick"
+  }
+ ],
+ "query": {
+  "author": "Herman Melville",
+  "title": "Moby Dick"
+ },
+ "slug": "moby-dick",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL29497A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   10544254,
+   8229204,
+   9341823,
+   2199528,
+   1007907,
+   10089516,
+   7726876,
+   10530031,
+   13195819,
+   10860984,
+   11098834,
+   11138515,
+   11358399,
+   11386586,
+   11420104,
+   12022194,
+   12807453,
+   12813499,
+   13022202,
+   15018624,
+   15014445,
+   15185902
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "\"Command the murderous chalices! Drink ye harpooners! Drink and swear, ye men that man the deathful whaleboat's bow -- Death to Moby Dick!\" So Captain Ahab binds his crew to fulfil his obsession -- the destruction of the great white whale. Under his lordly but maniacal command the Pequod's commercial mission is perverted to one of vengeance. To Ahab, the monster that destroyed his body is not a creature, but the symbol of \"some unknown but still reasoning thing.\" Uncowed by natural disasters, ill omens, even death, Ahab urges his ship towards \"the undeliverable, nameless perils of the whale.\""
+  },
+  "first_publish_date": null,
+  "key": "/works/OL102749W",
+  "subject_people": [
+   "Herman Melville (1819-1891)",
+   "Ishmael",
+   "Ahab",
+   "Starbuck",
+   "Stubb",
+   "Flask",
+   "Queequeg",
+   "Tashtego",
+   "Daggoo",
+   "Fedallah",
+   "Pip"
+  ],
+  "subject_places": [
+   "Massachusetts",
+   "Nantucket",
+   "New Bedford",
+   "Cape Horn",
+   "Cape of Good Hope",
+   "Atlantic Ocean",
+   "Pacific Ocean",
+   "Indian Ocean"
+  ],
+  "subject_times": [
+   "19th century"
+  ],
+  "subjects": [
+   "American Sea stories",
+   "Mentally ill",
+   "Whaling",
+   "Science Fiction & Fantasy",
+   "Whales",
+   "great_books_of_the_western_world",
+   "Translations into French",
+   "Literature",
+   "Captain Ahab (Fictitious character)",
+   "American Adventure stories",
+   "Sailors",
+   "Sea stories",
+   "Classic Literature",
+   "Whaling in literature",
+   "Open Library Staff Picks",
+   "open_syllabus_project",
+   "Fiction",
+   "Ship captains",
+   "Whaling ships",
+   "Chasse",
+   "Whales in literature",
+   "Shipwrecks",
+   "Baleines",
+   "Long Now Manual for Civilization",
+   "General",
+   "American fiction (fictional works by one author)",
+   "Ahab, captain (fictitious character), fiction",
+   "Whaling, fiction",
+   "Whales, fiction",
+   "Fiction, action & adventure",
+   "Fiction, psychological",
+   "Literature and fiction (general)",
+   "Fiction, sea stories",
+   "Fiction, fantasy, epic",
+   "Poetry (poetic works by one author)",
+   "American literature, history and criticism",
+   "Sea stories, history and criticism",
+   "Literature and fiction, action and adventure",
+   "Illustrations",
+   "Pictorial works",
+   "Drama (dramatic works by one author)",
+   "Picture-writing in literature",
+   "Readers (Primary)",
+   "Readers for new literates",
+   "Adventure and adventurers, fiction",
+   "Ballenas",
+   "Ficción",
+   "Capitanes de barcos",
+   "Enfermos mentales",
+   "Naufragios",
+   "Cuentos de mar",
+   "Novela psicológica",
+   "Romance literature",
+   "Epic literature",
+   "Adventure fiction",
+   "Allegories",
+   "Whalers (Persons)",
+   "Drama",
+   "Revenge",
+   "Prohibition",
+   "Achab (Personnage fictif)",
+   "Romans, nouvelles",
+   "Capitaines de navire",
+   "Personnes vivant avec un trouble de santé mentale",
+   "Action & Adventure",
+   "Walfang",
+   "Moby Dick (Melville, Herman)",
+   "Fiction, historical, general",
+   "Fiction, general",
+   "Moby Dick",
+   "Literatura infantil",
+   "Ahab, captain (fictitious character)",
+   "Ahab, captain (fictitious character)--fiction",
+   "Whales--fiction",
+   "Whaling--fiction",
+   "Whaling ships--fiction",
+   "Ship captains--fiction",
+   "Mentally ill--fiction",
+   "Shipwrecks--fiction",
+   "Sailors--fiction",
+   "Fate and fatalism",
+   "Symbolism",
+   "Récits de mer",
+   "Academic Literacy",
+   "Reading Level-Grade 8",
+   "Reading Level-Grade 9",
+   "Reading Level-Grade 10",
+   "Reading Level-Grade 11",
+   "Reading Level-Grade 12",
+   "Psychology",
+   "Psychological fiction",
+   "History",
+   "Swedish Artists",
+   "Human-animal relationships",
+   "Obsessive-compulsive disorder",
+   "Metaphorical tales",
+   "Fictional works"
+  ],
+  "title": "Moby Dick",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

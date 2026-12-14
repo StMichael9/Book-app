@@ -1,0 +1,611 @@
+{
+ "doc": {
+  "author_key": [
+   "OL16224933A"
+  ],
+  "author_name": [
+   "Fyodor Dostoevsky"
+  ],
+  "cover_i": 15183762,
+  "edition_count": 24,
+  "first_publish_year": 1917,
+  "key": "/works/OL45018229W",
+  "language": [
+   "eng"
+  ],
+  "number_of_pages_median": 581,
+  "publish_year": [
+   2016,
+   1953,
+   2017,
+   1956,
+   2020,
+   1979,
+   2025,
+   1962,
+   1998,
+   2013,
+   2001,
+   2002,
+   2003,
+   2009,
+   2010,
+   2011,
+   2012,
+   1917
+  ],
+  "ratings_count": 1,
+  "title": "Crime and Punishment"
+ },
+ "editions": [
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "covers": [
+    15610359
+   ],
+   "isbn_13": [
+    "9785389049260"
+   ],
+   "key": "/books/OL63694258M",
+   "number_of_pages": 612,
+   "publish_date": "2012",
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "covers": [
+    15395429
+   ],
+   "key": "/books/OL63493256M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 594,
+   "publish_date": "1917",
+   "publishers": [
+    "P F Collier & Sons Company"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "covers": [
+    15352891
+   ],
+   "key": "/books/OL63437422M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 424,
+   "publish_date": "1953",
+   "publishers": [
+    "International Collectors Library"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "covers": [
+    15352821
+   ],
+   "key": "/books/OL63437322M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 482,
+   "publish_date": "1962",
+   "publishers": [
+    "Bantam Books"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "covers": [
+    15324272
+   ],
+   "key": "/books/OL63383462M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 580,
+   "publish_date": "1956",
+   "publishers": [
+    "Random House"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "isbn_13": [
+    "9781800603806"
+   ],
+   "key": "/books/OL62473735M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 300,
+   "publish_date": "2020",
+   "publishers": [
+    "Barclays Public Books"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "isbn_13": [
+    "9781374855816"
+   ],
+   "key": "/books/OL62467142M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Capital Communications, Incorporated"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "isbn_13": [
+    "9781318744800"
+   ],
+   "key": "/books/OL62467080M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 610,
+   "publish_date": "2016",
+   "publishers": [
+    "HardPress"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    },
+    {
+     "key": "/authors/OL11018231A"
+    }
+   ],
+   "isbn_13": [
+    "9780788713637"
+   ],
+   "key": "/books/OL62467044M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2002",
+   "publishers": [
+    "Recorded Books, Inc."
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    },
+    {
+     "key": "/authors/OL15286990A"
+    },
+    {
+     "key": "/authors/OL7547803A"
+    }
+   ],
+   "isbn_13": [
+    "9781619827929"
+   ],
+   "key": "/books/OL62467033M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2011",
+   "publishers": [
+    "Charles River Editors"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "isbn_13": [
+    "9781616000653"
+   ],
+   "key": "/books/OL62467017M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Mizzou Publishing - The Mizzou Store"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "isbn_13": [
+    "9781462281282"
+   ],
+   "key": "/books/OL62466942M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 588,
+   "publish_date": "2012",
+   "publishers": [
+    "Repressed Publishing LLC"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "isbn_13": [
+    "9781616000660"
+   ],
+   "key": "/books/OL62466910M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Mizzou Publishing - The Mizzou Store"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "isbn_13": [
+    "9781588550279"
+   ],
+   "key": "/books/OL62466897M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 760,
+   "publish_date": "1998",
+   "publishers": [
+    "Cyber Classics, Incorporated"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    },
+    {
+     "key": "/authors/OL15286990A"
+    }
+   ],
+   "isbn_13": [
+    "9781616000196"
+   ],
+   "key": "/books/OL62466896M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 412,
+   "publish_date": "2009",
+   "publishers": [
+    "Mizzou Publishing - The Mizzou Store"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "isbn_13": [
+    "9781587265990"
+   ],
+   "key": "/books/OL62466890M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 520,
+   "publish_date": "2003",
+   "publishers": [
+    "Ann Arbor Editions LLC"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "isbn_13": [
+    "9781588530295"
+   ],
+   "key": "/books/OL62466871M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2001",
+   "publishers": [
+    "IP Data Corporation"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "isbn_13": [
+    "9780883013861"
+   ],
+   "key": "/books/OL62466863M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 64,
+   "publish_date": "1979",
+   "publishers": [
+    "Pendulum Press, Incorporated"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "isbn_13": [
+    "9788119300822"
+   ],
+   "key": "/books/OL62465532M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 608,
+   "publish_date": "2025",
+   "publishers": [
+    "Pan Macmillan India Publishing Private Limited"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "isbn_13": [
+    "9788119300426"
+   ],
+   "key": "/books/OL62463820M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 608,
+   "publish_date": "2025",
+   "publishers": [
+    "Pan Macmillan India Publishing Private Limited"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "isbn_13": [
+    "9781290761895"
+   ],
+   "key": "/books/OL62462694M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 538,
+   "publish_date": "2012",
+   "publishers": [
+    "HardPress"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    },
+    {
+     "key": "/authors/OL8015713A"
+    },
+    {
+     "key": "/authors/OL16565164A"
+    }
+   ],
+   "isbn_13": [
+    "9781421851051"
+   ],
+   "key": "/books/OL62462681M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 668,
+   "publish_date": "2013",
+   "publishers": [
+    "1st World Publishing, Incorporated"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    },
+    {
+     "key": "/authors/OL15286990A"
+    }
+   ],
+   "isbn_13": [
+    "9781612790145"
+   ],
+   "key": "/books/OL62462585M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 302,
+   "publish_date": "2011",
+   "publishers": [
+    "Publishing in Motion"
+   ],
+   "title": "Crime and Punishment"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL16224933A"
+    }
+   ],
+   "covers": [
+    15183762
+   ],
+   "key": "/books/OL61415033M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 582,
+   "publish_date": "1956",
+   "publishers": [
+    "Random House"
+   ],
+   "title": "Crime and Punishment"
+  }
+ ],
+ "query": {
+  "author": "Fyodor Dostoevsky",
+  "title": "Crime and Punishment"
+ },
+ "slug": "crime-and-punishment",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL16224933A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   15183762
+  ],
+  "description": null,
+  "first_publish_date": null,
+  "key": "/works/OL45018229W",
+  "subject_people": null,
+  "subject_places": null,
+  "subject_times": null,
+  "subjects": null,
+  "title": "Crime and Punishment",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

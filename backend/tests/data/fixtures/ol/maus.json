@@ -1,0 +1,1811 @@
+{
+ "doc": {
+  "author_key": [
+   "OL250856A"
+  ],
+  "author_name": [
+   "Art Spiegelman"
+  ],
+  "cover_i": 10210168,
+  "edition_count": 66,
+  "first_publish_year": 1986,
+  "key": "/works/OL2056818W",
+  "language": [
+   "pol",
+   "tur",
+   "heb",
+   "por",
+   "fre",
+   "spa",
+   "cat",
+   "eng",
+   "ger",
+   "ita"
+  ],
+  "number_of_pages_median": 295,
+  "publish_year": [
+   1986,
+   1987,
+   1988,
+   1989,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2015,
+   2016,
+   2017,
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "ratings_count": 174,
+  "subject": [
+   "New York Times bestseller",
+   "nyt:paperback_graphic_books=2011-09-17",
+   "graphic novel",
+   "history",
+   "Nazi",
+   "Art Spiegelman",
+   "concetration camp",
+   "ww2",
+   "Holocaust survivors",
+   "Comics & graphic novels, nonfiction, biography & memoir",
+   "Holocaust, jewish (1939-1945)",
+   "Comics & graphic novels, general",
+   "Comic books, strips",
+   "Biography",
+   "Graphic novels",
+   "Holocaust, Jewish (1939-1945) fast (OCoLC)fst00958866",
+   "Holocaust survivors, United States",
+   "Holocaust, Jewish (1939-1945), Poland, Biography",
+   "Children of Holocaust survivors, United States, Biography",
+   "New York Times reviewed",
+   "Survivants de l'Holocauste",
+   "Biographies",
+   "Judenvernichtung",
+   "Medicine",
+   "Fiction",
+   "Bandes dessinées",
+   "Holocauste, 1939-1945",
+   "Enfants de survivants de l'Holocauste",
+   "collectionID:MausBan",
+   "Banned books",
+   "Maus (Comic strip)",
+   "Comic books, strips, etcspiegelman, art",
+   "Comic books, strips, etcspiegelman, vladek",
+   "Holocaust, jewish (1939-1945)--biography--comic books, strips, etc",
+   "Holocaust, jewish (1939-1945)--poland--biography--comic books, strips, etc",
+   "Holocaust survivors--biography--comic books, strips, etc",
+   "Holocaust survivors--united states--biography--comic books, strips, etc",
+   "Children of holocaust survivors--biography--comic books, strips, etc",
+   "Children of holocaust survivors--united states--biography--comic books, strips, etc",
+   "D810.j4 s643 1992x",
+   "World War, 1939-1945",
+   "Jewish Personal narratives",
+   "Holocaust",
+   "World War II",
+   "Jews",
+   "Comic",
+   "Überlebender",
+   "Engelsk skönlitteratur",
+   "Förintelsen",
+   "Biografi",
+   "Tecknade serier",
+   "Förintelsens överlevande",
+   "Holocaust, Jewish (1939-1945) fast (OCoLC)fst00958866 (uri) http://id.worldcat.org/fast/fst00958866",
+   "World War (1939-1945) fast (OCoLC)fst01180924 (uri) http://id.worldcat.org/fast/fst01180924",
+   "Pariser Friedenskonferenz 1919-1920 Paris Polish Delegation gnd",
+   "Metropolitan Museum of Art",
+   "Long Now Manual for Civilization",
+   "Fathers and sons",
+   "Nazis",
+   "Cartoons and comics",
+   "Survivors",
+   "History, 20th Century",
+   "Parent-Child Relations",
+   "Holocaust, jewish (1939-1945), personal narratives",
+   "Comics & graphic novels, nonfiction, general",
+   "World war, 1939-1945, personal narratives, jewish",
+   "nyt:hardcover-graphic-books=2012-08-19",
+   "Comicbooks, strips",
+   "Collections from individual artists",
+   "American strip cartoons",
+   "open_syllabus_project",
+   "Juifs",
+   "Poland",
+   "United States",
+   "Comics & graphic novels, horror",
+   "Comics & graphic novels, literary",
+   "Comics & graphic novels, religious",
+   "collectionID:bannedbooks",
+   "Cartoons",
+   "Autobiography",
+   "Children of Holocaust survivors",
+   "Concentration camps"
+  ],
+  "title": "Maus I"
+ },
+ "editions": [
+  {
+   "covers": [
+    15205990
+   ],
+   "isbn_13": [
+    "9788439504207"
+   ],
+   "key": "/books/OL61507825M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 295,
+   "physical_format": "Tapa dura",
+   "publish_date": "Octubre 2004",
+   "publishers": [
+    "Planeta DeAgostini"
+   ],
+   "title": "Maus: relato de un superviviente"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "isbn_13": [
+    "9781559406505"
+   ],
+   "key": "/books/OL8610725M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "CD-ROM",
+   "publish_date": "October 1995",
+   "publishers": [
+    "Voyager"
+   ],
+   "title": "The Complete Maus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    13011106,
+    106971
+   ],
+   "isbn_13": [
+    "9780141014081"
+   ],
+   "key": "/books/OL7358382M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 296,
+   "physical_format": "Graphic Novel",
+   "publish_date": "October 2, 2003",
+   "publishers": [
+    "Penguin Books"
+   ],
+   "title": "The Complete Maus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    417357
+   ],
+   "isbn_13": [
+    "9780679406419"
+   ],
+   "key": "/books/OL7698522M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 296,
+   "physical_format": "Hardcover",
+   "publish_date": "November 19, 1996",
+   "publishers": [
+    "Pantheon"
+   ],
+   "title": "The Complete Maus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "by_statement": "Art Spiegelman.",
+   "covers": [
+    -1
+   ],
+   "isbn_13": [
+    "9780679406419"
+   ],
+   "key": "/books/OL994249M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 295,
+   "physical_format": "Hardcover",
+   "publish_date": "2011",
+   "publishers": [
+    "Pantheon Books"
+   ],
+   "title": "The complete Maus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "by_statement": "Art Spiegelman.",
+   "covers": [
+    9243287
+   ],
+   "isbn_13": [
+    "9780679748403"
+   ],
+   "key": "/books/OL23109073M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1993",
+   "publishers": [
+    "Pantheon Books"
+   ],
+   "title": "Maus Box Set"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    9243288
+   ],
+   "key": "/books/OL21936157M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 300,
+   "publish_date": "1993",
+   "publishers": [
+    "Pantheon"
+   ],
+   "title": "Maus Box Set"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    970958
+   ],
+   "isbn_13": [
+    "9782080666772"
+   ],
+   "key": "/books/OL8841471M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "physical_format": "Hardcover",
+   "publish_date": "October 29, 1992",
+   "publishers": [
+    "Flammarion"
+   ],
+   "title": "Coffret maus 2 volumes"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    417449
+   ],
+   "isbn_13": [
+    "9780679410386"
+   ],
+   "key": "/books/OL7698586M",
+   "physical_format": "Hardcover",
+   "publish_date": "1991",
+   "publishers": [
+    "Pantheon Books"
+   ],
+   "title": "Maus 2 Volume Set"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "by_statement": "Art Spiegelman ; trad. de l'anglais par Judith Ertel",
+   "covers": [
+    9243286
+   ],
+   "isbn_13": [
+    "9782080675347"
+   ],
+   "key": "/books/OL22237613M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 295,
+   "publish_date": "1998",
+   "publishers": [
+    "Flammarion"
+   ],
+   "title": "L'Intégrale Maus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "by_statement": "Art Spiegelman.",
+   "contributions": [
+    "Spiegelman, Art, 1948-"
+   ],
+   "covers": [
+    9243291
+   ],
+   "key": "/books/OL22591122M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 296,
+   "publish_date": "2003",
+   "publishers": [
+    "Penguin"
+   ],
+   "title": "The Complete Maus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    971001
+   ],
+   "isbn_13": [
+    "9782080675347"
+   ],
+   "key": "/books/OL8841519M",
+   "number_of_pages": 296,
+   "physical_format": "Hardcover",
+   "publish_date": "November 1, 1998",
+   "publishers": [
+    "Flammarion"
+   ],
+   "title": "L'Intégrale, Maus "
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    9105391
+   ],
+   "key": "/books/OL17207611M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 296,
+   "publish_date": "1997",
+   "publishers": [
+    "Random House"
+   ],
+   "title": "Maus: a survivor's tale:  My Father Bleeds History; And Here My Troubles Began"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    14323115
+   ],
+   "key": "/books/OL22588193M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publishers": [
+    "PENGUIN BOOKS"
+   ],
+   "title": "COMPLETE MAUS: MY FATHER BLEEDS HISTORY/AND HERE MY TROUBLES BEGAN"
+  },
+  {
+   "covers": [
+    7913317,
+    7913316
+   ],
+   "key": "/books/OL26246455M",
+   "publish_date": "2002",
+   "publishers": [
+    "Planeta DeAgostini"
+   ],
+   "title": "Maus : relato de un superviviente"
+  },
+  {
+   "covers": [
+    9184473
+   ],
+   "isbn_13": [
+    "9788380970052"
+   ],
+   "key": "/books/OL27778303M",
+   "publish_date": "2016",
+   "publishers": [
+    "Wydawnictwo Prószyński i S-ka"
+   ],
+   "title": "Maus : opowieść ocalałego"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    14383494
+   ],
+   "isbn_13": [
+    "9786073125819"
+   ],
+   "key": "/books/OL28827208M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 296,
+   "publish_date": "2015",
+   "publishers": [
+    "Penguin Random House Grupo Editorial",
+    "Literatura Random House"
+   ],
+   "title": "Maus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    10203728
+   ],
+   "isbn_13": [
+    "9783596180943"
+   ],
+   "key": "/books/OL28277199M",
+   "number_of_pages": 300,
+   "physical_format": "paperback",
+   "publish_date": "Feb 01, 2009",
+   "publishers": [
+    "Fischer Taschenbuch Verlag GmbH"
+   ],
+   "title": "Maus"
+  },
+  {
+   "covers": [
+    9248756
+   ],
+   "isbn_13": [
+    "9788535906288"
+   ],
+   "key": "/books/OL9158739M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 296,
+   "physical_format": "Paperback",
+   "publish_date": "2005",
+   "publishers": [
+    "Companhia das Letras"
+   ],
+   "title": "Maus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    12319690
+   ],
+   "isbn_13": [
+    "9789750511158"
+   ],
+   "key": "/books/OL35613073M",
+   "languages": [
+    {
+     "key": "/languages/tur"
+    }
+   ],
+   "number_of_pages": 303,
+   "physical_format": "paperback",
+   "publish_date": "Nov 05, 2012",
+   "publishers": [
+    "Iletisim Yayincilik"
+   ],
+   "title": "Maus - Hayatta Kalanin Oykusu"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "by_statement": "Art Spiegelman.",
+   "key": "/books/OL23238570M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1986",
+   "publishers": [
+    "Pantheon Books"
+   ],
+   "title": "Maus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "isbn_13": [
+    "9780241455166"
+   ],
+   "key": "/books/OL36757168M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Penguin Books, Limited"
+   ],
+   "title": "Maus I and II Paperback Box Set"
+  },
+  {
+   "covers": [
+    12723000
+   ],
+   "isbn_13": [
+    "9780141014081"
+   ],
+   "key": "/books/OL37821574M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 296,
+   "physical_format": "Graphic Novel",
+   "publish_date": "2003",
+   "publishers": [
+    "Penguin Books"
+   ],
+   "title": "The Complete Maus"
+  },
+  {
+   "isbn_13": [
+    "9783596180943"
+   ],
+   "key": "/books/OL47068063M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 300,
+   "publish_date": "2008",
+   "publishers": [
+    "Fischer Taschenbuch"
+   ],
+   "title": "Die vollständige Maus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    },
+    {
+     "key": "/authors/OL12603279A"
+    }
+   ],
+   "covers": [
+    14164331
+   ],
+   "isbn_13": [
+    "9788492866892"
+   ],
+   "key": "/books/OL47546057M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 296,
+   "physical_format": "paperback",
+   "publish_date": "Sep 14, 2017",
+   "publishers": [
+    "Rinoceronte Editora"
+   ],
+   "title": "Maus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    13845121
+   ],
+   "isbn_13": [
+    "9789403159201"
+   ],
+   "key": "/books/OL47319775M",
+   "number_of_pages": 296,
+   "physical_format": "Hardcover",
+   "publish_date": "May 24, 2019",
+   "publishers": [
+    "Bezige Bij, De"
+   ],
+   "title": "Maus Compleet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    13762066
+   ],
+   "isbn_13": [
+    "9780670921676"
+   ],
+   "key": "/books/OL40380050M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2011",
+   "publishers": [
+    "Penguin Books, Limited",
+    "Pantheon"
+   ],
+   "title": "Complete MAUS"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "by_statement": "Art Spiegelman ; tł. z jęz. ang. Piotr Bikont",
+   "contributions": [
+    "Bikont, Piotr, 1955-"
+   ],
+   "isbn_13": [
+    "9788361762034"
+   ],
+   "key": "/books/OL43928303M",
+   "languages": [
+    {
+     "key": "/languages/pol"
+    }
+   ],
+   "number_of_pages": 301,
+   "publish_date": "2010",
+   "publishers": [
+    "Wydawnictwo Post"
+   ],
+   "title": "Maus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "contributions": [
+    "Ṿizan, Yehudah"
+   ],
+   "key": "/books/OL45321694M",
+   "languages": [
+    {
+     "key": "/languages/heb"
+    }
+   ],
+   "publish_date": "2010",
+   "title": "Maus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "isbn_13": [
+    "9782081506268"
+   ],
+   "key": "/books/OL38586559M",
+   "number_of_pages": 296,
+   "physical_format": "Hardcover",
+   "publish_date": "Sep 27, 2019",
+   "publishers": [
+    "FLAMMARION"
+   ],
+   "title": "Maus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    14326067
+   ],
+   "isbn_13": [
+    "9782081278028"
+   ],
+   "key": "/books/OL39480679M",
+   "number_of_pages": 298,
+   "physical_format": "Hardcover",
+   "publish_date": "Jan 14, 2012",
+   "publishers": [
+    "FLAMMARION"
+   ],
+   "title": "Maus - L'intégrale, édition anniversaire"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "by_statement": "Art Spiegelman ; [traducció de l'anglès, Felipe Hernández]",
+   "contributions": [
+    "Hernández, Felipe, 1960-"
+   ],
+   "covers": [
+    14327198
+   ],
+   "isbn_13": [
+    "9788493429485"
+   ],
+   "key": "/books/OL45356739M",
+   "languages": [
+    {
+     "key": "/languages/cat"
+    }
+   ],
+   "number_of_pages": 295,
+   "publish_date": "2006",
+   "publishers": [
+    "Inrevés"
+   ],
+   "title": "Maus"
+  },
+  {
+   "covers": [
+    12659658
+   ],
+   "isbn_13": [
+    "9788382340136"
+   ],
+   "key": "/books/OL37745949M",
+   "languages": [
+    {
+     "key": "/languages/pol"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Prószyński Media"
+   ],
+   "title": "Maus opowieść ocalałego"
+  },
+  {
+   "covers": [
+    6280337
+   ],
+   "isbn_13": [
+    "9788439720713"
+   ],
+   "key": "/books/OL23978516M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 295,
+   "physical_format": "Hardcover",
+   "publish_date": "2008",
+   "publishers": [
+    "Reservoir Books"
+   ],
+   "title": "Maus"
+  },
+  {
+   "covers": [
+    14599773
+   ],
+   "isbn_13": [
+    "9788806202347"
+   ],
+   "key": "/books/OL51477851M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "number_of_pages": 308,
+   "physical_format": "Paperback",
+   "publish_date": "November 9, 2021",
+   "publishers": [
+    "Einaudi"
+   ],
+   "title": "Maus I"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    14327292
+   ],
+   "isbn_13": [
+    "9781536433975"
+   ],
+   "key": "/books/OL42728686M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1986",
+   "publishers": [
+    "Knopf Doubleday Publishing Group"
+   ],
+   "title": "Maus I"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    14020797
+   ],
+   "isbn_13": [
+    "9788418897009"
+   ],
+   "key": "/books/OL39452860M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 296,
+   "publish_date": "2022",
+   "publishers": [
+    "Penguin Random House Grupo Editorial"
+   ],
+   "title": "Maus I"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    14383493,
+    13342592
+   ],
+   "isbn_13": [
+    "9781435262355"
+   ],
+   "key": "/books/OL39794447M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 159,
+   "physical_format": "library binding",
+   "publish_date": "Apr 25, 2008",
+   "publishers": [
+    "Paw Prints 2008-04-25"
+   ],
+   "title": "Maus: A Survivors Tale"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    14326090
+   ],
+   "isbn_13": [
+    "9780140173154"
+   ],
+   "key": "/books/OL39489318M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 160,
+   "physical_format": "Paperback",
+   "publish_date": "Sep 12, 1989",
+   "publishers": [
+    "Penguin Books Ltd"
+   ],
+   "title": "Maus: My Father Bleeds History Pt. 1"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    14327200
+   ],
+   "isbn_13": [
+    "9780756980948"
+   ],
+   "key": "/books/OL37433242M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1988",
+   "publishers": [
+    "Perfection Learning Corporation"
+   ],
+   "title": "Maus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "by_statement": "Art Spiegelman.",
+   "contributions": [
+    "Spiegelman, Vladek."
+   ],
+   "key": "/books/OL20209001M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 159,
+   "publish_date": "1987",
+   "publishers": [
+    "Penguin"
+   ],
+   "title": "Maus A Survivor's Tale"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "by_statement": "Art Spiegelman. 1, My father bleeds history.",
+   "covers": [
+    12606594
+   ],
+   "key": "/books/OL22072224M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 159,
+   "publish_date": "1986",
+   "publishers": [
+    "Pantheon"
+   ],
+   "title": "Maus I, My Father Bleeds History"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "by_statement": "Art Spiegelman.",
+   "covers": [
+    15139521,
+    14303898,
+    12606588
+   ],
+   "key": "/books/OL2739840M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 159,
+   "publish_date": "1986",
+   "publishers": [
+    "Pantheon Books"
+   ],
+   "title": "Maus I, My Father Bleeds History"
+  },
+  {
+   "covers": [
+    10210168
+   ],
+   "isbn_13": [
+    "9780329144531"
+   ],
+   "key": "/books/OL10487209M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Hardcover",
+   "publish_date": "1986",
+   "publishers": [
+    "Pantheon Books"
+   ],
+   "title": "Maus"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    3344648,
+    1051796
+   ],
+   "isbn_13": [
+    "9789500427876"
+   ],
+   "key": "/books/OL12953900M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "July 2006",
+   "publishers": [
+    "Emecé Editores"
+   ],
+   "title": "Maus I"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "by_statement": "Art Spiegelman.",
+   "covers": [
+    13091797
+   ],
+   "isbn_13": [
+    "9780394747231"
+   ],
+   "key": "/books/OL23277070M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 159,
+   "publish_date": "1986",
+   "publishers": [
+    "Pantheon Books"
+   ],
+   "title": "Maus I"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "isbn_13": [
+    "9780394241258"
+   ],
+   "key": "/books/OL7456007M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "December 1986",
+   "publishers": [
+    "Pantheon Books"
+   ],
+   "title": "Maus I"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "isbn_13": [
+    "9789500413855"
+   ],
+   "key": "/books/OL12953092M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "April 1994",
+   "publishers": [
+    "Emece Editores"
+   ],
+   "title": "Maus I"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "isbn_13": [
+    "9780394241258"
+   ],
+   "key": "/books/OL7459524M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "December 1986",
+   "publishers": [
+    "Pantheon Books"
+   ],
+   "title": "Maus I"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    970938
+   ],
+   "isbn_13": [
+    "9782080660299"
+   ],
+   "key": "/books/OL8841450M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 159,
+   "physical_format": "Hardcover",
+   "publish_date": "January 4, 1994",
+   "publishers": [
+    "Flammarion"
+   ],
+   "title": "Maus I, Mon père saigne l'histoire"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    9243285
+   ],
+   "key": "/books/OL21361048M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 159,
+   "publish_date": "1986",
+   "publishers": [
+    "Pantheon books"
+   ],
+   "title": "Maus I, My Father Bleeds History"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "by_statement": "Art Spiegelman.",
+   "covers": [
+    9243283
+   ],
+   "key": "/books/OL17849383M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 159,
+   "publish_date": "1987",
+   "publishers": [
+    "Deutsch"
+   ],
+   "title": "Maus I, My Father Bleeds History"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    6716337
+   ],
+   "isbn_13": [
+    "9780679739746"
+   ],
+   "key": "/books/OL7700094M",
+   "physical_format": "Paperback",
+   "publishers": [
+    "Random House Inc (P)"
+   ],
+   "title": "Maus I: A Survivor's Tale "
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "by_statement": "Art Spiegelman ; [traducción, César Aira]",
+   "contributions": [
+    "Aira, César, 1949- translator"
+   ],
+   "isbn_13": [
+    "9786070702051"
+   ],
+   "key": "/books/OL27117916M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 159,
+   "publish_date": "2009",
+   "publishers": [
+    "Emecé Editores"
+   ],
+   "title": "Maus I, Mi padre sangra historia"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    1014297
+   ],
+   "isbn_13": [
+    "9783499224614"
+   ],
+   "key": "/books/OL9048531M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 159,
+   "physical_format": "Paperback",
+   "publish_date": "June 1, 1999",
+   "publishers": [
+    "Rowohlt Tb."
+   ],
+   "title": "Maus 1. Mein Vater kotzt Geschichte aus. Die Geschichte eines Überlebenden."
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    389888
+   ],
+   "isbn_13": [
+    "9780606241816"
+   ],
+   "key": "/books/OL7584850M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 160,
+   "publish_date": "August 1986",
+   "publishers": [
+    "Turtleback Books Distributed by Demco Media"
+   ],
+   "title": "Maus: A Survivor's Tale, Vol. 1"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    420755
+   ],
+   "isbn_13": [
+    "9780679748403"
+   ],
+   "key": "/books/OL7700318M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "October 19, 1993",
+   "publishers": [
+    "Pantheon"
+   ],
+   "title": "Maus : A Survivor's Tale "
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    4700344
+   ],
+   "isbn_13": [
+    "9780808598534"
+   ],
+   "key": "/books/OL7973967M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 159,
+   "physical_format": "School & Library Binding",
+   "publish_date": "October 1999",
+   "publishers": [
+    "Tandem Library"
+   ],
+   "title": "Maus a Survivor's Tale"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    253753
+   ],
+   "isbn_13": [
+    "9780394541556"
+   ],
+   "key": "/books/OL7460977M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 159,
+   "physical_format": "Paperback",
+   "publish_date": "November 1991",
+   "publishers": [
+    "Pantheon Books"
+   ],
+   "title": "Maus: a Survivors Tale"
+  },
+  {
+   "isbn_13": [
+    "9780590469012"
+   ],
+   "key": "/books/OL7541389M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1992",
+   "publishers": [
+    "Scholastic Inc."
+   ],
+   "title": "Maus: A Survivor's Tale"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "isbn_13": [
+    "9781626547070"
+   ],
+   "key": "/books/OL36801497M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Echo Point Books & Media, LLC."
+   ],
+   "title": "Maus, Vol. 1"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    11495626
+   ],
+   "isbn_13": [
+    "9783498062330"
+   ],
+   "key": "/books/OL32862966M",
+   "physical_format": "paperback",
+   "publish_date": "Jul 24, 1989",
+   "publishers": [
+    "Rowohlt Verlag"
+   ],
+   "title": "Die Geschichte eines Überlebenden 1"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    12597243,
+    970955
+   ],
+   "isbn_13": [
+    "9782080666185"
+   ],
+   "key": "/books/OL8841468M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 135,
+   "physical_format": "Hardcover",
+   "publish_date": "January 4, 1994",
+   "publishers": [
+    "Flammarion"
+   ],
+   "title": "Maus I, Un survivant raconte"
+  },
+  {
+   "covers": [
+    12597250
+   ],
+   "isbn_13": [
+    "9780140104141"
+   ],
+   "key": "/books/OL37017111M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 154,
+   "physical_format": "paperback",
+   "publish_date": "August 12th 1986",
+   "publishers": [
+    "Penguin Books"
+   ],
+   "title": "Maus I: A Survivor's Tale"
+  },
+  {
+   "covers": [
+    12597253
+   ],
+   "isbn_13": [
+    "9780140104141"
+   ],
+   "key": "/books/OL37017151M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 154,
+   "physical_format": "paperback",
+   "publish_date": "1986",
+   "publishers": [
+    "Penguin Books"
+   ],
+   "title": "Maus I, My Father Bleeds History"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL250856A"
+    }
+   ],
+   "covers": [
+    14383497,
+    7281769,
+    6716336
+   ],
+   "isbn_13": [
+    "9780394747231"
+   ],
+   "key": "/books/OL7462761M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 160,
+   "publish_date": "August 12, 1986",
+   "publishers": [
+    "Pantheon"
+   ],
+   "title": "Maus I: A Survivor's Tale"
+  }
+ ],
+ "query": {
+  "author": "Art Spiegelman",
+  "title": "Maus"
+ },
+ "slug": "maus",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL250856A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   10210168,
+   9243283,
+   3344648,
+   1014297,
+   389888,
+   4700344,
+   11495626,
+   -1,
+   14020797,
+   13342592,
+   417357,
+   971001,
+   9105391,
+   10203728,
+   9248756,
+   12319690,
+   417358,
+   13762066
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "A story of a Jewish survivor of Hitler's Europe and his son, a cartoonist who tries to come to terms with his father's story and history itself."
+  },
+  "first_publish_date": "August 12, 1986",
+  "key": "/works/OL2056818W",
+  "subject_people": [
+   "art spiegelman",
+   "Vladek Spiegelman",
+   "Art Spiegelman (1948)",
+   "Art Spiegelman (1948-)"
+  ],
+  "subject_places": [
+   "Europe",
+   "Germany",
+   "Poland",
+   "USA",
+   "France",
+   "United States",
+   "États-Unis",
+   "Pologne",
+   "Nazi Germany"
+  ],
+  "subject_times": [
+   "1945",
+   "WW2",
+   "WWII",
+   "World War 2",
+   "World War II",
+   "Holocaust",
+   "20th century",
+   "Second World War"
+  ],
+  "subjects": [
+   "New York Times bestseller",
+   "nyt:paperback_graphic_books=2011-09-17",
+   "graphic novel",
+   "history",
+   "Nazi",
+   "Art Spiegelman",
+   "concetration camp",
+   "ww2",
+   "Holocaust survivors",
+   "Comics & graphic novels, nonfiction, biography & memoir",
+   "Holocaust, jewish (1939-1945)",
+   "Comics & graphic novels, general",
+   "Comic books, strips",
+   "Biography",
+   "Graphic novels",
+   "Holocaust, Jewish (1939-1945) fast (OCoLC)fst00958866",
+   "Holocaust survivors, United States",
+   "Holocaust, Jewish (1939-1945), Poland, Biography",
+   "Children of Holocaust survivors, United States, Biography",
+   "New York Times reviewed",
+   "Survivants de l'Holocauste",
+   "Biographies",
+   "Judenvernichtung",
+   "Medicine",
+   "Fiction",
+   "Bandes dessinées",
+   "Holocauste, 1939-1945",
+   "Enfants de survivants de l'Holocauste",
+   "collectionID:MausBan",
+   "Banned books",
+   "Maus (Comic strip)",
+   "Comic books, strips, etcspiegelman, art",
+   "Comic books, strips, etcspiegelman, vladek",
+   "Holocaust, jewish (1939-1945)--biography--comic books, strips, etc",
+   "Holocaust, jewish (1939-1945)--poland--biography--comic books, strips, etc",
+   "Holocaust survivors--biography--comic books, strips, etc",
+   "Holocaust survivors--united states--biography--comic books, strips, etc",
+   "Children of holocaust survivors--biography--comic books, strips, etc",
+   "Children of holocaust survivors--united states--biography--comic books, strips, etc",
+   "D810.j4 s643 1992x",
+   "World War, 1939-1945",
+   "Jewish Personal narratives",
+   "Holocaust",
+   "World War II",
+   "Jews",
+   "Comic",
+   "Überlebender",
+   "Engelsk skönlitteratur",
+   "Förintelsen",
+   "Biografi",
+   "Tecknade serier",
+   "Förintelsens överlevande",
+   "Holocaust, Jewish (1939-1945) fast (OCoLC)fst00958866 (uri) http://id.worldcat.org/fast/fst00958866",
+   "World War (1939-1945) fast (OCoLC)fst01180924 (uri) http://id.worldcat.org/fast/fst01180924",
+   "Pariser Friedenskonferenz 1919-1920 Paris Polish Delegation gnd",
+   "Metropolitan Museum of Art",
+   "Long Now Manual for Civilization",
+   "Fathers and sons",
+   "Nazis",
+   "Cartoons and comics",
+   "Survivors",
+   "History, 20th Century",
+   "Parent-Child Relations",
+   "Holocaust, jewish (1939-1945), personal narratives",
+   "Comics & graphic novels, nonfiction, general",
+   "World war, 1939-1945, personal narratives, jewish",
+   "nyt:hardcover-graphic-books=2012-08-19",
+   "Comicbooks, strips",
+   "Collections from individual artists",
+   "American strip cartoons",
+   "open_syllabus_project",
+   "Juifs",
+   "Poland",
+   "United States",
+   "Comics & graphic novels, horror",
+   "Comics & graphic novels, literary",
+   "Comics & graphic novels, religious",
+   "collectionID:bannedbooks",
+   "Cartoons",
+   "Autobiography",
+   "Children of Holocaust survivors",
+   "Concentration camps"
+  ],
+  "title": "Maus I",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

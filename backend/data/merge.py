@@ -9,7 +9,7 @@ from sqlalchemy import and_, delete, func, or_, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from data import clean, cleaner
+from data import book_rules, clean, cleaner
 from data.config import ImportConfig
 from data.reporting import _check_storage, _issue
 from data.staging import _existing_book_aliases, select_useful_editions
@@ -28,16 +28,27 @@ def _blank(value: object) -> bool:
     return value is None or (isinstance(value, str) and not value.strip(" \t\r\n"))
 
 
+def _ol_editions(editions: list[dict]) -> list[dict]:
+    """The staged editions in the shape `data.book_rules` reads (Open Library's edition JSON)."""
+    return [{"languages": [{"key": lang} for lang in item.get("languages") or []], "number_of_pages": item.get("page_count"),
+             "publish_date": item.get("publication_date")} for item in editions]
+
+
 def median_pages(editions: list[dict]) -> int | None:
-    """Median page count of the staged editions, English ones first; an even count rounds half up."""
-    english = [item["page_count"] for item in editions
-               if item["page_count"] and item["page_count"] > 0 and "/languages/eng" in item["languages"]]
-    pages = sorted(english or [item["page_count"] for item in editions
-                               if item["page_count"] and item["page_count"] > 0])
-    if not pages:
-        return None
-    middle = len(pages) // 2
-    return pages[middle] if len(pages) % 2 else (pages[middle - 1] + pages[middle] + 1) // 2
+    """The work's page count from its staged editions, by the one rulebook (English editions, abridged readers ignored)."""
+    fact = book_rules.work_pages(None, _ol_editions(editions), None)
+    return fact.value if fact.trusted else None
+
+
+def work_year_for(book: Book, work, editions: list[dict]) -> int | None:
+    """The first-publication year to write: the rulebook's trusted year (the dump's year is corroborated by the staged editions);
+    for a book with no year yet, the dump's year when the evidence is only thin; otherwise None, which leaves the book unchanged."""
+    ol = _ol_editions(editions)
+    doc = {"first_publish_year": work.published_year}
+    fact = book_rules.work_year(None, ol, doc)
+    if fact.trusted:
+        return fact.value
+    return book_rules.new_book_year(None, ol, doc) if _blank(book.published_year) else None
 
 
 def _set_work_value(session: Session, run: CatalogueImportRun, book: Book,
@@ -165,6 +176,9 @@ def _merge_batch(stage: Session, config: ImportConfig, neon: Session | None = No
         if book is None and cleaner.is_derivative(title):
             _issue(stage, run.id, "derivative", work.source_id, "Derivative title (omnibus, collection, set); new Book skipped")
             continue
+        if book is None and (reason := book_rules.is_non_book(title, names)):
+            _issue(stage, run.id, "non_book", work.source_id, f"Not a book ({reason}); new Book skipped")
+            continue
         if book is None and not authors_by_work[work.source_id]:
             _issue(stage, run.id, "missing_author", work.source_id, "No resolved author; new Book skipped")
             continue
@@ -179,7 +193,7 @@ def _merge_batch(stage: Session, config: ImportConfig, neon: Session | None = No
         for field_name, value, bit in (
             ("title", title, FIELD_TITLE),
             ("description", description, FIELD_DESCRIPTION),
-            ("published_year", work.published_year, FIELD_YEAR),
+            ("published_year", work_year_for(book, work, editions_by_work[work.source_id]), FIELD_YEAR),
             ("cover_image_url", work.cover_image_url, FIELD_COVER),
         ):
             _set_work_value(stage, run, book, field_name, value, bit, work.source_id,
@@ -304,7 +318,7 @@ def _merge_batch(stage: Session, config: ImportConfig, neon: Session | None = No
                             FIELD_PAGES, source_id, fill_only=True)
             median_filled = not had_pages and book.page_count is not None
         else:
-            _set_work_value(stage, run, book, "page_count", preferred["page_count"], FIELD_PAGES, source_id)
+            _set_work_value(stage, run, book, "page_count", median_pages(editions_by_work[source_id]), FIELD_PAGES, source_id)
         if _blank(book.cover_image_url):
             _set_work_value(stage, run, book, "cover_image_url",
                             preferred["cover_image_url"], FIELD_COVER, source_id, fill_only=fill_only)

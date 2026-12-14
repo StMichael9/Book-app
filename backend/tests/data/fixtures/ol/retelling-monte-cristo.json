@@ -1,0 +1,125 @@
+{
+ "doc": {
+  "author_key": [
+   "OL2997065A"
+  ],
+  "author_name": [
+   "Karen Holmes"
+  ],
+  "cover_i": 8206678,
+  "edition_count": 1,
+  "first_publish_year": 2000,
+  "key": "/works/OL17893327W",
+  "language": [
+   "eng"
+  ],
+  "number_of_pages_median": 50,
+  "publish_year": [
+   2000
+  ],
+  "ratings_count": 0,
+  "subject": [
+   "Pirates",
+   "Readers",
+   "Textbooks for foreign speakers",
+   "Juvenile fiction",
+   "English language",
+   "Fiction",
+   "High interest-low vocabulary books",
+   "Adventures and adventurers",
+   "Adventure stories",
+   "History",
+   "Continental european fiction (fictional works by one author)",
+   "Fiction, historical",
+   "Fiction, action & adventure",
+   "France, fiction"
+  ],
+  "title": "The Count of Monte Cristo"
+ },
+ "editions": [
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2997065A"
+    }
+   ],
+   "by_statement": "Alexandre Dumas ; retold by Karen Holmes",
+   "contributions": [
+    "Dumas, Alexandre, 1802-1870"
+   ],
+   "covers": [
+    15209018,
+    8206678
+   ],
+   "isbn_13": [
+    "9780582427013",
+    "9780582448438"
+   ],
+   "key": "/books/OL26471066M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 50,
+   "publish_date": "2000",
+   "publishers": [
+    "Pearson Education"
+   ],
+   "title": "The Count of Monte Cristo"
+  }
+ ],
+ "query": {
+  "author": "Karen Holmes",
+  "title": "The Count of Monte Cristo"
+ },
+ "slug": "retelling-monte-cristo",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL2997065A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   8206678
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "Edmond Dantes is a clever young seaman, but he has enemies who tell lies about him. On the day of his wedding to the beautiful Mercedes, Edmond is thrown into prison. There he meets a man who tells him about some treasure on the island of Monte Cristo. Will Edmond escape from prison and find the treasure? And will he see Mercedes again? -- from p. 4 of cover."
+  },
+  "first_publish_date": null,
+  "key": "/works/OL17893327W",
+  "subject_people": null,
+  "subject_places": [
+   "France"
+  ],
+  "subject_times": [
+   "19th century"
+  ],
+  "subjects": [
+   "Pirates",
+   "Readers",
+   "Textbooks for foreign speakers",
+   "Juvenile fiction",
+   "English language",
+   "Fiction",
+   "High interest-low vocabulary books",
+   "Adventures and adventurers",
+   "Adventure stories",
+   "History",
+   "Continental european fiction (fictional works by one author)",
+   "Fiction, historical",
+   "Fiction, action & adventure",
+   "France, fiction"
+  ],
+  "title": "The Count of Monte Cristo",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

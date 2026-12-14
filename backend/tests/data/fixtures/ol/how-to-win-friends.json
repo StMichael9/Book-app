@@ -1,0 +1,2281 @@
+{
+ "doc": {
+  "author_key": [
+   "OL107569A"
+  ],
+  "author_name": [
+   "Dale Carnegie"
+  ],
+  "cover_i": 13314878,
+  "edition_count": 190,
+  "first_publish_year": 1936,
+  "key": "/works/OL1063267W",
+  "language": [
+   "kor",
+   "eng",
+   "rus",
+   "fre",
+   "ita",
+   "chi",
+   "por",
+   "vie",
+   "pan",
+   "spa",
+   "jpn"
+  ],
+  "number_of_pages_median": 283,
+  "publish_year": [
+   1936,
+   1937,
+   1938,
+   1942,
+   1950,
+   1951,
+   1952,
+   1953,
+   1956,
+   1958,
+   1962,
+   1963,
+   1964,
+   1966,
+   1967,
+   1968,
+   1969,
+   1970,
+   1971,
+   1973,
+   1974,
+   1975,
+   1978,
+   1979,
+   1981,
+   1982,
+   1984,
+   1985,
+   1986,
+   1988,
+   1990,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "ratings_count": 480,
+  "subject": [
+   "Succès",
+   "Psychologie appliquée",
+   "Psychologie applique e.",
+   "Applied Psychology",
+   "Succe  s.",
+   "Success",
+   "Conduct of life",
+   "Persuasion (Psychology)",
+   "Leadership",
+   "Interpersonal relations",
+   "Interpersonal communication",
+   "Éxito",
+   "Conducta (Ética)",
+   "Cheng gong fa",
+   "Ren ji guan xi",
+   "Xiu shen",
+   "Succes",
+   "Psychologie appliquee",
+   "Relations humaines",
+   "Tong su du wu",
+   "Self-actualization (Psychology)",
+   "Framgång",
+   "Mänskliga relationer",
+   "Självförverkligande",
+   "Psychology, applied",
+   "Sociology",
+   "Achievement",
+   "Bf637.s8 c37 1998",
+   "Bf 637.s8 c289 1998",
+   "158/.1",
+   "Self-help techniques",
+   "Long Now Manual for Civilization",
+   "Philosophy",
+   "Exito"
+  ],
+  "title": "How to Win Friends and Influence People"
+ },
+ "editions": [
+  {
+   "key": "/books/OL62946535M",
+   "publish_date": "2011",
+   "publishers": [
+    "Dale Carnegie "
+   ]
+  },
+  {
+   "covers": [
+    15262530
+   ],
+   "isbn_13": [
+    "9781785044229"
+   ],
+   "key": "/books/OL62656710M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 320,
+   "physical_format": "Hardcover",
+   "publish_date": "2022",
+   "publishers": [
+    "Vermilion"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "covers": [
+    15247045
+   ],
+   "isbn_13": [
+    "9788845275302"
+   ],
+   "key": "/books/OL62452236M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "number_of_pages": 264,
+   "physical_format": "Paperback",
+   "publish_date": "November 13, 2013",
+   "publishers": [
+    "Bompiani"
+   ],
+   "title": "Come trattare gli altri e farseli amici"
+  },
+  {
+   "covers": [
+    15247044
+   ],
+   "isbn_13": [
+    "9788845296086"
+   ],
+   "key": "/books/OL62452219M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "number_of_pages": 296,
+   "physical_format": "Paperback",
+   "publish_date": "January 10, 2018",
+   "publishers": [
+    "Bompiani"
+   ],
+   "title": "Come trattare gli altri e farseli amici"
+  },
+  {
+   "covers": [
+    15247042
+   ],
+   "isbn_13": [
+    "9788830105874"
+   ],
+   "key": "/books/OL62452127M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "number_of_pages": 292,
+   "physical_format": "Paperback",
+   "publish_date": "May 25, 2022",
+   "publishers": [
+    "Bompiani"
+   ],
+   "title": "Come trattare gli altri e farseli amici"
+  },
+  {
+   "covers": [
+    15247038
+   ],
+   "isbn_13": [
+    "9788860411945"
+   ],
+   "key": "/books/OL62452111M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "number_of_pages": 272,
+   "physical_format": "Paperback",
+   "publish_date": "February 13, 2026",
+   "publishers": [
+    "Limina"
+   ],
+   "title": "Come farsi degli amici e conquistare le persone"
+  },
+  {
+   "covers": [
+    10431371
+   ],
+   "isbn_13": [
+    "9788493664923"
+   ],
+   "key": "/books/OL30104760M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 318,
+   "publish_date": "2012",
+   "publishers": [
+    "ELIPSE",
+    "Editora y Distribuidora Hispano Americana, S.A."
+   ],
+   "title": "Cómo ganar amigos e influir sobre las personas"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    13668777
+   ],
+   "isbn_13": [
+    "9789807875011"
+   ],
+   "key": "/books/OL47229331M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 399,
+   "physical_format": "Paperback",
+   "publish_date": "Mar 19, 1950",
+   "publishers": [
+    "San Paulinas"
+   ],
+   "title": "Cómo ganar amigos e influir sobre las personas"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    15154576
+   ],
+   "isbn_13": [
+    "9789586393096"
+   ],
+   "key": "/books/OL48116212M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 306,
+   "publish_date": "2013-01-01",
+   "publishers": [
+    "Debolsillo"
+   ],
+   "title": "Cómo ganar amigos e influir sobre las personas"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9781514755372"
+   ],
+   "key": "/books/OL56019814M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 96,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Como Ganar Amigos e Influir Sobre Las Personas (Spanish Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "by_statement": "Dale Carnegie ; traduccion de Roman A. Jimenez",
+   "covers": [
+    13195013,
+    -1
+   ],
+   "key": "/books/OL22151808M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 303,
+   "publish_date": "1996",
+   "publishers": [
+    "Edhasa"
+   ],
+   "title": "Como ganar amigos e influir sobre las personas"
+  },
+  {
+   "covers": [
+    15242889
+   ],
+   "key": "/books/OL62398543M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 283,
+   "physical_format": "e-book",
+   "publish_date": "2026-01-01",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Como Fazer Amigos e Influenciar Pessoas"
+  },
+  {
+   "covers": [
+    15157432
+   ],
+   "isbn_13": [
+    "9786555645590"
+   ],
+   "key": "/books/OL61043381M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 249,
+   "physical_format": "Capa Dura",
+   "publish_date": "2023",
+   "publishers": [
+    "Sextante"
+   ],
+   "title": "Como Fazer Amigos e Influenciar Pessoas"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    15288681
+   ],
+   "key": "/books/OL58718718M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 262,
+   "physical_format": "Hardcover",
+   "publish_date": "1936",
+   "publishers": [
+    "Simon And Schuster"
+   ],
+   "title": "How To Win Friends And Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    15156930
+   ],
+   "key": "/books/OL58614366M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 262,
+   "publish_date": "1952",
+   "publishers": [
+    "simon and schuster, new york"
+   ],
+   "title": "how to win friends and influence people"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    14913521
+   ],
+   "key": "/books/OL58688924M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 258,
+   "publish_date": "1964",
+   "publishers": [
+    "Simon and Schuster"
+   ],
+   "title": "How to win friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9781482395921"
+   ],
+   "key": "/books/OL54317458M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 234,
+   "publish_date": "2013",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "How to Win Friends and Influence People by Dale Carnegie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9781956861365"
+   ],
+   "key": "/books/OL57612667M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 228,
+   "publish_date": "2025",
+   "publishers": [
+    "Namya Press"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "key": "/books/OL58686394M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 258,
+   "publish_date": "1936",
+   "publishers": [
+    "Pocket Books Inc"
+   ],
+   "title": "How To Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    15097270
+   ],
+   "key": "/books/OL58874532M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 326,
+   "publish_date": "1937",
+   "publishers": [
+    "Simon and Schuster"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "covers": [
+    14830233
+   ],
+   "isbn_13": [
+    "9788543108681"
+   ],
+   "key": "/books/OL57334031M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 256,
+   "publish_date": "2019",
+   "publishers": [
+    "Sextante"
+   ],
+   "title": "Como fazer amigos e influenciar pessoas."
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9798894122731"
+   ],
+   "key": "/books/OL52200854M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "Primedia eLaunch LLC"
+   ],
+   "title": "How to Win Friends & Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9781607962175"
+   ],
+   "key": "/books/OL53555004M",
+   "publish_date": "2010-06-30",
+   "publishers": [
+    "www.snowballpublishing.com"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9781516923168"
+   ],
+   "key": "/books/OL54965777M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 214,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9781530009411"
+   ],
+   "key": "/books/OL54972723M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "number_of_pages": 286,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9781535224635"
+   ],
+   "key": "/books/OL54981343M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 206,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9781518701917"
+   ],
+   "key": "/books/OL55557098M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 136,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9781535045865"
+   ],
+   "key": "/books/OL55685274M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 206,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "covers": [
+    14830231,
+    -1
+   ],
+   "key": "/books/OL51682656M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Sextante"
+   ],
+   "title": "Como fazer amigos e influenciar pessoas"
+  },
+  {
+   "isbn_13": [
+    "8935086818961"
+   ],
+   "key": "/books/OL50974532M",
+   "title": "How to Win Friends & Influence People"
+  },
+  {
+   "isbn_13": [
+    "9781460752661"
+   ],
+   "key": "/books/OL48595818M",
+   "title": "How to Win Friends & Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9781409005247"
+   ],
+   "key": "/books/OL48140634M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Ebury Publishing"
+   ],
+   "title": "How to Win Friends And"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    13112610
+   ],
+   "isbn_13": [
+    "9789350881224"
+   ],
+   "key": "/books/OL44868984M",
+   "physical_format": "paperback",
+   "publish_date": "Dec 23, 2016",
+   "title": "How To Win Friends & Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "by_statement": "Dale Carnegie ; biên dịch, HĐ Group",
+   "contributions": [
+    "HĐ Group"
+   ],
+   "covers": [
+    -1
+   ],
+   "key": "/books/OL27120194M",
+   "languages": [
+    {
+     "key": "/languages/vie"
+    }
+   ],
+   "number_of_pages": 299,
+   "publish_date": "2008",
+   "publishers": [
+    "NXB Hồng Đức",
+    "[Distributor], Nhà sách Huy Hoàng"
+   ],
+   "title": "Đắc nhân tâm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2704230A"
+    }
+   ],
+   "covers": [
+    15098706
+   ],
+   "isbn_13": [
+    "9782764010310"
+   ],
+   "key": "/books/OL46970508M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 208,
+   "publish_date": "Jan 01, 2005",
+   "publishers": [
+    "Editions Quebecor"
+   ],
+   "title": "Comment Se Faire des Amis et Influencer les Autres"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    13314878
+   ],
+   "isbn_13": [
+    "9782764023068"
+   ],
+   "key": "/books/OL38563878M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "physical_format": "paperback",
+   "publish_date": "Mar 31, 2014",
+   "publishers": [
+    "Quebecor"
+   ],
+   "title": "Comment se faire des amis et influencer les autres"
+  },
+  {
+   "key": "/books/OL59061308M",
+   "publish_date": "May 17, 2022.",
+   "publishers": [
+    "by Simon & Schuster"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    15417309
+   ],
+   "key": "/books/OL58160059M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 312,
+   "publish_date": "1937",
+   "publishers": [
+    "Simon and Schuster"
+   ],
+   "title": "How to win friends and influence people"
+  },
+  {
+   "isbn_13": [
+    "9780671027032"
+   ],
+   "key": "/books/OL57494392M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 320,
+   "physical_format": "Paperback",
+   "publish_date": "October 1, 1998",
+   "publishers": [
+    "Pocket Books"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "key": "/books/OL49369154M",
+   "title": "Pocket Books How To Win Friends And Influence People By Dale Carnegie (1978-12-03)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9798546162474"
+   ],
+   "key": "/books/OL48790620M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9798456131874"
+   ],
+   "key": "/books/OL48896677M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "key": "/books/OL49201222M",
+   "publish_date": "1950-01-01",
+   "publishers": [
+    "Simon & Schuster"
+   ],
+   "title": "How To Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9781937094515"
+   ],
+   "key": "/books/OL49291231M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "Editorial Renuevo"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9789389440782"
+   ],
+   "key": "/books/OL49503546M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "General Press"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "key": "/books/OL48606058M",
+   "publish_date": "1962-01-01",
+   "publishers": [
+    "Pocket Books"
+   ],
+   "title": "How to Win Friends and Influence People (A Cardinal Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9781407080970"
+   ],
+   "key": "/books/OL48139596M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Ebury Publishing"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9781407081014"
+   ],
+   "key": "/books/OL48143506M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Ebury Publishing"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "covers": [
+    15218961,
+    14548406
+   ],
+   "key": "/books/OL47707094M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 258,
+   "physical_format": "Paperback",
+   "publish_date": "1953",
+   "publishers": [
+    "World's Work"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "covers": [
+    14548395
+   ],
+   "isbn_13": [
+    "9781443455619"
+   ],
+   "key": "/books/OL46941522M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Collins"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "key": "/books/OL46940851M",
+   "publish_date": "1963-01-01",
+   "publishers": [
+    "Pocket Books"
+   ],
+   "title": "How to Win Friends & Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    -1
+   ],
+   "isbn_13": [
+    "9789387873209"
+   ],
+   "key": "/books/OL47065492M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Orange books International"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    },
+    {
+     "key": "/authors/OL7832581A"
+    },
+    {
+     "key": "/authors/OL2820605A"
+    }
+   ],
+   "covers": [
+    13845974
+   ],
+   "isbn_13": [
+    "9781797140827"
+   ],
+   "key": "/books/OL47319886M",
+   "physical_format": "audio cd",
+   "publish_date": "May 17, 2022",
+   "publishers": [
+    "Simon & Schuster Audio"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    },
+    {
+     "key": "/authors/OL12583619A"
+    }
+   ],
+   "covers": [
+    13899719
+   ],
+   "isbn_13": [
+    "9789357400725"
+   ],
+   "key": "/books/OL47326738M",
+   "number_of_pages": 212,
+   "physical_format": "hardcover",
+   "publish_date": "Jan 15, 2023",
+   "publishers": [
+    "Zinc Read"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    13899721
+   ],
+   "isbn_13": [
+    "9789394679702"
+   ],
+   "key": "/books/OL47326740M",
+   "number_of_pages": 212,
+   "physical_format": "paperback",
+   "publish_date": "Jan 15, 2023",
+   "publishers": [
+    "Zinc Read"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "key": "/books/OL47766239M",
+   "publish_date": "1966-01-01",
+   "publishers": [
+    "Pocket Books"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "key": "/books/OL46891185M",
+   "title": "By Dale Carnegie - How to Win Friends and Influence People (2nd Revised edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9780437950062"
+   ],
+   "key": "/books/OL44805418M",
+   "number_of_pages": 256,
+   "physical_format": "hardcover",
+   "publish_date": "Dec 22, 1953",
+   "publishers": [
+    "Hutchinson"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9780732264031"
+   ],
+   "key": "/books/OL44205649M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1999",
+   "publishers": [
+    "HarperCollins Publishers Australia"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "covers": [
+    13161703
+   ],
+   "isbn_13": [
+    "9788504017755"
+   ],
+   "key": "/books/OL43395798M",
+   "title": "Como Fazer Amigos e Influenciar Pessoas na Era Digital"
+  },
+  {
+   "covers": [
+    14548356
+   ],
+   "isbn_13": [
+    "9789382449102"
+   ],
+   "key": "/books/OL43358830M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Pushpak Publications"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "covers": [
+    14548398
+   ],
+   "isbn_13": [
+    "9787547702437"
+   ],
+   "key": "/books/OL43168552M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "publish_date": "2011",
+   "title": "人性的弱点"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "key": "/books/OL43117829M",
+   "publish_date": "1937-01-01",
+   "publishers": [
+    "Simon and Schuster"
+   ],
+   "title": "How To Win Friends And Influence People by Dale Carnegie Hardback 1937"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    },
+    {
+     "key": "/authors/OL8239774A"
+    }
+   ],
+   "covers": [
+    13175298
+   ],
+   "isbn_13": [
+    "9780091935078"
+   ],
+   "key": "/books/OL40365792M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Penguin Random House"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9798402073418"
+   ],
+   "key": "/books/OL42667052M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9781508569756"
+   ],
+   "key": "/books/OL43215921M",
+   "number_of_pages": 214,
+   "publish_date": "2015-02-21",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "by_statement": "[by] Dale Carnegie",
+   "key": "/books/OL47073261M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 337,
+   "publish_date": "1958",
+   "publishers": [
+    "Pocket Books"
+   ],
+   "title": "How to win friends and influence people"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "by_statement": "Dale Carnegie",
+   "covers": [
+    14548378
+   ],
+   "isbn_13": [
+    "9781897384558"
+   ],
+   "key": "/books/OL39474382M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 236,
+   "publish_date": "2015",
+   "publishers": [
+    "Magdalene Press"
+   ],
+   "title": "How to win friends and influence people"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "by_statement": "Dai mi. ka nai ji zhu ; yin jin sheng yi",
+   "contributions": [
+    "Yin, Jinsheng, (xin li xue)"
+   ],
+   "covers": [
+    14548358
+   ],
+   "isbn_13": [
+    "9787210023340"
+   ],
+   "key": "/books/OL36619788M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 296,
+   "publish_date": "2001",
+   "publishers": [
+    "Jiang xi ren min chu ban she"
+   ],
+   "title": "人性的弱点"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    13843827
+   ],
+   "isbn_13": [
+    "9781804220573"
+   ],
+   "key": "/books/OL38090971M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 142,
+   "publish_date": "1998",
+   "publishers": [
+    "Pocket Books"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9781804220566"
+   ],
+   "key": "/books/OL38090970M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1998",
+   "publishers": [
+    "Pocket Books"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    12973211
+   ],
+   "isbn_13": [
+    "9781785044229"
+   ],
+   "key": "/books/OL37984874M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Ebury Publishing"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9788189297817"
+   ],
+   "key": "/books/OL37754146M",
+   "physical_format": "paperback",
+   "publish_date": "Mar 12, 2010",
+   "publishers": [
+    "SIMON & SCHUSTER"
+   ],
+   "title": "How to win Friends & Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9789387944862"
+   ],
+   "key": "/books/OL37067843M",
+   "physical_format": "paperback",
+   "publish_date": "Feb 19, 2018",
+   "publishers": [
+    "Jaico Publishing House"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9798531821232"
+   ],
+   "key": "/books/OL36613338M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    15257130
+   ],
+   "isbn_13": [
+    "9781982171476"
+   ],
+   "key": "/books/OL36483337M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Simon & Schuster"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    14757695
+   ],
+   "isbn_13": [
+    "9781982171469"
+   ],
+   "key": "/books/OL36483308M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Simon & Schuster"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9788195004867"
+   ],
+   "key": "/books/OL36274534M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Unknown Publisher"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9798722300935"
+   ],
+   "key": "/books/OL36158817M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    13750672,
+    -1
+   ],
+   "isbn_13": [
+    "9781982171452"
+   ],
+   "key": "/books/OL36102465M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Simon & Schuster"
+   ],
+   "title": "How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "isbn_13": [
+    "9781644730096"
+   ],
+   "key": "/books/OL35979785M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Penguin Random House Grupo Editorial"
+   ],
+   "title": "Cómo Ganar Amigos e Influir Sobre Las Personas / How to Win Friends and Influence People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "by_statement": "Dai'er Kanaiji zhu ; Zhao Xunian yi = How to win friends and influence people / Dale Carnegie",
+   "contributions": [
+    "Zhao, Xunian, translator"
+   ],
+   "covers": [
+    15094086,
+    14859407,
+    14854091,
+    14848148,
+    14845775,
+    14844357,
+    14832690,
+    14548386
+   ],
+   "isbn_13": [
+    "9789888310203"
+   ],
+   "key": "/books/OL39821784M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 237,
+   "publish_date": "2016",
+   "publishers": [
+    "Fei fan chu ban"
+   ],
+   "title": "人性的弱点"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "by_statement": "(mei) dai mi{692126}ka nai ji zhu ; yang yi lan bian yi",
+   "contributions": [
+    "Yang, Yilan"
+   ],
+   "covers": [
+    14548408
+   ],
+   "isbn_13": [
+    "9787511333483"
+   ],
+   "key": "/books/OL33339211M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 228,
+   "publish_date": "2013",
+   "publishers": [
+    "Zhongguo hua qiao chu ban she"
+   ],
+   "title": "人性的弱点"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    },
+    {
+     "key": "/authors/OL3320987A"
+    }
+   ],
+   "covers": [
+    11409754
+   ],
+   "isbn_13": [
+    "9781442344839"
+   ],
+   "key": "/books/OL32778182M",
+   "number_of_pages": 10,
+   "physical_format": "audio cd",
+   "publish_date": "Jun 07, 2011",
+   "publishers": [
+    "Simon & Schuster Audio"
+   ],
+   "title": "How To Win Friends And Influence People Deluxe 75th Anniversary Edition"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "by_statement": "Dale Carnegie ; traduction et mise a jour par Didier Weyne",
+   "contributions": [
+    "Carnegie, Dorothy, 1912-"
+   ],
+   "covers": [
+    10741823
+   ],
+   "isbn_13": [
+    "9782890895751"
+   ],
+   "key": "/books/OL32087531M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 202,
+   "publish_date": "1993",
+   "publishers": [
+    "Quebecor"
+   ],
+   "title": "Comment se faire des amis et influencer les autres"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    },
+    {
+     "key": "/authors/OL6171419A"
+    }
+   ],
+   "by_statement": "Dale Carnegie zhu ; lei yin yi",
+   "covers": [
+    14548332
+   ],
+   "isbn_13": [
+    "9789577650931"
+   ],
+   "key": "/books/OL27938893M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 284,
+   "publish_date": "1979",
+   "publishers": [
+    "Da fu"
+   ],
+   "title": "人性的弱點"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "by_statement": "Tai-erh Kʻa-nai-chi (Dale Carnegie) chu ; Tong Ling yi",
+   "covers": [
+    14548333
+   ],
+   "isbn_13": [
+    "9787228048687"
+   ],
+   "key": "/books/OL28116851M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 289,
+   "publish_date": "1999",
+   "publishers": [
+    "Xinjiang ren min chu ban she"
+   ],
+   "title": "人性的弱点"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "by_statement": "Dale Carnegie zhu ; Ru Min bian yi",
+   "contributions": [
+    "Ru, Min"
+   ],
+   "covers": [
+    14548331
+   ],
+   "isbn_13": [
+    "9787801121820"
+   ],
+   "key": "/books/OL27927174M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 183,
+   "publish_date": "2004",
+   "publishers": [
+    "Min zhu yu jian she chu ban she"
+   ],
+   "title": "人性的弱点"
+  },
+  {
+   "covers": [
+    14548334
+   ],
+   "key": "/books/OL49953139M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Guang ming ri bao chu ban she"
+   ],
+   "title": "人性的弱点"
+  },
+  {
+   "covers": [
+    14548351
+   ],
+   "key": "/books/OL49953141M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Wen hui chu ban she"
+   ],
+   "title": "How to win friends and influence people"
+  },
+  {
+   "covers": [
+    14548374
+   ],
+   "isbn_13": [
+    "9787302461890"
+   ],
+   "key": "/books/OL49953142M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Qing hua da xue chu ban she"
+   ],
+   "title": "人性的弱点"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "by_statement": "Daier Kanaiji zhu ; Yin Hang bian yi",
+   "contributions": [
+    "Yin, Hang"
+   ],
+   "covers": [
+    14548330
+   ],
+   "isbn_13": [
+    "9787514203554"
+   ],
+   "key": "/books/OL27730500M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 187,
+   "publish_date": "2012",
+   "publishers": [
+    "Yin shua gong ye chu ban she"
+   ],
+   "title": "Kanaiji cheng gong xue"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "by_statement": "Daier Kaneiji zhu ; Han Hui yi",
+   "covers": [
+    14548328
+   ],
+   "isbn_13": [
+    "9787111124849"
+   ],
+   "key": "/books/OL27269313M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 204,
+   "publish_date": "2003",
+   "publishers": [
+    "Ji xie gong ye chu ban she"
+   ],
+   "title": "Ying zai ying xiang li"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "by_statement": "[D. Kānegī] ; Yamaguchi Hiroshi yaku",
+   "contributions": [
+    "Yamaguchi, Hiroshi, 1932-"
+   ],
+   "covers": [
+    11932305
+   ],
+   "isbn_13": [
+    "9784422100517"
+   ],
+   "key": "/books/OL27116041M",
+   "languages": [
+    {
+     "key": "/languages/jpn"
+    }
+   ],
+   "number_of_pages": 346,
+   "publish_date": "1999",
+   "publishers": [
+    "Sōgensha"
+   ],
+   "title": "人を動かす"
+  },
+  {
+   "covers": [
+    15094599,
+    15089506,
+    14548339
+   ],
+   "isbn_13": [
+    "9780307475404"
+   ],
+   "key": "/books/OL26004173M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Vintage Español"
+   ],
+   "title": "Como Ganar Amigos E Influir Sobre Las Personas"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "by_statement": "traduit et adapté par Denise Geneix.",
+   "key": "/books/OL22149777M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 250,
+   "publish_date": "1990",
+   "publishers": [
+    "Hachette"
+   ],
+   "title": "Comment se faire des amis"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "by_statement": "traduit et adapté par Denise Geneix",
+   "key": "/books/OL20399145M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 264,
+   "publish_date": "1967",
+   "publishers": [
+    "Hachette"
+   ],
+   "title": "Comment se faire des amis"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    976635,
+    -1
+   ],
+   "isbn_13": [
+    "9782253009108"
+   ],
+   "key": "/books/OL8887251M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "physical_format": "Mass Market Paperback",
+   "publish_date": "1990",
+   "publishers": [
+    "LGF"
+   ],
+   "title": "Comment se faire des amis"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL107569A"
+    }
+   ],
+   "covers": [
+    1334554
+   ],
+   "isbn_13": [
+    "9780671675707"
+   ],
+   "key": "/books/OL9308010M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio Cassette",
+   "publish_date": "November 1, 1988",
+   "publishers": [
+    "Sound Ideas"
+   ],
+   "title": "How to Win Friends & Influence People"
+  },
+  {
+   "covers": [
+    15224014,
+    14548362,
+    15158894
+   ],
+   "isbn_13": [
+    "9781501188640"
+   ],
+   "key": "/books/OL31981288M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Simon & Schuster"
+   ],
+   "title": "How to Win Friends and Influence People"
+  }
+ ],
+ "query": {
+  "author": "Dale Carnegie",
+  "title": "How to Win Friends and Influence People"
+ },
+ "slug": "how-to-win-friends",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL107569A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   -1,
+   13314878,
+   15098706,
+   13112610,
+   14830233,
+   14913521,
+   14921565,
+   13195013,
+   13668777
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "Available for the first time ever in trade paperback, Dale Carnegie's enduring classic, the inspirational personal development guide that shows how to achieve lifelong success. One of the top-selling books of all time, \"How to Win Friends & Influence People\" has sold more than 15 million copies in all its editions."
+  },
+  "first_publish_date": null,
+  "key": "/works/OL1063267W",
+  "subject_people": null,
+  "subject_places": null,
+  "subject_times": null,
+  "subjects": [
+   "Succès",
+   "Psychologie appliquée",
+   "Psychologie applique e.",
+   "Applied Psychology",
+   "Succe  s.",
+   "Success",
+   "Conduct of life",
+   "Persuasion (Psychology)",
+   "Leadership",
+   "Interpersonal relations",
+   "Interpersonal communication",
+   "Éxito",
+   "Conducta (Ética)",
+   "Cheng gong fa",
+   "Ren ji guan xi",
+   "Xiu shen",
+   "Succes",
+   "Psychologie appliquee",
+   "Relations humaines",
+   "Tong su du wu",
+   "Self-actualization (Psychology)",
+   "Framgång",
+   "Mänskliga relationer",
+   "Självförverkligande",
+   "Psychology, applied",
+   "Sociology",
+   "Achievement",
+   "Bf637.s8 c37 1998",
+   "Bf 637.s8 c289 1998",
+   "158/.1",
+   "Self-help techniques",
+   "Long Now Manual for Civilization",
+   "Philosophy",
+   "Exito"
+  ],
+  "title": "How to Win Friends and Influence People",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}
