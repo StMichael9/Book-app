@@ -62,7 +62,7 @@ function Identity({ person, handle, children }) {
   return <header className="bv-profile-head"><PersonAvatar person={{ ...person, handle: person.handle || handle }} size="xl" />
     <div className="bv-profile-id">{person.display_name ? <h1>{person.display_name}</h1> : handle ? <h1>@{handle}</h1> : <h1 className="bv-sr-only">Your profile</h1>}
       {person.display_name && handle && <p className="bv-muted">@{handle}</p>}
-      <p className="bv-muted">Reading since {person.reading_since}</p>
+      {person.reading_since && <p className="bv-muted">Reading since {person.reading_since}</p>}
       {person.bio && <p className="bv-profile-bio">{person.bio}</p>}</div>{children}</header>;
 }
 
@@ -324,6 +324,8 @@ export function PublicProfilePage({ handle: given, notFound }) {
   const load = useLoad(() => getPublicProfile(handle));
   if (load.error) return load.error.status === 404 ? <NotFound page={notFound} /> : <section className="bv-container"><div className="bv-profile"><Failed retry={load.retry}>We couldn’t load this profile.</Failed></div></section>;
   if (!load.data) return <section className="bv-container" aria-busy="true"><div className="bv-profile"><p role="status" className="bv-muted">Opening profile…</p></div></section>;
+  // A private profile now answers with its private card; until the bookcase page ships, it reads as before: not found.
+  if (load.data.private) return <NotFound page={notFound} />;
   const page = load.data, own = profile?.handle === handle;
   const listLink = item => `/u/${handle}/lists/${item.id}`;
   // The year chart shows only once three books are finished this year (the same rule as Home and the owner's profile). Without it
