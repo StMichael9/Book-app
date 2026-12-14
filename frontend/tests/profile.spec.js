@@ -906,3 +906,23 @@ test("signed out on a desktop, Start your own shelf sits under the name and bio,
   const phone = await page.getByRole("link", { name: "Start your own shelf" }).boundingBox();
   expect(phone.y).toBeGreaterThan((await page.getByText("Quiet reader.").boundingBox()).y);
 });
+
+test("the Edit profile sheet on a phone: thin scrollbar, a bio box that cannot be resized with the field radius, Save as the one primary and Cancel as a text button", async ({ page, app: _app }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.goto("/profile");
+  await page.getByRole("button", { name: "Edit profile" }).click();
+  const sheet = page.getByRole("dialog", { name: "Edit profile" });
+  await expect(sheet).toBeVisible();
+  // 1. the sheet body uses the quiet bar, shared by every Sheet
+  expect(await sheet.evaluate(node => getComputedStyle(node).scrollbarWidth)).toBe("thin");
+  // 2 and 3. no resize grip; the multi-line field radius, not the capsule of the one-line inputs
+  const style = await sheet.getByLabel("Bio").evaluate(node => { const s = getComputedStyle(node); return { resize: s.resize, radius: s.borderTopLeftRadius }; });
+  const surface = await page.evaluate(() => { const probe = document.createElement("div"); probe.style.borderRadius = "var(--bv-r-surface)"; document.querySelector(".bv-root").append(probe); const value = getComputedStyle(probe).borderTopLeftRadius; probe.remove(); return value; });
+  expect(style.resize).toBe("none");
+  expect(style.radius).toBe(surface);
+  // 4. the sheet-actions pattern: Save is the one primary, Cancel the quiet text button, both in the shared bar
+  const bar = sheet.locator(".bvb-sheet-actions");
+  await expect(bar.getByRole("button", { name: "Save" })).toHaveClass(/bvb-btn--primary/);
+  await expect(bar.getByRole("button", { name: "Cancel" })).toHaveClass(/bvb-btn--text/);
+  await expect(sheet.locator(".bv-sheet-actions")).toHaveCount(0);
+});

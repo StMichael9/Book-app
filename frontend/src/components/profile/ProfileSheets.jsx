@@ -1,7 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Ban, BookOpen, Calendar, Check, CircleUser, Lock } from "lucide-react";
 import { addBookcaseBooks, checkHandle, getBookcaseCandidates, getHandleSuggestion } from "../../api/profile.js";
-import { Button, NativeDialog } from "../ui-v2/primitives.jsx";
 import { Button as BlockButton, Cover, ListRow, ListRows, PersonAvatar, RowIcon, Sheet } from "../blocks/index.js";
 import { AVATAR_COLOURS, AVATAR_ICONS, DEFAULT_AVATAR_COLOUR, avatarInk } from "./avatarData.js";
 import { HANDLE, HANDLE_ERROR, isHandleError, saveMessage } from "./profileForm.js";
@@ -78,13 +77,13 @@ function EditForm({ profile, onDone }) {
     <HandleField id="bv-profile-handle" value={form.handle} error={handleError} onChange={handle => setForm({ ...form, handle })} />
     <div className="bv-field"><label htmlFor="bv-profile-bio">Bio</label><textarea id="bv-profile-bio" rows={3} value={form.bio} maxLength={160} aria-describedby="bv-profile-bio-count" onChange={event => setForm({ ...form, bio: event.target.value })} /><small id="bv-profile-bio-count">{form.bio.length}/160</small></div>
     {error && !handleError && <p className="bv-field-error" role="alert">{error}</p>}
-    <div className="bv-sheet-actions bv-sheet-actions--pinned"><Button type="submit" disabled={pending}>{pending ? "Saving…" : "Save"}</Button><Button variant="quiet" disabled={pending} onClick={onDone}>Cancel</Button></div>
+    <div className="bvb-sheet-actions"><BlockButton kind="primary" type="submit" busy={pending}>{pending ? "Saving…" : "Save"}</BlockButton><BlockButton kind="text" disabled={pending} onClick={onDone}>Cancel</BlockButton></div>
   </form>;
 }
 
 // A bottom sheet on phones and a dialog on desktop. The form mounts only while open, so it always starts from the saved profile.
 export function EditProfileSheet({ profile, open, onClose }) {
-  return <NativeDialog open={open} onClose={onClose} title="Edit profile" className="bv-profile-sheet bv-profile-sheet--edit">{open && <EditForm profile={profile} onDone={onClose} />}</NativeDialog>;
+  return <Sheet open={open} onClose={onClose} title="Edit profile" bare>{open && <EditForm profile={profile} onDone={onClose} />}</Sheet>;
 }
 
 // ---- Share your profile? (the only way to make a profile public from the page) -------------------------------------------------

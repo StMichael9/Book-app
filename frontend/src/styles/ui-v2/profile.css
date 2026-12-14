@@ -20,7 +20,7 @@
 /* The Edit profile link keeps its 44px target but sits close to the tabs, so the header-to-tabs gap matches the public page. */
 .bv-root .bv-profile-bio { margin: 8px 0 0; overflow-wrap: anywhere; }
 .bv-root .bv-profile-edit { margin: 8px 0 0; }
-.bv-root .bv-profile-edit textarea { width: 100%; font: inherit; }
+.bv-root .bv-profile-edit .bv-field textarea { width: 100%; font: inherit; resize: none; border-radius: var(--bv-r-surface); }
 
 /* The privacy pill. A long line wraps inside the pill rather than overflowing. */
 .bv-root .bv-visibility-block { margin: 0; display: flex; flex-direction: column; align-items: center; max-width: 100%; }
