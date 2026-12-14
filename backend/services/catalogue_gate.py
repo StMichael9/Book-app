@@ -91,8 +91,11 @@ def vet(db: Session, work: dict):
     if not key:
         return Rejected("not_open_library")
     listed = unique_authors(work.get("authors") or [])
-    named = [name for name in listed if not _PLACEHOLDER.match(name)]
-    authors = cleaner.clean_authors(named, work.get("author_support"))
+    named = [cleaner.clean_author_name(name) for name in listed if not _PLACEHOLDER.match(name)]   # N1/N2: new names come in clean
+    support = work.get("author_support")
+    if support:           # the share of editions is keyed by the name as listed: key it by the cleaned name the authors now carry
+        support = {cleaner.clean_author_name(name): share for name, share in support.items()}
+    authors = cleaner.clean_authors(named, support)
     title = cleaner.clean_title(clean._text(work.get("title")), authors, work.get("edition_titles"))
     if duplicate := _existing(db, {**work, "source_id": key}, authors, title):
         return Duplicate(duplicate)
