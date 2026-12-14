@@ -56,6 +56,18 @@ def test_the_rules_rewrite_these_names(fix, raw, expected, rules):
     ("Smith, Anna and Bob", "list_of_people"),
     ("Smith, A B C D E", "given_part_length"),
     ("Dianne, Ph.D. Bradley", "degree"),
+    ("M.S., Marcia H. Pimentel", "degree"),
+    ("Doe, Jane RN", "degree"),
+    ("Doe, Jane, LCSW", "degree"),
+    ("Doe, Jane DDS", "degree"),
+    ("Doe, Jane JD", "degree"),
+    ("Doe, Jane Esq", "degree"),
+    ("Doe, Jane B.A.", "degree"),
+    ("Doe, Jane CMT", "degree"),
+    ("Doe, Jane M.A.", "degree"),
+    ("LFCS \u02bc97 (4th 1997 Yaroslavl\u02b9, Russia (City))", "brackets"),
+    ("Jane Doe (historian", "brackets"),
+    ("Jane Doe historian)", "brackets"),
     ("Smith, John MD", "degree"),
     ("Dr. Jane Roe", "degree"),
     ("Roe, Prof. Jane", "degree"),
@@ -290,3 +302,16 @@ def test_a_conference_with_a_bracket_is_never_reordered_and_the_script_leaves_it
     a = world.author(raw)
     report = world.go(apply=True, tag="t-conf")
     assert report["counts"]["renamed"] == 0 and report["counts"]["skip_reasons"] == {"organisation": 1} and world.row(a)[0] == raw
+
+
+def test_a_bracket_followed_by_a_full_stop_leaves_no_stray_space(fix):
+    assert fix("Computer Digital Forensics (2005 Orlando, Fla.).") == ("Computer Digital Forensics.", ["N2"], None)
+    assert fix("Jane Doe (Chef) .")[0] == "Jane Doe."
+
+
+def test_the_final_guard_refuses_a_rewrite_that_would_be_unsafe(fix):
+    # N1 of this would leave an unbalanced quote and a leading comma in the result
+    assert fix('Doe, Jane "Jay') == ('Doe, Jane "Jay', [], "unsafe_result")
+    from data import cleaner
+    assert not cleaner._safe_result("Jane (Doe)") and not cleaner._safe_result("Jane Doe,") and not cleaner._safe_result(", Jane")
+    assert not cleaner._safe_result('Jane "Doe') and not cleaner._safe_result("Jane Doe MD") and cleaner._safe_result("John L. Campbell")

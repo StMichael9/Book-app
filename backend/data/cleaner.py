@@ -80,7 +80,7 @@ _NAME_TITLES = frozenset("baron baroness lord lady sir earl duke duchess count c
 _NAME_ORGS = frozenset("institute inc ltd firm school society university press company association council committee department "
                        "foundation museum library college agency bureau corporation corp group club magazine editors staff "
                        "conference workshop symposium congress seminar meeting colloquium convegno".split())
-_DEGREES = frozenset("phd md mba dr prof privdoz".split())
+_DEGREES = frozenset("phd md mba dr prof privdoz ms ma ba bs rn cmt lcsw msw dds jd esq".split())
 _DESCRIPTORS = frozenset("""historian chef editor conflated firm spirit investigator author writer novelist poet illustrator translator
     photographer journalist professor physician physicist economist psychologist biographer playwright composer artist musician actor
     actress director producer politician columnist cartoonist critic lawyer attorney scientist engineer pseudonym pseud ed eds comp
@@ -90,7 +90,7 @@ _BRACKET = re.compile(r"\(([^()]*)\)")
 _DATE_LIKE = re.compile(r"^[\s\d?.,;:/c\-\u2013\u2014a-z]*\d{3,4}[\s\d?.,;:/\-\u2013\u2014a-z]*$", re.IGNORECASE)
 _NAME_TOKEN = re.compile(r"[^\W\d_][^\s,]*|\d+")
 NAME_SKIPS = ("unknown_bracket", "empty_after_bracket", "suffix", "title_word", "organisation", "list_of_people",
-              "given_part_length", "more_than_one_comma", "no_surname", "degree")
+              "given_part_length", "more_than_one_comma", "no_surname", "degree", "brackets", "unsafe_result")
 
 
 def _has_word(tokens: list[str], words: frozenset[str]) -> bool:
@@ -135,7 +135,7 @@ def _strip_brackets(name: str) -> tuple[str, str | None]:
         if not drop:
             return name, "unknown_bracket"
         name = f"{before} {after}".strip() if after else before
-    value = " ".join(name.split()).strip(" ,;")
+    value = re.sub(r"\s+([.,;])", r"\1", " ".join(name.split())).strip(" ,;")        # no space left before a . or , the bracket sat in front of
     if len(re.findall(r"[^\W\d_]", value)) < 2:
         return value, "empty_after_bracket"
     return value, None
@@ -164,12 +164,46 @@ def _given_surname(name: str) -> tuple[str, str | None]:
     return " ".join(f"{given} {surname}".split()), None
 
 
+def _balanced(name: str) -> bool:
+    """False for nested or unbalanced brackets: "LFCS '97 (4th 1997 Yaroslavl, Russia (City))" is not a name to rewrite."""
+    depth = 0
+    for c in name:
+        if c in "([{":
+            depth += 1
+            if depth > 1:
+                return False
+        elif c in ")]}":
+            depth -= 1
+            if depth < 0:
+                return False
+    return depth == 0
+
+
+def _safe_result(value: str) -> bool:
+    """The final guard: a rewrite must not leave a bracket, an unbalanced quote, a stray comma or period-space, or a degree."""
+    if re.search(r"[()\[\]{}]", value) or value.count('"') % 2 or value.count("\u201c") != value.count("\u201d"):
+        return False
+    if re.match(r"[,.;]", value) or re.search(r"[,;]$|\s[.,;]", value) or "  " in value:
+        return False
+    return not _has_word(_degree_tokens(value), _DEGREES)
+
+
 def fix_author_name(name: str | None) -> tuple[str, list[str], str | None]:
     """(clean name, rules applied, skip reason). N2 (brackets) runs before N1 ("Surname, Given"). A skip leaves the name as it was
-    given (after N2 if only N1 was skipped). `rules` is [] when nothing changed."""
+    given (after N2 if only N1 was skipped). `rules` is [] when nothing changed. A rewrite that fails the final guard is not made
+    (reason `unsafe_result`)."""
     original = " ".join(unicodedata.normalize("NFKC", name or "").split())
+    new, rules, skip = _fix(original)
+    if rules and skip is None and not _safe_result(new):
+        return original, [], "unsafe_result"
+    return new, rules, skip
+
+
+def _fix(original: str) -> tuple[str, list[str], str | None]:
     if _has_word(_degree_tokens(original), _DEGREES):
         return original, [], "degree"           # "Dianne, Ph.D. Bradley": a degree or honorific anywhere, never touched
+    if not _balanced(original):
+        return original, [], "brackets"
     value, rules, skip = original, [], None
     if "(" in value:
         stripped, skip = _strip_brackets(value)
