@@ -7,12 +7,15 @@ export const countsOf = (source, lists) => ({
   finished: source?.counts?.books_finished ?? source?.books_finished_year ?? 0,
   year: source?.counts?.year ?? new Date().getFullYear(),
 });
+// The API sends authors as plain names (["Chinua Achebe"]); the shared pieces (authorLabel, the cover jacket) read `author.name`.
+const withAuthors = book => ({ ...book, authors: (book.authors || []).map(author => (typeof author === "string" ? { name: author } : author)) });
+
 // Own entries carry `entry_id` (they link to the reading page); a visitor's carry only the book.
-export const readingNowOf = source => (Array.isArray(source?.reading_now) ? source.reading_now : []).map(item => ({ ...item, book_id: item.book_id ?? item.id }));
+export const readingNowOf = source => (Array.isArray(source?.reading_now) ? source.reading_now : []).map(item => withAuthors({ ...item, book_id: item.book_id ?? item.id }));
 
 // The bookcase's books, a page of 30 at a time. `fetchPage(offset)` returns { total, books }; the first page may come with the profile.
 export function useBookcaseFeed(fetchPage, first) {
-  const [state, setState] = useState({ books: first?.books || [], total: first?.total ?? 0, loading: !first, error: false });
+  const [state, setState] = useState({ books: (first?.books || []).map(withAuthors), total: first?.total ?? 0, loading: !first, error: false });
   const busy = useRef(false);
   const live = useRef({ count: 0, fetchPage });
   useEffect(() => { live.current = { count: state.books.length, fetchPage }; });
@@ -23,7 +26,7 @@ export function useBookcaseFeed(fetchPage, first) {
       const page = await live.current.fetchPage(reset ? 0 : live.current.count);
       setState(previous => {
         const base = reset ? [] : previous.books, seen = new Set(base.map(book => book.id));
-        return { books: [...base, ...(page.books || []).filter(book => !seen.has(book.id))], total: page.total ?? 0, loading: false, error: false };
+        return { books: [...base, ...(page.books || []).filter(book => !seen.has(book.id)).map(withAuthors)], total: page.total ?? 0, loading: false, error: false };
       });
     } catch { setState(previous => ({ ...previous, loading: false, error: true })); }
     busy.current = false;
