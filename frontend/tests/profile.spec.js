@@ -801,11 +801,14 @@ test("the Menu sheet holds Settings, Your reading life and Make public (the same
 
 test("the ring around the avatar is a Reading now button only when something is being read; the owner's rows open the reading page", async ({ page, app }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  app.readingNow = [{ entry_id: 41, book_id: 2, title: "Peril at End House", authors: [{ id: 1, name: "Fixture Author" }], cover_image_url: null }];
+  // The API sends authors as plain names, exactly as here.
+  app.readingNow = [{ entry_id: 41, book_id: 2, title: "Peril at End House", authors: ["Fixture Author"], cover_image_url: null }];
   await page.goto("/profile");
   await page.getByRole("button", { name: "Reading now" }).click();
   const sheet = page.getByRole("dialog", { name: "Reading now" });
   await expect(sheet.getByRole("link", { name: /Peril at End House/ })).toHaveAttribute("href", "/my-books/41");
+  await expect(sheet.getByRole("link", { name: /Peril at End House/ })).toContainText("Fixture Author"); // the API sends plain names
+  await expect(sheet.getByText("Author not listed")).toHaveCount(0);
 });
 
 test("Show what I'm reading is a switch in Edit profile that saves at once, apart from Save, and says so when it fails", async ({ page, app }) => {
@@ -888,4 +891,18 @@ test("the head at 1440: avatar left in its column, the handle with Edit profile 
   expect(Math.round(avatar.width)).toBe(150);
   expect(edit.x).toBeGreaterThan(avatar.x + avatar.width);
   await expect(page.locator(".bvp-bar")).toBeHidden();
+});
+
+test("signed out on a desktop, Start your own shelf sits under the name and bio, apart from the handle row and its ⋯", async ({ page, app }) => {
+  app.guest = true;
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/u/ada");
+  await expect(page.getByRole("heading", { name: "Ada Reader", level: 1 })).toBeVisible();
+  const join = await page.getByRole("link", { name: "Start your own shelf" }).boundingBox(), bio = await page.getByText("Quiet reader.").boundingBox(), more = await page.getByRole("button", { name: "Options for Ada Reader" }).boundingBox();
+  expect(join.y).toBeGreaterThan(bio.y + bio.height - 1);
+  expect(join.y).toBeGreaterThan(more.y + more.height);
+  expect(Math.abs(join.x - bio.x)).toBeLessThan(2); // the same left edge as the name and bio
+  await page.setViewportSize({ width: 390, height: 844 });
+  const phone = await page.getByRole("link", { name: "Start your own shelf" }).boundingBox();
+  expect(phone.y).toBeGreaterThan((await page.getByText("Quiet reader.").boundingBox()).y);
 });
