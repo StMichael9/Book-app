@@ -80,7 +80,8 @@ def test_get_profile_shape_and_defaults(world):
     body = world.client.get("/me/profile").json()
     assert body == {"display_name": None, "bio": None, "initials": user.email[0].upper(), "handle": None,
                     "profile_public": False, "show_prompt": True, "reading_since": user.created_at.year, "email_tips": False,
-                    "avatar_icon": None, "avatar_color": None}
+                    "avatar_icon": None, "avatar_color": None, "show_reading_now": True, "bookcase_total": 0, "list_count": 0,
+                    "books_finished_year": 0, "year": date.today().year, "reading_now": []}
 
 
 def test_patch_trims_blanks_to_null_and_prompted_clears_the_prompt(world):
@@ -396,8 +397,9 @@ def test_public_payloads_never_contain_private_data(world):
     assert not SECRET_KEYS & set(all_keys([page.json(), one.json()]))
     assert [item["name"] for item in page.json()["lists"]] == ["Public one"]
     assert [x["id"] for x in one.json()["books"]] == [a.id, b.id]
-    assert page.json()["reading_since"] == user.created_at.year and page.json()["initials"] == "AL"
-    assert set(page.json()) == {"display_name", "initials", "bio", "reading_since", "avatar_icon", "avatar_color", "stats", "lists"}
+    assert page.json()["initials"] == "AL"
+    assert set(page.json()) == {"display_name", "handle", "initials", "bio", "avatar_icon", "avatar_color", "counts", "lists",
+                                "bookcase", "reading_now"}
     assert "Cache-Control" in page.headers and "public" in page.headers["Cache-Control"]
     assert world.client.get(f"/u/ada-public/lists/{private_id}").status_code == 404
 
@@ -425,14 +427,14 @@ def test_more_reserved_usernames(world, word):
 def test_every_kind_of_missing_public_page_is_the_same_404(world):
     user = world.make_user()
     world.act_as(user)
-    world.client.patch("/me/profile", json={"handle": "quiet-reader"})  # exists but private
+    world.client.patch("/me/profile", json={"handle": "quiet-reader"})  # exists but private: its page is the private card, its lists are 404
     lid = world.client.post("/me/lists", json={"name": "Hidden"}).json()["id"]
     other = world.make_user()
     world.act_as(other)
     world.client.patch("/me/profile", json={"handle": "loud-reader", "profile_public": True})
     world.anonymous()
     responses = [world.client.get(path) for path in (
-        "/u/quiet-reader", "/u/nobody-here", f"/u/quiet-reader/lists/{lid}", f"/u/loud-reader/lists/{lid}",
+        "/u/nobody-here", f"/u/quiet-reader/lists/{lid}", "/u/quiet-reader/bookcase", "/u/nobody-here/bookcase", f"/u/loud-reader/lists/{lid}",
         "/u/loud-reader/lists/987654321", "/u/UPPER-nobody")]
     assert {r.status_code for r in responses} == {404}
     assert len({json.dumps(r.json()) for r in responses}) == 1
@@ -456,7 +458,10 @@ def test_going_private_or_making_a_list_private_takes_effect_at_once(world):
     world.act_as(user)
     world.client.patch("/me/profile", json={"profile_public": False})
     world.anonymous()
-    assert world.client.get("/u/flip-flop").status_code == 404
+    card = world.client.get("/u/flip-flop")
+    assert card.status_code == 200 and card.json()["private"] is True and set(card.json()) == {
+        "private", "display_name", "handle", "initials", "avatar_color", "avatar_icon"}
+    assert world.client.get(f"/u/flip-flop/lists/{lid}").status_code == 404
 
 
 def test_signed_out_readers_cannot_use_the_private_endpoints(world):
