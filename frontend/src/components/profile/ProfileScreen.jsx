@@ -89,17 +89,17 @@ export function ProfileScreen({ own = false, person, handle, counts, readingNow 
         : <><ButtonLink kind="icon" clear to={back || "/browse"} aria-label="Back" onClick={event => { if (window.history.length > 1 && !event.metaKey && !event.ctrlKey && !event.shiftKey && event.button === 0 && !back) { event.preventDefault(); navigate(-1); } }}><ArrowLeft aria-hidden="true" /></ButtonLink>
           <span className="bvp-handle">{handle ? handle : name}</span><span className="bvp-bar-end"><VisitorMenu name={name} share={share} /></span></>}
     </div>
-    <header className="bvp-head">
+    <header className={`bvp-head${!own && !signedIn ? " bvp-head--join" : ""}`}>
       <div className="bvp-ring"><AvatarRing person={{ ...person, handle }} reading={reading} onOpen={() => setSheet("reading")} /></div>
       {counts && <Counts counts={counts} own={own} />}
       <h1 className="bvp-name">{name || "Your profile"}</h1>
       {person.bio && <p className="bvp-bio">{person.bio}</p>}
-      <div className="bvp-top">
+      {!own && !signedIn && <div className="bvp-join"><ButtonLink kind="primary" size="compact" to="/register?ref=share">Start your own shelf</ButtonLink></div>}
+      <div className={`bvp-top${own ? "" : " bvp-top--visitor"}`}>
         <span className="bvp-dhandle">{headline}</span>
         {own && <><Button kind="secondary" size="compact" onClick={() => setSheet("edit")}>Edit profile</Button>
           <Button kind="secondary" size="compact" onClick={shareProfile}>Share profile</Button>
           <span className="bvp-dicons"><OwnIcons onAdd={() => setSheet("add")} onMenu={() => setSheet("menu")} /></span></>}
-        {!own && !signedIn && <ButtonLink kind="primary" size="compact" to="/register?ref=share">Start your own shelf</ButtonLink>}
         {!own && <span className="bvp-dicons"><VisitorMenu name={name} share={share} /></span>}
       </div>
     </header>
