@@ -1,6 +1,7 @@
 import { useReadingLending } from "../lending/ReadingLending.jsx";
 import { useReadingPin } from "../reading/useReadingPin.js";
 import AddToList from "../profile/AddToList.jsx";
+import { useBookcaseItems } from "../profile/useBookcase.js";
 import { ButtonLink, Cover, Menu, Sheet } from "../blocks/index.js";
 import "../../styles/ui-v2/reading-page.css";
 import { usableTint } from "./coverTint.js";
@@ -96,9 +97,10 @@ export function BookPage() {
     book: book ? { title: book.title, cover_image_url: book.cover_image_url || null, authors: book.authors || [] } : null,
   });
   const share = useShare({ path: `/book/${book?.id}`, title: book?.title, text: `${book?.title}${book?.authors?.[0]?.name ? ` by ${book.authors[0].name}` : ""} on Bookvane` });
+  const bookcase = useBookcaseItems(book?.id, known && Boolean(entry.id), setNote);
   const menuItems = [
     auth.isAuthenticated && { id: "list", label: "Add to list", onSelect: () => setListOpen(true) },
-    pin.item, ...lending.items,
+    ...bookcase, pin.item, ...lending.items,
     { id: "share", label: "Share", divider: true, onSelect: share.share },
   ].filter(Boolean);
   const showing = Boolean(book) && !(request.error && !request.data);

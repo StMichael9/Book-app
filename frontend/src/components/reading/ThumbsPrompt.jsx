@@ -3,6 +3,7 @@ import { Heart, ThumbsDown, ThumbsUp } from "lucide-react";
 import { updateReadingAttempt } from "../../api/reading.js";
 import { useReadingCommand } from "../../hooks/useReadingCommand.js";
 import { Button, Chip } from "../blocks/index.js";
+import AddToProfile from "../profile/AddToProfile.jsx";
 import "../../styles/ui-v2/thumbs.css";
 
 // The three private reactions a reader can give a reading. Nobody else ever sees them.
@@ -37,6 +38,7 @@ export default function ThumbsPrompt({ entry, attempt, minVersion = 0, onSaved, 
       {!picked && <Button kind="text" size="compact" disabled={command.pending} onClick={() => { setSkipped(true); onSkipped?.(); }}>Skip</Button>}
     </div>
     {command.error && <p role="alert" className="bv-field-error">{command.error}</p>}
+    <AddToProfile bookId={entry.book_id} />
   </div>;
 }
 

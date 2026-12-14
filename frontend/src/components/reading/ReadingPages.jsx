@@ -9,6 +9,7 @@ import { Button, ButtonLink, Cover, Empty, ListRow, ListRows, Loading, Menu, She
 import { EnglishTitle, PageFrame } from "../ui-v2/primitives.jsx";
 import AuthorLinks from "../ui-v2/AuthorLinks.jsx";
 import AddToList from "../profile/AddToList.jsx";
+import { useBookcaseItems } from "../profile/useBookcase.js";
 import { usableTint } from "../ui-v2/coverTint.js";
 import { useDocumentTitle, useRequest } from "../ui-v2/data.js";
 import { useReadingCommand } from "../../hooks/useReadingCommand.js";
@@ -186,8 +187,10 @@ export function ReadingWorkspacePage() {
     const percent = next.unit === "percent" ? next.value : total ? next.value / total * 100 : null;
     return percent == null ? undefined : Math.min(100, Math.max(0, percent));
   })();
+  const bookcase = useBookcaseItems(entry?.book_id, Boolean(entry), setStatus);
   const menuItems = entry ? [pin.item, ...lending.items,
     entry.book_id && { id: "list", label: "Add to a list", onSelect: () => setListOpen(true) },
+    ...bookcase,
     attempt && { id: "dates", label: "Edit dates and page count", onSelect: () => openDraft("progress", attempt) },
     terminal && { id: "reread", label: "Read it again", onSelect: () => { if (!blocked) setReread({ entry, editionId }); } },
     terminal && { id: "mark", label: "Mark as reading", onSelect: () => { if (!blocked) markAsReading(); } },

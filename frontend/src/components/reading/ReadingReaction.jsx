@@ -2,6 +2,7 @@ import { useState } from "react";
 import { updateReadingAttempt } from "../../api/reading.js";
 import { useReadingCommand } from "../../hooks/useReadingCommand.js";
 import { Chip, ChipRow } from "../blocks/index.js";
+import AddToProfile from "../profile/AddToProfile.jsx";
 
 // "How was it?": three private reactions as chips. One tap saves at once, another chip changes it, the pressed one clears it.
 // Nobody else ever sees them. The heading takes focus when a finish has just happened (`headingRef`).
@@ -24,5 +25,6 @@ export default function ReadingReaction({ entry, attempt, readOnly, minVersion =
       {REACTIONS.map(([value, label]) => <Chip key={value} selected={shown === value} disabled={readOnly || command.pending} onClick={() => pick(value)}>{label}</Chip>)}
     </ChipRow>
     {command.error && <p role="alert" className="bvr-error">{command.error}</p>}
+    <AddToProfile bookId={entry.book_id} readOnly={readOnly} />
   </div>;
 }

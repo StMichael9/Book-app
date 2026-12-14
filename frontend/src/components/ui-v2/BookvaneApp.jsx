@@ -46,6 +46,7 @@ import { usePagePreload } from "./pagePreload.js";
 import "../../styles/ui-v2/search-suggest.css";
 import "../../styles/ui-v2/landing.css";
 import "../../styles/ui-v2/profile.css";
+import "../../styles/ui-v2/profile-page.css";
 
 const loadLibraryImportPage = () => import("../reading/imports/LibraryImportPage.jsx");
 const LibraryImportPage = lazy(loadLibraryImportPage);

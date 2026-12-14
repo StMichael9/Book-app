@@ -26,6 +26,7 @@ const test = base.extend({
       const body = ["POST", "PUT", "PATCH"].includes(method) ? route.request().postDataJSON() : null;
       state.requests.push({ path, method, body, year: url.searchParams.get("year") });
       if (path === "/events") return route.fulfill({ status: 204, body: "" });
+      if (path === "/me/bookcase") return route.fulfill({ status: 200, json: { on: false, pinned: false, pins_left: 3 } });
       if (path === "/auth/refresh") return reply(200, {});
       if (path === "/me/profile") return reply(200, { display_name: "Rae Fixture", bio: null, initials: "R", handle: null, profile_public: false, show_prompt: false, reading_since: 2026 });
       if (path === "/me/reading-capabilities") return reply(200, { enabled: true, writable: true, contract_version: 1, features: { reading_actions: true, library_import: true } });
@@ -186,6 +187,7 @@ test("Start reading on the book waiting longest starts it and opens it", async (
 
 test("the profile Overview links to the page", async ({ page, app: _app }) => {
   await page.goto("/profile");
+  await page.getByRole("button", { name: "Menu" }).click();
   await page.getByRole("link", { name: "Your reading life" }).click();
   await expect(page).toHaveURL(/\/reading-life$/);
 });

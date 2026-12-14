@@ -106,7 +106,7 @@ def _merge_batch(stage: Session, config: ImportConfig, neon: Session | None = No
     extras: dict[str, tuple[str | None, int | None]] = {}      # author key -> (bio, photo id) from the authors dump
     for source_id, author_key, name, bio, photo_id in author_rows:
         if name:
-            authors_by_work[source_id].append((author_key, name))
+            authors_by_work[source_id].append((author_key, cleaner.clean_author_name(name)))   # N1/N2: new names come in clean
             extras[author_key] = (bio, photo_id)
     for source_id, pairs in list(authors_by_work.items()):
         # One cleaner for every entry point: first-listed author, variants folded, publisher names dropped, at most three.

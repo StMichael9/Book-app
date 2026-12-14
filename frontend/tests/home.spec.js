@@ -692,7 +692,7 @@ test("a book that is lent out is left out of Suggested, and a pinned lent book o
   app.pins = [pin(1), pin(2)];
   await page.reload();
   const pinned = upNextOf(page).locator(".bvb-card--tile");
-  await expect(pinned).toHaveCount(6); // two pins, then the row is filled from the suggestions
+  await expect(pinned).toHaveCount(2); // the two pins only: Pinned never mixes in suggestions
   await expect(pinned.first()).toContainText(TITLES[0]);
   await expect(upNextOf(page).getByRole("button", { name: /^Start reading/ })).toHaveCount(0);
 });
@@ -930,14 +930,15 @@ for (const width of [390, 320]) test(`Up next loading covers stay inside the pag
   library.release();
 });
 
-test("on the green band the header avatar reads against it (3:1)", async ({ page, app: _app }) => {
+test("on the green band the header avatar keeps its own colour and a cream ring reads against the band (3:1)", async ({ page, app: _app }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/home");
   await expect(page.locator(".bv-header-avatar .bvb-avatar")).toBeVisible();
   const ratio = await page.evaluate(() => {
     const parse = value => value.match(/[\d.]+/g).slice(0, 3).map(Number);
     const lum = rgb => rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
-    const a = lum(parse(getComputedStyle(document.querySelector(".bv-header-avatar .bvb-avatar")).backgroundColor)), b = lum(parse(getComputedStyle(document.querySelector(".bv-header--band")).backgroundColor));
+    const ring = getComputedStyle(document.querySelector(".bv-header-avatar .bvb-avatar")).boxShadow;
+    const a = lum(parse(ring)), b = lum(parse(getComputedStyle(document.querySelector(".bv-header--band")).backgroundColor));
     return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
   });
   expect(ratio).toBeGreaterThanOrEqual(3);
