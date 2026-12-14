@@ -155,6 +155,31 @@ def new_book_year(work: dict | None, editions: list | None, doc: dict | None) ->
     return None
 
 
+def fallback_year(work: dict | None, editions: list | None, doc: dict | None) -> int | None:
+    """A year for a reader's book when `new_book_year` could not trust one (a reader's book is never refused): where the editions
+    cluster, else the earliest edition's date, else Open Library's own year unless it is a bare placeholder century (1800, 1900).
+    The caller marks the value for review."""
+    fact = work_year(work, editions, doc)
+    if fact.suggestion:
+        return fact.suggestion
+    years = _edition_years(editions)
+    if years:
+        return min(years)
+    raw = _int((doc or {}).get("first_publish_year"))
+    return raw if raw and FIRST_YEAR <= raw <= LAST_YEAR and raw % 100 else None
+
+
+def fallback_pages(editions: list | None, doc: dict | None) -> int | None:
+    """A page count for a reader's book when `work_pages` could not trust one: the scanned edition's own count, else Open Library's
+    typical length. The caller marks the value for review."""
+    for edition in editions or []:
+        pages = _int((edition or {}).get("number_of_pages"))
+        if pages and pages > 0:
+            return pages
+    pages = _int((doc or {}).get("number_of_pages_median"))
+    return pages if pages and pages > 0 else None
+
+
 # --- pages ------------------------------------------------------------------------------------------------------------------
 
 def work_pages(work: dict | None, editions: list | None, doc: dict | None, *, genres=()) -> Fact:
