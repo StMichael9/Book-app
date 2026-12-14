@@ -125,7 +125,7 @@ jobs:
             --popularity-json /tmp/popularity.json --api-descriptions "$API_DESCRIPTIONS" \
             --out /tmp/clean/changes.json --report /tmp/clean/report.md $extra
           cat /tmp/clean/report.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: catalogue-clean-${{ github.run_id }}
           path: /tmp/clean

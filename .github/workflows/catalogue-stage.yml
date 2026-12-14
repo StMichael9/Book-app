@@ -127,7 +127,7 @@ jobs:
             --out /tmp/batch/batch.json --report /tmp/batch/report.md
           cp /tmp/import.log /tmp/batch/import.log
           cat /tmp/batch/report.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: catalogue-batch-${{ github.run_id }}
           path: /tmp/batch
