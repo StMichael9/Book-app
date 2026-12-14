@@ -801,11 +801,14 @@ test("the Menu sheet holds Settings, Your reading life and Make public (the same
 
 test("the ring around the avatar is a Reading now button only when something is being read; the owner's rows open the reading page", async ({ page, app }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  app.readingNow = [{ entry_id: 41, book_id: 2, title: "Peril at End House", authors: [{ id: 1, name: "Fixture Author" }], cover_image_url: null }];
+  // The API sends authors as plain names, exactly as here.
+  app.readingNow = [{ entry_id: 41, book_id: 2, title: "Peril at End House", authors: ["Fixture Author"], cover_image_url: null }];
   await page.goto("/profile");
   await page.getByRole("button", { name: "Reading now" }).click();
   const sheet = page.getByRole("dialog", { name: "Reading now" });
   await expect(sheet.getByRole("link", { name: /Peril at End House/ })).toHaveAttribute("href", "/my-books/41");
+  await expect(sheet.getByRole("link", { name: /Peril at End House/ })).toContainText("Fixture Author"); // the API sends plain names
+  await expect(sheet.getByText("Author not listed")).toHaveCount(0);
 });
 
 test("Show what I'm reading is a switch in Edit profile that saves at once, apart from Save, and says so when it fails", async ({ page, app }) => {
