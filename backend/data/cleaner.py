@@ -78,7 +78,9 @@ _NAME_SUFFIXES = frozenset("jr sr ii iii iv v phd md esq dds dvm".split())
 _NAME_TITLES = frozenset("baron baroness lord lady sir earl duke duchess count countess viscount mrs mr ms dr saint st pope prince "
                          "princess king queen emperor".split())
 _NAME_ORGS = frozenset("institute inc ltd firm school society university press company association council committee department "
-                       "foundation museum library college agency bureau corporation corp group club magazine editors staff".split())
+                       "foundation museum library college agency bureau corporation corp group club magazine editors staff "
+                       "conference workshop symposium congress seminar meeting colloquium convegno".split())
+_DEGREES = frozenset("phd md mba dr prof privdoz".split())
 _DESCRIPTORS = frozenset("""historian chef editor conflated firm spirit investigator author writer novelist poet illustrator translator
     photographer journalist professor physician physicist economist psychologist biographer playwright composer artist musician actor
     actress director producer politician columnist cartoonist critic lawyer attorney scientist engineer pseudonym pseud ed eds comp
@@ -88,11 +90,20 @@ _BRACKET = re.compile(r"\(([^()]*)\)")
 _DATE_LIKE = re.compile(r"^[\s\d?.,;:/c\-\u2013\u2014a-z]*\d{3,4}[\s\d?.,;:/\-\u2013\u2014a-z]*$", re.IGNORECASE)
 _NAME_TOKEN = re.compile(r"[^\W\d_][^\s,]*|\d+")
 NAME_SKIPS = ("unknown_bracket", "empty_after_bracket", "suffix", "title_word", "organisation", "list_of_people",
-              "given_part_length", "more_than_one_comma", "no_surname")
+              "given_part_length", "more_than_one_comma", "no_surname", "degree")
 
 
 def _has_word(tokens: list[str], words: frozenset[str]) -> bool:
     return any(t in words for t in tokens)
+
+
+def _whole_tokens(text_: str) -> list[str]:
+    """Space-separated tokens, casefolded, without surrounding punctuation: "Ltd." -> "ltd", but "Pope-Hennessy" stays one token."""
+    return [t for t in (w.strip(".,;:()[]\"'").casefold() for w in text_.split()) if t]
+
+
+def _degree_tokens(text_: str) -> list[str]:
+    return [re.sub(r"[.\-]", "", t) for t in _whole_tokens(re.sub(r",", " ", text_))]
 
 
 def _is_latin_free(text_: str) -> bool:
@@ -117,6 +128,8 @@ def _strip_brackets(name: str) -> tuple[str, str | None]:
         elif after:                                                       # in the middle: "H. M. (Helen Mary) Hoover"
             lead = re.findall(r"[^\W_]+", before)
             drop = bool(lead) and all(len(w) <= 2 for w in lead) and _initials(inner.split()).startswith(_initials(lead))
+            if not drop and len(inner.split()) == 1 and lead and not _has_word(_whole_tokens(before + " " + after), _NAME_ORGS):
+                drop = True                                               # "Alan L. (Lincoln) Ryave", "Patricia (Trish) A. Hatch"
         else:                                                             # at the end: "Michael Dobbs (historian)"
             drop = bool(words) and (all(w in _DESCRIPTORS for w in words) or inner == inner.lower())
         if not drop:
@@ -136,16 +149,18 @@ def _given_surname(name: str) -> tuple[str, str | None]:
     if not surname or not given:
         return name, "no_surname"
     s_tokens, g_tokens = name_tokens(surname), name_tokens(given)
+    whole = _whole_tokens(name)
+    if _has_word(whole, _NAME_ORGS):
+        return name, "organisation"            # a conference, press or firm is never reordered
     if _has_word(g_tokens, _NAME_SUFFIXES) or _has_word(s_tokens, _NAME_SUFFIXES):
         return name, "suffix"
-    if _has_word(g_tokens + s_tokens, _NAME_TITLES):
+    if _has_word(whole, _NAME_TITLES):         # whole space-separated tokens: "Pope-Hennessy" is not "Pope"
         return name, "title_word"
-    if _has_word(g_tokens + s_tokens, _NAME_ORGS):
-        return name, "organisation"
     if re.search(r"&|\band\b|;|/", name, re.IGNORECASE):
         return name, "list_of_people"
     if not 1 <= len(_NAME_TOKEN.findall(given)) <= 4:
         return name, "given_part_length"
+    given = " ".join(t[:-1] if t.endswith(".") and sum(c.isalpha() for c in t) > 1 else t for t in given.split())   # "Claude." -> "Claude", "L." stays
     return " ".join(f"{given} {surname}".split()), None
 
 
@@ -153,6 +168,8 @@ def fix_author_name(name: str | None) -> tuple[str, list[str], str | None]:
     """(clean name, rules applied, skip reason). N2 (brackets) runs before N1 ("Surname, Given"). A skip leaves the name as it was
     given (after N2 if only N1 was skipped). `rules` is [] when nothing changed."""
     original = " ".join(unicodedata.normalize("NFKC", name or "").split())
+    if _has_word(_degree_tokens(original), _DEGREES):
+        return original, [], "degree"           # "Dianne, Ph.D. Bradley": a degree or honorific anywhere, never touched
     value, rules, skip = original, [], None
     if "(" in value:
         stripped, skip = _strip_brackets(value)

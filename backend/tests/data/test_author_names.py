@@ -31,6 +31,13 @@ def fix(app_modules):
     ("H. M. (Helen Mary) Hoover", "H. M. Hoover", ["N2"]),
     ("Haruki Murakami (村上 春樹)", "Haruki Murakami", ["N2"]),
     ("Campbell, John L. (Investigator)", "John L. Campbell", ["N2", "N1"]),     # N2 first, then N1
+    ("Collin, Claude.", "Claude Collin", ["N1"]),                                # a trailing period on a name word goes ...
+    ("Li, Bihua.", "Bihua Li", ["N1"]),
+    ("Gazzaniga, John L.", "John L. Gazzaniga", ["N1"]),                         # ... an initial keeps its period
+    ("Pope-Hennessy, James.", "James Pope-Hennessy", ["N1"]),                    # title words are whole tokens, not hyphen parts
+    ("Alan L. (Lincoln) Ryave", "Alan L. Ryave", ["N2"]),                        # a one-word bracket between name tokens
+    ("Patricia (Trish) A. Hatch", "Patricia A. Hatch", ["N2"]),
+    ("Bob (Robert) Smith", "Bob Smith", ["N2"]),
     ("Carr, John Dickson (1906-1977)", "John Dickson Carr", ["N2", "N1"]),
 ])
 def test_the_rules_rewrite_these_names(fix, raw, expected, rules):
@@ -48,7 +55,20 @@ def test_the_rules_rewrite_these_names(fix, raw, expected, rules):
     ("Smith & Jones, Bob", "list_of_people"),
     ("Smith, Anna and Bob", "list_of_people"),
     ("Smith, A B C D E", "given_part_length"),
-    ("Bob (Robert) Smith", "unknown_bracket"),
+    ("Dianne, Ph.D. Bradley", "degree"),
+    ("Smith, John MD", "degree"),
+    ("Dr. Jane Roe", "degree"),
+    ("Roe, Prof. Jane", "degree"),
+    ("Roe, Priv.-Doz. Jane", "degree"),
+    ("Jones, John MBA", "degree"),
+    ("Smith, Pope John", "title_word"),
+    ("International Conference, ITS", "organisation"),
+    ("Workshop on Words, Ann", "organisation"),
+    ("Acme, Symposium", "organisation"),
+    ("Acme Congress, Ltd", "organisation"),
+    ("Acme, Inc", "organisation"),
+    ("Acme, LTD.", "organisation"),
+    ("Convegno, Ann", "organisation"),
     ("Doyle, Arthur Conan (Sir)", "unknown_bracket"),
     ("(editor)", "empty_after_bracket"),
     ("X (editor)", "empty_after_bracket"),
@@ -261,3 +281,12 @@ def test_a_staged_batch_loads_clean_author_names(db_session, app_modules):
         db_session.execute(text("DELETE FROM books WHERE source_id = '/works/OL990077W'"))
         db_session.execute(text("DELETE FROM authors WHERE name IN ('Ada Quill', 'Ben Rowe')"))
         db_session.commit()
+
+
+def test_a_conference_with_a_bracket_is_never_reordered_and_the_script_leaves_it_alone(fix, world):
+    raw = "International Conference, ITS (4th 1998)"
+    new, rules, skip = fix(raw)
+    assert skip == "organisation" and new == "International Conference, ITS" and "N1" not in rules     # at most the bracket goes
+    a = world.author(raw)
+    report = world.go(apply=True, tag="t-conf")
+    assert report["counts"]["renamed"] == 0 and report["counts"]["skip_reasons"] == {"organisation": 1} and world.row(a)[0] == raw
