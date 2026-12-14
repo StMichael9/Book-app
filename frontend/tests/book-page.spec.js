@@ -21,6 +21,13 @@ const test = base.extend({
       if (path === "/events") return route.fulfill({ status: 204, body: "" });
       if (path === "/me/lists") return reply(200, []);
       if (path === "/me/up-next") return reply(200, []);
+      // The reader's bookcase (13 Dec profile rebuild): id -> pinned.
+      state.bookcase ??= new Map();
+      if (path === "/me/bookcase") { const id = Number(url.searchParams.get("book_id")); return reply(200, { on: state.bookcase.has(id), pinned: Boolean(state.bookcase.get(id)), pins_left: 3 - [...state.bookcase.values()].filter(Boolean).length }); }
+      if (path === "/me/bookcase/books" && method === "POST") { for (const id of body.book_ids) state.bookcase.set(id, false); return reply(200, { total: state.bookcase.size }); }
+      const caseMatch = path.match(/^\/me\/bookcase\/books\/(\d+)(\/pin)?$/);
+      if (caseMatch && method === "DELETE") { state.bookcase.delete(Number(caseMatch[1])); return route.fulfill({ status: 204, body: "" }); }
+      if (caseMatch && method === "PUT") { state.bookcase.set(Number(caseMatch[1]), body.pinned); return reply(200, { pinned: body.pinned }); }
       if (path === "/me/loans") return reply(200, { items: [] });
       if (path === "/health") return reply(200, { status: "ok" });
       if (path === "/auth/refresh") return reply(state.authenticated ? 200 : 401, state.authenticated ? {} : { detail: "Not signed in" });
@@ -65,7 +72,7 @@ const moreBy = page => page.locator(".bv-more-by");
 const visibleItems = page => moreBy(page).locator("li").evaluateAll(nodes => nodes.filter(node => node.getBoundingClientRect().height > 0).length);
 
 const menuOf = page => page.getByRole("button", { name: /^Options for / });
-const ORDER = ["Add to list", "Pin to Up next", "Lend this book", "I borrowed this", "Share"];
+const ORDER = ["Add to list", "Add to your profile", "Pin to Up next", "Lend this book", "I borrowed this", "Share"];
 
 test("1440: the cover and identity sit in the 280px left column; actions, About this book and Get a copy in the content column", async ({ page, app }) => {
   await setup(page, app);
@@ -119,6 +126,39 @@ test("the ⋯ menu holds Add to list, Pin to Up next, Lend this book, I borrowed
   await expect(menuOf(page)).toBeFocused();
 });
 
+test("the ⋯ menu adds the book to your profile, then offers Pin to your profile (a checkbox) and Remove from your profile", async ({ page, app }) => {
+  await setup(page, app);
+  app.wanted = new Set([1]);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/book/1");
+  await expect(page.locator("[data-shelf=want]")).toHaveAttribute("aria-pressed", "true");
+  await menuOf(page).click();
+  await page.getByRole("menuitem", { name: "Add to your profile" }).click();
+  await expect.poll(() => app.bookcase.has(1)).toBe(true);
+  await menuOf(page).click();
+  const pin = page.getByRole("menuitemcheckbox", { name: "Pin to your profile" });
+  await expect(pin).toHaveAttribute("aria-checked", "false");
+  await expect(page.getByRole("menuitem", { name: "Remove from your profile" })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "Add to your profile" })).toHaveCount(0);
+  await pin.click();
+  await expect.poll(() => app.bookcase.get(1)).toBe(true);
+  await menuOf(page).click();
+  await expect(page.getByRole("menuitemcheckbox", { name: "Pin to your profile" })).toHaveAttribute("aria-checked", "true");
+  await page.getByRole("menuitem", { name: "Remove from your profile" }).click();
+  await expect.poll(() => app.bookcase.has(1)).toBe(false);
+});
+
+test("a book with three pinned already has no Pin to your profile, but can still be removed", async ({ page, app }) => {
+  await setup(page, app);
+  app.wanted = new Set([1]); app.bookcase = new Map([[1, false], [2, true], [3, true], [4, true]]);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/book/1");
+  await expect(page.locator("[data-shelf=want]")).toHaveAttribute("aria-pressed", "true");
+  await menuOf(page).click();
+  await expect(page.getByRole("menuitem", { name: "Remove from your profile" })).toBeVisible();
+  await expect(page.getByRole("menuitemcheckbox", { name: "Pin to your profile" })).toHaveCount(0);
+});
+
 test("signed out, the ⋯ menu holds only Share; a book that is not owned has no Lend this book", async ({ page, app }) => {
   await setup(page, app, { signedIn: false });
   await page.goto("/book/1");
@@ -129,7 +169,7 @@ test("signed out, the ⋯ menu holds only Share; a book that is not owned has no
   await page.goto("/book/1");
   await expect(page.locator("[data-shelf=want]")).toHaveAttribute("aria-pressed", "true");
   await menuOf(page).click();
-  await expect(page.getByRole("menuitem")).toHaveText(["Add to list", "Pin to Up next", "I borrowed this", "Share"]);
+  await expect(page.getByRole("menuitem")).toHaveText(["Add to list", "Add to your profile", "Pin to Up next", "I borrowed this", "Share"]);
 });
 
 test("on a phone the ⋯ opens a sheet of the same rows; Want to read is full width and the cover is centred", async ({ page, app }) => {

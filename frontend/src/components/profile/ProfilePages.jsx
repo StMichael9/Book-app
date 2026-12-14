@@ -16,7 +16,7 @@ import { collapse, expand, slideFrom } from "./motion.js";
 import { useProfile } from "./profileState.js";
 import { MONTHS } from "./shelfData.js";
 import { Failed, NotFound, useLoad, useNoIndex } from "./profileUi.jsx";
-import { PrivateCard, ProfileScreen, ProfileSkeleton } from "./ProfileScreen.jsx";
+import { OwnMenuBar, PrivateCard, ProfileScreen, ProfileSkeleton } from "./ProfileScreen.jsx";
 import { countsOf, readingNowOf, useBookcaseFeed } from "./profileData.js";
 
 const books = count => `${count} ${count === 1 ? "book" : "books"}`;
@@ -35,8 +35,8 @@ export function ProfileHubPage() {
   const { profile, loading, failed, reload } = useProfile();
   const lists = useLoad(getLists);
   const feed = useBookcaseFeed(getBookcase);
-  if (failed) return <section className="bv-container"><div className="bv-profile"><Failed retry={reload}>We couldn’t load your profile.</Failed></div></section>;
-  if (loading || !profile?.reading_since) return <section className="bv-container"><ProfileSkeleton colour={profile?.avatar_color} /></section>;
+  if (failed) return <section className="bv-container"><div className="bv-profile"><OwnMenuBar /><Failed retry={reload}>We couldn’t load your profile.</Failed></div></section>;
+  if (loading || !profile?.reading_since) return <section className="bv-container"><ProfileSkeleton own colour={profile?.avatar_color} /></section>;
   return <section className="bv-container"><ProfileScreen own person={profile} handle={profile.handle} counts={countsOf(profile, lists.data)} readingNow={readingNowOf(profile)}
     lists={Array.isArray(lists.data) ? lists.data : undefined} listLink={item => `/profile/lists/${item.id}`} bookcase={feed} signedIn>
     {lists.error && <Failed retry={lists.retry}>We couldn’t load your lists.</Failed>}</ProfileScreen></section>;
@@ -194,17 +194,20 @@ function GuestLine() {
 export function PublicProfilePage({ handle: given, notFound }) {
   useNoIndex();
   const params = useParams(), handle = given || params.handle, auth = useAuth();
-  const { profile } = useProfile();
   const load = useLoad(() => getPublicProfile(handle));
-  const page = load.data;
-  const feed = useBookcaseFeed(offset => getPublicBookcase(handle, offset), page && !page.private ? page.bookcase || { books: [], total: 0 } : null);
   if (load.error) return load.error.status === 404 ? <NotFound page={notFound} /> : <section className="bv-container"><div className="bv-profile"><Failed retry={load.retry}>We couldn’t load this profile.</Failed></div></section>;
+  const page = load.data;
   if (!page) return <section className="bv-container"><ProfileSkeleton /></section>;
-  const signedIn = auth.isAuthenticated;
-  if (page.private) return <section className="bv-container"><PrivateCard person={page} handle={page.handle || handle} signedIn={signedIn} /></section>;
-  const own = profile?.handle === handle;
-  return <section className="bv-container"><ProfileScreen person={page} handle={handle} counts={countsOf(page, page.lists)} readingNow={readingNowOf(page)}
-    lists={page.lists || []} listLink={item => `/u/${handle}/lists/${item.id}`} bookcase={feed} signedIn={signedIn} selfView={own} /></section>;
+  if (page.private) return <section className="bv-container"><PrivateCard person={page} handle={page.handle || handle} signedIn={auth.isAuthenticated} /></section>;
+  return <section className="bv-container"><PublicBody page={page} handle={handle} signedIn={auth.isAuthenticated} /></section>;
+}
+
+// Mounted once the page has arrived, so the bookcase starts from the first 30 books that came with it.
+function PublicBody({ page, handle, signedIn }) {
+  const { profile } = useProfile();
+  const feed = useBookcaseFeed(offset => getPublicBookcase(handle, offset), page.bookcase || { books: [], total: 0 });
+  return <ProfileScreen person={page} handle={handle} counts={countsOf(page, page.lists)} readingNow={readingNowOf(page)} lists={page.lists || []}
+    listLink={item => `/u/${handle}/lists/${item.id}`} bookcase={feed} signedIn={signedIn} selfView={profile?.handle === handle} />;
 }
 
 export function PublicListPage({ notFound }) {

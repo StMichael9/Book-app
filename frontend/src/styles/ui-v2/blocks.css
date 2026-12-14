@@ -315,7 +315,8 @@
 
 .bv-root .bvb-case { display: grid; gap: var(--bv-space-6); padding-inline: var(--bv-space-4); }
 .bv-root .bvb-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--bv-space-3); align-items: end; margin: 0; padding: 0 var(--bv-space-2); list-style: none; border-bottom: var(--bv-shelf) solid var(--bv-ink); box-shadow: var(--bv-ledge); }
-.bv-root .bvb-shelf-book { position: relative; --bvb-cover-w: 100%; min-width: 0; }
+.bv-root .bvb-shelf-book { position: relative; min-width: 0; }
+.bv-root .bvb-shelf-book .bvb-cover--m { --bvb-cover-w: 100%; }
 .bv-root .bvb-shelf-book > a { display: block; border-radius: var(--bv-r-cover); }
 .bv-root .bvb-pin { position: absolute; top: var(--bv-space-1); right: var(--bv-space-1); display: grid; place-items: center; width: var(--bv-pin); height: var(--bv-pin); border-radius: 50%; background: var(--bv-paper); color: var(--bv-ink); box-shadow: var(--bv-shadow-cover); }
 .bv-root .bvb-pin svg { width: var(--bv-space-3); height: var(--bv-space-3); }

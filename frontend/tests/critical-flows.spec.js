@@ -44,6 +44,7 @@ const test = base.extend({
       const reply = (status, json, headers) => route.fulfill({ status, json, headers });
       if (path === "/me/reading-capabilities") return reply(200, { enabled: false, contract_version: 1 });
       if (path === "/events") return route.fulfill({ status: 204, body: "" });
+      if (path === "/me/bookcase") return route.fulfill({ status: 200, json: { on: false, pinned: false, pins_left: 3 } });
       if (path === "/auth/refresh") {
         const denied = !state.authenticated || state.refreshFails;
         if (state.holdRefresh) await state.holdRefresh;
@@ -465,6 +466,7 @@ test("registration, onboarding, logout and protected routes remain connected", a
   await page.getByRole("link", { name: "Back", exact: true }).click();
   await expect(page).toHaveURL(/\/welcome$/);
   await page.getByRole("link", { name: "Your profile", exact: true }).click();
+  await page.getByRole("button", { name: "Menu" }).click();
   await page.getByRole("link", { name: "Settings", exact: true }).click();
   await page.getByRole("button", { name: "Sign out", exact: true }).click();
   await expect(page).toHaveURL(/\/$/);

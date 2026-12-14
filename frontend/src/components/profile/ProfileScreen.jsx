@@ -20,7 +20,7 @@ function Counts({ counts, own }) {
   return <ul className="bvp-counts">
     <li><b>{counts.books}</b> <span>{counts.books === 1 ? "book" : "books"}</span></li>
     <li><b>{counts.lists}</b> <span>{counts.lists === 1 ? "list" : "lists"}</span></li>
-    <li>{own ? <Link to="/reading-life">{read}</Link> : read}</li></ul>;
+    <li>{own ? <Link className="bvp-count-link" to="/reading-life">{read}</Link> : read}</li></ul>;
 }
 
 function ReadingNowSheet({ items, own, open, onClose }) {
@@ -140,8 +140,15 @@ function BookcaseSection({ own, feed, onAdd }) {
   </section>;
 }
 
-export function ProfileSkeleton({ colour }) {
-  return <section className="bvp bvp--loading" aria-busy="true" aria-label="Profile"><p className="bv-sr-only" role="status">Loading…</p>
+// While the reader's own page loads, or if it can't: the Menu is still there, so Settings (and Sign out inside it) is never out of reach.
+export function OwnMenuBar() {
+  const [open, setOpen] = useState(false);
+  return <div className="bvp-fallback"><span className="bvp-bar-end"><Button kind="icon" clear aria-label="Menu" onClick={() => setOpen(true)}><MenuIcon aria-hidden="true" /></Button></span>
+    <Sheet open={open} onClose={() => setOpen(false)} title="Menu"><ListRows><ListRow title="Settings" chevron to="/settings" /><ListRow title="Your reading life" chevron to="/reading-life" /></ListRows></Sheet></div>;
+}
+
+export function ProfileSkeleton({ colour, own = false }) {
+  return <section className="bvp bvp--loading" aria-busy="true" aria-label="Profile">{own && <OwnMenuBar />}<p className="bv-sr-only" role="status">Loading…</p>
     <header className="bvp-head"><div className="bvp-ring"><span className="bvb-ring"><PersonAvatar person={{ avatar_color: colour }} size="profile" /></span></div>
       <div className="bvp-counts" aria-hidden="true"><i className="bvb-bar" /><i className="bvb-bar" /><i className="bvb-bar" /></div>
       <div className="bvp-name" aria-hidden="true"><i className="bvb-bar" /></div></header>
