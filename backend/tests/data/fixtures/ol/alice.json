@@ -1,0 +1,2900 @@
+{
+ "doc": {
+  "author_key": [
+   "OL22098A"
+  ],
+  "author_name": [
+   "Lewis Carroll"
+  ],
+  "cover_i": 10527843,
+  "edition_count": 3549,
+  "first_publish_year": 1865,
+  "key": "/works/OL138052W",
+  "language": [
+   "slo",
+   "heb",
+   "kor",
+   "srp",
+   "chi",
+   "lad",
+   "por",
+   "guj",
+   "lat",
+   "bel",
+   "epo",
+   "hrv",
+   "fin",
+   "cat",
+   "tur",
+   "fry",
+   "fre",
+   "haw",
+   "ger",
+   "yid",
+   "kaz",
+   "syr",
+   "cor",
+   "sco",
+   "ceb",
+   "tel",
+   "gle",
+   "dut",
+   "swa",
+   "kir",
+   "lav",
+   "spa",
+   "wel",
+   "ita",
+   "und",
+   "bre",
+   "swe",
+   "gre",
+   "eng",
+   "cze",
+   "rus",
+   "ukr",
+   "crp",
+   "alt",
+   "ara",
+   "jpn",
+   "orm",
+   "hun",
+   "bul",
+   "dan",
+   "pol"
+  ],
+  "number_of_pages_median": 133,
+  "publish_year": [
+   1865,
+   1866,
+   1867,
+   1869,
+   1870,
+   1872,
+   1885,
+   1886,
+   1888,
+   1890,
+   1893,
+   1895,
+   1897,
+   1898,
+   1899,
+   1900,
+   1901,
+   1902,
+   1903,
+   1904,
+   1905,
+   1906,
+   1907,
+   1908,
+   1909,
+   1910,
+   1911,
+   1913,
+   1914,
+   1915,
+   1916,
+   1917,
+   1918,
+   1919,
+   1920,
+   1921,
+   1922,
+   1923,
+   1924,
+   1925,
+   1926,
+   1927,
+   1928,
+   1929,
+   1930,
+   1931,
+   1932,
+   1937,
+   1938,
+   1939,
+   1940,
+   1941,
+   1942,
+   1943,
+   1944,
+   1945,
+   1946,
+   1947,
+   1948,
+   1949,
+   1950,
+   1951,
+   1952,
+   1953,
+   1954,
+   1955,
+   1956,
+   1957,
+   1958,
+   1960,
+   1961,
+   1962,
+   1963,
+   1964,
+   1965,
+   1966,
+   1967,
+   1968,
+   1969,
+   1970,
+   1971,
+   1972,
+   1973,
+   1974,
+   1975,
+   1976,
+   1977,
+   1978,
+   1979,
+   1980,
+   1981,
+   1982,
+   1983,
+   1984,
+   1985,
+   1986,
+   1987,
+   1988,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2026
+  ],
+  "ratings_count": 240,
+  "subject": [
+   "Alice (fictitious character : carroll), fiction",
+   "British and irish fiction (fictional works by one author)",
+   "Fiction, fantasy, general",
+   "JUVENILE FICTION",
+   "Fantasy & Magic",
+   "Imagination & Play",
+   "adventure and adventurers, fiction",
+   "anthropomorphism",
+   "children's literature, english",
+   "children's stories, english",
+   "cuentos infantiles ingleses",
+   "curiosidad",
+   "curiosidad en los niños",
+   "curiosity in children",
+   "english fantastic fiction",
+   "fantasy in fiction",
+   "fantasy  magic",
+   "ficción juvenil",
+   "fiction",
+   "girls, fiction",
+   "literary nonsense",
+   "lugares imaginarios",
+   "niñas",
+   "novela fantástica",
+   "novela juvenil",
+   "open library staff picks",
+   "reading materials",
+   "short novel",
+   "texts",
+   "Alice (Fictitious character : Carroll)",
+   "English language, textbooks for foreign speakers",
+   "Fantastique",
+   "Enfants",
+   "Affirmation de soi",
+   "Spanish language materials",
+   "Alicia (Personaje literario : Carroll)",
+   "Spanish language",
+   "nyt:chapter-books=2010-02-21",
+   "New York Times bestseller",
+   "Literatura infanto-juvenil",
+   "Literatura inglesa",
+   "Carroll, lewis, 1832-1898",
+   "Children's literature, history and criticism",
+   "Children, books and reading",
+   "Crocheting",
+   "Fiction, general",
+   "Fantasy fiction, history and criticism",
+   "Imagination",
+   "Textbooks for foreign speakers",
+   "Readers for new literates",
+   "High interest-low vocabulary books",
+   "Science fiction",
+   "CUENTO INFANTIL INGLES",
+   "History and criticism",
+   "Translations into Irish",
+   "Irish literature",
+   "Swahili language",
+   "Ficc ʹa o (ge nero)",
+   "Shi jie wen xue",
+   "Xiao shuo",
+   "Fantasi a",
+   "Tong hua",
+   "Suo xie",
+   "Shao er du wu",
+   "Pin yin du wu",
+   "Children's stories, Chinese",
+   "Chinese language",
+   "Translations into Polish",
+   "Ying yu",
+   "Yu yan du wu",
+   "Decision making",
+   "Juvenile Wit and humor",
+   "Conduct of life",
+   "Illusion (Philosophy)",
+   "Innocence (Psychology)",
+   "Dreams",
+   "Courts and courtiers",
+   "Theft",
+   "Courts",
+   "Curiosité",
+   "Romans, nouvelles, etc. pour la jeunesse",
+   "Prise de décision",
+   "Humour pour la jeunesse",
+   "Morale pratique",
+   "Lieux imaginaires",
+   "Illusion (Philosophie)",
+   "Rêves",
+   "Cartes à jouer",
+   "Cours et courtisans",
+   "Croquet (Jeu)",
+   "Vol (Droit)",
+   "Tribunaux",
+   "Histoires pour enfants anglaises",
+   "Literature, collections",
+   "Fiction, short stories (single author)",
+   "Contes de fées",
+   "English fiction",
+   "Translations into Ladino",
+   "Nonsense literature",
+   "Fantasmes",
+   "Dinosaurier",
+   "Utdöda djur",
+   "Urtidsdjur",
+   "Forntiden",
+   "Geologi",
+   "Evolution",
+   "Jorden",
+   "Fantastiske fortællinger",
+   "Translations into Yiddish",
+   "Criticism and interpretation",
+   "History",
+   "Alice's adventures in Wonderland (Carroll, Lewis)",
+   "Alice in Wonderland;",
+   "North",
+   "Rural-urban migration",
+   "Russian language",
+   "Shorthand",
+   "Gregg",
+   "Roman anglais",
+   "Erwachsenwerden",
+   "Kultur",
+   "Logik",
+   "Mädchen",
+   "Philosophie",
+   "Reise",
+   "Sprache",
+   "Traumland",
+   "Paston grammmar school, Walsham, Eng",
+   "Translations from English",
+   "FICTION / Classics",
+   "FICTION / Fairy Tales, Folk Tales, Legends & Mythology",
+   "JUVENILE FICTION / Classics",
+   "Manuscripts",
+   "Facsimiles",
+   "Children's literature",
+   "Fantasía",
+   "Adventure stories",
+   "Adventure travel",
+   "Artists' illustrated books",
+   "Child and youth fiction",
+   "Croquet",
+   "Curiosity",
+   "English",
+   "English Adventure stories",
+   "English Fantasy fiction",
+   "English Fantasy literature",
+   "English Nonsense verses",
+   "Nonsense verses",
+   "Playing cards",
+   "Rabbits",
+   "Tea",
+   "Fairy tales",
+   "Girls",
+   "Illustrations",
+   "Imaginary places",
+   "Logic",
+   "Novela",
+   "Readers",
+   "Adventure and adventurers",
+   "Books and reading",
+   "Fantasy fiction",
+   "Legends",
+   "Children's fiction",
+   "Classics",
+   "English language",
+   "Mythical Animals",
+   "English literature",
+   "Classic Literature",
+   "Children's stories",
+   "Friendship",
+   "Animals",
+   "Children",
+   "Humorous stories",
+   "Fantasy",
+   "Humor",
+   "Juvenile literature"
+  ],
+  "title": "Alice's Adventures in Wonderland"
+ },
+ "editions": [
+  {
+   "covers": [
+    15277649
+   ],
+   "key": "/books/OL63030665M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1962",
+   "publishers": [
+    "Puffin"
+   ],
+   "title": "Alice's Adventures in Wonderland"
+  },
+  {
+   "isbn_13": [
+    "9782387740144"
+   ],
+   "key": "/books/OL62665698M",
+   "publish_date": "2026",
+   "publishers": [
+    "Polyglot Publishing"
+   ],
+   "title": "Alice au pays des merveilles"
+  },
+  {
+   "covers": [
+    15222709
+   ],
+   "isbn_13": [
+    "9789758686797"
+   ],
+   "key": "/books/OL61996158M",
+   "languages": [
+    {
+     "key": "/languages/tur"
+    }
+   ],
+   "number_of_pages": 160,
+   "physical_format": "Paperback",
+   "publish_date": "2015",
+   "publishers": [
+    "Norgunk Yayıncılık"
+   ],
+   "title": "Alice'in Harikalar Diyarındaki Maceraları"
+  },
+  {
+   "isbn_13": [
+    "9782070318643"
+   ],
+   "key": "/books/OL56779443M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2005",
+   "publishers": [
+    "Gallimard"
+   ],
+   "title": "Les Aventures d'Alice au pays des merveilles"
+  },
+  {
+   "covers": [
+    14572004
+   ],
+   "isbn_13": [
+    "9780575032637"
+   ],
+   "key": "/books/OL50564846M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Hardcover",
+   "publish_date": "1984",
+   "publishers": [
+    "Gollancz"
+   ],
+   "title": "Alice's Adventures in Wonderland"
+  },
+  {
+   "covers": [
+    14572003
+   ],
+   "isbn_13": [
+    "9780575043329"
+   ],
+   "key": "/books/OL50564845M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 158,
+   "physical_format": "Paperback",
+   "publish_date": "1988",
+   "publishers": [
+    "Lynx Books"
+   ],
+   "title": "Alice's Adventures in Wonderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "by_statement": "with forty-two illustrations by John Tenniel",
+   "key": "/books/OL50383225M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1984",
+   "title": "Alice's adventures in Wonderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798680608630"
+   ],
+   "key": "/books/OL49093516M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice's Abenteuer Im Wunderland : Spezielle Anmerkungen Von"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798745916717"
+   ],
+   "key": "/books/OL48867221M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice's Adventures"
+  },
+  {
+   "key": "/books/OL48583198M",
+   "publish_date": "1982",
+   "title": "Alice's adventures in Wonderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "covers": [
+    14187815
+   ],
+   "isbn_13": [
+    "9783955630034"
+   ],
+   "key": "/books/OL47567415M",
+   "number_of_pages": 200,
+   "physical_format": "paperback",
+   "publish_date": "Dec 16, 2013",
+   "publishers": [
+    "Leseklassiker"
+   ],
+   "title": "Alice's Abenteuer im Wunderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    },
+    {
+     "key": "/authors/OL1019457A"
+    }
+   ],
+   "covers": [
+    14134394
+   ],
+   "isbn_13": [
+    "9781175386939"
+   ],
+   "key": "/books/OL47519071M",
+   "number_of_pages": 202,
+   "physical_format": "paperback",
+   "publish_date": "Aug 16, 2011",
+   "publishers": [
+    "Nabu Press"
+   ],
+   "title": "Alice's Abenteuer im Wunderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "covers": [
+    14144071
+   ],
+   "isbn_13": [
+    "9783955074753"
+   ],
+   "key": "/books/OL47527862M",
+   "number_of_pages": 200,
+   "physical_format": "paperback",
+   "publish_date": "Dec 02, 2012",
+   "publishers": [
+    "DOGMA"
+   ],
+   "title": "Alice's Abenteuer Im Wunderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "covers": [
+    13986201
+   ],
+   "isbn_13": [
+    "9781452876184"
+   ],
+   "key": "/books/OL47390385M",
+   "number_of_pages": 124,
+   "physical_format": "paperback",
+   "publish_date": "May 22, 2010",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Alice's Abenteuer im Wunderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "covers": [
+    13912161
+   ],
+   "isbn_13": [
+    "9783640213337"
+   ],
+   "key": "/books/OL47328197M",
+   "number_of_pages": 142,
+   "physical_format": "paperback",
+   "publish_date": "Nov 18, 2008",
+   "publishers": [
+    "GRIN Publishing"
+   ],
+   "title": "Alice's Abenteuer im Wunderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "covers": [
+    13886898
+   ],
+   "isbn_13": [
+    "9789388318457"
+   ],
+   "key": "/books/OL47325087M",
+   "number_of_pages": 94,
+   "physical_format": "paperback",
+   "publish_date": "May 08, 1997",
+   "publishers": [
+    "Hawk Press"
+   ],
+   "title": "Alice's Adevnture in the Wonderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "covers": [
+    13779705
+   ],
+   "isbn_13": [
+    "9783753405728"
+   ],
+   "key": "/books/OL47313736M",
+   "number_of_pages": 106,
+   "physical_format": "paperback",
+   "publish_date": "Feb 03, 2021",
+   "publishers": [
+    "Books on Demand"
+   ],
+   "title": "Alice's Abenteuer im Wunderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "covers": [
+    13816139
+   ],
+   "isbn_13": [
+    "9783737201438"
+   ],
+   "key": "/books/OL47316948M",
+   "number_of_pages": 200,
+   "physical_format": "paperback",
+   "publish_date": "Jul 03, 2014",
+   "publishers": [
+    "Vero Verlag GmbH & Co.KG",
+    "Vero Verlag"
+   ],
+   "title": "Alice's Abenteuer im Wunderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    },
+    {
+     "key": "/authors/OL3810645A"
+    }
+   ],
+   "covers": [
+    13571889
+   ],
+   "isbn_13": [
+    "9781473306929"
+   ],
+   "key": "/books/OL47162188M",
+   "number_of_pages": 338,
+   "physical_format": "paperback",
+   "publish_date": "May 27, 2015",
+   "publishers": [
+    "Pook Press"
+   ],
+   "title": "Alice's Adventures in Wonderland - With 48 Coloured Plates by Margaret W. Tarrant"
+  },
+  {
+   "covers": [
+    14553551
+   ],
+   "key": "/books/OL46874363M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 164,
+   "physical_format": "hardcover",
+   "publish_date": "xxx",
+   "publishers": [
+    "Thomas Nelson and Sons Ltd"
+   ],
+   "title": "Alice's Adventures In Wonderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9993044A"
+    },
+    {
+     "key": "/authors/OL4477238A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798845807625"
+   ],
+   "key": "/books/OL46710942M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice's Abenteuer Im Wunderland / Aventures d'Alice Au Pays des Merveilles"
+  },
+  {
+   "covers": [
+    14651246,
+    14614977,
+    14553564
+   ],
+   "key": "/books/OL45637056M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 198,
+   "physical_format": "hardcover",
+   "publish_date": "1928",
+   "publishers": [
+    "John Lane the Bodley Head Ltd"
+   ],
+   "title": "Alice's Adventures in Wonderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798744163631"
+   ],
+   "key": "/books/OL42548720M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice's Adventures"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798558017625"
+   ],
+   "key": "/books/OL42404870M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice's Abenteuer Im Wunderland (German Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9780270146929"
+   ],
+   "key": "/books/OL38950864M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Alice's Abenteuer Im Wunderland, Von Lewis Carroll, Uebers. Von A. Zimmermann"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9781016326858"
+   ],
+   "key": "/books/OL46171808M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Alice's Abenteuer Im Wunderland, Von Lewis Carroll, Uebers. Von A. Zimmermann"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9781016331487"
+   ],
+   "key": "/books/OL46171854M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Alice's Abenteuer Im Wunderland, Von Lewis Carroll, Uebers. Von A. Zimmermann"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798517608024"
+   ],
+   "key": "/books/OL34308918M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 88,
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice's Abenteuer Im Wunderland (Annotated)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9781670716446"
+   ],
+   "key": "/books/OL34090946M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 79,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice's Abenteuer Im Wunderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798631885639"
+   ],
+   "key": "/books/OL34200355M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 77,
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice's Abenteuer Im Wunderland"
+  },
+  {
+   "covers": [
+    -1
+   ],
+   "isbn_13": [
+    "9784082740252"
+   ],
+   "key": "/books/OL48101344M",
+   "languages": [
+    {
+     "key": "/languages/jpn"
+    }
+   ],
+   "number_of_pages": 140,
+   "physical_format": "paperback",
+   "publish_date": "2011",
+   "publishers": [
+    "Shūeisha"
+   ],
+   "title": "Alice's Adventures in Wonderland"
+  },
+  {
+   "covers": [
+    14547524
+   ],
+   "key": "/books/OL49952766M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 104,
+   "physical_format": "hardcover",
+   "publish_date": "xxxx",
+   "publishers": [
+    "P. R. Gawthorn Ltd"
+   ],
+   "title": "Alice in Wonderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "key": "/books/OL43189274M",
+   "publish_date": "1961-01-01",
+   "publishers": [
+    "J. M. Dent and Sons Ltd"
+   ],
+   "title": "Alice in Wonderland"
+  },
+  {
+   "covers": [
+    14547389
+   ],
+   "key": "/books/OL49952694M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 127,
+   "physical_format": "hardcover",
+   "publish_date": "xxxx",
+   "publishers": [
+    "W. Foulsham & Co., Ltd"
+   ],
+   "title": "Alice's Adventures in Wonderland"
+  },
+  {
+   "covers": [
+    14547341
+   ],
+   "key": "/books/OL49952661M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 127,
+   "physical_format": "hardcover",
+   "publish_date": "xxxx",
+   "publishers": [
+    "W. Foulsham & Co., Ltd"
+   ],
+   "title": "Alice in Wonderland"
+  },
+  {
+   "covers": [
+    14547312
+   ],
+   "key": "/books/OL49952647M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 159,
+   "physical_format": "paperback",
+   "publish_date": "1966-12",
+   "publishers": [
+    "Scholastic Book Services"
+   ],
+   "title": "Alice's Adventures in Wonderland"
+  },
+  {
+   "covers": [
+    14546982
+   ],
+   "key": "/books/OL49952385M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 159,
+   "physical_format": "paperback",
+   "publish_date": "xxxx",
+   "publishers": [
+    "Scholastic Book Services"
+   ],
+   "title": "Alice in Wonderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9780613666121"
+   ],
+   "key": "/books/OL43270602M",
+   "publish_date": "2002-02-01",
+   "publishers": [
+    "Turtleback"
+   ],
+   "title": "Alice In Wonderland (Turtleback School & Library Binding Edition) (Scholastic Junior Classics)"
+  },
+  {
+   "covers": [
+    14546977
+   ],
+   "isbn_13": [
+    "9781846561238"
+   ],
+   "key": "/books/OL43638056M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 64,
+   "physical_format": "hardcover",
+   "publish_date": "2006",
+   "publishers": [
+    "Brimax"
+   ],
+   "title": "Alice's Adventures in Wonderland"
+  },
+  {
+   "covers": [
+    14546932
+   ],
+   "key": "/books/OL49952363M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "xxxx",
+   "publishers": [
+    "[publisher not identified]"
+   ],
+   "title": "Alice in Wonderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9782015135069"
+   ],
+   "key": "/books/OL47775937M",
+   "publish_date": "1996-12-31",
+   "publishers": [
+    "Penguin Books"
+   ],
+   "title": "Alice's Adventures Under Ground"
+  },
+  {
+   "covers": [
+    14546742
+   ],
+   "key": "/books/OL49950580M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 189,
+   "physical_format": "hardcover",
+   "publish_date": "xxxx",
+   "publishers": [
+    "Junior Deluxe Editions"
+   ],
+   "title": "Alice's Adventures in Wonderland"
+  },
+  {
+   "covers": [
+    14546731
+   ],
+   "key": "/books/OL45622622M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 201,
+   "physical_format": "hardcover",
+   "publish_date": "1925",
+   "publishers": [
+    "Macmillan and Co., Limited"
+   ],
+   "title": "Alice's Adventures in Wonderland"
+  },
+  {
+   "covers": [
+    14546727
+   ],
+   "key": "/books/OL49950574M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 126,
+   "physical_format": "hardcover",
+   "publish_date": "xxxx",
+   "publishers": [
+    "Blackie & Son Ltd."
+   ],
+   "title": "Alice's Adventures in Wonderland"
+  },
+  {
+   "covers": [
+    14546721
+   ],
+   "key": "/books/OL49950569M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 126,
+   "physical_format": "hardcover",
+   "publish_date": "xxxx",
+   "publishers": [
+    "Blackie & Son Ltd."
+   ],
+   "title": "Alice's Adventures in Wonderland"
+  },
+  {
+   "covers": [
+    14546718
+   ],
+   "key": "/books/OL49950567M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 155,
+   "physical_format": "paperback",
+   "publish_date": "2005",
+   "publishers": [
+    "中国书籍出版社"
+   ],
+   "title": "爱丽丝漫游奇境"
+  },
+  {
+   "isbn_13": [
+    "9781784870171"
+   ],
+   "key": "/books/OL40299169M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "Penguin Random House"
+   ],
+   "title": "Alice Adventures Wonderl(150 Ann)"
+  },
+  {
+   "covers": [
+    14546697
+   ],
+   "isbn_13": [
+    "9787537834629"
+   ],
+   "key": "/books/OL49950563M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 173,
+   "physical_format": "paperback",
+   "publish_date": "2011",
+   "publishers": [
+    "Bei yue wen yi chu ban she"
+   ],
+   "title": "爱丽丝漫游奇境记"
+  },
+  {
+   "covers": [
+    14546695
+   ],
+   "key": "/books/OL49950561M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 164,
+   "physical_format": "hardcover",
+   "publish_date": "xxxx",
+   "publishers": [
+    "Thomas Nelson and Sons Ltd"
+   ],
+   "title": "Alice's Adventures in Wonderland"
+  },
+  {
+   "covers": [
+    14546694
+   ],
+   "key": "/books/OL49950559M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 150,
+   "physical_format": "hardcover",
+   "publish_date": "1965",
+   "publishers": [
+    "Random House"
+   ],
+   "title": "Alice's Adventures in Wonderland"
+  },
+  {
+   "covers": [
+    14546118
+   ],
+   "key": "/books/OL49950196M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 189,
+   "physical_format": "hardcover",
+   "publish_date": "xxxx",
+   "publishers": [
+    "Children's Classics"
+   ],
+   "title": "Alice's Adventures in Wonderland"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9781542475600"
+   ],
+   "key": "/books/OL43619516M",
+   "publish_date": "2017-01-10",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Alice'sadventures in Wonderland (illustrated)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10866956A"
+    }
+   ],
+   "isbn_13": [
+    "9781520276236"
+   ],
+   "key": "/books/OL40572300M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice's Adventures in Wonderland (Illustrated)"
+  },
+  {
+   "isbn_13": [
+    "9781522017868"
+   ],
+   "key": "/books/OL40639043M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice's Adventures in Wonderland (illustrated)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9782322112265"
+   ],
+   "key": "/books/OL49537977M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Books on Demand GmbH"
+   ],
+   "title": "Alice Au Pays des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798462831515"
+   ],
+   "key": "/books/OL48960685M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice Au Pays des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9633728A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798741775462"
+   ],
+   "key": "/books/OL48439138M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice Au Pays des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798717692298"
+   ],
+   "key": "/books/OL48454559M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice Au Pays des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798580288352"
+   ],
+   "key": "/books/OL48423548M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice Au Pays des Merveilles (French Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798580288246"
+   ],
+   "key": "/books/OL48423582M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice Au Pays des Merveilles (French Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798579026347"
+   ],
+   "key": "/books/OL48424047M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice Au Pays des Merveilles (French Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798575941248"
+   ],
+   "key": "/books/OL48391061M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Aventures d'Alice Au Pays des Merveilles (French Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798557770293"
+   ],
+   "key": "/books/OL48391499M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Aventures d'Alice Au Pays des Merveilles (French Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798557730907"
+   ],
+   "key": "/books/OL48392247M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Aventures d'Alice Au Pays des Merveilles (French Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798557730921"
+   ],
+   "key": "/books/OL48412476M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Aventures d'Alice Au Pays des Merveilles (French Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798575941194"
+   ],
+   "key": "/books/OL48455466M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Aventures d'Alice Au Pays des Merveilles (French Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798572396454"
+   ],
+   "key": "/books/OL48455923M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Aventures d'Alice Au Pays des Merveilles (French Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798714393372"
+   ],
+   "key": "/books/OL48342156M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice Au Pays des Merveilles Illustree"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9782010206863"
+   ],
+   "key": "/books/OL47849042M",
+   "publish_date": "1993-01-01",
+   "publishers": [
+    "Diamond Books"
+   ],
+   "title": "Alice au pays des merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    },
+    {
+     "key": "/authors/OL8576700A"
+    }
+   ],
+   "covers": [
+    14062272
+   ],
+   "isbn_13": [
+    "9781508886044"
+   ],
+   "key": "/books/OL47457749M",
+   "number_of_pages": 116,
+   "physical_format": "paperback",
+   "publish_date": "May 23, 2011",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Alice au Pays des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    },
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL6796072A"
+    }
+   ],
+   "covers": [
+    13946137
+   ],
+   "isbn_13": [
+    "9781160311076"
+   ],
+   "key": "/books/OL47354567M",
+   "number_of_pages": 210,
+   "physical_format": "paperback",
+   "publish_date": "Feb 22, 2010",
+   "publishers": [
+    "Kessinger Publishing",
+    "Kessinger Publishing, LLC"
+   ],
+   "title": "Aventures D'Alice Au Pays Des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    },
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL6796072A"
+    }
+   ],
+   "covers": [
+    13946189
+   ],
+   "isbn_13": [
+    "9781160535748"
+   ],
+   "key": "/books/OL47354608M",
+   "number_of_pages": 210,
+   "physical_format": "hardcover",
+   "publish_date": "Feb 23, 2010",
+   "publishers": [
+    "Kessinger Publishing",
+    "Kessinger Publishing, LLC"
+   ],
+   "title": "Aventures D'Alice Au Pays Des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    },
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL6796072A"
+    }
+   ],
+   "covers": [
+    14026515
+   ],
+   "isbn_13": [
+    "9781167550928"
+   ],
+   "key": "/books/OL47426386M",
+   "number_of_pages": 210,
+   "physical_format": "paperback",
+   "publish_date": "Sep 10, 2010",
+   "publishers": [
+    "Kessinger Publishing, LLC"
+   ],
+   "title": "Aventures D'Alice Au Pays Des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    },
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL6796072A"
+    }
+   ],
+   "covers": [
+    14026774
+   ],
+   "isbn_13": [
+    "9781167820045"
+   ],
+   "key": "/books/OL47426604M",
+   "number_of_pages": 210,
+   "physical_format": "hardcover",
+   "publish_date": "Sep 10, 2010",
+   "publishers": [
+    "Kessinger Publishing, LLC"
+   ],
+   "title": "Aventures D'Alice Au Pays Des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "covers": [
+    13847474
+   ],
+   "isbn_13": [
+    "9780341550365"
+   ],
+   "key": "/books/OL47320158M",
+   "number_of_pages": 216,
+   "physical_format": "hardcover",
+   "publish_date": "Aug 10, 2018",
+   "publishers": [
+    "Wentworth Press"
+   ],
+   "title": "Aventures D'alice Au Pays Des Merveilles..."
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "covers": [
+    13847483
+   ],
+   "isbn_13": [
+    "9780341550358"
+   ],
+   "key": "/books/OL47320159M",
+   "number_of_pages": 216,
+   "physical_format": "paperback",
+   "publish_date": "Aug 10, 2018",
+   "publishers": [
+    "Wentworth Press"
+   ],
+   "title": "Aventures D'alice Au Pays Des Merveilles..."
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "covers": [
+    13855396
+   ],
+   "isbn_13": [
+    "9781717263933"
+   ],
+   "key": "/books/OL47321147M",
+   "number_of_pages": 120,
+   "physical_format": "paperback",
+   "publish_date": "May 15, 2018",
+   "publishers": [
+    "Createspace Independent Publishing Platform",
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Aventures d'Alice au pays des merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "covers": [
+    13816800
+   ],
+   "isbn_13": [
+    "9781318562619"
+   ],
+   "key": "/books/OL47317028M",
+   "number_of_pages": 226,
+   "physical_format": "paperback",
+   "publish_date": "Aug 06, 2019",
+   "publishers": [
+    "HardPress Publishing"
+   ],
+   "title": "Aventures D'alice Au Pays Des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "covers": [
+    13779567
+   ],
+   "isbn_13": [
+    "9782759311170"
+   ],
+   "key": "/books/OL47313714M",
+   "number_of_pages": 50,
+   "physical_format": "paperback",
+   "publish_date": "Feb 10, 2021",
+   "publishers": [
+    "Comprendre La Litterature"
+   ],
+   "title": "Alice au pays des merveilles de Lewis Carroll"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    },
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL125741A"
+    }
+   ],
+   "covers": [
+    13772484
+   ],
+   "isbn_13": [
+    "9782290374115"
+   ],
+   "key": "/books/OL47307854M",
+   "number_of_pages": 112,
+   "physical_format": "pocket book",
+   "publish_date": "Apr 27, 2022",
+   "publishers": [
+    "J'ai lu"
+   ],
+   "title": "Alice au pays des merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "covers": [
+    13774976
+   ],
+   "isbn_13": [
+    "9782378284817"
+   ],
+   "key": "/books/OL47310318M",
+   "number_of_pages": 288,
+   "physical_format": "paperback",
+   "publish_date": "Apr 21, 2022",
+   "publishers": [
+    "VOIR DE PRES"
+   ],
+   "title": "ALICE AU PAYS DES MERVEILLES"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "covers": [
+    13772476
+   ],
+   "isbn_13": [
+    "9782322423989"
+   ],
+   "key": "/books/OL47307839M",
+   "number_of_pages": 72,
+   "physical_format": "paperback",
+   "publish_date": "May 31, 2022",
+   "publishers": [
+    "Books on Demand"
+   ],
+   "title": "Les Aventures d'Alice au pays des merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "covers": [
+    13772095
+   ],
+   "isbn_13": [
+    "9782381272634"
+   ],
+   "key": "/books/OL47307493M",
+   "number_of_pages": 112,
+   "physical_format": "paperback",
+   "publish_date": "Jun 18, 2022",
+   "publishers": [
+    "Jdh Editions"
+   ],
+   "title": "Alice au pays des merveilles - Nouvelle traduction par Clémentine Vacherie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    },
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL4477238A"
+    }
+   ],
+   "covers": [
+    13770364
+   ],
+   "isbn_13": [
+    "9781782011316"
+   ],
+   "key": "/books/OL47305834M",
+   "number_of_pages": 144,
+   "physical_format": "paperback",
+   "publish_date": "Sep 25, 2015",
+   "publishers": [
+    "Evertype"
+   ],
+   "title": "Les Aventures d'Alice au pays des merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    },
+    {
+     "key": "/authors/OL9144996A"
+    },
+    {
+     "key": "/authors/OL4477238A"
+    }
+   ],
+   "covers": [
+    13770365
+   ],
+   "isbn_13": [
+    "9781782011309"
+   ],
+   "key": "/books/OL47305835M",
+   "number_of_pages": 170,
+   "physical_format": "paperback",
+   "publish_date": "Sep 25, 2015",
+   "publishers": [
+    "Evertype"
+   ],
+   "title": "Les Aventures d'Alice au pays des merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    },
+    {
+     "key": "/authors/OL10012598A"
+    },
+    {
+     "key": "/authors/OL4477238A"
+    }
+   ],
+   "covers": [
+    13611599
+   ],
+   "isbn_13": [
+    "9789492637321"
+   ],
+   "key": "/books/OL47187819M",
+   "number_of_pages": 132,
+   "physical_format": "paperback",
+   "publish_date": "May 08, 2019",
+   "publishers": [
+    "MostUsedWords"
+   ],
+   "title": "Alice in Wonderland - Alice au Pays des Merveilles - A French to English Bilingual Book with French to English Dictionary"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    },
+    {
+     "key": "/authors/OL8654854A"
+    }
+   ],
+   "covers": [
+    13444885
+   ],
+   "isbn_13": [
+    "9782210740587"
+   ],
+   "key": "/books/OL47082016M",
+   "number_of_pages": 160,
+   "physical_format": "pocket book",
+   "publish_date": "May 02, 2014",
+   "publishers": [
+    "MAGNARD"
+   ],
+   "title": "Alice au pays des merveilles - Classiques et Patrimoine"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    },
+    {
+     "key": "/authors/OL4477238A"
+    },
+    {
+     "key": "/authors/OL12463907A"
+    },
+    {
+     "key": "/authors/OL9816655A"
+    }
+   ],
+   "isbn_13": [
+    "9798463813060"
+   ],
+   "key": "/books/OL46737007M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Aventures d'Alice Au Pays des Merveilles, Lewis Carroll. TRADUCTION Henri Bué. Images Adolf Pedan. Editor Arina Naryvskaya"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9645075A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798670646178"
+   ],
+   "key": "/books/OL42488734M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice Au Pays des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL4477238A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798580949079"
+   ],
+   "key": "/books/OL42255505M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice in Wonderland - Alice Au Pays des Merveilles - BILINGUAL FR-En"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798657322156"
+   ],
+   "key": "/books/OL42095719M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice Au Pays des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798665303710"
+   ],
+   "key": "/books/OL42095968M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice Au Pays des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798657322057"
+   ],
+   "key": "/books/OL42172301M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice Au Pays des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798664415872"
+   ],
+   "key": "/books/OL42173360M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice Au Pays des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798665303925"
+   ],
+   "key": "/books/OL42173414M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice Au Pays des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798664415742"
+   ],
+   "key": "/books/OL42173722M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice Au Pays des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798664415780"
+   ],
+   "key": "/books/OL42198507M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice Au Pays des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798664129021"
+   ],
+   "key": "/books/OL42202030M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Alice Au Pays des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL4477238A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798664228014"
+   ],
+   "key": "/books/OL42070182M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Aventures d'Alice Au Pays des Merveilles"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL1019457A"
+    },
+    {
+     "key": "/authors/OL6796072A"
+    },
+    {
+     "key": "/authors/OL22098A"
+    }
+   ],
+   "isbn_13": [
+    "9798656670371"
+   ],
+   "key": "/books/OL42172049M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Aventures d'Alice Au Pays des Merveilles"
+  }
+ ],
+ "query": {
+  "author": "Lewis Carroll",
+  "title": "Alice's Adventures in Wonderland"
+ },
+ "slug": "alice",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL22098A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   10527843,
+   6460011,
+   10541610,
+   10541609,
+   10565305,
+   10597584,
+   10870770,
+   10557881,
+   10867018,
+   10867019,
+   10896632,
+   11127034,
+   10857450,
+   11040051,
+   10539362,
+   10539363,
+   10628282,
+   10647576,
+   11170199,
+   10848255,
+   10678007,
+   11151251,
+   10530028,
+   11368093,
+   11476892,
+   11511532,
+   12057898,
+   11719577,
+   10848259,
+   11236037,
+   11441481,
+   12449739,
+   10713253,
+   12217551,
+   12568062,
+   12669670,
+   11318583,
+   11341819,
+   11364237,
+   12600651,
+   -1,
+   10727886,
+   11476924,
+   12103190,
+   12621899,
+   11997773,
+   12263739,
+   12327080,
+   12797926,
+   12852942,
+   12852932,
+   12849803,
+   12850076,
+   12860655,
+   12860744,
+   12883508,
+   11322381,
+   12880580,
+   12892482,
+   12892677,
+   12892804,
+   12892810,
+   13573668,
+   13615291,
+   13521528,
+   13618910,
+   12327086,
+   12336127,
+   12540685,
+   12674911,
+   12799393,
+   13119541,
+   13454388,
+   13619784,
+   12361325,
+   12394456,
+   13501292,
+   13619301,
+   10539430,
+   12242979,
+   12614171,
+   11380329,
+   13622590,
+   13804546,
+   13839122,
+   13847351,
+   12371041,
+   12371042,
+   13779491,
+   13816419,
+   14439067,
+   13810786,
+   13339901,
+   13621562,
+   13622246,
+   13625111,
+   13651777,
+   13770351,
+   13770387,
+   13770935,
+   13771027,
+   13772137,
+   13772446,
+   13772450,
+   13772478,
+   13775755,
+   13778440,
+   13779479,
+   13779549,
+   13816832,
+   13847492,
+   13864094,
+   13946859,
+   13985761,
+   13986097,
+   14144122,
+   12007395,
+   13771288,
+   13771340,
+   13816869,
+   13946032,
+   13946159,
+   14143770,
+   14143912,
+   13624809,
+   13847269,
+   13540660,
+   13643320,
+   13719185,
+   13828461,
+   13928611,
+   14080672,
+   14080673,
+   14257385,
+   14257384,
+   14257387,
+   14257386,
+   14061947,
+   14138538,
+   10539431,
+   11306099,
+   13622008,
+   13444885,
+   13611599,
+   13770364,
+   13772095,
+   13772476,
+   13772484,
+   13779567,
+   13816800,
+   13847474,
+   13946137,
+   14062272
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "Alice's Adventures in Wonderland (commonly Alice in Wonderland) is an 1865 English children's novel by Lewis Carroll. A young girl named Alice falls through a rabbit hole into a fantasy world of anthropomorphic creatures. It is seen as an example of the literary nonsense genre.\r\n\r\nOne of the best-known works of Victorian literature, its narrative, structure, characters and imagery have had huge influence on popular culture and literature, especially in the fantasy genre."
+  },
+  "first_publish_date": "1869",
+  "key": "/works/OL138052W",
+  "subject_people": [
+   "Alice",
+   "Bill",
+   "Caterpillar",
+   "Dodo",
+   "Dormouse",
+   "Duchess",
+   "Fish-Footman",
+   "Frog-Footman",
+   "Gryphon",
+   "Hatter",
+   "King of Hearts",
+   "Knave of Hearts",
+   "March Hare",
+   "Mary Ann",
+   "Mock Turtle",
+   "Mouse",
+   "Queen of Hearts",
+   "Tweedledee",
+   "Tweedledum",
+   "White Rabbit",
+   "Alice (Fictitious character from Carroll)",
+   "Lewis Carroll (1832-1898)",
+   "Alice (Fictitious character : Carroll)"
+  ],
+  "subject_places": [
+   "Wonderland",
+   "Ying guo",
+   "INGLATERRA"
+  ],
+  "subject_times": [
+   "Jin dai",
+   "Sec. XIX"
+  ],
+  "subjects": [
+   "Alice (fictitious character : carroll), fiction",
+   "British and irish fiction (fictional works by one author)",
+   "Fiction, fantasy, general",
+   "JUVENILE FICTION",
+   "Fantasy & Magic",
+   "Imagination & Play",
+   "adventure and adventurers, fiction",
+   "anthropomorphism",
+   "children's literature, english",
+   "children's stories, english",
+   "cuentos infantiles ingleses",
+   "curiosidad",
+   "curiosidad en los niños",
+   "curiosity in children",
+   "english fantastic fiction",
+   "fantasy in fiction",
+   "fantasy  magic",
+   "ficción juvenil",
+   "fiction",
+   "girls, fiction",
+   "literary nonsense",
+   "lugares imaginarios",
+   "niñas",
+   "novela fantástica",
+   "novela juvenil",
+   "open library staff picks",
+   "reading materials",
+   "short novel",
+   "texts",
+   "Alice (Fictitious character : Carroll)",
+   "English language, textbooks for foreign speakers",
+   "Fantastique",
+   "Enfants",
+   "Affirmation de soi",
+   "Spanish language materials",
+   "Alicia (Personaje literario : Carroll)",
+   "Spanish language",
+   "nyt:chapter-books=2010-02-21",
+   "New York Times bestseller",
+   "Literatura infanto-juvenil",
+   "Literatura inglesa",
+   "Carroll, lewis, 1832-1898",
+   "Children's literature, history and criticism",
+   "Children, books and reading",
+   "Crocheting",
+   "Fiction, general",
+   "Fantasy fiction, history and criticism",
+   "Imagination",
+   "Textbooks for foreign speakers",
+   "Readers for new literates",
+   "High interest-low vocabulary books",
+   "Science fiction",
+   "CUENTO INFANTIL INGLES",
+   "History and criticism",
+   "Translations into Irish",
+   "Irish literature",
+   "Swahili language",
+   "Ficc ʹa o (ge nero)",
+   "Shi jie wen xue",
+   "Xiao shuo",
+   "Fantasi a",
+   "Tong hua",
+   "Suo xie",
+   "Shao er du wu",
+   "Pin yin du wu",
+   "Children's stories, Chinese",
+   "Chinese language",
+   "Translations into Polish",
+   "Ying yu",
+   "Yu yan du wu",
+   "Decision making",
+   "Juvenile Wit and humor",
+   "Conduct of life",
+   "Illusion (Philosophy)",
+   "Innocence (Psychology)",
+   "Dreams",
+   "Courts and courtiers",
+   "Theft",
+   "Courts",
+   "Curiosité",
+   "Romans, nouvelles, etc. pour la jeunesse",
+   "Prise de décision",
+   "Humour pour la jeunesse",
+   "Morale pratique",
+   "Lieux imaginaires",
+   "Illusion (Philosophie)",
+   "Rêves",
+   "Cartes à jouer",
+   "Cours et courtisans",
+   "Croquet (Jeu)",
+   "Vol (Droit)",
+   "Tribunaux",
+   "Histoires pour enfants anglaises",
+   "Literature, collections",
+   "Fiction, short stories (single author)",
+   "Contes de fées",
+   "English fiction",
+   "Translations into Ladino",
+   "Nonsense literature",
+   "Fantasmes",
+   "Dinosaurier",
+   "Utdöda djur",
+   "Urtidsdjur",
+   "Forntiden",
+   "Geologi",
+   "Evolution",
+   "Jorden",
+   "Fantastiske fortællinger",
+   "Translations into Yiddish",
+   "Criticism and interpretation",
+   "History",
+   "Alice's adventures in Wonderland (Carroll, Lewis)",
+   "Alice in Wonderland;",
+   "North",
+   "Rural-urban migration",
+   "Russian language",
+   "Shorthand",
+   "Gregg",
+   "Roman anglais",
+   "Erwachsenwerden",
+   "Kultur",
+   "Logik",
+   "Mädchen",
+   "Philosophie",
+   "Reise",
+   "Sprache",
+   "Traumland",
+   "Paston grammmar school, Walsham, Eng",
+   "Translations from English",
+   "FICTION / Classics",
+   "FICTION / Fairy Tales, Folk Tales, Legends & Mythology",
+   "JUVENILE FICTION / Classics",
+   "Manuscripts",
+   "Facsimiles",
+   "Children's literature",
+   "Fantasía",
+   "Adventure stories",
+   "Adventure travel",
+   "Artists' illustrated books",
+   "Child and youth fiction",
+   "Croquet",
+   "Curiosity",
+   "English",
+   "English Adventure stories",
+   "English Fantasy fiction",
+   "English Fantasy literature",
+   "English Nonsense verses",
+   "Nonsense verses",
+   "Playing cards",
+   "Rabbits",
+   "Tea",
+   "Fairy tales",
+   "Girls",
+   "Illustrations",
+   "Imaginary places",
+   "Logic",
+   "Novela",
+   "Readers",
+   "Adventure and adventurers",
+   "Books and reading",
+   "Fantasy fiction",
+   "Legends",
+   "Children's fiction",
+   "Classics",
+   "English language",
+   "Mythical Animals",
+   "English literature",
+   "Classic Literature",
+   "Children's stories",
+   "Friendship",
+   "Animals",
+   "Children",
+   "Humorous stories",
+   "Fantasy",
+   "Humor",
+   "Juvenile literature"
+  ],
+  "title": "Alice's Adventures in Wonderland",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

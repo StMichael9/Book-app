@@ -1,0 +1,2603 @@
+{
+ "doc": {
+  "author_key": [
+   "OL27349A"
+  ],
+  "author_name": [
+   "F. Scott Fitzgerald"
+  ],
+  "cover_i": 10590366,
+  "edition_count": 1181,
+  "first_publish_year": 1920,
+  "key": "/works/OL468431W",
+  "language": [
+   "rum",
+   "heb",
+   "jpn",
+   "spa",
+   "fre",
+   "ger",
+   "ita",
+   "dan",
+   "ind",
+   "kor",
+   "swe",
+   "chi",
+   "eng",
+   "por",
+   "pol",
+   "dut"
+  ],
+  "number_of_pages_median": 185,
+  "publish_year": [
+   1920,
+   1925,
+   1926,
+   1934,
+   1945,
+   1946,
+   1948,
+   1949,
+   1950,
+   1953,
+   1958,
+   1961,
+   1962,
+   1964,
+   1967,
+   1968,
+   1970,
+   1971,
+   1973,
+   1974,
+   1975,
+   1976,
+   1977,
+   1978,
+   1979,
+   1980,
+   1981,
+   1982,
+   1984,
+   1985,
+   1986,
+   1987,
+   1988,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2024,
+   2025,
+   2026
+  ],
+  "ratings_count": 269,
+  "subject": [
+   "Married people, fiction",
+   "American fiction (fictional works by one author)",
+   "Fiction, psychological",
+   "Long island (n.y.), fiction",
+   "Fiction",
+   "Rich people",
+   "Mistresses",
+   "Married women",
+   "Traffic accidents",
+   "First loves",
+   "Revenge",
+   "American Manuscripts",
+   "Facsimiles",
+   "Manuscripts",
+   "Antiheroes, l fiction",
+   "Man-woman relationships, fiction",
+   "Upper class",
+   "American literature",
+   "Young adult fiction, comics & graphic novels, classic adaptation",
+   "Young adult fiction, social themes, class differences",
+   "Young adult fiction, classics",
+   "Fiction, historical,  New york (n.y.)",
+   "fiction\"",
+   "Comic books, strips",
+   "Love",
+   "Comics & Graphic Novels",
+   "Classic Adaptation",
+   "Social Themes",
+   "Class Differences",
+   "Historical",
+   "Literary",
+   "Rich",
+   "Criticism and interpretation",
+   "Drama",
+   "Modern fiction",
+   "Classics",
+   "Literature",
+   "Open Library Staff Picks",
+   "Wealth",
+   "Readers",
+   "Economic conditions",
+   "American fiction",
+   "Social life and customs",
+   "Long Now Manual for Civilization",
+   "Fictional Works Publication Type",
+   "Rich people -- Fiction",
+   "Romance fiction",
+   "Long Island (N.Y.) -- Fiction",
+   "Psychological fiction",
+   "Love stories",
+   "Novela",
+   "Relaciones hombre-mujer",
+   "Spanish language materials",
+   "Nouveau riche",
+   "Reading Level-Grade 11",
+   "Reading Level-Grade 12",
+   "FICTION / General",
+   "Moral conditions",
+   "Manners and customs",
+   "Fitzgerald, f. scott (francis scott), 1896-1940",
+   "Large type books",
+   "Nineteen twenties",
+   "English fiction",
+   "New york (state), fiction",
+   "Wives",
+   "Relations entre hommes et femmes",
+   "Romans, nouvelles",
+   "Classes supérieures",
+   "Nouveaux riches",
+   "Premier amour",
+   "Riches",
+   "Maîtresses",
+   "Vengeance",
+   "Roman américain",
+   "Textual Criticism",
+   "Great Gatsby (Fitzgerald, F. Scott)",
+   "Romance Norte Americano",
+   "Fiction, friendship",
+   "Fiction, classics",
+   "Adultery",
+   "Accidents de la route",
+   "Millionaires",
+   "American Dream",
+   "Millionnaires",
+   "Rêve américain",
+   "Années vingt (Vingtième siècle)",
+   "Tránsito",
+   "Accidentes",
+   "Mujeres casadas",
+   "Primer amor",
+   "Cuentos de amor",
+   "Fiction, city life",
+   "Fiction, romance, historical, american",
+   "Fiction, romance, historical, 20th century",
+   "Fiction, historical, world war i",
+   "Traffic accidents--Fiction",
+   "First loves--Fiction",
+   "Rich people--Fiction",
+   "Mistresses--Fiction",
+   "Revenge--Fiction",
+   "Long Island (N.Y.)--Fiction",
+   "Novel",
+   "American fiction (collections), 20th century",
+   "Fiction, action & adventure",
+   "Translations into Chinese",
+   "American literature, history and criticism, 19th century",
+   "Chang pian xiao shuo",
+   "New York (State)",
+   "First loves -- Fiction",
+   "Rich people -- New York (State) -- New York -- Fiction",
+   "New York (State) -- Long Island",
+   "New York (State) -- New York",
+   "Fictional works [publication type]",
+   "Man-woman relationships--new york (state)--long island--fiction",
+   "Upper class--new york (state)--long island--fiction",
+   "Ps3511.i9 g7 1995b",
+   "813/.52",
+   "Fiction, general",
+   "Fiction, romance, general",
+   "Man-woman relationships",
+   "Romance",
+   "Fiction, historical",
+   "Young adult fiction"
+  ],
+  "title": "The Great Gatsby"
+ },
+ "editions": [
+  {
+   "covers": [
+    14369845
+   ],
+   "isbn_13": [
+    "9783730600009"
+   ],
+   "key": "/books/OL48590937M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    },
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 431,
+   "physical_format": "Taschenbuch",
+   "publish_date": "2020",
+   "publishers": [
+    "Anaconda"
+   ],
+   "title": "The Great Gatsby / Der große Gatsby"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798407482048"
+   ],
+   "key": "/books/OL39699283M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby - the Great American Historical Romance Novel"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798804453030"
+   ],
+   "key": "/books/OL39660073M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby, by F. Scott Fitzgerald (Gold Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "by_statement": "F. Scott Fitzgerald",
+   "covers": [
+    15144216,
+    12882405
+   ],
+   "isbn_13": [
+    "9781398805477",
+    "9781782122715",
+    "9781848378896"
+   ],
+   "key": "/books/OL39479050M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2011",
+   "publishers": [
+    "Arcturus"
+   ],
+   "title": "The great Gatsby"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "covers": [
+    15643502
+   ],
+   "isbn_13": [
+    "9798744098964"
+   ],
+   "key": "/books/OL39459633M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 194,
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby : (School Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798581484234"
+   ],
+   "key": "/books/OL38890576M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby by F. Scott Fitzgerald"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    },
+    {
+     "key": "/authors/OL3028274A"
+    }
+   ],
+   "isbn_13": [
+    "9781953136169"
+   ],
+   "key": "/books/OL38556474M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Pierian Springs Press"
+   ],
+   "title": "Great Gatsby"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798412965345"
+   ],
+   "key": "/books/OL38547514M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby by Francis Scott Fitzgerald"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798424648458"
+   ],
+   "key": "/books/OL38546985M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798772810477"
+   ],
+   "key": "/books/OL38555255M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798589166279"
+   ],
+   "key": "/books/OL38546462M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798806971952"
+   ],
+   "key": "/books/OL38547527M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798543364079"
+   ],
+   "key": "/books/OL38555037M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798548891891"
+   ],
+   "key": "/books/OL38533837M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798431690532"
+   ],
+   "key": "/books/OL38554394M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798522754266"
+   ],
+   "key": "/books/OL38513937M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798739674593"
+   ],
+   "key": "/books/OL38519657M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798453778676"
+   ],
+   "key": "/books/OL38524318M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798734691427"
+   ],
+   "key": "/books/OL38530750M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798404420272"
+   ],
+   "key": "/books/OL38538048M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798821604767"
+   ],
+   "key": "/books/OL38511024M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby the Original 1925 Edition"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798754310865"
+   ],
+   "key": "/books/OL38507822M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby by Francis Scott Fitzgerald"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798758354919"
+   ],
+   "key": "/books/OL38503724M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby by Francis Scott Fitzgerald (Illustrated Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798761373914"
+   ],
+   "key": "/books/OL38524849M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby by Francis Scott Fitzgerald (Illustrated Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798426780484"
+   ],
+   "key": "/books/OL38503070M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated Edition"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798461972707"
+   ],
+   "key": "/books/OL38494220M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated Edition"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798599567417"
+   ],
+   "key": "/books/OL38493884M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798543839171"
+   ],
+   "key": "/books/OL38511523M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798482253915"
+   ],
+   "key": "/books/OL38493703M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated (Dover Thrift Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798804947058"
+   ],
+   "key": "/books/OL38473569M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby by Francis Scott Fitzgerald (Illustrated Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798806986215"
+   ],
+   "key": "/books/OL38467909M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798543278437"
+   ],
+   "key": "/books/OL38487008M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7572562A"
+    }
+   ],
+   "isbn_13": [
+    "9798413355015"
+   ],
+   "key": "/books/OL38465946M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby (Illustarted)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7572562A"
+    }
+   ],
+   "isbn_13": [
+    "9798787645859"
+   ],
+   "key": "/books/OL38524496M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby (Illustarted)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7572562A"
+    }
+   ],
+   "isbn_13": [
+    "9798790577925"
+   ],
+   "key": "/books/OL38533686M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby (Illustarted)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798751900601"
+   ],
+   "key": "/books/OL38443794M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798486436802"
+   ],
+   "key": "/books/OL38451105M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798483435044"
+   ],
+   "key": "/books/OL38443066M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798533086196"
+   ],
+   "key": "/books/OL38461549M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798701375169"
+   ],
+   "key": "/books/OL38461707M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798425150127"
+   ],
+   "key": "/books/OL38434284M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby by Francis Scott Fitzgerald"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798447550189"
+   ],
+   "key": "/books/OL38435903M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby by Francis Scott Fitzgerald"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798417483066"
+   ],
+   "key": "/books/OL38433340M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby by Francis Scott Fitzgerald(illustrated Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798411531886"
+   ],
+   "key": "/books/OL38200429M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798804870233"
+   ],
+   "key": "/books/OL38200467M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798803305972"
+   ],
+   "key": "/books/OL38435822M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798479372865"
+   ],
+   "key": "/books/OL38193915M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798451370018"
+   ],
+   "key": "/books/OL38194272M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798545078608"
+   ],
+   "key": "/books/OL38426184M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798469284925"
+   ],
+   "key": "/books/OL38131839M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798740697185"
+   ],
+   "key": "/books/OL38131747M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated Edition"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798753011060"
+   ],
+   "key": "/books/OL38132260M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated Edition"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798407022954"
+   ],
+   "key": "/books/OL38108421M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798445374107"
+   ],
+   "key": "/books/OL38163575M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9783861842361"
+   ],
+   "key": "/books/OL37962145M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "Wartelsteiner GmbH"
+   ],
+   "title": "Great Gatsby Minibook - Limited Gilt-Edged Edition"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9783946571964"
+   ],
+   "key": "/books/OL37798879M",
+   "physical_format": "paperback",
+   "publish_date": "Jan 18, 2019",
+   "publishers": [
+    "aionas"
+   ],
+   "title": "The Great Gatsby. Fitzgerald"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "covers": [
+    13853193
+   ],
+   "isbn_13": [
+    "9781716075735"
+   ],
+   "key": "/books/OL37754155M",
+   "number_of_pages": 153,
+   "physical_format": "paperback",
+   "publish_date": "Feb 15, 2021",
+   "publishers": [
+    "Lulu.com"
+   ],
+   "title": "F. Scott Fitzgerald. The Great Gatsby"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "by_statement": "[F. Scott Fitzgerald] ; traducción de E. Piñas",
+   "contributions": [
+    "Piñas, E."
+   ],
+   "covers": [
+    12655917
+   ],
+   "isbn_13": [
+    "9788490325704"
+   ],
+   "key": "/books/OL37738623M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 184,
+   "publish_date": "2013",
+   "publishers": [
+    "Debolsillo"
+   ],
+   "title": "El gran Gatsby"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798497356120"
+   ],
+   "key": "/books/OL37728080M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798766025641"
+   ],
+   "key": "/books/OL37724984M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798791839169"
+   ],
+   "key": "/books/OL37711554M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798781917532"
+   ],
+   "key": "/books/OL37698892M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798795318738"
+   ],
+   "key": "/books/OL37615140M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798768295325"
+   ],
+   "key": "/books/OL37599178M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby (Annotated Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798512383384"
+   ],
+   "key": "/books/OL37590416M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798527595604"
+   ],
+   "key": "/books/OL37610575M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798795229256"
+   ],
+   "key": "/books/OL37566184M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798456251046"
+   ],
+   "key": "/books/OL38462182M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798704992295"
+   ],
+   "key": "/books/OL37554630M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798450468969"
+   ],
+   "key": "/books/OL37570801M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798514478484"
+   ],
+   "key": "/books/OL37634067M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL3079850A"
+    }
+   ],
+   "isbn_13": [
+    "9798456420404"
+   ],
+   "key": "/books/OL37552144M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL3079850A"
+    }
+   ],
+   "isbn_13": [
+    "9798486719714"
+   ],
+   "key": "/books/OL38500242M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL8523025A"
+    },
+    {
+     "key": "/authors/OL3079850A"
+    }
+   ],
+   "isbn_13": [
+    "9798674258926"
+   ],
+   "key": "/books/OL38520019M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby, Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9656800A"
+    },
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798527435900"
+   ],
+   "key": "/books/OL37549783M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798752128554"
+   ],
+   "key": "/books/OL37532734M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798484685356"
+   ],
+   "key": "/books/OL37556222M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798485199685"
+   ],
+   "key": "/books/OL37592140M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798798761227"
+   ],
+   "key": "/books/OL37610052M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9656800A"
+    },
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798527435184"
+   ],
+   "key": "/books/OL37505251M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "title": "Great Gatsby by F. Scott Fitzgerald"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798533677912"
+   ],
+   "key": "/books/OL37010072M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Francis Scott Fitzgerald Illustrated (classics Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7572562A"
+    }
+   ],
+   "isbn_13": [
+    "9798470582737"
+   ],
+   "key": "/books/OL37008546M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7572562A"
+    }
+   ],
+   "isbn_13": [
+    "9798471285231"
+   ],
+   "key": "/books/OL38468514M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7572562A"
+    },
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9781096335405"
+   ],
+   "key": "/books/OL41087176M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798751985905"
+   ],
+   "key": "/books/OL36995685M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798466879254"
+   ],
+   "key": "/books/OL36988832M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated Edition"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798771891712"
+   ],
+   "key": "/books/OL36986732M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798531422255"
+   ],
+   "key": "/books/OL36972882M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798778363908"
+   ],
+   "key": "/books/OL36986027M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798722849458"
+   ],
+   "key": "/books/OL36992452M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798759387336"
+   ],
+   "key": "/books/OL36959984M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798723705906"
+   ],
+   "key": "/books/OL36951405M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby : a Classic Literature and Fiction Novel"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798493354328"
+   ],
+   "key": "/books/OL36950211M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Annotated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798682844937"
+   ],
+   "key": "/books/OL36914861M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798526733861"
+   ],
+   "key": "/books/OL36909233M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "GREAT GATSBY(Annotated)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10168825A"
+    },
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798701954777"
+   ],
+   "key": "/books/OL36821481M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby : (Illustrated) (English Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "covers": [
+    12543834
+   ],
+   "isbn_13": [
+    "9789389843613"
+   ],
+   "key": "/books/OL36652265M",
+   "number_of_pages": 152,
+   "physical_format": "paperback",
+   "publish_date": "Mar 15, 2019",
+   "publishers": [
+    "Pharos Books"
+   ],
+   "title": "The Great Gatsby"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "covers": [
+    12547003
+   ],
+   "isbn_13": [
+    "9789390354498"
+   ],
+   "key": "/books/OL36655258M",
+   "number_of_pages": 154,
+   "physical_format": "paperback",
+   "publish_date": "Sep 02, 2020",
+   "publishers": [
+    "Tingle Books"
+   ],
+   "title": "The Great Gatsby"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798461901837"
+   ],
+   "key": "/books/OL36606400M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL27349A"
+    }
+   ],
+   "isbn_13": [
+    "9798499282335"
+   ],
+   "key": "/books/OL36611356M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Great Gatsby Illustrated"
+  }
+ ],
+ "query": {
+  "author": "F. Scott Fitzgerald",
+  "title": "The Great Gatsby"
+ },
+ "slug": "the-great-gatsby",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL27349A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   10590366,
+   -1,
+   8972771,
+   10113819,
+   10643511,
+   11510034,
+   10502606,
+   10552715,
+   10654844,
+   10843903,
+   11502190,
+   11972211,
+   8432047,
+   9367463,
+   14578,
+   10245055,
+   10757874,
+   12815620,
+   12339847,
+   12622069,
+   12752072,
+   12906899,
+   12918723,
+   2206155,
+   3169298,
+   3191857,
+   2207242,
+   2206154,
+   8943199,
+   8955841,
+   9248279,
+   10446518,
+   10492048,
+   10549499,
+   10549500,
+   10849944,
+   10851231,
+   10854642,
+   10862567,
+   10862568,
+   10862569,
+   12111502,
+   12219625,
+   12224850,
+   12253320,
+   12300274,
+   12306931,
+   12348634,
+   12460229,
+   12461562,
+   12543834,
+   12655917,
+   12882405,
+   12973272,
+   10780935
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "Here is a novel, glamorous, ironical, compassionate – a marvelous fusion into unity of the curious incongruities of the life of the period – which reveals a hero like no other – one who could live at no other time and in no other place. But he will live as a character, we surmise, as long as the memory of any reader lasts.\r\n\r\n\"There was something gorgeous about him, some heightened sensitivity to the promises of life.... It was an extraordinary gift for hope, a romantic readiness such as I have never found in any other person and which it is not likely I shall ever find again.\"\r\n\r\nIt is the story of this Jay Gatsby who came so mysteriously to West Egg, of his sumptuous entertainments, and of his love for Daisy Buchanan – a story that ranges from pure lyrical beauty to sheer brutal realism, and is infused with a sense of the strangeness of human circumstance in a heedless universe.\r\n\r\nIt is a magical, living book, blended of irony, romance, and mysticism.\r\n\r\n\\--first edition jacket\r\n\r\n---\r\n\r\nAlso contained in:\r\n\r\n- [The Fitzgerald Reader](https://openlibrary.org/works/OL468551W/The_Fitzgerald_Reader)\r\n- [Three Novels of F. Scott Fitzgerald](https://openlibrary.org/works/OL468557W)"
+  },
+  "first_publish_date": null,
+  "key": "/works/OL468431W",
+  "subject_people": [
+   "Nick Carraway",
+   "Jay Gatsby",
+   "Daisy Buchanan",
+   "Tom Buchanan",
+   "F. Scott Fitzgerald (1896-1940)",
+   "Jay Gatsby (Fictitious character)"
+  ],
+  "subject_places": [
+   "Long Island",
+   "New York",
+   "United States",
+   "East Egg",
+   "West Egg",
+   "Long Island (N.Y.)",
+   "New York (State)",
+   "America",
+   "New York (État)",
+   "Mei guo",
+   "Long Island City (New York, N.Y.)"
+  ],
+  "subject_times": [
+   "1922",
+   "Modern times",
+   "Xian dai",
+   "1922-"
+  ],
+  "subjects": [
+   "Married people, fiction",
+   "American fiction (fictional works by one author)",
+   "Fiction, psychological",
+   "Long island (n.y.), fiction",
+   "Fiction",
+   "Rich people",
+   "Mistresses",
+   "Married women",
+   "Traffic accidents",
+   "First loves",
+   "Revenge",
+   "American Manuscripts",
+   "Facsimiles",
+   "Manuscripts",
+   "Antiheroes, l fiction",
+   "Man-woman relationships, fiction",
+   "Upper class",
+   "American literature",
+   "Young adult fiction, comics & graphic novels, classic adaptation",
+   "Young adult fiction, social themes, class differences",
+   "Young adult fiction, classics",
+   "Fiction, historical,  New york (n.y.)",
+   "fiction\"",
+   "Comic books, strips",
+   "Love",
+   "Comics & Graphic Novels",
+   "Classic Adaptation",
+   "Social Themes",
+   "Class Differences",
+   "Historical",
+   "Literary",
+   "Rich",
+   "Criticism and interpretation",
+   "Drama",
+   "Modern fiction",
+   "Classics",
+   "Literature",
+   "Open Library Staff Picks",
+   "Wealth",
+   "Readers",
+   "Economic conditions",
+   "American fiction",
+   "Social life and customs",
+   "Long Now Manual for Civilization",
+   "Fictional Works Publication Type",
+   "Rich people -- Fiction",
+   "Romance fiction",
+   "Long Island (N.Y.) -- Fiction",
+   "Psychological fiction",
+   "Love stories",
+   "Novela",
+   "Relaciones hombre-mujer",
+   "Spanish language materials",
+   "Nouveau riche",
+   "Reading Level-Grade 11",
+   "Reading Level-Grade 12",
+   "FICTION / General",
+   "Moral conditions",
+   "Manners and customs",
+   "Fitzgerald, f. scott (francis scott), 1896-1940",
+   "Large type books",
+   "Nineteen twenties",
+   "English fiction",
+   "New york (state), fiction",
+   "Wives",
+   "Relations entre hommes et femmes",
+   "Romans, nouvelles",
+   "Classes supérieures",
+   "Nouveaux riches",
+   "Premier amour",
+   "Riches",
+   "Maîtresses",
+   "Vengeance",
+   "Roman américain",
+   "Textual Criticism",
+   "Great Gatsby (Fitzgerald, F. Scott)",
+   "Romance Norte Americano",
+   "Fiction, friendship",
+   "Fiction, classics",
+   "Adultery",
+   "Accidents de la route",
+   "Millionaires",
+   "American Dream",
+   "Millionnaires",
+   "Rêve américain",
+   "Années vingt (Vingtième siècle)",
+   "Tránsito",
+   "Accidentes",
+   "Mujeres casadas",
+   "Primer amor",
+   "Cuentos de amor",
+   "Fiction, city life",
+   "Fiction, romance, historical, american",
+   "Fiction, romance, historical, 20th century",
+   "Fiction, historical, world war i",
+   "Traffic accidents--Fiction",
+   "First loves--Fiction",
+   "Rich people--Fiction",
+   "Mistresses--Fiction",
+   "Revenge--Fiction",
+   "Long Island (N.Y.)--Fiction",
+   "Novel",
+   "American fiction (collections), 20th century",
+   "Fiction, action & adventure",
+   "Translations into Chinese",
+   "American literature, history and criticism, 19th century",
+   "Chang pian xiao shuo",
+   "New York (State)",
+   "First loves -- Fiction",
+   "Rich people -- New York (State) -- New York -- Fiction",
+   "New York (State) -- Long Island",
+   "New York (State) -- New York",
+   "Fictional works [publication type]",
+   "Man-woman relationships--new york (state)--long island--fiction",
+   "Upper class--new york (state)--long island--fiction",
+   "Ps3511.i9 g7 1995b",
+   "813/.52",
+   "Fiction, general",
+   "Fiction, romance, general",
+   "Man-woman relationships",
+   "Romance",
+   "Fiction, historical",
+   "Young adult fiction"
+  ],
+  "title": "The Great Gatsby",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

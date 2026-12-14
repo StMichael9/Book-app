@@ -1,0 +1,2228 @@
+{
+ "doc": {
+  "author_key": [
+   "OL498120A"
+  ],
+  "author_name": [
+   "Harper Lee"
+  ],
+  "cover_i": 14351077,
+  "edition_count": 214,
+  "first_publish_year": 1960,
+  "key": "/works/OL3140822W",
+  "language": [
+   "rus",
+   "chi",
+   "tur",
+   "cat",
+   "urd",
+   "heb",
+   "ger",
+   "per",
+   "por",
+   "kor",
+   "spa",
+   "swe",
+   "eng",
+   "fre"
+  ],
+  "number_of_pages_median": 320,
+  "publish_year": [
+   1960,
+   1961,
+   1962,
+   1963,
+   1964,
+   1965,
+   1966,
+   1968,
+   1969,
+   1973,
+   1974,
+   1975,
+   1976,
+   1977,
+   1978,
+   1982,
+   1983,
+   1984,
+   1986,
+   1987,
+   1988,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2008,
+   2009,
+   2010,
+   2011,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "ratings_count": 292,
+  "subject": [
+   "fiction",
+   "fiction classics",
+   "contemporary fiction",
+   "racial segregation",
+   "mob mentality",
+   "Southern Gothic",
+   "southern life",
+   "racial injustice",
+   "class",
+   "compassion",
+   "gender roles",
+   "laws",
+   "loss of innocence",
+   "rape trials",
+   "legal stories",
+   "Bildungsromans",
+   "Race relations",
+   "Lawyers",
+   "Girls",
+   "Prejudices",
+   "Fathers and daughters",
+   "Trials (Rape)",
+   "Great Depression",
+   "African Americans",
+   "Father-daughter relationship,",
+   "Toleranz",
+   "Kind",
+   "American fiction (fictional works by one author)",
+   "Fiction, coming of age",
+   "Fiction, family life",
+   "Fiction, legal",
+   "Fathers and daughters, fiction",
+   "Southern states, fiction",
+   "Lawyers, fiction",
+   "African americans, fiction",
+   "Social life and customs",
+   "Manners and customs",
+   "Padres e hijas",
+   "Novela",
+   "Relaciones raciales",
+   "Procesos por violación",
+   "Spanish language materials",
+   "Father-daughter relationship",
+   "New York Times reviewed",
+   "American literature",
+   "Fiction, family life, general",
+   "Large type books",
+   "Muchachas",
+   "Ficción",
+   "Relations raciales",
+   "Romans, nouvelles",
+   "Procès (Viol)",
+   "Filles",
+   "Classics",
+   "Literary",
+   "American fiction",
+   "Estados del Sur (Estados Unidos)",
+   "Juvenile fiction",
+   "Families",
+   "Fiction, general",
+   "Long Now Manual for Civilization",
+   "Fictional Works [Publication Type]",
+   "Rape",
+   "Courage",
+   "Domestic fiction"
+  ],
+  "title": "To Kill a Mockingbird"
+ },
+ "editions": [
+  {
+   "covers": [
+    15269230
+   ],
+   "isbn_13": [
+    "9780099419785"
+   ],
+   "key": "/books/OL62697490M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 309,
+   "physical_format": "Paperback",
+   "publish_date": "1997",
+   "publishers": [
+    "Arrow Books"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15222699
+   ],
+   "isbn_13": [
+    "9780099549482"
+   ],
+   "key": "/books/OL61995434M",
+   "number_of_pages": 309,
+   "publish_date": "2020",
+   "publishers": [
+    "Penguin"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153500
+   ],
+   "key": "/books/OL60977871M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "/1993",
+   "publishers": [
+    "Perma-Bound"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153499
+   ],
+   "key": "/books/OL60977869M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1964",
+   "publishers": [
+    "Penguin Books"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153498
+   ],
+   "key": "/books/OL60977828M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1960",
+   "publishers": [
+    "International Collectors Library"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153496
+   ],
+   "key": "/books/OL60977783M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1964",
+   "publishers": [
+    "Penguin Books"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153495
+   ],
+   "key": "/books/OL60977774M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "/1993",
+   "publishers": [
+    "Perma-Bound"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153493
+   ],
+   "key": "/books/OL60977762M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "/1993",
+   "publishers": [
+    "Everbind Books"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153492
+   ],
+   "key": "/books/OL60977753M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1962",
+   "publishers": [
+    "Popular Library"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153486
+   ],
+   "key": "/books/OL60977709M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "/1993",
+   "publishers": [
+    "Perma-Bound"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153485
+   ],
+   "key": "/books/OL60977689M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1989",
+   "publishers": [
+    "J. B. Lippincott & Co."
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153480
+   ],
+   "isbn_13": [
+    "9780758777980"
+   ],
+   "key": "/books/OL60977608M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "FollettBound Platinum"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153387
+   ],
+   "key": "/books/OL60973655M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1974",
+   "publishers": [
+    "Popular Library"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153376
+   ],
+   "isbn_13": [
+    "9780847910779"
+   ],
+   "key": "/books/OL60972977M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "/1993",
+   "publishers": [
+    "Perma-Bound"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153375
+   ],
+   "isbn_13": [
+    "9780847910779"
+   ],
+   "key": "/books/OL60972963M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "/1993",
+   "publishers": [
+    "Perma-Bound"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153371
+   ],
+   "isbn_13": [
+    "9780062423337"
+   ],
+   "key": "/books/OL60972905M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "Harper"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "covers": [
+    15153388
+   ],
+   "key": "/books/OL59080206M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 316,
+   "publish_date": "1960",
+   "publishers": [
+    "International Collectors Library"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "by_statement": "Harper Li ; turgam me-Anglit bi-yede Tsevi Arad",
+   "contributions": [
+    "Arad, Zvi, 1909-1994"
+   ],
+   "key": "/books/OL55005884M",
+   "languages": [
+    {
+     "key": "/languages/heb"
+    }
+   ],
+   "number_of_pages": 278,
+   "publish_date": "1964",
+   "publishers": [
+    "ʻAm ʻoved"
+   ],
+   "title": "אל תגע בזמיר"
+  },
+  {
+   "key": "/books/OL49812096M",
+   "physical_format": "Mass Market Paperback",
+   "publish_date": "October 11, 1988",
+   "publishers": [
+    "Grand Central Publishing",
+    "Bargain Books"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153373
+   ],
+   "key": "/books/OL40268371M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1962",
+   "publishers": [
+    "Popular Library"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "by_statement": "Hārpir Lī ; tarjamah-i, Fakhr al-Dīn Mīr Ramaz̤ānī",
+   "contributions": [
+    "Mīr Ramaz̤ānī, Fakhr al-Dīn"
+   ],
+   "key": "/books/OL31754253M",
+   "languages": [
+    {
+     "key": "/languages/per"
+    }
+   ],
+   "number_of_pages": 380,
+   "publish_date": "1968",
+   "publishers": [
+    "Shirkat-i Sihāmī-i Kitābhā-yi Jaybī"
+   ],
+   "title": "Kushtan-i murgh-i mīnā"
+  },
+  {
+   "covers": [
+    15153368
+   ],
+   "key": "/books/OL60972719M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1997",
+   "publishers": [
+    "Audio Partners"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153362
+   ],
+   "isbn_13": [
+    "9780061808128"
+   ],
+   "key": "/books/OL60972568M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2006",
+   "publishers": [
+    "Caedmon"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153360
+   ],
+   "key": "/books/OL60972547M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2006",
+   "publishers": [
+    "Recorded Books"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15130190
+   ],
+   "key": "/books/OL60444421M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 446,
+   "physical_format": "Paperback",
+   "publish_date": "2001",
+   "publishers": [
+    "Plaza & Janés"
+   ],
+   "title": "Matar un ruisenor"
+  },
+  {
+   "covers": [
+    15129917
+   ],
+   "key": "/books/OL60438323M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 446,
+   "physical_format": "Paperback",
+   "publish_date": "2001",
+   "publishers": [
+    "Debolsillo"
+   ],
+   "title": "Matar un ruiseñor"
+  },
+  {
+   "key": "/books/OL60430549M",
+   "publish_date": "2015",
+   "publishers": [
+    "Arrow books"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "covers": [
+    14817200
+   ],
+   "key": "/books/OL47805046M",
+   "publish_date": "1999-01-01",
+   "publishers": [
+    "The Folio Society"
+   ],
+   "title": "To Kill a Mockingbird (The Folio Society Slipcased Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    },
+    {
+     "key": "/authors/OL8741634A"
+    }
+   ],
+   "covers": [
+    13526713
+   ],
+   "isbn_13": [
+    "9788499302010"
+   ],
+   "key": "/books/OL47132710M",
+   "number_of_pages": 368,
+   "physical_format": "mass market paperback",
+   "publish_date": "Nov 16, 2010",
+   "publishers": [
+    "labutxaca"
+   ],
+   "title": "Matar un rossinyol"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    },
+    {
+     "key": "/authors/OL8741634A"
+    }
+   ],
+   "covers": [
+    13697416
+   ],
+   "isbn_13": [
+    "9788429774498"
+   ],
+   "key": "/books/OL47250827M",
+   "number_of_pages": 368,
+   "physical_format": "hardcover",
+   "publish_date": "Apr 08, 2015",
+   "publishers": [
+    "Edicions 62"
+   ],
+   "title": "Matar un rossinyol"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "covers": [
+    13921056
+   ],
+   "isbn_13": [
+    "9788417247218"
+   ],
+   "key": "/books/OL47333984M",
+   "languages": [
+    {
+     "key": "/languages/cat"
+    }
+   ],
+   "number_of_pages": 288,
+   "physical_format": "hardcover",
+   "publish_date": "Nov 22, 2018",
+   "publishers": [
+    "Random Cómic"
+   ],
+   "title": "Matar un rossinyol"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "covers": [
+    14817208
+   ],
+   "key": "/books/OL43223477M",
+   "publish_date": "1965-01-01",
+   "publishers": [
+    "McClelland and Stewart Limited"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "isbn_13": [
+    "9789049807016"
+   ],
+   "key": "/books/OL42522122M",
+   "physical_format": "paperback",
+   "publish_date": "Jan 11, 2019",
+   "publishers": [
+    "Dwarsligger"
+   ],
+   "title": "De spotvogel"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "covers": [
+    14817238
+   ],
+   "isbn_13": [
+    "9781473556812"
+   ],
+   "key": "/books/OL40302199M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "Penguin Random House"
+   ],
+   "title": "To Kill a Mockingbird (kf8)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "isbn_13": [
+    "9780063026032"
+   ],
+   "key": "/books/OL39956094M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "HarperCollins Español"
+   ],
+   "title": "To Kill a Mockingbird Matar a un Ruiseñor (Spanish Edition)"
+  },
+  {
+   "covers": [
+    12733387,
+    12733385,
+    12733383,
+    12733357,
+    12733356,
+    12733354
+   ],
+   "key": "/books/OL37857228M",
+   "publish_date": "1969",
+   "publishers": [
+    "Bruguera"
+   ],
+   "title": "Matar un ruiseñor"
+  },
+  {
+   "covers": [
+    12733389
+   ],
+   "key": "/books/OL37857256M",
+   "publish_date": "2000",
+   "publishers": [
+    "Bruguera"
+   ],
+   "title": "Matar un ruiseñor"
+  },
+  {
+   "covers": [
+    12717032
+   ],
+   "isbn_13": [
+    "9788417247201"
+   ],
+   "key": "/books/OL37813172M",
+   "publish_date": "2020",
+   "publishers": [
+    "Random Cómics"
+   ],
+   "title": "Matar un ruiseñor"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "isbn_13": [
+    "9785170585304"
+   ],
+   "key": "/books/OL37807679M",
+   "physical_format": "hardcover",
+   "publish_date": "Apr 09, 2009",
+   "publishers": [
+    "AST : AST MOSKVA"
+   ],
+   "title": "Ubit peresmeshnika..."
+  },
+  {
+   "covers": [
+    15153483
+   ],
+   "key": "/books/OL48575836M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "number_of_pages": 287,
+   "physical_format": "Paperback",
+   "publish_date": "1988",
+   "publishers": [
+    "Лениздат"
+   ],
+   "title": "Убить пересмешника"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    },
+    {
+     "key": "/authors/OL7920473A"
+    }
+   ],
+   "isbn_13": [
+    "9780718076849"
+   ],
+   "key": "/books/OL37365246M",
+   "physical_format": "audio cd",
+   "publish_date": "Jul 21, 2015",
+   "publishers": [
+    "HarperCollins Español"
+   ],
+   "title": "Matar a un ruiseñor"
+  },
+  {
+   "covers": [
+    13008583
+   ],
+   "isbn_13": [
+    "9788417216948"
+   ],
+   "key": "/books/OL40968613M",
+   "number_of_pages": 381,
+   "publish_date": "2022",
+   "publishers": [
+    "Harper Collins Ibérica"
+   ],
+   "title": "Matar a un ruiseñor"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "isbn_13": [
+    "9780062877772"
+   ],
+   "key": "/books/OL35961621M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "HarperCollins Publishers"
+   ],
+   "title": "Avem Occidere Mimicam"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "isbn_13": [
+    "9780285643864"
+   ],
+   "key": "/books/OL30597961M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 320,
+   "publish_date": "2019",
+   "publishers": [
+    "Souvenir Press Limited"
+   ],
+   "title": "Avem Occidere Mimicam"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "covers": [
+    15153502
+   ],
+   "isbn_13": [
+    "9782877065504"
+   ],
+   "key": "/books/OL27961968M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "physical_format": "paperback",
+   "publish_date": "2005",
+   "publishers": [
+    "FALLOIS"
+   ],
+   "title": "Ne tirez pas sur l'oiseau moqueur"
+  },
+  {
+   "covers": [
+    15153490
+   ],
+   "key": "/books/OL27318295M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1960",
+   "publishers": [
+    "J. B. Lippincott & Co."
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    10630435,
+    7373427
+   ],
+   "isbn_13": [
+    "9788490701218"
+   ],
+   "key": "/books/OL25779968M",
+   "publish_date": "2015",
+   "publishers": [
+    "Ediciones B"
+   ],
+   "title": "Matar a un ruiseñor"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    },
+    {
+     "key": "/authors/OL11979554A"
+    }
+   ],
+   "covers": [
+    13113522
+   ],
+   "isbn_13": [
+    "9788496778283"
+   ],
+   "key": "/books/OL44883439M",
+   "number_of_pages": 416,
+   "physical_format": "paperback",
+   "publish_date": "Jan 23, 2008",
+   "publishers": [
+    "ZETA BOLSILLO"
+   ],
+   "title": "Matar a un ruiseñor"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    },
+    {
+     "key": "/authors/OL12762574A"
+    }
+   ],
+   "covers": [
+    14289893
+   ],
+   "isbn_13": [
+    "9788491392255"
+   ],
+   "key": "/books/OL47663143M",
+   "number_of_pages": 360,
+   "physical_format": "paperback",
+   "publish_date": "Nov 08, 2017",
+   "publishers": [
+    "HarperCollins"
+   ],
+   "title": "Matar a un ruiseñor"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    },
+    {
+     "key": "/authors/OL12762574A"
+    }
+   ],
+   "covers": [
+    14289894
+   ],
+   "isbn_13": [
+    "9788491392255"
+   ],
+   "key": "/books/OL47663141M",
+   "number_of_pages": 360,
+   "physical_format": "paperback",
+   "publish_date": "Nov 08, 2017",
+   "publishers": [
+    "HarperCollins"
+   ],
+   "title": "Matar a un ruiseñor"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    },
+    {
+     "key": "/authors/OL12762574A"
+    }
+   ],
+   "covers": [
+    14289895
+   ],
+   "isbn_13": [
+    "9788491392255"
+   ],
+   "key": "/books/OL47663142M",
+   "number_of_pages": 360,
+   "physical_format": "paperback",
+   "publish_date": "Nov 08, 2017",
+   "publishers": [
+    "HarperCollins"
+   ],
+   "title": "Matar a un ruiseñor"
+  },
+  {
+   "isbn_13": [
+    "9789992262443"
+   ],
+   "key": "/books/OL9205653M",
+   "physical_format": "Paperback",
+   "publish_date": "June 1990",
+   "publishers": [
+    "Sundance Pubns"
+   ],
+   "title": "To Kill a Mockingbird/Hc00033"
+  },
+  {
+   "covers": [
+    12907441
+   ],
+   "isbn_13": [
+    "9788498722734"
+   ],
+   "key": "/books/OL25619504M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2011",
+   "publishers": [
+    "Ediciones B"
+   ],
+   "title": "Matar un ruiseñor"
+  },
+  {
+   "covers": [
+    15153366
+   ],
+   "key": "/books/OL25228947M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 285,
+   "physical_format": "Paperback",
+   "publish_date": "1963",
+   "publishers": [
+    "Penguin Books"
+   ],
+   "title": "To kill a mockingbird"
+  },
+  {
+   "covers": [
+    14817211
+   ],
+   "key": "/books/OL25432584M",
+   "publish_date": "published in 1960",
+   "publishers": [
+    "Grand Central Publishing"
+   ],
+   "title": "To Kill A Mockingbird"
+  },
+  {
+   "covers": [
+    15153359,
+    8411084
+   ],
+   "key": "/books/OL26761631M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Digital Audio",
+   "publish_date": "2006",
+   "publishers": [
+    "Caedmon"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    14817198
+   ],
+   "key": "/books/OL25637990M",
+   "publish_date": "july 08,2014",
+   "publishers": [
+    "Harpercollins publishers"
+   ],
+   "title": "to kill a mockingbird"
+  },
+  {
+   "covers": [
+    7784060
+   ],
+   "isbn_13": [
+    "9782253115847"
+   ],
+   "key": "/books/OL26131085M",
+   "publish_date": "2006",
+   "publishers": [
+    "Livre de Poche"
+   ],
+   "title": "Ne Tirez Pas Sur LOiseau Moqueur  To Kill a Mockingbird                            Le Livre de Poche"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "isbn_13": [
+    "9780613054492"
+   ],
+   "key": "/books/OL7587148M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "December 31, 1995",
+   "publishers": [
+    "Tandem Library"
+   ],
+   "title": "Matar Un Ruisenor (to Kill a Mockingbird)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "isbn_13": [
+    "9780816152414"
+   ],
+   "key": "/books/OL9309616M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "February 1992",
+   "publishers": [
+    "G K Hall & Co"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "covers": [
+    15162569
+   ],
+   "isbn_13": [
+    "9780061120084"
+   ],
+   "key": "/books/OL9242848M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 323,
+   "physical_format": "Paperback",
+   "publish_date": "2006",
+   "publishers": [
+    "Harper Perennial Modern Classics"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "covers": [
+    47148
+   ],
+   "isbn_13": [
+    "9780061205699"
+   ],
+   "key": "/books/OL9243795M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 336,
+   "physical_format": "Hardcover",
+   "publish_date": "October 17, 2006",
+   "publishers": [
+    "HarperCollins"
+   ],
+   "title": "To Kill a Mockingbird (slipcased edition)"
+  },
+  {
+   "covers": [
+    12606566
+   ],
+   "isbn_13": [
+    "9780061743528"
+   ],
+   "key": "/books/OL24227030M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Harper"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    15153354,
+    8410839
+   ],
+   "isbn_13": [
+    "9780749398088"
+   ],
+   "key": "/books/OL7966750M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 320,
+   "physical_format": "Paperback",
+   "publish_date": "1992",
+   "publishers": [
+    "Minerva"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    13847234
+   ],
+   "isbn_13": [
+    "9789999589604"
+   ],
+   "key": "/books/OL9325242M",
+   "physical_format": "Audio cassette",
+   "publish_date": "June 1988",
+   "publishers": [
+    "Recorded Books"
+   ],
+   "title": "To Kill a Mockingbird (88640)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "covers": [
+    274797
+   ],
+   "isbn_13": [
+    "9780435120962"
+   ],
+   "key": "/books/OL7508066M",
+   "number_of_pages": 288,
+   "publish_date": "September 5, 1966",
+   "publishers": [
+    "Heinemann Educational Publishers"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "contributions": [
+    "Sissy Spacek (Narrator)"
+   ],
+   "covers": [
+    39196
+   ],
+   "isbn_13": [
+    "9780060888701"
+   ],
+   "key": "/books/OL7283621M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "August 22, 2006",
+   "publishers": [
+    "Caedmon"
+   ],
+   "title": "To Kill A Mockingbird Cassette"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "covers": [
+    1034773
+   ],
+   "isbn_13": [
+    "9783883890395"
+   ],
+   "key": "/books/OL9009139M",
+   "physical_format": "Paperback",
+   "publishers": [
+    "Mandarin"
+   ],
+   "title": "To Kill a Mockingbird - Hhp EDT"
+  },
+  {
+   "contributions": [
+    "Harold Bloom (Editor)",
+    "Henry W. Berg (Editor)",
+    "Albert A. Berg (Editor)"
+   ],
+   "covers": [
+    14817229
+   ],
+   "isbn_13": [
+    "9780613708333"
+   ],
+   "key": "/books/OL9732254M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Hardcover",
+   "publish_date": "January 2004",
+   "publishers": [
+    "Tandem Library"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    7376945
+   ],
+   "isbn_13": [
+    "9788468767024"
+   ],
+   "key": "/books/OL25839139M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "HarperCollins"
+   ],
+   "title": "Matar a un ruiseñor"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "isbn_13": [
+    "9780606287647"
+   ],
+   "key": "/books/OL10943325M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "physical_format": "Turtleback",
+   "publish_date": "July 2003",
+   "publishers": [
+    "Turtleback Books Distributed by Demco Media"
+   ],
+   "title": "Matar Un Ruisenor / to Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    14817199
+   ],
+   "key": "/books/OL26705748M",
+   "publish_date": "2009",
+   "publishers": [
+    "Dn"
+   ],
+   "title": "To kill a mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "by_statement": "Harper Lee",
+   "covers": [
+    15153579
+   ],
+   "isbn_13": [
+    "9781439550410"
+   ],
+   "key": "/books/OL26344076M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 376,
+   "physical_format": "Library Binding",
+   "publish_date": "/1993",
+   "publishers": [
+    "Grand Central Publishing"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    14817204
+   ],
+   "key": "/books/OL26424428M",
+   "publish_date": "2001",
+   "publishers": [
+    "harper lee"
+   ],
+   "title": "to kill a mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "covers": [
+    12606569
+   ],
+   "isbn_13": [
+    "9788466626767"
+   ],
+   "key": "/books/OL9134382M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 410,
+   "physical_format": "Paperback",
+   "publish_date": "2008",
+   "publishers": [
+    "Byblos"
+   ],
+   "title": "Matar un ruisenor"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "by_statement": "Notes and questions by D.G. Rutledge",
+   "covers": [
+    14817209
+   ],
+   "key": "/books/OL22199990M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 312,
+   "publish_date": "1965",
+   "publishers": [
+    "McClelland & Stewart"
+   ],
+   "title": "To kill a mocking bird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "covers": [
+    4915448
+   ],
+   "isbn_13": [
+    "9788484508557"
+   ],
+   "key": "/books/OL9146134M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "November 2002",
+   "publishers": [
+    "Distribooks"
+   ],
+   "title": "Matar Un Ruisenor / to Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    14817210
+   ],
+   "key": "/books/OL24625185M",
+   "publish_date": "1960",
+   "publishers": [
+    "warner books"
+   ],
+   "title": "to kill a mockingbird"
+  },
+  {
+   "covers": [
+    8743591
+   ],
+   "isbn_13": [
+    "9780099549482"
+   ],
+   "key": "/books/OL26391817M",
+   "number_of_pages": 309,
+   "publish_date": "2010",
+   "publishers": [
+    "Arrow Books"
+   ],
+   "title": "To Kill A Mockingbird"
+  },
+  {
+   "covers": [
+    15153361
+   ],
+   "isbn_13": [
+    "9780061808128"
+   ],
+   "key": "/books/OL24279258M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2008",
+   "publishers": [
+    "Midwest Tape"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "by_statement": "Harper Lee.",
+   "covers": [
+    14351087
+   ],
+   "key": "/books/OL2463652M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 296,
+   "physical_format": "hardcover",
+   "publish_date": "1960",
+   "publishers": [
+    "Heinemann"
+   ],
+   "title": "To kill a mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "contributions": [
+    "Sissy Spacek (Narrator)"
+   ],
+   "covers": [
+    39194
+   ],
+   "isbn_13": [
+    "9780060888695"
+   ],
+   "key": "/books/OL9238327M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio CD",
+   "publish_date": "August 22, 2006",
+   "publishers": [
+    "Caedmon"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "covers": [
+    14817226
+   ],
+   "isbn_13": [
+    "9780435120962"
+   ],
+   "key": "/books/OL26760693M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 287,
+   "publish_date": "1977",
+   "publishers": [
+    "Heinemann Educational Books"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "by_statement": "HARPER LEE",
+   "covers": [
+    7349686
+   ],
+   "isbn_13": [
+    "9780099419785"
+   ],
+   "key": "/books/OL25681631M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 320,
+   "physical_format": "Paperback",
+   "publish_date": "1997",
+   "publishers": [
+    "Arrow Books"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "covers": [
+    4735703
+   ],
+   "isbn_13": [
+    "9780881030525"
+   ],
+   "key": "/books/OL8136320M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "School & Library Binding",
+   "publish_date": "October 1999",
+   "publishers": [
+    "Tandem Library"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "covers": [
+    12606504
+   ],
+   "isbn_13": [
+    "9780446310789"
+   ],
+   "key": "/books/OL7535338M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 288,
+   "publish_date": "2010",
+   "publishers": [
+    "Grand Central Publishing"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "by_statement": "Harper Lee.",
+   "covers": [
+    14817189
+   ],
+   "key": "/books/OL1365069M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 296,
+   "publish_date": "1991",
+   "publishers": [
+    "Harper & Row"
+   ],
+   "title": "To kill a mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "by_statement": "Harper Lee.",
+   "covers": [
+    15153574
+   ],
+   "isbn_13": [
+    "9780060173227"
+   ],
+   "key": "/books/OL899317M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 323,
+   "physical_format": "Hardcover",
+   "publish_date": "1995",
+   "publishers": [
+    "HarperCollinsPublishers"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "by_statement": "Harper Lee ; illustrations by David Johnson ; afterword by Timothy S. Healy.",
+   "covers": [
+    14653374
+   ],
+   "key": "/books/OL1746421M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 309,
+   "publish_date": "1993",
+   "publishers": [
+    "Reader's Digest Association"
+   ],
+   "title": "To kill a mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "by_statement": "Harper Lee.",
+   "covers": [
+    13235352
+   ],
+   "key": "/books/OL21411278M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 295,
+   "publish_date": "1983",
+   "publishers": [
+    "Heinemann"
+   ],
+   "title": "To kill a mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "by_statement": "Harper Lee.",
+   "covers": [
+    13231393
+   ],
+   "key": "/books/OL22633310M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 424,
+   "publish_date": "1993",
+   "publishers": [
+    "Chivers Press"
+   ],
+   "title": "To kill a mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "by_statement": "Harper Lee.",
+   "covers": [
+    15153356
+   ],
+   "key": "/books/OL22130936M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 309,
+   "publish_date": "1989",
+   "publishers": [
+    "Mandarin"
+   ],
+   "title": "To kill a mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "by_statement": "Harper Lee.",
+   "covers": [
+    7281993,
+    23104
+   ],
+   "key": "/books/OL13632464M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 323,
+   "publish_date": "1999",
+   "publishers": [
+    "HarperCollins Publishers"
+   ],
+   "title": "To kill a mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "covers": [
+    14817207
+   ],
+   "key": "/books/OL22560183M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1966",
+   "publishers": [
+    "Heinemann"
+   ],
+   "title": "To kill a mockingbird."
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "isbn_13": [
+    "9780099498698"
+   ],
+   "key": "/books/OL9273853M",
+   "number_of_pages": 320,
+   "physical_format": "Paperback",
+   "publish_date": "April 6, 2006",
+   "publishers": [
+    "Arrow Books Ltd"
+   ],
+   "title": "To Kill A Mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "by_statement": "Harper Lee ; illustrated by David Millman.",
+   "covers": [
+    14817203
+   ],
+   "key": "/books/OL4614860M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 301,
+   "publish_date": "1977",
+   "publishers": [
+    "Franklin Library"
+   ],
+   "title": "To kill a mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "by_statement": "Habo Li zuo pin ; Shang Xin yi.",
+   "contributions": [
+    "Shang, Xin."
+   ],
+   "isbn_13": [
+    "9789573258216"
+   ],
+   "key": "/books/OL23101707M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 397,
+   "publish_date": "2006",
+   "publishers": [
+    "Yuan liu chu ban shi ye gu fen you xian gong si"
+   ],
+   "title": "Meigang cheng gu shi"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "isbn_13": [
+    "9789996008054"
+   ],
+   "key": "/books/OL13343294M",
+   "physical_format": "Audio Cassette",
+   "publish_date": "March 1987",
+   "publishers": [
+    "Dh Audio"
+   ],
+   "title": "To Kill a Mockingbird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "by_statement": "Kharper Li ; [perevod s angliĭskogo Nory Galʹ i R. Oblonskoĭ].",
+   "key": "/books/OL23080548M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "number_of_pages": 412,
+   "publish_date": "2001",
+   "publishers": [
+    "ĖKSMO-Press"
+   ],
+   "title": "Ubitʹ peresmeshnika"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL498120A"
+    }
+   ],
+   "contributions": [
+    "Roses Prichard (Narrator)"
+   ],
+   "covers": [
+    823074
+   ],
+   "isbn_13": [
+    "9781572700369"
+   ],
+   "key": "/books/OL8735930M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio Cassette",
+   "publish_date": "May 1997",
+   "publishers": [
+    "The Audio Partners"
+   ],
+   "title": "To Kill a Mockingbird"
+  }
+ ],
+ "query": {
+  "author": "Harper Lee",
+  "title": "To Kill a Mockingbird"
+ },
+ "slug": "to-kill-a-mockingbird",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL498120A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   14351077
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "One of the best-loved stories of all time, To Kill a Mockingbird has been translated into more than 40 languages, sold more than 30 million copies worldwide, served as the basis for an enormously popular motion picture, and voted one of the best novels of the 20th century by librarians across the United States. A gripping, heart-wrenching, and wholly remarkable tale of coming-of-age in a South poisoned by virulent prejudice, it views a world of great beauty and savage inequities through the eyes of a young girl, as her father -- a crusading local lawyer -- risks everything to defend a black man unjustly accused of a terrible crime.\r\n\r\nLawyer Atticus Finch defends Tom Robinson -- a black man charged with the rape of a white girl. Writing through the young eyes of Finch's children Scout and Jem, Harper Lee explores with rich humor and unswerving honesty the irrationality of adult attitudes toward race and class in small-town Alabama during the mid-1930s Depression years. The conscience of a town steeped in prejudice, violence, and hypocrisy is pricked by the stamina and quiet heroism of one man's struggle for justice. But the weight of history will only tolerate so much.\r\n\r\n---\r\n\r\nAlso contained in:\r\n\r\n- [Best Sellers from Reader's Digest Condensed Books](https://openlibrary.org/works/OL16035425W)"
+  },
+  "first_publish_date": "1969",
+  "key": "/works/OL3140822W",
+  "subject_people": [
+   "Jean Louise Finch",
+   "Jeremy Finch",
+   "Dill",
+   "Arthur Radley",
+   "Judge Taylor",
+   "Atticus Finch",
+   "Tom Robinson",
+   "Mayella Ewell",
+   "Bob Ewell",
+   "Sheriff Tate",
+   "Atticus Finch (Fictitious character)",
+   "Scout Finch (Fictitious character)"
+  ],
+  "subject_places": [
+   "Southern States",
+   "Maycomb",
+   "Alabama",
+   "Deep South"
+  ],
+  "subject_times": [
+   "1933-35"
+  ],
+  "subjects": [
+   "fiction",
+   "fiction classics",
+   "contemporary fiction",
+   "racial segregation",
+   "mob mentality",
+   "Southern Gothic",
+   "southern life",
+   "racial injustice",
+   "class",
+   "compassion",
+   "gender roles",
+   "laws",
+   "loss of innocence",
+   "rape trials",
+   "legal stories",
+   "Bildungsromans",
+   "Race relations",
+   "Lawyers",
+   "Girls",
+   "Prejudices",
+   "Fathers and daughters",
+   "Trials (Rape)",
+   "Great Depression",
+   "African Americans",
+   "Father-daughter relationship,",
+   "Toleranz",
+   "Kind",
+   "American fiction (fictional works by one author)",
+   "Fiction, coming of age",
+   "Fiction, family life",
+   "Fiction, legal",
+   "Fathers and daughters, fiction",
+   "Southern states, fiction",
+   "Lawyers, fiction",
+   "African americans, fiction",
+   "Social life and customs",
+   "Manners and customs",
+   "Padres e hijas",
+   "Novela",
+   "Relaciones raciales",
+   "Procesos por violación",
+   "Spanish language materials",
+   "Father-daughter relationship",
+   "New York Times reviewed",
+   "American literature",
+   "Fiction, family life, general",
+   "Large type books",
+   "Muchachas",
+   "Ficción",
+   "Relations raciales",
+   "Romans, nouvelles",
+   "Procès (Viol)",
+   "Filles",
+   "Classics",
+   "Literary",
+   "American fiction",
+   "Estados del Sur (Estados Unidos)",
+   "Juvenile fiction",
+   "Families",
+   "Fiction, general",
+   "Long Now Manual for Civilization",
+   "Fictional Works [Publication Type]",
+   "Rape",
+   "Courage",
+   "Domestic fiction"
+  ],
+  "title": "To Kill a Mockingbird",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

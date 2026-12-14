@@ -1,0 +1,2971 @@
+{
+ "doc": {
+  "author_key": [
+   "OL9388A"
+  ],
+  "author_name": [
+   "William Shakespeare"
+  ],
+  "cover_i": 872432,
+  "edition_count": 1868,
+  "first_publish_year": 1508,
+  "key": "/works/OL258902W",
+  "language": [
+   "slo",
+   "heb",
+   "slv",
+   "kor",
+   "afr",
+   "srp",
+   "tgl",
+   "chi",
+   "por",
+   "tha",
+   "lao",
+   "bel",
+   "epo",
+   "fin",
+   "nic",
+   "rum",
+   "cat",
+   "tur",
+   "fre",
+   "nep",
+   "ger",
+   "alb",
+   "mul",
+   "sco",
+   "lit",
+   "tel",
+   "gle",
+   "dut",
+   "geo",
+   "enm",
+   "swa",
+   "kan",
+   "lav",
+   "spa",
+   "wel",
+   "ita",
+   "arm",
+   "und",
+   "swe",
+   "gre",
+   "eng",
+   "urd",
+   "cze",
+   "jav",
+   "rus",
+   "ukr",
+   "mlt",
+   "hin",
+   "glg",
+   "ice",
+   "ara",
+   "jpn",
+   "hat",
+   "per",
+   "amh",
+   "dan",
+   "khm",
+   "mac",
+   "baq",
+   "pol"
+  ],
+  "number_of_pages_median": 136,
+  "publish_year": [
+   1606,
+   1673,
+   1674,
+   1687,
+   1689,
+   1710,
+   1711,
+   1720,
+   1729,
+   1734,
+   1745,
+   1750,
+   1753,
+   1755,
+   1759,
+   1761,
+   1765,
+   1768,
+   1770,
+   1772,
+   1773,
+   1776,
+   1778,
+   1779,
+   1780,
+   1783,
+   1785,
+   1787,
+   1788,
+   1794,
+   1797,
+   1798,
+   1799,
+   1800,
+   1801,
+   1803,
+   1806,
+   1807,
+   1810,
+   1813,
+   1814,
+   1816,
+   1818,
+   1821,
+   1822,
+   1824,
+   1827,
+   1829,
+   1830,
+   1835,
+   1837,
+   1838,
+   1840,
+   1841,
+   1842,
+   1843,
+   1848,
+   1849,
+   1853,
+   1855,
+   1860,
+   1862,
+   1863,
+   1865,
+   1868,
+   1869,
+   1870,
+   1871,
+   1872,
+   1873,
+   1874,
+   1875,
+   1876,
+   1877,
+   1878,
+   1879,
+   1880,
+   1881,
+   1883,
+   1884,
+   1888,
+   1889,
+   1890,
+   1892,
+   1893,
+   1895,
+   1896,
+   1897,
+   1898,
+   1899,
+   1900,
+   1901,
+   1902,
+   1903,
+   1904,
+   1905,
+   1906,
+   1907,
+   1908,
+   1909,
+   1910,
+   1911,
+   1912,
+   1913,
+   1914,
+   1915,
+   1916,
+   1917,
+   1918,
+   1919,
+   1920,
+   1921,
+   1922,
+   1923,
+   1924,
+   1925,
+   1927,
+   1928,
+   1930,
+   1931,
+   1933,
+   1934,
+   1935,
+   1936,
+   1937,
+   1938,
+   1939,
+   1940,
+   1942,
+   1946,
+   1947,
+   1948,
+   1949,
+   1950,
+   1951,
+   1952,
+   1953,
+   1954,
+   1955,
+   1956,
+   1957,
+   1958,
+   1959,
+   1960,
+   1961,
+   1962,
+   1963,
+   1964,
+   1965,
+   1966,
+   1967,
+   1968,
+   1969,
+   1970,
+   1971,
+   1972,
+   1973,
+   1974,
+   1975,
+   1976,
+   1977,
+   1978,
+   1979,
+   1980,
+   1981,
+   1982,
+   1983,
+   1984,
+   1985,
+   1986,
+   1987,
+   1988,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   1508
+  ],
+  "ratings_count": 155,
+  "subject": [
+   "Drama",
+   "Regicides",
+   "Kings and rulers",
+   "Texts",
+   "French-Canadian dialect",
+   "Scotland",
+   "kings",
+   "greed",
+   "murder of the King",
+   "regicide",
+   "wives pressuring",
+   "Classic Literature",
+   "Comic and Graphic Books",
+   "Fiction",
+   "Plays",
+   "Succession",
+   "Juvenile drama",
+   "Sources",
+   "In literature",
+   "History",
+   "Stage history",
+   "Problems, exercises",
+   "History and criticism",
+   "English literature",
+   "Criticism and interpretation",
+   "Children's plays, English",
+   "Adaptations",
+   "English drama",
+   "Cartoons and comics",
+   "Regicides in literature",
+   "Theatre Royal (London)",
+   "Abbaye de Saint-Wandrille",
+   "English Young adult drama",
+   "Language",
+   "Illustrations",
+   "Outlines, syllabi",
+   "Comic books, strips",
+   "English drama (Tragedy)",
+   "Translations into Italian",
+   "Kings and rulers in literature",
+   "Drama inglés",
+   "Teatro inglés",
+   "Literary Criticism",
+   "Tragedia inglesa",
+   "Macbeth",
+   "Critique et interprétation",
+   "open_syllabus_project",
+   "Macbeth (Shakespeare, William)",
+   "Juvenile literature",
+   "Juvenile fiction",
+   "Literature",
+   "Tragedies",
+   "Macbeth, King of Scotland, 11th cent. -- Juvenile drama",
+   "Macbeth, King of Scotland, 11th cent",
+   "Vendetta",
+   "Juliet (Fictitious character)",
+   "Youth",
+   "Conflict of generations",
+   "Romeo (Fictitious character)",
+   "Tsonga poetry",
+   "Weird Sisters (Fictitious characters)",
+   "Macduff (Fictitious character)",
+   "Lady Macduff (Fictitious character)",
+   "Mennonites",
+   "Reading Level-Grade 7",
+   "Reading Level-Grade 9",
+   "Reading Level-Grade 8",
+   "Reading Level-Grade 11",
+   "Reading Level-Grade 10",
+   "Reading Level-Grade 12",
+   "Esperanto",
+   "Readers",
+   "British and irish drama (dramatic works by one author)",
+   "Shakespeare, william, 1564-1616, macbeth",
+   "Shakespeare, william, 1564-1616, outlines, syllabi, etc.",
+   "Shakespeare, william, 1564-1616, juvenile literature",
+   "English language",
+   "Drama, collections",
+   "Shakespeare, william, 1564-1616, adaptations",
+   "Art",
+   "Historical drama",
+   "Monarchie",
+   "Intrige",
+   "Dominanzstreben",
+   "Tod",
+   "School Textbooks",
+   "Tragedy",
+   "Children's plays",
+   "Shakespeare, william, 1564-1616, study and teaching",
+   "Study and teaching (Secondary)",
+   "Secondary Education",
+   "Comics & graphic novels, general",
+   "Large type books",
+   "Textual Criticism",
+   "DRAMA / English, Irish, Scottish, Welsh",
+   "Scotland, history, fiction",
+   "Kings, queens, rulers, etc., fiction",
+   "Comic books, strips, etc.",
+   "Comics & graphic novels, literary",
+   "Théâtre anglais",
+   "Translations into Swahili",
+   "Swahili drama",
+   "English, Irish, Scottish, Welsh",
+   "Engelsk skönlitteratur",
+   "Dramatik",
+   "Graphic novels",
+   "Shakespeare, william, 1564-1616, patriotism",
+   "Macbeth , active 11th century",
+   "Pr2823.a2 o74 2000",
+   "Sourcesshakespeare, william , 1564-1616",
+   "In literaturemacbeth , active 11th century",
+   "Shakespeare, william , 1564-1616",
+   "Kings and rulers--succession",
+   "Kings and rulers--succession--drama",
+   "Regicides--drama",
+   "Pr2823.a2 m56 2004",
+   "822.3/3",
+   "Dramamacbeth , active 11th century",
+   "Pr2823.a2 b73 1997",
+   "Pr2823.a2 b73 2008",
+   "Pr2823.a2 w59 2006",
+   "Criticism and interpretationshakespeare, william , 1564-1616",
+   "Pr2823.a2 c53 2015",
+   "822.33",
+   "Dramatic production",
+   "Promptbooks",
+   "Regicides -- Drama",
+   "Macbeth, King of Scotland, active 11th century -- Drama",
+   "Scotland -- Kings and rulers -- Drama",
+   "Fiction, general",
+   "Theater programs",
+   "Specimens",
+   "Teʻaṭron Ḥefah (Israel)",
+   "English play",
+   "Théâtre (Genre littéraire)",
+   "Ouvrages pour la jeunesse",
+   "Curricula",
+   "Harvard University",
+   "Early works to 1800",
+   "Drama (dramatic works by one author)",
+   "Translations into Japanese",
+   "Habimah",
+   "Translations into Maltese",
+   "Minnesota Higher Education Coordinating Board. Post-High School Planning Program",
+   "Young adult literature",
+   "Fear",
+   "Teatro Ingles"
+  ],
+  "title": "Macbeth"
+ },
+ "editions": [
+  {
+   "covers": [
+    15342844
+   ],
+   "isbn_13": [
+    "9781398851351"
+   ],
+   "key": "/books/OL63402138M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 176,
+   "physical_format": "Hardcover",
+   "publish_date": "2025",
+   "publishers": [
+    "Sirius"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "covers": [
+    15268840
+   ],
+   "isbn_13": [
+    "9781906332037"
+   ],
+   "key": "/books/OL62372162M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Classical Comics"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781978181151"
+   ],
+   "key": "/books/OL56375832M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 100,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth (Annotated)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781542902182"
+   ],
+   "key": "/books/OL56112348M",
+   "languages": [
+    {
+     "key": "/languages/ara"
+    }
+   ],
+   "number_of_pages": 60,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth (Arabic Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781533419972"
+   ],
+   "key": "/books/OL55711438M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 70,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth (Annotated)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781979374903"
+   ],
+   "key": "/books/OL55022712M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 100,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth (Annotated)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781979396615"
+   ],
+   "key": "/books/OL54800868M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 100,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth (Annotated)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781502543288"
+   ],
+   "key": "/books/OL54618211M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 152,
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511690331"
+   ],
+   "key": "/books/OL54629977M",
+   "languages": [
+    {
+     "key": "/languages/kor"
+    }
+   ],
+   "number_of_pages": 136,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781511702478"
+   ],
+   "key": "/books/OL54630136M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 80,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781480297890"
+   ],
+   "key": "/books/OL54379619M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 110,
+   "publish_date": "2012",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781484074077"
+   ],
+   "key": "/books/OL54388326M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 78,
+   "publish_date": "2013",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781492926726"
+   ],
+   "key": "/books/OL54398466M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 114,
+   "publish_date": "2013",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14296419A"
+    }
+   ],
+   "isbn_13": [
+    "9781463775346"
+   ],
+   "key": "/books/OL54431543M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 72,
+   "publish_date": "2012",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781482722598"
+   ],
+   "key": "/books/OL54454776M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 88,
+   "publish_date": "2013",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781020125744"
+   ],
+   "key": "/books/OL51429640M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "Creative Media Partners, LLC"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9798540252874"
+   ],
+   "key": "/books/OL36502877M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Macbeth (Annotated)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781772268621"
+   ],
+   "key": "/books/OL36359692M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "AD Classic"
+   ],
+   "title": "Macbeth (100 Copy Collector's Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781772267945"
+   ],
+   "key": "/books/OL36340240M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Engage Books"
+   ],
+   "title": "Macbeth (100 Copy Limited Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781772262452"
+   ],
+   "key": "/books/OL36316758M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "AD Classic"
+   ],
+   "title": "Macbeth (1000 Copy Limited Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL2893511A"
+    }
+   ],
+   "isbn_13": [
+    "9780511704253"
+   ],
+   "key": "/books/OL34452373M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Cambridge University Press"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL60735760M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 60,
+   "publish_date": "1785",
+   "publishers": [
+    "R. Randall"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL60742316M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 72,
+   "publish_date": "1843",
+   "publishers": [
+    "B. Tauchnitz, jun."
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL60742320M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1900",
+   "publishers": [
+    "H. Altemus co."
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "by_statement": "with remarks by Mrs. Inchbald",
+   "key": "/books/OL59261202M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1822",
+   "publishers": [
+    "and sold at Paris by T. Barrois"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL10825803A"
+    },
+    {
+     "key": "/authors/OL15536902A"
+    },
+    {
+     "key": "/authors/OL3347475A"
+    },
+    {
+     "key": "/authors/OL15536903A"
+    }
+   ],
+   "key": "/books/OL59263384M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "[computer file]",
+   "publish_date": "1995",
+   "publishers": [
+    "ATTICA Cybernetics",
+    "HarperCollins Publishers",
+    "BBC Education"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL139808A"
+    }
+   ],
+   "by_statement": "edited by Bernard Groom",
+   "key": "/books/OL59281983M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 191,
+   "publish_date": "1939",
+   "publishers": [
+    "The Clarendon Press"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL58932462M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 38,
+   "publish_date": "1928",
+   "publishers": [
+    "Faber & Gwyer"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL58932463M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 174,
+   "publish_date": "1909",
+   "publishers": [
+    "Grosset & Dunlap"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL58932464M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 194,
+   "publish_date": "1959",
+   "publishers": [
+    "Dell Publishing Co., Inc."
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "key": "/books/OL58687588M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 248,
+   "publish_date": "1963",
+   "publishers": [
+    "New American Library"
+   ],
+   "title": "The tragedy of Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL15513732A"
+    }
+   ],
+   "by_statement": "by William Shakspeare",
+   "key": "/books/OL59197041M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 48,
+   "physical_format": "[microform] :",
+   "publish_date": "1800",
+   "publishers": [
+    "Printed at the Englishman Press"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "by_statement": "by William Shakspere",
+   "key": "/books/OL59197043M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 70,
+   "physical_format": "[microform] :",
+   "publish_date": "1800",
+   "publishers": [
+    "Printed and sold by R. & W. Dean"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511690263"
+   ],
+   "key": "/books/OL54739228M",
+   "languages": [
+    {
+     "key": "/languages/khm"
+    }
+   ],
+   "number_of_pages": 280,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "MacBeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781530521166"
+   ],
+   "key": "/books/OL54745280M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 80,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781533353665"
+   ],
+   "key": "/books/OL54746036M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 66,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL2938196A"
+    }
+   ],
+   "isbn_13": [
+    "9798892820158"
+   ],
+   "key": "/books/OL51123438M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "Ft. Raphael Publishing Company"
+   ],
+   "title": "William Shakespeare's Macbeth - Unabridged"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511691277"
+   ],
+   "key": "/books/OL54821142M",
+   "languages": [
+    {
+     "key": "/languages/per"
+    }
+   ],
+   "number_of_pages": 152,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511686921"
+   ],
+   "key": "/books/OL55238013M",
+   "languages": [
+    {
+     "key": "/languages/baq"
+    }
+   ],
+   "number_of_pages": 160,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "MacBeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL9081705A"
+    }
+   ],
+   "isbn_13": [
+    "9781501038051"
+   ],
+   "key": "/books/OL55233253M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 142,
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL8349896A"
+    }
+   ],
+   "isbn_13": [
+    "9781723142505"
+   ],
+   "key": "/books/OL55229975M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 132,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781496068354"
+   ],
+   "key": "/books/OL55299465M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 130,
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511688369"
+   ],
+   "key": "/books/OL55295967M",
+   "languages": [
+    {
+     "key": "/languages/mlt"
+    }
+   ],
+   "number_of_pages": 158,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "MacBeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511688253"
+   ],
+   "key": "/books/OL55295966M",
+   "languages": [
+    {
+     "key": "/languages/lit"
+    }
+   ],
+   "number_of_pages": 154,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "MacBeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511501293"
+   ],
+   "key": "/books/OL55295850M",
+   "languages": [
+    {
+     "key": "/languages/afr"
+    }
+   ],
+   "number_of_pages": 156,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL175921A"
+    }
+   ],
+   "isbn_13": [
+    "9781721757800"
+   ],
+   "key": "/books/OL55379694M",
+   "languages": [
+    {
+     "key": "/languages/ara"
+    }
+   ],
+   "number_of_pages": 80,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth ( Arabic Edition )"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511691116"
+   ],
+   "key": "/books/OL55421201M",
+   "languages": [
+    {
+     "key": "/languages/tel"
+    }
+   ],
+   "number_of_pages": 378,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "MacBeth (Telugu)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781548243371"
+   ],
+   "key": "/books/OL55494786M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 72,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781546899020"
+   ],
+   "key": "/books/OL55494128M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 128,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781546454687"
+   ],
+   "key": "/books/OL55493825M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 128,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781539927051"
+   ],
+   "key": "/books/OL55490785M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 158,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL8342192A"
+    }
+   ],
+   "isbn_13": [
+    "9781536969078"
+   ],
+   "key": "/books/OL55489300M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 80,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511690461"
+   ],
+   "key": "/books/OL55551659M",
+   "languages": [
+    {
+     "key": "/languages/mac"
+    }
+   ],
+   "number_of_pages": 166,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "MacBeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511689359"
+   ],
+   "key": "/books/OL55551627M",
+   "languages": [
+    {
+     "key": "/languages/ara"
+    }
+   ],
+   "number_of_pages": 150,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "MacBeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511688178"
+   ],
+   "key": "/books/OL55551611M",
+   "languages": [
+    {
+     "key": "/languages/lav"
+    }
+   ],
+   "number_of_pages": 154,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "MacBeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL11096963A"
+    }
+   ],
+   "isbn_13": [
+    "9781514789544"
+   ],
+   "key": "/books/OL55778537M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 176,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781514855683"
+   ],
+   "key": "/books/OL55778414M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 130,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511687430"
+   ],
+   "key": "/books/OL55776464M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 162,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "MacBeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL9355772A"
+    },
+    {
+     "key": "/authors/OL7732074A"
+    }
+   ],
+   "isbn_13": [
+    "9781480201231"
+   ],
+   "key": "/books/OL55856280M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 210,
+   "publish_date": "2012",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511689311"
+   ],
+   "key": "/books/OL55854053M",
+   "languages": [
+    {
+     "key": "/languages/wel"
+    }
+   ],
+   "number_of_pages": 166,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "MacBeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781974376971"
+   ],
+   "key": "/books/OL55923998M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 44,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781544792347"
+   ],
+   "key": "/books/OL55920916M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 114,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781536923971"
+   ],
+   "key": "/books/OL55917737M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 116,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "MacBeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL8021053A"
+    }
+   ],
+   "isbn_13": [
+    "9781523983711"
+   ],
+   "key": "/books/OL55915400M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 150,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511689809"
+   ],
+   "key": "/books/OL55912057M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 160,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511691178"
+   ],
+   "key": "/books/OL55940848M",
+   "languages": [
+    {
+     "key": "/languages/ukr"
+    }
+   ],
+   "number_of_pages": 160,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781519432087"
+   ],
+   "key": "/books/OL55973105M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 106,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL9602447A"
+    }
+   ],
+   "isbn_13": [
+    "9781514148778"
+   ],
+   "key": "/books/OL55970042M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 70,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781533692337"
+   ],
+   "key": "/books/OL56033446M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 82,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL8339403A"
+    }
+   ],
+   "isbn_13": [
+    "9781518793486"
+   ],
+   "key": "/books/OL56024499M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 92,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781517581367"
+   ],
+   "key": "/books/OL56023374M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 172,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511690102"
+   ],
+   "key": "/books/OL56017995M",
+   "languages": [
+    {
+     "key": "/languages/jpn"
+    }
+   ],
+   "number_of_pages": 186,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "MacBeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511689656"
+   ],
+   "key": "/books/OL56017986M",
+   "languages": [
+    {
+     "key": "/languages/bel"
+    }
+   ],
+   "number_of_pages": 162,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "MacBeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2832629A"
+    }
+   ],
+   "isbn_13": [
+    "9798368007465"
+   ],
+   "key": "/books/OL46765709M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2832629A"
+    }
+   ],
+   "key": "/books/OL45865209M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1903",
+   "publishers": [
+    "American Book Company"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781782260165"
+   ],
+   "key": "/books/OL43315926M",
+   "publish_date": "2012-09-06",
+   "publishers": [
+    "Sweet Cherry Publishing"
+   ],
+   "title": "The Tragedy of Macbeth (A Shakespeare Children's Story)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2832629A"
+    }
+   ],
+   "key": "/books/OL50999125M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1905",
+   "publishers": [
+    "American Book Company"
+   ],
+   "title": "Shakespears Tragedy of Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL3488782A"
+    }
+   ],
+   "isbn_13": [
+    "9781490390789"
+   ],
+   "key": "/books/OL54529393M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 136,
+   "publish_date": "2013",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511689090"
+   ],
+   "key": "/books/OL54628748M",
+   "languages": [
+    {
+     "key": "/languages/slv"
+    }
+   ],
+   "number_of_pages": 152,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "MacBeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2832629A"
+    },
+    {
+     "key": "/authors/OL585229A"
+    }
+   ],
+   "isbn_13": [
+    "9781532729768"
+   ],
+   "key": "/books/OL54870256M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 132,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511688987"
+   ],
+   "key": "/books/OL54956627M",
+   "languages": [
+    {
+     "key": "/languages/slo"
+    }
+   ],
+   "number_of_pages": 152,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "MacBeth (Slovak Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL7389571A"
+    }
+   ],
+   "isbn_13": [
+    "9781539801702"
+   ],
+   "key": "/books/OL54989124M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 108,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Tragedie of Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL8342194A"
+    }
+   ],
+   "isbn_13": [
+    "9781979989947"
+   ],
+   "key": "/books/OL55024845M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 130,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511691154"
+   ],
+   "key": "/books/OL55421208M",
+   "languages": [
+    {
+     "key": "/languages/tha"
+    }
+   ],
+   "number_of_pages": 254,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511686891"
+   ],
+   "key": "/books/OL55706961M",
+   "languages": [
+    {
+     "key": "/languages/alb"
+    }
+   ],
+   "number_of_pages": 162,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511690591"
+   ],
+   "key": "/books/OL55881799M",
+   "languages": [
+    {
+     "key": "/languages/srp"
+    }
+   ],
+   "number_of_pages": 156,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "MacBeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511690249"
+   ],
+   "key": "/books/OL56226667M",
+   "languages": [
+    {
+     "key": "/languages/kan"
+    }
+   ],
+   "number_of_pages": 238,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL2939652A"
+    }
+   ],
+   "isbn_13": [
+    "9781530905751"
+   ],
+   "key": "/books/OL56342731M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 150,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth : By William Shakespeare"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9154450A"
+    }
+   ],
+   "isbn_13": [
+    "9781503138483"
+   ],
+   "key": "/books/OL56547717M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 176,
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    },
+    {
+     "key": "/authors/OL14463885A"
+    }
+   ],
+   "isbn_13": [
+    "9781511690393"
+   ],
+   "key": "/books/OL56550202M",
+   "languages": [
+    {
+     "key": "/languages/lao"
+    }
+   ],
+   "number_of_pages": 188,
+   "publish_date": "2015",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "MacBeth"
+  },
+  {
+   "isbn_13": [
+    "9781545029930"
+   ],
+   "key": "/books/OL56558688M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 112,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "isbn_13": [
+    "9781493526338"
+   ],
+   "key": "/books/OL56572746M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 94,
+   "publish_date": "2013",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Tragedy of Macbeth"
+  },
+  {
+   "isbn_13": [
+    "9781540693457"
+   ],
+   "key": "/books/OL56584478M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 150,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth : By William Shakespeare"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781986687812"
+   ],
+   "key": "/books/OL56623975M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 92,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Tragedie of Macbeth"
+  },
+  {
+   "isbn_13": [
+    "9781979404624"
+   ],
+   "key": "/books/OL56651727M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 68,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781977893093"
+   ],
+   "key": "/books/OL56680403M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 44,
+   "publish_date": "2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781726402705"
+   ],
+   "key": "/books/OL56698375M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 138,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "isbn_13": [
+    "9781725542549"
+   ],
+   "key": "/books/OL56714939M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 68,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781726246958"
+   ],
+   "key": "/books/OL56738755M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 180,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9388A"
+    }
+   ],
+   "isbn_13": [
+    "9781977998293"
+   ],
+   "key": "/books/OL56751086M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 98,
+   "publish_date": "2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Macbeth (Global Classics)"
+  }
+ ],
+ "query": {
+  "author": "William Shakespeare",
+  "title": "Macbeth"
+ },
+ "slug": "macbeth",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL9388A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   872432,
+   10869949,
+   7424001,
+   8348595,
+   3333112,
+   2242905,
+   6281740,
+   7826502,
+   8537349,
+   9006135,
+   10396898,
+   1958064,
+   10611491,
+   10815043,
+   10783676,
+   10867595,
+   10867594,
+   10522179,
+   10860266,
+   10954847,
+   11083783,
+   11218907,
+   11357415,
+   11550722,
+   11718299,
+   12034761,
+   11519295,
+   12322611,
+   12365902,
+   4699721,
+   12582039,
+   12622246,
+   2107843,
+   11374579,
+   11944157,
+   12281239,
+   12330635,
+   12490268,
+   11486247,
+   12200293,
+   12216679,
+   12332637,
+   12387021,
+   12387020,
+   14493170,
+   13341339,
+   14493168,
+   13476805,
+   13711151,
+   12015338,
+   12673244,
+   12692929,
+   12716802,
+   13465146,
+   12084766,
+   12880703,
+   13497898,
+   13982983,
+   13313735,
+   12792422,
+   12923060,
+   12203615,
+   12244344,
+   12280119,
+   12307861,
+   12318027,
+   12868813,
+   14493173,
+   13497724,
+   14031495,
+   13527160,
+   14493167
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "The play concerns a trusted general who secretly lusts for power. Encouraged by the prophecies of three witches and urged on by his ambitious wife Macbeth commits regicide. Left fearful and superstitious by this desperate act he is driven to a spiralling course of murder and outrage, almost inevitably culminating in his own death. One of Shakespeare’s most popular tragedies, Macbeth is ostensibly based on the Scottish king although the story represented in the play bears no relation to historical fact as the true King Macbeth was well respected by his contemporaries. This book includes the hero Macbeth becoming more and more evil after he gets told his \"destiny\" by the witches and becomes greedy with power."
+  },
+  "first_publish_date": "July 1, 2003",
+  "key": "/works/OL258902W",
+  "subject_people": [
+   "Macbeth King of Scotland (11th cent)",
+   "Baron MacBeth",
+   "lLady MacBeth",
+   "G. K. Hunter",
+   "Macbeth King of Scotland (11th cent., in literature)",
+   "Macbeth King of Scotland (active 11th century)",
+   "Macbeth"
+  ],
+  "subject_places": [
+   "Scotland",
+   "England",
+   "To 1057",
+   "Israel"
+  ],
+  "subject_times": [
+   "Betrayal and muu of regent",
+   "To 1057",
+   "Early modern and Elizabethan, 1500-1600",
+   "Siglo XVI",
+   "17th century"
+  ],
+  "subjects": [
+   "Drama",
+   "Regicides",
+   "Kings and rulers",
+   "Texts",
+   "French-Canadian dialect",
+   "Scotland",
+   "kings",
+   "greed",
+   "murder of the King",
+   "regicide",
+   "wives pressuring",
+   "Classic Literature",
+   "Comic and Graphic Books",
+   "Fiction",
+   "Plays",
+   "Succession",
+   "Juvenile drama",
+   "Sources",
+   "In literature",
+   "History",
+   "Stage history",
+   "Problems, exercises",
+   "History and criticism",
+   "English literature",
+   "Criticism and interpretation",
+   "Children's plays, English",
+   "Adaptations",
+   "English drama",
+   "Cartoons and comics",
+   "Regicides in literature",
+   "Theatre Royal (London)",
+   "Abbaye de Saint-Wandrille",
+   "English Young adult drama",
+   "Language",
+   "Illustrations",
+   "Outlines, syllabi",
+   "Comic books, strips",
+   "English drama (Tragedy)",
+   "Translations into Italian",
+   "Kings and rulers in literature",
+   "Drama inglés",
+   "Teatro inglés",
+   "Literary Criticism",
+   "Tragedia inglesa",
+   "Macbeth",
+   "Critique et interprétation",
+   "open_syllabus_project",
+   "Macbeth (Shakespeare, William)",
+   "Juvenile literature",
+   "Juvenile fiction",
+   "Literature",
+   "Tragedies",
+   "Macbeth, King of Scotland, 11th cent. -- Juvenile drama",
+   "Macbeth, King of Scotland, 11th cent",
+   "Vendetta",
+   "Juliet (Fictitious character)",
+   "Youth",
+   "Conflict of generations",
+   "Romeo (Fictitious character)",
+   "Tsonga poetry",
+   "Weird Sisters (Fictitious characters)",
+   "Macduff (Fictitious character)",
+   "Lady Macduff (Fictitious character)",
+   "Mennonites",
+   "Reading Level-Grade 7",
+   "Reading Level-Grade 9",
+   "Reading Level-Grade 8",
+   "Reading Level-Grade 11",
+   "Reading Level-Grade 10",
+   "Reading Level-Grade 12",
+   "Esperanto",
+   "Readers",
+   "British and irish drama (dramatic works by one author)",
+   "Shakespeare, william, 1564-1616, macbeth",
+   "Shakespeare, william, 1564-1616, outlines, syllabi, etc.",
+   "Shakespeare, william, 1564-1616, juvenile literature",
+   "English language",
+   "Drama, collections",
+   "Shakespeare, william, 1564-1616, adaptations",
+   "Art",
+   "Historical drama",
+   "Monarchie",
+   "Intrige",
+   "Dominanzstreben",
+   "Tod",
+   "School Textbooks",
+   "Tragedy",
+   "Children's plays",
+   "Shakespeare, william, 1564-1616, study and teaching",
+   "Study and teaching (Secondary)",
+   "Secondary Education",
+   "Comics & graphic novels, general",
+   "Large type books",
+   "Textual Criticism",
+   "DRAMA / English, Irish, Scottish, Welsh",
+   "Scotland, history, fiction",
+   "Kings, queens, rulers, etc., fiction",
+   "Comic books, strips, etc.",
+   "Comics & graphic novels, literary",
+   "Théâtre anglais",
+   "Translations into Swahili",
+   "Swahili drama",
+   "English, Irish, Scottish, Welsh",
+   "Engelsk skönlitteratur",
+   "Dramatik",
+   "Graphic novels",
+   "Shakespeare, william, 1564-1616, patriotism",
+   "Macbeth , active 11th century",
+   "Pr2823.a2 o74 2000",
+   "Sourcesshakespeare, william , 1564-1616",
+   "In literaturemacbeth , active 11th century",
+   "Shakespeare, william , 1564-1616",
+   "Kings and rulers--succession",
+   "Kings and rulers--succession--drama",
+   "Regicides--drama",
+   "Pr2823.a2 m56 2004",
+   "822.3/3",
+   "Dramamacbeth , active 11th century",
+   "Pr2823.a2 b73 1997",
+   "Pr2823.a2 b73 2008",
+   "Pr2823.a2 w59 2006",
+   "Criticism and interpretationshakespeare, william , 1564-1616",
+   "Pr2823.a2 c53 2015",
+   "822.33",
+   "Dramatic production",
+   "Promptbooks",
+   "Regicides -- Drama",
+   "Macbeth, King of Scotland, active 11th century -- Drama",
+   "Scotland -- Kings and rulers -- Drama",
+   "Fiction, general",
+   "Theater programs",
+   "Specimens",
+   "Teʻaṭron Ḥefah (Israel)",
+   "English play",
+   "Théâtre (Genre littéraire)",
+   "Ouvrages pour la jeunesse",
+   "Curricula",
+   "Harvard University",
+   "Early works to 1800",
+   "Drama (dramatic works by one author)",
+   "Translations into Japanese",
+   "Habimah",
+   "Translations into Maltese",
+   "Minnesota Higher Education Coordinating Board. Post-High School Planning Program",
+   "Young adult literature",
+   "Fear",
+   "Teatro Ingles"
+  ],
+  "title": "Macbeth",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

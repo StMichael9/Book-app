@@ -1,0 +1,1228 @@
+{
+ "doc": {
+  "author_key": [
+   "OL118077A",
+   "OL12488696A"
+  ],
+  "author_name": [
+   "George Orwell",
+   "G Orwell"
+  ],
+  "cover_i": 10524365,
+  "edition_count": 48,
+  "first_publish_year": 1949,
+  "key": "/works/OL1167981W",
+  "language": [
+   "spa",
+   "eng"
+  ],
+  "number_of_pages_median": 360,
+  "publish_year": [
+   1949,
+   1976,
+   1978,
+   1990,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2011,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2020,
+   2021,
+   2022,
+   2024
+  ],
+  "ratings_count": 32,
+  "subject": [
+   "domestic animals",
+   "Satire",
+   "Fiction",
+   "Political fiction",
+   "Science fiction",
+   "Dystopias",
+   "Fables",
+   "literature",
+   "English",
+   "English Political fiction",
+   "English Science fiction",
+   "English Satire",
+   "Fiction, fantasy, general",
+   "English literature",
+   "Fiction, general",
+   "Totalitarianism",
+   "Fantasy"
+  ],
+  "title": "Animal Farm / Nineteen Eighty-Four"
+ },
+ "editions": [
+  {
+   "covers": [
+    15255996
+   ],
+   "isbn_13": [
+    "9789706668462"
+   ],
+   "key": "/books/OL49641506M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publishers": [
+    "Groupo Editorial Tomo, S.A. de C.V."
+   ],
+   "title": "1984 y Rebelion en la granja"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798533806763"
+   ],
+   "key": "/books/OL48493481M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "1984 and Animal Farm - This Edition Features George Orwell's Best Known Novels"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL12488696A"
+    }
+   ],
+   "covers": [
+    14870116
+   ],
+   "key": "/books/OL47761434M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 358,
+   "publish_date": "1978",
+   "publishers": [
+    "Guild Publishing"
+   ],
+   "title": "Animal Farm / Nineteen Eighty-Four"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9295939A"
+    },
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798587724242"
+   ],
+   "key": "/books/OL46690169M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "1984 and Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798621343415"
+   ],
+   "key": "/books/OL46790595M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "1984 and ANIMAL FARM"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "covers": [
+    13494837
+   ],
+   "isbn_13": [
+    "9789388304399"
+   ],
+   "key": "/books/OL47114398M",
+   "physical_format": "paperback",
+   "publish_date": "Mar 16, 2018",
+   "publishers": [
+    "Maple Press"
+   ],
+   "title": "1984, Animal Farm"
+  },
+  {
+   "covers": [
+    15257379
+   ],
+   "isbn_13": [
+    "9781505257991"
+   ],
+   "key": "/books/OL43706392M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "[publisher not identified]"
+   ],
+   "title": "1984 and Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    },
+    {
+     "key": "/authors/OL10242108A"
+    }
+   ],
+   "isbn_13": [
+    "9781299896130"
+   ],
+   "key": "/books/OL37176096M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2003",
+   "publishers": [
+    "Houghton Mifflin Harcourt Trade & Reference Publishers"
+   ],
+   "title": "Animal Farm And 1984"
+  },
+  {
+   "covers": [
+    15257440
+   ],
+   "key": "/books/OL62592598M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1976",
+   "publishers": [
+    "Book Club Associates"
+   ],
+   "title": "Animal Farm / Nineteen Eighty-Four"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "key": "/books/OL58635283M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 358,
+   "publish_date": "1949",
+   "publishers": [
+    "Guild Publishing"
+   ],
+   "title": "Animal Farm / Nineteen Eighty-Four"
+  },
+  {
+   "covers": [
+    15257042
+   ],
+   "key": "/books/OL62591426M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1978",
+   "publishers": [
+    "Book Club Associates"
+   ],
+   "title": "Animal Farm / Nineteen Eighty-Four"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781503162105"
+   ],
+   "key": "/books/OL56436070M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 174,
+   "publish_date": "2014",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "1984 and Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781535129312"
+   ],
+   "key": "/books/OL55792990M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 226,
+   "publish_date": "2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Animal Farm And 1984"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781964960012"
+   ],
+   "key": "/books/OL52629577M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "ENWISE"
+   ],
+   "title": "1984 and Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781964960067"
+   ],
+   "key": "/books/OL52641954M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "ENWISE"
+   ],
+   "title": "1984 and Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798472410786"
+   ],
+   "key": "/books/OL49190632M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Animal Farm and 1984 : 2 In 1 : The Complete Works of George Orwell : Novels, Poetry, Essays"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "covers": [
+    15266415,
+    15256068
+   ],
+   "isbn_13": [
+    "9788194619093"
+   ],
+   "key": "/books/OL47420073M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 460,
+   "physical_format": "paperback",
+   "publish_date": "2020",
+   "publishers": [
+    "Delhi Open Books"
+   ],
+   "title": "1984 & Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "covers": [
+    14785201
+   ],
+   "isbn_13": [
+    "9781471063985"
+   ],
+   "key": "/books/OL42720161M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "1984 & Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781647986179"
+   ],
+   "key": "/books/OL38888666M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Wyatt North"
+   ],
+   "title": "1984 & Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781667300016"
+   ],
+   "key": "/books/OL38892684M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Wyatt North"
+   ],
+   "title": "1984 & Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781647986537"
+   ],
+   "key": "/books/OL38895938M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Wyatt North"
+   ],
+   "title": "1984 & Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "covers": [
+    13189768
+   ],
+   "isbn_13": [
+    "9780143454205"
+   ],
+   "key": "/books/OL38010429M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Penguin Books India PVT, Limited"
+   ],
+   "title": "1984 and Animal Farm (PREMIUM PAPERBACK, PENGUIN INDIA)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9798510404609"
+   ],
+   "key": "/books/OL34263549M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 314,
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "1984 + Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "covers": [
+    11945485
+   ],
+   "isbn_13": [
+    "9788194934639"
+   ],
+   "key": "/books/OL33268103M",
+   "number_of_pages": 418,
+   "physical_format": "hardcover",
+   "publish_date": "May 01, 2021",
+   "publishers": [
+    "Delhi Open Books"
+   ],
+   "title": "1984 & Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "covers": [
+    11945486
+   ],
+   "isbn_13": [
+    "9789390997022"
+   ],
+   "key": "/books/OL33268105M",
+   "number_of_pages": 428,
+   "physical_format": "paperback",
+   "publish_date": "May 01, 2020",
+   "publishers": [
+    "Delhi Open Books"
+   ],
+   "title": "1984 and Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "covers": [
+    12386677
+   ],
+   "isbn_13": [
+    "9789700759067"
+   ],
+   "key": "/books/OL13127289M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 349,
+   "physical_format": "Paperback",
+   "publish_date": "2007",
+   "publishers": [
+    "Porrúa"
+   ],
+   "title": "Rebelión en la granja / 1984"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "covers": [
+    11170655
+   ],
+   "isbn_13": [
+    "9789390575572"
+   ],
+   "key": "/books/OL32518857M",
+   "number_of_pages": 436,
+   "physical_format": "hardcover",
+   "publish_date": "Feb 20, 2021",
+   "publishers": [
+    "Sanage Publishing"
+   ],
+   "title": "1984 & Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "covers": [
+    11170657
+   ],
+   "isbn_13": [
+    "9789390575220"
+   ],
+   "key": "/books/OL32518859M",
+   "number_of_pages": 430,
+   "physical_format": "paperback",
+   "publish_date": "Dec 22, 2020",
+   "publishers": [
+    "Sanage Publishing"
+   ],
+   "title": "1984 & Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "covers": [
+    10929480
+   ],
+   "isbn_13": [
+    "9780008460983"
+   ],
+   "key": "/books/OL32304482M",
+   "physical_format": "paperback",
+   "title": "Animal Farm and 1984 Nineteen Eighty-Four"
+  },
+  {
+   "covers": [
+    10586018
+   ],
+   "isbn_13": [
+    "9781849310826"
+   ],
+   "key": "/books/OL31903854M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 360,
+   "physical_format": "Hardcover",
+   "publish_date": "2017",
+   "publishers": [
+    "Worth Press"
+   ],
+   "title": "Animal Farm and Nineteen Eighty-Four"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "by_statement": "George Orwell",
+   "covers": [
+    12707883,
+    15142281,
+    -1
+   ],
+   "key": "/books/OL14417262M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 342,
+   "publish_date": "1978",
+   "publishers": [
+    "Guild Publishing"
+   ],
+   "title": "Animal farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "contributions": [
+    "Ralph Cosham (Narrator)",
+    "Richard Brown (Narrator)"
+   ],
+   "covers": [
+    540272
+   ],
+   "isbn_13": [
+    "9780786177141"
+   ],
+   "key": "/books/OL8108319M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "MP3 CD",
+   "publish_date": "June 2006",
+   "publishers": [
+    "Blackstone Audiobooks"
+   ],
+   "title": "George Orwell"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "covers": [
+    15255712
+   ],
+   "isbn_13": [
+    "9780739493526"
+   ],
+   "key": "/books/OL26853675M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2003",
+   "publishers": [
+    "Harcourt, Inc."
+   ],
+   "title": "Animal Farm / 1984"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "by_statement": "George Orwell.",
+   "contributions": [
+    "Orwell, George, 1903-1950.",
+    "Orwell, George, 1903-1950."
+   ],
+   "covers": [
+    15247521,
+    15213652,
+    10524365
+   ],
+   "isbn_13": [
+    "9780151010264"
+   ],
+   "key": "/books/OL3672935M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 385,
+   "physical_format": "Hardcover",
+   "publish_date": "2003",
+   "publishers": [
+    "Harcourt"
+   ],
+   "title": "Animal Farm and 1984"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    },
+    {
+     "key": "/authors/OL3941946A"
+    }
+   ],
+   "isbn_13": [
+    "9781434104465"
+   ],
+   "key": "/books/OL30306263M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 410,
+   "publish_date": "2020",
+   "publishers": [
+    "Editorium, The"
+   ],
+   "title": "1984 and Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    },
+    {
+     "key": "/authors/OL7503686A"
+    },
+    {
+     "key": "/authors/OL2036409A"
+    }
+   ],
+   "isbn_13": [
+    "9781925603040"
+   ],
+   "key": "/books/OL30586017M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 464,
+   "publish_date": "2017",
+   "publishers": [
+    "Text Publishing Company"
+   ],
+   "title": "1984 and Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    },
+    {
+     "key": "/authors/OL7205006A"
+    },
+    {
+     "key": "/authors/OL8316833A"
+    }
+   ],
+   "isbn_13": [
+    "9780547504186"
+   ],
+   "key": "/books/OL29588940M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 400,
+   "publish_date": "2003",
+   "publishers": [
+    "Houghton Mifflin Harcourt Publishing Company"
+   ],
+   "title": "Animal Farm And 1984"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "contributions": [
+    "Simon Prebble (Narrator)",
+    "Ralph Cosham (Narrator)"
+   ],
+   "covers": [
+    2885753
+   ],
+   "isbn_13": [
+    "9781433203275"
+   ],
+   "key": "/books/OL11970614M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 200,
+   "physical_format": "MP3 CD",
+   "publish_date": "September 3, 2007",
+   "publishers": [
+    "Blackstone Audio Inc."
+   ],
+   "title": "George Orwell Boxed Set (1984 and Animal Farm)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "contributions": [
+    "Simon Prebble (Narrator)",
+    "Ralph Cosham (Narrator)"
+   ],
+   "covers": [
+    2885751
+   ],
+   "isbn_13": [
+    "9781433203251"
+   ],
+   "key": "/books/OL11970612M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 200,
+   "physical_format": "Audio Cassette",
+   "publish_date": "September 3, 2007",
+   "publishers": [
+    "Blackstone Audio Inc."
+   ],
+   "title": "George Orwell Boxed Set (1984 and Animal Farm)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "contributions": [
+    "Simon Prebble (Narrator)",
+    "Ralph Cosham (Narrator)"
+   ],
+   "covers": [
+    2885752
+   ],
+   "isbn_13": [
+    "9781433203268"
+   ],
+   "key": "/books/OL11970613M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 200,
+   "physical_format": "Audio CD",
+   "publish_date": "September 3, 2007",
+   "publishers": [
+    "Blackstone Audio Inc."
+   ],
+   "title": "George Orwell Boxed Set (1984 and Animal Farm)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "contributions": [
+    "Frank Muller (Narrator)",
+    "Patrick Tull (Narrator)"
+   ],
+   "isbn_13": [
+    "9781402558221"
+   ],
+   "key": "/books/OL8373958M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio Cassette",
+   "publish_date": "2004",
+   "publishers": [
+    "Booksense"
+   ],
+   "title": "Nineteen Eighty-Four / Animal Farm"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9789568530426"
+   ],
+   "key": "/books/OL9454993M",
+   "number_of_pages": 400,
+   "physical_format": "MP3 CD",
+   "publish_date": "November 18, 2005",
+   "publishers": [
+    "bnpublishing.com"
+   ],
+   "title": "Animal Farm and 1984"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "by_statement": "George Orwell ; illustrated by Margaret Cusack.",
+   "contributions": [
+    "Orwell, George, 1903-1950."
+   ],
+   "key": "/books/OL4758331M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 372,
+   "publish_date": "1978",
+   "publishers": [
+    "Franklin Library"
+   ],
+   "title": "Animal farm ; 1984"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "contributions": [
+    "Richard Brown (Narrator)",
+    "Ralph Cosham (Narrator)"
+   ],
+   "covers": [
+    540099
+   ],
+   "isbn_13": [
+    "9780786172948"
+   ],
+   "key": "/books/OL8108027M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 12,
+   "physical_format": "Audio CD",
+   "publish_date": "May 15, 2006",
+   "publishers": [
+    "Blackstone Audiobooks"
+   ],
+   "title": "Box Set George Orwell (Animal Farm & 1984) [UNABRIDGED]"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "contributions": [
+    "Ralph Cosham (Narrator)",
+    "Richard Brown (Narrator)"
+   ],
+   "covers": [
+    1468482
+   ],
+   "isbn_13": [
+    "9780786144587"
+   ],
+   "key": "/books/OL8106804M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 11,
+   "physical_format": "Audio Cassette",
+   "publish_date": "May 15, 2006",
+   "publishers": [
+    "Blackstone Audiobooks"
+   ],
+   "title": "Box Set George Orwell (Animal Farm & 1984) [UNABRIDGED]"
+  },
+  {
+   "covers": [
+    15255281
+   ],
+   "isbn_13": [
+    "9780151010264"
+   ],
+   "key": "/books/OL26497359M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 385,
+   "physical_format": "Hardcover",
+   "publish_date": "2003",
+   "publishers": [
+    "Harcourt"
+   ],
+   "title": "Animal Farm / 1984"
+  },
+  {
+   "covers": [
+    7761686
+   ],
+   "isbn_13": [
+    "9780452294462"
+   ],
+   "key": "/books/OL26119424M",
+   "publish_date": "2011",
+   "publishers": [
+    "Plume Books"
+   ],
+   "title": "Animal Farm and 1984 Centennial Editions"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL118077A"
+    }
+   ],
+   "isbn_13": [
+    "9781556516283"
+   ],
+   "key": "/books/OL12031993M",
+   "physical_format": "Hardcover",
+   "publish_date": "March 1990",
+   "publishers": [
+    "Cram Cassettes"
+   ],
+   "title": "1984 And Animal Farm"
+  }
+ ],
+ "query": {
+  "author": "George Orwell",
+  "title": "Nineteen Eighty-Four"
+ },
+ "slug": "nineteen-eighty-four",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL118077A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   },
+   {
+    "author": {
+     "key": "/authors/OL12488696A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   10524365,
+   1468482,
+   10929480,
+   11170655,
+   11945485,
+   13189768,
+   14019060,
+   13494837,
+   14870116
+  ],
+  "description": "Contains:\r\n\r\n- Animal Farm\r\n- [Nineteen Eighty-Four](https://openlibrary.org/works/OL1168091W/Nineteen_Eighty-Four)",
+  "first_publish_date": null,
+  "key": "/works/OL1167981W",
+  "subject_people": null,
+  "subject_places": [
+   "England",
+   "London"
+  ],
+  "subject_times": null,
+  "subjects": [
+   "domestic animals",
+   "Satire",
+   "Fiction",
+   "Political fiction",
+   "Science fiction",
+   "Dystopias",
+   "Fables",
+   "literature",
+   "English",
+   "English Political fiction",
+   "English Science fiction",
+   "English Satire",
+   "Fiction, fantasy, general",
+   "English literature",
+   "Fiction, general",
+   "Totalitarianism",
+   "Fantasy"
+  ],
+  "title": "Animal Farm / Nineteen Eighty-Four",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

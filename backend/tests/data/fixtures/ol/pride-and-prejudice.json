@@ -1,0 +1,2475 @@
+{
+ "doc": {
+  "author_key": [
+   "OL21594A"
+  ],
+  "author_name": [
+   "Jane Austen"
+  ],
+  "cover_i": 14348537,
+  "edition_count": 4042,
+  "first_publish_year": 1813,
+  "key": "/works/OL66554W",
+  "language": [
+   "sin",
+   "kor",
+   "srp",
+   "chi",
+   "guj",
+   "por",
+   "fin",
+   "pan",
+   "rum",
+   "fre",
+   "ger",
+   "tam",
+   "mul",
+   "cor",
+   "dut",
+   "spa",
+   "ita",
+   "swe",
+   "vie",
+   "eng",
+   "cze",
+   "rus",
+   "hin",
+   "jpn",
+   "hun",
+   "ind",
+   "pol"
+  ],
+  "number_of_pages_median": 351,
+  "publish_year": [
+   1813,
+   1817,
+   1818,
+   1819,
+   1822,
+   1833,
+   1844,
+   1848,
+   1853,
+   1856,
+   1860,
+   1866,
+   1870,
+   1872,
+   1890,
+   1892,
+   1894,
+   1895,
+   1898,
+   1900,
+   1901,
+   1902,
+   1907,
+   1908,
+   1912,
+   1914,
+   1917,
+   1918,
+   1919,
+   1922,
+   1923,
+   1929,
+   1930,
+   1931,
+   1932,
+   1933,
+   1937,
+   1938,
+   1939,
+   1940,
+   1942,
+   1945,
+   1946,
+   1947,
+   1948,
+   1949,
+   1950,
+   1951,
+   1952,
+   1954,
+   1955,
+   1956,
+   1957,
+   1958,
+   1959,
+   1960,
+   1961,
+   1962,
+   1963,
+   1964,
+   1965,
+   1966,
+   1967,
+   1968,
+   1969,
+   1970,
+   1971,
+   1972,
+   1973,
+   1974,
+   1975,
+   1976,
+   1977,
+   1978,
+   1979,
+   1980,
+   1981,
+   1982,
+   1983,
+   1984,
+   1985,
+   1986,
+   1987,
+   1988,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "ratings_count": 433,
+  "subject": [
+   "Fiction, Romance, Historical, Regency",
+   "British and Irish fiction (fictional works by one author)",
+   "Brothers and sisters",
+   "Courtship",
+   "Drama",
+   "English fiction",
+   "English literature",
+   "Families",
+   "Family",
+   "Family life",
+   "Fiction Classics",
+   "History",
+   "Interpersonal relations",
+   "Literary Fiction",
+   "Love stories",
+   "manners",
+   "Manners and customs",
+   "Sisters",
+   "Social classes",
+   "Social life and customs",
+   "Upper class",
+   "Women in England",
+   "young ladies",
+   "Young women",
+   "entail",
+   "Young women, fiction",
+   "Sisters, fiction",
+   "Fiction, family life, general",
+   "England, fiction",
+   "Man-woman relationships, fiction",
+   "Roman anglais",
+   "Classes sociales",
+   "Romans, nouvelles",
+   "Sœurs",
+   "Amours",
+   "Jeunes femmes",
+   "Familles",
+   "Mœurs et coutumes\"",
+   "Clases sociales",
+   "Novela",
+   "Jóvenes (Mujeres)",
+   "Cortejo amoroso",
+   "Hermanas",
+   "Cuentos de amor",
+   "Fiction, coming of age",
+   "Fiction, romance, general",
+   "Great britain, social life and customs, fiction",
+   "Readers",
+   "Prejudices",
+   "Romance fiction",
+   "Historical fiction",
+   "Classical literature",
+   "Domestic fiction",
+   "English language, textbooks for foreign speakers",
+   "Women, fiction",
+   "Adaptations",
+   "Gentry",
+   "Mate selection",
+   "Fiction, romance, historical, general",
+   "English literature (collections)",
+   "Coloring books",
+   "Fiction, family life",
+   "Language and languages, study and teaching",
+   "Emoticons",
+   "Drama (dramatic works by one author)",
+   "Feelings",
+   "Class",
+   "Englisch",
+   "Roman",
+   "Sociala klasser i litteraturen",
+   "Prophecies",
+   "Reading level-grade 7",
+   "Reading level-grade 9",
+   "Reading level-grade 8",
+   "Reading level-grade 11",
+   "Reading level-grade 10",
+   "Reading level-grade 12",
+   "Large type books",
+   "Fiction, romance, historical",
+   "Austen, jane, 1775-1817",
+   "Literature and fiction (general)",
+   "English literature, history and criticism",
+   "England",
+   "Художественная литература -- Великобритания -- Английская литература -- 1-ая пол. 19 в. -- Романы",
+   "Novel",
+   "Fiction",
+   "Long Now Manual for Civilization",
+   "Elizabeth Bennet (Fictitious character)",
+   "Fitzwilliam Darcy (Fictitious character)",
+   "Pride and prejudice (Austen, Jane)",
+   "Mr. Collins (Fictitious character)",
+   "Wealth",
+   "Family Relations",
+   "Great Britain",
+   "Marriage"
+  ],
+  "title": "Pride and Prejudice"
+ },
+ "editions": [
+  {
+   "key": "/books/OL49198652M",
+   "title": "Pride and Prejudice (Heron Faux-Leather Literary Heritage Collection) by Jane Austen (November 1, 1978) Hardcover"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    15043406
+   ],
+   "key": "/books/OL49836838M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 446,
+   "publish_date": "1946",
+   "publishers": [
+    "FINE EDITIONS PRESS"
+   ],
+   "title": "Pride and Prejudice, 1946 Fine Editions Press, Cleveland"
+  },
+  {
+   "covers": [
+    14619629
+   ],
+   "key": "/books/OL51673567M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 383,
+   "physical_format": "paperback",
+   "publish_date": "1960-09",
+   "publishers": [
+    "Dell Publishing Co. Inc."
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "key": "/books/OL51004537M",
+   "publish_date": "1959",
+   "publishers": [
+    "Dell - Laurel"
+   ],
+   "title": "Pride and Prejudice complete and unabriged"
+  },
+  {
+   "covers": [
+    14617366
+   ],
+   "key": "/books/OL51651979M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 333,
+   "physical_format": "mass market paperback",
+   "publish_date": "1980",
+   "publishers": [
+    "New American Library"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "key": "/books/OL50971605M",
+   "publish_date": "1968",
+   "publishers": [
+    "Heron"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "key": "/books/OL50990674M",
+   "publish_date": "1946",
+   "publishers": [
+    "Fine Editions Press"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    14858485,
+    14855252,
+    14844065,
+    14619627
+   ],
+   "key": "/books/OL50998784M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 334,
+   "physical_format": "mass market paperback",
+   "publish_date": "1961",
+   "publishers": [
+    "New American Library"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    },
+    {
+     "key": "/authors/OL2658836A"
+    }
+   ],
+   "isbn_13": [
+    "9781009432580"
+   ],
+   "key": "/books/OL51047237M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "Cambridge University Press"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9781382052344"
+   ],
+   "key": "/books/OL51095752M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "Oxford University Press, Incorporated"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    14665299
+   ],
+   "isbn_13": [
+    "9781648337093"
+   ],
+   "key": "/books/OL51113754M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "Page Publications"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    },
+    {
+     "key": "/authors/OL7798230A"
+    }
+   ],
+   "isbn_13": [
+    "9781283474832"
+   ],
+   "key": "/books/OL51318418M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "Adams Media Corporation"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "covers": [
+    14568556
+   ],
+   "isbn_13": [
+    "9783730606490"
+   ],
+   "key": "/books/OL50552339M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 448,
+   "physical_format": "gebundene Ausgabe",
+   "publish_date": "September 30, 2018",
+   "publishers": [
+    "Anaconda"
+   ],
+   "title": "Stolz und Vorurteil"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "key": "/books/OL50489267M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 298,
+   "publish_date": "1962",
+   "publishers": [
+    "Harcourt, Brace & World"
+   ],
+   "title": "Pride and prejudice"
+  },
+  {
+   "covers": [
+    15095637,
+    14618738,
+    14589724,
+    14554092
+   ],
+   "key": "/books/OL50444320M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 345,
+   "physical_format": "hardcover",
+   "publish_date": "xxxx",
+   "publishers": [
+    "T. Nelson & Sons"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "covers": [
+    14554089
+   ],
+   "key": "/books/OL50444263M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 282,
+   "physical_format": "hardcover",
+   "publish_date": "1979",
+   "publishers": [
+    "Guild Publishing"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "covers": [
+    14553953
+   ],
+   "key": "/books/OL50424069M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 282,
+   "physical_format": "hardcover",
+   "publish_date": "1813",
+   "publishers": [
+    "Nelson Doubleday"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "by_statement": "Jane Austen ; [illustrated by Maximilien Vox]",
+   "contributions": [
+    "Vox, Maximilien",
+    "Vox, Maximilien, illustrator"
+   ],
+   "key": "/books/OL50339981M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 337,
+   "publish_date": "1933",
+   "publishers": [
+    "Dutton"
+   ],
+   "title": "Pride and prejudice"
+  },
+  {
+   "covers": [
+    14552693
+   ],
+   "isbn_13": [
+    "9788990324788"
+   ],
+   "key": "/books/OL50293431M",
+   "languages": [
+    {
+     "key": "/languages/kor"
+    }
+   ],
+   "number_of_pages": 431,
+   "physical_format": "paperback",
+   "publish_date": "2014",
+   "publishers": [
+    "Brown Hill Publishing Co"
+   ],
+   "title": "오만과 편견"
+  },
+  {
+   "covers": [
+    14552692
+   ],
+   "isbn_13": [
+    "9788854165052"
+   ],
+   "key": "/books/OL50293430M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "number_of_pages": 256,
+   "physical_format": "paperback",
+   "publish_date": "2014",
+   "publishers": [
+    "Newton Compton editori"
+   ],
+   "title": "Orgoglio e pregiudizio"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    },
+    {
+     "key": "/authors/OL11185934A"
+    }
+   ],
+   "isbn_13": [
+    "9798667127451"
+   ],
+   "key": "/books/OL42197035M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Orgoglio e Pregiudizio Di Jane Austen"
+  },
+  {
+   "covers": [
+    14543311
+   ],
+   "isbn_13": [
+    "9787511024831"
+   ],
+   "key": "/books/OL43294729M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    },
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 456,
+   "physical_format": "Paperback",
+   "publish_date": "2017",
+   "publishers": [
+    "Dolphin Books"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "covers": [
+    14543309
+   ],
+   "isbn_13": [
+    "9781509896370"
+   ],
+   "key": "/books/OL49837260M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 307,
+   "physical_format": "paperback",
+   "publish_date": "2018",
+   "publishers": [
+    "Macmillan Popular Classics"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9781312324619"
+   ],
+   "key": "/books/OL49693317M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "key": "/books/OL43374576M",
+   "publish_date": "2023",
+   "publishers": [
+    "Stage Partners"
+   ],
+   "title": "Pride & Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    8748572
+   ],
+   "isbn_13": [
+    "9781405862462"
+   ],
+   "key": "/books/OL27253989M",
+   "number_of_pages": 152,
+   "physical_format": "paperback",
+   "publish_date": "Oct 03, 2008",
+   "publishers": [
+    "Pearson Elt"
+   ],
+   "title": "Level 5: Pride and Prejudice (2nd Edition) (Penguin Readers, Level 5)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    14534701
+   ],
+   "isbn_13": [
+    "9789388333061"
+   ],
+   "key": "/books/OL43119408M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Invincible Publishers"
+   ],
+   "title": "Pride & Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9780359374564"
+   ],
+   "key": "/books/OL49707924M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Pride and Prejudice Illustrated"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9782322156337"
+   ],
+   "key": "/books/OL49533016M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Books on Demand GmbH"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    },
+    {
+     "key": "/authors/OL1478696A"
+    }
+   ],
+   "isbn_13": [
+    "9783750436978"
+   ],
+   "key": "/books/OL49576872M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Books on Demand GmbH"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9781716833595"
+   ],
+   "key": "/books/OL49694726M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9781257968190"
+   ],
+   "key": "/books/OL49709180M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2011",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9781365964893"
+   ],
+   "key": "/books/OL49717411M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9781365964886"
+   ],
+   "key": "/books/OL49741403M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9780244617783"
+   ],
+   "key": "/books/OL49747895M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9781716833724"
+   ],
+   "key": "/books/OL49750451M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    },
+    {
+     "key": "/authors/OL10476794A"
+    }
+   ],
+   "isbn_13": [
+    "9780578280943"
+   ],
+   "key": "/books/OL49764478M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Historium Press"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    14534676
+   ],
+   "isbn_13": [
+    "9780007874699"
+   ],
+   "key": "/books/OL45815348M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 464,
+   "physical_format": "paperback",
+   "publish_date": "2009",
+   "publishers": [
+    "HarperCollins Children's Books"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9798618899659"
+   ],
+   "key": "/books/OL42064624M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Jane Austen's Pride and Prejudice. a Romantic Novel"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10872575A"
+    },
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9781522002154"
+   ],
+   "key": "/books/OL40694369M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Pride and Prejudice (Illustrated) - Francson Classics"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10412114A"
+    },
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9798844238420"
+   ],
+   "key": "/books/OL39792078M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Ballard Classics"
+   ],
+   "title": "Pride and Prejudice : (English Rose Edition)"
+  },
+  {
+   "covers": [
+    14534674
+   ],
+   "key": "/books/OL49821105M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 284,
+   "physical_format": "hardcover",
+   "publish_date": "2003",
+   "publishers": [
+    "Planet Three Publishing Network"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "covers": [
+    14429767
+   ],
+   "key": "/books/OL49646782M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 436,
+   "physical_format": "paperback",
+   "publish_date": "1960-12",
+   "publishers": [
+    "Washington Square Press"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9798543183663"
+   ],
+   "key": "/books/OL48948184M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Pride and Prejudice - the World's Masterpieces of All Time"
+  },
+  {
+   "covers": [
+    14423695
+   ],
+   "key": "/books/OL46889511M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "xxxx",
+   "publishers": [
+    "Books, Inc."
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "covers": [
+    14423694
+   ],
+   "key": "/books/OL49574287M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 308,
+   "physical_format": "hardcover",
+   "publish_date": "1989",
+   "publishers": [
+    "Folio Society"
+   ],
+   "title": "Pride & Prejudice"
+  },
+  {
+   "key": "/books/OL45615714M",
+   "title": "Pride & Prejudice : Written by Jane Austen, 1975 Edition,  Publisher"
+  },
+  {
+   "covers": [
+    14590600
+   ],
+   "key": "/books/OL49563312M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 367,
+   "physical_format": "paperback",
+   "publish_date": "1963-07",
+   "publishers": [
+    "Holt, Rinehart and Winston"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "covers": [
+    14417865
+   ],
+   "isbn_13": [
+    "9780330106894"
+   ],
+   "key": "/books/OL49359464M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 311,
+   "physical_format": "Paperback",
+   "publish_date": "1968",
+   "publishers": [
+    "Pan Books Ltd"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "covers": [
+    14417861
+   ],
+   "isbn_13": [
+    "9781478107163"
+   ],
+   "key": "/books/OL49359454M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 450,
+   "physical_format": "paperback",
+   "publish_date": "/1993",
+   "publishers": [
+    "[publisher not identified]"
+   ],
+   "title": "Pride and Prejudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12363920
+   ],
+   "isbn_13": [
+    "9789750734724"
+   ],
+   "key": "/books/OL35656853M",
+   "number_of_pages": 792,
+   "physical_format": "paperback",
+   "publish_date": "Jun 15, 2017",
+   "publishers": [
+    "Can Yayınları",
+    "Can Yaynlar"
+   ],
+   "title": "Aşk ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12360499
+   ],
+   "isbn_13": [
+    "9789756316627"
+   ],
+   "key": "/books/OL35654160M",
+   "number_of_pages": 1,
+   "physical_format": "paperback",
+   "publish_date": "Nov 06, 2005",
+   "publishers": [
+    "Bilge Kültür Sanat"
+   ],
+   "title": "Ask ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12295509
+   ],
+   "isbn_13": [
+    "9789750708619"
+   ],
+   "key": "/books/OL35566499M",
+   "physical_format": "paperback",
+   "publish_date": "Nov 03, 2014",
+   "publishers": [
+    "Can Yayinlari"
+   ],
+   "title": "Ask ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12310309
+   ],
+   "isbn_13": [
+    "9789753853521"
+   ],
+   "key": "/books/OL35604263M",
+   "physical_format": "paperback",
+   "publish_date": "Nov 04, 2006",
+   "publishers": [
+    "Oda Yayinlari"
+   ],
+   "title": "Ask ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12273548
+   ],
+   "isbn_13": [
+    "9789750739903"
+   ],
+   "key": "/books/OL35432088M",
+   "number_of_pages": 456,
+   "physical_format": "paperback",
+   "publish_date": "Feb 10, 2019",
+   "publishers": [
+    "Can Yayınları"
+   ],
+   "title": "Aşk ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12250970
+   ],
+   "isbn_13": [
+    "9786059734349"
+   ],
+   "key": "/books/OL35408845M",
+   "number_of_pages": 368,
+   "physical_format": "paperback",
+   "publish_date": "Oct 30, 2018",
+   "publishers": [
+    "Tutku Yayinevi"
+   ],
+   "title": "Ask ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12252114
+   ],
+   "isbn_13": [
+    "9786059870306"
+   ],
+   "key": "/books/OL35410036M",
+   "physical_format": "paperback",
+   "publish_date": "Oct 30, 2015",
+   "publishers": [
+    "Alter Yayinlari"
+   ],
+   "title": "Ask ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12257577
+   ],
+   "isbn_13": [
+    "9786257642118"
+   ],
+   "key": "/books/OL35415645M",
+   "number_of_pages": 448,
+   "physical_format": "paperback",
+   "publish_date": "Oct 31, 2021",
+   "publishers": [
+    "Dokuz Yayinlari"
+   ],
+   "title": "Ask ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12288207
+   ],
+   "isbn_13": [
+    "9789944184922"
+   ],
+   "key": "/books/OL35445724M",
+   "physical_format": "paperback",
+   "publish_date": "Nov 01, 2013",
+   "publishers": [
+    "Antik Kitap"
+   ],
+   "title": "Ask ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12117459
+   ],
+   "isbn_13": [
+    "9786051428741"
+   ],
+   "key": "/books/OL35306519M",
+   "number_of_pages": 450,
+   "physical_format": "hardcover",
+   "publish_date": "Jan 11, 2016",
+   "publishers": [
+    "Artemis Yaynlar",
+    "Artemis Yayınları"
+   ],
+   "title": "Aşk ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12119485
+   ],
+   "isbn_13": [
+    "9786052491515"
+   ],
+   "key": "/books/OL35308566M",
+   "number_of_pages": 411,
+   "physical_format": "paperback",
+   "publish_date": "Oct 19, 2018",
+   "publishers": [
+    "Dorlion Yayinevi"
+   ],
+   "title": "Aşk ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12114381
+   ],
+   "isbn_13": [
+    "9786051428765"
+   ],
+   "key": "/books/OL35303367M",
+   "number_of_pages": 450,
+   "physical_format": "paperback",
+   "publish_date": "Oct 17, 2016",
+   "publishers": [
+    "Artemis Yayinlari"
+   ],
+   "title": "Ask Ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12121912
+   ],
+   "isbn_13": [
+    "9786053142171"
+   ],
+   "key": "/books/OL35311026M",
+   "physical_format": "paperback",
+   "publish_date": "Oct 17, 2017",
+   "publishers": [
+    "Ayrinti Yayinlari"
+   ],
+   "title": "Ask ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12131689
+   ],
+   "isbn_13": [
+    "9786055248345"
+   ],
+   "key": "/books/OL35320476M",
+   "number_of_pages": 472,
+   "physical_format": "paperback",
+   "publish_date": "Oct 19, 2012",
+   "publishers": [
+    "Altin Post Yayincilik"
+   ],
+   "title": "Ask ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12216106
+   ],
+   "isbn_13": [
+    "9786052398692"
+   ],
+   "key": "/books/OL35372910M",
+   "number_of_pages": 400,
+   "physical_format": "paperback",
+   "publish_date": "Oct 28, 2018",
+   "publishers": [
+    "Ren Kitap"
+   ],
+   "title": "Ask ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12225611
+   ],
+   "isbn_13": [
+    "9786053243229"
+   ],
+   "key": "/books/OL35382883M",
+   "physical_format": "paperback",
+   "publish_date": "Oct 28, 2014",
+   "publishers": [
+    "Gece Kitapligi"
+   ],
+   "title": "Ask ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12236069
+   ],
+   "isbn_13": [
+    "9786055420819"
+   ],
+   "key": "/books/OL35393499M",
+   "physical_format": "paperback",
+   "publish_date": "Oct 29, 2012",
+   "publishers": [
+    "Marti Yayinlari",
+    "Mart Yaynlar"
+   ],
+   "title": "Ask ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12241227
+   ],
+   "isbn_13": [
+    "9786057572141"
+   ],
+   "key": "/books/OL35398918M",
+   "number_of_pages": 472,
+   "physical_format": "paperback",
+   "publish_date": "Oct 30, 2019",
+   "publishers": [
+    "Koridor Yayincilik"
+   ],
+   "title": "Ask ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12250350
+   ],
+   "isbn_13": [
+    "9786059660020"
+   ],
+   "key": "/books/OL35408227M",
+   "number_of_pages": 384,
+   "physical_format": "paperback",
+   "publish_date": "Oct 30, 2016",
+   "publishers": [
+    "Armada"
+   ],
+   "title": "Ask ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    10851733
+   ],
+   "isbn_13": [
+    "9789750738173"
+   ],
+   "key": "/books/OL32202559M",
+   "number_of_pages": 456,
+   "physical_format": "paperback",
+   "publish_date": "Apr 13, 2021",
+   "publishers": [
+    "Can Yayinlari"
+   ],
+   "title": "Ask ve Gurur - Klasik Kadinlar"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    10849692
+   ],
+   "isbn_13": [
+    "9786052240748"
+   ],
+   "key": "/books/OL32200520M",
+   "number_of_pages": 416,
+   "physical_format": "paperback",
+   "publish_date": "Apr 13, 2019",
+   "publishers": [
+    "Fark Yayinlari"
+   ],
+   "title": "Aşk ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    10848960
+   ],
+   "isbn_13": [
+    "9786059702232"
+   ],
+   "key": "/books/OL32199743M",
+   "number_of_pages": 448,
+   "physical_format": "hardcover",
+   "publish_date": "Apr 13, 2016",
+   "publishers": [
+    "Koridor Yayincilik"
+   ],
+   "title": "Ask ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    10850027
+   ],
+   "isbn_13": [
+    "9786050816624"
+   ],
+   "key": "/books/OL32200855M",
+   "physical_format": "paperback",
+   "publish_date": "Apr 13, 2014",
+   "publishers": [
+    "Tima Yaynlar",
+    "Timas Yayinlari"
+   ],
+   "title": "Ask ve Gurur"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9798637085361"
+   ],
+   "key": "/books/OL41955224M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Orgueil et Prévention"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9781549784767"
+   ],
+   "key": "/books/OL40860217M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Orgueil et Prévention"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12367115
+   ],
+   "isbn_13": [
+    "9782907573047"
+   ],
+   "key": "/books/OL35661393M",
+   "number_of_pages": 622,
+   "physical_format": "paperback",
+   "publish_date": "Jun 24, 2004",
+   "publishers": [
+    "MOTIFS"
+   ],
+   "title": "Orgueil et préjugé"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    14534647
+   ],
+   "isbn_13": [
+    "9782352875109"
+   ],
+   "key": "/books/OL30518691M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 477,
+   "physical_format": "paperback",
+   "publish_date": "2013",
+   "publishers": [
+    "Archipoche"
+   ],
+   "title": "Orgueil et préjugés"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9798644666454"
+   ],
+   "key": "/books/OL48372286M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Orgueil et Préjugés"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9798694050326"
+   ],
+   "key": "/books/OL48393435M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Orgueil et Préjugés"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    },
+    {
+     "key": "/authors/OL1393245A"
+    }
+   ],
+   "isbn_13": [
+    "9782081229518"
+   ],
+   "key": "/books/OL37738866M",
+   "number_of_pages": 432,
+   "physical_format": "paperback",
+   "publish_date": "Aug 15, 2010",
+   "publishers": [
+    "FLAMMARION"
+   ],
+   "title": "Orgueil et préjugés"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9798671220674"
+   ],
+   "key": "/books/OL42155129M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Orgulho e Preconceito"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    },
+    {
+     "key": "/authors/OL11185934A"
+    }
+   ],
+   "isbn_13": [
+    "9798667132899"
+   ],
+   "key": "/books/OL42145515M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Orgulho e Preconceito de Jane Austen"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    10452728
+   ],
+   "isbn_13": [
+    "9789896413231"
+   ],
+   "key": "/books/OL30376847M",
+   "physical_format": "unknown binding",
+   "publish_date": "Sep 20, 2012",
+   "publishers": [
+    "Relógio D''Água"
+   ],
+   "title": "Orgulho e Preconceito"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9788917161373"
+   ],
+   "key": "/books/OL46963701M",
+   "publish_date": "2006-01-01",
+   "publishers": [
+    "YBM Si-sa"
+   ],
+   "title": "Pride and Predjudice (54)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    14121925
+   ],
+   "isbn_13": [
+    "9781537091297"
+   ],
+   "key": "/books/OL37745834M",
+   "number_of_pages": 482,
+   "physical_format": "paperback",
+   "publish_date": "Aug 13, 2016",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Pride and Predjudice"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    13158217
+   ],
+   "isbn_13": [
+    "9783649629726"
+   ],
+   "key": "/books/OL46527093M",
+   "physical_format": "hardcover",
+   "publish_date": "Aug 01, 2018",
+   "publishers": [
+    "Coppenrath F"
+   ],
+   "title": "Stolz und Vorurteil"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    },
+    {
+     "key": "/authors/OL11185934A"
+    }
+   ],
+   "isbn_13": [
+    "9798667141747"
+   ],
+   "key": "/books/OL42093587M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Jane Austens Stolz und Vorurteile"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    12503110
+   ],
+   "isbn_13": [
+    "9781484803530"
+   ],
+   "key": "/books/OL36171224M",
+   "number_of_pages": 322,
+   "physical_format": "paperback",
+   "publish_date": "Apr 26, 2013",
+   "publishers": [
+    "Createspace Independent Publishing Platform",
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Stolz und Vorurteil"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    11245359
+   ],
+   "isbn_13": [
+    "9781535233248"
+   ],
+   "key": "/books/OL32608524M",
+   "number_of_pages": 500,
+   "physical_format": "paperback",
+   "publish_date": "Oct 01, 2016",
+   "publishers": [
+    "Createspace Independent Publishing Platform",
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Stolz und Vorurteil"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    9354933
+   ],
+   "isbn_13": [
+    "9783596512065"
+   ],
+   "key": "/books/OL27966554M",
+   "physical_format": "hardcover",
+   "publish_date": "May 15, 2012",
+   "publishers": [
+    "FISCHER Taschenbuch"
+   ],
+   "title": "Stolz und Vorurteil"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    10107685
+   ],
+   "isbn_13": [
+    "9783596900046"
+   ],
+   "key": "/books/OL28169471M",
+   "physical_format": "paperback",
+   "publish_date": "Mar 01, 2008",
+   "publishers": [
+    "FISCHER Taschenbuch"
+   ],
+   "title": "Stolz und Vorurteil"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    10117616
+   ],
+   "isbn_13": [
+    "9783596907205"
+   ],
+   "key": "/books/OL28180723M",
+   "physical_format": "paperback",
+   "publish_date": "Jul 24, 2019",
+   "publishers": [
+    "FISCHER Taschenbuch"
+   ],
+   "title": "Stolz und Vorurteil"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    10154845
+   ],
+   "isbn_13": [
+    "9783596906031"
+   ],
+   "key": "/books/OL28222073M",
+   "physical_format": "paperback",
+   "publish_date": "May 21, 2015",
+   "publishers": [
+    "FISCHER Taschenbuch"
+   ],
+   "title": "Stolz und Vorurteil"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "covers": [
+    10175262
+   ],
+   "isbn_13": [
+    "9783596950140"
+   ],
+   "key": "/books/OL28244595M",
+   "physical_format": "hardcover",
+   "publish_date": "Oct 23, 2014",
+   "publishers": [
+    "FISCHER Taschenbuch"
+   ],
+   "title": "Stolz und Vorurteil"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9781695203310"
+   ],
+   "key": "/books/OL48773459M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Cinq Filles de Mrs Bennet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9798646848711"
+   ],
+   "key": "/books/OL42110260M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Cinq Filles de Mrs Bennet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9781731281777"
+   ],
+   "key": "/books/OL41240438M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Cinq Filles de Mrs Bennet"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9781520941370"
+   ],
+   "key": "/books/OL40740648M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "CINQ FILLES de Mrs BENNET"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    }
+   ],
+   "isbn_13": [
+    "9798472496179"
+   ],
+   "key": "/books/OL38142782M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Cinq Filles de Mrs Bennet (Orgueil et Préjugés) (Annoté)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL21594A"
+    },
+    {
+     "key": "/authors/OL9158817A"
+    }
+   ],
+   "covers": [
+    10866118
+   ],
+   "isbn_13": [
+    "9781986122382"
+   ],
+   "key": "/books/OL32227392M",
+   "number_of_pages": 288,
+   "physical_format": "paperback",
+   "publish_date": "Mar 11, 2018",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Orgueil et préjugés"
+  }
+ ],
+ "query": {
+  "author": "Jane Austen",
+  "title": "Pride and Prejudice"
+ },
+ "slug": "pride-and-prejudice",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL21594A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   14348537,
+   8748572,
+   10538086,
+   11303419,
+   12342982,
+   13979933,
+   13893906
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "Pride and Prejudice is an 1813 novel of manners written by Jane Austen. The novel follows the character development of Elizabeth Bennet, the dynamic protagonist of the book who learns about the repercussions of hasty judgments and comes to appreciate the difference between superficial goodness and actual goodness.\r\n\r\nMr. Bennet, owner of the Longbourn estate in Hertfordshire, has five daughters, but his property is entailed and can only be passed to a male heir. His wife also lacks an inheritance, so his family faces becoming very poor upon his death. Thus, it is imperative that at least one of the girls marry well to support the others, which is a motivation that drives the plot."
+  },
+  "first_publish_date": "1853",
+  "key": "/works/OL66554W",
+  "subject_people": [
+   "Elizabeth Bennet",
+   "Fitzwilliam Darcy",
+   "Charlotte Lucas",
+   "George Wickham",
+   "Mr. Bennet",
+   "Mrs. Bennet",
+   "Jane Bennet",
+   "Mary Bennet",
+   "Catherine Bennet",
+   "Lydia Bennet",
+   "Charles Bingley",
+   "Caroline Bingley",
+   "William Collins",
+   "Catherine de Bourgh"
+  ],
+  "subject_places": [
+   "England",
+   "Brighton",
+   "Derbyshire",
+   "Hertfordshire",
+   "Meryton",
+   "Longbourn",
+   "Netherfield",
+   "Pemberley",
+   "Great Britain",
+   "Ying guo"
+  ],
+  "subject_times": [
+   "1789-1820",
+   "19th century",
+   "Jin dai"
+  ],
+  "subjects": [
+   "Fiction, Romance, Historical, Regency",
+   "British and Irish fiction (fictional works by one author)",
+   "Brothers and sisters",
+   "Courtship",
+   "Drama",
+   "English fiction",
+   "English literature",
+   "Families",
+   "Family",
+   "Family life",
+   "Fiction Classics",
+   "History",
+   "Interpersonal relations",
+   "Literary Fiction",
+   "Love stories",
+   "manners",
+   "Manners and customs",
+   "Sisters",
+   "Social classes",
+   "Social life and customs",
+   "Upper class",
+   "Women in England",
+   "young ladies",
+   "Young women",
+   "entail",
+   "Young women, fiction",
+   "Sisters, fiction",
+   "Fiction, family life, general",
+   "England, fiction",
+   "Man-woman relationships, fiction",
+   "Roman anglais",
+   "Classes sociales",
+   "Romans, nouvelles",
+   "Sœurs",
+   "Amours",
+   "Jeunes femmes",
+   "Familles",
+   "Mœurs et coutumes\"",
+   "Clases sociales",
+   "Novela",
+   "Jóvenes (Mujeres)",
+   "Cortejo amoroso",
+   "Hermanas",
+   "Cuentos de amor",
+   "Fiction, coming of age",
+   "Fiction, romance, general",
+   "Great britain, social life and customs, fiction",
+   "Readers",
+   "Prejudices",
+   "Romance fiction",
+   "Historical fiction",
+   "Classical literature",
+   "Domestic fiction",
+   "English language, textbooks for foreign speakers",
+   "Women, fiction",
+   "Adaptations",
+   "Gentry",
+   "Mate selection",
+   "Fiction, romance, historical, general",
+   "English literature (collections)",
+   "Coloring books",
+   "Fiction, family life",
+   "Language and languages, study and teaching",
+   "Emoticons",
+   "Drama (dramatic works by one author)",
+   "Feelings",
+   "Class",
+   "Englisch",
+   "Roman",
+   "Sociala klasser i litteraturen",
+   "Prophecies",
+   "Reading level-grade 7",
+   "Reading level-grade 9",
+   "Reading level-grade 8",
+   "Reading level-grade 11",
+   "Reading level-grade 10",
+   "Reading level-grade 12",
+   "Large type books",
+   "Fiction, romance, historical",
+   "Austen, jane, 1775-1817",
+   "Literature and fiction (general)",
+   "English literature, history and criticism",
+   "England",
+   "Художественная литература -- Великобритания -- Английская литература -- 1-ая пол. 19 в. -- Романы",
+   "Novel",
+   "Fiction",
+   "Long Now Manual for Civilization",
+   "Elizabeth Bennet (Fictitious character)",
+   "Fitzwilliam Darcy (Fictitious character)",
+   "Pride and prejudice (Austen, Jane)",
+   "Mr. Collins (Fictitious character)",
+   "Wealth",
+   "Family Relations",
+   "Great Britain",
+   "Marriage"
+  ],
+  "title": "Pride and Prejudice",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

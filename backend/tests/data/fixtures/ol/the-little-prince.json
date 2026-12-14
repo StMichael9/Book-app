@@ -1,0 +1,124 @@
+{
+ "doc": {
+  "author_key": [
+   "OL31901A"
+  ],
+  "author_name": [
+   "Antoine de Saint-Exupéry"
+  ],
+  "cover_i": 10746692,
+  "edition_count": 2,
+  "first_publish_year": 2003,
+  "key": "/works/OL24259583W",
+  "language": [
+   "eng"
+  ],
+  "number_of_pages_median": 10,
+  "publish_year": [
+   2016,
+   2003
+  ],
+  "ratings_count": 1,
+  "subject": [
+   "Princes",
+   "Juvenile fiction",
+   "Fiction",
+   "Children's fiction",
+   "Princes, fiction"
+  ],
+  "title": "A day with the little prince"
+ },
+ "editions": [
+  {
+   "authors": [
+    {
+     "key": "/authors/OL31901A"
+    }
+   ],
+   "covers": [
+    14677348
+   ],
+   "isbn_13": [
+    "9780544699588"
+   ],
+   "key": "/books/OL33304972M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 10,
+   "publish_date": "2016",
+   "publishers": [
+    "Houghton Mifflin Harcourt Publishing Company"
+   ],
+   "title": "Day with the Little Prince"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL31901A"
+    }
+   ],
+   "by_statement": "inspired by the story by Antoine de Saint-Exupéry",
+   "covers": [
+    15406162,
+    10746692
+   ],
+   "isbn_13": [
+    "9780152047276"
+   ],
+   "key": "/books/OL32091859M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2003",
+   "publishers": [
+    "Harcourt, Inc."
+   ],
+   "title": "A day with the little prince"
+  }
+ ],
+ "query": {
+  "author": "Antoine de Saint-Exupery",
+  "title": "The Little Prince"
+ },
+ "slug": "the-little-prince",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL31901A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   10746692
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "\"The Little Prince tends his small planet--then enjoys the warm glow of sunset.\""
+  },
+  "first_publish_date": null,
+  "key": "/works/OL24259583W",
+  "subject_people": null,
+  "subject_places": null,
+  "subject_times": null,
+  "subjects": [
+   "Princes",
+   "Juvenile fiction",
+   "Fiction",
+   "Children's fiction",
+   "Princes, fiction"
+  ],
+  "title": "A day with the little prince",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}
