@@ -68,12 +68,17 @@ def stream_reading_export(engine, user_id, *, batch_size=100):
             .where(entry.c.user_id == user_id).order_by(Loan.__table__.c.user_book_id, Loan.__table__.c.created_at)),
         # Format 2: the reader's own profile, lists (with their books) and club posts and replies. Never another member's text.
         ("profile", select(User.display_name, User.handle, User.bio, User.avatar_icon, User.avatar_color, User.profile_public, User.email_tips,
-            User.created_at).where(User.id == user_id)),
+            User.show_reading_now, User.created_at).where(User.id == user_id)),
         ("list", select(ReadingList.id, ReadingList.name, ReadingList.description, ReadingList.is_public, ReadingList.created_at, ReadingList.updated_at)
-            .where(ReadingList.user_id == user_id).order_by(ReadingList.id)),
+            .where(ReadingList.user_id == user_id, ReadingList.kind == "list").order_by(ReadingList.id)),
         ("list_book", select(ReadingListItem.list_id, ReadingListItem.book_id, ReadingListItem.position, Book.title.label("catalogue_title"))
             .join(ReadingList, ReadingList.id == ReadingListItem.list_id).join(Book, Book.id == ReadingListItem.book_id)
-            .where(ReadingList.user_id == user_id).order_by(ReadingListItem.list_id, ReadingListItem.position)),
+            .where(ReadingList.user_id == user_id, ReadingList.kind == "list").order_by(ReadingListItem.list_id, ReadingListItem.position)),
+        # The books on the profile's bookcase (the hidden list), in shown order: pinned first.
+        ("bookcase_book", select(ReadingListItem.book_id, ReadingListItem.pinned, ReadingListItem.position, Book.title.label("catalogue_title"))
+            .join(ReadingList, ReadingList.id == ReadingListItem.list_id).join(Book, Book.id == ReadingListItem.book_id)
+            .where(ReadingList.user_id == user_id, ReadingList.kind == "bookcase")
+            .order_by(ReadingListItem.pinned.desc(), ReadingListItem.pinned_at, ReadingListItem.position.desc())),
         ("club_post", select(ClubPost.id, ClubPost.parent_id, Club.name.label("club_name"), Book.title.label("book_title"), ClubPost.body,
             ClubPost.created_at, ClubPost.edited_at)
             .join(ClubBook, ClubBook.id == ClubPost.club_book_id).join(Club, Club.id == ClubBook.club_id).join(Book, Book.id == ClubBook.book_id)

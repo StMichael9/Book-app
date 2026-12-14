@@ -131,6 +131,8 @@ async def enforce_write_origin(request: Request, call_next):
     response = await call_next(request)
     if request.url.path.startswith("/me/"):
         response.headers["Cache-Control"] = "private, no-store"
+    if request.url.path.startswith("/u/"):
+        response.headers["X-Robots-Tag"] = "noindex, nofollow"     # public profiles stay out of search engines
     return response
 
 SLOW_REQUEST_SECONDS = 2.0
