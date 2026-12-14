@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Connection
 
-from data import clean
+from data import clean, cleaner
 
 log = logging.getLogger("bookvane.catalogue")
 BATCH_VERSION = 1
@@ -133,7 +133,7 @@ def load_batch(conn: Connection, records: list[dict], max_mb: float = MAX_DATABA
                       "cast(:added_at AS timestamptz), :edition_src, :edition_pages, :edition_cover) ON CONFLICT DO NOTHING"), rows)
     # Production stores author keys as "/authors/OL1A"; a batch may carry the bare "OL1A". Always load the stored form.
     authors = [{"book_src": r["source_id"], "pos": i, "author_src": clean.author_key(a["key"]) if a["key"] else None,
-                "name": a["name"]} for r in records for i, a in enumerate(r["authors"])]
+                "name": cleaner.clean_author_name(a["name"])} for r in records for i, a in enumerate(r["authors"])]
     if authors:
         conn.execute(text("INSERT INTO sb_authors VALUES (:book_src, :pos, :author_src, :name)"), authors)
     isbns = [{"e": r["edition"]["source_id"], "i": i} for r in records if r["edition"] for i in r["edition"]["isbns"]]

@@ -72,6 +72,108 @@ def tidy_name(name: str) -> str:
     return value
 
 
+# --- author display names (N1 "Surname, Given", N2 brackets) -----------------------------------------------------------
+
+_NAME_SUFFIXES = frozenset("jr sr ii iii iv v phd md esq dds dvm".split())
+_NAME_TITLES = frozenset("baron baroness lord lady sir earl duke duchess count countess viscount mrs mr ms dr saint st pope prince "
+                         "princess king queen emperor".split())
+_NAME_ORGS = frozenset("institute inc ltd firm school society university press company association council committee department "
+                       "foundation museum library college agency bureau corporation corp group club magazine editors staff".split())
+_DESCRIPTORS = frozenset("""historian chef editor conflated firm spirit investigator author writer novelist poet illustrator translator
+    photographer journalist professor physician physicist economist psychologist biographer playwright composer artist musician actor
+    actress director producer politician columnist cartoonist critic lawyer attorney scientist engineer pseudonym pseud ed eds comp
+    compiler adapter narrator reader speaker singer comedian screenwriter publisher cook baker
+    fiction nonfiction children's childrens christian catholic jewish""".split())
+_BRACKET = re.compile(r"\(([^()]*)\)")
+_DATE_LIKE = re.compile(r"^[\s\d?.,;:/c\-\u2013\u2014a-z]*\d{3,4}[\s\d?.,;:/\-\u2013\u2014a-z]*$", re.IGNORECASE)
+_NAME_TOKEN = re.compile(r"[^\W\d_][^\s,]*|\d+")
+NAME_SKIPS = ("unknown_bracket", "empty_after_bracket", "suffix", "title_word", "organisation", "list_of_people",
+              "given_part_length", "more_than_one_comma", "no_surname")
+
+
+def _has_word(tokens: list[str], words: frozenset[str]) -> bool:
+    return any(t in words for t in tokens)
+
+
+def _is_latin_free(text_: str) -> bool:
+    letters = [c for c in text_ if c.isalpha()]
+    return bool(letters) and not any(unicodedata.name(c, "").startswith("LATIN") for c in letters)
+
+
+def _initials(words: list[str]) -> str:
+    return "".join(w[0].casefold() for w in words if w)
+
+
+def _strip_brackets(name: str) -> tuple[str, str | None]:
+    """N2: (name without descriptor/expansion/date/non-Latin brackets, skip reason). A bracket nobody has classified is a skip."""
+    for match in list(_BRACKET.finditer(name))[::-1]:
+        inner = match.group(1).strip()
+        before, after = name[:match.start()].strip(), name[match.end():].strip(" ,")
+        words = re.findall(r"[^\W_]+", _strip_accents(inner).casefold())
+        if not inner:
+            drop = True
+        elif _DATE_LIKE.match(inner) or _is_latin_free(inner):
+            drop = True
+        elif after:                                                       # in the middle: "H. M. (Helen Mary) Hoover"
+            lead = re.findall(r"[^\W_]+", before)
+            drop = bool(lead) and all(len(w) <= 2 for w in lead) and _initials(inner.split()).startswith(_initials(lead))
+        else:                                                             # at the end: "Michael Dobbs (historian)"
+            drop = bool(words) and (all(w in _DESCRIPTORS for w in words) or inner == inner.lower())
+        if not drop:
+            return name, "unknown_bracket"
+        name = f"{before} {after}".strip() if after else before
+    value = " ".join(name.split()).strip(" ,;")
+    if len(re.findall(r"[^\W\d_]", value)) < 2:
+        return value, "empty_after_bracket"
+    return value, None
+
+
+def _given_surname(name: str) -> tuple[str, str | None]:
+    """N1: "Surname, Given" -> "Given Surname" when it is plainly a person; otherwise (name, skip reason)."""
+    if name.count(",") != 1:
+        return name, "more_than_one_comma"
+    surname, given = (part.strip() for part in name.split(","))
+    if not surname or not given:
+        return name, "no_surname"
+    s_tokens, g_tokens = name_tokens(surname), name_tokens(given)
+    if _has_word(g_tokens, _NAME_SUFFIXES) or _has_word(s_tokens, _NAME_SUFFIXES):
+        return name, "suffix"
+    if _has_word(g_tokens + s_tokens, _NAME_TITLES):
+        return name, "title_word"
+    if _has_word(g_tokens + s_tokens, _NAME_ORGS):
+        return name, "organisation"
+    if re.search(r"&|\band\b|;|/", name, re.IGNORECASE):
+        return name, "list_of_people"
+    if not 1 <= len(_NAME_TOKEN.findall(given)) <= 4:
+        return name, "given_part_length"
+    return " ".join(f"{given} {surname}".split()), None
+
+
+def fix_author_name(name: str | None) -> tuple[str, list[str], str | None]:
+    """(clean name, rules applied, skip reason). N2 (brackets) runs before N1 ("Surname, Given"). A skip leaves the name as it was
+    given (after N2 if only N1 was skipped). `rules` is [] when nothing changed."""
+    original = " ".join(unicodedata.normalize("NFKC", name or "").split())
+    value, rules, skip = original, [], None
+    if "(" in value:
+        stripped, skip = _strip_brackets(value)
+        if skip:
+            return original, [], skip
+        if stripped != value:
+            value, rules = stripped, ["N2"]
+    if "," in value:
+        swapped, skip = _given_surname(value)
+        if skip is None:
+            return swapped, rules + ["N1"], None
+        return value, rules, skip
+    return value, rules, None
+
+
+def clean_author_name(name: str | None) -> str:
+    """The name an import should store: the fixed one, or the given one when no rule applies or a rule had to skip."""
+    fixed, rules, _ = fix_author_name(name)
+    return fixed if rules else (name or "")
+
+
 def looks_like_publisher(name: str) -> bool:
     tokens = name_tokens(name)
     if not tokens or name_key(name) in PLACEHOLDER_NAMES:
