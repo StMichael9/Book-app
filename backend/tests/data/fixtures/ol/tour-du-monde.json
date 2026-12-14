@@ -1,0 +1,2624 @@
+{
+ "doc": {
+  "author_key": [
+   "OL113611A"
+  ],
+  "author_name": [
+   "Jules Verne"
+  ],
+  "cover_i": 6976035,
+  "edition_count": 427,
+  "first_publish_year": 1872,
+  "key": "/works/OL1100007W",
+  "language": [
+   "jpn",
+   "chi",
+   "guj",
+   "yid",
+   "ger",
+   "wel",
+   "spa",
+   "fre",
+   "kor",
+   "ita",
+   "por",
+   "nor",
+   "gle",
+   "eng"
+  ],
+  "number_of_pages_median": 225,
+  "publish_year": [
+   1872,
+   1873,
+   1874,
+   1889,
+   1892,
+   1894,
+   1895,
+   1898,
+   1899,
+   1900,
+   1906,
+   1910,
+   1911,
+   1912,
+   1920,
+   1926,
+   1933,
+   1937,
+   1943,
+   1947,
+   1949,
+   1950,
+   1952,
+   1956,
+   1958,
+   1959,
+   1960,
+   1961,
+   1962,
+   1963,
+   1964,
+   1965,
+   1966,
+   1967,
+   1968,
+   1969,
+   1970,
+   1971,
+   1973,
+   1975,
+   1977,
+   1978,
+   1979,
+   1980,
+   1981,
+   1982,
+   1983,
+   1984,
+   1985,
+   1986,
+   1987,
+   1988,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "ratings_count": 94,
+  "subject": [
+   "Viajes alrededor del mundo",
+   "Translations into Gujarati",
+   "Fiction",
+   "Translations from French",
+   "Children's stories, French",
+   "Historical fiction",
+   "Korean language materials",
+   "Adventure and adventurers",
+   "Open Library Staff Picks",
+   "Children's stories, English",
+   "Adventure stories",
+   "Wagers",
+   "French fiction",
+   "Juvenile fiction",
+   "Translations into English",
+   "Voyages around the world",
+   "Ficción",
+   "Adventure fiction",
+   "French Science fiction",
+   "Submarines (Ships)",
+   "Sea stories",
+   "Science",
+   "Continental european fiction (fictional works by one author)",
+   "Fiction, action & adventure",
+   "Children's fiction",
+   "Voyages and travels, fiction",
+   "Adventure and adventurers, fiction",
+   "Balloons, fiction",
+   "Large type books",
+   "Travel",
+   "Flights around the world",
+   "English fiction",
+   "Translations into French",
+   "Readers",
+   "French language",
+   "Classic Literature",
+   "British and irish fiction (fictional works by one author)",
+   "Roman d'aventures",
+   "Roman pour la jeunesse",
+   "Spanish language books",
+   "Spanish language",
+   "English language",
+   "Textbooks for foreign speakers",
+   "Readers for new literates",
+   "Travelers",
+   "Criticism and interpretation",
+   "Critique et interprétation",
+   "Tour du monde en quatre-vingts jours (Verne, Jules)",
+   "Aventures",
+   "Romans",
+   "Romans, nouvelles, etc. pour la jeunesse",
+   "Littérature pour la jeunesse",
+   "Ouvrages pour la jeunesse",
+   "Voyages autour du monde",
+   "Paris",
+   "Employés de maison",
+   "Policiers",
+   "Erreur sur la personne",
+   "Lectures et morceaux choisis",
+   "Problèmes et exercices",
+   "Voyages",
+   "Thriller",
+   "Literatura",
+   "Action & Adventure - General",
+   "Weltreise",
+   "Fantasy",
+   "Romance literature",
+   "Detectives, fiction",
+   "March family (fictitious characters), fiction",
+   "American fiction (fictional works by one author)",
+   "Sisters, fiction",
+   "Vols autour du monde",
+   "Fiction, fantasy, general",
+   "Illustraties",
+   "Frans",
+   "Comics & graphic novels, general",
+   "Aeronautics",
+   "Ke xue huan xiang xiao shuo",
+   "Chang pian xiao shuo",
+   "Romans, nouvelles",
+   "General",
+   "Suo xie ben",
+   "Littérature française",
+   "Histoire et critique",
+   "Fiction, general",
+   "Long Now Manual for Civilization",
+   "Adventure",
+   "Science fiction",
+   "French literature",
+   "Lecture (Enseignement primaire)"
+  ],
+  "title": "Le Tour du Monde en Quatre-Vingts Jours"
+ },
+ "editions": [
+  {
+   "covers": [
+    15259428
+   ],
+   "key": "/books/OL62600390M",
+   "publish_date": "1971",
+   "publishers": [
+    "Fischer Taschenbuch Verlag"
+   ],
+   "title": "Reise um die Erde in 80 Tagen"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798354441518"
+   ],
+   "key": "/books/OL44303298M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798848789232"
+   ],
+   "key": "/books/OL44326609M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781548312459"
+   ],
+   "key": "/books/OL44443703M",
+   "number_of_pages": 122,
+   "physical_format": "paperback",
+   "publish_date": "Jun 23, 2017",
+   "publishers": [
+    "Createspace Independent Publishing Platform",
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781908533289"
+   ],
+   "key": "/books/OL42871270M",
+   "physical_format": "paperback",
+   "publish_date": "Jan 01, 2012",
+   "publishers": [
+    "Atlantic Publishing, Croxley Green"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781788880787"
+   ],
+   "key": "/books/OL43001745M",
+   "publish_date": "2019-06-15",
+   "publishers": [
+    "Arcturus Publishing Ltd"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781082763137"
+   ],
+   "key": "/books/OL42661762M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781387903412"
+   ],
+   "key": "/books/OL42719764M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Lulu Press, Inc."
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798493541056"
+   ],
+   "key": "/books/OL42590788M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798412673417"
+   ],
+   "key": "/books/OL42594796M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798794560121"
+   ],
+   "key": "/books/OL42606090M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798411986112"
+   ],
+   "key": "/books/OL42629130M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798701593297"
+   ],
+   "key": "/books/OL42479753M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798716361577"
+   ],
+   "key": "/books/OL42491882M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798505791424"
+   ],
+   "key": "/books/OL42399262M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798574989241"
+   ],
+   "key": "/books/OL42447792M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798554470257"
+   ],
+   "key": "/books/OL42455719M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798668603169"
+   ],
+   "key": "/books/OL42100559M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL11251057A"
+    },
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798577933203"
+   ],
+   "key": "/books/OL42241228M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL11226319A"
+    },
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798698345237"
+   ],
+   "key": "/books/OL42241339M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL11251057A"
+    },
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798577933210"
+   ],
+   "key": "/books/OL42374797M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL8548181A"
+    }
+   ],
+   "covers": [
+    14819989
+   ],
+   "isbn_13": [
+    "9781774021729"
+   ],
+   "key": "/books/OL40442880M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 248,
+   "physical_format": "paperback",
+   "publish_date": "May 20, 2020",
+   "publishers": [
+    "Paper Mill Press"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9780007382590"
+   ],
+   "key": "/books/OL39237997M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "HarperCollins Publishers Limited"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    },
+    {
+     "key": "/authors/OL545867A"
+    }
+   ],
+   "isbn_13": [
+    "9781411428447"
+   ],
+   "key": "/books/OL39346413M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2009",
+   "publishers": [
+    "Barnes & Noble, Incorporated"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781981243693"
+   ],
+   "key": "/books/OL38570844M",
+   "number_of_pages": 338,
+   "physical_format": "paperback",
+   "publish_date": "Nov 29, 2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "Around the World in Eighty Days by Jules Verne"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798687462563"
+   ],
+   "key": "/books/OL38558933M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "covers": [
+    14661483
+   ],
+   "isbn_13": [
+    "9781647989330"
+   ],
+   "key": "/books/OL38889042M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Wyatt North"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781667202129"
+   ],
+   "key": "/books/OL38900494M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "Printers Row Publishing Group"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798407812449"
+   ],
+   "key": "/books/OL38547341M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798827190950"
+   ],
+   "key": "/books/OL38534079M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798533074322"
+   ],
+   "key": "/books/OL38544952M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9780004226729"
+   ],
+   "key": "/books/OL43492183M",
+   "publish_date": "1956-01-01",
+   "publishers": [
+    "Dodd, Mead"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798801089560"
+   ],
+   "key": "/books/OL38512600M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798445375692"
+   ],
+   "key": "/books/OL38502623M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798808752153"
+   ],
+   "key": "/books/OL38440487M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798808751828"
+   ],
+   "key": "/books/OL38440873M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781306331470"
+   ],
+   "key": "/books/OL38281020M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2012",
+   "publishers": [
+    "Dover Publications, Incorporated"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9780486820613"
+   ],
+   "key": "/books/OL38379394M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Dover Publications, Incorporated"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798426544819"
+   ],
+   "key": "/books/OL38143470M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798432557629"
+   ],
+   "key": "/books/OL38146615M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798403638203"
+   ],
+   "key": "/books/OL38110645M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798410115087"
+   ],
+   "key": "/books/OL38111696M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7492905A"
+    }
+   ],
+   "isbn_13": [
+    "9788179292525"
+   ],
+   "key": "/books/OL37860544M",
+   "physical_format": "paperback",
+   "publish_date": "May 08, 2021",
+   "publishers": [
+    "Infinity Books"
+   ],
+   "title": "Around The World In Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798494522733"
+   ],
+   "key": "/books/OL37543663M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798756443301"
+   ],
+   "key": "/books/OL37528014M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798750266401"
+   ],
+   "key": "/books/OL36983418M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10201163A"
+    },
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798512317471"
+   ],
+   "key": "/books/OL36985599M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798517770479"
+   ],
+   "key": "/books/OL36955327M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781504034548"
+   ],
+   "key": "/books/OL36805738M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Open Road Integrated Media, Inc."
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781956221848"
+   ],
+   "key": "/books/OL36884394M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "MiraVista Press"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798723992245"
+   ],
+   "key": "/books/OL36592850M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798713429812"
+   ],
+   "key": "/books/OL36593915M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798546534400"
+   ],
+   "key": "/books/OL36595021M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL6485332A"
+    },
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798547474347"
+   ],
+   "key": "/books/OL36600547M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798767044498"
+   ],
+   "key": "/books/OL36559550M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days (illustrated Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798495097445"
+   ],
+   "key": "/books/OL36978730M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days (illustrated Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798758201008"
+   ],
+   "key": "/books/OL36988277M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days (illustrated Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798489752008"
+   ],
+   "key": "/books/OL36994470M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days :(illustrated Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798768233891"
+   ],
+   "key": "/books/OL37006476M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days (illustrated Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798790201851"
+   ],
+   "key": "/books/OL38197267M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days :(illustrated Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798792897533"
+   ],
+   "key": "/books/OL38452792M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days (illustrated Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798740793498"
+   ],
+   "key": "/books/OL36407272M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781989708408"
+   ],
+   "key": "/books/OL36431130M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1872",
+   "publishers": [
+    "Westland, Brian"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798465801683"
+   ],
+   "key": "/books/OL36077927M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798717265560"
+   ],
+   "key": "/books/OL36095279M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798463752390"
+   ],
+   "key": "/books/OL36040829M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798459494754"
+   ],
+   "key": "/books/OL36044396M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798539794309"
+   ],
+   "key": "/books/OL36068660M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781089836742"
+   ],
+   "key": "/books/OL35984080M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781096966029"
+   ],
+   "key": "/books/OL35986598M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781089840145"
+   ],
+   "key": "/books/OL35968508M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781095485347"
+   ],
+   "key": "/books/OL35974118M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781071044490"
+   ],
+   "key": "/books/OL35977502M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "by_statement": "adapted by Gertrude Moderow. Illustrated by Fran Foley",
+   "contributions": [
+    "Moderow, Gertrude"
+   ],
+   "covers": [
+    6793476
+   ],
+   "key": "/books/OL24739777M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 331,
+   "publish_date": "1952",
+   "publishers": [
+    "Scott, Foresman"
+   ],
+   "title": "Around the world in eighty days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "by_statement": "Verne ; édition présentée, annotée et commentée par Emmanuelle Sempère, ...",
+   "contributions": [
+    "Sempère, Emmanuelle, 1971- ..."
+   ],
+   "covers": [
+    14819990,
+    13026483
+   ],
+   "isbn_13": [
+    "9782035846495"
+   ],
+   "key": "/books/OL42873971M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 367,
+   "publish_date": "2009",
+   "publishers": [
+    "Larousse"
+   ],
+   "title": "Le tour du monde en quatre-vingts jours"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "by_statement": "par Jules Verne ; dessins par MM. de Neuville et L. Benett",
+   "contributions": [
+    "Neuville, Alphonse Marie de, 1835-1885",
+    "Benett, Léon"
+   ],
+   "key": "/books/OL43612229M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 217,
+   "publish_date": "1910",
+   "publishers": [
+    "Collection Hetzel"
+   ],
+   "title": "Le tour du monde en quatre-vingts jours"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "by_statement": "Rule Fan'erna zhu ; Weidefu yi",
+   "contributions": [
+    "Wei, Defu, translator"
+   ],
+   "covers": [
+    13022431
+   ],
+   "isbn_13": [
+    "9781629782256",
+    "9787534253904"
+   ],
+   "key": "/books/OL42873044M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 95,
+   "publish_date": "2009",
+   "publishers": [
+    "Zhejiang shao nian er tong chu ban she"
+   ],
+   "title": "Ba shi tian huan you di qiu"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "by_statement": "Jules Verne",
+   "covers": [
+    12957011
+   ],
+   "isbn_13": [
+    "9782010015809"
+   ],
+   "key": "/books/OL40204868M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 379,
+   "publish_date": "2016",
+   "publishers": [
+    "Librairie générale française",
+    "Hachette"
+   ],
+   "title": "Le tour du monde en quatre-vingts jours"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "by_statement": "Ru'er Fan'erna zhu ; Bai Rui yi ; Cao Deming jiao",
+   "contributions": [
+    "Bai, Rui"
+   ],
+   "covers": [
+    12895760
+   ],
+   "isbn_13": [
+    "9787806577820"
+   ],
+   "key": "/books/OL39487708M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 206,
+   "publish_date": "2004",
+   "publishers": [
+    "Yi lin chu ban she"
+   ],
+   "title": "Ba shi tian huan you di qiu"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9798789388211"
+   ],
+   "key": "/books/OL37009952M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "covers": [
+    12621740
+   ],
+   "key": "/books/OL37044494M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "Standard Ebooks"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9789355758545"
+   ],
+   "key": "/books/OL37056508M",
+   "number_of_pages": 182,
+   "physical_format": "paperback",
+   "publish_date": "Jan 25, 2022",
+   "publishers": [
+    "Alpha Edition"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "isbn_13": [
+    "9781466803558"
+   ],
+   "key": "/books/OL37389859M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1990",
+   "publishers": [
+    "Doherty Associates, LLC, Tom"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "by_statement": "Jules Verne",
+   "covers": [
+    12163433
+   ],
+   "isbn_13": [
+    "9782743454623"
+   ],
+   "key": "/books/OL35338890M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 281,
+   "publish_date": "2005",
+   "publishers": [
+    "Maxi-livres"
+   ],
+   "title": "Le tour du monde en quatre-vingts jours"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "by_statement": "[Fa] Rule Fanerna zhu ; Chen Xiaoqing yi",
+   "contributions": [
+    "Chen, Xiaoqing, translator"
+   ],
+   "covers": [
+    10187842
+   ],
+   "isbn_13": [
+    "9787506382519"
+   ],
+   "key": "/books/OL28259186M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 215,
+   "publish_date": "2015",
+   "title": "Ba shi tian huan you di qiu"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "by_statement": "Rule Fan'erna zhu ; Wang Xiaoyan gai bian ; Liu Zhenjun hui tu",
+   "contributions": [
+    "Wang, Xiaoyan, editor",
+    "Liu, Zhenjun, illustrator"
+   ],
+   "covers": [
+    9255120
+   ],
+   "isbn_13": [
+    "9787535025555"
+   ],
+   "key": "/books/OL27900226M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 119,
+   "publish_date": "2004",
+   "publishers": [
+    "Hai yan chu ban she"
+   ],
+   "title": "Ba shi tian huan you di qiu"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "by_statement": "Rule Fan'erna zhu",
+   "covers": [
+    9245043
+   ],
+   "isbn_13": [
+    "9787020071470"
+   ],
+   "key": "/books/OL27867939M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 207,
+   "publish_date": "2008",
+   "publishers": [
+    "Ren min wen xue chu ban she"
+   ],
+   "title": "Ba shi tian huan you di qiu"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "by_statement": "(Fa) Rule Fanerna (Jules Verne) zhu ; Haili yi",
+   "contributions": [
+    "Haili"
+   ],
+   "covers": [
+    9129415
+   ],
+   "isbn_13": [
+    "9787807427889"
+   ],
+   "key": "/books/OL27690505M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 175,
+   "publish_date": "2009",
+   "publishers": [
+    "Bai hua zhou wen yi chu ban she"
+   ],
+   "title": "Ba shi tian huan you di qiu"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "by_statement": "by Jules Verne",
+   "covers": [
+    7879588
+   ],
+   "key": "/books/OL26195382M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 320,
+   "publishers": [
+    "W.B. Conkey"
+   ],
+   "title": "The tour of the world in eighty days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "by_statement": "by Jules Verne",
+   "covers": [
+    7427782
+   ],
+   "key": "/books/OL25926829M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 320,
+   "publish_date": "1892",
+   "publishers": [
+    "International Book Co."
+   ],
+   "title": "Tour of the world in eighty days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "by_statement": "Julio Verne ; [traduccci on de M. Ferna ndez Dios] ; introduccio n de Maria Badiola",
+   "contributions": [
+    "Ferna ndez Dios, M., translator"
+   ],
+   "covers": [
+    15119194
+   ],
+   "isbn_13": [
+    "9780965079341"
+   ],
+   "key": "/books/OL25845700M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 314,
+   "publish_date": "2005",
+   "title": "La vuelta al mundo en 80 di as"
+  },
+  {
+   "covers": [
+    14369931
+   ],
+   "isbn_13": [
+    "9782847066777"
+   ],
+   "key": "/books/OL48591039M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 336,
+   "publish_date": "April 04 2018",
+   "publishers": [
+    "Charles Corlet"
+   ],
+   "title": "Le Tour du Monde en 80 Jours"
+  },
+  {
+   "covers": [
+    12784147
+   ],
+   "isbn_13": [
+    "9788447148561"
+   ],
+   "key": "/books/OL38240150M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Salvat"
+   ],
+   "title": "La Vuelta al Mundo en 80 Días"
+  },
+  {
+   "covers": [
+    6454249
+   ],
+   "isbn_13": [
+    "9780143034452"
+   ],
+   "key": "/books/OL24328563M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 248,
+   "publish_date": "2004",
+   "publishers": [
+    "Penguin"
+   ],
+   "title": "Around the World in 80 Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2965820A"
+    }
+   ],
+   "covers": [
+    12370134
+   ],
+   "isbn_13": [
+    "9788537816134"
+   ],
+   "key": "/books/OL35664412M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 240,
+   "physical_format": "hardcover",
+   "publish_date": "Nov 13, 2017",
+   "publishers": [
+    "Zahar"
+   ],
+   "title": "A Volta ao Mundo em 80 Dias"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "covers": [
+    10695727
+   ],
+   "isbn_13": [
+    "9780140623680"
+   ],
+   "key": "/books/OL32028674M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "paperback",
+   "publish_date": "Feb 18, 2011",
+   "publishers": [
+    "Penguin Books Ltd"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "by_statement": "by Jules Verne",
+   "covers": [
+    10730547
+   ],
+   "isbn_13": [
+    "9780430001020"
+   ],
+   "key": "/books/OL32078079M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 119,
+   "publish_date": "1968",
+   "publishers": [
+    "Bancroft"
+   ],
+   "title": "Around the world in eighty days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "covers": [
+    10555896
+   ],
+   "isbn_13": [
+    "9781855873469"
+   ],
+   "key": "/books/OL31880198M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1992",
+   "publishers": [
+    "Fabbri Publishing Ltd"
+   ],
+   "title": "Around the World in Eighty Days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "by_statement": "Jule Verne ; supplementary materials written by Heather Wilkinson ; series edited by Cynthia Brantley Johnson",
+   "contributions": [
+    "Wilkinson, Heather",
+    "Johnson, Cynthia, 1969-"
+   ],
+   "covers": [
+    10730548
+   ],
+   "isbn_13": [
+    "9781416534723"
+   ],
+   "key": "/books/OL31762817M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 267,
+   "publish_date": "2007",
+   "publishers": [
+    "Pocket Books"
+   ],
+   "title": "Around the world in eighty days"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL113611A"
+    }
+   ],
+   "covers": [
+    10424894
+   ],
+   "isbn_13": [
+    "9789388423021"
+   ],
+   "key": "/books/OL30096660M",
+   "number_of_pages": 228,
+   "physical_format": "hardcover",
+   "publish_date": "Jan 01, 2019",
+   "publishers": [
+    "Jaico Publishing House"
+   ],
+   "title": "Around the World in Eighty Days"
+  }
+ ],
+ "query": {
+  "author": "Jules Verne",
+  "title": "Le Tour du Monde en Quatre-Vingts Jours"
+ },
+ "slug": "tour-du-monde",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL113611A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   6976035,
+   -1,
+   5761358,
+   3076819,
+   7388217,
+   7388211,
+   976685,
+   1055746,
+   2756731,
+   3169852,
+   2137418,
+   8687844,
+   10581951,
+   10581952,
+   11177409,
+   12082324,
+   12370475,
+   9153270,
+   10441171,
+   10780379,
+   10780383,
+   10989480,
+   11000898,
+   11368329,
+   12131805,
+   12172513,
+   9389032,
+   8190956,
+   11707840,
+   7429296,
+   7982776,
+   7997367,
+   8005649,
+   8005653,
+   752690,
+   8318331,
+   8673405,
+   9550137,
+   8763232,
+   9106513,
+   9109807,
+   9201431,
+   9385358,
+   10307121,
+   10424894,
+   10730548,
+   10555896,
+   10730547,
+   10695727,
+   12370134,
+   6454249,
+   7380466,
+   7427782,
+   7879588,
+   9129415,
+   9245043,
+   9255120,
+   10187842,
+   12163433,
+   12895760,
+   12957011,
+   13022431,
+   13026483,
+   6793476,
+   13312746
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "Phileas Fogg, a very punctual man had broken into an argument while conversing about the recent bank robbery. To keep his word of proving that he would travel around the world in 80 days and win the bet, he sets on a long trip, where he is joined by a few other people on the way. A wonderful adventure is about to begin!"
+  },
+  "first_publish_date": null,
+  "key": "/works/OL1100007W",
+  "subject_people": [
+   "Jules Verne (1828-1905)",
+   "Phileas Fogg",
+   "Jean Passe-partout",
+   "Detective Fix",
+   "Jules Verne"
+  ],
+  "subject_places": [
+   "London",
+   "Suez",
+   "Bombay",
+   "Calcutta",
+   "Hong Kong",
+   "Yokahama",
+   "San Francisco",
+   "New York",
+   "Franc ʹa",
+   "Yokohama",
+   "San rancisco",
+   "fa guo"
+  ],
+  "subject_times": [
+   "19th century",
+   "1872",
+   "jin dai"
+  ],
+  "subjects": [
+   "Viajes alrededor del mundo",
+   "Translations into Gujarati",
+   "Fiction",
+   "Translations from French",
+   "Children's stories, French",
+   "Historical fiction",
+   "Korean language materials",
+   "Adventure and adventurers",
+   "Open Library Staff Picks",
+   "Children's stories, English",
+   "Adventure stories",
+   "Wagers",
+   "French fiction",
+   "Juvenile fiction",
+   "Translations into English",
+   "Voyages around the world",
+   "Ficción",
+   "Adventure fiction",
+   "French Science fiction",
+   "Submarines (Ships)",
+   "Sea stories",
+   "Science",
+   "Continental european fiction (fictional works by one author)",
+   "Fiction, action & adventure",
+   "Children's fiction",
+   "Voyages and travels, fiction",
+   "Adventure and adventurers, fiction",
+   "Balloons, fiction",
+   "Large type books",
+   "Travel",
+   "Flights around the world",
+   "English fiction",
+   "Translations into French",
+   "Readers",
+   "French language",
+   "Classic Literature",
+   "British and irish fiction (fictional works by one author)",
+   "Roman d'aventures",
+   "Roman pour la jeunesse",
+   "Spanish language books",
+   "Spanish language",
+   "English language",
+   "Textbooks for foreign speakers",
+   "Readers for new literates",
+   "Travelers",
+   "Criticism and interpretation",
+   "Critique et interprétation",
+   "Tour du monde en quatre-vingts jours (Verne, Jules)",
+   "Aventures",
+   "Romans",
+   "Romans, nouvelles, etc. pour la jeunesse",
+   "Littérature pour la jeunesse",
+   "Ouvrages pour la jeunesse",
+   "Voyages autour du monde",
+   "Paris",
+   "Employés de maison",
+   "Policiers",
+   "Erreur sur la personne",
+   "Lectures et morceaux choisis",
+   "Problèmes et exercices",
+   "Voyages",
+   "Thriller",
+   "Literatura",
+   "Action & Adventure - General",
+   "Weltreise",
+   "Fantasy",
+   "Romance literature",
+   "Detectives, fiction",
+   "March family (fictitious characters), fiction",
+   "American fiction (fictional works by one author)",
+   "Sisters, fiction",
+   "Vols autour du monde",
+   "Fiction, fantasy, general",
+   "Illustraties",
+   "Frans",
+   "Comics & graphic novels, general",
+   "Aeronautics",
+   "Ke xue huan xiang xiao shuo",
+   "Chang pian xiao shuo",
+   "Romans, nouvelles",
+   "General",
+   "Suo xie ben",
+   "Littérature française",
+   "Histoire et critique",
+   "Fiction, general",
+   "Long Now Manual for Civilization",
+   "Adventure",
+   "Science fiction",
+   "French literature",
+   "Lecture (Enseignement primaire)"
+  ],
+  "title": "Le Tour du Monde en Quatre-Vingts Jours",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

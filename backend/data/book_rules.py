@@ -14,6 +14,7 @@ book alone and puts it on a review list. Nothing here guesses.
     real_authors / author_links / contributors   the work's author list is the truth; introduction writers, translators and so on go
     is_non_book proceedings, box and gift sets, omnibus records, toy books, study aids
     foreign_duplicate_of / best_cover
+    english_title / is_retelling   the English title a foreign-titled work goes by; a short retelling that borrows a famous title
 """
 from __future__ import annotations
 
@@ -23,7 +24,7 @@ from statistics import median
 
 from data import cleaner, taxonomy
 
-CLASSICS_BEFORE = 1925          # a popular work first published before this year is a classic (once the year is trusted)
+CLASSICS_UP_TO = 1925           # a popular work first published in or before this year is a classic (once the year is trusted)
 CLASSIC_POPULAR_EDITIONS = 30   # "popular": Open Library lists at least this many editions of the work ...
 CLASSIC_POPULAR_RATINGS = 50    # ... or at least this many readers rated it
 YEAR_WINDOW = 5                 # two editions this close to the year corroborate it
@@ -198,7 +199,7 @@ def genres(work: dict | None, editions: list | None, doc: dict | None, *, year: 
     - childrens does not come from "children of ..." (Maus);
     - on a fiction work a nonfiction genre needs three exact aliases (a psychological novel is not psychology, a fable about animals
       is not science);
-    - Classics for a popular work first published before 1925, when that year is trusted.
+    - Classics for a popular work first published in or before 1925, when that year is trusted.
     """
     subjects = _subjects(work, doc)
     if not subjects:
@@ -218,7 +219,7 @@ def genres(work: dict | None, editions: list | None, doc: dict | None, *, year: 
         if genre in taxonomy._NONFICTION and fiction and sum(1 for key in keys if taxonomy.STRONG_MAP.get(key) == genre) < NONFICTION_ON_FICTION_EXACT:
             continue
         out.append(genre)
-    if year.trusted and year.value < CLASSICS_BEFORE and _is_popular(doc) and (fiction or "drama" in out):
+    if year.trusted and year.value <= CLASSICS_UP_TO and _is_popular(doc) and (fiction or "drama" in out):
         rest = [genre for genre in out if genre != "classics"]
         out = rest[:taxonomy.MAX_GENRES_PER_BOOK - 1] + ["classics"] + rest[taxonomy.MAX_GENRES_PER_BOOK - 1:]
     return out[:taxonomy.MAX_GENRES_PER_BOOK]
@@ -366,3 +367,60 @@ def best_cover(work: dict | None, editions: list | None, doc: dict | None) -> in
         return None
     wanted = _int((doc or {}).get("cover_i"))
     return wanted if wanted in english else english[0]
+
+
+# --- titles and retellings ----------------------------------------------------------------------------------------------------
+
+_FOREIGN_WORDS = frozenset("los las el la le les die der das drei tres des du un une et y und di il lo gli dos em os do van het een "
+                           "von zu mit sur sous au aux".split())
+_EDITION_NOISE = re.compile(r"\([^)]*\)|\[[^\]]*\]|\s*[:;-]\s*(large print|illustrated|annotated|unabridged|abridged|complete).*$", re.IGNORECASE)
+_RETELLING_WORDS = re.compile(r"retold|retelling|adapted|adaptation|abridged|juvenile|children's|young readers|easy reader|graded reader",
+                              re.IGNORECASE)
+RETELLING_MAX_PAGES = 150       # a same-title book this short by another author is a retelling (with a children's or retelling subject)
+RETELLING_SHARE = 0.35          # ... or this share of the famous work's length, whatever the subjects say
+
+
+def _article_free(title: str) -> str:
+    words = cleaner.name_tokens(re.sub(r",\s*(the|a|an)\s*$", "", title or "", flags=re.IGNORECASE))
+    return " ".join(words[1:] if words and words[0] in ("the", "a", "an") else words)
+
+
+def english_title(work: dict | None, editions: list | None, doc: dict | None) -> str | None:
+    """The title the work goes by in English: the commonest title (edition noise and casing folded) among the editions Open Library marks
+    English, ignoring titles that are plainly another language. None unless at least two English editions agree (uncertain means
+    unchanged). Les trois Mousquetaires -> The Three Musketeers."""
+    groups: dict[str, list[str]] = {}
+    for edition in editions or []:
+        title = " ".join(str(edition.get("title") or "").split())
+        if not _is_english(edition) or not title:
+            continue
+        clean_title = _EDITION_NOISE.sub("", title).strip(" ,;:")
+        words = cleaner.name_tokens(clean_title)
+        if not words or any(w in _FOREIGN_WORDS for w in words) or not all(c.isascii() for c in clean_title):
+            continue
+        groups.setdefault(_article_free(clean_title), []).append(clean_title)
+    if not groups:
+        return None
+    key, titles = max(groups.items(), key=lambda item: (len(item[1]), -len(item[0])))
+    if len(titles) < 2:
+        return None
+    shown = max(set(titles), key=lambda t: (titles.count(t), t != t.upper(), t))
+    return re.sub(r"^(.*),\s*(The|A|An)$", r"\2 \1", shown)
+
+
+def is_retelling(candidate: dict, famous: list[dict]) -> dict | None:
+    """The famous work a record only retells, or None. Same title as a famous work, a different author, and either a short or
+    children's length with a retelling subject (retold, adapted, abridged, juvenile) or well under the famous work's length.
+    candidate: {title, authors, pages, subjects}; famous: [{title, authors, pages}]."""
+    key = _article_free(candidate.get("title") or "")
+    pages, subjects = candidate.get("pages"), " | ".join(s for s in candidate.get("subjects") or [] if isinstance(s, str))
+    for work in famous:
+        if _article_free(work.get("title") or "") != key or not key:
+            continue
+        if any(cleaner.same_person(a, b) or cleaner.same_person(b, a) for a in candidate.get("authors") or [] for b in work.get("authors") or []):
+            continue
+        short = bool(pages) and pages <= RETELLING_MAX_PAGES and bool(_RETELLING_WORDS.search(subjects))
+        small = bool(pages) and bool(work.get("pages")) and pages <= work["pages"] * RETELLING_SHARE
+        if short or small:
+            return work
+    return None
