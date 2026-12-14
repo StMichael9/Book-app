@@ -21,6 +21,7 @@ const test = base.extend({
       const path = url.pathname.slice("/test-api".length);
       const reply = (status, json) => route.fulfill({ status, json });
       if (path === "/events") { state.events.push(JSON.parse(request.postData())); return route.fulfill({ status: 204, body: "" }); }
+      if (path === "/me/bookcase") return route.fulfill({ status: 200, json: { on: false, pinned: false, pins_left: 3 } });
       const body = ["POST", "PUT", "PATCH"].includes(method) ? request.postDataJSON() : null;
       if (path === "/me/loans" && method === "GET") return reply(200, { items: [] }); // My Books and Home ask for open loans; none here
       if (path === "/auth/refresh") return reply(state.refreshStatus || (state.guest ? 401 : 200), {});
@@ -50,7 +51,7 @@ const test = base.extend({
       if (path === "/me/for-you") return reply(200, { items: [], has_preferences: false });
       if (/\/description$/.test(path)) return reply(404, { detail: "Not found" });
       if (path.startsWith("/autocomplete") || path === "/books/more") return reply(200, []);
-      if (path === "/u/ada") return reply(200, { display_name: "Ada Reader", initials: "AR", avatar_icon: "feather", avatar_color: "plum", bio: "Quiet reader.", reading_since: 2025,
+      if (path === "/u/ada") return reply(200, { display_name: "Ada Reader", initials: "AR", avatar_icon: "feather", avatar_color: "plum", bio: "Quiet reader.", reading_since: 2025, handle: "ada", counts: { books: 0, lists: 1, books_finished: 2, year: 2026 }, bookcase: { total: 0, books: [] },
         stats: { year: 2026, books_finished: 0, pages_read: 0, by_month: Array(12).fill(0), top_genres: [], biggest_month: null }, lists: [{ id: 3, name: "Shared list", description: null, book_count: 1, covers: [] }] });
       if (path === "/u/ada/lists/3") return reply(200, { id: 3, name: "Shared list", description: "Good ones.", owner: { display_name: "Ada Reader", initials: "AR" }, books: [books[0]] });
       const isbnAt = path.match(/^\/me\/catalogue\/isbn\/(\d+)$/);
@@ -87,6 +88,9 @@ const withCamera = page => page.addInitScript(() => {
 });
 
 // ---- ref capture -----------------------------------------------------------------------------------------------------
+
+// The Switch block draws 52 by 32 and carries a 44px hit area (DESIGN.md): its ::before is the target.
+const hitHeight = locator => locator.evaluate(node => Math.max(node.getBoundingClientRect().height, parseFloat(getComputedStyle(node, "::before").height) || 0));
 
 test("a known ref is kept for the session, sent once with landing_visit, and stripped from the address with the other parameters and the hash kept", async ({ page, app }) => {
   app.guest = true;
@@ -166,9 +170,14 @@ test("Settings: Reading tips by email is a switch after Favourite genres; it sav
   const toggle = page.getByRole("switch", { name: "Reading tips by email" });
   await expect(page.getByText("A few short emails in your first weeks. Turn off any time.", { exact: true })).toBeVisible();
   await expect(toggle).toHaveAttribute("aria-checked", "false");
-  expect((await toggle.boundingBox()).height).toBeGreaterThanOrEqual(44);
-  const rows = await page.locator(".bv-account-row h2").allTextContents();
-  expect(rows.indexOf("Reading tips by email")).toBe(rows.indexOf("Favourite genres") + 1);
+  expect(await hitHeight(toggle)).toBeGreaterThanOrEqual(44);
+  // The switch is a row of the Reading group, right after Favourite genres.
+  const rows = page.getByRole("region", { name: "Reading" }).getByRole("listitem");
+  await expect(rows.nth(0)).toContainText("Favourite genres");
+  await expect(rows.nth(1)).toContainText("Reading tips by email");
+  // The switch sits at the end of its row, not under the text.
+  const row = await page.getByRole("listitem").filter({ has: toggle }).boundingBox(), knob = await toggle.boundingBox();
+  expect(knob.x + knob.width).toBeGreaterThan(row.x + row.width - 24);
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-checked", "true");
   await expect.poll(() => app.patches).toEqual([{ email_tips: true }]);
@@ -290,8 +299,8 @@ test("signed-out viewers get one quiet Start your own shelf line, last on a publ
     await expect(line).toHaveAttribute("href", "/register?ref=share");
     await expect(page.getByText("Keep your own reading year on Bookvane.")).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Create free account" })).toHaveCount(0);
-    const last = await page.locator(".bv-profile > *").evaluateAll(nodes => nodes.at(-1).className);
-    expect(last).toContain("bv-profile-join");
+    // On a profile it is the one green button in the head (13 Dec rebuild); under a list it is still the last line.
+    if (path.includes("/lists/")) { const last = await page.locator(".bv-profile > *").evaluateAll(nodes => nodes.at(-1).className); expect(last).toContain("bv-profile-join"); }
   }
   app.guest = false;
   for (const path of ["/u/ada", "/u/ada/lists/3"]) {
@@ -353,7 +362,7 @@ for (const scheme of ["light", "dark"]) for (const [width, zoom] of [[390, false
     await expect(page.getByRole("region", { name: "Start your shelf" }).locator(".bvb-row-main")).toHaveCount(4);
     for (const row of await page.getByRole("region", { name: "Start your shelf" }).locator(".bvb-row-main").all()) expect((await row.boundingBox()).height).toBeGreaterThanOrEqual(44);
     await check("/settings", "settings");
-    expect((await page.getByRole("switch", { name: "Reading tips by email" }).boundingBox()).height).toBeGreaterThanOrEqual(44);
+    expect(await hitHeight(page.getByRole("switch", { name: "Reading tips by email" }))).toBeGreaterThanOrEqual(44);
     app.guest = true;
     await check("/register", "register");
     await expect(page.getByRole("checkbox", { name: "Send me a few reading tips by email" })).toBeVisible();

@@ -9,6 +9,9 @@ import { catalogueResponse, useRequest } from "../ui-v2/data.js";
 import GenrePicker from "../ui-v2/GenrePicker.jsx";
 import { useGenres } from "../ui-v2/useGenres.js";
 import { useReader } from "../ui-v2/readerState.js";
+import { TextField } from "../blocks/index.js";
+import { useProfile } from "../profile/profileState.js";
+import { NAME_LABEL, nameFailure, nameProblem } from "../clubs/ClubNameSheet.jsx";
 import { BookCover, BookSkeletons, Button, EmptyState } from "../ui-v2/primitives.jsx";
 import "../../styles/ui-v2/welcome.css";
 
@@ -54,10 +57,10 @@ function TasteStep({ request, tapped, setTapped }) {
   })}</ul>;
 }
 
-// /welcome: two quiet steps after sign-up. Skip is always at the top right and sends nothing more.
+// /welcome: three quiet steps after sign-up (a name, genres, a few books). Skip is always at the top right and sends nothing more.
 export default function WelcomePage() {
   const navigate = useNavigate(), reader = useReader(), genres = useGenres();
-  const [step, setStep] = useState(1), [chosen, setPicked] = useState(null), [tapped, setTapped] = useState([]);
+  const profile = useProfile(), [step, setStep] = useState(1), [typed, setTyped] = useState(null), [nameError, setNameError] = useState(""), [naming, setNaming] = useState(false), [chosen, setPicked] = useState(null), [tapped, setTapped] = useState([]);
   const current = useRequest(getPreferences, "welcome:preferences");
   const next = useReadingCommand(SAVE_FAILED), finish = useReadingCommand(SAVE_FAILED);
   const heading = useRef(null);
@@ -66,9 +69,22 @@ export default function WelcomePage() {
   const picked = chosen ?? known;
   const auth = useAuth();
   const tasteKeys = [...picked.slice(0, MAX_GENRES)].sort();
-  const books = useRequest(() => loadTasteBooks(tasteKeys, `session:${auth.sessionGeneration}`), `welcome:${auth.sessionGeneration}:${tasteKeys.join(",")}`, step === 2);
+  const books = useRequest(() => loadTasteBooks(tasteKeys, `session:${auth.sessionGeneration}`), `welcome:${auth.sessionGeneration}:${tasteKeys.join(",")}`, step === 3);
   useEffect(() => { heading.current?.focus({ preventScroll: true }); }, [step]);
 
+  // The name starts as the reader's own name or @handle, never anything from the email.
+  const name = typed ?? profile?.profile?.display_name ?? profile?.profile?.handle ?? "";
+  async function goName() {
+    const trimmed = name.trim().replace(/\s+/g, " ");
+    if (!trimmed || trimmed === profile?.profile?.display_name) { setStep(2); return; }
+    const problem = nameProblem(trimmed);
+    if (problem) { setNameError(problem); return; }
+    setNameError("");
+    setNaming(true);
+    try { await profile.save({ display_name: trimmed }); setStep(2); }
+    catch (failure) { setNameError(nameFailure(failure) || SAVE_FAILED); }
+    finally { setNaming(false); }
+  }
   const skip = () => navigate("/home");
   function goNext() {
     next.run(async assertCurrent => {
@@ -82,7 +98,7 @@ export default function WelcomePage() {
         reader.preferencesSaved();
         assertCurrent();
       }
-    }, () => setStep(2));
+    }, () => setStep(3));
   }
   function show() {
     finish.run(async assertCurrent => {
@@ -93,11 +109,16 @@ export default function WelcomePage() {
   }
 
   const waiting = current.loading || genres.loading;
-  const error = step === 1 ? next.error : finish.error;
+  const error = step === 1 ? "" : step === 2 ? next.error : finish.error;
   return <section className="bv-container bv-welcome">
-    <div className="bv-welcome-top"><span className="bv-welcome-step">{step === 1 ? "Step 1 of 2" : "Step 2 of 2"}</span><Button variant="quiet" onClick={skip}>Skip for now</Button></div>
+    <div className="bv-welcome-top"><span className="bv-welcome-step">{`Step ${step} of 3`}</span><Button variant="quiet" onClick={skip}>Skip for now</Button></div>
     <div className="bv-welcome-body">
-      {step === 1 ? <>
+      {step === 1 ? <div className="bvb-root">
+        <h1 ref={heading} tabIndex={-1}>What should we call you?</h1>
+        <p className="bv-welcome-help">Only people in your clubs see it, and your profile if you make it public.</p>
+        <TextField label={NAME_LABEL} id="bv-welcome-name" value={name} maxLength={60} autoComplete="nickname" helper="You can change it any time in Settings." error={nameError || undefined}
+          disabled={naming} onChange={event => { setTyped(event.target.value); setNameError(""); }} />
+      </div> : step === 2 ? <>
         <h1 ref={heading} tabIndex={-1}>What do you like to read?</h1>
         <p className="bv-welcome-help">Pick as many as you like. You can change these any time.</p>
         {waiting ? <p className="bv-loading-message" role="status">Loading…</p> : genres.failed || !genres.genres?.length ? <EmptyState error title="Genres aren’t available right now." action={<Button onClick={genres.retry}>Try again</Button>}>Nothing has been saved.</EmptyState>
@@ -111,10 +132,13 @@ export default function WelcomePage() {
     </div>
     <div className="bv-welcome-foot">
       {step === 1 ? <>
+        <span />
+        <Button className="bv-welcome-main" onClick={goName} disabled={naming}>{naming ? "Saving…" : "Next"}</Button>
+      </> : step === 2 ? <>
         <span className="bv-welcome-count">{picked.length} picked</span>
         <Button className="bv-welcome-main" onClick={goNext} disabled={waiting || next.pending || !genres.idsReady}>{next.pending ? "Saving…" : "Next"}</Button>
       </> : <>
-        <Button variant="quiet" onClick={() => setStep(1)} disabled={finish.pending}>Back</Button>
+        <Button variant="quiet" onClick={() => setStep(2)} disabled={finish.pending}>Back</Button>
         <Button className="bv-welcome-main" onClick={show} disabled={finish.pending}>{finish.pending ? "Saving…" : "Show my books"}</Button>
       </>}
     </div>

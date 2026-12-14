@@ -81,6 +81,7 @@ const test = base.extend({
       // A book page asks for the author's other books (More by); these fixtures have none.
       if (/^\/authors\/\d+\/books$/.test(path)) return route.fulfill({ status: 200, json: { items: [], total: 0, page: 1, size: 24, pages: 1 } });
       if (path === "/events") return route.fulfill({ status: 204, body: "" }); // the once-per-session visit count, sent only to signed-out visitors
+      if (path === "/me/bookcase") return route.fulfill({ status: 200, json: { on: false, pinned: false, pins_left: 3 } });
       if (path === "/me/clubs") return route.fulfill({ status: 200, json: { items: [] } });
       app.errors.push(`Unhandled API: ${path}`); return reply(500, {});
     });
@@ -220,10 +221,11 @@ test("logout waits for a cookie-writing automatic refresh", async ({ page, app }
   app.cookies = true; app.expireNext = true;
   let release; app.holdRefresh = new Promise(resolve => { release = resolve; });
   // A preferences read returns 401 and starts the real API client's refresh.
-  await page.getByRole("link", { name: /Choose genres/ }).click();
+  await page.getByRole("link", { name: /^Favourite genres/ }).click();
   await expect.poll(() => app.requests.filter(r => r.path === "/auth/refresh").length).toBe(2);
   await page.getByRole("navigation", { name: "Main navigation", exact: true }).getByRole("link", { name: "My Books", exact: true }).waitFor();
   await page.getByRole("link", { name: "Your profile", exact: true }).click();
+  await page.getByRole("button", { name: "Menu" }).click();
   await page.getByRole("link", { name: "Settings", exact: true }).click();
   await page.getByRole("button", { name: "Sign out", exact: true }).click();
   await page.waitForTimeout(100);

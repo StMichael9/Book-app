@@ -20,11 +20,20 @@ const test = base.extend({
       state.requests.push({ path, method, query: url.searchParams, body });
       if (path === "/events") return route.fulfill({ status: 204, body: "" });
       if (path === "/me/lists") return reply(200, []);
+      if (path === "/me/up-next") return reply(200, []);
+      // The reader's bookcase (13 Dec profile rebuild): id -> pinned.
+      state.bookcase ??= new Map();
+      if (path === "/me/bookcase") { const id = Number(url.searchParams.get("book_id")); return reply(200, { on: state.bookcase.has(id), pinned: Boolean(state.bookcase.get(id)), pins_left: 3 - [...state.bookcase.values()].filter(Boolean).length }); }
+      if (path === "/me/bookcase/books" && method === "POST") { for (const id of body.book_ids) state.bookcase.set(id, false); return reply(200, { total: state.bookcase.size }); }
+      const caseMatch = path.match(/^\/me\/bookcase\/books\/(\d+)(\/pin)?$/);
+      if (caseMatch && method === "DELETE") { state.bookcase.delete(Number(caseMatch[1])); return route.fulfill({ status: 204, body: "" }); }
+      if (caseMatch && method === "PUT") { state.bookcase.set(Number(caseMatch[1]), body.pinned); return reply(200, { pinned: body.pinned }); }
+      if (path === "/me/loans") return reply(200, { items: [] });
       if (path === "/health") return reply(200, { status: "ok" });
       if (path === "/auth/refresh") return reply(state.authenticated ? 200 : 401, state.authenticated ? {} : { detail: "Not signed in" });
       if (path === "/me/profile") return reply(200, { display_name: "Rae", bio: null, initials: "R", handle: null, profile_public: false, show_prompt: false, reading_since: 2026 });
       if (path === "/me/reading-capabilities") return state.authenticated ? reply(200, { enabled: true, writable: true, contract_version: 1, features: { reading_actions: true } }) : reply(404, { detail: "Not found" });
-      if (path === "/me/library/lookup") return reply(200, { items: body.book_ids.map(id => ({ book_id: id, entry_id: state.wanted.has(id) ? 500 + id : null, is_owned: false, is_wanted: state.wanted.has(id), version: state.wanted.has(id) ? 1 : null })) });
+      if (path === "/me/library/lookup") return reply(200, { items: body.book_ids.map(id => ({ book_id: id, entry_id: state.wanted.has(id) || state.owned?.has(id) ? 500 + id : null, is_owned: Boolean(state.owned?.has(id)), is_wanted: state.wanted.has(id), version: state.wanted.has(id) ? 1 : null })) });
       if (path === "/books") { const items = state.browseItems || LEGUIN.slice(0, 20); return reply(200, { items, total: items.length, page: 1, size: 20 }); }
       const one = path.match(/^\/books\/(\d+)$/);
       if (one) return reply(200, { ...(state.coverBooks || LEGUIN)[Number(one[1]) - 1], tags: [{ id: genreId("fantasy"), name: "fantasy" }], ...(state.coverColor !== undefined ? { cover_color: state.coverColor } : {}) });
@@ -62,43 +71,134 @@ const theme = async (page, name) => { await page.emulateMedia({ colorScheme: nam
 const moreBy = page => page.locator(".bv-more-by");
 const visibleItems = page => moreBy(page).locator("li").evaluateAll(nodes => nodes.filter(node => node.getBoundingClientRect().height > 0).length);
 
-test("1440: the cover has no panel, and the head, actions and About share the text column; About starts within the cover's height", async ({ page, app }) => {
+const menuOf = page => page.getByRole("button", { name: /^Options for / });
+const ORDER = ["Add to list", "Add to your profile", "Pin to Up next", "Lend this book", "I borrowed this", "Share"];
+
+test("1440: the cover and identity sit in the 280px left column; actions, About this book and Get a copy in the content column", async ({ page, app }) => {
   await setup(page, app);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/book/1");
   await expect(page.locator(".bv-detail-art .bv-cover--ready")).toHaveCount(1);
-  const art = await page.locator(".bv-detail-art .bv-cover").boundingBox(), image = await page.locator(".bv-detail-art img").boundingBox();
-  expect(Math.abs(art.width - 300)).toBeLessThanOrEqual(1);
-  expect(Math.abs(art.width - image.width)).toBeLessThanOrEqual(1);
-  expect(await page.locator(".bv-detail-art").evaluate(node => getComputedStyle(node).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
-  const head = await page.locator(".bv-book-head").boundingBox(), actions = await page.locator(".bv-book-actions").boundingBox(), about = await page.locator(".bv-book-about").boundingBox();
-  expect(Math.abs(head.x - actions.x)).toBeLessThanOrEqual(1); expect(Math.abs(head.x - about.x)).toBeLessThanOrEqual(1);
-  expect(Math.abs(head.x - (art.x + 300 + 64))).toBeLessThanOrEqual(2);
-  expect(about.y).toBeLessThan(art.y + art.height);
-  expect(head.y + head.height).toBeLessThanOrEqual(actions.y + 1); expect(actions.y + actions.height).toBeLessThanOrEqual(about.y + 1);
+  const art = await page.locator(".bv-detail-art").boundingBox(), cover = await page.locator(".bv-detail-art .bv-cover").boundingBox(), image = await page.locator(".bv-detail-art img").boundingBox();
+  expect(Math.abs(art.width - 280)).toBeLessThanOrEqual(1);
+  expect(cover.width).toBeLessThanOrEqual(art.width + 1); expect(Math.abs(cover.width - image.width)).toBeLessThanOrEqual(1);
+  const title = await page.locator("#bv-book-title").boundingBox(), author = await page.locator(".bv-detail-author").boundingBox(), facts = await page.locator(".bv-book-metadata").boundingBox();
+  for (const box of [title, author, facts]) { expect(Math.abs(box.x - art.x)).toBeLessThanOrEqual(1); expect(box.x + box.width).toBeLessThanOrEqual(art.x + art.width + 1); }
+  expect(title.y).toBeGreaterThanOrEqual(cover.y + cover.height); expect(author.y).toBeGreaterThan(title.y); expect(facts.y).toBeGreaterThan(author.y);
+  await expect(page.locator(".bv-book-metadata")).toHaveText("Published 1937 · 310 pages");
+  const actions = await page.locator(".bv-book-actions").boundingBox(), about = await page.locator(".bv-book-about").boundingBox();
+  expect(actions.x).toBeGreaterThan(art.x + art.width + 40); expect(Math.abs(about.x - actions.x)).toBeLessThanOrEqual(1);
+  expect(actions.y + actions.height).toBeLessThanOrEqual(about.y + 1);
+  await expect(page.locator(".bv-book-about").getByRole("heading", { name: "About this book" })).toBeVisible();
   const h1 = await page.locator("h1").evaluate(node => parseFloat(getComputedStyle(node).fontSize));
-  expect(h1).toBeGreaterThan(54); expect(h1).toBeLessThanOrEqual(60);
+  expect(h1).toBeLessThanOrEqual(48);
 });
 
-test("1440: Want to read, I own it and Add to list share one row; Open or start your reading sits under them with a real arrow icon and a 44px target", async ({ page, app }) => {
+test("one primary, Want to read; I own it and Open or start your reading are quiet text; no outlined buttons on the page", async ({ page, app }) => {
   await setup(page, app);
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/book/1");
+    await expect(page.locator("[data-shelf=want]")).toBeVisible();
+    await expect(page.locator(".bv-detail .bvb-btn--primary")).toHaveCount(1);
+    await expect(page.locator(".bv-detail .bvb-btn--primary")).toHaveText("Want to read");
+    await expect(page.locator(".bv-detail .bvb-btn--secondary")).toHaveCount(0);
+    await expect(page.locator("[data-shelf=owned]")).toHaveClass(/bvb-btn--text/);
+    await expect(page.getByRole("link", { name: "Open or start your reading" })).toHaveClass(/bvb-btn--text/);
+    for (const name of ["Add to list", "Pin to Up next", "Lend this book", "I borrowed this", "Share"]) await expect(page.locator(".bv-detail, .bv-book-bar").getByRole("button", { name, exact: true })).toHaveCount(0);
+  }
+});
+
+test("the ⋯ menu holds Add to list, Pin to Up next, Lend this book, I borrowed this, a divider, then Share (a saved, owned book)", async ({ page, app }) => {
+  await setup(page, app);
+  app.wanted = new Set([1]); app.owned = new Set([1]);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/book/1");
-  const row = [page.locator("[data-shelf=want]"), page.locator("[data-shelf=owned]"), page.getByRole("button", { name: "Add to list" })];
-  const boxes = [];
-  for (const item of row) { await expect(item).toBeVisible(); boxes.push(await item.boundingBox()); }
-  const centres = boxes.map(box => box.y + box.height / 2);
-  expect(Math.max(...centres) - Math.min(...centres)).toBeLessThanOrEqual(6);
-  expect(boxes[0].x + boxes[0].width).toBeLessThanOrEqual(boxes[1].x); expect(boxes[1].x + boxes[1].width).toBeLessThanOrEqual(boxes[2].x);
-  expect(boxes[0].width).toBeLessThan(260);                                // content width, not stretched
-  const addStyle = await page.getByRole("button", { name: "Add to list" }).evaluate(node => { const s = getComputedStyle(node); return [s.backgroundColor, s.textDecorationLine]; });
-  expect(addStyle[0]).toBe("rgba(0, 0, 0, 0)"); expect(addStyle[1]).toBe("none");
-  const open = page.getByRole("link", { name: "Open or start your reading" });
-  await expect(open).toBeVisible();
-  await expect(open.locator("svg")).toHaveCount(1);
-  expect((await open.boundingBox()).height).toBeGreaterThanOrEqual(44);
-  expect((await open.boundingBox()).y).toBeGreaterThan(boxes[0].y + boxes[0].height);
-  expect(await open.locator("span").evaluate(node => getComputedStyle(node).textDecorationLine)).toBe("none");
+  await expect(page.locator("[data-shelf=want]")).toHaveAttribute("aria-pressed", "true");
+  await menuOf(page).click();
+  const items = page.getByRole("menuitem");
+  await expect(items).toHaveText(ORDER);
+  const divider = page.getByRole("menu").locator("hr");
+  await expect(divider).toHaveCount(1);
+  const [last, rule, before] = [await items.last().boundingBox(), await divider.boundingBox(), await items.nth(3).boundingBox()];
+  expect(rule.y).toBeGreaterThan(before.y); expect(rule.y).toBeLessThan(last.y);
+  await page.keyboard.press("Escape");
+  await expect(menuOf(page)).toBeFocused();
+});
+
+test("the ⋯ menu adds the book to your profile, then offers Pin to your profile (a checkbox) and Remove from your profile", async ({ page, app }) => {
+  await setup(page, app);
+  app.wanted = new Set([1]);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/book/1");
+  await expect(page.locator("[data-shelf=want]")).toHaveAttribute("aria-pressed", "true");
+  await menuOf(page).click();
+  await page.getByRole("menuitem", { name: "Add to your profile" }).click();
+  await expect.poll(() => app.bookcase.has(1)).toBe(true);
+  await menuOf(page).click();
+  const pin = page.getByRole("menuitemcheckbox", { name: "Pin to your profile" });
+  await expect(pin).toHaveAttribute("aria-checked", "false");
+  await expect(page.getByRole("menuitem", { name: "Remove from your profile" })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "Add to your profile" })).toHaveCount(0);
+  await pin.click();
+  await expect.poll(() => app.bookcase.get(1)).toBe(true);
+  await menuOf(page).click();
+  await expect(page.getByRole("menuitemcheckbox", { name: "Pin to your profile" })).toHaveAttribute("aria-checked", "true");
+  await page.getByRole("menuitem", { name: "Remove from your profile" }).click();
+  await expect.poll(() => app.bookcase.has(1)).toBe(false);
+});
+
+test("a book with three pinned already has no Pin to your profile, but can still be removed", async ({ page, app }) => {
+  await setup(page, app);
+  app.wanted = new Set([1]); app.bookcase = new Map([[1, false], [2, true], [3, true], [4, true]]);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/book/1");
+  await expect(page.locator("[data-shelf=want]")).toHaveAttribute("aria-pressed", "true");
+  await menuOf(page).click();
+  await expect(page.getByRole("menuitem", { name: "Remove from your profile" })).toBeVisible();
+  await expect(page.getByRole("menuitemcheckbox", { name: "Pin to your profile" })).toHaveCount(0);
+});
+
+test("signed out, the ⋯ menu holds only Share; a book that is not owned has no Lend this book", async ({ page, app }) => {
+  await setup(page, app, { signedIn: false });
+  await page.goto("/book/1");
+  await menuOf(page).click();
+  await expect(page.getByRole("menuitem")).toHaveText(["Share"]);
+  await page.keyboard.press("Escape");
+  app.authenticated = true; app.wanted = new Set([1]);
+  await page.goto("/book/1");
+  await expect(page.locator("[data-shelf=want]")).toHaveAttribute("aria-pressed", "true");
+  await menuOf(page).click();
+  await expect(page.getByRole("menuitem")).toHaveText(["Add to list", "Add to your profile", "Pin to Up next", "I borrowed this", "Share"]);
+});
+
+test("on a phone the ⋯ opens a sheet of the same rows; Want to read is full width and the cover is centred", async ({ page, app }) => {
+  await setup(page, app);
+  app.wanted = new Set([1]); app.owned = new Set([1]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/book/1");
+  const cover = await page.locator(".bv-detail-art .bv-cover").boundingBox(), want = await page.locator("[data-shelf=want]").boundingBox(), own = await page.locator("[data-shelf=owned]").boundingBox();
+  expect(Math.abs(cover.x + cover.width / 2 - 195)).toBeLessThanOrEqual(2);
+  expect(want.width).toBeGreaterThan(390 - 2 * 32 - 4);
+  expect(own.y).toBeGreaterThan(want.y + want.height - 1);
+  await menuOf(page).click();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet.getByRole("button")).toContainText(ORDER);
+});
+
+test("Add to list opens a sheet on the existing list control; Share copies the link and says so", async ({ page, app }) => {
+  await page.addInitScript(() => { window.__copied = []; Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async text => { window.__copied.push(text); } } }); Object.defineProperty(navigator, "share", { configurable: true, value: undefined }); });
+  await setup(page, app);
+  await page.goto("/book/1");
+  await expect(page.locator("[data-shelf=want]")).toBeVisible();
+  await menuOf(page).click();
+  await page.getByRole("menuitem", { name: "Add to list" }).click();
+  await expect(page.getByRole("dialog", { name: "Add to list" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await menuOf(page).click();
+  await page.getByRole("menuitem", { name: "Share" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Link copied" })).toBeVisible();
+  expect(await page.evaluate(() => window.__copied)).toEqual([expect.stringContaining("/book/1?ref=share")]);
 });
 
 test("the page has no typed arrow characters, only icons", async ({ page, app }) => {
@@ -182,7 +282,7 @@ test("while the other books load, More by draws nothing (no heading, no blank co
   await expect(page.locator(".bv-more-by")).toHaveClass(/bv-arrive/);
 });
 
-for (const name of ["light", "dark"]) test(`no sideways scroll at 390, 320 and 200% text; phones centre the cover above the head (mock 1), the two shelf buttons in two columns, Add to list on its own line; ${name}`, async ({ page, app }) => {
+for (const name of ["light", "dark"]) test(`no sideways scroll at 390, 320 and 200% text; phones centre the cover above the head, Want to read full width with I own it under it; ${name}`, async ({ page, app }) => {
   await theme(page, name);
   await setup(page, app);
   for (const [width, zoom] of [[390, false], [320, false], [390, true]]) {
@@ -193,18 +293,16 @@ for (const name of ["light", "dark"]) test(`no sideways scroll at 390, 320 and 2
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (zoom) continue;
     const art = await page.locator(".bv-detail-art .bv-cover").boundingBox(), head = await page.locator(".bv-book-head").boundingBox();
-    // Mock 1 (approved by Michael 6 Dec 2026): a 176px cover, centred, with the head under it.
-    expect(Math.abs(art.width - 176)).toBeLessThanOrEqual(1);
+    // The book shape (approved by Michael 12 Dec 2026): the cover centred, with the head under it.
     expect(Math.abs(art.x + art.width / 2 - width / 2)).toBeLessThanOrEqual(2);
     expect(head.y).toBeGreaterThanOrEqual(art.y + art.height);
-    const want = await page.locator("[data-shelf=want]").boundingBox(), own = await page.locator("[data-shelf=owned]").boundingBox(), add = await page.getByRole("button", { name: "Add to list" }).boundingBox();
-    expect(Math.abs(want.y - own.y)).toBeLessThanOrEqual(1); expect(want.x + want.width).toBeLessThanOrEqual(own.x);
-    expect(add.y).toBeGreaterThan(want.y + want.height - 1);
-    expect(Math.abs(want.width - own.width)).toBeLessThanOrEqual(2);
+    const want = await page.locator("[data-shelf=want]").boundingBox(), own = await page.locator("[data-shelf=owned]").boundingBox();
+    expect(want.width).toBeGreaterThan(width - 2 * 32 - 4);
+    expect(own.y).toBeGreaterThan(want.y + want.height - 1);
   }
 });
 
-test("keyboard order: title, actions, Open, About, then More by", async ({ page, app }) => {
+test("keyboard order: Back, the options menu, then title, Want to read, I own it, Open, About, then More by", async ({ page, app }) => {
   await setup(page, app);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/book/1");
@@ -216,23 +314,10 @@ test("keyboard order: title, actions, Open, About, then More by", async ({ page,
     seen.push(await page.evaluate(() => { const node = document.activeElement; return node?.getAttribute("aria-label") || node?.textContent?.trim() || ""; }));
   }
   const at = pattern => seen.findIndex(text => pattern.test(text));
-  const [want, own, add, open, showMore, seeAll, first] = [at(/Want to read/), at(/I own it/), at(/Add to list/), at(/Open or start/), at(/Show more/), at(/See all/), at(/View The Fellowship|The Fellowship of the Ring/)];
+  const [want, own, open, showMore, seeAll, first] = [at(/Want to read/), at(/I own it/), at(/Open or start/), at(/Show more/), at(/See all/), at(/View The Fellowship|The Fellowship of the Ring/)];
   expect(want).toBeGreaterThanOrEqual(0);
-  expect(own).toBeGreaterThan(want); expect(add).toBeGreaterThan(own); expect(open).toBeGreaterThan(add);
+  expect(own).toBeGreaterThan(want); expect(open).toBeGreaterThan(own);
   expect(showMore).toBeGreaterThan(open); expect(seeAll).toBeGreaterThan(showMore); expect(first).toBeGreaterThan(seeAll);
-});
-
-test("the Open link's arrow moves 2px on hover, and not at all with reduced motion", async ({ page, app }) => {
-  await setup(page, app);
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/book/1");
-  const open = page.getByRole("link", { name: "Open or start your reading" });
-  const shift = async () => { await open.hover(); await page.waitForTimeout(300); return open.locator("svg").evaluate(node => new DOMMatrix(getComputedStyle(node).transform).m41); };
-  expect(await open.locator("svg").evaluate(node => new DOMMatrix(getComputedStyle(node).transform).m41)).toBe(0);
-  expect(await shift()).toBe(2);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.mouse.move(0, 0); await page.waitForTimeout(300);
-  expect(await shift()).toBe(0);
 });
 
 test("the Open link goes to start or open the reading, and shows only when reading actions exist", async ({ page, app }) => {
@@ -275,12 +360,11 @@ const spyTransitions = page => page.addInitScript(() => {
   if (real) document.startViewTransition = callback => { window.__vt += 1; return real(callback); };
 });
 
-// T91 quarantine (Discover redesign): the new Discover tiles (blocks/BookCard) no longer call coverTransition, so no view transition runs; product decision/fix needed, not a spec change.
-test.fixme("a Discover card opens its book page through one view transition, and the book page shows its cover", async ({ page, app }) => {
+test("a Discover card opens its book page through one view transition, and the book page shows its cover", async ({ page, app }) => {
   await setup(page, app);
   await spyTransitions(page);
   await page.goto("/browse?view=all");
-  await page.locator(".bvb-card--tile .bv-book-link").first().click();
+  await page.locator(".bvb-card--tile .bvb-card-cover").first().click();
   await expect(page).toHaveURL(/\/book\/\d+$/);
   await expect(page.locator("#bv-book-title")).toBeVisible();
   await expect(page.locator(".bv-detail-art .bv-cover")).toBeVisible();

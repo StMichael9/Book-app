@@ -6,9 +6,15 @@ import { Button } from "./Button.jsx";
 // (BookCover already does this); the optional save mark is an Icon button at the bottom right.
 const IMAGE = { xs: "small", s: "small", m: "medium", l: "large" };
 
-export function Cover({ book, size = "m", priority = false, mark, className = "" }) {
+// `mark.describedBy` names an element that explains the mark (Discover's one hidden note).
+export function CoverMark({ book, mark }) {
+  return <Button kind="icon" className="bvb-mark" data-shelf="want" aria-pressed={Boolean(mark.pressed)} aria-label={`Want to read: ${book.title}`} aria-describedby={mark.describedBy || undefined} onClick={mark.onToggle}><Bookmark aria-hidden="true" /></Button>;
+}
+
+// `markOutside` leaves the mark to the caller, so a link around the cover never holds a button.
+export function Cover({ book, size = "m", priority = false, mark, markOutside = false, className = "" }) {
   return <div className={`bvb-cover bvb-cover--${size} ${className}`}>
     <BookCover book={book} size={IMAGE[size]} priority={priority} decorative />
-    {mark && <Button kind="icon" className="bvb-mark" aria-pressed={Boolean(mark.pressed)} aria-label={`Want to read: ${book.title}`} onClick={mark.onToggle}><Bookmark aria-hidden="true" /></Button>}
+    {mark && !markOutside && <CoverMark book={book} mark={mark} />}
   </div>;
 }

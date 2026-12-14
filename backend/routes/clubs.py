@@ -22,6 +22,7 @@ class ClubCreate(BaseModel):
     name: str = Field(min_length=1, max_length=80)
     description: str | None = Field(default=None, max_length=500)
     color: str | None = COLOR
+    display_name: str | None = Field(default=None, max_length=200)    # saved when the reader has no name yet (validated in the service)
 
 
 class ClubUpdate(BaseModel):
@@ -44,6 +45,7 @@ class ClubUpdate(BaseModel):
 class JoinRequest(BaseModel):
     model_config = STRICT
     token: str = Field(min_length=1, max_length=100)
+    display_name: str | None = Field(default=None, max_length=200)
 
 
 class InviteCreate(BaseModel):
@@ -195,7 +197,7 @@ def _no_store(response: Response) -> None:
 @limiter.limit("10/minute")
 def create_club(request: Request, response: Response, data: ClubCreate, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     _no_store(response)
-    return clubs.create_club(db, user, data.name, data.description, data.color)
+    return clubs.create_club(db, user, data.name, data.description, data.color, data.display_name)
 
 
 @router.get("/me/clubs")
@@ -209,7 +211,7 @@ def my_clubs(request: Request, response: Response, user: User = Depends(get_curr
 @limiter.limit("20/minute")
 def join_club(request: Request, response: Response, data: JoinRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     _no_store(response)
-    return clubs.join(db, user, data.token)
+    return clubs.join(db, user, data.token, data.display_name)
 
 
 @router.get("/club-invites/{token}")

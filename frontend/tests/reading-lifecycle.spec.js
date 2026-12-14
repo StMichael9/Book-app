@@ -177,6 +177,7 @@ const test = base.extend({
       if (path === "/me/lists") return route.fulfill({ status: 200, json: [] });
       if (path === "/me/up-next" || path === "/me/stats") return reply(404, { detail: "Not found" }); // Home's optional blocks: pins and the year at a glance
       if (path === "/events") return route.fulfill({ status: 204, body: "" }); // the once-per-session visit count, sent only to signed-out visitors
+      if (path === "/me/bookcase") return route.fulfill({ status: 200, json: { on: false, pinned: false, pins_left: 3 } });
       if (path === "/me/loans" && route.request().method() === "GET") return route.fulfill({ status: 200, json: { items: [] } }); // My Books and Home ask for open loans; none here
       if (path === "/me/clubs") return route.fulfill({ status: 200, json: { items: [] } });
       if (path === "/me/for-you") return route.fulfill({ status: 200, json: { items: [], has_preferences: false } });
@@ -404,7 +405,7 @@ test("M3 forget retry checks actual absence rather than trusting any DELETE 404"
 test("M3 Download my data rejects failures and truncated exports, then starts a complete private download in read-only mode", async ({ page, app }) => {
   app.dataControls = true; app.readOnly = true; app.exportFails = true;
   await page.goto("/settings");
-  await page.getByRole("link", { name: "Your reading data", exact: true }).click();
+  await page.getByRole("link", { name: /^Your reading data/ }).click();
   const button = page.getByRole("button", { name: "Download complete copy (JSON)", exact: true });
   let count = 0;
   page.on("download", () => { count += 1; });
@@ -630,7 +631,7 @@ test("4c library CSV downloads from My Data with import switched off, and failur
   // Only library_export is on: no import pilot, no reading export or privacy controls.
   app.libraryExport = true; app.libraryImport = false; app.dataControls = false; app.libraryCsvFails = true;
   await page.goto("/settings");
-  await page.getByRole("link", { name: "Your reading data", exact: true }).click();
+  await page.getByRole("link", { name: /^Your reading data/ }).click();
   await expect(page).toHaveURL(/\/my-data$/);
   await expect(page.getByRole("heading", { name: "Library spreadsheet (CSV)", exact: true })).toBeVisible();
   await expect(page.getByText("Opens in Excel, Numbers or Google Sheets.", { exact: false })).toBeVisible();
@@ -909,6 +910,21 @@ test("a pending progress save stays visible, and a saved one does not wait for t
   } finally { releaseSave(); releaseWorkspace?.(); }
 });
 
+test("the finish moment offers one quiet Add to your profile, which becomes Remove from your profile as the undo", async ({ page, app }) => {
+  const calls = [];
+  await page.route("**/test-api/me/bookcase/books**", async route => { calls.push(`${route.request().method()} ${new URL(route.request().url()).pathname.replace("/test-api", "")}`); return route.fulfill({ status: route.request().method() === "DELETE" ? 204 : 200, json: { total: 1 } }); });
+  app.attempt.started_on = "2026-11-10";
+  await page.goto("/my-books/101");
+  await page.getByRole("button", { name: "Finish book", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "How was it?" })).toBeVisible();
+  await page.getByRole("button", { name: "Add to your profile" }).click();
+  await expect(page.getByRole("button", { name: "Remove from your profile" })).toBeVisible();
+  await page.getByRole("button", { name: "Remove from your profile" }).click();
+  await expect(page.getByRole("button", { name: "Add to your profile" })).toBeVisible();
+  expect(calls.map(call => call.split(" ")[0])).toEqual(["POST", "DELETE"]);
+  await expect(page.getByRole("dialog")).toHaveCount(0); // never a pop-up
+});
+
 test("Finish moves focus to the finish moment and it stays there", async ({ page, app }) => {
   app.attempt.started_on = "2026-11-10";
   await page.goto("/my-books/101");
@@ -975,4 +991,76 @@ test("the skip link never shows after mouse use, even when something moves focus
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
   expect(await skipShown(page)).toBe(true);
+});
+
+// ---- Add a book: "Is it this one?" (queue 9; wording approved by Michael) --------------------------------------------------------------------------------------
+const MATCH = (id, title, authors = ["Kazuo Ishiguro"]) => ({ id, title, authors, cover_url: null, year: 2021 });
+async function privateRoutes(page, matches) {
+  const posts = [], puts = [];
+  await page.route("**/me/library/private-matches*", route => route.fulfill({ status: 200, json: { items: [] } }));
+  await page.route("**/me/library/private", route => {
+    const body = route.request().postDataJSON(); posts.push(body);
+    if (!body.confirm_private && matches.length) return route.fulfill({ status: 409, json: { detail: { code: "catalogue_match", matches } } });
+    return route.fulfill({ status: 201, json: { ...makeEntry(101, "reading", true), id: 101 } });
+  });
+  await page.route("**/me/library/books/*", route => { puts.push({ path: new URL(route.request().url()).pathname.split("/").at(-1), body: route.request().postDataJSON() }); return route.fulfill({ status: 200, json: makeEntry(101) }); });
+  return { posts, puts };
+}
+
+test("Add a book with one catalogue match asks Is it this one?; Yes adds the catalogue's book, not a private copy", async ({ page, app: _app }) => {
+  const seen = await privateRoutes(page, [MATCH(9, "Klara and the Sun")]);
+  await page.goto("/my-books/private");
+  await page.getByLabel("Title", { exact: true }).fill("Klara and the Sun");
+  await page.getByRole("button", { name: "Add a book", exact: true }).click();
+  const ask = page.getByRole("region", { name: "Is it this one?" });
+  await expect(ask.getByRole("heading", { name: "Is it this one?" })).toBeVisible();
+  await expect(ask.locator(".bvb-row-title")).toHaveText("Klara and the Sun");
+  await expect(ask.getByText("This book stays private to your library.", { exact: true })).toBeVisible();
+  expect(seen.posts).toEqual([{ title: "Klara and the Sun", author: null, request_id: expect.any(String) }]); // no confirm_private on the first try
+  await ask.getByRole("button", { name: "Yes, add this one", exact: true }).click();
+  await expect(page).toHaveURL(/\/my-books\/101$/);
+  expect(seen.puts).toEqual([{ path: "9", body: { is_wanted: true } }]);
+  expect(seen.posts).toHaveLength(1);
+});
+
+test("with several catalogue matches, tapping a row adds that book", async ({ page, app: _app }) => {
+  const seen = await privateRoutes(page, [MATCH(9, "Klara and the Sun"), MATCH(10, "Klara and the Sun (large print)")]);
+  await page.goto("/my-books/private");
+  await page.getByLabel("Title", { exact: true }).fill("Klara and the Sun");
+  await page.getByRole("button", { name: "Add a book", exact: true }).click();
+  const ask = page.getByRole("region", { name: "Is it this one?" });
+  await expect(ask.getByRole("button", { name: "Yes, add this one" })).toHaveCount(0);
+  await ask.getByRole("button", { name: /large print/ }).click();
+  await expect(page).toHaveURL(/\/my-books\/101$/);
+  expect(seen.puts.map(put => put.path)).toEqual(["10"]);
+});
+
+test("No, add my own copy retries with confirm_private and makes the private book", async ({ page, app: _app }) => {
+  const seen = await privateRoutes(page, [MATCH(9, "Klara and the Sun")]);
+  await page.goto("/my-books/private");
+  await page.getByLabel("Title", { exact: true }).fill("Klara and the Sun");
+  await page.getByRole("button", { name: "Add a book", exact: true }).click();
+  await page.getByRole("button", { name: "No, add my own copy", exact: true }).click();
+  await expect(page).toHaveURL(/\/my-books\/101$/);
+  expect(seen.posts.map(post => post.confirm_private)).toEqual([undefined, true]);
+  expect(seen.puts).toHaveLength(0);
+});
+
+test("with no catalogue match Add a book saves a private book at once", async ({ page, app: _app }) => {
+  const seen = await privateRoutes(page, []);
+  await page.goto("/my-books/private");
+  await page.getByLabel("Title", { exact: true }).fill("My grandmother's recipes");
+  await page.getByRole("button", { name: "Add a book", exact: true }).click();
+  await expect(page).toHaveURL(/\/my-books\/101$/);
+  expect(seen.posts).toHaveLength(1);
+});
+
+// ---- My data: how to delete the account ---------------------------------------------------------------------------------------------------------------------
+test("My data says where the account is deleted, and the link opens Settings at the Delete account button", async ({ page, app }) => {
+  app.dataControls = true;
+  await page.goto("/my-data");
+  await expect(page.getByText("To delete your account, go to Settings → Delete account. Your library, reading history and club posts are removed. This can’t be undone.", { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Settings → Delete account", exact: true }).click();
+  await expect(page).toHaveURL(/\/settings#bv-set-delete$/);
+  await expect(page.getByRole("button", { name: "Delete account", exact: true })).toBeInViewport();
 });

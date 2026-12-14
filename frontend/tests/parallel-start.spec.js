@@ -41,6 +41,7 @@ const test = base.extend({
       if (path === "/auth/login") { state.account = body.email.startsWith("b") ? "b" : "a"; state.authenticated = true; state.refreshed = true; return reply(200, {}); }
       if (path === "/auth/logout") { state.authenticated = false; state.refreshed = false; return reply(200, {}); }
       if (path === "/events") return route.fulfill({ status: 204, body: "" });
+      if (path === "/me/bookcase") return route.fulfill({ status: 200, json: { on: false, pinned: false, pins_left: 3 } });
       if (path === "/health") return reply(200, { status: "ok" });
       if (path === "/genres") return reply(200, GENRES);
       if (path === "/autocomplete/tags/batch") return reply(200, []);

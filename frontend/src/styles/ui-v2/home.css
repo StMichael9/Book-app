@@ -41,7 +41,7 @@
 .bv-root .bv-home-head { display: flex; align-items: center; justify-content: space-between; gap: var(--bv-space-4); margin-bottom: var(--bv-gap-head); }
 .bv-root .bv-home-head h2 { margin: 0; font-size: var(--bv-fs-section); line-height: 1.1; }
 .bv-root .bv-home-section .bvb-chips { margin-bottom: var(--bv-gap-head); }
-.bv-root .bv-home-help { margin: var(--bv-space-3) 0 0; font-size: var(--bv-fs-helper); line-height: 1.45; color: var(--bv-muted); }
+.bv-root .bv-home-help { margin: var(--bv-space-1) 0 0; font-size: var(--bv-fs-helper); line-height: 1.45; color: var(--bv-muted); }
 .bv-root .bv-home-error { margin: var(--bv-space-3) 0 0; font-size: var(--bv-fs-helper); color: var(--bv-danger); }
 .bv-root .bv-home-late { color: var(--bv-rust); font-weight: 700; }
 .bv-root .bv-home-done { margin: var(--bv-gap-section) 0 0; }

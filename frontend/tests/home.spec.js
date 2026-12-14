@@ -118,10 +118,13 @@ test("a reader with no name sees just Home", async ({ page, app }) => {
 test("a book's page offers Pin to Up next and Unpin", async ({ page, app }) => {
   app.pins = [];
   await page.goto("/book/1");
-  await page.getByRole("button", { name: "Pin to Up next" }).click();
+  const options = page.getByRole("button", { name: /^Options for / });
+  await options.click();
+  await page.getByRole("menuitem", { name: "Pin to Up next" }).click();
   await expect.poll(() => app.requests.filter(request => request.method === "PUT").at(-1)?.body).toEqual({ entry_ids: [101] });
-  await expect(page.getByRole("button", { name: "Unpin", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Unpin", exact: true }).click();
+  await options.click();
+  await expect(page.getByRole("menuitem", { name: "Unpin", exact: true })).toBeVisible();
+  await page.getByRole("menuitem", { name: "Unpin", exact: true }).click();
   await expect.poll(() => app.requests.filter(request => request.method === "PUT").at(-1)?.body).toEqual({ entry_ids: [] });
 });
 
@@ -212,15 +215,6 @@ test("a cover the image cache refuses falls back to Open Library at once, and a 
 });
 
 
-// T91 quarantine (Discover redesign): the approved Discover spec (section 2) shows the count in every state, so "no catalogue total" is superseded.
-test.fixme("Discover shows no catalogue total", async ({ page, app }) => {
-  await page.goto("/browse?view=all");
-  await expect(page.getByRole("heading", { name: "Books to explore" })).toBeVisible();
-  await expect(page.getByText(/47,248/)).toHaveCount(0);
-  await expect(page.getByText(/Page 1 of/)).toBeVisible();
-  expect(app.errors).toEqual([]);
-});
-
 // Design review: HOME_POLISH_SHOTS=1 writes ../.bv-shots/home-polish.
 
 test("Back on a book page returns to the page before it, and a direct link falls back to Discover", async ({ page, app: _app }) => {
@@ -250,8 +244,7 @@ test("Back on a book page returns to Discover", async ({ page, app: _app }) => {
   await expect(page).toHaveURL(/\/browse\?view=all$/);
 });
 
-// T91 quarantine (Discover redesign): the new Discover tiles drop the approved shelf note and its link from the save mark; needs a product call.
-test.fixme("Discover's shelf note is said once, out of sight", async ({ page, app: _app }) => {
+test("Discover's shelf note is said once, out of sight", async ({ page, app: _app }) => {
   await page.goto("/browse?view=all");
   await expect(page.locator(".bvb-card--tile").first()).toBeVisible();
   await expect(page.getByText("Tap the mark to save a book to Want to read.")).toHaveCount(1);
@@ -437,7 +430,7 @@ test("On loan is one row per overdue loan with Remind, and no section at all whe
 });
 
 // ---- Up next ----------------------------------------------------------------------------------------------------------------------------------
-test("without pins Up next is Suggested from the shelf: numbered tiles, Start reading on the first only, no Edit", async ({ page, app: _app }) => {
+test("without pins Up next is Suggested from the shelf: its line under the heading, unnumbered tiles, Start reading on the first only, no Edit", async ({ page, app: _app }) => {
   await page.goto("/home");
   const upNext = upNextOf(page);
   await expect(upNext.getByRole("heading", { name: "Up next", level: 2 })).toBeVisible();
@@ -446,7 +439,16 @@ test("without pins Up next is Suggested from the shelf: numbered tiles, Start re
   await expect(upNext.getByRole("button", { name: "Edit", exact: true })).toHaveCount(0);
   const tiles = upNext.locator(".bvb-card--tile");
   await expect(tiles).toHaveCount(6);
-  await expect(tiles.locator(".bvb-rank")).toHaveText(["1", "2", "3", "4", "5", "6"]);
+  // No rank badge squeezes a title, and every tile shows its title, then its author.
+  await expect(tiles.locator(".bvb-rank")).toHaveCount(0);
+  for (const tile of await tiles.all()) {
+    const title = await tile.getByRole("heading").boundingBox(), author = await tile.locator(".bvb-card-author").boundingBox();
+    expect(author.y).toBeGreaterThan(title.y);
+  }
+  // The line sits under the heading, above the chips.
+  const heading = await upNext.getByRole("heading", { name: "Up next", level: 2 }).boundingBox(), line = await upNext.getByText("Suggested from your shelf", { exact: true }).boundingBox(), chips = await chipsOf(page).boundingBox();
+  expect(line.y).toBeGreaterThan(heading.y);
+  expect(line.y).toBeLessThan(chips.y);
   // Owned books first (odd ids are owned), the oldest saved first.
   await expect(tiles.first().getByRole("heading", { name: /Middlemarch/ })).toBeVisible();
   await expect(upNext.getByRole("button", { name: /^Start reading/ })).toHaveCount(1);
@@ -690,7 +692,7 @@ test("a book that is lent out is left out of Suggested, and a pinned lent book o
   app.pins = [pin(1), pin(2)];
   await page.reload();
   const pinned = upNextOf(page).locator(".bvb-card--tile");
-  await expect(pinned).toHaveCount(6); // two pins, then the row is filled from the suggestions
+  await expect(pinned).toHaveCount(2); // the two pins only: Pinned never mixes in suggestions
   await expect(pinned.first()).toContainText(TITLES[0]);
   await expect(upNextOf(page).getByRole("button", { name: /^Start reading/ })).toHaveCount(0);
 });
@@ -714,7 +716,7 @@ test("For you joins the chips once its books arrive: reason lines, the save mark
   await expect(tiles.nth(1)).toContainText("More by Writer 32");
   await expect(tiles.nth(2).locator(".bvb-card-meta")).toHaveCount(0);
   await expect(upNextOf(page).getByRole("button", { name: /^Start reading/ })).toHaveCount(0);
-  await expect(tiles.first().getByRole("link", { name: "Brightly Woven" })).toHaveAttribute("href", "/book/31");
+  await expect(tiles.first().getByRole("link", { name: "Brightly Woven", exact: true })).toHaveAttribute("href", "/book/31");
   const mark = tiles.first().getByRole("button", { name: "Want to read: Brightly Woven" });
   await expect(mark).toHaveAttribute("aria-pressed", "false");
   expect(await page.locator("a a, a button").count()).toBe(0);
@@ -928,14 +930,15 @@ for (const width of [390, 320]) test(`Up next loading covers stay inside the pag
   library.release();
 });
 
-test("on the green band the header avatar reads against it (3:1)", async ({ page, app: _app }) => {
+test("on the green band the header avatar keeps its own colour and a cream ring reads against the band (3:1)", async ({ page, app: _app }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/home");
   await expect(page.locator(".bv-header-avatar .bvb-avatar")).toBeVisible();
   const ratio = await page.evaluate(() => {
     const parse = value => value.match(/[\d.]+/g).slice(0, 3).map(Number);
     const lum = rgb => rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
-    const a = lum(parse(getComputedStyle(document.querySelector(".bv-header-avatar .bvb-avatar")).backgroundColor)), b = lum(parse(getComputedStyle(document.querySelector(".bv-header--band")).backgroundColor));
+    const ring = getComputedStyle(document.querySelector(".bv-header-avatar .bvb-avatar")).boxShadow;
+    const a = lum(parse(ring)), b = lum(parse(getComputedStyle(document.querySelector(".bv-header--band")).backgroundColor));
     return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
   });
   expect(ratio).toBeGreaterThanOrEqual(3);

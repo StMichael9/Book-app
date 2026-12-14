@@ -22,6 +22,7 @@ const test = base.extend({
       state.requests.push({ path, method, body });
       const reply = (status, json) => route.fulfill({ status, json });
       if (path === "/events") return route.fulfill({ status: 204, body: "" });
+      if (path === "/me/bookcase") return route.fulfill({ status: 200, json: { on: false, pinned: false, pins_left: 3 } });
       if (path === "/health") return reply(200, { status: "ok" });
       if (path === "/auth/refresh") return reply(200, {});
       if (path === "/me/profile") return reply(200, { display_name: null, bio: null, initials: "R", handle: null, profile_public: false, show_prompt: false, reading_since: 2026 });
@@ -188,8 +189,11 @@ test("while the outage banner shows, Want and Own are disabled with a visible hi
   await page.goto("/book/1");
   await expect(page.getByRole("button", { name: /Want to read/ }).first()).toBeEnabled();
   app.down = true;
-  await page.getByRole("button", { name: "Add to list" }).click();
+  await page.getByRole("button", { name: /^Options for / }).click();
+  await page.getByRole("menuitem", { name: "Add to list" }).click();
   await expect(page.getByText("Bookvane is having trouble on our end.")).toBeVisible();
+  await page.keyboard.press("Escape");   // the Add to list sheet is modal; the page behind it is what this test checks
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   const want = page.getByRole("button", { name: /Want to read/ }).first(), own = page.getByRole("button", { name: /I own it|Own/ }).first();
   await expect(want).toBeDisabled();
   await expect(own).toBeDisabled();

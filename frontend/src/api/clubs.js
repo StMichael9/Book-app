@@ -6,7 +6,7 @@ const club = id => `/clubs/${Number(id)}`;
 
 export const listClubs = () => apiRequest("/me/clubs");
 export const createClub = data => apiRequest("/me/clubs", send("POST", data));
-export const joinClub = token => apiRequest("/me/clubs/join", send("POST", { token }));
+export const joinClub = (token, displayName) => apiRequest("/me/clubs/join", send("POST", displayName ? { token, display_name: displayName } : { token }));
 export const getInvitePreview = token => apiRequest(`/club-invites/${encodeURIComponent(token)}`, { skipRefresh: true });
 
 export const getClub = id => apiRequest(club(id));

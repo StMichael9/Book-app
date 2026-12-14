@@ -57,7 +57,7 @@ def profile_view(user: User) -> dict:
             "handle": user.handle, "profile_public": user.profile_public,
             "avatar_icon": user.avatar_icon, "avatar_color": user.avatar_color,
             "show_prompt": user.profile_prompted_at is None, "reading_since": user.created_at.year,
-            "email_tips": user.email_tips}
+            "email_tips": user.email_tips, "show_reading_now": user.show_reading_now}
 
 
 def _text(value, limit: int, code: str) -> str | None:
@@ -69,6 +69,28 @@ def _text(value, limit: int, code: str) -> str | None:
     if len(value) > limit:
         raise fail(422, code)
     return value or None
+
+
+RESERVED_NAME_WORDS = frozenset({"bookvane", "admin", "administrator", "moderator", "mod", "support", "staff", "owner", "official"})
+NAME_PUNCTUATION = " '’-."
+
+
+def validate_display_name(value) -> str | None:
+    """The one rule for a display name, used by every path that sets it: spaces trimmed and collapsed, 1-40 characters of letters (any
+    script), digits, spaces and ' - . only (so no @, / or URLs), and none of the reserved words (as the whole name or as a word). Empty
+    or null clears it. Names are not unique."""
+    if value is None:
+        return None
+    if not isinstance(value, str):
+        raise fail(422, "display_name_invalid")
+    value = " ".join(value.split())
+    if not value:
+        return None
+    if len(value) > 40 or not all(c.isalnum() or c in NAME_PUNCTUATION or unicodedata.category(c).startswith("M") for c in value):
+        raise fail(422, "display_name_invalid")
+    if RESERVED_NAME_WORDS & set(re.split(r"[ '’.\-]+", value.casefold())):
+        raise fail(422, "display_name_reserved")
+    return value
 
 
 def _avatar(value, allowed: tuple) -> str | None:
@@ -139,7 +161,7 @@ def update_profile(db: Session, user: User, changes: dict) -> dict:
     old_handle = user.handle
     values = {}
     if "display_name" in changes:
-        values["display_name"] = _text(changes["display_name"], 40, "display_name_invalid")
+        values["display_name"] = validate_display_name(changes["display_name"])
     if "bio" in changes:
         values["bio"] = _text(changes["bio"], 160, "bio_invalid")
     if "handle" in changes:
@@ -152,6 +174,10 @@ def update_profile(db: Session, user: User, changes: dict) -> dict:
         if not isinstance(changes["profile_public"], bool):
             raise fail(422, "profile_public_invalid")
         values["profile_public"] = changes["profile_public"]
+    if "show_reading_now" in changes:
+        if not isinstance(changes["show_reading_now"], bool):
+            raise fail(422, "show_reading_now_invalid")
+        values["show_reading_now"] = changes["show_reading_now"]
     if "email_tips" in changes:
         if not isinstance(changes["email_tips"], bool):
             raise fail(422, "email_tips_invalid")
@@ -211,7 +237,7 @@ def _list_row(item: ReadingList, **extra) -> dict:
 
 
 def owned_list(db: Session, user_id, list_id: int) -> ReadingList:
-    item = db.scalar(select(ReadingList).where(ReadingList.id == list_id, ReadingList.user_id == user_id))
+    item = db.scalar(select(ReadingList).where(ReadingList.id == list_id, ReadingList.user_id == user_id, ReadingList.kind == "list"))
     if item is None:
         raise not_found()
     return item
@@ -219,7 +245,7 @@ def owned_list(db: Session, user_id, list_id: int) -> ReadingList:
 
 def my_lists(db: Session, user_id, book_id: int | None = None) -> list[dict]:
     """The reader's lists. With book_id, each row also says whether that book is already in it (for "Add to list")."""
-    lists = db.scalars(select(ReadingList).where(ReadingList.user_id == user_id)
+    lists = db.scalars(select(ReadingList).where(ReadingList.user_id == user_id, ReadingList.kind == "list")
                        .order_by(ReadingList.created_at, ReadingList.id)).all()
     counts = dict(db.execute(select(ReadingListItem.list_id, func.count()).where(
         ReadingListItem.list_id.in_([item.id for item in lists])).group_by(ReadingListItem.list_id)).all())
@@ -254,7 +280,8 @@ def create_list(db: Session, user: User, name, description, is_public) -> dict:
     name = _text(name, 80, "name_invalid")
     if not name:
         raise fail(422, "name_invalid")
-    if db.scalar(select(func.count()).select_from(ReadingList).where(ReadingList.user_id == user.id)) >= MAX_LISTS:
+    if db.scalar(select(func.count()).select_from(ReadingList).where(
+            ReadingList.user_id == user.id, ReadingList.kind == "list")) >= MAX_LISTS:
         raise fail(422, "list_limit")
     item = ReadingList(user_id=user.id, name=name, description=_text(description, 280, "description_invalid"),
                        is_public=bool(is_public))
@@ -290,7 +317,8 @@ def delete_list(db: Session, user: User, list_id: int) -> None:
 
 
 def add_book(db: Session, user: User, list_id: int, book_id: int) -> None:
-    item = db.scalar(select(ReadingList).where(ReadingList.id == list_id, ReadingList.user_id == user.id).with_for_update())
+    item = db.scalar(select(ReadingList).where(ReadingList.id == list_id, ReadingList.user_id == user.id,
+                                               ReadingList.kind == "list").with_for_update())
     if item is None:
         raise not_found()
     if db.get(Book, book_id) is None:
@@ -315,7 +343,8 @@ def remove_book(db: Session, user: User, list_id: int, book_id: int) -> None:
 
 
 def reorder(db: Session, user: User, list_id: int, book_ids) -> None:
-    item = db.scalar(select(ReadingList).where(ReadingList.id == list_id, ReadingList.user_id == user.id).with_for_update())
+    item = db.scalar(select(ReadingList).where(ReadingList.id == list_id, ReadingList.user_id == user.id,
+                                               ReadingList.kind == "list").with_for_update())
     if item is None:
         raise not_found()
     current = set(db.scalars(select(ReadingListItem.book_id).where(ReadingListItem.list_id == list_id)))
@@ -377,19 +406,45 @@ def _public_user(db: Session, handle: str) -> User:
 
 
 def public_profile(db: Session, handle: str) -> dict:
+    """What anyone with the link sees. A private profile that has a handle gives only the private card; an unknown handle is a 404."""
+    from services import bookcase
+
     key = ("profile", handle.lower(), "page")
     if (hit := catalogue_cache.get(key)) is not None:
         return hit
+    user = db.scalar(select(User).where(User.handle == handle.lower()))
+    if user is None:
+        raise not_found()
+    who = {"display_name": user.display_name, "handle": user.handle, "initials": initials(user.display_name, user.handle),
+           "avatar_color": user.avatar_color, "avatar_icon": user.avatar_icon}
+    if not user.profile_public:
+        payload = {"private": True, **who}
+    else:
+        year = datetime.now(timezone.utc).year
+        lists = db.scalars(select(ReadingList).where(ReadingList.user_id == user.id, ReadingList.kind == "list",
+                                                     ReadingList.is_public.is_(True)).order_by(ReadingList.created_at, ReadingList.id)).all()
+        mine = {row["id"]: row for row in my_lists(db, user.id)}
+        payload = {**who, "bio": user.bio,
+                   "counts": {"books": bookcase.book_count(db, user.id), "lists": len(lists),
+                              "books_finished": bookcase.finished_in_year(db, user.id, year), "year": year},
+                   "lists": [{"id": item.id, "name": item.name, "description": item.description,
+                              "book_count": mine[item.id]["book_count"], "covers": mine[item.id]["covers"],
+                              "previews": mine[item.id]["previews"]} for item in lists],
+                   "bookcase": bookcase.books(db, user.id, 0, bookcase.PAGE)}
+        if user.show_reading_now:
+            payload["reading_now"] = bookcase.reading_now(db, user.id, owner=False)
+    catalogue_cache.put(key, payload, PUBLIC_TTL)
+    return payload
+
+
+def public_bookcase(db: Session, handle: str, offset: int) -> dict:
+    from services import bookcase
+
+    key = ("profile", handle.lower(), "bookcase", max(0, offset))
+    if (hit := catalogue_cache.get(key)) is not None:
+        return hit
     user = _public_user(db, handle)
-    lists = db.scalars(select(ReadingList).where(ReadingList.user_id == user.id, ReadingList.is_public.is_(True))
-                       .order_by(ReadingList.created_at, ReadingList.id)).all()
-    mine = {row["id"]: row for row in my_lists(db, user.id)}
-    payload = {"display_name": user.display_name, "initials": initials(user.display_name, user.handle),
-               "bio": user.bio, "reading_since": user.created_at.year,
-               "avatar_icon": user.avatar_icon, "avatar_color": user.avatar_color,
-               "stats": year_stats(db, user.id, datetime.now(timezone.utc).year),
-               "lists": [{"id": item.id, "name": item.name, "description": item.description,
-                          "book_count": mine[item.id]["book_count"], "covers": mine[item.id]["covers"]} for item in lists]}
+    payload = bookcase.books(db, user.id, offset, bookcase.PAGE)
     catalogue_cache.put(key, payload, PUBLIC_TTL)
     return payload
 
@@ -400,7 +455,7 @@ def public_list(db: Session, handle: str, list_id: int) -> dict:
         return hit
     user = _public_user(db, handle)
     item = db.scalar(select(ReadingList).where(ReadingList.id == list_id, ReadingList.user_id == user.id,
-                                               ReadingList.is_public.is_(True)))
+                                               ReadingList.kind == "list", ReadingList.is_public.is_(True)))
     if item is None:
         raise not_found()
     payload = {"id": item.id, "name": item.name, "description": item.description,

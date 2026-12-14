@@ -154,7 +154,7 @@ test("anonymous save survives registration and resumes exactly once", async ({ p
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await expect(page).toHaveURL(/\/book\/3/); await expect(page.getByRole("button", { name: "Remove The Time Machine from Want to read" })).toHaveAttribute("aria-pressed", "true");
   expect(mutations(app)).toHaveLength(1); expect(app.saved[0].status).toBe("want");
-  await page.getByRole("link", { name: "View My Books" }).click(); await expect(page.locator(".bv-book-card h3")).toHaveText(["The Time Machine"]);
+  await page.getByRole("link", { name: "My Books", exact: true }).first().click(); await expect(page.locator(".bv-book-card h3")).toHaveText(["The Time Machine"]);
 });
 
 test("save confirmation waits for the API and shelf moves update the shared library", async ({ page, app }) => {
@@ -464,13 +464,13 @@ test("an English title shows under the title on cards and the book page only whe
   await expect(card.locator(".bv-english-title")).toHaveAttribute("lang", "en");
   await expect(card.locator("h3 + .bvb-card-author + .bv-english-title")).toHaveCount(1);
   await page.goto("/book/1");
-  await expect(page.locator(".bv-detail-body h1 + .bv-english-title")).toHaveText("The Odyssey");
+  await expect(page.locator(".bv-book-head h1 + .bv-english-title")).toHaveText("The Odyssey");
   await expect(page.locator(".bv-english-title")).toHaveAttribute("lang", "en");
   await expect(page.locator(".bv-book-metadata")).toContainText("700 BCE");
   await expect(page.locator(".bv-book-metadata")).not.toContainText("-700");
   for (const id of [2, 3, 4, 5]) {
-    await page.goto(`/book/${id}`); await expect(page.locator(".bv-detail-body h1")).toBeVisible();
-    if (id === 2) await expect(page.locator(".bv-book-metadata")).toContainText("Published1818");
+    await page.goto(`/book/${id}`); await expect(page.locator(".bv-book-head h1")).toBeVisible();
+    if (id === 2) await expect(page.locator(".bv-book-metadata")).toContainText("Published 1818");
     await expect(page.locator(".bv-english-title")).toHaveCount(0);
   }
 });

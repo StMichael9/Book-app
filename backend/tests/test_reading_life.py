@@ -179,7 +179,7 @@ def test_the_public_profile_payload_is_unchanged_and_shows_none_of_it(life):
     world.client.patch("/me/profile", json={"handle": "life-reader", "profile_public": True})
     world.anonymous()
     page = world.client.get("/u/life-reader").json()
-    assert set(page["stats"]) == OLD_KEYS
+    assert "stats" not in page and set(page["counts"]) == {"books", "lists", "books_finished", "year"}
     blob = str(page)
     for private in ("shelf", "oldest_waiting", "pages_unknown", "median_days", "avg_days", "pages_per_day", "reading_days", "authors_new",
                     "all_time", "length_mix", "Older"):

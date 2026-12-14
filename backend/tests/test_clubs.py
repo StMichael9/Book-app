@@ -28,7 +28,7 @@ def world(client, db_session, app_modules):
     w = W()
     w.client, w.db, w.models, w.made = client, db_session, models, made
 
-    def person(name=None):
+    def person(name="Club Reader"):       # a name is required for clubs (T89); pass None for a reader without one
         item = models.User(email=f"club-{uuid.uuid4().hex[:8]}@club-fixture.org", hashed_password="x", display_name=name)
         db_session.add(item)
         db_session.commit()
@@ -177,7 +177,7 @@ def test_an_invite_link_is_a_32_byte_token_with_the_club_ref_and_previews_withou
     world.client.app.dependency_overrides.pop(get_current_user, None)
     preview = world.client.get(f"/club-invites/{token}")
     assert preview.status_code == 200 and preview.json() == {"name": "Secret Society", "description": None, "color": None, "member_count": 1, "full": False,
-                                                                  "member_limit": 25, "effective_cap": 25, "owner_name": "A reader", "current_book": None, "next_meeting": None}
+                                                                  "member_limit": 25, "effective_cap": 25, "owner_name": "Club Reader", "current_book": None, "next_meeting": None}
     assert preview.headers["cache-control"] == "private, no-store" and "noindex" in preview.headers["x-robots-tag"]
     for bad in ("nope", "a" * 43, token + "x", "..", "a" * 200):
         assert world.client.get(f"/club-invites/{bad}").status_code == 404, bad

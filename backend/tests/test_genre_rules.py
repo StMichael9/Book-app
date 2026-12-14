@@ -64,7 +64,8 @@ def test_a_fiction_book_needs_a_strong_exact_alias_for_a_nonfiction_genre():
     assert genres(["Fiction", "Travel writing"]) == ["travel"]
     assert genres(["Fiction", "Economics"]) == ["business_money"]
     assert genres(["Non-fiction", "Business strategy", "Management techniques"]) == ["business_money"]  # not fiction
-    assert genres(["Fantasy fiction", "History"]) == ["fantasy", "history"]          # an exact alias still counts
+    assert genres(["Fantasy fiction", "Biography"]) == ["fantasy", "biography_memoir"]   # an exact alias still counts
+    assert genres(["Fantasy fiction", "History"]) == ["fantasy"]                         # except History (T94 R3): a novel is not history
     assert genres(["Fantasy fiction", "Ancient Rome", "Medieval empires"]) == ["fantasy"]
 
 

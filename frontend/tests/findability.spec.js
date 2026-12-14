@@ -226,8 +226,7 @@ test.describe("the /switch links", () => {
     await expect(page.getByRole("navigation", { name: "Footer" }).getByRole("link", { name: "Contact", exact: true })).toHaveAttribute("href", "mailto:support@bookvane.me");
   });
 
-  // T91 quarantine (Discover redesign): the new Discover tiles drop the approved shelf note and its link from the save mark; needs a product call.
-  test.fixme("signed out, Discover says the shelf note once and every card's save mark points at it", async ({ page, app }) => {
+  test("signed out, Discover says the shelf note once and every card's save mark points at it", async ({ page, app }) => {
     app.guest = true;
     await page.goto("/browse?view=all");
     await expect(page.locator(".bvb-card--tile").first()).toBeVisible();
@@ -238,8 +237,7 @@ test.describe("the /switch links", () => {
     await expect(page.locator('.bvb-card--tile [data-shelf="owned"]')).toHaveCount(0);
   });
 
-  // T91 quarantine (Discover redesign): the new Discover shows the "Leaving Goodreads?" line to signed-in readers too; needs a product call.
-  test.fixme("Discover shows its link to /switch to signed-out visitors only", async ({ page, app }) => {
+  test("Discover shows its link to /switch to signed-out visitors only", async ({ page, app }) => {
     app.guest = true;
     await page.goto("/browse?view=all");
     await expect(page.getByRole("link", { name: SWITCH_DISCOVER, exact: true })).toHaveAttribute("href", "/switch");

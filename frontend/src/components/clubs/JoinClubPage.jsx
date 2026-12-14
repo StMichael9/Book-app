@@ -9,6 +9,7 @@ import ClubHero from "./ClubHero.jsx";
 import "../../styles/ui-v2/club-bits.css";
 import DeadLink from "../ui-v2/DeadLink.jsx";
 import { authorLabel, useDocumentTitle, useRequest } from "../ui-v2/data.js";
+import { useClubName } from "./ClubNameSheet.jsx";
 import { clubColor, codeOf, meetingWhen, members as memberCount, named } from "./clubFormat.js";
 import { NEXT_MEETING } from "./clubCopy.js";
 
@@ -30,7 +31,7 @@ export default function JoinClubPage() {
   const { token } = useParams();
   const auth = useAuth(), navigate = useNavigate();
   const preview = useRequest(() => getInvitePreview(token), `club-invite:${token}`);
-  const [addBook, setAddBook] = useState(true), [pending, setPending] = useState(false), [error, setError] = useState(""), [full, setFull] = useState(false);
+  const [addBook, setAddBook] = useState(true), [pending, setPending] = useState(false), [error, setError] = useState(""), [full, setFull] = useState(false), { withName, sheet: nameSheet } = useClubName();
   useDocumentTitle(preview.data ? `Join ${preview.data.name}` : "Join a club");
   if (preview.error) return preview.error.status === 404 ? <DeadLink title="This invite link isn’t working." to={auth.isAuthenticated ? "/clubs" : "/"} label={auth.isAuthenticated ? "Your clubs" : "Go to Bookvane"}>It may have expired or been stopped. Ask the person who sent it for a new link.</DeadLink> : <section className="bv-container"><p className="bvb-field-error" role="alert">This invitation couldn’t load. <Button kind="text" onClick={preview.retry}>Try again</Button></p></section>;
   if (!preview.data) return <section className="bv-container" aria-busy="true"><Loading lines={3} label="Opening invitation…" /></section>;
@@ -41,9 +42,12 @@ export default function JoinClubPage() {
     if (pending) return;
     setPending(true); setError("");
     try {
-      const joined = await joinClub(token);
-      if (addBook && book?.book_id && joined.joined) { try { await ensureLibraryBook(book.book_id, { is_wanted: true }); } catch { /* joining worked; the shelf can be filled later */ } }
-      navigate(`/clubs/${joined.id}`, { replace: true });
+      const finish = async displayName => {
+        const joined = await joinClub(token, displayName);
+        if (addBook && book?.book_id && joined.joined) { try { await ensureLibraryBook(book.book_id, { is_wanted: true }); } catch { /* joining worked; the shelf can be filled later */ } }
+        navigate(`/clubs/${joined.id}`, { replace: true });
+      };
+      if (!await withName("Join club", finish, { explain: failure => (codeOf(failure) === "club_full" ? "This club is full right now." : null) })) setPending(false);
     } catch (failure) {
       if (codeOf(failure) === "club_full") setFull(true); else setError("You couldn’t join the club. Please try again.");
       setPending(false);
@@ -71,5 +75,6 @@ export default function JoinClubPage() {
           </div>}
       <p className="bvb-shape-sub">Clubs are private. Only members can see the discussion.</p>
     </div>
+    {nameSheet}
   </div></section>;
 }

@@ -17,7 +17,7 @@ export function Button({ kind = "secondary", size = "default", tone, busy = fals
 }
 
 // The same four kinds as a link, for something that navigates.
-export function ButtonLink({ to, href, kind = "secondary", size = "default", tone, onBand = false, full = false, className = "", children, ...props }) {
-  const cls = buttonClass({ kind, size, tone, onBand, full, className });
+export function ButtonLink({ to, href, kind = "secondary", size = "default", tone, onBand = false, full = false, clear = false, className = "", children, ...props }) {
+  const cls = buttonClass({ kind, size, tone, onBand, full, clear, className });
   return to ? <Link className={cls} to={to} {...props}>{children}</Link> : <a className={cls} href={href} {...props}>{children}</a>;
 }

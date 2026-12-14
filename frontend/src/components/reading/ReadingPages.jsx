@@ -9,6 +9,7 @@ import { Button, ButtonLink, Cover, Empty, ListRow, ListRows, Loading, Menu, She
 import { EnglishTitle, PageFrame } from "../ui-v2/primitives.jsx";
 import AuthorLinks from "../ui-v2/AuthorLinks.jsx";
 import AddToList from "../profile/AddToList.jsx";
+import { useBookcaseItems } from "../profile/useBookcase.js";
 import { usableTint } from "../ui-v2/coverTint.js";
 import { useDocumentTitle, useRequest } from "../ui-v2/data.js";
 import { useReadingCommand } from "../../hooks/useReadingCommand.js";
@@ -186,8 +187,10 @@ export function ReadingWorkspacePage() {
     const percent = next.unit === "percent" ? next.value : total ? next.value / total * 100 : null;
     return percent == null ? undefined : Math.min(100, Math.max(0, percent));
   })();
+  const bookcase = useBookcaseItems(entry?.book_id, Boolean(entry), setStatus);
   const menuItems = entry ? [pin.item, ...lending.items,
     entry.book_id && { id: "list", label: "Add to a list", onSelect: () => setListOpen(true) },
+    ...bookcase,
     attempt && { id: "dates", label: "Edit dates and page count", onSelect: () => openDraft("progress", attempt) },
     terminal && { id: "reread", label: "Read it again", onSelect: () => { if (!blocked) setReread({ entry, editionId }); } },
     terminal && { id: "mark", label: "Mark as reading", onSelect: () => { if (!blocked) markAsReading(); } },
@@ -268,22 +271,31 @@ export function PrivateBookPage() {
   const go = useNavigate(), library = useUserBooks(), command = useReadingCommand();
   const location = useLocation(), navigation = useLibraryNavigation();
   const prefill = navigation.getManualBook(location.state?.manualBook);
-  const [title, setTitle] = useState(prefill?.title || ""), [author, setAuthor] = useState(prefill?.author || ""), [matches, setMatches] = useState(null);
+  const [title, setTitle] = useState(prefill?.title || ""), [author, setAuthor] = useState(prefill?.author || ""), [matches, setMatches] = useState(null), [catalogue, setCatalogue] = useState(null);
   const intent = useRef(null);
-  function submit(confirmed = false) {
+  // `confirmed`: the reader has seen the matches in their own library. `confirmPrivate`: they have seen the catalogue's book too, and want their own copy.
+  function submit(confirmed = false, confirmPrivate = false) {
     const values = { title: title.trim(), author: author.trim() || null };
     const key = JSON.stringify(values);
     if (intent.current?.key !== key) intent.current = { key, id: crypto.randomUUID() };
     command.run(async assertCurrent => {
       if (!confirmed) { const found = await findPrivateMatches(values.title); assertCurrent(); if (found.items.length) return { matches: found.items }; }
       assertCurrent();
-      // confirm_private until the "Is it this one?" screen ships with approved wording (queue 9): the page keeps today's behaviour.
-      return { entry: await createPrivateEntry({ ...values, request_id: intent.current.id, confirm_private: true }) };
+      try { return { entry: await createPrivateEntry({ ...values, request_id: intent.current.id, ...(confirmPrivate ? { confirm_private: true } : {}) }) }; }
+      catch (failure) {
+        // The catalogue has a book this title most likely means: ask "Is it this one?" before making a private copy.
+        if (failure?.status === 409 && failure.detail?.code === "catalogue_match" && failure.detail.matches?.length) return { catalogue: failure.detail.matches };
+        throw failure;
+      }
     }, result => {
-      if (result.matches) setMatches(result.matches);
+      if (result.matches) { setCatalogue(null); setMatches(result.matches); }
+      else if (result.catalogue) { setMatches(null); setCatalogue(result.catalogue); }
       else { library.readingChanged(result.entry); go(`/my-books/${result.entry.id}`); }
     });
   }
+  // Yes: the catalogue's own book goes into the library by the usual save path, not a private copy.
+  const addCatalogue = book => command.run(async assertCurrent => { const saved = await ensureLibraryBook(book.id, { is_wanted: true }); assertCurrent(); return saved; },
+    saved => { library.readingChanged(saved); go(`/my-books/${saved.id}`); });
   return <section className="bv-container bvr-single">
     <div className="bvr-bar"><ButtonLink kind="text" className="bvr-back" to="/my-books" aria-label="Back to My Books"><ChevronLeft aria-hidden="true" />My Books</ButtonLink></div>
     <div className="bvr-private">
@@ -291,12 +303,19 @@ export function PrivateBookPage() {
       {library.libraryImport && !library.readOnly && <p className="bvr-notice">Importing lots of books? <ButtonLink kind="text" to="/my-books/import">Import from Goodreads or StoryGraph</ButtonLink></p>}
       {library.readOnly && <p role="status" className="bvr-notice">Your library is available to read. Changes are temporarily paused.</p>}
       <form className="bvr-private" onSubmit={event => { event.preventDefault(); submit(); }}><fieldset disabled={library.readOnly || command.pending}><legend className="bv-sr-only">Book details</legend>
-        <TextField label="Title" required maxLength={500} value={title} onChange={event => { setTitle(event.target.value); setMatches(null); }} />
-        <TextField label="Author (optional)" maxLength={500} value={author} onChange={event => { setAuthor(event.target.value); setMatches(null); }} />
+        <TextField label="Title" required maxLength={500} value={title} onChange={event => { setTitle(event.target.value); setMatches(null); setCatalogue(null); }} />
+        <TextField label="Author (optional)" maxLength={500} value={author} onChange={event => { setAuthor(event.target.value); setMatches(null); setCatalogue(null); }} />
         <Button kind="primary" type="submit" busy={command.pending}>{command.pending ? "Checking…" : "Add a book"}</Button></fieldset></form>
       {matches && <section className="bvr-notice" aria-labelledby="bvr-matches"><h2 id="bvr-matches" className="bvr-matches">A title like this is already in your library.</h2><p>Names are not identities. Open an existing entry, or create a separate one if this is a different book.</p>
         <ListRows>{matches.map(entry => <ListRow key={entry.id} to={`/my-books/${entry.id}`} chevron title={entry.private_title} detail={entry.private_author || undefined} />)}</ListRows>
         <Button kind="secondary" disabled={library.readOnly || command.pending} onClick={() => submit(true)}>Create a separate private book</Button></section>}
+      {catalogue && <section className="bvr-notice" aria-labelledby="bvr-catalogue"><h2 id="bvr-catalogue" className="bvr-matches">Is it this one?</h2>
+        <ListRows>{catalogue.map(book => { const detail = [(book.authors || []).join(", "), book.year].filter(Boolean).join(" · ") || undefined; const lead = <Cover book={{ title: book.title, cover_image_url: book.cover_url, authors: (book.authors || []).map(name => ({ name })) }} size="xs" />;
+          return catalogue.length === 1 ? <ListRow key={book.id} lead={lead} title={book.title} detail={detail} action={<span />} />
+            : <ListRow key={book.id} lead={lead} title={book.title} detail={detail} chevron onClick={() => addCatalogue(book)} />; })}</ListRows>
+        {catalogue.length === 1 && <Button kind="primary" disabled={library.readOnly || command.pending} onClick={() => addCatalogue(catalogue[0])}>Yes, add this one</Button>}
+        <Button kind="text" disabled={library.readOnly || command.pending} onClick={() => submit(true, true)}>No, add my own copy</Button>
+        <p className="bvr-sub">This book stays private to your library.</p></section>}
       {command.error && <p role="alert" className="bvr-error">{command.error}</p>}
       {prefill?.returnTo?.startsWith("/browse?") && <div><ButtonLink kind="text" to={prefill.returnTo}>Back to search</ButtonLink></div>}
     </div>

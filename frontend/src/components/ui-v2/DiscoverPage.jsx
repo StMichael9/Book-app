@@ -23,10 +23,12 @@ import "../../styles/ui-v2/library.css";
 import "../../styles/ui-v2/home.css";
 import "../../styles/ui-v2/discover.css";
 
+// The save mark's screen-reader hint, said once for the page and read with every tile's mark (approved by Michael 6 Dec 2026).
+const MARK_NOTE = "Tap the mark to save a book to Want to read.", MARK_NOTE_ID = "bv-discover-mark-note";
 const books = count => `${count.toLocaleString()} ${count === 1 ? "book" : "books"}`;
 
 // One tile: the BookCard with the save mark (Want to read) on the cover. The book is warmed while the pointer, a touch or the focus is near.
-export function Tile({ book, line, priority, from }) {
+export function Tile({ book, line, priority, from, noteId }) {
   const library = useUserBooks(), reader = useReader(), node = useRef(null);
   useEffect(() => {
     if (!node.current || typeof IntersectionObserver === "undefined" || !Number.isSafeInteger(book.id)) return undefined;
@@ -39,8 +41,8 @@ export function Tile({ book, line, priority, from }) {
   // The card's title is the English one when the book has it (display_title); the book's own title sits small underneath (original_title).
   const shown = book.display_title ? { ...card, title: book.display_title } : card;
   return <li ref={node} onPointerEnter={warm} onTouchStart={warm} onFocus={warm}>
-    <BookCard book={shown} priority={priority} to={`/book/${book.id}`} state={{ browseFrom: from, book: bookSummary(book) }} authors={<AuthorLinks authors={book.authors || []} />} note={book.display_title ? (book.original_title ? <p className="bv-english-title">{book.original_title}</p> : null) : <EnglishTitle book={book} />} meta={line || undefined}
-      mark={{ pressed: Boolean(library.booksById[book.id]?.is_wanted ?? library.booksById[book.id]?.status === "want"), onToggle: () => { if (!reader.busyIds.includes(book.id) && !library.readOnly) reader.saveBook(card, "want"); } }} />
+    <BookCard coverMotion book={shown} priority={priority} to={`/book/${book.id}`} state={{ browseFrom: from, book: bookSummary(book) }} authors={<AuthorLinks authors={book.authors || []} />} note={book.display_title ? (book.original_title ? <p className="bv-english-title">{book.original_title}</p> : null) : <EnglishTitle book={book} />} meta={line || undefined}
+      mark={{ describedBy: noteId, pressed: Boolean(library.booksById[book.id]?.is_wanted ?? library.booksById[book.id]?.status === "want"), onToggle: () => { if (!reader.busyIds.includes(book.id) && !library.readOnly) reader.saveBook(card, "want"); } }} />
   </li>;
 }
 
@@ -63,7 +65,7 @@ function Shelves({ data, from, onSeeAll }) {
           <div><h2 id={`bv-shelf-${shelf.key}-${shelf.ref?.tag?.key ?? shelf.ref?.author?.id ?? shelf.ref?.book?.id ?? ""}`}>{heading}</h2>{subline && <p className="bv-discover-subline">{subline}</p>}</div>
           <Button kind="text" size="compact" onClick={() => onSeeAll(shelf)} aria-label={`See all: ${heading}`}>See all</Button>
         </div>
-        <ul className="bv-home-shelf">{shelf.items.map((item, index) => <Tile key={item.id} book={item} priority={head && index < 6} from={from} line={shelf.key === "for_you" ? reasonLine(item.reason) : null} />)}</ul>
+        <ul className="bv-home-shelf">{shelf.items.map((item, index) => <Tile key={item.id} book={item} noteId={MARK_NOTE_ID} priority={head && index < 6} from={from} line={shelf.key === "for_you" ? reasonLine(item.reason) : null} />)}</ul>
       </section>;
     })}
     {failed && <p className="bv-home-error" role="alert">{failed}</p>}
@@ -130,6 +132,13 @@ export function BrowsePage() {
   const typed = book || query;
   const [searchDraft, setSearchDraft] = useState({ typed, value: typed });
   if (searchDraft.typed !== typed) setSearchDraft({ typed, value: typed });
+  // Back and Forward put the search box back to what the address says. The router can skip rendering an in-between page when the reader
+  // goes Back quickly, and then the box would keep the text typed on a page it never showed (empty, with the results of a search).
+  useEffect(() => {
+    const follow = () => { const read = readBrowseQuery(new URLSearchParams(window.location.search), false), now = read.book || read.query; setSearchDraft({ typed: now, value: now }); };
+    window.addEventListener("popstate", follow);
+    return () => window.removeEventListener("popstate", follow);
+  }, []);
   const draft = searchDraft.value;
   const setDraft = value => setSearchDraft(current => ({ ...current, value }));
   const [sheet, setSheet] = useState(false), [genreSheet, setGenreSheet] = useState(false);
@@ -279,6 +288,7 @@ export function BrowsePage() {
         <Button kind="text" size="compact" onClick={clearAll}>Clear all</Button>
       </ChipRow></div>}
       <div className="bv-mybooks-results">
+        {!loadingGrid && !loadError && (grid ? visible.length > 0 : hasShelves) && <p id={MARK_NOTE_ID} className="bv-sr-only">{MARK_NOTE}</p>}
         {grid && <h2 className="bv-sr-only" id="bv-results-heading" tabIndex={-1}>{heading}</h2>}
         {loadingGrid ? <Loading covers={phone ? 2 : 6} /> : loadError
           ? <Empty error title="The books couldn’t load." onRetry={retry}>{errorText(loadError, "Please try again. Your search and filters are still here.")}</Empty>
@@ -286,7 +296,7 @@ export function BrowsePage() {
           : visible.length ? <>
             <ul ref={gridNode} className="bv-mybooks-grid">{visible.map((card, index) => card.work_key
               ? <li key={`work:${card.work_key}`}><WorkCard book={card} priority={index < 5} busy={opening.busy.has(card.work_key)} error={opening.failed[card.work_key]} onOpen={openWork} /></li>
-              : <Tile key={card.id} book={card} priority={index < 5} from={gridFrom} />)}</ul>
+              : <Tile key={card.id} book={card} noteId={MARK_NOTE_ID} priority={index < 5} from={gridFrom} />)}</ul>
             {(!merging || pages > 1) && <div className="bv-pagination">{!merging && <span>Showing {((page - 1) * size + 1).toLocaleString()}–{Math.min(page * size, total).toLocaleString()}{(typed || author || tags.length) ? ` of ${total.toLocaleString()}` : ""}</span>}
               {pages > 1 && <nav aria-label="Results pages"><Button kind="secondary" disabled={page <= 1} onClick={() => movePage(page - 1)}><ArrowLeft aria-hidden="true" /><span>Previous</span></Button><span aria-current="page">Page {page} of {pages.toLocaleString()}</span><Button kind="secondary" disabled={page >= pages} onClick={() => movePage(page + 1)}><span>Next</span><ArrowRight aria-hidden="true" /></Button></nav>}
             </div>}
