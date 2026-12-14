@@ -388,6 +388,8 @@ def share_facts(db: Session, handle: str, list_id: int | None = None) -> dict | 
     try:
         if list_id is None:
             page = profile_service.public_profile(db, handle)
+            if page.get("private"):
+                raise HTTPException(status_code=404)     # a private profile's share page is a plain 404, as before
             name = page["display_name"] or handle
             lists = page["lists"]
             titles, cover = [], None
