@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Bookmark, Moon, Sun } from "lucide-react";
-import { BookCard, Avatar, AvatarStack, Button, Chip, ChipChoiceGroup, ChipRow, ClubEdge, Cover, Empty, ListRow, ListRows, Loading, Menu, MenuPanel, RowIcon, Sheet, SheetPanel, Tabs, TextField, focusFirstError } from "./index.js";
+import { BookCard, Avatar, AvatarRing, AvatarStack, Bookcase, BookcaseSkeleton, BubbleRow, ListBubble, NewBubble, Button, Chip, ChipChoiceGroup, ChipRow, ClubEdge, Cover, Empty, ListRow, ListRows, Loading, Menu, MenuPanel, RowIcon, Sheet, SheetPanel, Tabs, TextField, focusFirstError } from "./index.js";
 import { BOOKS, CLUB, PEOPLE, SPACING } from "./galleryData.js";
 
 // Admin-only gallery: every block in its kinds, sizes and states, light and dark side by side. Admin-facing labels only.
@@ -250,6 +250,24 @@ function Loadings() {
   </Section>;
 }
 
+function ProfilePieces() {
+  const person = { display_name: "Ada Reader", avatar_color: "plum" };
+  const books = Object.values(BOOKS).map((book, index) => ({ ...book, pinned: index < 2 }));
+  const lists = [{ id: 1, name: "Christie, in order", previews: books.slice(0, 3) }, { id: 2, name: "Holiday reads", previews: books.slice(1, 3) }, { id: 3, name: "Kept to myself", previews: [] }];
+  return <Section id="profile-pieces" title="14 · Profile pieces" note="Three pieces of the Profile page (13 Dec 2026). The Avatar ring: a conic ring of the six bookcloths and a paper gap, a button named Reading now only when something is being read. ListBubble: a list as a circle with its first three covers fanned. Bookcase: face-out covers on 3px ink shelves, three to a shelf on phones and four from 900px; a pin badge marks a favourite.">
+    <Pair>
+      <Label>Avatar ring: reading now · nothing to show</Label>
+      <div className="bvb-stack"><AvatarRing person={person} reading onOpen={() => {}} /><AvatarRing person={person} /></div>
+      <Label>ListBubble: a list, a private list (owner only, with a lock), New</Label>
+      <BubbleRow label="Lists">{lists.map((list, index) => <ListBubble key={list.id} list={list} to="/admin/blocks" locked={index === 2} />)}<NewBubble onClick={() => {}} /></BubbleRow>
+      <Label>Bookcase: two pinned, then the rest</Label>
+      <Bookcase books={books} />
+      <Label>Bookcase loading</Label>
+      <BookcaseSkeleton />
+    </Pair>
+  </Section>;
+}
+
 export default function Gallery() {
-  return <div className="bvb-root bvb-gallery"><Tokens /><Covers /><Cards /><ClubEdges /><Rows /><PickRows /><Buttons /><Chips /><TabsBlock /><Fields /><SelectField /><Menus /><Sheets /><Avatars /><Empties /><Loadings /><Switches /></div>;
+  return <div className="bvb-root bvb-gallery"><Tokens /><Covers /><Cards /><ClubEdges /><Rows /><PickRows /><Buttons /><Chips /><TabsBlock /><Fields /><SelectField /><Menus /><Sheets /><Avatars /><Empties /><Loadings /><Switches /><ProfilePieces /></div>;
 }

@@ -210,7 +210,7 @@ components:
 
 # Design System: Bookvane
 
-**Status:** direction E ("Cloth Frames"), chosen by Michael on 14 Nov 2026. **Locked on 7 Dec 2026**: 13 building blocks, 5 page shapes and one motion system, each approved by Michael. Every page is built from these pieces. A new block, a new page shape, a new value or a new reader-facing option needs his approval first. The admin gallery at `/admin/blocks` shows every block in every state, in light and dark.
+**Status:** direction E ("Cloth Frames"), chosen by Michael on 14 Nov 2026. **Locked on 7 Dec 2026**: 13 building blocks, 5 page shapes and one motion system (the Profile page, its shape and three pieces were added on 13 Dec 2026, each approved by Michael), each approved by Michael. Every page is built from these pieces. A new block, a new page shape, a new value or a new reader-facing option needs his approval first. The admin gallery at `/admin/blocks` shows every block in every state, in light and dark.
 
 ## Overview
 
@@ -325,7 +325,7 @@ Headings use `text-wrap: balance` and tracking of -0.01em.
 - **Hit size:** every interactive part is at least 44px (`--bv-hit`). Compact controls are 40px tall, with a 44px hit area.
 
 ### Page shapes
-Every page is one of five shapes, approved by Michael on 7 Dec 2026. Each lists its parts top to bottom.
+Every page is one of six shapes (five approved by Michael on 7 Dec 2026, the Profile on 13 Dec 2026). Each lists its parts top to bottom.
 - **Book** (a book page or the reading page):
   1. A bar: a back text button on the left, the ⋯ menu on the right.
   2. A hero: a wash of the book's `cover_color` (plain paper when it is missing or dull), the cover at size l (centred on phones), the title in Caslon page size, the author, and the state as a plain word.
@@ -339,6 +339,13 @@ Every page is one of five shapes, approved by Michael on 7 Dec 2026. Each lists 
   - Each section has an h2, an optional "See all" or Edit text button, and one kind of content: a swipe row (snapping, with scroll padding), a grid (2 across on phones) or list rows.
   - No boxed sections: only Reading now keeps the wide card.
   - Header actions beyond one go in ⋯.
+- **Profile** ("Your bookcase", approved by Michael 13 Dec 2026; the reader's own page and the public page `/u/{handle}` are the same page, the visitor's without the owner's controls):
+  1. A top bar on phones in place of the logo bar. Own: the handle (a lock before it when private) on the left, and two icon buttons, Add (+) and Menu (≡). A visitor: Back, the handle and the ⋯ menu ("Share profile"). On desktop the bar is hidden and the same controls sit in the head.
+  2. The head: the Avatar ring (80px; 150px on desktop) beside three counts ("{n} books", "{n} lists", "{n} read in {year}"), then the name in Caslon, the bio, and two quiet buttons (own: Edit profile, Share profile; a signed-out visitor: one green pill, "Start your own shelf"). From 900px the head is Instagram's: the avatar in a 240px column, the handle and buttons beside it, then the counts, name and bio.
+  3. Lists as circles: a sideways row of ListBubbles. The owner sees every list (a small lock on private ones) and a last "New" circle; a visitor sees shared lists only.
+  4. The bookcase: a hairline, the grid icon with "BOOKCASE", then the Bookcase, three covers to a shelf on phones and four on desktop, pinned favourites first. Pages of 30 load on scroll.
+  5. A private profile is a card: the avatar (no ring), the name, a lock medallion and "This profile is private."
+  6. There is **no band** on the Profile page (the Cloth Frame Rule stands); the ring is the only cloth on it.
 - **Club:**
   1. A bar: back to Clubs, and ⋯ ("Leave club" last in red).
   2. A hero: the club-colour wash, a fan of up to 3 covers, the club name in Caslon, and the avatar stack with the member count.
@@ -474,6 +481,14 @@ The placeholder is the same size as the content, so nothing jumps.
 - **Look:** a 52×32px pill with a 24px knob. Off is soft with a field-border stroke. On is green, with the knob in on-green. The knob slides at quick.
 - **Where:** only in a list row's trailing slot, named by the row's title.
 - **Behaviour:** it changes the setting at once (no Save), and shows an error line under the row if the change fails.
+
+### Profile pieces (13 Dec 2026)
+Three pieces on top of the 13 blocks, approved by Michael with the Profile page. Each is in `/admin/blocks` (section 14) in light and dark.
+- **Avatar ring** (an Avatar variant): a 3px conic ring of the six bookcloth tokens (`--bv-cloth-*`) with a 3px paper gap, around the profile avatar (80px on phones, 150px on desktop). With something being read it is a button named "Reading now"; with nothing to show there is no ring and no button, and the space stays.
+- **ListBubble:** a 66px circle on phones (84px on desktop) in a sheet fill with a line ring, holding the list's first three covers, tiny and fanned (cloth first, art fading in). The name sits underneath, wrapping to two lines, never "…". The owner sees a small lock badge on private lists; the owner's last circle is a + named "New".
+- **Bookcase:** rows of face-out covers (the Cover block), three to a shelf on phones and four from 900px, each row standing on a 3px ink shelf with a soft ledge shadow (`--bv-ledge`). A pinned cover carries a small round pin badge, top right. Each tile links to its book, named by the title. Pages of 30 load as the last shelf scrolls into view. Loading shows six cloth jackets on two shelves at full size.
+
+New tokens for these pieces (`tokens.css`, phone value then desktop): `--bv-cloth-green`, `--bv-cloth-rust`, `--bv-cloth-ink-blue`, `--bv-cloth-mustard`, `--bv-cloth-plum`, `--bv-cloth-sage` (the six bookcloths, as listed under Colors); `--bv-ring-gap` 3px; `--bv-shelf` 3px; `--bv-avatar-profile` 80px / 150px; `--bv-bubble` 66px / 84px; `--bv-bubble-mini` 21px / 27px; `--bv-bubble-col` 70px / 88px; `--bv-pin` 22px; and `--bv-ledge` (the shelf shadow, in the theme blocks).
 
 ### Navigation
 - **Desktop header:** the Caslon wordmark; Home, Discover, My Books and Clubs in 600 with the active one in ink (on-band on the band); the search field as a soft pill; then the avatar.

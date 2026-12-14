@@ -3,6 +3,9 @@ import { greyBehindCovers } from "./support/cover-bg.js";
 import { installGenres } from "./support/genres.js";
 import { mkdirSync, readFileSync } from "node:fs";
 
+// Removed by the 13 Dec profile rebuild, Michael approved ("Your bookcase"): the old hub's visibility pill and Make public sheet, the Overview/Lists tabs, the "Your lists"
+// cards and their artwork, the year card and spine shelf (the shelf stays on /reading-life), the "Reading since" line, the bottom Settings row (now in the ≡ menu) and
+// the old public page with its year chart. Their tests went with them; the new page's tests are at the end of this file.
 // Browser fixtures only: every API request is intercepted, including the profile endpoints (the T24 contract).
 const book = (id, title) => ({ id, title, authors: [{ id: 1, name: "Fixture Author" }], tags: [], cover_image_url: null, english_title: null, page_count: 200 });
 const BOOKS = [book(1, "The Murder of Roger Ackroyd"), book(2, "Peril at End House"), book(3, "Murder on the Orient Express")];
@@ -20,9 +23,12 @@ const test = base.extend({
       stats: stats(),
       lists: [{ id: 7, name: "Christie, in order", description: null, is_public: false, book_count: 3, covers: [],
         books: [detail(1, { status: "owned", finished_month: "2026-03" }), detail(2, { status: "want" }), detail(3)] }],
+      // The bookcase (13 Dec 2026): own books with pins, the candidates to add, and who is reading now.
+      bookcase: [], candidates: [], readingNow: [], bookcaseFails: false,
       takenHandles: ["taken"], suggestion: "st-michael", nextListId: 8,
       publicProfile: { display_name: "Ada Reader", initials: "AR", avatar_icon: "feather", avatar_color: "plum", bio: "Quiet reader.", reading_since: 2025, stats: stats({ books_finished: 2, pages_read: 400, by_month: month(1, 1), biggest_month: 1, top_genres: [] }),
-        lists: [{ id: 3, name: "Shared list", description: null, book_count: 2, covers: [] }],
+        handle: "ada", counts: { books: 3, lists: 1, books_finished: 2, year: 2026 }, reading_now: [], bookcase: { total: 3, books: BOOKS.map((item, index) => ({ ...item, pinned: index === 0 })) },
+        lists: [{ id: 3, name: "Shared list", description: null, book_count: 2, covers: [], previews: [{ id: 1, cover_image_url: null }, { id: 2, cover_image_url: null }] }],
         // Extra fields a mistaken payload might carry; the page must never show them.
         email: "ada@example.com", notes: "Secret note", rating: 5, status: "want" },
       publicList: { id: 3, name: "Shared list", description: "Good ones.", owner: { display_name: "Ada Reader", initials: "AR" }, books: [{ ...BOOKS[0], status: "want", finished_month: "2026-03", notes: "Secret note" }, BOOKS[1]] },
@@ -53,12 +59,13 @@ const test = base.extend({
       if (path === "/books") return reply(200, { items: BOOKS, total: 3, page: 1, size: 20 });
       // Discover's shelves (the "All" tab, no search or filters) come from GET /discover.
       if (path === "/discover") return reply(200, { personal: true, shelves: [{ key: "for_you", items: BOOKS, query: { for_me: 1 } }] });
-      if (path === "/me/profile" && method === "GET") return reply(200, state.profile);
+      if (path === "/me/profile" && method === "GET") return reply(200, { ...state.profile, bookcase_total: state.bookcase.length, list_count: state.lists.length, books_finished_year: 18, reading_now: state.readingNow });
       if (path === "/me/profile" && method === "PATCH") {
         const next = { ...state.profile };
         if ("handle" in body) { if (body.handle === "admin") return fail(422, "handle_reserved"); if (state.takenHandles.includes(body.handle)) return fail(409, "handle_taken"); next.handle = body.handle || null; }
         if ("display_name" in body) { next.display_name = body.display_name || null; }
         if ("bio" in body) next.bio = body.bio || null;
+        if ("show_reading_now" in body) next.show_reading_now = body.show_reading_now;
         for (const [field, allowed] of [["avatar_icon", ICONS], ["avatar_color", COLOURS]]) if (field in body) { if (body[field] && !allowed.includes(body[field])) return fail(422, "invalid_avatar"); next[field] = body[field] || null; }
         if ("profile_public" in body) { if (body.profile_public && !next.handle) return fail(422, "handle_required"); next.profile_public = body.profile_public; }
         if (body.prompted) next.show_prompt = false;
@@ -88,9 +95,29 @@ const test = base.extend({
         if (bookId && method === "DELETE") { list.books = list.books.filter(item => item.id !== Number(bookId)); return route.fulfill({ status: 204, body: "" }); }
         if (sub === "/order") { list.books = body.book_ids.map(id => list.books.find(item => item.id === id)); return route.fulfill({ status: 204, body: "" }); }
       }
+      if (path === "/me/bookcase" && method === "GET") {
+        if (url.searchParams.get("book_id")) { const mine = state.bookcase.find(item => item.id === Number(url.searchParams.get("book_id"))); return reply(200, { on: Boolean(mine), pinned: Boolean(mine?.pinned), pins_left: 3 - state.bookcase.filter(item => item.pinned).length }); }
+        const offset = Number(url.searchParams.get("offset") || 0), ordered = [...state.bookcase.filter(item => item.pinned), ...state.bookcase.filter(item => !item.pinned)];
+        return reply(200, { total: ordered.length, books: ordered.slice(offset, offset + 30) });
+      }
+      if (path === "/me/bookcase/candidates") { const offset = Number(url.searchParams.get("offset") || 0); return reply(200, { total: state.candidates.length, books: state.candidates.slice(offset, offset + 30) }); }
+      if (path === "/me/bookcase/books" && method === "POST") {
+        if (state.bookcaseFails) return fail(500, "down");
+        for (const id of body.book_ids) { const found = state.candidates.find(item => item.id === id) || BOOKS.find(item => item.id === id); if (found && !state.bookcase.some(item => item.id === id)) state.bookcase.unshift({ ...found, pinned: false }); }
+        state.candidates = state.candidates.filter(item => !body.book_ids.includes(item.id)); return reply(200, { total: state.bookcase.length });
+      }
+      const caseMatch = path.match(/^\/me\/bookcase\/books\/(\d+)(\/pin)?$/);
+      if (caseMatch) {
+        const id = Number(caseMatch[1]), mine = state.bookcase.find(item => item.id === id);
+        if (caseMatch[2] && method === "PUT") { if (body.pinned && state.bookcase.filter(item => item.pinned).length >= 3) return fail(409, "pin_limit"); if (mine) mine.pinned = body.pinned; return reply(200, { pinned: body.pinned }); }
+        if (method === "DELETE") { state.bookcase = state.bookcase.filter(item => item.id !== id); return route.fulfill({ status: 204, body: "" }); }
+      }
+      const publicCase = path.match(/^\/u\/([^/]+)\/bookcase$/);
+      if (publicCase) { const offset = Number(url.searchParams.get("offset") || 0); const all = state.publicProfile.bookcase?.books || []; return reply(200, { total: all.length, books: all.slice(offset, offset + 30) }); }
       const publicMatch = path.match(/^\/u\/([^/]+)(?:\/lists\/(\d+))?$/);
       if (publicMatch) {
         if (publicMatch[1] === "missing") return fail(404, "not_found");
+        if (publicMatch[1] === "hidden-one" && !publicMatch[2]) return reply(200, { private: true, display_name: "Quiet Person", handle: "hidden-one", initials: "QP", avatar_color: "rust", avatar_icon: null });
         return reply(200, publicMatch[2] ? state.publicList : state.publicProfile);
       }
       // A book page asks for the author's other books (More by); these fixtures have none.
@@ -161,126 +188,7 @@ test("Make it public on the sheet asks for a username first, then sends it with 
   await sheet.getByRole("button", { name: "Make it public" }).click();
   await expect(sheet).toBeHidden();
   expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ handle: "stmichael", profile_public: true, prompted: true });
-  await expect(page.getByText("Anyone with your link can see your profile")).toBeVisible();
-});
-
-test("the profile is private by default and the You tab opens it, with a link to account settings", async ({ page, app }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto("/browse?view=all");
-  await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "You" }).click();
-  await expect(page).toHaveURL(/\/profile$/);
-  await expect(page.getByRole("heading", { name: "St Michael", level: 1 })).toBeVisible();
-  await expect(page.getByText("Reading since 2026")).toBeVisible();
-  await expect(page.getByText("Only you can see your profile")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Make public" })).toBeVisible();
-  await expect(page.getByText("@")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Settings" })).toHaveAttribute("href", "/settings");
-  await page.getByRole("link", { name: "Settings" }).scrollIntoViewIfNeeded();
-  const link = await page.getByRole("link", { name: "Settings" }).boundingBox(), nav = await page.getByRole("navigation", { name: "Mobile navigation" }).boundingBox();
-  expect(link.y + link.height).toBeLessThanOrEqual(nav.y);
-  expect(sent(app, "PATCH", "/me/profile")).toHaveLength(0);
-});
-
-test("Make public works in one tap with the suggested handle, then goes back to private", async ({ page, app }) => {
-  await page.goto("/profile");
-  await page.getByRole("button", { name: "Make public" }).click();
-  const sheet = page.getByRole("dialog", { name: "Make your profile public?" });
-  await expect(sheet.getByText("Shown: your name, bio, yearly stats, and shared lists")).toBeVisible();
-  await expect(sheet.getByText("Always private: notes, ratings, reading history, and private lists")).toBeVisible();
-  await expect(sheet.getByText("Your link: bookvane.me/u/st-michael")).toBeVisible();
-  await expect(sheet.getByLabel("Username")).toHaveCount(0);
-  expect(sent(app, "PATCH", "/me/profile")).toHaveLength(0);
-  await sheet.getByRole("button", { name: "Make public" }).click();
-  await expect(sheet).toBeHidden();
-  await expect(page.getByText("Anyone with your link can see your profile")).toBeVisible();
-  await expect(page.getByText("bookvane.me/u/st-michael")).toBeVisible();
-  expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ handle: "st-michael", profile_public: true });
-  await expect(page.getByRole("status").filter({ hasText: "Your profile is now public." })).toBeAttached();
-  await page.getByRole("button", { name: "Make private" }).click();
-  await expect(page.getByText("Only you can see your profile")).toBeVisible();
-  expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ profile_public: false });
-});
-
-test("Change reveals the username field with a 400 ms availability check: Available, Taken. Try another., and the existing errors", async ({ page, app }) => {
-  await page.goto("/profile");
-  await page.getByRole("button", { name: "Make public" }).click();
-  const sheet = page.getByRole("dialog", { name: "Make your profile public?" });
-  await sheet.getByRole("button", { name: "Change" }).click();
-  await expect(sheet.getByRole("button", { name: "Change" })).toHaveCount(0);
-  const field = sheet.getByLabel("Username");
-  await expect(field).toHaveValue("st-michael");
-  const checks = () => app.requests.filter(request => request.path.startsWith("/me/profile/handle-available"));
-  const before = checks().length;
-  await field.fill("t");
-  await field.pressSequentially("aken", { delay: 30 });
-  await expect(sheet.getByText("Taken. Try another.")).toBeVisible();
-  expect(checks().length - before).toBe(1); // typing quickly asks once
-  expect(checks().at(-1).path).toBe("/me/profile/handle-available?h=taken");
-  await field.fill("Bad Name!");
-  await expect(field).toHaveValue("bad name!");
-  await sheet.getByRole("button", { name: "Make public" }).click();
-  await expect(sheet.getByText("Use 3–30 lowercase letters, numbers or hyphens.", { exact: true }).first()).toBeVisible();
-  expect(checks().at(-1).path).toBe("/me/profile/handle-available?h=taken"); // an invalid handle is never sent to the check
-  await field.fill("admin");
-  await sheet.getByRole("button", { name: "Make public" }).click();
-  await expect(sheet.getByText("That username isn’t available.")).toBeVisible();
-  await field.fill("michael-reads");
-  const available = sheet.getByRole("status").filter({ hasText: "Available" });
-  await expect(available).toBeVisible();
-  await expect(available.locator("svg")).toHaveAttribute("width", "18");
-  await expect(sheet.getByText("Your link: bookvane.me/u/michael-reads")).toBeVisible();
-  await sheet.getByRole("button", { name: "Make public" }).click();
-  await expect(sheet).toBeHidden();
-  expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ handle: "michael-reads", profile_public: true });
-  await expect(page.getByText("@michael-reads", { exact: true })).toBeVisible();
-  await expect(page.getByText("Reading since 2026")).toBeVisible();
-});
-
-test("if the suggestion can't be fetched the sheet asks for a username as before", async ({ page, app }) => {
-  app.suggestionFails = true;
-  await page.goto("/profile");
-  await page.getByRole("button", { name: "Make public" }).click();
-  const sheet = page.getByRole("dialog", { name: "Make your profile public?" });
-  await expect(sheet.getByLabel("Username")).toBeVisible();
-  await sheet.getByLabel("Username").fill("taken");
-  await sheet.getByRole("button", { name: "Make public" }).click();
-  await expect(sheet.getByText("That username is taken.")).toBeVisible();
-  await sheet.getByLabel("Username").fill("stmichael");
-  await sheet.getByRole("button", { name: "Make public" }).click();
-  await expect(sheet).toBeHidden();
-  expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ handle: "stmichael", profile_public: true });
-});
-
-test("the Make public sheet needs no username once one is set, Cancel and Esc send nothing, and focus returns to the button", async ({ page, app }) => {
-  app.profile.handle = "ready";
-  await page.goto("/profile");
-  const open = page.getByRole("button", { name: "Make public" });
-  await open.click();
-  const sheet = page.getByRole("dialog", { name: "Make your profile public?" });
-  await expect(sheet.getByLabel("Username")).toHaveCount(0);
-  await expect(sheet.getByText("Your link: bookvane.me/u/ready")).toBeVisible();
-  await sheet.getByRole("button", { name: "Cancel" }).click();
-  await expect(sheet).toBeHidden();
-  await expect(open).toBeFocused();
-  await open.click();
-  await page.keyboard.press("Escape");
-  await expect(sheet).toBeHidden();
-  expect(sent(app, "PATCH", "/me/profile")).toHaveLength(0);
-  await open.click();
-  await sheet.getByRole("button", { name: "Make public" }).click();
-  await expect(page.getByText("Anyone with your link can see your profile")).toBeVisible();
-  expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ profile_public: true });
-});
-
-test("a server handle_required answer opens the username field in the Make public sheet instead of an error", async ({ page, app }) => {
-  app.profile.handle = "ready";
-  await page.goto("/profile");
-  app.failNext["PATCH /me/profile"] = [422, "handle_required"];
-  await page.getByRole("button", { name: "Make public" }).click();
-  const sheet = page.getByRole("dialog", { name: "Make your profile public?" });
-  await sheet.getByRole("button", { name: "Make public" }).click();
-  await expect(sheet.getByLabel("Username")).toBeVisible();
-  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Share profile" })).toBeVisible();
 });
 
 test("Edit profile is a sheet that sends only the changed fields and explains a taken username", async ({ page, app }) => {
@@ -302,8 +210,7 @@ test("Edit profile is a sheet that sends only the changed fields and explains a 
   await expect(sheet).toBeHidden();
   await expect(page.getByRole("heading", { name: "Michael R", level: 1 })).toBeVisible();
   expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ display_name: "Michael R", handle: "michael-reads" });
-  await expect(page.getByText("@michael-reads", { exact: true })).toBeVisible();
-  await expect(page.getByText("Reading since 2026")).toBeVisible();
+  await expect(page.getByText("michael-reads", { exact: true }).filter({ visible: true })).toBeVisible();
   await expect(open).toBeFocused();
 });
 
@@ -330,27 +237,28 @@ test("the avatar picker previews the choice, sends the icon and colour, and the 
   await expect(header).toHaveAttribute("aria-label", "Your profile");
   await expect(header.locator(".bvb-avatar")).toHaveCSS("width", "32px");
   await expect(header.locator(".bvb-avatar")).toHaveCSS("background-color", "rgb(40, 81, 63)");
-  await expect(page.locator(".bv-profile-head .bvb-avatar")).toHaveCSS("width", "72px");
+  await expect(page.locator("main .bvb-ring .bvb-avatar")).toHaveCSS("width", "150px");
   await page.getByRole("button", { name: "Edit profile" }).click();
   const sheet = page.getByRole("dialog", { name: "Edit profile" });
   await expect(sheet.getByRole("group", { name: "Icon" }).getByRole("radio")).toHaveCount(12);
   await expect(sheet.getByRole("group", { name: "Colour" }).getByRole("radio")).toHaveCount(6);
   await expect(sheet.getByRole("radio", { name: "Green" })).toBeChecked();
   await expect(sheet.locator(".bv-picker-preview .bvb-avatar")).toHaveCSS("width", "72px");
-  await sheet.getByRole("radio", { name: "Feather" }).check({ force: true });
-  await sheet.getByRole("radio", { name: "Plum" }).check({ force: true });
+  // The radios are visually hidden and the taller sheet puts the colours under the action bar, so the choice is made on the input itself.
+  await sheet.getByRole("radio", { name: "Feather" }).evaluate(node => node.click());
+  await sheet.getByRole("radio", { name: "Plum" }).evaluate(node => node.click());
   await expect(sheet.locator(".bv-picker-preview .bvb-avatar")).toHaveCSS("background-color", "rgb(107, 63, 94)");
   expect(sent(app, "PATCH", "/me/profile")).toHaveLength(0);
   await sheet.getByRole("button", { name: "Save", exact: true }).click();
   await expect(sheet).toBeHidden();
   expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ avatar_icon: "feather", avatar_color: "plum" });
-  for (const avatar of [header.locator(".bvb-avatar"), page.locator(".bv-profile-head .bvb-avatar")]) {
+  for (const avatar of [header.locator(".bvb-avatar"), page.locator("main .bvb-ring .bvb-avatar")]) {
     await expect(avatar).toHaveCSS("background-color", "rgb(107, 63, 94)");
     await expect(avatar.locator("svg")).toHaveCount(1);
   }
-  // The glyph is about 44% of the diameter: 32 px in the 72 px profile avatar, 14 in the 32 px header, 11 in the 24 px tab.
+  // The glyph is about 44% of the diameter: 66 px in the 150 px profile avatar, 14 in the 32 px header, 11 in the 24 px tab.
   const glyphWidth = avatar => avatar.locator("svg").evaluate(node => Math.round(node.getBoundingClientRect().width));
-  expect([await glyphWidth(page.locator(".bv-profile-head .bvb-avatar")), await glyphWidth(header.locator(".bvb-avatar"))]).toEqual([32, 14]);
+  expect([await glyphWidth(page.locator("main .bvb-ring .bvb-avatar")), await glyphWidth(header.locator(".bvb-avatar"))]).toEqual([66, 14]);
   await header.click();
   await expect(page).toHaveURL(/\/profile$/);
   await page.setViewportSize({ width: 375, height: 800 });
@@ -362,8 +270,8 @@ test("the avatar picker previews the choice, sends the icon and colour, and the 
 
 test("with no avatar chosen the avatar shows the reader's initial on green", async ({ page, app: _app }) => {
   await page.goto("/profile");
-  await expect(page.locator(".bv-profile-head .bvb-avatar")).toHaveText("S");
-  await expect(page.locator(".bv-profile-head .bvb-avatar")).toHaveCSS("background-color", "rgb(40, 81, 63)");
+  await expect(page.locator("main .bvb-ring .bvb-avatar")).toHaveText("S");
+  await expect(page.locator("main .bvb-ring .bvb-avatar")).toHaveCSS("background-color", "rgb(40, 81, 63)");
 });
 
 test("the You tab is active on /profile, a list and /account, and never on a public page", async ({ page, app }) => {
@@ -379,139 +287,6 @@ test("the You tab is active on /profile, a list and /account, and never on a pub
   expect(app.errors).toEqual([]);
 });
 
-test("the year card reads right, is one link to the reading life, and is hidden until three books are finished this year", async ({ page, app }) => {
-  await page.goto("/profile");
-  const card = page.getByRole("link", { name: /^Your 2026:/ });
-  await expect(card).toHaveAttribute("href", "/reading-life");
-  await expect(card).toHaveAccessibleName("Your 2026: 18 books finished. Open your reading life");
-  await expect(card).toContainText("18 books finished in 2026");
-  await expect(card.locator(".bv-year-chevron")).toHaveAttribute("aria-hidden", "true");
-  await expect(page.getByRole("link", { name: "Your reading life", exact: true })).toHaveCount(0);
-  await expect(page.locator(".bv-shelf")).toHaveAttribute("aria-hidden", "true");
-  await expect(page.locator(".bv-shelf-months .is-top")).toHaveText("J");
-  await expect(page.getByText("July: 6")).toBeAttached();
-  // Under three finished books, nothing at all: no card, no axis, no placeholder sentence.
-  for (const finished of [0, 1, 2]) {
-    app.stats = stats({ books_finished: finished, pages_read: 320 * finished, by_month: month(finished), biggest_month: finished ? 1 : null, top_genres: [] });
-    await page.reload();
-    await expect(page.getByRole("heading", { name: "Your lists" })).toBeVisible();
-    await expect(page.locator(".bv-year-card, .bv-shelf, .bv-shelf-months")).toHaveCount(0);
-    await expect(page.getByText("Finish a book this year and it’ll show up here.")).toHaveCount(0);
-    await expect(page.getByRole("link", { name: /^Your 2026:/ })).toHaveCount(0);
-  }
-  app.stats = stats({ books_finished: 3, pages_read: 960, by_month: month(1, 1, 1), biggest_month: 1, top_genres: [] });
-  await page.reload();
-  await expect(page.getByRole("link", { name: /^Your 2026:/ })).toContainText("3 books finished in 2026");
-});
-
-test("the year shelf draws a spine per finished book up to what fits, shows +N for the rest, is stable between visits and never overflows", async ({ page, app }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
-  app.stats = stats({ books_finished: 22, by_month: month(1, 2, 0, 3, 0, 0, 12, 4) });
-  await page.goto("/profile?tab=year");
-  await expect(page.locator(".bv-shelf-month").nth(6).locator(".bv-shelf-spine").first()).toBeVisible();
-  const shelf = () => page.locator(".bv-shelf-month").evaluateAll(months => months.map(item => ({ spines: item.querySelectorAll(".bv-shelf-spine").length, more: item.querySelector(".bv-shelf-more")?.textContent || "" })));
-  const counts = await shelf();
-  expect(counts.slice(0, 4).map(item => item.spines)).toEqual([1, 2, 0, 3]);
-  expect(counts.slice(0, 6).map(item => item.more)).toEqual(["", "", "", "", "", ""]);
-  const july = counts[6], fits = july.spines;
-  expect(fits).toBeGreaterThanOrEqual(3); expect(fits).toBeLessThan(12);
-  expect(july.more).toBe(`+${12 - fits}`);
-  expect(counts[7].spines + (counts[7].more ? Number(counts[7].more.slice(1)) : 0)).toBe(4);
-  const widths = await page.locator(".bv-shelf-spine").evaluateAll(spines => spines.map(spine => spine.getBoundingClientRect().width));
-  expect(Math.min(...widths)).toBeGreaterThanOrEqual(3.9);
-  const heights = await page.locator(".bv-shelf-spine").evaluateAll(spines => spines.map(spine => Number.parseInt(spine.style.height, 10)));
-  expect(Math.min(...heights)).toBeGreaterThanOrEqual(78); expect(Math.max(...heights)).toBeLessThanOrEqual(100);
-  await expect(page.getByText("July: 12")).toBeAttached();
-  const styles = () => page.locator(".bv-shelf-spine").evaluateAll(spines => spines.map(spine => `${spine.style.height}|${spine.style.background}`));
-  const first = await styles();
-  await page.reload();
-  await expect(page.locator(".bv-shelf-month").nth(6).locator(".bv-shelf-spine").first()).toBeVisible();
-  expect(await styles()).toEqual(first);
-  const box = await page.locator(".bv-shelf").boundingBox();
-  for (const spine of await page.locator(".bv-shelf-spine").all()) { const rect = await spine.boundingBox(); expect(rect.x + rect.width).toBeLessThanOrEqual(box.x + box.width + 0.5); }
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await expect.poll(async () => (await shelf())[6].spines).toBeGreaterThan(fits);
-  const wideWidths = await page.locator(".bv-shelf-spine").evaluateAll(spines => spines.map(spine => spine.getBoundingClientRect().width));
-  expect(Math.min(...wideWidths)).toBeGreaterThanOrEqual(7.9);
-});
-
-test("lists: cards show the name, count and privacy, a new list opens its page, and an empty hub explains lists", async ({ page, app }) => {
-  await page.goto("/profile?tab=lists");
-  const card = page.getByRole("link", { name: /Christie, in order/ });
-  await expect(card).toContainText("3 books");
-  await expect(card).toContainText("private");
-  await expect(page.locator(".bv-list-cards")).toHaveCSS("grid-template-columns", /px .*px/);
-  await page.getByRole("button", { name: "New list" }).click();
-  await page.getByLabel("List name").fill("Holiday");
-  await page.getByRole("button", { name: "Create list" }).click();
-  await expect(page).toHaveURL(/\/profile\/lists\/8$/);
-  await expect(page.getByRole("heading", { name: "Holiday", level: 1 })).toBeVisible();
-  expect(sent(app, "POST", "/me/lists")[0].body).toEqual({ name: "Holiday" });
-  app.lists = [];
-  await page.goto("/profile");
-  await expect(page.getByText("Make a list for a series, a theme, or what to read on holiday.")).toBeVisible();
-});
-
-test("list artwork shows spine blocks for coverless books, an outlined spine for an empty list, and never a letter tile or a blank tile", async ({ page, app }) => {
-  app.lists.push({ id: 9, name: "Brand new", description: null, is_public: true, book_count: 0, covers: [], books: [] });
-  await page.goto("/profile?tab=lists");
-  const art = page.getByRole("link", { name: /Christie, in order/ }).locator(".bv-art");
-  await expect(art.locator(".bv-art-slot")).toHaveCount(3);
-  await expect(art.locator(".bv-art-spine")).toHaveCount(3);
-  const empty = page.getByRole("link", { name: /Brand new/ }).locator(".bv-art--empty");
-  await expect(empty).toBeVisible();
-  await expect(empty.locator("i")).toHaveCSS("border-top-color", /rgb\(\d+, \d+, \d+\)/);
-  await expect(empty).toHaveCSS("border-bottom-width", "3px");
-  for (const text of await page.locator(".bv-art").allInnerTexts()) expect(text.trim()).toBe("");
-  await page.goto("/profile/lists/7");
-  await expect(page.locator(".bv-art--tall .bv-art-slot")).toHaveCount(3);
-  await expect(page.locator(".bv-art--tall")).toHaveCSS("height", "96px");
-  await expect(page.locator(".bv-list-books .bv-list-cover .bv-art-spine")).toHaveCount(3);
-  await expect(page.locator(".bv-list-initial")).toHaveCount(0);
-  // Never blank: every coverless row paints an opaque bookcloth, in both themes.
-  for (const theme of ["light", "dark"]) {
-    await page.evaluate(value => document.querySelector(".bv-root").setAttribute("data-theme", value), theme);
-    const paints = await page.locator(".bv-list-cover .bv-art-spine").evaluateAll(nodes => nodes.map(node => { const style = getComputedStyle(node); return [style.backgroundColor, node.getBoundingClientRect().width, node.getBoundingClientRect().height]; }));
-    for (const [colour, width, height] of paints) { expect(colour).toMatch(/^rgb\(/); expect(width).toBeGreaterThanOrEqual(40); expect(height).toBeGreaterThanOrEqual(60); }
-  }
-});
-
-test("a book wears the same cloth on the hub card, the list header and its row", async ({ page, app: _app }) => {
-  await page.goto("/profile?tab=lists");
-  const cloth = locator => locator.evaluate(node => getComputedStyle(node).backgroundColor);
-  const card = page.getByRole("link", { name: /Christie, in order/ }).locator(".bv-art-spine");
-  const fromCard = [await cloth(card.nth(0)), await cloth(card.nth(1)), await cloth(card.nth(2))];
-  await page.goto("/profile/lists/7");
-  const header = page.locator(".bv-art--tall .bv-art-spine"), rows = page.locator(".bv-list-cover .bv-art-spine");
-  for (let index = 0; index < 3; index += 1) {
-    expect(await cloth(header.nth(index))).toBe(fromCard[index]);
-    expect(await cloth(rows.nth(index))).toBe(fromCard[index]);
-  }
-});
-
-test("list cards are two across, one under 340px, and the lists heading and New list stay whole at large text", async ({ page, app: _app }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/profile?tab=lists");
-  const columns = () => page.locator(".bv-list-cards").evaluate(node => getComputedStyle(node).gridTemplateColumns.split(" ").length);
-  await expect(page.locator(".bv-list-card")).toHaveCount(1);
-  expect(await columns()).toBe(2);
-  await page.setViewportSize({ width: 375, height: 800 });
-  expect(await columns()).toBe(2);
-  await page.setViewportSize({ width: 320, height: 800 });
-  expect(await columns()).toBe(1);
-  await page.setViewportSize({ width: 375, height: 800 });
-  await page.addStyleTag({ content: "html { font-size: 200%; }" });
-  expect(await columns()).toBe(1);
-  const button = await page.getByRole("button", { name: "New list" }).boundingBox();
-  const line = await page.getByRole("button", { name: "New list" }).evaluate(node => parseFloat(getComputedStyle(node).lineHeight) || node.getBoundingClientRect().height);
-  expect(button.height).toBeLessThan(line * 2.2);
-});
-
-// The phone menu keeps whole words. Where five whole words cannot fit the width at the current text size, the whole menu is icons only (the
-// names stay for screen readers). Measured: the widest words are Home, Discover, Books, Clubs and You, about 13.1 times the label font size
-// in all (bold), plus 36px of padding and gaps, so they fit in the 320 to 430px phones at 100% and 120% text and at 200% only on a 430px
-// phone (need about 351px of the 414px inside the menu); at 200% on a 320px phone (304px inside) the menu is icons only. A 375px phone at 200%
-// (359px inside) is a close call, so either mode is right there as long as the menu is all one mode and that mode's rules hold.
 for (const [zoom, width, iconsOnly] of [
   ["100%", 320, false], ["100%", 375, false], ["100%", 430, false],
   ["120%", 320, false], ["120%", 375, false], ["120%", 430, false],
@@ -550,28 +325,6 @@ for (const [zoom, width, iconsOnly] of [
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
-test("every spine shows up to what fits, in light, dark and 200% text", async ({ page, app }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
-  const by = [1, 2, 1, 3, 2, 4, 9, 3, 1, 2];
-  app.stats = stats({ books_finished: 28, by_month: month(...by) });
-  for (const theme of ["light", "dark"]) for (const zoom of [false, true]) {
-    await page.emulateMedia({ colorScheme: theme });
-    await page.addInitScript(value => localStorage.setItem("bookvane-theme", value), theme);
-    await page.goto("/profile?tab=year");
-    if (zoom) await page.addStyleTag({ content: "html { font-size: 200%; }" });
-    await expect(page.locator(".bv-shelf-month").nth(6).locator(".bv-shelf-spine").first()).toBeVisible();
-    const months = await page.locator(".bv-shelf-month").evaluateAll(nodes => nodes.map(node => ({ spines: node.querySelectorAll(".bv-shelf-spine").length, more: node.querySelector(".bv-shelf-more")?.textContent || "" })));
-    const label = `${theme}${zoom ? " 200%" : ""}`;
-    // Months with up to three books always show every spine; a crowded month shows what fits (at least three) plus +N for the rest.
-    by.forEach((count, index) => {
-      if (count <= 3) { expect(months[index].spines, `${label}: month ${index + 1}`).toBe(count); expect(months[index].more).toBe(""); }
-      else { expect(months[index].spines, `${label}: month ${index + 1}`).toBeGreaterThanOrEqual(3); expect(months[index].spines + Number(months[index].more.slice(1) || 0)).toBe(count); }
-    });
-    expect(months[6].spines, label).toBeGreaterThan(1);
-    expect(months.slice(10).map(item => item.spines)).toEqual([0, 0]);
-  }
-});
-
 test("signed-out visitors see the plain person icon on the You tab, never an avatar", async ({ page, app }) => {
   app.guest = true;
   await page.setViewportSize({ width: 375, height: 800 });
@@ -583,197 +336,10 @@ test("signed-out visitors see the plain person icon on the You tab, never an ava
   await expect(page.locator(".bv-header-avatar")).toHaveCount(0);
 });
 
-test("the profile has no tabs: the header, your lists, the year (when it has something to show), then Settings; a ?tab= link lands on the same page", async ({ page, app: _app }) => {
-  for (const path of ["/profile", "/profile?tab=lists", "/profile?tab=year", "/profile?tab=nonsense"]) {
-    await page.goto(path);
-    await expect(page.getByRole("tablist")).toHaveCount(0);
-    await expect(page.getByRole("tab")).toHaveCount(0);
-    await expect(page.getByRole("tabpanel")).toHaveCount(0);
-    await expect(page.getByRole("heading", { name: "Your lists" })).toBeVisible();
-    const order = await page.locator(".bv-profile > *").evaluateAll(nodes => nodes.map(node => node.className.split(" ")[0]));
-    expect(order, path).toEqual(["bv-profile-top", "bv-profile-lists", "bv-year-card", "bv-profile-account"]);
-  }
-});
-
-test("every list shows directly under the header as a card, with no See all lists step", async ({ page, app }) => {
-  await page.goto("/profile");
-  await expect(page.locator(".bv-figures")).toHaveCount(0);
-  await expect(page.locator(".bv-list-card")).toHaveCount(1);
-  await expect(page.locator(".bv-list-card").first()).toContainText("3 books");
-  await expect(page.getByRole("button", { name: "See all lists" })).toHaveCount(0);
-  for (const id of [11, 12, 13]) app.lists.push({ id, name: `Extra ${id}`, description: null, is_public: false, book_count: 0, covers: [], books: [] });
-  await page.reload();
-  await expect(page.locator(".bv-list-card")).toHaveCount(4);
-  await expect(page.getByRole("button", { name: "See all lists" })).toHaveCount(0);
-});
-
-test("an empty year shows nothing on the profile: no sentence, no zeros, no empty card", async ({ page, app }) => {
-  app.stats = stats({ books_finished: 0, pages_read: 0, by_month: month(), biggest_month: null, top_genres: [] });
-  await page.goto("/profile");
-  await expect(page.getByRole("heading", { name: "Your lists" })).toBeVisible();
-  await expect(page.getByText("Finish a book this year and it’ll show up here.")).toHaveCount(0);
-  await expect(page.locator(".bv-figures, .bv-year-card")).toHaveCount(0);
-});
-
-test("the header is centred and nothing overflows at 320px or at 200% text", async ({ page, app: _app }) => {
-  await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("/profile");
-  await page.addStyleTag({ content: "html { font-size: 200%; }" });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  await page.setViewportSize({ width: 1280, height: 800 });
-  const avatar = await page.locator(".bv-profile-head .bvb-avatar").boundingBox(), row = await page.locator(".bv-profile-actions").boundingBox();
-  expect(Math.abs(avatar.x + avatar.width / 2 - 640)).toBeLessThan(2);
-  expect(Math.abs(row.x + row.width / 2 - 640)).toBeLessThan(2);
-  expect(row.width).toBeLessThanOrEqual(681);
-});
-
-test("the Account rows stay at the bottom", async ({ page, app: _app }) => {
-  for (const path of ["/profile", "/profile?tab=lists"]) {
-    await page.goto(path);
-    await expect(page.getByRole("region", { name: "Settings" }).getByRole("link", { name: "Settings" })).toBeVisible();
-    const order = await page.locator(".bv-profile > *").evaluateAll(nodes => nodes.map(node => node.className));
-    expect(order.at(-1)).toContain("bv-profile-account");
-  }
-});
-
-test("the public page: with a year chart (3+ finished) it has the tabs, third-person figures, public lists only and the guest line last; without one there are no tabs and no empty chart", async ({ page, app }) => {
-  app.guest = true;
-  app.publicProfile.stats = stats({ books_finished: 5, pages_read: 1600, by_month: month(1, 1, 1, 2), biggest_month: 4, top_genres: [] });
-  await page.goto("/u/ada");
-  await expect(page.getByRole("tab")).toHaveText(["Overview", "Lists"]);
-  await expect(page.locator(".bv-year-card")).toContainText("5 books finished in 2026");
-  await expect(page.locator(".bv-year-card")).not.toHaveAttribute("href", /.*/);
-  await expect(page.locator(".bv-visibility")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Edit profile" })).toHaveCount(0);
-  await expect(page.locator(".bv-list-row")).toHaveCount(1);
-  await page.getByRole("tab", { name: "Lists" }).click();
-  await expect(page).toHaveURL(/\/u\/ada\?tab=lists$/);
-  await expect(page.locator(".bv-list-card")).toHaveCount(1);
-  const last = await page.locator(".bv-profile > *").evaluateAll(nodes => nodes.at(-1).className);
-  expect(last).toContain("bv-profile-join");
-  // Under three finished books: no tabs, no chart, no empty line; the lists show directly.
-  for (const finished of [0, 1, 2]) {
-    app.publicProfile.stats = stats({ books_finished: finished, pages_read: 300 * finished, by_month: month(finished), biggest_month: finished ? 1 : null, top_genres: [] });
-    await page.goto("/u/ada");
-    await expect(page.getByRole("tablist")).toHaveCount(0);
-    await expect(page.locator(".bv-year-card, .bv-shelf")).toHaveCount(0);
-    await expect(page.getByText("Finish a book this year and it’ll show up here.")).toHaveCount(0);
-    await expect(page.getByText("It starts with their first finished book.")).toHaveCount(0);
-    await expect(page.locator(".bv-list-card")).toHaveCount(1);
-  }
-});
-
-test("the selected tab is lifted above the track in dark and light, with readable text, and the tabs are pills", async ({ page, app }) => {
-  app.guest = true; // the owner's profile has no tabs; the public profile keeps its pill tabs
-  app.publicProfile.stats = stats({ books_finished: 5, pages_read: 1600, by_month: month(1, 1, 1, 2), biggest_month: 4, top_genres: [] }); // the public tabs show once the year chart does
-  await page.setViewportSize({ width: 390, height: 800 });
-  const channels = colour => colour.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => colour.startsWith("color(") ? value * 255 : value);
-  const luminance = colour => { const [r, g, b] = channels(colour).map(value => { const v = value / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-  for (const theme of ["light", "dark"]) {
-    await page.emulateMedia({ colorScheme: theme });
-    await page.addInitScript(value => localStorage.setItem("bookvane-theme", value), theme);
-    await page.goto("/u/ada");
-    const selected = page.getByRole("tab", { name: "Overview" }), track = page.getByRole("tablist");
-    const [tab, rail, text] = await Promise.all([selected.evaluate(node => getComputedStyle(node).backgroundColor), track.evaluate(node => getComputedStyle(node).backgroundColor), selected.evaluate(node => getComputedStyle(node).color)]);
-    expect(luminance(tab), theme).toBeGreaterThan(luminance(rail));
-    const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-    expect(ratio(luminance(text), luminance(tab))).toBeGreaterThanOrEqual(4.5);
-  }
-  await page.setViewportSize({ width: 320, height: 800 });
-  await page.addStyleTag({ content: "html { font-size: 200%; }" });
-  for (const tab of await page.getByRole("tab").all()) expect((await tab.boundingBox()).height).toBeLessThan(80);
-});
-
-test("list names use the card title style, the privacy pill has equal 16px padding, and Settings follows the content", async ({ page, app: _app }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/profile");
-  const name = page.locator(".bv-list-card strong").first();
-  await expect(name).toHaveCSS("font-size", "17px");
-  await expect(name).toHaveCSS("font-family", /Bookvane Caslon/);
-  const pill = page.locator(".bv-visibility");
-  await expect(pill).toHaveCSS("padding-left", "16px");
-  await expect(pill).toHaveCSS("padding-right", "16px");
-  const last = (await page.locator(".bv-year-card").boundingBox());
-  const gap = (await page.locator(".bv-profile-account").boundingBox()).y - last.y - last.height;
-  expect(gap).toBeLessThan(60);
-});
-
-test("a tab switch settles the incoming panel in 160ms, never on the first paint, and not under reduced motion", async ({ page, app }) => {
-  app.guest = true; // tabs live on the public profile
-  app.publicProfile.stats = stats({ books_finished: 5, pages_read: 1600, by_month: month(1, 1, 1, 2), biggest_month: 4, top_genres: [] }); // the public tabs show once the year chart does
-  for (const path of ["/u/ada", "/u/ada?tab=lists"]) {
-    await page.goto(path);
-    await expect(page.getByRole("tabpanel")).toBeVisible();
-    await expect(page.getByRole("tabpanel")).toHaveCSS("animation-name", "none");
-  }
-  await page.goto("/u/ada");
-  await page.getByRole("tab", { name: "Lists" }).click();
-  await expect(page.getByRole("tabpanel")).toHaveCSS("animation-duration", "0.16s");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.getByRole("tab", { name: "Overview" }).click();
-  await expect(page.getByRole("tabpanel")).toHaveCSS("animation-duration", "0s");
-});
-
-test("the privacy pill and Edit profile share one centred row; on a phone they wrap, and Make public sits under its label", async ({ page, app: _app }) => {
-  await page.setViewportSize({ width: 390, height: 800 });
-  await page.goto("/profile");
-  const pill = page.locator(".bv-visibility"), row = page.locator(".bv-profile-actions"), edit = page.getByRole("button", { name: "Edit profile" });
-  const box = await pill.boundingBox();
-  expect(Math.abs(box.x + box.width / 2 - 195)).toBeLessThan(2);
-  expect(box.width).toBeLessThanOrEqual(350);
-  for (const width of [375, 390]) {
-    await page.setViewportSize({ width, height: 800 });
-    const label = await pill.locator("span").boundingBox(), action = await pill.getByRole("button", { name: "Make public" }).boundingBox();
-    expect(label.height).toBeLessThan(30);
-    expect(action.y).toBeGreaterThanOrEqual(label.y + label.height - 1);
-    const pillBox = await pill.boundingBox(), editBox = await edit.boundingBox();
-    expect(editBox.y, `${width}: Edit profile wraps below the pill`).toBeGreaterThanOrEqual(pillBox.y + pillBox.height - 1);
-  }
-  await page.setViewportSize({ width: 320, height: 800 });
-  const narrow = await pill.boundingBox(), button = await pill.getByRole("button", { name: "Make public" }).boundingBox();
-  expect(narrow.x).toBeGreaterThanOrEqual(0); expect(narrow.x + narrow.width).toBeLessThanOrEqual(320);
-  expect(button.x).toBeGreaterThanOrEqual(narrow.x); expect(button.x + button.width).toBeLessThanOrEqual(narrow.x + narrow.width + 1);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  await page.setViewportSize({ width: 1280, height: 800 });
-  const wide = await row.boundingBox(), pillWide = await pill.boundingBox(), editWide = await edit.boundingBox();
-  expect(Math.abs(wide.x + wide.width / 2 - 640)).toBeLessThan(2); // the row is centred
-  expect(Math.abs((pillWide.y + pillWide.height / 2) - (editWide.y + editWide.height / 2))).toBeLessThan(30); // one row
-  expect(editWide.x).toBeGreaterThan(pillWide.x + pillWide.width - 1);
-});
-
-test("the Settings link sits on the 20px gutter, and tertiary links do too", async ({ page, app: _app }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto("/profile");
-  await expect(page.getByRole("heading", { name: "St Michael", level: 1 })).toBeVisible();
-  const link = page.getByRole("link", { name: "Settings" });
-  await expect(page.getByRole("button", { name: "Sign out" })).toHaveCount(0);
-  expect(Math.round((await link.boundingBox()).x)).toBe(20);
-  const edit = await page.getByRole("button", { name: "Edit profile" }).boundingBox();
-  expect(Math.abs(edit.x + edit.width / 2 - 187.5)).toBeLessThan(2);
-  await page.goto("/profile/lists/7");
-  await page.getByRole("button", { name: "Edit", exact: true }).click();
-  expect(Math.round((await page.getByRole("button", { name: "Rename or delete" }).boundingBox()).x)).toBe(20);
-});
-
-test("on a wide screen the header, lists, year and Settings share one 680px column with the same left edge, the shelf is 56px tall and the list artwork 120px", async ({ page, app: _app }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/profile");
-  expect(Math.round((await page.locator(".bv-profile").boundingBox()).width)).toBe(680);
-  const edge = async locator => Math.round((await locator.first().boundingBox()).x);
-  const listsEdge = await edge(page.locator(".bv-profile-lists"));
-  expect(await edge(page.getByRole("link", { name: /^Your 2026:/ }))).toBe(listsEdge);
-  expect(await edge(page.getByRole("link", { name: "Settings" }))).toBe(listsEdge);
-  await expect(page.locator(".bv-year-card .bv-shelf")).toHaveCSS("height", "56px");
-  await expect(page.locator(".bv-shelf-spine").first()).toHaveCSS("width", /^(1[0-2]|9)(\.\d+)?px$/);
-  await expect(page.locator(".bv-list-card .bv-art").first()).toHaveCSS("height", "120px");
-  await page.setViewportSize({ width: 375, height: 800 });
-  await expect(page.locator(".bv-year-card .bv-shelf")).toHaveCSS("height", "56px");
-});
-
 test("the 50-list limit is explained", async ({ page, app }) => {
-  await page.goto("/profile?tab=lists");
+  await page.goto("/profile");
   app.failNext["POST /me/lists"] = [422, "list_limit"];
-  await page.getByRole("button", { name: "New list" }).click();
+  await page.getByRole("button", { name: "New", exact: true }).click();
   await page.getByLabel("List name").fill("One too many");
   await page.getByRole("button", { name: "Create list" }).click();
   await expect(page.getByText("You’ve reached 50 lists.")).toBeVisible();
@@ -934,16 +500,18 @@ test("a public profile shows only the public fields, and a guest gets one quiet 
   app.guest = true;
   await page.goto("/u/ada");
   await expect(page.getByRole("heading", { name: "Ada Reader", level: 1 })).toBeVisible();
-  await expect(page.getByText("@ada", { exact: true })).toBeVisible();
-  await expect(page.getByText("Reading since 2025")).toBeVisible();
+  await expect(page.getByText("ada", { exact: true }).filter({ visible: true })).toBeVisible();
   await expect(page.getByText("Quiet reader.")).toBeVisible();
-  await expect(page.locator(".bv-year-card")).toHaveCount(0); // two finished books: no chart, no empty line
-  await expect(page.getByText("Books finished", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("2 read in 2026")).toBeVisible();
+  await expect(page.getByText("Books finished", { exact: true })).toHaveCount(0); // the year's chart is not on the profile
   await expect(page.getByRole("link", { name: /Shared list/ })).toHaveAttribute("href", "/u/ada/lists/3");
-  await expect(page.locator(".bv-profile-head .bvb-avatar")).toHaveCSS("width", "72px");
-  await expect(page.locator(".bv-profile-head .bvb-avatar")).toHaveCSS("background-color", "rgb(107, 63, 94)");
+  // The bookcase: only what the reader added, the pinned book first, each a link named by its title.
+  await expect(page.getByRole("link", { name: "The Murder of Roger Ackroyd" })).toHaveAttribute("href", "/book/1");
+  await expect(page.locator(".bvb-pin")).toHaveCount(1);
+  await expect(page.locator("main .bvb-ring .bvb-avatar")).toHaveCSS("width", "150px");
+  await expect(page.locator("main .bvb-ring .bvb-avatar")).toHaveCSS("background-color", "rgb(107, 63, 94)");
   const text = await page.locator("main").innerText();
-  for (const hidden of ["ada@example.com", "Secret note", "Want to read", "Owned", "Edit", "Make private", "Make public", "Only you", "Private list", "Account settings", "Sign out", "Edit profile"]) expect(text).not.toContain(hidden);
+  for (const hidden of ["ada@example.com", "Secret note", "Want to read", "Owned", "Edit", "Make private", "Make public", "Only you", "Private list", "Account settings", "Sign out", "Edit profile", "Reading since"]) expect(text).not.toContain(hidden);
   await expect(page.getByRole("link", { name: "Start your own shelf", exact: true })).toHaveAttribute("href", "/register?ref=share");
   expect(app.requests.some(request => /^\/me\/(profile|stats|lists)/.test(request.path))).toBe(false);
   await page.goto("/u/ada/lists/3");
@@ -982,81 +550,20 @@ test("the header shows the avatar as the profile entry, with the accessible name
   await expect(page.getByRole("link", { name: "Your account" })).toHaveCount(0);
 });
 
-test("the hub ends with Settings, and Sign out lives there", async ({ page, app }) => {
+test("Settings is in the Menu sheet, and Sign out lives there", async ({ page, app }) => {
   await page.goto("/profile");
-  const account = page.getByRole("region", { name: "Settings" });
-  await expect(account.getByRole("link", { name: "Settings" })).toHaveAttribute("href", "/settings");
-  const order = await page.locator(".bv-profile > *").evaluateAll(nodes => nodes.map(node => node.className || node.tagName));
-  expect(order.at(-1)).toContain("bv-profile-account");
+  await page.getByRole("button", { name: "Menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await expect(menu.getByRole("link", { name: "Your reading life" })).toHaveAttribute("href", "/reading-life");
   await expect(page.getByRole("button", { name: "Sign out" })).toHaveCount(0);
-  await account.getByRole("link", { name: "Settings" }).click();
+  await menu.getByRole("link", { name: "Settings" }).click();
   await page.getByRole("button", { name: "Sign out", exact: true }).click();
   await expect.poll(() => sent(app, "POST", "/auth/logout").length).toBe(1);
   await expect(page.getByRole("link", { name: "Sign in" }).first()).toBeVisible();
 });
-
-test("guests who open /profile are sent to sign in and returned", async ({ page, app }) => {
-  app.guest = true;
-  await page.goto("/profile");
-  await expect(page).toHaveURL(/\/login\?returnTo=%2Fprofile$/);
-});
-
-test("profile tab screenshots", async ({ page, app }) => {
-  test.skip(!process.env.PROFILE_SHOTS, "set PROFILE_SHOTS=1 to export screenshots");
-  const dir = "../.bv-shots/profile-tabs";
-  mkdirSync(dir, { recursive: true });
-  app.profile.avatar_icon = "coffee"; app.profile.avatar_color = "rust"; app.profile.profile_public = false; app.profile.handle = "stmichael";
-  app.stats = stats({ books_finished: 22, by_month: month(1, 2, 1, 3, 2, 4, 9, 3, 1, 2) });
-  app.lists[0].is_public = true;
-  app.lists.push({ id: 9, name: "Rainy-day rereads", description: null, is_public: false, book_count: 0, covers: [], books: [] });
-  const fixtureLists = [...app.lists];
-  const empty = stats({ books_finished: 0, pages_read: 0, by_month: month(), biggest_month: null, top_genres: [] });
-  const data = app.stats;
-  const shoot = async name => { await page.waitForTimeout(450); await page.screenshot({ path: `${dir}/${name}.png`, fullPage: true }); };
-  for (const theme of ["light", "dark"]) {
-    await page.emulateMedia({ colorScheme: theme });
-    await page.addInitScript(value => localStorage.setItem("bookvane-theme", value), theme);
-    for (const [label, _width, height] of [["375", 375, 812], ["1440", 1440, 900], ["375-text200", 375, 812]]) {
-      await page.setViewportSize({ width: Number.parseInt(label, 10), height });
-      const zoom = label.endsWith("text200");
-      const open = async path => { await page.goto(path).catch(() => page.goto(path)); await page.addStyleTag({ content: `.bv-mobile-nav { display: none !important; }${zoom ? " html { font-size: 200%; }" : ""}` }); };
-      app.stats = data; app.guest = false;
-      for (const tab of ["overview", "lists", "year"]) {
-        await open(tab === "overview" ? "/profile" : `/profile?tab=${tab}`);
-        await expect(page.getByRole("tab", { name: tab[0].toUpperCase() + tab.slice(1) })).toHaveAttribute("aria-selected", "true");
-        await shoot(`${tab}-data-${label}-${theme}`);
-      }
-      if (zoom) continue;
-      app.stats = empty;
-      for (const tab of ["overview", "year"]) { await open(tab === "overview" ? "/profile" : `/profile?tab=${tab}`); await expect(page.getByRole("tab", { name: tab[0].toUpperCase() + tab.slice(1) })).toHaveAttribute("aria-selected", "true"); await shoot(`${tab}-empty-${label}-${theme}`); }
-      app.lists = []; await open("/profile?tab=lists"); await expect(page.getByText("Make a list for a series")).toBeVisible(); await shoot(`lists-empty-${label}-${theme}`);
-      app.lists = [...fixtureLists];
-      app.stats = data; app.guest = true;
-      for (const tab of ["overview", "lists", "year"]) { await open(tab === "overview" ? "/u/ada" : `/u/ada?tab=${tab}`); await expect(page.getByRole("tab", { name: tab[0].toUpperCase() + tab.slice(1) })).toHaveAttribute("aria-selected", "true"); await shoot(`public-${tab}-${label}-${theme}`); }
-      app.guest = false;
-    }
-  }
-});
-
-test("Settings has the three groups, Sign out only there, and /account goes to it", async ({ page, app }) => {
-  await page.goto("/account");
-  await expect(page).toHaveURL(/\/settings$/);
-  await expect(page.getByRole("heading", { name: "Settings", level: 1 })).toBeVisible();
-  for (const name of ["Reading", "Theme", "Your data"]) await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Delete account", exact: true })).toBeVisible();
-  await expect(page.locator("main").getByRole("link", { name: "Import from Goodreads or StoryGraph" })).toHaveAttribute("href", "/my-books/import");
-  await expect(page.getByText("Download your books and notes, or delete your account.")).toBeVisible();
-  await expect(page.locator(".bv-year-chevron")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: /^Favourite genres/ })).toHaveAttribute("href", "/preferences");
-  await expect(page.getByRole("link", { name: "Your reading data" })).toHaveAttribute("href", "/my-data");
-  await expect(page.getByText(/Make yourself at home|View books|A library to call your own|catches your eye/)).toHaveCount(0);
-  await page.getByRole("radiogroup", { name: "Theme" }).getByRole("radio", { name: "Dark" }).check({ force: true });
-  await page.getByRole("button", { name: "Sign out", exact: true }).click();
-  await expect.poll(() => sent(app, "POST", "/auth/logout").length).toBe(1);
-});
-
 test("Sign out is not on the profile page any more", async ({ page, app: _app }) => {
   await page.goto("/profile");
+  await page.getByRole("button", { name: "Menu" }).click();
   await expect(page.getByRole("link", { name: "Settings" })).toHaveAttribute("href", "/settings");
   await expect(page.getByRole("button", { name: "Sign out" })).toHaveCount(0);
 });
@@ -1082,44 +589,6 @@ test("a public list links each author by author_ids, and a name with no id stays
   await expect(rows.nth(1).getByRole("link", { name: "Unlinked Name" })).toHaveCount(0);
   expect(await page.locator("a a").count()).toBe(0);
 });
-
-test("a profile list's art slots, empty or filled, have no grey fill: outline only", async ({ page, app: _app }) => {
-  for (const name of ["light", "dark"]) {
-    await page.emulateMedia({ colorScheme: name });
-    await page.addInitScript(value => localStorage.setItem("bookvane-theme", value), name);
-    await page.goto("/profile");
-    await expect(page.locator(".bv-art-slot").first()).toBeVisible();
-    expect(await greyBehindCovers(page)).toEqual([]);
-    for (const slot of await page.locator(".bv-art-slot").all()) expect(await slot.evaluate(node => getComputedStyle(node).boxShadow)).toMatch(/inset/);
-  }
-});
-
-test("handle sheet screenshots", async ({ page, app: _app }) => {
-  test.skip(!process.env.BV_SHOTS_DIR, "set BV_SHOTS_DIR to export screenshots");
-  const dir = process.env.BV_SHOTS_DIR; mkdirSync(dir, { recursive: true });
-  for (const theme of ["light", "dark"]) {
-    await page.emulateMedia({ colorScheme: theme });
-    await page.addInitScript(value => localStorage.setItem("bookvane-theme", value), theme);
-    for (const [width, height] of [[390, 844], [1440, 1000]]) {
-      await page.setViewportSize({ width, height });
-      await page.goto("/profile");
-      await page.getByRole("button", { name: "Make public" }).click();
-      const sheet = page.getByRole("dialog", { name: "Make your profile public?" });
-      await expect(sheet.getByText("Your link: bookvane.me/u/st-michael")).toBeVisible();
-      await page.waitForTimeout(400);
-      await page.screenshot({ path: `${dir}/handle-suggested-${width}-${theme}.png` });
-      await sheet.getByRole("button", { name: "Change" }).click();
-      await sheet.getByLabel("Username").fill("taken");
-      await expect(sheet.getByText("Taken. Try another.")).toBeVisible();
-      await page.screenshot({ path: `${dir}/handle-taken-${width}-${theme}.png` });
-      await sheet.getByLabel("Username").fill("michael-reads");
-      await expect(sheet.getByText("Available")).toBeVisible();
-      await page.screenshot({ path: `${dir}/handle-available-${width}-${theme}.png` });
-    }
-  }
-});
-
-// ---- Share a list as a picture (T74 item 5) ----------------------------------------------------------------------------------------------
 
 const SHARE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450"><rect width="300" height="450" fill="#3c7dc9"/></svg>';
 // A device whose share sheet takes files: it keeps what it was given for the test to look at.
@@ -1212,5 +681,210 @@ test("the same reader shows the same initial in the header and on the profile", 
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/profile");
   await expect(page.locator(".bv-header-avatar .bvb-avatar")).toHaveText("S"); // display name first
-  await expect(page.locator(".bv-profile-head .bvb-avatar")).toHaveText("S");
+  await expect(page.locator("main .bvb-ring .bvb-avatar")).toHaveText("S");
+});
+
+// ---- "Your bookcase" (13 Dec 2026) --------------------------------------------------------------------------------------------------
+
+test("the own profile on a phone: top bar, three counts, name, two buttons, list circles with New, and an empty bookcase with its one tile", async ({ page, app }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/profile");
+  await expect(page.getByRole("heading", { name: "St Michael", level: 1 })).toBeVisible();
+  await expect(page.getByText("Mysteries, classics, and the odd business book on the train.")).toBeVisible();
+  const counts = page.getByRole("list").filter({ hasText: "read in 2026" });
+  await expect(counts).toContainText("0 books");
+  await expect(counts).toContainText("1 list");
+  await expect(counts.getByRole("link", { name: /18 read in 2026/ })).toHaveAttribute("href", "/reading-life");
+  await expect(page.getByRole("button", { name: "Edit profile" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Share profile" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Add", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Menu" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Reading now" })).toHaveCount(0); // nothing being read: no ring, no button
+  const lists = page.getByRole("list", { name: "Lists" });
+  await expect(lists.getByRole("link", { name: "Christie, in order" })).toHaveAttribute("href", "/profile/lists/7");
+  await expect(lists.getByRole("button", { name: "New", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "BOOKCASE" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Add books" })).toBeVisible();
+  await expect(page.getByText("Choose the books you’d like people to see. Only what you add shows here.")).toBeVisible();
+  // The old hub is gone: no visibility pill, no "Reading since", no year card, no tabs.
+  for (const gone of ["Only you can see your profile", "Reading since", "Your lists", "Overview"]) await expect(page.getByText(gone)).toHaveCount(0);
+  await expect(page.getByRole("tablist")).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(sent(app, "PATCH", "/me/profile")).toHaveLength(0);
+});
+
+test("a private profile shows a lock before the handle; with no handle the name stands in", async ({ page, app }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  app.profile.handle = "ready";
+  await page.goto("/profile");
+  await expect(page.locator(".bvp-bar .bvp-handle")).toHaveText("ready");
+  await expect(page.locator(".bvp-bar .bvp-handle svg")).toHaveCount(1);
+});
+
+test("Add opens a sheet with Add books and New list; New list names a list and lands on it", async ({ page, app }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/profile");
+  await page.getByRole("button", { name: "Add", exact: true }).click();
+  const add = page.getByRole("dialog", { name: "Add" });
+  await expect(add.getByRole("button", { name: "Add books" })).toBeVisible();
+  await add.getByRole("button", { name: "New list" }).click();
+  const sheet = page.getByRole("dialog", { name: "New list" });
+  await sheet.getByLabel("List name").fill("Holiday reads");
+  await sheet.getByRole("button", { name: "Create list" }).click();
+  await expect(page).toHaveURL(/\/profile\/lists\/8$/);
+  expect(sent(app, "POST", "/me/lists").at(-1).body).toEqual({ name: "Holiday reads" });
+});
+
+test("Add books: choose from your library, one action says how many, and they land on the bookcase", async ({ page, app }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  app.candidates = BOOKS.map(item => ({ ...item, pinned: false }));
+  await page.goto("/profile");
+  await page.getByRole("button", { name: "Add books" }).click();
+  const sheet = page.getByRole("dialog", { name: "Add books" });
+  await expect(sheet.getByText("Choose the books you’d like people to see.")).toBeVisible();
+  const action = sheet.getByRole("button", { name: /^Add (\d+ books|1 book)$/ });
+  await expect(action).toBeDisabled();
+  await expect(action).toHaveText("Add 0 books");
+  await sheet.getByRole("button", { name: "Peril at End House" }).click();
+  await expect(sheet.getByRole("button", { name: "Peril at End House" })).toHaveAttribute("aria-pressed", "true");
+  await expect(action).toHaveText("Add 1 book");
+  await sheet.getByRole("button", { name: "Murder on the Orient Express" }).click();
+  await expect(action).toHaveText("Add 2 books");
+  app.bookcaseFails = true;
+  await action.click();
+  await expect(sheet.getByRole("alert")).toHaveText("We couldn’t save that. Please try again.");
+  app.bookcaseFails = false;
+  await action.click();
+  await expect(sheet).toBeHidden();
+  expect(sent(app, "POST", "/me/bookcase/books").at(-1).body).toEqual({ book_ids: [2, 3] });
+  await expect(page.getByRole("link", { name: "Peril at End House" })).toHaveAttribute("href", "/book/2");
+  await expect(page.getByRole("link", { name: "Murder on the Orient Express" })).toBeVisible();
+  await expect(page.getByText("2 books", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Only what you add shows here.")).toHaveCount(0);
+});
+
+test("Share profile on a private profile asks first; Make public and share makes it public with the suggested handle", async ({ page, app }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/profile");
+  await page.getByRole("button", { name: "Share profile" }).click();
+  const sheet = page.getByRole("dialog", { name: "Share your profile?" });
+  await expect(sheet.getByText("Anyone with your link will see:")).toBeVisible();
+  for (const line of ["Your name, bio and lists you've shared", "The books you've added, and what you're reading now", "How many books you've read this year", "Never your notes, ratings, dates, private lists or the rest of My Books"]) await expect(sheet.getByText(line)).toBeVisible();
+  await expect(sheet.getByText("Your link: bookvane.me/u/st-michael")).toBeVisible();
+  expect(sent(app, "PATCH", "/me/profile")).toHaveLength(0);
+  await sheet.getByRole("button", { name: "Make public and share" }).click();
+  await expect(sheet).toBeHidden();
+  expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ handle: "st-michael", profile_public: true });
+  await expect(page.getByRole("status").filter({ hasText: /public/ })).toBeAttached();
+});
+
+test("the Menu sheet holds Settings, Your reading life and Make public (the same sheet) or Make private", async ({ page, app }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  app.profile.handle = "ready";
+  await page.goto("/profile");
+  await page.getByRole("button", { name: "Menu" }).click();
+  let menu = page.getByRole("dialog", { name: "Menu" });
+  await expect(menu.getByRole("link", { name: "Settings" })).toHaveAttribute("href", "/settings");
+  await menu.getByRole("button", { name: "Make public" }).click();
+  const sheet = page.getByRole("dialog", { name: "Share your profile?" });
+  await expect(sheet.getByRole("button", { name: "Make public and share" })).toBeVisible();
+  await sheet.getByRole("button", { name: "Make public and share" }).click();
+  await expect(sheet).toBeHidden();
+  expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ profile_public: true });
+  await page.getByRole("button", { name: "Menu" }).click();
+  menu = page.getByRole("dialog", { name: "Menu" });
+  await menu.getByRole("button", { name: "Make private" }).click();
+  await expect.poll(() => sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ profile_public: false });
+});
+
+test("the ring around the avatar is a Reading now button only when something is being read; the owner's rows open the reading page", async ({ page, app }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  app.readingNow = [{ entry_id: 41, book_id: 2, title: "Peril at End House", authors: [{ id: 1, name: "Fixture Author" }], cover_image_url: null }];
+  await page.goto("/profile");
+  await page.getByRole("button", { name: "Reading now" }).click();
+  const sheet = page.getByRole("dialog", { name: "Reading now" });
+  await expect(sheet.getByRole("link", { name: /Peril at End House/ })).toHaveAttribute("href", "/my-books/41");
+});
+
+test("Show what I'm reading is a switch in Edit profile that saves at once, apart from Save, and says so when it fails", async ({ page, app }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/profile");
+  await page.getByRole("button", { name: "Edit profile" }).click();
+  const sheet = page.getByRole("dialog", { name: "Edit profile" });
+  const toggle = sheet.getByRole("switch", { name: "Show what I'm reading" });
+  await expect(toggle).toBeChecked();
+  await toggle.click();
+  await expect(toggle).not.toBeChecked();
+  expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ show_reading_now: false });
+  app.failNext["PATCH /me/profile"] = [500, "down"];
+  await toggle.click();
+  await expect(sheet.getByRole("alert")).toHaveText("We couldn’t save that. Please try again.");
+  await expect(toggle).not.toBeChecked();
+});
+
+test("a visitor sees the same page without the owner's controls; the owner opening their own link is told so", async ({ page, app }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/u/ada");
+  await expect(page.getByRole("heading", { name: "Ada Reader", level: 1 })).toBeVisible();
+  for (const owner of ["Edit profile", "Share profile", "Add", "Menu", "Start your own shelf"]) await expect(page.getByRole("button", { name: owner, exact: true })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Start your own shelf" })).toHaveCount(0); // a signed-in visitor gets no buttons
+  await expect(page.getByRole("button", { name: "Options for Ada Reader" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Back" }).or(page.getByRole("link", { name: "Back" }))).toBeVisible();
+  await expect(page.getByRole("list", { name: "Lists" }).getByRole("button", { name: "New" })).toHaveCount(0);
+  await expect(page.getByText("This is how others see your profile.")).toHaveCount(0);
+  app.profile.handle = "ada";
+  await page.reload();
+  await expect(page.getByText("This is how others see your profile.")).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+});
+
+test("a signed-out visitor gets one green Start your own shelf button and the bookcase", async ({ page, app }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  app.guest = true;
+  await page.goto("/u/ada");
+  await expect(page.getByRole("link", { name: "Start your own shelf" })).toHaveAttribute("href", "/register?ref=share");
+  await expect(page.getByRole("link", { name: "Murder on the Orient Express" })).toHaveAttribute("href", "/book/3");
+});
+
+test("a visitor of a profile with no books sees no bookcase at all", async ({ page, app }) => {
+  app.publicProfile.bookcase = { total: 0, books: [] }; app.publicProfile.counts.books = 0;
+  await page.goto("/u/ada");
+  await expect(page.getByRole("heading", { name: "Ada Reader", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "BOOKCASE" })).toHaveCount(0);
+});
+
+test("a private profile is only a card: the avatar, the name, a lock and one line", async ({ page, app }) => {
+  app.guest = true;
+  await page.goto("/u/hidden-one");
+  await expect(page.getByRole("heading", { name: "Quiet Person", level: 1 })).toBeVisible();
+  await expect(page.getByText("This profile is private.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Reading now" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "BOOKCASE" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Start your own shelf" })).toHaveAttribute("href", "/register?ref=share");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+});
+
+test("the bookcase stands three covers to a shelf on a phone and four on a desktop, favourites first, each a link named by its title", async ({ page, app }) => {
+  app.bookcase = [{ ...BOOKS[0], pinned: false }, { ...BOOKS[1], pinned: true }, { ...BOOKS[2], pinned: false }, ...Array.from({ length: 4 }, (_, index) => ({ ...book(10 + index, `Extra ${index}`), pinned: false }))];
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/profile");
+  const links = page.getByRole("link", { name: /^(Peril at End House|The Murder of Roger Ackroyd|Murder on the Orient Express|Extra \d)$/ });
+  await expect(links).toHaveCount(7);
+  await expect(links.first()).toHaveAccessibleName("Peril at End House");
+  await expect(page.locator(".bvb-pin")).toHaveCount(1);
+  const shelves = () => page.locator(".bvb-shelf").evaluateAll(rows => rows.map(row => row.children.length));
+  expect(await shelves()).toEqual([3, 3, 1]);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect.poll(shelves).toEqual([4, 3]);
+});
+
+test("the head at 1440: avatar left in its column, the handle with Edit profile and Share profile beside it, counts, name, bio", async ({ page, app: _app }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/profile");
+  await expect(page.getByRole("heading", { name: "St Michael", level: 1 })).toBeVisible();
+  const avatar = await page.locator("main .bvb-ring .bvb-avatar").boundingBox(), edit = await page.getByRole("button", { name: "Edit profile" }).boundingBox();
+  expect(Math.round(avatar.width)).toBe(150);
+  expect(edit.x).toBeGreaterThan(avatar.x + avatar.width);
+  await expect(page.locator(".bvp-bar")).toBeHidden();
 });

@@ -23,7 +23,10 @@
   --bv-avatar-s: var(--bv-space-6); --bv-avatar-m: var(--bv-space-8); --bv-avatar-l: var(--bv-space-10); --bv-avatar-xl: 72px;
   --bv-switch-w: 52px; --bv-switch-h: var(--bv-space-8); --bv-knob: var(--bv-space-6);
   --bv-ring: 2px;
+  /* The profile pieces (13 Dec 2026): the six bookcloths for the Avatar ring, the 3px ring gap and shelf board, the profile avatar, the list circle with its three tiny covers, the pin badge. Phone values; desktop from 900px. */
+  --bv-cloth-green: #28513f; --bv-cloth-rust: #9c432d; --bv-cloth-ink-blue: #2f4a6b; --bv-cloth-mustard: #b8862b; --bv-cloth-plum: #6b3f5e; --bv-cloth-sage: #5f7d66;
+  --bv-ring-gap: 3px; --bv-shelf: 3px; --bv-avatar-profile: 80px; --bv-bubble: 66px; --bv-bubble-mini: 21px; --bv-bubble-col: 70px; --bv-pin: 22px;
 }
 @media (min-width: 900px) {
-  :root { --bv-gap-section: 64px; --bv-gap-item: 24px; --bv-page-x: 40px; --bv-cover-l: 260px; }
+  :root { --bv-gap-section: 64px; --bv-gap-item: 24px; --bv-page-x: 40px; --bv-cover-l: 260px; --bv-avatar-profile: 150px; --bv-bubble: 84px; --bv-bubble-mini: 27px; --bv-bubble-col: 88px; }
 }

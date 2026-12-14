@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
-import { Check, Lock } from "lucide-react";
-import { checkHandle, getHandleSuggestion } from "../../api/profile.js";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { Ban, BookOpen, Calendar, Check, CircleUser, Lock } from "lucide-react";
+import { addBookcaseBooks, checkHandle, getBookcaseCandidates, getHandleSuggestion } from "../../api/profile.js";
 import { Button, NativeDialog } from "../ui-v2/primitives.jsx";
-import { PersonAvatar } from "../blocks/index.js";
+import { Button as BlockButton, Cover, ListRow, ListRows, PersonAvatar, RowIcon, Sheet } from "../blocks/index.js";
 import { AVATAR_COLOURS, AVATAR_ICONS, DEFAULT_AVATAR_COLOUR, avatarInk } from "./avatarData.js";
 import { HANDLE, HANDLE_ERROR, isHandleError, saveMessage } from "./profileForm.js";
 import { useProfile } from "./profileState.js";
@@ -44,6 +44,12 @@ function Picker({ legend, children }) {
 
 function EditForm({ profile, onDone }) {
   const { save } = useProfile();
+  const [reading, setReading] = useState({ busy: false, error: "" });
+  // A Switch is immediate: it saves by itself, apart from Save, with its own error line.
+  async function setShowReading(next) {
+    setReading({ busy: true, error: "" });
+    try { await save({ show_reading_now: next }); setReading({ busy: false, error: "" }); } catch { setReading({ busy: false, error: "We couldn’t save that. Please try again." }); }
+  }
   const [form, setForm] = useState({ display_name: profile.display_name || "", handle: profile.handle || "", bio: profile.bio || "",
     avatar_icon: profile.avatar_icon || null, avatar_color: profile.avatar_color || DEFAULT_AVATAR_COLOUR });
   const [error, setError] = useState(""), [pending, setPending] = useState(false);
@@ -60,6 +66,7 @@ function EditForm({ profile, onDone }) {
   }
   const handleError = isHandleError(error) ? error : "";
   return <form className="bv-profile-edit" onSubmit={submit} aria-busy={pending}>
+    <ListRows><ListRow title="Show what I'm reading" error={reading.error} toggle={{ checked: profile.show_reading_now !== false, busy: reading.busy, onChange: setShowReading }} /></ListRows>
     <div className="bv-picker-preview"><PersonAvatar size="xl" person={profile} preview={{ icon: form.avatar_icon, colour: form.avatar_color }} /></div>
     <Picker legend="Icon"><div className="bv-icon-grid">{AVATAR_ICONS.map(([key, label, Icon]) => <label key={key} className="bv-pick">
       <input type="radio" name="avatar_icon" value={key} checked={form.avatar_icon === key} onChange={() => setForm({ ...form, avatar_icon: key })} />
@@ -80,14 +87,16 @@ export function EditProfileSheet({ profile, open, onClose }) {
   return <NativeDialog open={open} onClose={onClose} title="Edit profile" className="bv-profile-sheet bv-profile-sheet--edit">{open && <EditForm profile={profile} onDone={onClose} />}</NativeDialog>;
 }
 
-// ---- Make public -----------------------------------------------------------------------------------------------
+// ---- Share your profile? (the only way to make a profile public from the page) -------------------------------------------------
 
-function PublicForm({ profile, onDone, onPublic }) {
+const FACTS = [[CircleUser, "Your name, bio and lists you've shared"], [BookOpen, "The books you've added, and what you're reading now"], [Calendar, "How many books you've read this year"], [Ban, "Never your notes, ratings, dates, private lists or the rest of My Books"]];
+
+function ShareForm({ profile, onDone, onPublic }) {
   const { save } = useProfile();
   const saved = profile.handle || "";
   const [handle, setHandle] = useState(saved), [error, setError] = useState(""), [pending, setPending] = useState(false);
   const [changing, setChanging] = useState(false), [suggesting, setSuggesting] = useState(!saved);
-  // Someone with no handle gets a suggestion from their name, so Make public works in one tap. If it can't be fetched, they type one.
+  // Someone with no handle gets a suggestion from their name, so it works in one tap. If it can't be fetched, they type one.
   useEffect(() => {
     if (saved) return undefined;
     let live = true;
@@ -96,8 +105,7 @@ function PublicForm({ profile, onDone, onPublic }) {
     return () => { live = false; };
   }, [saved]);
   const status = useHandleCheck(handle, changing, saved);
-  async function submit(event) {
-    event.preventDefault();
+  async function submit() {
     if (handle !== saved && !HANDLE.test(handle)) { setChanging(true); setError(HANDLE_ERROR); return; }
     setPending(true); setError("");
     try { await save({ ...(handle !== saved ? { handle } : {}), profile_public: true }); onPublic(); onDone(); } catch (requestError) {
@@ -106,16 +114,60 @@ function PublicForm({ profile, onDone, onPublic }) {
     }
   }
   const handleError = isHandleError(error) ? error : "";
-  return <form onSubmit={submit} aria-busy={pending}>
-    <p>A public profile lets people see your reading year and the lists you choose to share.</p>
-    <SheetFacts />
+  return <Sheet open onClose={() => !pending && onDone()} title="Share your profile?" primary={{ label: "Make public and share", busy: pending, props: { disabled: suggesting, onClick: submit } }}>
+    <p>Anyone with your link will see:</p>
+    <ListRows>{FACTS.map(([Icon, text]) => <ListRow key={text} full lead={<RowIcon icon={Icon} />} title={text} />)}</ListRows>
     {handle && <p className="bv-handle-link">Your link: bookvane.me/u/{handle}{!changing && <Button variant="quiet" className="bv-link-button" onClick={() => setChanging(true)}>Change</Button>}</p>}
     {changing && <HandleField id="bv-public-handle" value={handle} error={handleError} status={status} onChange={value => { setHandle(value); setError(""); }} />}
     {error && !handleError && <p className="bv-field-error" role="alert">{error}</p>}
-    <div className="bv-sheet-actions bv-sheet-actions--pinned"><Button type="submit" disabled={pending || suggesting}>Make public</Button><Button variant="quiet" disabled={pending} onClick={onDone}>Cancel</Button></div>
-  </form>;
+  </Sheet>;
 }
 
-export function MakePublicSheet({ profile, open, onClose, onPublic }) {
-  return <NativeDialog open={open} onClose={onClose} title="Make your profile public?" className="bv-profile-sheet">{open && <PublicForm profile={profile} onDone={onClose} onPublic={onPublic} />}</NativeDialog>;
+export function ShareProfileSheet({ profile, open, onClose, onPublic }) {
+  return open ? <ShareForm profile={profile} onDone={onClose} onPublic={onPublic} /> : null;
+}
+
+// ---- Add books -----------------------------------------------------------------------------------------------------------------------
+
+export function AddBooksSheet({ open, onClose, onAdded }) {
+  return open ? <AddBooksForm onClose={onClose} onAdded={onAdded} /> : null;
+}
+
+function AddBooksForm({ onClose, onAdded }) {
+  const [books, setBooks] = useState([]), [total, setTotal] = useState(null), [picked, setPicked] = useState([]), [error, setError] = useState(""), [pending, setPending] = useState(false), [failed, setFailed] = useState(false);
+  const busy = useRef(false), end = useRef(null), seen = useRef(0);
+  useEffect(() => { seen.current = books.length; });
+  async function more() {
+    if (busy.current) return;
+    busy.current = true;
+    try {
+      const page = await getBookcaseCandidates(seen.current);
+      const fresh = page.books || [];
+      setBooks(previous => { const seen = new Set(previous.map(book => book.id)); return [...previous, ...fresh.filter(book => !seen.has(book.id))]; });
+      setTotal(fresh.length ? page.total ?? null : 0); setFailed(false);
+    } catch { setFailed(true); }
+    busy.current = false;
+  }
+  const hasMore = total === null || books.length < total;
+  const loadMore = useEffectEvent(more);
+  useEffect(() => {
+    if (!hasMore || failed || !end.current || typeof IntersectionObserver === "undefined") { if (total === null && !failed) loadMore(); return undefined; }
+    const observer = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) loadMore(); }, { rootMargin: "300px" });
+    observer.observe(end.current);
+    return () => observer.disconnect();
+  }, [hasMore, failed, books.length, total]);
+  const toggle = id => setPicked(current => (current.includes(id) ? current.filter(item => item !== id) : [...current, id]));
+  async function add() {
+    setPending(true); setError("");
+    try { await addBookcaseBooks(picked); onAdded?.(); onClose(); } catch { setError("We couldn’t save that. Please try again."); setPending(false); }
+  }
+  const label = picked.length === 1 ? "Add 1 book" : `Add ${picked.length} books`;
+  return <Sheet open onClose={() => !pending && onClose()} title="Add books" width="list" primary={{ label, busy: pending, props: { disabled: picked.length === 0, onClick: add } }}>
+    <p>Choose the books you’d like people to see.</p>
+    <ul className="bvp-picks">{books.map(book => <li key={book.id}><button type="button" className="bvp-pick" aria-pressed={picked.includes(book.id)} aria-label={book.title} onClick={() => toggle(book.id)}>
+      <Cover book={book} size="m" /><span className="bvp-check" aria-hidden="true">{picked.includes(book.id) && <Check />}</span></button></li>)}</ul>
+    {hasMore && !failed && <div ref={end} className="bvb-case-end" aria-hidden="true" />}
+    {failed && <p role="alert" className="bv-field-error">We couldn’t load this just now. <BlockButton kind="text" size="compact" onClick={more}>Try again</BlockButton></p>}
+    {error && <p role="alert" className="bv-field-error">{error}</p>}
+  </Sheet>;
 }
