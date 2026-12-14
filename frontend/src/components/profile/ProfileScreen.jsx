@@ -94,12 +94,12 @@ export function ProfileScreen({ own = false, person, handle, counts, readingNow 
       {counts && <Counts counts={counts} own={own} />}
       <h1 className="bvp-name">{name || "Your profile"}</h1>
       {person.bio && <p className="bvp-bio">{person.bio}</p>}
-      <div className="bvp-top">
+      {!own && !signedIn && <div className="bvp-join"><ButtonLink kind="primary" size="compact" to="/register?ref=share">Start your own shelf</ButtonLink></div>}
+      <div className={`bvp-top${own ? "" : " bvp-top--visitor"}`}>
         <span className="bvp-dhandle">{headline}</span>
         {own && <><Button kind="secondary" size="compact" onClick={() => setSheet("edit")}>Edit profile</Button>
           <Button kind="secondary" size="compact" onClick={shareProfile}>Share profile</Button>
           <span className="bvp-dicons"><OwnIcons onAdd={() => setSheet("add")} onMenu={() => setSheet("menu")} /></span></>}
-        {!own && !signedIn && <ButtonLink kind="primary" size="compact" to="/register?ref=share">Start your own shelf</ButtonLink>}
         {!own && <span className="bvp-dicons"><VisitorMenu name={name} share={share} /></span>}
       </div>
     </header>
