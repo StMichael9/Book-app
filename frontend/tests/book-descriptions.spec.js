@@ -22,6 +22,7 @@ const test = base.extend({
       state.requests.push({ path, method, body });
       const reply = (status, json) => route.fulfill({ status, json });
       if (path === "/events") return route.fulfill({ status: 204, body: "" });
+      if (path === "/me/bookcase") return route.fulfill({ status: 200, json: { on: false, pinned: false, pins_left: 3 } });
       if (path === "/health") return reply(200, { status: "ok" });
       if (path === "/auth/refresh") return reply(200, {});
       if (path === "/me/profile") return reply(200, { display_name: null, bio: null, initials: "R", handle: null, profile_public: false, show_prompt: false, reading_since: 2026 });

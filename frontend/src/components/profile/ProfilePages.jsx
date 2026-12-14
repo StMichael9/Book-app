@@ -1,54 +1,26 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import AuthorLinks from "../ui-v2/AuthorLinks.jsx";
 import ShareListButton from "../share/ShareListButton.jsx";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Globe, Lock, Plus, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronLeft, Globe, Lock, Plus, X } from "lucide-react";
 import { useAuth } from "../../hooks/AuthContext.jsx";
-import { addListBook, createList, deleteList, getList, getLists, getPublicList, getPublicProfile, getStats, orderList, removeListBook, updateList } from "../../api/profile.js";
+import { addListBook, deleteList, getBookcase, getList, getLists, getPublicBookcase, getPublicList, getPublicProfile, orderList, removeListBook, updateList } from "../../api/profile.js";
 import { useReader } from "../ui-v2/readerState.js";
 import { useRequest } from "../ui-v2/data.js";
 import { getLibraryPage } from "../../api/reading.js";
 import { BookCover, Button, NativeDialog, TextLink } from "../ui-v2/primitives.jsx";
-import ShareButton from "../ui-v2/ShareButton.jsx";
-import { Button as BlockButton, PersonAvatar } from "../blocks/index.js";
 import ListArt, { SpineBlock } from "./ListArt.jsx";
-import { EditProfileSheet, HandleField, MakePublicSheet, SheetFacts } from "./ProfileSheets.jsx";
+import { HandleField, SheetFacts } from "./ProfileSheets.jsx";
 import { HANDLE, HANDLE_ERROR, saveMessage } from "./profileForm.js";
 import { collapse, expand, slideFrom } from "./motion.js";
 import { useProfile } from "./profileState.js";
-import { MONTHS, hasYearChart } from "./shelfData.js";
-import { TabBar, TabPanel } from "./ProfileTabs.jsx";
-import { useProfileTab } from "./profileTab.js";
-import { YearCard } from "./YearShelf.jsx";
+import { MONTHS } from "./shelfData.js";
+import { Failed, NotFound, useLoad, useNoIndex } from "./profileUi.jsx";
+import { OwnMenuBar, PrivateCard, ProfileScreen, ProfileSkeleton } from "./ProfileScreen.jsx";
+import { countsOf, readingNowOf, useBookcaseFeed } from "./profileData.js";
 
 const books = count => `${count} ${count === 1 ? "book" : "books"}`;
 const wait = ms => new Promise(done => setTimeout(done, ms));
-
-// A plain request with a retry; nothing is cached across readers, so one account's pages never show in another's.
-function useLoad(load) {
-  const run = useEffectEvent(load);
-  const [attempt, setAttempt] = useState(0);
-  const [state, setState] = useState({ attempt: -1, data: null, error: null });
-  useEffect(() => {
-    let active = true;
-    run().then(data => { if (active) setState({ attempt, data, error: null }); }, error => { if (active) setState({ attempt, data: null, error }); });
-    return () => { active = false; };
-  }, [attempt]);
-  const done = state.attempt === attempt;
-  return { data: state.data, error: done ? state.error : null, loading: !done && !state.data, retry: () => setAttempt(value => value + 1),
-    set: update => setState(previous => ({ ...previous, data: typeof update === "function" ? update(previous.data) : update })) };
-}
-
-const profileName = (person, handle) => person.display_name || `@${handle}`;
-
-function Failed({ children = "We couldn’t load this just now.", retry }) {
-  return <div className="bv-notice bv-notice--error"><p role="alert">{children}</p>{retry && <Button variant="secondary" onClick={retry}>Try again</Button>}</div>;
-}
-
-function NotFound({ page }) {
-  useEffect(() => { document.title = "Page not found · Bookvane"; }, []);
-  return page;
-}
 
 // A small cover for a list row in the 2:3 frame. A book with no artwork wears its bookcloth spine; with artwork, the
 // cover shows the typographic jacket while it loads. Wide enough that the jacket keeps its title.
@@ -56,116 +28,18 @@ function ListCover({ book }) {
   return <span className="bv-list-cover">{book.cover_image_url ? <BookCover book={{ ...book, authors: [] }} /> : <SpineBlock bookId={book.id} />}</span>;
 }
 
-// ---- the year, lists and account: shared by the hub and the public page ---------------------------------------
-
-function Identity({ person, handle, children }) {
-  return <header className="bv-profile-head"><PersonAvatar person={{ ...person, handle: person.handle || handle }} size="xl" />
-    <div className="bv-profile-id">{person.display_name ? <h1>{person.display_name}</h1> : handle ? <h1>@{handle}</h1> : <h1 className="bv-sr-only">Your profile</h1>}
-      {person.display_name && handle && <p className="bv-muted">@{handle}</p>}
-      {person.reading_since && <p className="bv-muted">Reading since {person.reading_since}</p>}
-      {person.bio && <p className="bv-profile-bio">{person.bio}</p>}</div>{children}</header>;
-}
-
-// The cards, the overview rows and the hub all read a list's artwork the same way.
-function listItems(item) {
-  // `previews` are [{ id, cover_image_url }] for up to four books, so a book wears its own cloth everywhere. Without
-  // them (an older payload) the covers stand in, and the slots up to the book count are spine blocks.
-  const covers = (item.covers || []).slice(0, 4).map((url, index) => ({ key: `${item.id}-${index}`, url }));
-  const fallback = [...covers, ...Array.from({ length: Math.max(0, Math.min(4, item.book_count) - covers.length) }, (_, index) => ({ key: `${item.id}-s${index}`, url: null }))];
-  return Array.isArray(item.previews) ? item.previews.slice(0, 4).map(book => ({ key: book.id, url: book.cover_image_url })) : fallback;
-}
-
-function ListMeta({ item, own }) {
-  const Icon = item.is_public ? Globe : Lock;
-  return <>{books(item.book_count)}{own && <><span aria-hidden="true"> · </span><Icon aria-hidden="true" />{item.is_public ? "shared" : "private"}</>}</>;
-}
-
-function ListCard({ item, to, own }) {
-  return <li><Link className="bv-list-card" to={to}><ListArt items={listItems(item)} />
-    <strong>{item.name}</strong>
-    <small><ListMeta item={item} own={own} /></small></Link></li>;
-}
-
-// Overview: up to three lists as rows (spine art, name, count and privacy), then a way to the Lists tab for the rest.
-function OverviewLists({ lists, own, linkFor, onSeeAll }) {
-  if (!Array.isArray(lists)) return null;
-  if (!lists.length) return own ? <section className="bv-profile-lists" aria-labelledby="bv-overview-lists"><h2 id="bv-overview-lists">Lists</h2><p className="bv-muted">Make a list for a series, a theme, or what to read on holiday.</p></section> : null;
-  return <section className="bv-profile-lists" aria-labelledby="bv-overview-lists"><h2 id="bv-overview-lists">Lists</h2>
-    <ul className="bv-list-rows">{lists.slice(0, 3).map(item => <li key={item.id}><Link className="bv-list-row" to={linkFor(item)}><ListArt compact items={listItems(item)} />
-      <span><strong>{item.name}</strong><small><ListMeta item={item} own={own} /></small></span></Link></li>)}</ul>
-    {lists.length > 3 && <Button variant="quiet" className="bv-link-button" onClick={onSeeAll}>See all lists</Button>}</section>;
-}
-
-function NewList() {
-  const navigate = useNavigate();
-  const [open, setOpen] = useState(false), [name, setName] = useState(""), [error, setError] = useState(""), [pending, setPending] = useState(false);
-  async function submit(event) {
-    event.preventDefault();
-    if (!name.trim()) return;
-    setPending(true); setError("");
-    try { const created = await createList(name.trim()); navigate(`/profile/lists/${created.id}`); } catch (requestError) {
-      setError(requestError?.detail?.code === "list_limit" ? "You’ve reached 50 lists." : "We couldn’t make that list. Please try again."); setPending(false);
-    }
-  }
-  if (!open) return <BlockButton kind="secondary" size="compact" onClick={() => setOpen(true)}>New list</BlockButton>;
-  return <form className="bv-new-list" onSubmit={submit} aria-busy={pending}>
-    <div className="bv-field"><label htmlFor="bv-new-list-name">List name</label><input id="bv-new-list-name" value={name} maxLength={80} autoFocus onChange={event => setName(event.target.value)} /></div>
-    {error && <p className="bv-field-error" role="alert">{error}</p>}
-    <div className="bv-form-actions"><Button type="submit" disabled={pending || !name.trim()}>Create list</Button><Button variant="quiet" disabled={pending} onClick={() => { setOpen(false); setError(""); }}>Cancel</Button></div>
-  </form>;
-}
-
-// ---- hub -------------------------------------------------------------------------------------------------------
-
-function Visibility({ profile, announce }) {
-  const { save } = useProfile();
-  const [asking, setAsking] = useState(false), [error, setError] = useState(""), [pending, setPending] = useState(false);
-  async function makePrivate() {
-    setPending(true); setError("");
-    try { await save({ profile_public: false }); announce("Your profile is now private."); } catch (requestError) { setError(saveMessage(requestError)); }
-    setPending(false);
-  }
-  const Icon = profile.profile_public ? Globe : Lock;
-  return <div className="bv-visibility-block"><div className="bv-visibility"><Icon aria-hidden="true" />
-    <span>{profile.profile_public ? "Anyone with your link can see your profile" : "Only you can see your profile"}</span>
-    <Button variant="quiet" className="bv-link-button bv-visibility-action" disabled={pending} onClick={profile.profile_public ? makePrivate : () => setAsking(true)}>{profile.profile_public ? "Make private" : "Make public"}</Button></div>
-    {profile.profile_public && profile.handle && <p className="bv-help">bookvane.me/u/{profile.handle}</p>}
-    {error && <p className="bv-field-error" role="alert">{error}</p>}
-    <MakePublicSheet profile={profile} open={asking} onClose={() => setAsking(false)} onPublic={() => announce("Your profile is now public.")} />
-  </div>;
-}
-
-function AccountSection() {
-  return <section className="bv-profile-account" aria-label="Settings">
-    <Link className="bv-account-link" to="/settings">Settings<ChevronRight aria-hidden="true" /></Link></section>;
-}
+// ---- the hub and the public page: one page, "Your bookcase" ----------------------------------------------------------------------
 
 export function ProfileHubPage() {
+  useNoIndex();
   const { profile, loading, failed, reload } = useProfile();
-  const stats = useLoad(getStats), lists = useLoad(getLists);
-  const [editing, setEditing] = useState(false), [announcement, setAnnouncement] = useState("");
-  if (failed) return <section className="bv-container"><div className="bv-profile"><Failed retry={reload}>We couldn’t load your profile.</Failed><AccountSection /></div></section>;
-  if (loading || !profile?.reading_since) return <section className="bv-container" aria-busy="true"><div className="bv-profile"><p role="status" className="bv-muted">Opening your profile…</p><AccountSection /></div></section>;
-  const listLink = item => `/profile/lists/${item.id}`;
-  return <section className="bv-container"><div className="bv-profile bv-profile--tabs">
-    <div className="bv-profile-top">
-      <Identity person={profile} handle={profile.handle}>
-        <div className="bv-profile-actions">
-          <Visibility profile={profile} announce={setAnnouncement} />
-          <BlockButton kind="secondary" onClick={() => setEditing(true)}>Edit profile</BlockButton>
-          {profile.profile_public && profile.handle && <ShareButton path={`/u/${profile.handle}`} title={profileName(profile, profile.handle)} text={`${profileName(profile, profile.handle)}'s reading on Bookvane`} />}
-        </div>
-      </Identity>
-      <EditProfileSheet profile={profile} open={editing} onClose={() => setEditing(false)} />
-      <p className="bv-sr-only" role="status" aria-live="polite">{announcement}</p>
-    </div>
-    <section className="bv-profile-lists" aria-labelledby="bv-lists-heading"><div className="bv-profile-lists-head"><h2 id="bv-lists-heading">Your lists</h2><NewList /></div>
-      {lists.error ? <Failed retry={lists.retry}>We couldn’t load your lists.</Failed> : Array.isArray(lists.data) && (lists.data.length
-        ? <ul className="bv-list-cards">{lists.data.map(item => <ListCard key={item.id} item={item} to={listLink(item)} own />)}</ul>
-        : <p className="bv-muted">Make a list for a series, a theme, or what to read on holiday.</p>)}</section>
-    {stats.error ? <Failed retry={stats.retry}>We couldn’t load your year.</Failed> : hasYearChart(stats.data) && <YearCard stats={stats.data} />}
-    <AccountSection />
-  </div></section>;
+  const lists = useLoad(getLists);
+  const feed = useBookcaseFeed(getBookcase);
+  if (failed) return <section className="bv-container"><div className="bv-profile"><OwnMenuBar /><Failed retry={reload}>We couldn’t load your profile.</Failed></div></section>;
+  if (loading || !profile?.reading_since) return <section className="bv-container"><ProfileSkeleton own colour={profile?.avatar_color} /></section>;
+  return <section className="bv-container"><ProfileScreen own person={profile} handle={profile.handle} counts={countsOf(profile, lists.data)} readingNow={readingNowOf(profile)}
+    lists={Array.isArray(lists.data) ? lists.data : undefined} listLink={item => `/profile/lists/${item.id}`} bookcase={feed} signedIn>
+    {lists.error && <Failed retry={lists.retry}>We couldn’t load your lists.</Failed>}</ProfileScreen></section>;
 }
 
 // ---- one list --------------------------------------------------------------------------------------------------
@@ -318,35 +192,21 @@ function GuestLine() {
 }
 
 export function PublicProfilePage({ handle: given, notFound }) {
-  const params = useParams(), handle = given || params.handle;
-  const { profile } = useProfile();
-  const [tab, setTab, switched] = useProfileTab();
+  useNoIndex();
+  const params = useParams(), handle = given || params.handle, auth = useAuth();
   const load = useLoad(() => getPublicProfile(handle));
   if (load.error) return load.error.status === 404 ? <NotFound page={notFound} /> : <section className="bv-container"><div className="bv-profile"><Failed retry={load.retry}>We couldn’t load this profile.</Failed></div></section>;
-  if (!load.data) return <section className="bv-container" aria-busy="true"><div className="bv-profile"><p role="status" className="bv-muted">Opening profile…</p></div></section>;
-  // A private profile now answers with its private card; until the bookcase page ships, it reads as before: not found.
-  if (load.data.private) return <NotFound page={notFound} />;
-  const page = load.data, own = profile?.handle === handle;
-  const listLink = item => `/u/${handle}/lists/${item.id}`;
-  // The year chart shows only once three books are finished this year (the same rule as Home and the owner's profile). Without it
-  // the Overview would hold nothing but lists, so there are no tabs: the lists show directly. With it, the Overview and Lists tabs stay.
-  const chart = hasYearChart(page.stats);
-  const listCards = page.lists.length > 0
-    ? <section className="bv-profile-lists" aria-labelledby="bv-lists-heading"><div className="bv-profile-lists-head"><h2 id="bv-lists-heading">Lists</h2></div>
-      <ul className="bv-list-cards">{page.lists.map(item => <ListCard key={item.id} item={item} to={listLink(item)} />)}</ul></section>
-    : <p className="bv-muted">No public lists yet.</p>;
-  return <section className="bv-container"><div className="bv-profile bv-profile--tabs">
-    <div className="bv-profile-top">
-      <Identity person={page} handle={handle}>{own && <p className="bv-help">This is how others see your profile.</p>}
-        <ShareButton path={`/u/${handle}`} title={profileName(page, handle)} text={`${profileName(page, handle)}'s reading on Bookvane`} /></Identity>
-      {chart && <TabBar value={tab} onChange={setTab} />}
-    </div>
-    {chart ? <TabPanel key={tab} value={tab} settle={switched}>
-      {tab === "overview" && <><YearCard stats={page.stats} own={false} /><OverviewLists lists={page.lists} own={false} linkFor={listLink} onSeeAll={() => setTab("lists")} /></>}
-      {tab === "lists" && listCards}
-    </TabPanel> : listCards}
-    <GuestLine />
-  </div></section>;
+  const page = load.data;
+  if (!page) return <section className="bv-container"><ProfileSkeleton /></section>;
+  if (page.private) return <section className="bv-container"><PrivateCard person={page} handle={page.handle || handle} signedIn={auth.isAuthenticated} /></section>;
+  return <section className="bv-container"><PublicBody page={page} handle={handle} signedIn={auth.isAuthenticated} /></section>;
+}
+
+// Mounted once the page has arrived, so the bookcase starts from the first 30 books that came with it.
+function PublicBody({ page, handle, signedIn }) {
+  const feed = useBookcaseFeed(offset => getPublicBookcase(handle, offset), page.bookcase || { books: [], total: 0 });
+  return <ProfileScreen person={page} handle={handle} counts={countsOf(page, page.lists)} readingNow={readingNowOf(page)} lists={page.lists || []}
+    listLink={item => `/u/${handle}/lists/${item.id}`} bookcase={feed} signedIn={signedIn} />;
 }
 
 export function PublicListPage({ notFound }) {

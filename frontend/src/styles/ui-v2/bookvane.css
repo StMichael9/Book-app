@@ -24,7 +24,7 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
   --bv-field-border: #7b887d;
   --bv-green: #28513f; --bv-on-green: #fffdf5; --bv-rust: #9c432d; --bv-danger: #9b2f32;
   --bv-band: #28513f; --bv-on-band: #f6efdf; --bv-band-muted: #c9d6c4;
-  --bv-shadow-sheet: 0 0 0 1px var(--bv-line), 0 1px 2px #3a2a1410, 0 2px 8px #3a2a140a; --bv-lift: 0 1px 2px #3a2a1412, 0 8px 24px #3a2a1414; --bv-shadow-cover: 0 1px 2px #0002, 0 6px 16px #2a1a0a1f;
+  --bv-shadow-sheet: 0 0 0 1px var(--bv-line), 0 1px 2px #3a2a1410, 0 2px 8px #3a2a140a; --bv-lift: 0 1px 2px #3a2a1412, 0 8px 24px #3a2a1414; --bv-shadow-cover: 0 1px 2px #0002, 0 6px 16px #2a1a0a1f; --bv-ledge: 0 6px 8px -6px #2a1a0a66;
   /* The old names, kept as aliases until every rule has moved to the new ones. */
   --bv-panel: var(--bv-sheet); --bv-wash: var(--bv-soft); --bv-hero: var(--bv-soft); --bv-soft-green: var(--bv-soft); --bv-shadow: var(--bv-lift);
   --bv-display: "Bookvane Caslon", Georgia, serif;
@@ -41,7 +41,7 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
   --bv-field-border: #8f8a81;
   --bv-green: #b9d3bf; --bv-on-green: #14201a; --bv-rust: #d9826c; --bv-danger: #f0a39e;
   --bv-band: #1d3a2d; --bv-on-band: #efe7d6; --bv-band-muted: #a9bfae;
-  --bv-shadow-sheet: 0 0 0 1px var(--bv-line); --bv-lift: 0 10px 30px #0000005c; --bv-shadow-cover: 0 1px 2px #0002, 0 6px 16px #2a1a0a1f;
+  --bv-shadow-sheet: 0 0 0 1px var(--bv-line); --bv-lift: 0 10px 30px #0000005c; --bv-shadow-cover: 0 1px 2px #0002, 0 6px 16px #2a1a0a1f; --bv-ledge: 0 6px 8px -6px #000c;
 }
 .bv-root *, .bv-root *::before, .bv-root *::after { box-sizing: border-box; }
 .bv-root main { flex: 1; min-width: 0; }

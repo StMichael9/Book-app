@@ -177,6 +177,7 @@ const test = base.extend({
       if (path === "/me/lists") return route.fulfill({ status: 200, json: [] });
       if (path === "/me/up-next" || path === "/me/stats") return reply(404, { detail: "Not found" }); // Home's optional blocks: pins and the year at a glance
       if (path === "/events") return route.fulfill({ status: 204, body: "" }); // the once-per-session visit count, sent only to signed-out visitors
+      if (path === "/me/bookcase") return route.fulfill({ status: 200, json: { on: false, pinned: false, pins_left: 3 } });
       if (path === "/me/loans" && route.request().method() === "GET") return route.fulfill({ status: 200, json: { items: [] } }); // My Books and Home ask for open loans; none here
       if (path === "/me/clubs") return route.fulfill({ status: 200, json: { items: [] } });
       if (path === "/me/for-you") return route.fulfill({ status: 200, json: { items: [], has_preferences: false } });
@@ -907,6 +908,21 @@ test("a pending progress save stays visible, and a saved one does not wait for t
     await expect(page.locator(".bvr-line")).toContainText("50%");
     expect(await page.evaluate(() => JSON.stringify({ ...localStorage }))).not.toContain("50%");
   } finally { releaseSave(); releaseWorkspace?.(); }
+});
+
+test("the finish moment offers one quiet Add to your profile, which becomes Remove from your profile as the undo", async ({ page, app }) => {
+  const calls = [];
+  await page.route("**/test-api/me/bookcase/books**", async route => { calls.push(`${route.request().method()} ${new URL(route.request().url()).pathname.replace("/test-api", "")}`); return route.fulfill({ status: route.request().method() === "DELETE" ? 204 : 200, json: { total: 1 } }); });
+  app.attempt.started_on = "2026-11-10";
+  await page.goto("/my-books/101");
+  await page.getByRole("button", { name: "Finish book", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "How was it?" })).toBeVisible();
+  await page.getByRole("button", { name: "Add to your profile" }).click();
+  await expect(page.getByRole("button", { name: "Remove from your profile" })).toBeVisible();
+  await page.getByRole("button", { name: "Remove from your profile" }).click();
+  await expect(page.getByRole("button", { name: "Add to your profile" })).toBeVisible();
+  expect(calls.map(call => call.split(" ")[0])).toEqual(["POST", "DELETE"]);
+  await expect(page.getByRole("dialog")).toHaveCount(0); // never a pop-up
 });
 
 test("Finish moves focus to the finish moment and it stays there", async ({ page, app }) => {

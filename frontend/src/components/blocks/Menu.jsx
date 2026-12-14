@@ -17,7 +17,7 @@ function MenuItems({ items, onPick }) {
   const list = ordered(items);
   return list.map((item, index) => <div key={item.id} role="none">
     {index > 0 && (item.divider || (item.danger && !list[index - 1].danger)) && <hr className="bvb-menu-divider" role="separator" />}
-    <button type="button" role="menuitem" className={`bvb-menu-item bvb-tap${item.danger ? " is-danger" : ""}`} onClick={() => onPick(item)}>
+    <button type="button" role={item.checkbox ? "menuitemcheckbox" : "menuitem"} aria-checked={item.checkbox ? Boolean(item.checked) : undefined} className={`bvb-menu-item bvb-tap${item.danger ? " is-danger" : ""}`} onClick={() => onPick(item)}>
       {item.detail ? <span className="bvb-menu-text"><span>{item.label}</span><small>{item.detail}</small></span> : item.label}</button>
   </div>);
 }
@@ -38,7 +38,7 @@ export function Menu({ label, items, title, clear = false, onBand = false }) {
   const popover = open && !phone;
   useEffect(() => {
     if (!popover) return undefined;
-    panel.current?.querySelector('[role="menuitem"]')?.focus({ preventScroll: true });
+    panel.current?.querySelector('[role^="menuitem"]')?.focus({ preventScroll: true });
     const away = event => { if (!panel.current?.contains(event.target) && !trigger.current?.contains(event.target)) setOpen(false); };
     document.addEventListener("pointerdown", away);
     return () => document.removeEventListener("pointerdown", away);
@@ -47,7 +47,7 @@ export function Menu({ label, items, title, clear = false, onBand = false }) {
     if (!popover) return;
     if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); close(); return; }
     if (event.key === "Tab") { setOpen(false); return; }
-    const entries = [...panel.current.querySelectorAll('[role="menuitem"]')], at = entries.indexOf(document.activeElement);
+    const entries = [...panel.current.querySelectorAll('[role^="menuitem"]')], at = entries.indexOf(document.activeElement);
     const next = { ArrowDown: (at + 1) % entries.length, ArrowUp: (at + entries.length - 1) % entries.length, Home: 0, End: entries.length - 1 }[event.key];
     if (next !== undefined) { event.preventDefault(); entries[next]?.focus(); }
   };
@@ -56,7 +56,7 @@ export function Menu({ label, items, title, clear = false, onBand = false }) {
     <Button ref={trigger} kind="icon" clear={clear} onBand={onBand} aria-label={label} aria-haspopup="menu" aria-expanded={open} aria-controls={popover ? id : undefined} onClick={() => setOpen(value => !value)}><MoreHorizontal aria-hidden="true" /></Button>
     {popover && <div ref={panel} id={id} className={`bvb-popover bvb-reveal bvb-reveal--rise${wide ? " bvb-popover--detail" : ""}`} role="menu" aria-label={label}><MenuItems items={items} onPick={pick} /></div>}
     {phone && <Sheet open={open} onClose={() => setOpen(false)} title={title || label} width="form">
-      <ListRows>{ordered(items).map(item => <ListRow key={item.id} full={Boolean(item.detail)} lead={item.icon && <RowIcon icon={item.icon} />} title={item.label} detail={item.detail} danger={item.danger} onClick={() => pick(item)} />)}</ListRows>
+      <ListRows>{ordered(items).map(item => <ListRow key={item.id} selected={item.checkbox ? Boolean(item.checked) : undefined} full={Boolean(item.detail)} lead={item.icon && <RowIcon icon={item.icon} />} title={item.label} detail={item.detail} danger={item.danger} onClick={() => pick(item)} />)}</ListRows>
     </Sheet>}
   </div>;
 }
