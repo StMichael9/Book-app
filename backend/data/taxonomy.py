@@ -259,6 +259,31 @@ def subject_map() -> dict[str, str]:
 
 SUBJECT_MAP = subject_map()
 MOOD_THEME_MAP = {_subject_key(alias): target for alias, target in MOOD_THEME_ALIASES.items()}
+# --- Drama needs a play signal (catalogue clean-up, 14 Dec) --------------------------------------------------------------------
+# Open Library adds the bare subject "Drama" (and one "Plays") to a novel for each stage or film adaptation, so Great Expectations,
+# Moby-Dick and Dracula read as Drama & plays. A play carries several play subjects; a novel carries one. `data.book_rules` and every
+# importer get this through `rank_genres`.
+PLAY_SUBJECTS_NEEDED = 3
+_PLAY_MARKER = re.compile(r"(?<![a-z0-9])(plays?|tragedies|tragedy|comedies|one act plays|stage plays|drama texts)(?![a-z0-9])")
+_FICTION_WORK = re.compile(r"(?<![a-z])(fiction|novels?|short stories|romance|fantasy|mystery|thrillers?|horror)(?![a-z])")
+_NOT_FICTION = re.compile(r"non[ -]?fiction")
+
+
+def play_subjects(keys) -> int:
+    """How many normalised subjects say plays, tragedies, comedies or drama texts (children's and motion-picture plays do not count)."""
+    return sum(1 for key in keys if _PLAY_MARKER.search(key) and "children" not in key and "motion picture" not in key)
+
+
+def is_fiction_work(keys) -> bool:
+    return any(_FICTION_WORK.search(key) and not _NOT_FICTION.search(key) for key in keys)
+
+
+def drama_is_real(keys) -> bool:
+    """Several play subjects, or at least one (or the bare "Drama") on a work with no novel or fiction subject at all."""
+    plays = play_subjects(keys)
+    return plays >= PLAY_SUBJECTS_NEEDED or (not is_fiction_work(keys) and (plays >= 1 or "drama" in keys))
+
+
 def _phrase(words) -> re.Pattern:
     return re.compile(r"(?<![a-z0-9])(?:" + "|".join(re.escape(word) for word in sorted(words, key=len, reverse=True))
                       + r")(?:s|es)?(?![a-z0-9])")
@@ -326,6 +351,8 @@ def rank_genres(subjects, mapping: dict[str, str] | None = None, first_year: int
             for genre in list(score):
                 if genre in _NONFICTION and (genre not in exact or genre == "history"):
                     del score[genre]
+    if mapping is None and "drama" in score and not drama_is_real(keys):
+        del score["drama"]
     if "young_adult" in score:
         score.pop("childrens", None)
     if first_year is not None and first_year >= CLASSICS_BEFORE:

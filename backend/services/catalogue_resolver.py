@@ -14,7 +14,7 @@ import requests
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from data import clean
+from data import book_rules, clean
 from database import settings
 from models import Author, Book, CatalogueSourceAlias, Edition, EditionISBN, book_authors
 
@@ -189,29 +189,60 @@ def _by_isbn(db: Session, isbn: str, title, author) -> Resolution:
     isbns = [valid for value in (edition.get("isbn_13") or []) if (valid := clean.isbn13(value))]
     isbns += [valid for value in (edition.get("isbn_10") or []) if (valid := clean.isbn10_to_13(value))]
     covers = work_json.get("covers") or edition.get("covers") or []
+    title = clean._text(work_json.get("title"))
+    # One search serves the typical length and edition years (one edition never decides them), the cover and the description.
+    docs = _search_docs(title, names[0]) if title and names else []
+    doc = next((item for item in docs if item["key"] == key), None)
     work = {"source_id": key, "title": clean._text(work_json.get("title")), "authors": names, "author_keys": author_keys,
             "description": _work_description(work_json),
             "cover_image_url": next((url for item in covers if (url := clean.cover_url(item))), None),
-            "published_year": clean.year(work_json.get("first_publish_date")) or clean.year(edition.get("publish_date")),
-            "page_count": clean.page_count(edition.get("number_of_pages")),
+            "published_year": book_rules.new_book_year(work_json, [_scanned(edition)], doc),
+            "page_count": _rule_pages(work_json, [_scanned(edition)], doc),
+            "_fallback_year": book_rules.fallback_year(work_json, [_scanned(edition)], doc),
+            "_fallback_pages": book_rules.fallback_pages([edition], doc),
             "isbns": list(dict.fromkeys([isbn, *isbns])), "edition_key": clean._text(edition.get("key")),
-            "subjects": [s for s in work_json.get("subjects") or [] if isinstance(s, str)]}
-    if work["title"] and names and (not work["description"] or not work["page_count"] or not work["cover_image_url"]
-                                    or not work["published_year"]):
-        docs = _search_docs(work["title"], names[0])  # one search serves the missing page count, cover and description
+            "subjects": [s for s in (doc or work_json).get("subject" if doc else "subjects") or [] if isinstance(s, str)][:100]}
+    if work["title"] and names:
         _fill_from_docs(work, docs, first=key)
         if not work["description"]:
             work["description"] = _description_from_siblings(work["title"], names[0], skip=key, docs=docs)
+    _fall_back(work)
     return Resolution(work=work, ol_description=work["description"], confidence="isbn")
+
+
+def _scanned(edition: dict) -> dict:
+    """The edition the reader scanned, for the rulebook: assumed English when it names no language (the catalogue is English-first;
+    the work's typical length from the search document wins whenever we have it)."""
+    return edition if edition.get("languages") else {**edition, "languages": [{"key": "/languages/eng"}]}
+
+
+def _rule_pages(work_json: dict | None, editions: list | None, doc: dict | None) -> int | None:
+    """The work's typical page count through the rulebook, or None when it is not trusted."""
+    fact = book_rules.work_pages(work_json, editions, doc)
+    return fact.value if fact.trusted else None
+
+
+def _fall_back(work: dict) -> None:
+    """A reader's book is never refused because the rulebook is unsure. A year or page count the rules could not trust falls back to
+    Open Library's own value (the scanned edition's, else the work's search result), and `review_facts` names the fields, so the gate
+    logs them for the clean-up and the weekly audit. Values the rules trusted are kept as they are."""
+    review = []
+    for field, fallback in (("published_year", "_fallback_year"), ("page_count", "_fallback_pages")):
+        value = work.pop(fallback, None)
+        if work.get(field) is None and value is not None:
+            work[field] = value
+            review.append(field)
+    if review:
+        work["review_facts"] = review
 
 
 def _fill_from_docs(work: dict, docs: list[dict], first: str | None = None) -> None:
     """Fill a missing page count, cover or year from the matching search results: the work's own result first, then
     its sibling works (same title and author). Open Library often records pages on only one of several works."""
     for doc in sorted(docs, key=lambda item: item["key"] != first):
-        work["page_count"] = work["page_count"] or clean.page_count(doc.get("number_of_pages_median"))
+        work["page_count"] = work["page_count"] or _rule_pages(None, None, doc)
         work["cover_image_url"] = work["cover_image_url"] or clean.cover_url(doc.get("cover_i"))
-        work["published_year"] = work["published_year"] or clean.year(doc.get("first_publish_year"))
+        work["published_year"] = work["published_year"] or book_rules.new_book_year(None, None, doc)
 
 
 def search_title(value: str) -> str:
@@ -226,7 +257,7 @@ def _search_docs(title: str, author: str) -> list[dict]:
     # author_names_match below still decides which results count.
     data = ol_get("/search.json", {"title": search_title(title), "author": surname(author) or author, "limit": 10,
                                    "fields": "key,title,author_name,author_key,first_publish_year,cover_i,"
-                                             "number_of_pages_median,isbn,subject"})
+                                             "number_of_pages_median,isbn,subject,publish_year,edition_count,language"})
     wanted = norm_title(title)
     return [doc for doc in (data or {}).get("docs", [])
             if isinstance(doc, dict) and clean.work_key(doc.get("key")) and norm_title(doc.get("title") or "") == wanted
@@ -261,10 +292,14 @@ def _by_search(db: Session, title: str, author: str) -> Resolution:
             "authors": [name for name in best.get("author_name") or [] if isinstance(name, str)],
             "author_keys": [key for k in best.get("author_key") or [] if (key := clean.author_key(k))],
             "description": description, "cover_image_url": clean.cover_url(best.get("cover_i")),
-            "published_year": clean.year(best.get("first_publish_year")),
-            "page_count": clean.page_count(best.get("number_of_pages_median")), "isbns": isbns, "edition_key": None,
-            "subjects": [s for s in best.get("subject") or [] if isinstance(s, str)][:100]}
+            "published_year": book_rules.new_book_year(None, None, best),
+            "page_count": _rule_pages(None, None, best), "isbns": isbns, "edition_key": None,
+            "_fallback_year": book_rules.fallback_year(None, None, best),
+            "_fallback_pages": book_rules.fallback_pages(None, best),
+            "subjects": [s for s in best.get("subject") or [] if isinstance(s, str)][:100],
+            "languages": [v for v in best.get("language") or [] if isinstance(v, str)]}
     _fill_from_docs(work, docs, first=best["key"])
+    _fall_back(work)
     return Resolution(work=work, ol_description=description, confidence="title_author")
 
 
@@ -307,23 +342,28 @@ def work_from_doc(doc: dict, record: dict | None) -> dict:
     def count(value):
         return value if isinstance(value, int) and not isinstance(value, bool) else 0
 
-    return {"source_id": doc["key"], "title": clean._text(doc.get("title")),
+    work = {"source_id": doc["key"], "title": clean._text(doc.get("title")),
             "authors": [name for name in doc.get("author_name") or [] if isinstance(name, str)],
             "author_keys": [key for k in doc.get("author_key") or [] if (key := clean.author_key(k))],
             "description": _work_description(record), "cover_image_url": clean.cover_url(doc.get("cover_i")),
-            "published_year": clean.year(doc.get("first_publish_year")),
-            "page_count": clean.page_count(doc.get("number_of_pages_median")) or (edition or {}).get("page_count"),
+            "published_year": book_rules.new_book_year(None, None, doc),
+            "page_count": _rule_pages(None, None, doc),
+            "_fallback_year": book_rules.fallback_year(None, None, doc),
+            "_fallback_pages": (edition or {}).get("page_count") or book_rules.fallback_pages(None, doc),
             "isbns": edition["isbns"] if edition else isbns, "edition_key": edition["key"] if edition else None,
             "english": english, "edition_titles": [edition["title"]] if edition and edition["title"] else [],
-            "edition_languages": ["eng"] if edition else [],
+            "edition_languages": ["eng"] if edition else [], "languages": languages,
             "subjects": [s for s in doc.get("subject") or [] if isinstance(s, str)][:100],
             "popularity": round(popularity_score(count(doc.get("readinglog_count")), count(doc.get("ratings_count"))), 4)}
+    _fall_back(work)
+    return work
 
 
 def search_doc(key: str, timeout: float | None = None) -> dict | None:
     data = ol_get("/search.json", {"q": f"key:{key}", "limit": 1, "fields":
                                    "key,title,author_name,author_key,first_publish_year,cover_i,number_of_pages_median,"
-                                   "isbn,subject,readinglog_count,ratings_count"}, timeout=timeout)
+                                   "isbn,subject,readinglog_count,ratings_count,publish_year,edition_count,language"},
+                  **({"timeout": timeout} if timeout else {}))
     return next((doc for doc in (data or {}).get("docs", []) if isinstance(doc, dict) and doc.get("key") == key), None)
 
 
