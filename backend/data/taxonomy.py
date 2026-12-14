@@ -284,7 +284,12 @@ def _is_fiction(key: str) -> bool:
 
 
 def genres_for_subjects(subjects, mapping: dict[str, str] | None = None, first_year: int | None = None) -> list[str]:
-    """The genres of one book from its Open Library subjects: a genre needs one strong exact alias or two partial hits
+    """The best-supported genres, at most MAX_GENRES_PER_BOOK (see `rank_genres` for the rules)."""
+    return rank_genres(subjects, mapping, first_year)[:MAX_GENRES_PER_BOOK]
+
+
+def rank_genres(subjects, mapping: dict[str, str] | None = None, first_year: int | None = None) -> list[str]:
+    """Every genre the subjects support, best first (`data.book_rules` filters this list, then keeps three). The genres of one book from its Open Library subjects: a genre needs one strong exact alias or two partial hits
     (whole words only). Bare noisy subjects (WEAK_SUBJECTS) add at most one hit per genre between them and never carry a genre
     alone: it also needs one non-weak partial hit. On a fiction book a nonfiction genre needs a strong exact alias, partial
     hits are not enough, and `history` is never kept (a novel set in the past is historical fiction). Young adult wins over
@@ -328,7 +333,7 @@ def genres_for_subjects(subjects, mapping: dict[str, str] | None = None, first_y
     if solid & score.keys():          # generic theme words alone never add a genre to a book that already has a better-backed one
         score = {genre: value for genre, value in score.items() if genre in solid}
     order = {key: index for index, key in enumerate(GENRE_KEYS)}
-    return [genre for genre, _ in sorted(score.items(), key=lambda item: (-item[1], order.get(item[0], 99)))][:MAX_GENRES_PER_BOOK]
+    return [genre for genre, _ in sorted(score.items(), key=lambda item: (-item[1], order.get(item[0], 99)))]
 
 
 def genre_label(key: str | None) -> str | None:
