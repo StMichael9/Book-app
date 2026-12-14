@@ -66,7 +66,7 @@ function VisitorMenu({ name, share }) {
 
 // One page for the reader and their visitors (the visitor's has no controls). `own` is the reader looking at their own profile page (/profile);
 // `visitor` is anyone looking at /u/{handle}, the owner included.
-export function ProfileScreen({ own = false, person, handle, counts, readingNow = [], lists, listLink, bookcase, signedIn, selfView = false, back, children }) {
+export function ProfileScreen({ own = false, person, handle, counts, readingNow = [], lists, listLink, bookcase, signedIn, back, children }) {
   const { profile, save, reload } = useProfile();
   const navigate = useNavigate();
   const [sheet, setSheet] = useState(null), [announce, setAnnounce] = useState(""), [error, setError] = useState(""), [shareAfter, setShareAfter] = useState(false);
@@ -94,7 +94,6 @@ export function ProfileScreen({ own = false, person, handle, counts, readingNow 
       {counts && <Counts counts={counts} own={own} />}
       <h1 className="bvp-name">{name || "Your profile"}</h1>
       {person.bio && <p className="bvp-bio">{person.bio}</p>}
-      {selfView && <p className="bv-help bvp-self">This is how others see your profile.</p>}
       <div className="bvp-top">
         <span className="bvp-dhandle">{headline}</span>
         {own && <><Button kind="secondary" size="compact" onClick={() => setSheet("edit")}>Edit profile</Button>

@@ -204,10 +204,9 @@ export function PublicProfilePage({ handle: given, notFound }) {
 
 // Mounted once the page has arrived, so the bookcase starts from the first 30 books that came with it.
 function PublicBody({ page, handle, signedIn }) {
-  const { profile } = useProfile();
   const feed = useBookcaseFeed(offset => getPublicBookcase(handle, offset), page.bookcase || { books: [], total: 0 });
   return <ProfileScreen person={page} handle={handle} counts={countsOf(page, page.lists)} readingNow={readingNowOf(page)} lists={page.lists || []}
-    listLink={item => `/u/${handle}/lists/${item.id}`} bookcase={feed} signedIn={signedIn} selfView={profile?.handle === handle} />;
+    listLink={item => `/u/${handle}/lists/${item.id}`} bookcase={feed} signedIn={signedIn} />;
 }
 
 export function PublicListPage({ notFound }) {

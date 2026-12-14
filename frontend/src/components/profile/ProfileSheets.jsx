@@ -109,7 +109,8 @@ function ShareForm({ profile, onDone, onPublic }) {
     if (handle !== saved && !HANDLE.test(handle)) { setChanging(true); setError(HANDLE_ERROR); return; }
     setPending(true); setError("");
     try { await save({ ...(handle !== saved ? { handle } : {}), profile_public: true }); onPublic(); onDone(); } catch (requestError) {
-      if (requestError?.detail?.code === "handle_required") setChanging(true); else setError(saveMessage(requestError));
+      if (String(requestError?.detail?.code || "").startsWith("handle_")) setChanging(true);
+      setError(saveMessage(requestError));
       setPending(false);
     }
   }
@@ -117,7 +118,6 @@ function ShareForm({ profile, onDone, onPublic }) {
   return <Sheet open onClose={() => !pending && onDone()} title="Share your profile?" primary={{ label: "Make public and share", busy: pending, props: { disabled: suggesting, onClick: submit } }}>
     <p>Anyone with your link will see:</p>
     <ListRows>{FACTS.map(([Icon, text]) => <ListRow key={text} full lead={<RowIcon icon={Icon} />} title={text} />)}</ListRows>
-    {handle && <p className="bv-handle-link">Your link: bookvane.me/u/{handle}{!changing && <Button variant="quiet" className="bv-link-button" onClick={() => setChanging(true)}>Change</Button>}</p>}
     {changing && <HandleField id="bv-public-handle" value={handle} error={handleError} status={status} onChange={value => { setHandle(value); setError(""); }} />}
     {error && !handleError && <p className="bv-field-error" role="alert">{error}</p>}
   </Sheet>;

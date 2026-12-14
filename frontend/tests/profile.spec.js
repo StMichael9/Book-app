@@ -540,7 +540,7 @@ test("a missing or private public page shows the not-found page with its own tab
   await expect(page).toHaveTitle("Page not found · Bookvane");
   app.profile.handle = "ada"; app.profile.profile_public = true;
   await page.goto("/u/ada");
-  await expect(page.getByText("This is how others see your profile.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Ada Reader", level: 1 })).toBeVisible(); // the owner sees what visitors see: the page itself says nothing more
   await expect(page.getByRole("link", { name: "Start your own shelf" })).toHaveCount(0);
 });
 
@@ -771,7 +771,8 @@ test("Share profile on a private profile asks first; Make public and share makes
   const sheet = page.getByRole("dialog", { name: "Share your profile?" });
   await expect(sheet.getByText("Anyone with your link will see:")).toBeVisible();
   for (const line of ["Your name, bio and lists you've shared", "The books you've added, and what you're reading now", "How many books you've read this year", "Never your notes, ratings, dates, private lists or the rest of My Books"]) await expect(sheet.getByText(line)).toBeVisible();
-  await expect(sheet.getByText("Your link: bookvane.me/u/st-michael")).toBeVisible();
+  await expect(sheet.getByText(/bookvane\.me\/u\//)).toHaveCount(0); // no printed address; the suggested handle is used and Edit profile changes it
+  await expect(sheet.getByRole("button", { name: "Change" })).toHaveCount(0);
   expect(sent(app, "PATCH", "/me/profile")).toHaveLength(0);
   await sheet.getByRole("button", { name: "Make public and share" }).click();
   await expect(sheet).toBeHidden();
@@ -823,7 +824,7 @@ test("Show what I'm reading is a switch in Edit profile that saves at once, apar
   await expect(toggle).not.toBeChecked();
 });
 
-test("a visitor sees the same page without the owner's controls; the owner opening their own link is told so", async ({ page, app }) => {
+test("a visitor sees the same page without the owner's controls, and the owner opening their own link sees the same", async ({ page, app }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/u/ada");
   await expect(page.getByRole("heading", { name: "Ada Reader", level: 1 })).toBeVisible();
@@ -835,7 +836,7 @@ test("a visitor sees the same page without the owner's controls; the owner openi
   await expect(page.getByText("This is how others see your profile.")).toHaveCount(0);
   app.profile.handle = "ada";
   await page.reload();
-  await expect(page.getByText("This is how others see your profile.")).toBeVisible();
+  await expect(page.getByText("This is how others see your profile.")).toHaveCount(0);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
 });
 

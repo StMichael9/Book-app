@@ -99,6 +99,10 @@ for (const [theme, width, height] of VARIANTS) {
     test(`profile, a visitor ${suffix}`, async ({ page }) => { await open(page, "/u/ada", "Ada Reader"); await shoot(page, "visitor", width, theme); });
   });
   test.describe(() => {
+    test.use({ scene: { reading: true } });
+    test(`profile, tap the ring: Reading now ${suffix}`, async ({ page }) => { await open(page, "/profile", "Ada Reader"); await page.getByRole("button", { name: "Reading now" }).click(); const sheet = page.getByRole("dialog", { name: "Reading now" }); await settle(page, sheet); await shoot(page, "sheet-reading-now", width, theme, sheet); });
+  });
+  test.describe(() => {
     test.use({ scene: { guest: true } });
     test(`profile, signed out ${suffix}`, async ({ page }) => { await open(page, "/u/ada", "Ada Reader"); await shoot(page, "signed-out", width, theme); });
   });
