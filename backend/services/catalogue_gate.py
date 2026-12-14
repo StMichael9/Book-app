@@ -174,6 +174,10 @@ def promote(db: Session, work: dict) -> int:
         book.authors.append(author)
     db.flush()
     db.execute(book_authors.update().where(book_authors.c.book_id == book.id).values(source_managed=True))
+    if work.get("review_facts"):
+        # Stored with Open Library's own value because the rulebook was unsure: the clean-up and the weekly audit look again.
+        db.add(CatalogueImportIssue(run_id=None, code="review_facts", source_id=work["source_id"],
+                                    detail=",".join(work["review_facts"])))
     edition_key = work.get("edition_key")
     if edition_key and re.fullmatch(r"/books/OL[0-9]+M", edition_key) and not db.scalar(
             select(Edition.id).where(Edition.source_id == edition_key)):

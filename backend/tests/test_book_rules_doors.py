@@ -74,10 +74,32 @@ def test_the_search_result_door_uses_the_same_rules(app_modules):
         assert work["published_year"] == year and low <= work["page_count"] <= high, slug
 
 
-def test_the_untrusted_year_is_left_out_not_guessed(app_modules):
+def test_an_untrusted_year_never_refuses_the_book_and_is_flagged_for_review(app_modules):
     from services import catalogue_resolver as resolver
-    data = fixture("middlemarch")                      # Open Library says 1800: nothing corroborates it
-    assert resolver.work_from_doc(data["doc"], data["work"])["published_year"] is None
+    data = fixture("middlemarch")                      # Open Library says 1800, a placeholder nothing corroborates
+    work = resolver.work_from_doc(data["doc"], data["work"])
+    assert work["published_year"] == 1871 and work["review_facts"] == ["published_year"]   # the rulebook's suggestion, never 1800
+    assert "_fallback_year" not in work and "_fallback_pages" not in work
+
+
+def test_a_readers_scan_with_untrusted_pages_still_adds_the_book_and_logs_it(db_session, monkeypatch):
+    from models import Book, CatalogueImportIssue
+    from services import catalogue_gate as gate
+    work = run_isbn_door(db_session, monkeypatch, "the-little-prince",          # its length is not trusted by the rules
+                         {"key": "/books/OL3M", "number_of_pages": 96, "publish_date": "2000", "isbn_13": ["9780000000002"]})
+    assert work["page_count"] == 96 and "page_count" in work["review_facts"]
+    accepted = gate.vet(db_session, work)
+    assert isinstance(accepted, gate.Accepted), accepted
+    book_id = gate.promote(db_session, accepted.work)
+    assert db_session.get(Book, book_id).page_count == 96
+    logged = db_session.query(CatalogueImportIssue).filter_by(code="review_facts").all()
+    assert [row.detail for row in logged] and "page_count" in logged[-1].detail
+
+
+def test_trusted_facts_are_not_flagged(db_session, monkeypatch):
+    work = run_isbn_door(db_session, monkeypatch, "great-expectations",
+                         {"key": "/books/OL1M", "number_of_pages": 72, "publish_date": "1950", "isbn_13": ["9780000000002"]})
+    assert "review_facts" not in work
 
 
 # --- the gate: held, logged with a reason, never promoted ----------------------------------------------------------------------

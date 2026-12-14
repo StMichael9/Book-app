@@ -198,12 +198,15 @@ def _by_isbn(db: Session, isbn: str, title, author) -> Resolution:
             "cover_image_url": next((url for item in covers if (url := clean.cover_url(item))), None),
             "published_year": book_rules.new_book_year(work_json, [_scanned(edition)], doc),
             "page_count": _rule_pages(work_json, [_scanned(edition)], doc),
+            "_fallback_year": _fallback_year(work_json, [_scanned(edition)], doc, clean.year(edition.get("publish_date"))),
+            "_fallback_pages": clean.page_count(edition.get("number_of_pages")) or clean.page_count((doc or {}).get("number_of_pages_median")),
             "isbns": list(dict.fromkeys([isbn, *isbns])), "edition_key": clean._text(edition.get("key")),
             "subjects": [s for s in (doc or work_json).get("subject" if doc else "subjects") or [] if isinstance(s, str)][:100]}
     if work["title"] and names:
         _fill_from_docs(work, docs, first=key)
         if not work["description"]:
             work["description"] = _description_from_siblings(work["title"], names[0], skip=key, docs=docs)
+    _fall_back(work)
     return Resolution(work=work, ol_description=work["description"], confidence="isbn")
 
 
@@ -217,6 +220,32 @@ def _rule_pages(work_json: dict | None, editions: list | None, doc: dict | None)
     """The work's typical page count through the rulebook, or None when it is not trusted."""
     fact = book_rules.work_pages(work_json, editions, doc)
     return fact.value if fact.trusted else None
+
+
+def _fallback_year(work_json: dict | None, editions: list | None, doc: dict | None, edition_year: int | None = None) -> int | None:
+    """A year for a reader's book when the rules could not trust one: the rulebook's own suggestion (where the editions cluster),
+    else the scanned edition's date, else Open Library's year unless it is a bare placeholder century (1800, 1900)."""
+    fact = book_rules.work_year(work_json, editions, doc)
+    if fact.suggestion:
+        return fact.suggestion
+    if edition_year:
+        return edition_year
+    raw = clean.year((doc or {}).get("first_publish_year"))
+    return raw if raw and raw % 100 else None
+
+
+def _fall_back(work: dict) -> None:
+    """A reader's book is never refused because the rulebook is unsure. A year or page count the rules could not trust falls back to
+    Open Library's own value (the scanned edition's, else the work's search result), and `review_facts` names the fields, so the gate
+    logs them for the clean-up and the weekly audit. Values the rules trusted are kept as they are."""
+    review = []
+    for field, fallback in (("published_year", "_fallback_year"), ("page_count", "_fallback_pages")):
+        value = work.pop(fallback, None)
+        if work.get(field) is None and value is not None:
+            work[field] = value
+            review.append(field)
+    if review:
+        work["review_facts"] = review
 
 
 def _fill_from_docs(work: dict, docs: list[dict], first: str | None = None) -> None:
@@ -277,9 +306,12 @@ def _by_search(db: Session, title: str, author: str) -> Resolution:
             "description": description, "cover_image_url": clean.cover_url(best.get("cover_i")),
             "published_year": book_rules.new_book_year(None, None, best),
             "page_count": _rule_pages(None, None, best), "isbns": isbns, "edition_key": None,
+            "_fallback_year": _fallback_year(None, None, best),
+            "_fallback_pages": clean.page_count(best.get("number_of_pages_median")),
             "subjects": [s for s in best.get("subject") or [] if isinstance(s, str)][:100],
             "languages": [v for v in best.get("language") or [] if isinstance(v, str)]}
     _fill_from_docs(work, docs, first=best["key"])
+    _fall_back(work)
     return Resolution(work=work, ol_description=description, confidence="title_author")
 
 
@@ -322,17 +354,21 @@ def work_from_doc(doc: dict, record: dict | None) -> dict:
     def count(value):
         return value if isinstance(value, int) and not isinstance(value, bool) else 0
 
-    return {"source_id": doc["key"], "title": clean._text(doc.get("title")),
+    work = {"source_id": doc["key"], "title": clean._text(doc.get("title")),
             "authors": [name for name in doc.get("author_name") or [] if isinstance(name, str)],
             "author_keys": [key for k in doc.get("author_key") or [] if (key := clean.author_key(k))],
             "description": _work_description(record), "cover_image_url": clean.cover_url(doc.get("cover_i")),
             "published_year": book_rules.new_book_year(None, None, doc),
-            "page_count": _rule_pages(None, None, doc) or (edition or {}).get("page_count"),
+            "page_count": _rule_pages(None, None, doc),
+            "_fallback_year": _fallback_year(None, None, doc),
+            "_fallback_pages": (edition or {}).get("page_count") or clean.page_count(doc.get("number_of_pages_median")),
             "isbns": edition["isbns"] if edition else isbns, "edition_key": edition["key"] if edition else None,
             "english": english, "edition_titles": [edition["title"]] if edition and edition["title"] else [],
             "edition_languages": ["eng"] if edition else [], "languages": languages,
             "subjects": [s for s in doc.get("subject") or [] if isinstance(s, str)][:100],
             "popularity": round(popularity_score(count(doc.get("readinglog_count")), count(doc.get("ratings_count"))), 4)}
+    _fall_back(work)
+    return work
 
 
 def search_doc(key: str, timeout: float | None = None) -> dict | None:
