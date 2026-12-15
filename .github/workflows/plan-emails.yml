@@ -1,0 +1,34 @@
+name: Plan emails (daily)
+
+# Calls the API's service-key endpoint, which sends the due plan emails: purchase confirmations, yearly renewal notices (15-30 days ahead),
+# the yearly reminder to every subscriber, and paid clubs' meeting and checkpoint reminders. Each is sent once; at most 90 a run.
+# Off until the repository variable PLAN_EMAILS is 'on' (a manual run is off too, so nothing is ever sent by accident). Needs the secret
+# ADMIN_API_KEY and the variable BOOKVANE_API. The answer is counts only.
+on:
+  schedule:
+    - cron: "45 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bookvane-plan-emails
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: catalogue-health
+    if: ${{ vars.PLAN_EMAILS == 'on' }}
+    env:
+      BOOKVANE_API: ${{ vars.BOOKVANE_API }}
+      ADMIN_API_KEY: ${{ secrets.ADMIN_API_KEY }}
+    steps:
+      - name: Send the due plan emails
+        run: |
+          [[ "$BOOKVANE_API" =~ ^https://[A-Za-z0-9.-]+$ ]] || { echo "::error::BOOKVANE_API is not set to an https origin"; exit 1; }
+          [[ -n "$ADMIN_API_KEY" ]] || { echo "::error::ADMIN_API_KEY is not set"; exit 1; }
+          curl --fail-with-body --silent --show-error --retry 2 --retry-delay 5 -X POST \
+            -H "X-Admin-Key: $ADMIN_API_KEY" "$BOOKVANE_API/admin/send-plan-emails" | tee -a "$GITHUB_STEP_SUMMARY"
