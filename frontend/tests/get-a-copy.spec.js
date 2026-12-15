@@ -48,8 +48,8 @@ for (const signedIn of [false, true]) {
     expect((await link.getAttribute("rel")).split(" ").sort()).toEqual(["noopener", "sponsored"]);
     await expect(link.locator("svg")).toHaveCount(1);
     expect(await link.evaluate(node => getComputedStyle(node).borderTopWidth)).toBe("1px");   // the outline pill
-    await expect(page.getByText("We may earn a small commission at no cost to you.")).toBeVisible();
-    await expect(page.getByText("Bookvane may earn a small commission.")).toHaveCount(0);
+    await expect(page.getByText("Bookvane may earn a small commission, at no cost to you.", { exact: true })).toBeVisible();     // one note everywhere (15 Dec)
+    await expect(page.getByText("We may earn a small commission at no cost to you.")).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Get a copy" })).toBeVisible();
   });
 }
@@ -75,7 +75,7 @@ test("My Books cards carry no Bookshop link on any shelf, and neither does Disco
   await mock(page, { signedIn: true });
   await page.goto(`${WITH_ID}/my-books?status=want`);
   await expect(page.getByText(/Copy fixture \d/).filter({ visible: true }).first()).toBeVisible();
-  await expect(page.getByRole("link", { name: /Find on Bookshop/ })).toHaveCount(0);
+  await expect(page.locator('a[href*="bookshop.org"]')).toHaveCount(0);
   for (const facet of ["want", "owned", "reading", "finished"]) {
     await page.goto(`${WITH_ID}/my-books?status=${facet}`);
     await expect(page.getByText(/Copy fixture \d/).first()).toBeVisible();
