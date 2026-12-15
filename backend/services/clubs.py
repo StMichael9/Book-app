@@ -98,9 +98,24 @@ def member_of(db: Session, club_id: int, user: User, *, lock: bool = False) -> C
     return row
 
 
+def is_mod(db: Session, club_id: int, member: ClubMember, plan: str | None = None) -> bool:
+    """Owner: always. Co-organizer (admin): only while the club is on a paid plan; on free their powers pause (the role is kept, so paying
+    again brings them back with nothing rewritten). Only an admin costs a plan lookup."""
+    if member.role == "owner":
+        return True
+    if member.role != "admin":
+        return False
+    return entitlements.is_paid(entitlements.club_plan(db, club_id) if plan is None else plan)
+
+
+def acting_role(db: Session, club_id: int, member: ClubMember, plan: str | None = None) -> str:
+    """The role a member acts with: a paused co-organizer acts as a member."""
+    return "member" if member.role == "admin" and not is_mod(db, club_id, member, plan) else member.role
+
+
 def moderator(db: Session, club_id: int, user: User) -> ClubMember:
     row = member_of(db, club_id, user)
-    if row.role not in MODS:
+    if not is_mod(db, club_id, row):
         raise fail(403, "moderators_only")
     return row
 
@@ -336,7 +351,8 @@ def detail(db: Session, club_id: int, user: User, touch: bool = True) -> dict:
     progress = _progress_by_book(db, user.id, ({current[0].book_id} if current else set()) | {g.book_id for g in groups})
     next_cp = _next_unreached(checkpoints.get(current[0].id, []), progress[current[0].book_id], current[1]) if current else None
     result = {"id": club.id, "name": club.name, "description": club.description, "color": club.color, "created_at": club.created_at,
-              "me": {"role": me.role, "share_progress": me.share_progress,
+              "me": {"role": acting_role(db, club_id, me, plan), "role_paused": me.role == "admin" and not entitlements.is_paid(plan),
+                     "share_progress": me.share_progress,
                      "progress": progress[current[0].book_id]["live"] if current else None},
               "member_count": count, "club_plus": entitlements.is_paid(plan), "plan": plan, "plan_cap": PLAN_CAPS[plan],
               "member_limit": shown_size(club, plan), "size_choices": list(SIZE_CHOICES[plan]), "effective_cap": cap,
@@ -350,10 +366,10 @@ def detail(db: Session, club_id: int, user: User, touch: bool = True) -> dict:
     sharing = list(db.scalars(select(ClubMember.user_id).where(ClubMember.club_id == club_id, ClubMember.share_progress.is_(True))))
     target = _club_next_checkpoint(checkpoints.get(current[0].id, []), _now().date()) if current else None
     big = current is not None and len(sharing) > DENSITY_FROM
-    found = _sharing_attempts(db, sharing, current[0].book_id) if current and sharing and (big or (target is not None and me.role in MODS)) else {}
+    found = _sharing_attempts(db, sharing, current[0].book_id) if current and sharing and (big or (target is not None and is_mod(db, club_id, me, plan))) else {}
     if big:
         result["progress_summary"] = _progress_summary(found, sharing, current[1], target)
-    if me.role in MODS:
+    if is_mod(db, club_id, me, plan):
         result["pulse"] = _pulse(count, result["next_meeting"], current, sharing, found, target)
     now = _now()
     if touch and (me.last_seen_at is None or me.last_seen_at <= now - SEEN_EVERY):      # opening the club is the one write, at most once a minute
@@ -475,7 +491,9 @@ def members(db: Session, club_id: int, user: User) -> list[dict]:
     progress = _progress_rows(db, sharing, book_id)
     patrons = entitlements.patron_ids(db, [m.user_id for m, _ in rows])
     rsvps = club_meetings.member_rsvps(db, club_id)
+    paused = any(m.role == "admin" for m, _ in rows) and not entitlements.is_paid(entitlements.club_plan(db, club_id))
     return [{"user_id": m.user_id, "name": _name(display_name), "initials": _initials(display_name), "role": m.role,
+             "role_paused": paused and m.role == "admin",
              "joined_at": m.joined_at, "patron": m.user_id in patrons, "me": m.user_id == user.id, "rsvp": rsvps.get(m.user_id),
              "shares_progress": m.share_progress,
              "progress": progress.get(m.user_id) if (m.share_progress or m.user_id == user.id) else None} for m, display_name in rows]
@@ -495,6 +513,8 @@ def change_role(db: Session, club_id: int, user: User, target_id, role: str) -> 
     target = member_of(db, club_id, target_id)
     if target.role == "owner":
         raise fail(409, "owner_role_fixed")
+    if role == "admin" and target.role != "admin" and not entitlements.is_paid(entitlements.club_plan(db, club_id)):
+        raise fail(409, "plan_required")                # co-organizers come with Club Plus and Club Large; making one a member is always allowed
     target.role = role
     db.commit()
     return {"role": target.role}
@@ -955,7 +975,7 @@ def list_posts(db: Session, club_id: int, user: User, club_book_id: int, before:
                     .where(ClubBook.id == club_book_id, ClubBook.club_id == club_id)).first()
     if cb is None:
         raise HTTPException(404, detail="Club book not found")
-    mod = me.role in MODS
+    mod = is_mod(db, club_id, me)
     reply = aliased(ClubPost)
     live_reply = select(reply.id).where(reply.parent_id == ClubPost.id, reply.deleted_at.is_(None), *([] if mod else [reply.hidden_at.is_(None)])).exists()
     query = (_author_rows(club_id).where(ClubPost.club_book_id == club_book_id, ClubPost.parent_id.is_(None), or_(ClubPost.deleted_at.is_(None), live_reply))
@@ -1003,7 +1023,7 @@ def _readable_parent(db: Session, club_id: int, user: User, post_id: int, *, loc
     if row is None:
         raise HTTPException(404, detail="Post not found")
     post, book_id, page_count = row
-    if not _readable(post, user.id, me.role in MODS, viewer_progress(db, user.id, book_id), page_count):
+    if not _readable(post, user.id, is_mod(db, club_id, me), viewer_progress(db, user.id, book_id), page_count):
         raise HTTPException(404, detail="Post not found")
     return post, me
 
@@ -1013,7 +1033,7 @@ def list_replies(db: Session, club_id: int, user: User, post_id: int, after: int
     post, me = _readable_parent(db, club_id, user, post_id, allow_deleted=True)
     if post.parent_id is not None:
         raise HTTPException(404, detail="Post not found")
-    mod = me.role in MODS
+    mod = is_mod(db, club_id, me)
     query = _author_rows(club_id).where(ClubPost.parent_id == post_id, ClubPost.deleted_at.is_(None)).order_by(ClubPost.id).limit(limit + 1)
     if not mod:
         query = query.where(ClubPost.hidden_at.is_(None))
@@ -1084,7 +1104,7 @@ def _soft_delete(post: ClubPost) -> None:
 def delete_post(db: Session, club_id: int, user: User, post_id: int) -> None:
     me = member_of(db, club_id, user)
     post = _post(db, club_id, post_id)
-    if post.user_id != user.id and me.role not in MODS:
+    if post.user_id != user.id and not is_mod(db, club_id, me):
         raise fail(403, "not_allowed")
     _soft_delete(post)
     db.commit()
