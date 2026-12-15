@@ -188,7 +188,7 @@
 .bv-root .bv-dialog.bvb-sheet[open] { opacity: 1; transform: none; animation: none; }
 @starting-style { .bv-root .bv-dialog.bvb-sheet[open] { opacity: 0; transform: translateY(var(--bv-space-2)); } }
 /* A sheet body that scrolls gets the thin, quiet bar, never the native one with arrow buttons. */
-.bv-root .bv-dialog.bvb-sheet { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--bv-ink) 25%, transparent) transparent; }
+.bv-root .bv-dialog.bvb-sheet { scrollbar-width: thin; scrollbar-color: var(--bv-scrollbar-thumb) transparent; }
 .bv-root .bv-dialog.bvb-sheet.bvb-sheet--list { width: min(var(--bv-sheet-list), calc(100% - var(--bv-space-10))); }
 .bv-root .bv-dialog.bvb-sheet::backdrop { background: color-mix(in srgb, var(--bv-ink) 45%, transparent); transition: opacity var(--bv-dur-move) var(--bv-ease); }
 .bv-root .bv-dialog.bvb-sheet::before { content: none; }

@@ -196,10 +196,9 @@
 .bv-root .bv-profile-back-actions { display: inline-flex; align-items: center; gap: 12px; }
 .bv-root .bv-share-list svg { width: 18px; height: 18px; }
 .bv-root .bv-share-error { margin: 0 8px; padding: 6px 10px; }
-/* The reader's avatar keeps its own colour everywhere (the same avatar as on their profile). On the green band a cream ring
-   outlines it, so it never melts into the band, whatever its colour. */
-.bv-root .bv-header--band:not(.is-collapsed) .bv-header-avatar .bvb-avatar,
-.bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-header-avatar .bvb-avatar { box-shadow: 0 0 0 2px var(--bv-on-band); }
+/* The reader's avatar keeps its own colour everywhere (the same avatar as on their profile), with the same soft outline in the bar's own text colour (--bv-bar-ink) on every page, so a green avatar never melts into the green band. */
+.bv-root .bv-mobile-nav { --bv-bar-ink: var(--bv-ink); }
+.bv-root :is(.bv-header-avatar, .bv-mobile-nav) .bvb-avatar { box-shadow: 0 0 0 var(--bv-avatar-outline-w) color-mix(in srgb, var(--bv-bar-ink) var(--bv-avatar-outline-strength), transparent); }
 .bv-root .bv-mobile-nav .bvb-avatar svg { width: 44%; height: 44%; }
 
 /* The link field (HandleField): the Text Field block with its status lines and help under it. */

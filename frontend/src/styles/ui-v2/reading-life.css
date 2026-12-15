@@ -1,6 +1,6 @@
 /* Your reading life: a private page of plain figures, a spine shelf and a few quiet cards. No goals, streaks or red. */
 .bv-root .bv-life { padding-bottom: 56px; }
-.bv-root .bv-life-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 28px 0 8px; flex-wrap: wrap; }
+.bv-root .bv-life-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: var(--bv-page-top) 0 8px; flex-wrap: wrap; }
 .bv-root .bv-life-head h1 { margin: 0; font-family: var(--bv-display); font-size: var(--bv-fs-page); line-height: 1.1; }
 .bv-root .bv-life-head p { margin: 6px 0 0; }
 .bv-root .bv-life-switch { min-width: 0; max-width: 100%; }
