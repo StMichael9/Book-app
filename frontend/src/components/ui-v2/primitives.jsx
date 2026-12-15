@@ -52,11 +52,7 @@ function Jacket({ book, className = "", ...props }) {
   </div>;
 }
 
-// `disclosure={false}`: the caller shows the commission line once for the whole row.
-export function GetACopy({ book, disclosure = true }) {
-  const url = bookshopAffiliateUrl(book);
-  return url ? <p className="bv-get-copy-quiet"><a href={url} target="_blank" rel="noopener noreferrer sponsored" onClick={() => trackEvent("get_copy_click", { placement: "want_card" })} aria-label={`Get a copy of ${book.title}, opens Bookshop.org in a new tab`}>Get a copy <ExternalLink aria-hidden="true" /></a>{disclosure && <small>Bookvane may earn a small commission.</small>}</p> : null;
-}
+export { GetACopy } from "./GetACopy.jsx";
 
 export function EnglishTitle({ book }) {
   const text = englishTitle(book);
@@ -261,14 +257,14 @@ export function BookCard({ book, priority, buyUrl, preview = false, saveMark = f
     <EnglishTitle book={book} />
     <p className="bv-author"><AuthorLinks authors={book.authors} /></p>
     {!preview && <ShelfActions book={book} compact mark={saveMark} />}
-    {buyUrl && <a className="bv-buy-link" href={buyUrl} target="_blank" rel="noopener noreferrer sponsored" onClick={() => trackEvent("get_copy_click", { placement: "want_card" })}>Find on Bookshop <ArrowRight aria-hidden="true" /></a>}
+    {buyUrl && <a className="bv-buy-link" href={buyUrl} target="_blank" rel="noopener noreferrer sponsored" onClick={() => trackEvent("get_copy_click", { placement: "want_card" })} aria-label={`Get a copy of ${book.title}, opens Bookshop.org in a new tab`}>Get a copy <ExternalLink aria-hidden="true" /></a>}
   </article>;
 }
 
 export function BookGrid({ books, bookshop = false, preview = false }) {
   const hasAffiliate = bookshop && books.some((book) => bookshopAffiliateUrl(book));
   return <><ShelfNote><div className="bv-book-grid">{books.map((book, index) => <BookCard key={book.id} book={book} priority={index < 5} preview={preview} buyUrl={bookshop ? bookshopAffiliateUrl(book) : null} />)}</div></ShelfNote>
-    {hasAffiliate && <p className="bv-help">Bookshop links are affiliate links. Bookvane may earn a commission if you purchase through them.</p>}</>;
+    {hasAffiliate && <p className="bv-help">Bookvane may earn a small commission, at no cost to you.</p>}</>;
 }
 
 // A page's real heading with skeletons where its data will go, for the moments before the page itself can render.

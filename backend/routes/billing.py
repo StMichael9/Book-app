@@ -17,23 +17,42 @@ MAX_WEBHOOK_BYTES = 1_000_000
 
 class CheckoutRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    product: Literal["patron", "club_plus"]
+    product: Literal["patron", "club_plus", "club_large"]
     interval: Literal["month", "year"]
     club_id: int | None = Field(default=None, ge=1)
+    us_buyer: bool = False          # the buyer confirmed they are in the US (US only at launch); checkout refuses without it
+
+
+class PortalRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    cancel: int | None = Field(default=None, ge=1)          # an entitlement id: open the portal straight at cancelling it
+
+
+class SwitchRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    product: Literal["club_plus", "club_large"]
+    interval: Literal["month", "year"]
 
 
 @router.post("/me/billing/checkout")
 @limiter.limit("10/minute")
 def start_checkout(request: Request, data: CheckoutRequest, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     """The Stripe Checkout address for this product. Only a club's owner can buy Club Plus for it."""
-    return billing.checkout(db, current_user, data.product, data.interval, data.club_id)
+    return billing.checkout(db, current_user, data.product, data.interval, data.club_id, data.us_buyer)
 
 
 @router.post("/me/billing/portal")
 @limiter.limit("10/minute")
-def open_portal(request: Request, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+def open_portal(request: Request, data: PortalRequest | None = None, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     """The Stripe billing portal (manage, cancel, update the card). Needs a Stripe customer, i.e. a first checkout."""
-    return billing.portal(db, current_user)
+    return billing.portal(db, current_user, data.cancel if data else None)
+
+
+@router.post("/me/billing/club/{club_id}/switch")
+@limiter.limit("10/minute")
+def switch_club_plan(request: Request, club_id: int, data: SwitchRequest, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Club Plus <-> Club Large on the club's own subscription (owner who pays only)."""
+    return billing.switch_club_plan(db, current_user, club_id, data.product, data.interval)
 
 
 @router.get("/me/billing")

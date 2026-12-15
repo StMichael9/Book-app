@@ -12,6 +12,6 @@ export default function GetACopyBlock({ book, heading = true }) {
     {heading && <h2>Get a copy</h2>}
     <div className="bv-copy-links"><a className="bv-copy-link bv-copy-link--pill" href={url} target="_blank" rel="sponsored noopener"
       onClick={() => trackEvent("get_copy_click", { placement: "bookshop" })}><span>Bookshop.org</span><ExternalLink aria-hidden="true" /><span className="bv-sr-only"> (opens in a new tab)</span></a></div>
-    <p className="bv-copy-note">We may earn a small commission at no cost to you.</p>
+    <p className="bv-copy-note">Bookvane may earn a small commission, at no cost to you.</p>
   </div>;
 }

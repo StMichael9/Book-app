@@ -30,15 +30,13 @@ class ClubUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=80)
     description: str | None = Field(default=None, max_length=500)
     color: str | None = COLOR
-    member_limit: int | None = Field(default=None, ge=2, le=25)
+    member_limit: int | None = Field(default=None, ge=2, le=1000)     # one of the plan's sizes (409 size_not_in_plan); null = the plan's limit
     vote_closes_at: AwareDatetime | None = None             # null clears it; the range is checked by the service (422 invalid_vote_deadline)
 
     @model_validator(mode="after")
     def name_not_null(self):
         if "name" in self.model_fields_set and self.name is None:
             raise ValueError("A name is required")
-        if "member_limit" in self.model_fields_set and self.member_limit is None:
-            raise ValueError("A member limit is a number from 2 to 25")
         return self
 
 

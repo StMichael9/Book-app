@@ -1,9 +1,9 @@
 """Free book clubs (T78A): private, invite-only groups with spoiler-safe discussion.
 
 - Nothing here is public. A club, its members, its posts and its books are visible to its members only (anyone else gets a 404).
-- Free up to FREE_CAP members; a live Club Plus subscription (services.entitlements.club_plus) lifts the cap. The owner may set a smaller
-  size (`member_limit`, 2 to 25). If Plus lapses or the limit is lowered nobody is removed: new joins simply pause while the club is at or
-  over its cap (`effective_cap`).
+- Each plan has a member cap (PLAN_CAPS: free 10, Club Plus 100, Club Large none; services.entitlements.club_plan). The owner may pick a
+  smaller size from the plan's SIZE_CHOICES (`member_limit`; NULL means "the plan's limit"). If a plan lapses or the size is lowered nobody
+  is removed: new joins simply pause while the club is at or over its cap (`effective_cap`).
 - Discussion is spoiler-safe: a post is anchored at the page or percent it is about (by default the poster's own progress) and a
   member who has not reached it sees only a locked stub ("Unlocks at p. 140"). Progress comes from the member's OWN readings of the
   book; nobody's progress is shown to others unless that member opted in.
@@ -30,7 +30,10 @@ from services import entitlements
 from services.event_counts import record_event
 from services.profile import initials, validate_display_name
 
-FREE_CAP = 25
+FREE_CAP = 10
+PLUS_CAP = 100
+PLAN_CAPS = {"free": FREE_CAP, "plus": PLUS_CAP, "large": None}          # None: no limit
+SIZE_CHOICES = {"free": (5, 10), "plus": (10, 25, 50, 100), "large": (10, 25, 50, 100, None)}     # Michael, 15 Dec
 MAX_OWNED = 10
 MAX_BOOKS = 50
 MAX_CHECKPOINTS = 20
@@ -95,9 +98,24 @@ def member_of(db: Session, club_id: int, user: User, *, lock: bool = False) -> C
     return row
 
 
+def is_mod(db: Session, club_id: int, member: ClubMember, plan: str | None = None) -> bool:
+    """Owner: always. Co-organizer (admin): only while the club is on a paid plan; on free their powers pause (the role is kept, so paying
+    again brings them back with nothing rewritten). Only an admin costs a plan lookup."""
+    if member.role == "owner":
+        return True
+    if member.role != "admin":
+        return False
+    return entitlements.is_paid(entitlements.club_plan(db, club_id) if plan is None else plan)
+
+
+def acting_role(db: Session, club_id: int, member: ClubMember, plan: str | None = None) -> str:
+    """The role a member acts with: a paused co-organizer acts as a member."""
+    return "member" if member.role == "admin" and not is_mod(db, club_id, member, plan) else member.role
+
+
 def moderator(db: Session, club_id: int, user: User) -> ClubMember:
     row = member_of(db, club_id, user)
-    if row.role not in MODS:
+    if not is_mod(db, club_id, row):
         raise fail(403, "moderators_only")
     return row
 
@@ -106,18 +124,27 @@ def _member_count(db: Session, club_id: int) -> int:
     return db.scalar(select(func.count()).select_from(ClubMember).where(ClubMember.club_id == club_id)) or 0
 
 
-def effective_cap(db: Session, club: Club, plus: bool | None = None) -> int | None:
-    """How many members this club may have: the owner's limit, or the plan's cap when the limit is left at the top (25). None means no
-    limit (Club Plus). This is the one place that decides it, so a bigger plan cap later is a one-line change."""
-    if club.member_limit < FREE_CAP:
-        return club.member_limit
-    plus = entitlements.club_plus(db, club.id) if plus is None else plus
-    return None if plus else FREE_CAP
+def effective_cap(db: Session, club: Club, plan: str | None = None) -> int | None:
+    """How many members this club may have: the owner's size, capped by the plan (NULL size: the plan's cap). None means no limit (Club
+    Large). This is the one place that decides it."""
+    plan = entitlements.club_plan(db, club.id) if plan is None else plan
+    cap = PLAN_CAPS[plan]
+    if club.member_limit is None:
+        return cap
+    return club.member_limit if cap is None else min(club.member_limit, cap)
 
 
-def _full(db: Session, club: Club, count: int | None = None, plus: bool | None = None) -> bool:
+def shown_size(club: Club, plan: str) -> int | None:
+    """The size the owner sees picked: their own size within the plan's cap, else the plan's cap (None: no limit)."""
+    cap = PLAN_CAPS[plan]
+    if club.member_limit is None:
+        return cap
+    return club.member_limit if cap is None else min(club.member_limit, cap)
+
+
+def _full(db: Session, club: Club, count: int | None = None, plan: str | None = None) -> bool:
     count = _member_count(db, club.id) if count is None else count
-    cap = effective_cap(db, club, plus)
+    cap = effective_cap(db, club, plan)
     return cap is not None and count >= cap
 
 
@@ -134,7 +161,7 @@ def create_club(db: Session, user: User, name: str, description: str | None, col
     db.add(ClubMember(club_id=club.id, user_id=user.id, role="owner"))
     db.commit()
     _count(db, "club_created")
-    return {"id": club.id, "name": club.name, "description": club.description, "color": club.color, "role": "owner", "member_count": 1, "member_limit": club.member_limit}
+    return {"id": club.id, "name": club.name, "description": club.description, "color": club.color, "role": "owner", "member_count": 1, "member_limit": FREE_CAP}
 
 
 def _best_progress(rows) -> dict:
@@ -312,8 +339,8 @@ def detail(db: Session, club_id: int, user: User, touch: bool = True) -> dict:
     club = db.get(Club, club_id)
     club_meetings.close_if_due(db, club_id, club.vote_closes_at)           # a vote whose deadline has passed closes on the first look
     count = _member_count(db, club_id)
-    plus = entitlements.club_plus(db, club_id)
-    cap = effective_cap(db, club, plus)
+    plan = entitlements.club_plan(db, club_id)
+    cap = effective_cap(db, club, plan)
     authors = (select(func.coalesce(func.array_agg(aggregate_order_by(Author.name, book_authors.c.author_id)), text("ARRAY[]::text[]")))
                .select_from(book_authors.join(Author)).where(book_authors.c.book_id == Book.id).correlate(Book).scalar_subquery())
     books = db.execute(select(ClubBook, Book.title, Book.cover_image_url, Book.page_count, authors).join(Book, Book.id == ClubBook.book_id)
@@ -324,9 +351,11 @@ def detail(db: Session, club_id: int, user: User, touch: bool = True) -> dict:
     progress = _progress_by_book(db, user.id, ({current[0].book_id} if current else set()) | {g.book_id for g in groups})
     next_cp = _next_unreached(checkpoints.get(current[0].id, []), progress[current[0].book_id], current[1]) if current else None
     result = {"id": club.id, "name": club.name, "description": club.description, "color": club.color, "created_at": club.created_at,
-              "me": {"role": me.role, "share_progress": me.share_progress,
+              "me": {"role": acting_role(db, club_id, me, plan), "role_paused": me.role == "admin" and not entitlements.is_paid(plan),
+                     "share_progress": me.share_progress,
                      "progress": progress[current[0].book_id]["live"] if current else None},
-              "member_count": count, "club_plus": plus, "member_limit": club.member_limit, "effective_cap": cap,
+              "member_count": count, "club_plus": entitlements.is_paid(plan), "plan": plan, "plan_cap": PLAN_CAPS[plan],
+              "member_limit": shown_size(club, plan), "size_choices": list(SIZE_CHOICES[plan]), "effective_cap": cap,
               "cap": {"free_limit": FREE_CAP, "full": cap is not None and count >= cap},
               "new_posts": _unlocked_counts(groups, progress).get(club_id, 0), "checkpoint_due_soon": _due_soon(next_cp, _now().date()),
               "vote_closes_at": club.vote_closes_at,
@@ -337,10 +366,10 @@ def detail(db: Session, club_id: int, user: User, touch: bool = True) -> dict:
     sharing = list(db.scalars(select(ClubMember.user_id).where(ClubMember.club_id == club_id, ClubMember.share_progress.is_(True))))
     target = _club_next_checkpoint(checkpoints.get(current[0].id, []), _now().date()) if current else None
     big = current is not None and len(sharing) > DENSITY_FROM
-    found = _sharing_attempts(db, sharing, current[0].book_id) if current and sharing and (big or (target is not None and me.role in MODS)) else {}
+    found = _sharing_attempts(db, sharing, current[0].book_id) if current and sharing and (big or (target is not None and is_mod(db, club_id, me, plan))) else {}
     if big:
         result["progress_summary"] = _progress_summary(found, sharing, current[1], target)
-    if me.role in MODS:
+    if is_mod(db, club_id, me, plan):
         result["pulse"] = _pulse(count, result["next_meeting"], current, sharing, found, target)
     now = _now()
     if touch and (me.last_seen_at is None or me.last_seen_at <= now - SEEN_EVERY):      # opening the club is the one write, at most once a minute
@@ -402,6 +431,12 @@ def update_club(db: Session, club_id: int, user: User, changes: dict) -> dict:
     if "member_limit" in changes and me.role != "owner":
         raise fail(403, "owner_only")                   # only the owner sets the size; admins may edit the rest
     club = db.get(Club, club_id)
+    if "member_limit" in changes:
+        plan = entitlements.club_plan(db, club_id)
+        if changes["member_limit"] not in SIZE_CHOICES[plan] and changes["member_limit"] is not None:
+            raise fail(409, "size_not_in_plan")
+        if changes["member_limit"] == PLAN_CAPS[plan]:
+            changes = {**changes, "member_limit": None}         # the plan's top size is stored as "the plan's limit"
     deadline = changes.get("vote_closes_at")
     if deadline is not None and not _now() < deadline <= _now() + MAX_VOTE_AHEAD:
         raise fail(422, "invalid_vote_deadline")
@@ -409,15 +444,16 @@ def update_club(db: Session, club_id: int, user: User, changes: dict) -> dict:
         if key in changes:
             setattr(club, key, changes[key] if key in ("name", "member_limit", "vote_closes_at") else (changes[key] or None))      # lowering the limit never removes anyone
     db.commit()
-    return {"id": club.id, "name": club.name, "description": club.description, "color": club.color, "member_limit": club.member_limit,
-            "vote_closes_at": club.vote_closes_at}
+    plan = entitlements.club_plan(db, club_id)
+    return {"id": club.id, "name": club.name, "description": club.description, "color": club.color, "member_limit": shown_size(club, plan),
+            "plan": plan, "vote_closes_at": club.vote_closes_at}
 
 
 def delete_club(db: Session, club_id: int, user: User) -> None:
     me = member_of(db, club_id, user)
     if me.role != "owner":
         raise fail(403, "owner_only")
-    if entitlements.club_plus(db, club_id):
+    if entitlements.is_paid(entitlements.club_plan(db, club_id)):
         raise fail(409, "cancel_club_plus_first")
     try:
         db.delete(db.get(Club, club_id))
@@ -455,7 +491,9 @@ def members(db: Session, club_id: int, user: User) -> list[dict]:
     progress = _progress_rows(db, sharing, book_id)
     patrons = entitlements.patron_ids(db, [m.user_id for m, _ in rows])
     rsvps = club_meetings.member_rsvps(db, club_id)
+    paused = any(m.role == "admin" for m, _ in rows) and not entitlements.is_paid(entitlements.club_plan(db, club_id))
     return [{"user_id": m.user_id, "name": _name(display_name), "initials": _initials(display_name), "role": m.role,
+             "role_paused": paused and m.role == "admin",
              "joined_at": m.joined_at, "patron": m.user_id in patrons, "me": m.user_id == user.id, "rsvp": rsvps.get(m.user_id),
              "shares_progress": m.share_progress,
              "progress": progress.get(m.user_id) if (m.share_progress or m.user_id == user.id) else None} for m, display_name in rows]
@@ -475,6 +513,8 @@ def change_role(db: Session, club_id: int, user: User, target_id, role: str) -> 
     target = member_of(db, club_id, target_id)
     if target.role == "owner":
         raise fail(409, "owner_role_fixed")
+    if role == "admin" and target.role != "admin" and not entitlements.is_paid(entitlements.club_plan(db, club_id)):
+        raise fail(409, "plan_required")                # co-organizers come with Club Plus and Club Large; making one a member is always allowed
     target.role = role
     db.commit()
     return {"role": target.role}
@@ -664,8 +704,9 @@ def _preview(db: Session, invite: ClubInvite) -> dict:
                .select_from(book_authors.join(Author)).where(book_authors.c.book_id == Book.id).correlate(Book).scalar_subquery())
     current = db.execute(select(Book.id, Book.title, Book.cover_image_url, authors).join(ClubBook, ClubBook.book_id == Book.id)
                          .where(ClubBook.club_id == club.id, ClubBook.status == "current").order_by(ClubBook.id).limit(1)).first()
-    return {"name": club.name, "description": club.description, "color": club.color, "member_count": count, "full": _full(db, club, count),
-            "member_limit": club.member_limit, "effective_cap": effective_cap(db, club), "owner_name": owner_name or "A reader",
+    plan = entitlements.club_plan(db, club.id)
+    return {"name": club.name, "description": club.description, "color": club.color, "member_count": count, "full": _full(db, club, count, plan),
+            "member_limit": shown_size(club, plan), "effective_cap": effective_cap(db, club, plan), "owner_name": owner_name or "A reader",
             "current_book": {"book_id": current[0], "title": current[1], "cover_image_url": current[2], "authors": list(current[3] or [])} if current else None,
             "next_meeting": club_meetings.next_meeting_preview(db, club.id)}
 
@@ -934,7 +975,7 @@ def list_posts(db: Session, club_id: int, user: User, club_book_id: int, before:
                     .where(ClubBook.id == club_book_id, ClubBook.club_id == club_id)).first()
     if cb is None:
         raise HTTPException(404, detail="Club book not found")
-    mod = me.role in MODS
+    mod = is_mod(db, club_id, me)
     reply = aliased(ClubPost)
     live_reply = select(reply.id).where(reply.parent_id == ClubPost.id, reply.deleted_at.is_(None), *([] if mod else [reply.hidden_at.is_(None)])).exists()
     query = (_author_rows(club_id).where(ClubPost.club_book_id == club_book_id, ClubPost.parent_id.is_(None), or_(ClubPost.deleted_at.is_(None), live_reply))
@@ -982,7 +1023,7 @@ def _readable_parent(db: Session, club_id: int, user: User, post_id: int, *, loc
     if row is None:
         raise HTTPException(404, detail="Post not found")
     post, book_id, page_count = row
-    if not _readable(post, user.id, me.role in MODS, viewer_progress(db, user.id, book_id), page_count):
+    if not _readable(post, user.id, is_mod(db, club_id, me), viewer_progress(db, user.id, book_id), page_count):
         raise HTTPException(404, detail="Post not found")
     return post, me
 
@@ -992,7 +1033,7 @@ def list_replies(db: Session, club_id: int, user: User, post_id: int, after: int
     post, me = _readable_parent(db, club_id, user, post_id, allow_deleted=True)
     if post.parent_id is not None:
         raise HTTPException(404, detail="Post not found")
-    mod = me.role in MODS
+    mod = is_mod(db, club_id, me)
     query = _author_rows(club_id).where(ClubPost.parent_id == post_id, ClubPost.deleted_at.is_(None)).order_by(ClubPost.id).limit(limit + 1)
     if not mod:
         query = query.where(ClubPost.hidden_at.is_(None))
@@ -1063,7 +1104,7 @@ def _soft_delete(post: ClubPost) -> None:
 def delete_post(db: Session, club_id: int, user: User, post_id: int) -> None:
     me = member_of(db, club_id, user)
     post = _post(db, club_id, post_id)
-    if post.user_id != user.id and me.role not in MODS:
+    if post.user_id != user.id and not is_mod(db, club_id, me):
         raise fail(403, "not_allowed")
     _soft_delete(post)
     db.commit()

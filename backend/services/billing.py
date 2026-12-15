@@ -16,16 +16,26 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from database import settings
-from models import BillingCustomer, BillingEvent, Entitlement, User
+from models import BillingConsent, BillingCustomer, BillingEvent, Entitlement, User
 from services import entitlements
 from services.event_counts import record_event
 
 log = logging.getLogger("bookvane.billing")
 
-PRODUCTS = ("patron", "club_plus")
+PRODUCTS = ("patron", "club_plus", "club_large")
+CLUB_PRODUCTS = ("club_plus", "club_large")
 INTERVALS = ("month", "year")
 STATUS = {"active": "active", "trialing": "trialing", "past_due": "past_due", "unpaid": "past_due",
           "canceled": "canceled", "incomplete_expired": "canceled", "paused": "canceled"}       # 'incomplete' is not entitled yet
+
+
+TRIAL_DAYS = 30                       # one 30-day trial per club, on its first plan, no card needed (Michael, 15 Dec)
+FOUNDING_PATRONS = 50                 # $3.99 a month for life, monthly only
+FOUNDING_CLUBS = 20                   # $48 a year, Club Plus yearly only, given when a club first pays
+NAMES = {"patron": "Patron", "club_plus": "Club Plus", "club_large": "Club Large"}
+CENTS = {("patron", "month"): 499, ("patron", "year"): 4900, ("club_plus", "month"): 800, ("club_plus", "year"): 7200,
+         ("club_large", "month"): 1500, ("club_large", "year"): 14400}     # what the renewal line states; Stripe's prices must match
+FOUNDING_CENTS = {("patron", "month"): 399, ("club_plus", "year"): 4800}
 
 
 def fail(status: int, code: str) -> HTTPException:
@@ -46,9 +56,36 @@ class StripeGateway:
         import stripe
         return stripe.checkout.Session.create(mode="subscription", api_key=self._key(), **kwargs)["url"]
 
-    def create_portal_session(self, *, customer: str, return_url: str) -> str:
+    def create_portal_session(self, *, customer: str, return_url: str, flow_data: dict | None = None) -> str:
         import stripe
-        return stripe.billing_portal.Session.create(customer=customer, return_url=return_url, api_key=self._key())["url"]
+        extra = {"flow_data": flow_data} if flow_data else {}
+        return stripe.billing_portal.Session.create(customer=customer, return_url=return_url, api_key=self._key(), **extra)["url"]
+
+    def switch_price(self, subscription_id: str, price: str) -> None:
+        """Move a subscription to another price (Club Plus <-> Club Large): the same subscription, prorated, never a second one."""
+        import stripe
+        sub = stripe.Subscription.retrieve(subscription_id, api_key=self._key())
+        stripe.Subscription.modify(subscription_id, items=[{"id": sub["items"]["data"][0]["id"], "price": price}],
+                                   proration_behavior="create_prorations", api_key=self._key())
+
+    def paid_invoices(self, subscription_id: str) -> int:
+        import stripe
+        return sum(1 for inv in stripe.Invoice.list(subscription=subscription_id, status="paid", limit=5, api_key=self._key())["data"] if inv.get("amount_paid"))
+
+    def add_founding_discount(self, invoice_id: str, subscription_id: str, coupon: str) -> None:
+        """The founding club price on this (draft) invoice and on the subscription, so every renewal keeps it."""
+        import stripe
+        stripe.Invoice.modify(invoice_id, discounts=[{"coupon": coupon}], api_key=self._key())
+        stripe.Subscription.modify(subscription_id, discounts=[{"coupon": coupon}], api_key=self._key())
+
+    def cancel_and_refund(self, subscription_id: str) -> None:
+        """Cancel at once and refund anything already paid (a purchase from outside the US)."""
+        import stripe
+        stripe.Subscription.cancel(subscription_id, api_key=self._key())
+        for invoice in stripe.Invoice.list(subscription=subscription_id, limit=3, api_key=self._key())["data"]:
+            intent = invoice.get("payment_intent")
+            if invoice.get("amount_paid") and intent:
+                stripe.Refund.create(payment_intent=intent if isinstance(intent, str) else intent["id"], api_key=self._key())
 
     def retrieve_subscription(self, subscription_id: str) -> dict:
         import stripe
@@ -72,9 +109,35 @@ def configured() -> bool:
     return bool(settings.stripe_secret_key and settings.stripe_webhook_secret)
 
 
+def is_admin(user: User) -> bool:
+    return user.email.casefold() in {item.strip().casefold() for item in settings.admin_emails.split(",") if item.strip()}
+
+
+def can_buy(user: User) -> bool:
+    """Until go-live (BILLING_PUBLIC) only admins can buy or open billing; everyone else sees nothing (404)."""
+    return settings.billing_public or is_admin(user)
+
+
+def _gate(user: User) -> None:
+    if not can_buy(user):
+        raise HTTPException(404, detail="Not found")
+
+
+def _dollars(cents: int) -> str:
+    return f"${cents // 100}" if cents % 100 == 0 else f"${cents / 100:.2f}"
+
+
+def renewal_line(product: str, interval: str, *, trial: bool = False, founding: bool = False) -> str:
+    """The renewal terms shown next to the pay button (launch rules D2). Draft wording, for Michael's approval at Gate A."""
+    cents = FOUNDING_CENTS[(product, interval)] if founding else CENTS[(product, interval)]
+    terms = f"{NAMES[product]} renews every {interval} at {_dollars(cents)} USD plus tax until you cancel. Cancel any time in Settings."
+    return f"Free for {TRIAL_DAYS} days, no card needed. If you add a card, {terms}" if trial else terms
+
+
 def price_for(product: str, interval: str) -> str | None:
     return {("patron", "month"): settings.stripe_price_patron_month, ("patron", "year"): settings.stripe_price_patron_year,
-            ("club_plus", "month"): settings.stripe_price_clubplus_month, ("club_plus", "year"): settings.stripe_price_clubplus_year}[(product, interval)]
+            ("club_plus", "month"): settings.stripe_price_clubplus_month, ("club_plus", "year"): settings.stripe_price_clubplus_year,
+            ("club_large", "month"): settings.stripe_price_clublarge_month, ("club_large", "year"): settings.stripe_price_clublarge_year}[(product, interval)]
 
 
 def _product_by_price(price_id: str | None) -> str | None:
@@ -121,49 +184,129 @@ def _customer(db: Session, user: User) -> str:
     return db.get(BillingCustomer, user.id).stripe_customer_id
 
 
-def checkout(db: Session, user: User, product: str, interval: str, club_id: int | None) -> dict:
+def _trial_eligible(db: Session, club_id: int) -> bool:
+    """One trial per club, ever, whichever plan it starts on: only a club that has never had a plan row."""
+    return db.scalar(select(Entitlement.id).where(Entitlement.club_id == club_id).limit(1)) is None
+
+
+def _founding_patron(db: Session, user: User, interval: str) -> str | None:
+    coupon = settings.stripe_coupon_founding_patron
+    if not coupon or interval != "month":
+        return None
+    if db.scalar(select(Entitlement.id).where(Entitlement.user_id == user.id, Entitlement.kind == "patron").limit(1)) is not None:
+        return None                                                   # a returning Patron pays the normal price
+    taken = db.scalar(select(func.count()).select_from(Entitlement).where(Entitlement.kind == "patron", Entitlement.founding.is_(True))) or 0
+    return coupon if taken < FOUNDING_PATRONS else None
+
+
+def checkout(db: Session, user: User, product: str, interval: str, club_id: int | None, us_buyer: bool = False) -> dict:
+    _gate(user)
     if not configured():
         raise fail(503, "billing_not_configured")
+    if not us_buyer:
+        raise fail(422, "us_only")                                    # US buyers only at launch (launch rules B2)
     price = price_for(product, interval)
     if not price:
         raise fail(503, "price_not_configured")
+    trial = False
     if product == "patron":
         if club_id is not None:
             raise fail(422, "club_id_not_allowed")
         if entitlements.is_patron(db, user):
             raise fail(409, "already_subscribed")
+        coupon = _founding_patron(db, user, interval)
     else:
         if club_id is None:
             raise fail(422, "club_id_required")
         if not _owns_club(db, user.id, club_id):
             raise HTTPException(404, detail="Club not found")
-        if entitlements.club_plus(db, club_id):
-            raise fail(409, "already_subscribed")
+        if entitlements.is_paid(entitlements.club_plan(db, club_id)):
+            raise fail(409, "already_subscribed")          # one live club plan per club; Plus <-> Large is a switch, not a second plan
+        trial = _trial_eligible(db, club_id)
+        coupon = None                                      # the founding club price is given at the first payment (invoice.created)
     customer = _customer(db, user)
-    meta = {"user_id": str(user.id), "product": product, **({"club_id": str(club_id)} if club_id is not None else {})}
-    url = gateway.create_checkout_session(customer=customer, line_items=[{"price": price, "quantity": 1}], client_reference_id=str(user.id),
-                                          metadata=meta, subscription_data={"metadata": meta}, allow_promotion_codes=True,
-                                          success_url=f"{_site()}/settings/billing?checkout=success", cancel_url=f"{_site()}/settings/billing?checkout=cancelled")
+    meta = {"user_id": str(user.id), "product": product, **({"club_id": str(club_id)} if club_id is not None else {}),
+            "terms_version": settings.terms_version, "trial_days": str(TRIAL_DAYS if trial else 0), "founding": "1" if coupon else "0"}
+    subscription_data: dict = {"metadata": meta}
+    extra: dict = {}
+    if trial:
+        subscription_data |= {"trial_period_days": TRIAL_DAYS, "trial_settings": {"end_behavior": {"missing_payment_method": "cancel"}}}
+        extra["payment_method_collection"] = "if_required"
+    extra |= {"discounts": [{"coupon": coupon}]} if coupon else {"allow_promotion_codes": True}      # Stripe takes one or the other
+    if settings.stripe_tax_enabled:
+        extra |= {"automatic_tax": {"enabled": True}, "customer_update": {"address": "auto", "name": "auto"}}
+    if settings.stripe_terms_consent:
+        extra["consent_collection"] = {"terms_of_service": "required"}
+    line = renewal_line(product, interval, trial=trial, founding=bool(coupon))
+    session = dict(customer=customer, line_items=[{"price": price, "quantity": 1}], client_reference_id=str(user.id), metadata=meta,
+                   subscription_data=subscription_data, billing_address_collection="required", custom_text={"submit": {"message": line}},
+                   success_url=f"{_site()}/settings/billing?checkout=success", cancel_url=f"{_site()}/settings/billing?checkout=cancelled", **extra)
+    try:
+        url = gateway.create_checkout_session(**session)
+    except Exception as exc:  # noqa: BLE001 - a founding coupon used up at Stripe: retry once at the normal price
+        if not coupon or "coupon" not in str(exc).lower():
+            raise
+        meta["founding"] = "0"
+        session.pop("discounts")
+        session |= {"allow_promotion_codes": True, "custom_text": {"submit": {"message": renewal_line(product, interval)}}}
+        url = gateway.create_checkout_session(**session)
     _count(db, "checkout_started")
-    return {"url": url}
+    return {"url": url, "renewal_line": line, "trial_days": TRIAL_DAYS if trial else 0}
 
 
-def portal(db: Session, user: User) -> dict:
+def portal(db: Session, user: User, cancel_entitlement: int | None = None) -> dict:
+    """Stripe's billing portal. With `cancel_entitlement` it opens straight at cancelling that plan (launch rules D7: cancel online in a
+    click or two, no save offers)."""
+    _gate(user)
     if not configured():
         raise fail(503, "billing_not_configured")
     row = db.get(BillingCustomer, user.id)
     if row is None:
         raise fail(409, "no_customer")
-    return {"url": gateway.create_portal_session(customer=row.stripe_customer_id, return_url=f"{_site()}/settings/billing")}
+    flow = None
+    if cancel_entitlement is not None:
+        ent = db.scalar(select(Entitlement).where(Entitlement.id == cancel_entitlement, Entitlement.user_id == user.id, Entitlement.status != "canceled"))
+        if ent is None:
+            raise HTTPException(404, detail="Plan not found")
+        flow = {"type": "subscription_cancel", "subscription_cancel": {"subscription": ent.stripe_subscription_id},
+                "after_completion": {"type": "redirect", "redirect": {"return_url": f"{_site()}/settings/billing?cancelled=1"}}}
+    return {"url": gateway.create_portal_session(customer=row.stripe_customer_id, return_url=f"{_site()}/settings/billing", flow_data=flow)}
+
+
+def switch_club_plan(db: Session, user: User, club_id: int, product: str, interval: str) -> dict:
+    """Club Plus <-> Club Large on the club's own subscription (the offer at 100 members). The webhook then updates the plan's kind."""
+    _gate(user)
+    if not configured():
+        raise fail(503, "billing_not_configured")
+    if product not in CLUB_PRODUCTS:
+        raise fail(422, "club_plan_required")
+    if not _owns_club(db, user.id, club_id):
+        raise HTTPException(404, detail="Club not found")
+    now = datetime.now(timezone.utc)
+    rows = db.scalars(select(Entitlement).where(Entitlement.club_id == club_id, Entitlement.user_id == user.id,
+                                                Entitlement.kind.in_(CLUB_PRODUCTS))).all()
+    row = next((r for r in rows if entitlements.is_live(r, now)), None)
+    if row is None:
+        raise fail(409, "no_club_plan")
+    price = price_for(product, interval)
+    if not price:
+        raise fail(503, "price_not_configured")
+    if row.kind == product and row.interval == interval:
+        raise fail(409, "already_on_plan")
+    gateway.switch_price(row.stripe_subscription_id, price)
+    _count(db, "club_plan_switched")
+    return {"status": "switching", "product": product, "interval": interval}
 
 
 def summary(db: Session, user: User) -> dict:
     now = datetime.now(timezone.utc)
     rows = db.scalars(select(Entitlement).where(Entitlement.user_id == user.id).order_by(Entitlement.id)).all()
-    items = [{"kind": row.kind, "club_id": row.club_id, "status": row.status, "active": entitlements.is_live(row, now),
+    items = [{"id": row.id, "kind": row.kind, "club_id": row.club_id, "status": row.status, "active": entitlements.is_live(row, now),
+              "founding": row.founding,
               "in_grace": entitlements.in_grace(row, now), "current_period_end": row.current_period_end.isoformat() if row.current_period_end else None,
               "cancel_at_period_end": row.cancel_at_period_end, "interval": row.interval} for row in rows]
-    return {"enabled": configured(), "patron": any(item["kind"] == "patron" and item["active"] for item in items), "entitlements": items}
+    return {"enabled": configured(), "public": settings.billing_public, "can_buy": can_buy(user), "us_only": True,
+            "patron": any(item["kind"] == "patron" and item["active"] for item in items), "entitlements": items}
 
 
 # --- the webhook -------------------------------------------------------------------------------------------------------
@@ -181,15 +324,18 @@ def apply_subscription(db: Session, sub: dict, created: int, counts: list[str], 
     items = (sub.get("items") or {}).get("data") or [{}]
     item = items[0]
     price = item.get("price") or {}
-    product = meta.get("product") or _product_by_price(price.get("id"))
+    by_price = _product_by_price(price.get("id"))
+    # A club plan's kind follows its price, so a switch between Club Plus and Club Large (same subscription, new price) shows; the
+    # checkout's metadata is the fallback for a price we do not know.
+    product = by_price if by_price in CLUB_PRODUCTS and meta.get("product") in CLUB_PRODUCTS else (meta.get("product") or by_price)
     user_id = meta.get("user_id")
     if user_id is None and sub.get("customer"):
         user_id = db.scalar(select(BillingCustomer.user_id).where(BillingCustomer.stripe_customer_id == sub["customer"]))
     if product not in PRODUCTS or not user_id or db.get(User, user_id) is None:
         log.warning("Subscription %s has no known reader or product; ignored", sub.get("id"))
         return
-    club_id = int(meta["club_id"]) if product == "club_plus" and str(meta.get("club_id", "")).isdigit() else None
-    if product == "club_plus" and (club_id is None or not _club_exists(db, club_id)):
+    club_id = int(meta["club_id"]) if product in CLUB_PRODUCTS and str(meta.get("club_id", "")).isdigit() else None
+    if product in CLUB_PRODUCTS and (club_id is None or not _club_exists(db, club_id)):
         log.warning("Subscription %s is for a club that does not exist; ignored", sub.get("id"))
         return
     recurring = price.get("recurring") or {}
@@ -205,8 +351,10 @@ def apply_subscription(db: Session, sub: dict, created: int, counts: list[str], 
         db.add(Entitlement(user_id=user_id, kind=product, club_id=club_id, stripe_subscription_id=sub["id"],
                            payment_failed_at=now if status == "past_due" else None, **values))
         if status in ("active", "trialing"):
-            counts.append("patron_started" if product == "patron" else "club_plus_started")
+            counts.append(f"{product}_started")
     else:
+        if existing.kind != product and existing.kind in CLUB_PRODUCTS and product in CLUB_PRODUCTS:
+            existing.kind = product                                                   # switched between Club Plus and Club Large
         previous = existing.status
         for key, value in values.items():
             setattr(existing, key, value)
@@ -217,12 +365,69 @@ def apply_subscription(db: Session, sub: dict, created: int, counts: list[str], 
         if status == "canceled" and previous != "canceled":
             counts.append("subscription_canceled")
         if status in ("active", "trialing") and previous == "canceled":
-            counts.append("patron_started" if product == "patron" else "club_plus_started")      # the same subscription came back
+            counts.append(f"{product}_started")      # the same subscription came back
 
 
 def _invoice_subscription(invoice: dict) -> str | None:
     found = invoice.get("subscription") or ((invoice.get("parent") or {}).get("subscription_details") or {}).get("subscription")
     return found if isinstance(found, str) else (found or {}).get("id")
+
+
+def _after_checkout(db: Session, session: dict, sub: dict, meta: dict, user_id, created: int, counts: list[str]) -> None:
+    """Keep the proof of consent (launch rules D9), mark a founding price, and refuse a buyer outside the US (B2): cancelled at once and
+    refunded if anything was paid."""
+    sub_id = session["subscription"]
+    row = db.scalar(select(Entitlement).where(Entitlement.stripe_subscription_id == sub_id).with_for_update())
+    if row is not None and meta.get("founding") == "1":
+        row.founding = True
+    price = (((sub.get("items") or {}).get("data") or [{}])[0].get("price") or {})
+    product = meta.get("product") if meta.get("product") in PRODUCTS else (row.kind if row is not None else None)
+    if product is not None:
+        known = user_id if user_id and db.get(User, user_id) is not None else None
+        db.execute(insert(BillingConsent).values(
+            user_id=known, stripe_subscription_id=sub_id, product=product, interval=(price.get("recurring") or {}).get("interval"),
+            amount=FOUNDING_CENTS.get((product, (price.get("recurring") or {}).get("interval"))) if meta.get("founding") == "1" else price.get("unit_amount"),
+            currency=(price.get("currency") or "")[:3] or None, trial_days=int(meta.get("trial_days") or 0) if str(meta.get("trial_days", "0")).isdigit() else 0,
+            founding=meta.get("founding") == "1", terms_version=str(meta.get("terms_version") or settings.terms_version)[:40],
+            terms_accepted=((session.get("consent") or {}).get("terms_of_service") == "accepted"),
+            consented_at=datetime.fromtimestamp(created or session.get("created") or 0, timezone.utc)).on_conflict_do_nothing(index_elements=["stripe_subscription_id"]))
+    country = (((session.get("customer_details") or {}).get("address") or {}).get("country") or "").upper()
+    if country and country != "US":
+        gateway.cancel_and_refund(sub_id)
+        if row is not None:
+            row.status = "canceled"
+        counts.append("non_us_refused")
+
+
+FOUNDING_LOCK = 770_020          # pg_advisory_xact_lock key: two first payments cannot both take the 20th founding place
+
+
+def _founding_club_on_first_payment(db: Session, invoice: dict, counts: list[str]) -> None:
+    """The founding club price goes to the first 20 clubs that PAY (Michael, 15 Dec): when the first real invoice of a club's first plan
+    (Club Plus yearly, after its free trial) is drafted, the discount is put on it and on the subscription, while places remain. A club that
+    had a plan before (a returning club) never gets it."""
+    coupon = settings.stripe_coupon_founding_club
+    sub_id = _invoice_subscription(invoice)
+    if not coupon or not sub_id or invoice.get("status") != "draft" or not invoice.get("amount_due"):
+        return
+    row = db.scalar(select(Entitlement).where(Entitlement.stripe_subscription_id == sub_id).with_for_update())
+    if row is None or row.kind != "club_plus" or row.interval != "year" or row.founding or row.club_id is None:
+        return
+    if db.scalar(select(Entitlement.id).where(Entitlement.club_id == row.club_id, Entitlement.id != row.id).limit(1)) is not None:
+        return
+    db.execute(text("SELECT pg_advisory_xact_lock(:k)"), {"k": FOUNDING_LOCK})
+    taken = db.scalar(select(func.count()).select_from(Entitlement).where(Entitlement.kind == "club_plus", Entitlement.founding.is_(True))) or 0
+    if taken >= FOUNDING_CLUBS:
+        return
+    try:
+        if gateway.paid_invoices(sub_id):
+            return                                                    # not the first payment: founding is only ever given at the start
+        gateway.add_founding_discount(invoice["id"], sub_id, coupon)
+    except Exception:  # noqa: BLE001 - a coupon used up at Stripe, or the invoice already final: the normal price stands
+        log.warning("Founding price not added to %s", sub_id)
+        return
+    row.founding = True
+    counts.append("founding_club_given")
 
 
 def handle_event(db: Session, event: dict, counts: list[str]) -> None:
@@ -235,11 +440,15 @@ def handle_event(db: Session, event: dict, counts: list[str]) -> None:
         if user_id and obj.get("customer") and db.get(User, user_id) is not None:
             db.execute(insert(BillingCustomer).values(user_id=user_id, stripe_customer_id=obj["customer"]).on_conflict_do_nothing(index_elements=["user_id"]))
         # The subscription's own events may arrive before or after this one; asking Stripe for it makes the order not matter.
-        apply_subscription(db, gateway.retrieve_subscription(obj["subscription"]), created, counts, session_meta=meta)
+        sub = gateway.retrieve_subscription(obj["subscription"])
+        apply_subscription(db, sub, created, counts, session_meta=meta)
+        _after_checkout(db, obj, sub, meta, user_id, created, counts)
     elif kind in ("customer.subscription.created", "customer.subscription.updated"):
         apply_subscription(db, obj, created, counts)
     elif kind == "customer.subscription.deleted":
         apply_subscription(db, {**obj, "status": "canceled"}, created, counts)
+    elif kind == "invoice.created":
+        _founding_club_on_first_payment(db, obj, counts)
     elif kind == "invoice.payment_failed":
         subscription_id = _invoice_subscription(obj)
         row = db.scalar(select(Entitlement).where(Entitlement.stripe_subscription_id == subscription_id).with_for_update()) if subscription_id else None
@@ -274,6 +483,13 @@ def process_webhook(db: Session, payload: bytes, signature: str) -> dict:
         raise fail(500, "webhook_failed") from None
     for name in counts:
         _count(db, name)
+    if settings.resend_api_key and any(name.endswith("_started") for name in counts):
+        try:                                   # the purchase confirmation (launch rules D3) right away; the daily run sends it if this fails
+            from services import plan_emails
+            plan_emails.send_due(db, only="billing", limit=5)
+        except Exception:  # noqa: BLE001 - never fail the webhook over an email
+            db.rollback()
+            log.warning("Purchase confirmation not sent from the webhook; the daily run will send it")
     return {"status": "ok"}
 
 
@@ -286,7 +502,7 @@ def billing_block(db: Session) -> dict:
                              func.count(), func.coalesce(func.sum(monthly), 0))
                       .where(Entitlement.status.in_(("active", "trialing", "past_due")))
                       .group_by(Entitlement.kind, Entitlement.status, Entitlement.cancel_at_period_end, func.coalesce(Entitlement.currency, "usd"))).all()
-    active = {"patron": 0, "club_plus": 0}
+    active = {"patron": 0, "club_plus": 0, "club_large": 0}
     mrr: dict[str, int] = {}
     past_due = cancelling = 0
     for kind, status, cancel, currency, count, amount in rows:

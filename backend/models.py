@@ -51,6 +51,8 @@ class User(Base):
     # T73 G4: the welcome emails. welcome_step is how many have been sent (0 to 3); email_tips is the reader's opt-in (off until they tick it).
     welcome_step: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=0, server_default="0")
     email_tips: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
+    # Pricing build: a paid club's meeting and checkpoint reminders; on until the member clicks the opt-out link in one.
+    club_reminder_emails: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default="true")
 
     # relationships
     refresh_tokens: Mapped[list["RefreshToken"]] = relationship(
@@ -328,7 +330,7 @@ class Club(Base):
         CheckConstraint("char_length(btrim(name)) BETWEEN 1 AND 80", name="ck_club_name"),
         CheckConstraint("description IS NULL OR char_length(description) <= 500", name="ck_club_description"),
         CheckConstraint("visibility = 'invite'", name="ck_club_visibility"),
-        CheckConstraint("member_limit BETWEEN 2 AND 25", name="ck_club_member_limit"),
+        CheckConstraint("member_limit IS NULL OR member_limit BETWEEN 2 AND 1000", name="ck_club_member_limit"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
@@ -337,7 +339,7 @@ class Club(Base):
     owner_id: Mapped[uuid.UUID] = mapped_column(UUID, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     visibility: Mapped[str] = mapped_column(String(10), nullable=False, default="invite", server_default="invite")
     color: Mapped[str | None] = mapped_column(String(12))
-    member_limit: Mapped[int] = mapped_column(Integer, nullable=False, default=25, server_default="25")      # the owner's size limit, 2 to 25
+    member_limit: Mapped[int | None] = mapped_column(Integer, nullable=True)      # the owner's size (one of the plan's sizes); NULL = the plan's limit
     vote_closes_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))      # the book vote closes itself on the first view after this
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
@@ -520,12 +522,12 @@ class BillingCustomer(Base):
 
 
 class Entitlement(Base):
-    """What a paid subscription gives: 'patron' to the payer, or 'club_plus' for one club (the organizer pays)."""
+    """What a paid subscription gives: 'patron' to the payer, or 'club_plus' / 'club_large' for one club (the organizer pays)."""
     __tablename__ = "entitlements"
     __table_args__ = (
-        CheckConstraint("kind IN ('patron', 'club_plus')", name="ck_entitlement_kind"),
+        CheckConstraint("kind IN ('patron', 'club_plus', 'club_large')", name="ck_entitlement_kind"),
         CheckConstraint("status IN ('active', 'trialing', 'past_due', 'canceled')", name="ck_entitlement_status"),
-        CheckConstraint("(kind = 'club_plus') = (club_id IS NOT NULL)", name="ck_entitlement_club"),
+        CheckConstraint("(kind IN ('club_plus', 'club_large')) = (club_id IS NOT NULL)", name="ck_entitlement_club"),
         CheckConstraint("\"interval\" IS NULL OR \"interval\" IN ('month', 'year')", name="ck_entitlement_interval"),
         Index("ix_entitlements_user_id", "user_id"),
         Index("ix_entitlements_club_id", "club_id", postgresql_where=text("club_id IS NOT NULL")),
@@ -543,9 +545,41 @@ class Entitlement(Base):
     unit_amount: Mapped[int | None] = mapped_column(Integer)                   # cents per interval, for MRR
     currency: Mapped[str | None] = mapped_column(String(3))
     payment_failed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))   # starts the 7-day grace
+    founding: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")   # a founding price (first 20 clubs, first 50 Patrons)
     stripe_event_created: Mapped[int] = mapped_column(BigInteger, nullable=False, default=0, server_default="0")   # ignores stale events
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
+
+
+class BillingConsent(Base):
+    """Proof that a buyer agreed to an auto-renewing plan (launch rules D9): what was shown and when. Kept at least three years, so it
+    outlives the account (the user id becomes NULL); it holds no card or address data."""
+    __tablename__ = "billing_consents"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[uuid.UUID | None] = mapped_column(UUID, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    stripe_subscription_id: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
+    product: Mapped[str] = mapped_column(String(10), nullable=False)
+    interval: Mapped[str | None] = mapped_column("interval", String(5))
+    amount: Mapped[int | None] = mapped_column(Integer)                # cents per interval, as charged after any trial
+    currency: Mapped[str | None] = mapped_column(String(3))
+    trial_days: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    founding: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
+    terms_version: Mapped[str] = mapped_column(String(40), nullable=False)
+    terms_accepted: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
+    consented_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class EmailLog(Base):
+    """Every plan email sent once: a purchase confirmation, a renewal notice, the yearly reminder, a club reminder. `key` names the one
+    occasion (for example "renew:sub_x:2027-12-01"), so a rerun never sends it twice."""
+    __tablename__ = "email_log"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    key: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
+    user_id: Mapped[uuid.UUID | None] = mapped_column(UUID, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
 
 class BillingEvent(Base):

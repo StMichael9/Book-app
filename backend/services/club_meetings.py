@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 
 from models import (Author, Book, Club, ClubBook, ClubMember, ClubMeeting, ClubMeetingRsvp, ClubSuggestion, ClubVote, User, book_authors)
 from services import clubs
-from services.clubs import MAX_BOOKS, MODS, fail, member_of, moderator
+from services.clubs import MAX_BOOKS, fail, is_mod, member_of, moderator
 
 GRACE = timedelta(hours=3)
 LENGTH = timedelta(hours=2)
@@ -312,7 +312,7 @@ def _suggestion(db: Session, club_id: int, suggestion_id: int) -> ClubSuggestion
 def delete_suggestion(db: Session, club_id: int, user: User, suggestion_id: int) -> None:
     me = member_of(db, club_id, user)
     row = _suggestion(db, club_id, suggestion_id)
-    if row.suggested_by != user.id and me.role not in MODS:
+    if row.suggested_by != user.id and not is_mod(db, club_id, me):
         raise fail(403, "not_allowed")
     db.delete(row)
     db.commit()

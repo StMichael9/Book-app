@@ -23,13 +23,13 @@ CLIENT_NAMES = frozenset({"register_started", "save_prompt_shown", "guest_search
                           *SCAN_PHASE_EVENTS})
 SERVER_NAMES = frozenset({"register_completed", "search_run", "search_empty",
                           "loan_created", "loan_link_created", "loan_link_opened", "loan_back",
-                          "checkout_started", "patron_started", "club_plus_started", "subscription_canceled",
+                          "checkout_started", "patron_started", "club_plus_started", "club_large_started", "club_plan_switched", "non_us_refused", "founding_club_given", "subscription_canceled",
                           "club_created", "club_joined"})
 SOURCES = frozenset({"landing", "noresults", "saveprompt", "share", "import", "profile", "switch"})
 # Where a visit came from (the `ref` of a shared link). Anything else counts as no ref.
 REFS = frozenset({"tt", "ig", "rd", "ph", "yt", "x", "club", "share", "email", "loan"})
 MAX_SCAN_ADDED = 100
-PLACEMENTS = frozenset({"book_page", "want_card", "bookshop", "amazon"})
+PLACEMENTS = frozenset({"book_page", "want_card", "bookshop", "amazon", "club_book"})
 MAX_EVENTS_PER_MINUTE = 600
 MAX_BODY_BYTES = 1024
 

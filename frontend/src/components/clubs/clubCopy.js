@@ -119,17 +119,16 @@ export const REMOVE_MEMBER_TEXT = "They’ll need a new invite to rejoin.";
 export const REMOVE = "Remove";
 export const leaveTitle = name => `Leave ${name}?`;
 export const LEAVE_TEXT = "You’ll need a new invite to rejoin.";
-// A full club (owner): kept as it was while Michael decides what happens at the limit
+// A full club (owner). The upgrade line comes with the plan screens (pricing build, step 4).
 export const CLUB_FULL = "Your club is full.";
-export const CLUB_FULL_TEXT = "Club Plus removes the limit.";
 
-// Club size (owners; only when the server sends member_limit)
+// Club size (owners): the sizes come from the server (size_choices, per plan; null is "No limit", Club Large only)
 export const CHANGE = "Change";
 export const CLUB_SIZE = "Club size";
 export const SIZE_HELP = "Members can join until the club is full.";
 export const ADD_PLACES = "Add places";
-export const SIZE_CHOICES = [10, 15, 20, 25];
-export const SIZE_MAX = 25;
+export const NO_LIMIT = "No limit";
+export const sizeLabel = size => (size == null ? NO_LIMIT : String(size));
 
 // Invite people
 export const SHARE_INVITE_LINK = "Share invite link";

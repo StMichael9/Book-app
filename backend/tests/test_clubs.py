@@ -1,4 +1,4 @@
-"""T78A: free book clubs. Privacy (members only), invites, the 25-member cap and Club Plus, roles and moderation, spoiler-safe posts from
+"""T78A: free book clubs. Privacy (members only), invites, the plan caps (free 10, Club Plus 100, Club Large none), roles and moderation, spoiler-safe posts from
 each member's own progress, reports, opt-in progress sharing, events and constant statement counts."""
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -82,7 +82,17 @@ def world(client, db_session, app_modules):
         as_(member)
         return client.post("/me/clubs/join", json={"token": token})
 
+    def paid(club_id, kind="club_plus"):
+        """Give the club a live paid plan (co-organizers act only on Club Plus and Club Large, 15 Dec). Once per club."""
+        if db_session.scalar(text("SELECT 1 FROM entitlements WHERE club_id = :c AND status = 'active'"), {"c": club_id}) is None:
+            owner_id = db_session.scalar(text("SELECT owner_id FROM clubs WHERE id = :c"), {"c": club_id})
+            db_session.add(models.Entitlement(user_id=owner_id, kind=kind, club_id=club_id, stripe_subscription_id=f"sub_paid_{club_id}_{uuid.uuid4().hex[:6]}",
+                                              status="active"))
+            db_session.commit()
+
     def add_member(club_id, member, role="member"):
+        if role == "admin":
+            paid(club_id)                       # an admin with powers needs a paid club; tests of the paused state remove the plan
         db_session.add(models.ClubMember(club_id=club_id, user_id=member.id, role=role))
         db_session.commit()
 
@@ -93,6 +103,7 @@ def world(client, db_session, app_modules):
         return response.json()["id"]
 
     w.person, w.as_, w.book, w.read, w.club, w.invite, w.join, w.add_member, w.current_book = person, as_, book, read, club, invite, join, add_member, current_book
+    w.paid = paid
     yield w
     app_modules["main"].app.dependency_overrides.pop(get_current_user, None)
     limiter.reset()
@@ -125,7 +136,7 @@ def test_create_list_and_detail_and_only_members_can_see_a_club(world):
     listed = world.client.get("/me/clubs").json()["items"]
     assert [(c["id"], c["role"], c["member_count"], c["current_book"]) for c in listed] == [(club_id, "owner", 1, None)]
     detail = world.client.get(f"/clubs/{club_id}").json()
-    assert detail["me"] == {"role": "owner", "share_progress": False, "progress": None} and detail["cap"] == {"free_limit": 25, "full": False} and detail["club_plus"] is False
+    assert detail["me"] == {"role": "owner", "role_paused": False, "share_progress": False, "progress": None} and detail["cap"] == {"free_limit": 10, "full": False} and detail["club_plus"] is False and detail["plan"] == "free"
     world.as_(outsider)
     for method, path in (("get", f"/clubs/{club_id}"), ("get", f"/clubs/{club_id}/members"), ("get", f"/clubs/{club_id}/invites"), ("get", f"/clubs/{club_id}/reports"),
                          ("patch", f"/clubs/{club_id}"), ("delete", f"/clubs/{club_id}"), ("post", f"/clubs/{club_id}/leave")):
@@ -177,7 +188,7 @@ def test_an_invite_link_is_a_32_byte_token_with_the_club_ref_and_previews_withou
     world.client.app.dependency_overrides.pop(get_current_user, None)
     preview = world.client.get(f"/club-invites/{token}")
     assert preview.status_code == 200 and preview.json() == {"name": "Secret Society", "description": None, "color": None, "member_count": 1, "full": False,
-                                                                  "member_limit": 25, "effective_cap": 25, "owner_name": "Club Reader", "current_book": None, "next_meeting": None}
+                                                                  "member_limit": 10, "effective_cap": 10, "owner_name": "Club Reader", "current_book": None, "next_meeting": None}
     assert preview.headers["cache-control"] == "private, no-store" and "noindex" in preview.headers["x-robots-tag"]
     for bad in ("nope", "a" * 43, token + "x", "..", "a" * 200):
         assert world.client.get(f"/club-invites/{bad}").status_code == 404, bad
@@ -222,40 +233,66 @@ def test_invite_options_are_validated(world):
 
 # --- the cap and Club Plus ------------------------------------------------------------------------------------------------------------
 
-def test_the_free_cap_is_25_and_club_plus_lifts_it_and_a_lapse_removes_nobody(world):
+def test_the_free_cap_is_10_club_plus_raises_it_and_a_lapse_removes_nobody(world):
     owner, latecomer = world.person(), world.person()
     club_id = world.club(owner)
-    for _ in range(24):
+    for _ in range(9):
         world.add_member(club_id, world.person())
     token = world.invite(owner, club_id)
     world.as_(owner)
-    assert world.client.get(f"/clubs/{club_id}").json()["cap"] == {"free_limit": 25, "full": True}
+    assert world.client.get(f"/clubs/{club_id}").json()["cap"] == {"free_limit": 10, "full": True}
     assert world.client.get(f"/club-invites/{token}").json()["full"] is True
     refused = world.join(latecomer, token)
     assert refused.status_code == 409 and refused.json()["detail"]["code"] == "club_full"
-    assert world.db.scalar(text("SELECT count(*) FROM club_members WHERE club_id = :c"), {"c": club_id}) == 25
-    # Club Plus is live: the cap is gone
+    assert world.db.scalar(text("SELECT count(*) FROM club_members WHERE club_id = :c"), {"c": club_id}) == 10
+    # Club Plus is live: the cap is 100
     world.db.add(world.models.Entitlement(user_id=owner.id, kind="club_plus", club_id=club_id, stripe_subscription_id="sub_cp", status="active"))
     world.db.commit()
     assert world.join(latecomer, token).status_code == 200
     world.as_(owner)
     detail = world.client.get(f"/clubs/{club_id}").json()
-    assert detail["club_plus"] is True and detail["member_count"] == 26 and detail["cap"]["full"] is False
+    assert (detail["club_plus"], detail["plan"], detail["plan_cap"], detail["effective_cap"]) == (True, "plus", 100, 100)
+    assert detail["member_count"] == 11 and detail["cap"]["full"] is False
     # Plus lapses (payment failed more than 7 days ago): nobody is removed, new joins pause
     world.db.execute(text("UPDATE entitlements SET status = 'past_due', payment_failed_at = now() - interval '9 days'"))
     world.db.commit()
     world.as_(owner)
     lapsed = world.client.get(f"/clubs/{club_id}").json()
-    assert lapsed["club_plus"] is False and lapsed["member_count"] == 26 and lapsed["cap"]["full"] is True
+    assert (lapsed["club_plus"], lapsed["plan"], lapsed["member_count"], lapsed["cap"]["full"]) == (False, "free", 11, True)
     assert world.join(world.person(), token).json()["detail"]["code"] == "club_full"
     world.as_(owner)
-    assert len(world.client.get(f"/clubs/{club_id}/members").json()["items"]) == 26             # all 26 are still there
-    # members may still leave, and the club is open to joins again under the cap
+    assert len(world.client.get(f"/clubs/{club_id}/members").json()["items"]) == 11             # all 11 are still there
+    # members may still leave
     leaver = world.person()
     world.add_member(club_id, leaver)
     world.as_(leaver)
     assert world.client.post(f"/clubs/{club_id}/leave").status_code == 204
     assert world.client.get(f"/clubs/{club_id}").status_code == 404
+
+
+def test_club_plus_stops_at_100_club_large_has_no_limit_and_dropping_back_removes_nobody(world):
+    owner = world.person()
+    club_id = world.club(owner)
+    for _ in range(100):
+        world.add_member(club_id, world.person())
+    entitlement = world.models.Entitlement(user_id=owner.id, kind="club_plus", club_id=club_id, stripe_subscription_id="sub_big", status="active")
+    world.db.add(entitlement)
+    world.db.commit()
+    token = world.invite(owner, club_id)
+    refused = world.join(world.person(), token)
+    assert refused.status_code == 409 and refused.json()["detail"]["code"] == "club_full"         # 101 members, Plus caps at 100
+    world.db.execute(text("UPDATE entitlements SET kind = 'club_large' WHERE stripe_subscription_id = 'sub_big'"))
+    world.db.commit()
+    assert world.join(world.person(), token).status_code == 200
+    world.as_(owner)
+    detail = world.client.get(f"/clubs/{club_id}").json()
+    assert (detail["plan"], detail["plan_cap"], detail["effective_cap"], detail["member_limit"], detail["cap"]["full"]) == ("large", None, None, None, False)
+    assert detail["size_choices"] == [10, 25, 50, 100, None]
+    # back to Club Plus: all 102 stay, new joins pause
+    world.db.execute(text("UPDATE entitlements SET kind = 'club_plus' WHERE stripe_subscription_id = 'sub_big'"))
+    world.db.commit()
+    assert world.join(world.person(), token).json()["detail"]["code"] == "club_full"
+    assert world.db.scalar(text("SELECT count(*) FROM club_members WHERE club_id = :c"), {"c": club_id}) == 102
 
 
 def test_a_club_with_billing_history_cannot_be_deleted_while_plus_is_live(world):
@@ -277,6 +314,7 @@ def test_roles_removal_and_leaving(world):
     club_id = world.club(owner)
     for member in (admin, ann, ben):
         world.add_member(club_id, member)
+    world.paid(club_id)                                                                       # co-organizers need a paid club
     world.as_(ann)
     assert world.client.patch(f"/clubs/{club_id}/members/{ben.id}", json={"role": "admin"}).status_code == 403
     assert world.client.delete(f"/clubs/{club_id}/members/{ben.id}").status_code == 403
@@ -1020,76 +1058,81 @@ def test_club_detail_statements_do_not_grow_with_clubs_or_new_posts(world, app_m
 
 # D. owner-set club size
 
-def test_the_owner_sets_the_club_size_between_two_and_twenty_five(world):
+def test_the_owner_picks_a_size_from_the_plans_sizes(world):
     owner, admin, member = world.person(), world.person(), world.person()
     club_id = world.club(owner)
-    world.add_member(club_id, admin, "admin")
     world.add_member(club_id, member)
     world.as_(owner)
     detail = world.client.get(f"/clubs/{club_id}").json()
-    assert (detail["member_limit"], detail["effective_cap"], detail["member_count"]) == (25, 25, 3)
-    for bad in (1, 26, 0, -5, None, "ten", 2.5):
+    assert (detail["member_limit"], detail["effective_cap"], detail["member_count"], detail["size_choices"]) == (10, 10, 2, [5, 10])
+    for bad in (1, 0, -5, 1001, "ten", 2.5):
         assert world.client.patch(f"/clubs/{club_id}", json={"member_limit": bad}).status_code == 422, bad
-    for good in (2, 25, 12):
-        response = world.client.patch(f"/clubs/{club_id}", json={"member_limit": good})
-        assert response.status_code == 200 and response.json()["member_limit"] == good
-    detail = world.client.get(f"/clubs/{club_id}").json()
-    assert (detail["member_limit"], detail["effective_cap"]) == (12, 12) and detail["cap"] == {"free_limit": 25, "full": False}
+    for outside in (3, 25, 100):
+        refused = world.client.patch(f"/clubs/{club_id}", json={"member_limit": outside})
+        assert refused.status_code == 409 and refused.json()["detail"]["code"] == "size_not_in_plan", outside
+    response = world.client.patch(f"/clubs/{club_id}", json={"member_limit": 5})
+    assert response.status_code == 200 and response.json()["member_limit"] == 5
+    assert world.db.scalar(text("SELECT member_limit FROM clubs WHERE id = :c"), {"c": club_id}) == 5
+    for top in (10, None):                                                                 # the top size is stored as "the plan's limit"
+        response = world.client.patch(f"/clubs/{club_id}", json={"member_limit": top})
+        assert response.status_code == 200 and response.json()["member_limit"] == 10
+        assert world.db.scalar(text("SELECT member_limit FROM clubs WHERE id = :c"), {"c": club_id}) is None
+    world.client.patch(f"/clubs/{club_id}", json={"member_limit": 5})
+    world.add_member(club_id, admin, "admin")                                                  # the club becomes paid: its sizes change, the owner's 5 stays
     world.as_(admin)
-    refused = world.client.patch(f"/clubs/{club_id}", json={"member_limit": 5, "name": "Hijacked"})
+    refused = world.client.patch(f"/clubs/{club_id}", json={"member_limit": 10, "name": "Hijacked"})
     assert refused.status_code == 403 and refused.json()["detail"]["code"] == "owner_only"
     assert world.client.patch(f"/clubs/{club_id}", json={"name": "Renamed by admin"}).status_code == 200      # admins keep editing the rest
     world.as_(member)
-    assert world.client.patch(f"/clubs/{club_id}", json={"member_limit": 5}).status_code == 403
+    assert world.client.patch(f"/clubs/{club_id}", json={"member_limit": 10}).status_code == 403
     world.as_(owner)
     detail = world.client.get(f"/clubs/{club_id}").json()
-    assert detail["name"] == "Renamed by admin" and detail["member_limit"] == 12                              # the refused calls changed nothing
+    assert detail["name"] == "Renamed by admin" and detail["member_limit"] == 5                               # the refused calls changed nothing
 
 
-def test_joins_stop_at_the_owners_limit_and_the_invite_page_says_so(world):
-    owner, ann, ben, cat = world.person(), world.person(), world.person(), world.person()
+def test_joins_stop_at_the_owners_size_and_the_invite_page_says_so(world):
+    owner = world.person()
     club_id = world.club(owner)
     token = world.invite(owner, club_id)
     world.as_(owner)
-    assert world.client.patch(f"/clubs/{club_id}", json={"member_limit": 3}).status_code == 200
+    assert world.client.patch(f"/clubs/{club_id}", json={"member_limit": 5}).status_code == 200
     preview = world.client.get(f"/club-invites/{token}").json()
-    assert (preview["member_limit"], preview["effective_cap"], preview["member_count"], preview["full"]) == (3, 3, 1, False)
-    assert world.join(ann, token).status_code == 200
-    assert world.join(ben, token).status_code == 200                                                       # the third member fits exactly
+    assert (preview["member_limit"], preview["effective_cap"], preview["member_count"], preview["full"]) == (5, 5, 1, False)
+    for _ in range(4):
+        assert world.join(world.person(), token).status_code == 200                                      # the fifth member fits exactly
     preview = world.client.get(f"/club-invites/{token}").json()
-    assert (preview["member_count"], preview["full"]) == (3, True)
-    refused = world.join(cat, token)
+    assert (preview["member_count"], preview["full"]) == (5, True)
+    late = world.person()
+    refused = world.join(late, token)
     assert refused.status_code == 409 and refused.json()["detail"]["code"] == "club_full"
-    assert world.db.scalar(text("SELECT count(*) FROM club_members WHERE club_id = :c"), {"c": club_id}) == 3
     world.as_(owner)
     assert world.client.get(f"/clubs/{club_id}").json()["cap"]["full"] is True
-    world.as_(owner)
-    assert world.client.patch(f"/clubs/{club_id}", json={"member_limit": 4}).status_code == 200            # room again
-    assert world.join(cat, token).status_code == 200
+    assert world.client.patch(f"/clubs/{club_id}", json={"member_limit": 10}).status_code == 200           # room again
+    assert world.join(late, token).status_code == 200
 
 
-def test_lowering_the_limit_below_the_member_count_only_stops_new_joins(world):
+def test_lowering_the_size_below_the_member_count_only_stops_new_joins(world):
     owner, latecomer = world.person(), world.person()
     club_id = world.club(owner)
-    others = [world.person() for _ in range(4)]
+    others = [world.person() for _ in range(6)]
     for other in others:
         world.add_member(club_id, other)
     token = world.invite(owner, club_id)
     world.as_(owner)
-    assert world.client.patch(f"/clubs/{club_id}", json={"member_limit": 2}).status_code == 200
-    assert len(world.client.get(f"/clubs/{club_id}/members").json()["items"]) == 5                          # nobody is removed
+    assert world.client.patch(f"/clubs/{club_id}", json={"member_limit": 5}).status_code == 200
+    assert len(world.client.get(f"/clubs/{club_id}/members").json()["items"]) == 7                          # nobody is removed
     detail = world.client.get(f"/clubs/{club_id}").json()
-    assert (detail["member_limit"], detail["effective_cap"], detail["member_count"], detail["cap"]["full"]) == (2, 2, 5, True)
+    assert (detail["member_limit"], detail["effective_cap"], detail["member_count"], detail["cap"]["full"]) == (5, 5, 7, True)
     assert world.join(latecomer, token).json()["detail"]["code"] == "club_full"
     world.as_(others[0])
     assert world.client.post(f"/clubs/{club_id}/leave").status_code == 204
-    assert world.join(latecomer, token).status_code == 409                                                 # 4 is still over 2
+    assert world.join(latecomer, token).status_code == 409                                                 # 6 is still over 5
     world.as_(owner)
-    assert world.client.patch(f"/clubs/{club_id}", json={"member_limit": 25}).status_code == 200
+    assert world.client.patch(f"/clubs/{club_id}", json={"member_limit": 10}).status_code == 200
     assert world.join(latecomer, token).status_code == 200
 
 
-def test_club_plus_still_lifts_the_plan_cap_and_a_smaller_owner_limit_still_applies(world):
+def test_a_paid_plan_offers_its_own_sizes_and_a_smaller_owner_size_still_applies(world):
     owner, latecomer = world.person(), world.person()
     club_id = world.club(owner)
     world.db.add(world.models.Entitlement(user_id=owner.id, kind="club_plus", club_id=club_id, stripe_subscription_id="sub_limit", status="active"))
@@ -1097,12 +1140,22 @@ def test_club_plus_still_lifts_the_plan_cap_and_a_smaller_owner_limit_still_appl
     token = world.invite(owner, club_id)
     world.as_(owner)
     detail = world.client.get(f"/clubs/{club_id}").json()
-    assert (detail["club_plus"], detail["member_limit"], detail["effective_cap"]) == (True, 25, None)       # 25 means "the plan's cap", and Plus has none
-    assert world.client.get(f"/club-invites/{token}").json()["effective_cap"] is None
-    assert world.client.patch(f"/clubs/{club_id}", json={"member_limit": 2}).status_code == 200
+    assert (detail["club_plus"], detail["member_limit"], detail["effective_cap"], detail["size_choices"]) == (True, 100, 100, [10, 25, 50, 100])
+    assert world.client.get(f"/club-invites/{token}").json()["effective_cap"] == 100
+    assert world.client.patch(f"/clubs/{club_id}", json={"member_limit": 5}).json()["detail"]["code"] == "size_not_in_plan"
+    assert world.client.patch(f"/clubs/{club_id}", json={"member_limit": 50}).status_code == 200
+    assert world.client.get(f"/clubs/{club_id}").json()["effective_cap"] == 50
+    # the plan lapses: the owner's 50 is kept but the free cap applies; paying again brings the 50 back
+    world.db.execute(text("UPDATE entitlements SET status = 'canceled' WHERE stripe_subscription_id = 'sub_limit'"))
+    world.db.commit()
+    detail = world.client.get(f"/clubs/{club_id}").json()
+    assert (detail["plan"], detail["member_limit"], detail["effective_cap"]) == ("free", 10, 10)
+    assert world.db.scalar(text("SELECT member_limit FROM clubs WHERE id = :c"), {"c": club_id}) == 50
+    world.db.execute(text("UPDATE entitlements SET status = 'active' WHERE stripe_subscription_id = 'sub_limit'"))
+    world.db.commit()
+    assert world.client.get(f"/clubs/{club_id}").json()["effective_cap"] == 50
     world.add_member(club_id, world.person())
-    assert world.client.get(f"/clubs/{club_id}").json()["effective_cap"] == 2
-    assert world.join(latecomer, token).json()["detail"]["code"] == "club_full"
+    assert world.join(latecomer, token).status_code == 200
 
 
 # --- past books: a moved club can add what it has already read ---------------------------------------------------------------------
@@ -1258,3 +1311,47 @@ def test_my_clubs_lists_the_two_newest_finished_covers_and_none_for_a_new_club(w
     assert items[club_id]["recent_covers"] == ["https://covers.openlibrary.org/b/id/902-L.jpg",
                                                "https://covers.openlibrary.org/b/id/903-L.jpg"]
     assert items[empty_id]["recent_covers"] == []
+
+
+# --- co-organizers come with a paid plan (15 Dec) ----------------------------------------------------------------------------------
+
+def test_a_free_club_cannot_make_a_co_organizer_but_can_always_make_one_a_member(world):
+    owner, ann = world.person(), world.person()
+    club_id = world.club(owner)
+    world.add_member(club_id, ann)
+    world.as_(owner)
+    refused = world.client.patch(f"/clubs/{club_id}/members/{ann.id}", json={"role": "admin"})
+    assert refused.status_code == 409 and refused.json()["detail"]["code"] == "plan_required"
+    world.paid(club_id)
+    assert world.client.patch(f"/clubs/{club_id}/members/{ann.id}", json={"role": "admin"}).json() == {"role": "admin"}
+    world.db.execute(text("UPDATE entitlements SET status = 'canceled' WHERE club_id = :c"), {"c": club_id})
+    world.db.commit()
+    assert world.client.patch(f"/clubs/{club_id}/members/{ann.id}", json={"role": "member"}).json() == {"role": "member"}
+
+
+def test_a_co_organizer_pauses_when_the_plan_ends_and_comes_back_when_it_is_paid_again(world):
+    owner, admin = world.person(), world.person()
+    club_id = world.club(owner)
+    world.add_member(club_id, admin, "admin")                                              # the club is paid
+    world.as_(admin)
+    assert world.client.patch(f"/clubs/{club_id}", json={"name": "Renamed"}).status_code == 200
+    me = world.client.get(f"/clubs/{club_id}").json()["me"]
+    assert (me["role"], me["role_paused"]) == ("admin", False)
+    # the plan lapses after its grace: the title stays, the powers pause
+    world.db.execute(text("UPDATE entitlements SET status = 'past_due', payment_failed_at = now() - interval '9 days' WHERE club_id = :c"), {"c": club_id})
+    world.db.commit()
+    refused = world.client.patch(f"/clubs/{club_id}", json={"name": "Again"})
+    assert refused.status_code == 403 and refused.json()["detail"]["code"] == "moderators_only"
+    me = world.client.get(f"/clubs/{club_id}").json()["me"]
+    assert (me["role"], me["role_paused"]) == ("member", True)
+    assert world.db.scalar(text("SELECT role FROM club_members WHERE club_id = :c AND user_id = :u"), {"c": club_id, "u": admin.id}) == "admin"
+    world.as_(owner)
+    rows = {m["user_id"]: m for m in world.client.get(f"/clubs/{club_id}/members").json()["items"]}
+    assert (rows[str(admin.id)]["role"], rows[str(admin.id)]["role_paused"]) == ("admin", True) and rows[str(owner.id)]["role_paused"] is False
+    assert world.client.patch(f"/clubs/{club_id}", json={"name": "Owner keeps powers"}).status_code == 200
+    # paying again: back in one step, nothing rewritten
+    world.db.execute(text("UPDATE entitlements SET status = 'active', payment_failed_at = NULL WHERE club_id = :c"), {"c": club_id})
+    world.db.commit()
+    world.as_(admin)
+    assert world.client.patch(f"/clubs/{club_id}", json={"name": "Back again"}).status_code == 200
+    assert world.client.get(f"/clubs/{club_id}").json()["me"]["role_paused"] is False

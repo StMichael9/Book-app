@@ -4,7 +4,7 @@ import { MemberSheet } from "./ClubModeration.jsx";
 import { ClubSizeSheet } from "./ClubSheets.jsx";
 import { pageOf, progressText } from "./clubFormat.js";
 import { colourFor } from "./clubPeople.js";
-import { ADD_PLACES, CHANGE, INVITE_PEOPLE, CLUB_FULL, CLUB_FULL_TEXT, SIZE_MAX, SHARE_HELP, SHARE_MY_PROGRESS, SHARING_OFF, SHARING_ON, YOU, placesUsed, rsvpWord, seeAll } from "./clubCopy.js";
+import { ADD_PLACES, CHANGE, INVITE_PEOPLE, CLUB_FULL, SHARE_HELP, SHARE_MY_PROGRESS, SHARING_OFF, SHARING_ON, YOU, placesUsed, rsvpWord, seeAll } from "./clubCopy.js";
 
 const BIG = 12, SHOWN = 5;
 
@@ -43,7 +43,9 @@ export function MemberList({ club, list, pageCount, mod, owner, onChanged }) {
 export default function MembersTab({ club, list, pageCount, mod, owner, sharing, onToggleSharing, onChanged, onInvite }) {
   const [sizing, setSizing] = useState(false), [note, setNote] = useState("");
   const me = list.find(member => member.me);
-  const limited = !club.club_plus && club.effective_cap !== null, adjustable = club.member_limit != null, cap = club.effective_cap ?? club.cap.free_limit, full = club.effective_cap != null ? club.member_count >= club.effective_cap : club.cap.full;
+  const choices = club.size_choices || [], top = choices.length ? choices[choices.length - 1] : null;
+  const limited = club.effective_cap != null, adjustable = choices.length > 1, cap = club.effective_cap, full = limited && club.member_count >= cap;
+  const canGrow = adjustable && club.member_limit != null && (top == null || club.member_limit < top);
   async function toggle(value) {
     setNote("");
     const ok = await onToggleSharing(value);
@@ -51,7 +53,7 @@ export default function MembersTab({ club, list, pageCount, mod, owner, sharing,
   }
   return <section aria-label="Members" className="bvb-tabgap">
     {mod && onInvite && <div><Button kind="secondary" onClick={onInvite}>{INVITE_PEOPLE}</Button></div>}
-    {owner && limited && full && <div><p className="bvb-shape-sub"><b>{CLUB_FULL}</b>{!(adjustable && club.member_limit < SIZE_MAX) && ` ${CLUB_FULL_TEXT}`}</p>{adjustable && club.member_limit < SIZE_MAX && <Button kind="secondary" onClick={() => setSizing(true)}>{ADD_PLACES}</Button>}</div>}
+    {owner && limited && full && <div><p className="bvb-shape-sub"><b>{CLUB_FULL}</b></p>{canGrow && <Button kind="secondary" onClick={() => setSizing(true)}>{ADD_PLACES}</Button>}</div>}
     {mod && limited && <p className="bvb-shape-sub">{placesUsed(club.member_count, cap)}{owner && adjustable && <> <Button kind="text" size="compact" onClick={() => setSizing(true)}>{CHANGE}</Button></>}</p>}
     {me && <ListRows><ListRow title={SHARE_MY_PROGRESS} detail={SHARE_HELP} toggle={{ checked: sharing, onChange: toggle }} /></ListRows>}
     <MemberList club={club} list={list} pageCount={pageCount} mod={mod} owner={owner} onChanged={onChanged} />

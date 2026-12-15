@@ -169,7 +169,7 @@ export default function NextReadSection({ preview = false, home = false, panel =
       {!result && request.loading ? <p role="status" className="bv-muted">Finding a few choices…</p> : request.error ? <div role="alert"><p>Choices couldn’t load. Your library is unchanged.</p><Button onClick={request.retry}>Try choices again</Button></div> : <>
         {result.items.length ? <div className={`bv-picks${refreshing ? " bv-picks--busy" : ""}`}>{result.items.map(choice => <NextReadCard compact key={`${settings.source}:${choice.key}`} choice={choice} disabled={library.readOnly || command.pending || refreshing} pending={command.pending && chosen === choice.key} onStart={() => begin(choice)} />)}</div>
           : <p role="status" className="bv-muted">{result.eligible_count ? "You’ve seen all the choices for now. Open Adjust and choose Reset to see them again." : "No new books match these choices. Open Adjust to change them, or browse for yourself."}</p>}
-        {commission && <p className="bv-help">Bookvane may earn a small commission on Get a copy links.</p>}
+        {commission && <p className="bv-help">Bookvane may earn a small commission, at no cost to you.</p>}
         <div className="bv-choose-foot">{rotate && <Button disabled={command.pending || refreshing} variant="secondary" onClick={() => setSettings(current => ({ ...current, rotation: current.rotation + 1, exclude: [...new Set([...current.exclude, ...result.items.map(item => item.key)])].slice(-30) }))}>Try again</Button>}
           <TextLink to="/browse">Browse for myself</TextLink></div>
       </>}
