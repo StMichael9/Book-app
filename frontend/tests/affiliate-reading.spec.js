@@ -71,7 +71,7 @@ test("the reading page's About shows the same Get a copy link, without a heading
     await expect(link.locator("svg")).toHaveCount(1);
   }
   await expect(about.getByRole("heading", { name: "Get a copy" })).toHaveCount(0);
-  await expect(about.getByText("We may earn a small commission at no cost to you.")).toBeVisible();
+  await expect(about.getByText("Bookvane may earn a small commission, at no cost to you.", { exact: true })).toBeVisible();
   const beacon = async link => { await link.evaluate(node => node.addEventListener("click", event => event.preventDefault())); const [request] = await Promise.all([page.waitForRequest(item => item.url().endsWith("/test-api/events")), link.click()]); return JSON.parse(request.postData()); };
   expect(await beacon(about.getByRole("link", { name: /^Bookshop\.org/ }))).toEqual({ name: "get_copy_click", placement: "bookshop" });
   expect(app.errors).toEqual([]);
