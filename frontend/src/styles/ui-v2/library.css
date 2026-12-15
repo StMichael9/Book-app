@@ -3,7 +3,7 @@
    Tokens only (lint:design). */
 
 /* The header sits on the cloth band (DESIGN.md), so the band starts at the top of the page. Only colours change; once the phone header collapses it is paper again. */
-.bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) { background: var(--bv-band); color: var(--bv-on-band); }
+.bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) { background-color: var(--bv-band); color: var(--bv-on-band); }
 .bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-brand-ribbon { fill: currentColor; }
 .bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-desktop-nav a { color: var(--bv-band-muted); }
 .bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-desktop-nav a:hover { background: color-mix(in srgb, var(--bv-on-band) 12%, transparent); }
@@ -19,7 +19,7 @@
 .bv-root .bv-mybooks .bv-container { padding-inline: var(--bv-page-x); }
 
 /* The band: the title and its two controls, then the shelf tabs. */
-.bv-root .bv-mybooks-band { background: var(--bv-band); color: var(--bv-on-band); padding-block: var(--bv-space-2) var(--bv-space-5); }
+.bv-root .bv-mybooks-band { background-color: var(--bv-band); color: var(--bv-on-band); padding-block: var(--bv-space-2) var(--bv-space-5); }
 .bv-root .bv-mybooks-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--bv-space-3); margin-block: var(--bv-space-4); }
 .bv-root .bv-mybooks-title h1 { margin: 0; font-size: var(--bv-fs-page); line-height: 1.08; color: inherit; }
 .bv-root .bv-mybooks-actions { display: flex; align-items: center; gap: var(--bv-space-2); flex: none; }

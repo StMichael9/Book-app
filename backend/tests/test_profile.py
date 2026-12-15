@@ -489,8 +489,20 @@ def test_profile_is_an_allowed_signup_source(client, db_session, app_modules):
 def test_avatar_choice_lists_are_the_agreed_ones():
     from services.profile import AVATAR_COLORS, AVATAR_ICONS
     assert AVATAR_ICONS == ("book-open", "coffee", "cat", "feather", "moon", "leaf", "lamp", "glasses", "bird", "mountain",
-                            "sun", "library")
-    assert AVATAR_COLORS == ("green", "rust", "ink", "mustard", "plum", "sage")
+                            "sun", "library", "dog", "rabbit", "hourglass", "telescope")
+    assert AVATAR_COLORS == ("green", "rust", "ink", "mustard", "plum", "sage", "oxblood", "navy", "teal", "dove")
+
+
+def test_the_four_new_icons_and_colours_save_and_an_unknown_one_is_refused(world):
+    world.act_as(world.make_user())
+    for icon in ("dog", "rabbit", "hourglass", "telescope"):
+        assert world.client.patch("/me/profile", json={"avatar_icon": icon}).json()["avatar_icon"] == icon
+    for colour in ("oxblood", "navy", "teal", "dove"):
+        assert world.client.patch("/me/profile", json={"avatar_color": colour}).json()["avatar_color"] == colour
+    for body in ({"avatar_icon": "dragon"}, {"avatar_color": "chartreuse"}):
+        assert world.client.patch("/me/profile", json=body).status_code == 422
+    kept = world.client.get("/me/profile").json()
+    assert (kept["avatar_icon"], kept["avatar_color"]) == ("telescope", "dove")
 
 
 def test_a_user_without_an_avatar_gets_nulls(world):

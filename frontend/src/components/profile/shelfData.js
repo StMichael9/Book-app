@@ -1,4 +1,4 @@
-import { AVATAR_COLOURS } from "./avatarData.js";
+import { JACKET_COLOURS } from "./avatarColours.js";
 
 export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -8,7 +8,7 @@ export function hash(...parts) {
   for (const char of parts.join(":")) value = Math.imul(value ^ char.charCodeAt(0), 16777619) >>> 0;
   return value;
 }
-export const clothFor = (...parts) => AVATAR_COLOURS[hash(...parts) % AVATAR_COLOURS.length][2];
+export const clothFor = (...parts) => JACKET_COLOURS[hash(...parts) % JACKET_COLOURS.length][2];
 // A book wears the same cloth on a list card, a list header and a list row.
 export const bookCloth = bookId => clothFor("book", bookId);
 

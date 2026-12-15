@@ -4,7 +4,7 @@ import { AVATAR_COLOURS, AVATAR_DARK, AVATAR_LIGHT, AVATAR_WHITE, avatarInk, con
 
 // Native Node test: no browser. Run with: node --test tests/avatar-contrast.test.mjs
 test("every avatar colour gets a glyph and initials ink that reads at 4.5:1 or better", () => {
-  assert.equal(AVATAR_COLOURS.length, 6);
+  assert.equal(AVATAR_COLOURS.length, 10);
   for (const [key, , hex] of AVATAR_COLOURS) {
     const ink = avatarInk(hex);
     assert.ok(contrast(ink, hex) >= 4.5, `${key}: ${ink} on ${hex} is ${contrast(ink, hex).toFixed(2)}:1`);
@@ -18,7 +18,7 @@ test("mustard takes the dark ink, because the light ink is below 4.5:1 on it", (
   assert.equal(avatarInk(mustard), AVATAR_DARK);
 });
 
-test("only mustard takes the dark ink and only sage takes white; the other four keep the warm light ink", () => {
+test("mustard and dove take the dark ink, sage takes white, and the other six keep the warm light ink", () => {
   const inks = Object.fromEntries(AVATAR_COLOURS.map(([key, , hex]) => [key, avatarInk(hex)]));
-  assert.deepEqual(inks, { green: AVATAR_LIGHT, rust: AVATAR_LIGHT, ink: AVATAR_LIGHT, mustard: AVATAR_DARK, plum: AVATAR_LIGHT, sage: AVATAR_WHITE });
+  assert.deepEqual(inks, { green: AVATAR_LIGHT, rust: AVATAR_LIGHT, ink: AVATAR_LIGHT, mustard: AVATAR_DARK, plum: AVATAR_LIGHT, sage: AVATAR_WHITE, oxblood: AVATAR_LIGHT, navy: AVATAR_LIGHT, teal: AVATAR_LIGHT, dove: AVATAR_DARK });
 });

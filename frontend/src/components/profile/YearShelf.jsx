@@ -49,7 +49,7 @@ export function YearInBooks({ stats, own = true, chips = true, bare = false }) {
     <div ref={shelf} className={`bv-shelf${rise ? " is-rising" : ""}${empty ? " is-empty" : ""}`} aria-hidden="true">
       {stats.by_month.map((count, month) => <div key={month} className="bv-shelf-month" data-month={month + 1} style={{ "--bv-month": month }}>
         {count > capacity && <small className="bv-shelf-more">+{count - capacity}</small>}
-        {Array.from({ length: Math.min(count, capacity) }, (_, index) => <i key={index} className="bv-shelf-spine" style={{ background: clothFor(stats.year, month, index), height: `${78 + hash(stats.year, month, index, "h") % 23}%` }} />)}</div>)}
+        {Array.from({ length: Math.min(count, capacity) }, (_, index) => <i key={index} className="bv-shelf-spine" style={{ backgroundColor: clothFor(stats.year, month, index), height: `${78 + hash(stats.year, month, index, "h") % 23}%` }} />)}</div>)}
     </div>
     <div className="bv-shelf-months" aria-hidden="true">{stats.by_month.map((_, month) => <span key={month} className={month + 1 === stats.biggest_month ? "is-top" : ""}>{"JFMAMJJASOND"[month]}</span>)}</div>
     <ul className="bv-sr-only">{stats.by_month.map((count, month) => <li key={month}>{MONTHS[month]}: {count}</li>)}</ul>

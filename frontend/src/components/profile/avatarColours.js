@@ -1,8 +1,12 @@
-// The six bookcloth colours (avatar_color) and the ink that stays readable on each.
+// The ten bookcloth colours a reader can choose for an avatar (avatar_color), and the ink that stays readable on each.
+// Keep the hex values in step with the --bv-cloth-* tokens (a test checks it).
 export const AVATAR_COLOURS = [
   ["green", "Green", "#28513f"], ["rust", "Rust", "#9c432d"], ["ink", "Ink blue", "#2f4a6b"],
   ["mustard", "Mustard", "#b8862b"], ["plum", "Plum", "#6b3f5e"], ["sage", "Sage", "#5f7d66"],
+  ["oxblood", "Oxblood", "#6e2a33"], ["navy", "Navy", "#22304e"], ["teal", "Teal", "#2b5e62"], ["dove", "Dove", "#9b968c"],
 ];
+// Book jackets, spines and club members keep the original six: the hash that picks their cloth must not change.
+export const JACKET_COLOURS = AVATAR_COLOURS.slice(0, 6);
 export const DEFAULT_AVATAR_COLOUR = "green";
 export const AVATAR_LIGHT = "#fffdf5", AVATAR_DARK = "#1a251f";
 export const avatarHex = name => (AVATAR_COLOURS.find(([key]) => key === name) || AVATAR_COLOURS[0])[2];
