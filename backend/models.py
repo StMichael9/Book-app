@@ -51,6 +51,8 @@ class User(Base):
     # T73 G4: the welcome emails. welcome_step is how many have been sent (0 to 3); email_tips is the reader's opt-in (off until they tick it).
     welcome_step: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=0, server_default="0")
     email_tips: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
+    # Pricing build: a paid club's meeting and checkpoint reminders; on until the member clicks the opt-out link in one.
+    club_reminder_emails: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default="true")
 
     # relationships
     refresh_tokens: Mapped[list["RefreshToken"]] = relationship(
@@ -566,6 +568,18 @@ class BillingConsent(Base):
     terms_version: Mapped[str] = mapped_column(String(40), nullable=False)
     terms_accepted: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
     consented_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class EmailLog(Base):
+    """Every plan email sent once: a purchase confirmation, a renewal notice, the yearly reminder, a club reminder. `key` names the one
+    occasion (for example "renew:sub_x:2027-12-01"), so a rerun never sends it twice."""
+    __tablename__ = "email_log"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    key: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
+    user_id: Mapped[uuid.UUID | None] = mapped_column(UUID, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
 
 class BillingEvent(Base):

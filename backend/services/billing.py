@@ -483,6 +483,13 @@ def process_webhook(db: Session, payload: bytes, signature: str) -> dict:
         raise fail(500, "webhook_failed") from None
     for name in counts:
         _count(db, name)
+    if settings.resend_api_key and any(name.endswith("_started") for name in counts):
+        try:                                   # the purchase confirmation (launch rules D3) right away; the daily run sends it if this fails
+            from services import plan_emails
+            plan_emails.send_due(db, only="billing", limit=5)
+        except Exception:  # noqa: BLE001 - never fail the webhook over an email
+            db.rollback()
+            log.warning("Purchase confirmation not sent from the webhook; the daily run will send it")
     return {"status": "ok"}
 
 
