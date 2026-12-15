@@ -6,12 +6,12 @@ import { AVATAR_COLOURS, AVATAR_ICONS, DEFAULT_AVATAR_COLOUR, avatarInk } from "
 import { HANDLE, HANDLE_ERROR, isHandleError, saveMessage } from "./profileForm.js";
 import { useProfile } from "./profileState.js";
 
-export function HandleField({ value, onChange, error, id, status, labelHidden = false, children }) {
+export function HandleField({ value, onChange, error, id, status, labelHidden = false }) {
   return <div className="bv-handle-field"><TextField id={id} label="Your link" labelHidden={labelHidden} prefix="bookvane.me/u/" helper="3–30 lowercase letters, numbers or hyphens." error={error || undefined}
     value={value} maxLength={30} autoCapitalize="none" autoCorrect="off" spellCheck="false" autoComplete="off" onChange={event => onChange(event.target.value.toLowerCase())} />
     {!error && status === "available" && <p className="bv-handle-status" role="status"><Check aria-hidden="true" size={18} strokeWidth={2} />Available</p>}
     {!error && status === "taken" && <p className="bv-handle-status bv-handle-status--taken" role="status">Taken. Try another.</p>}
-    {children}</div>;
+</div>;
 }
 
 // Checks a typed handle 400 ms after the last key. The answer is kept with the handle it was for, so a late answer for an
@@ -80,29 +80,6 @@ function EditForm({ profile, onDone }) {
 // A bottom sheet on phones and a dialog on desktop. The form mounts only while open, so it always starts from the saved profile.
 export function EditProfileSheet({ profile, open, onClose }) {
   return <Sheet open={open} onClose={onClose} title="Edit profile" bare>{open && <EditForm profile={profile} onDone={onClose} />}</Sheet>;
-}
-
-// ---- Your link (opened from the profile Menu) ------------------------------------------------------------------------------------
-function LinkForm({ profile, onDone }) {
-  const { save } = useProfile();
-  const saved = profile.handle || "";
-  const [handle, setHandle] = useState(saved), [error, setError] = useState(""), [pending, setPending] = useState(false);
-  const status = useHandleCheck(handle, true, saved);
-  const ready = handle !== saved && HANDLE.test(handle) && status !== "taken";
-  async function submit() {
-    setPending(true); setError("");
-    try { await save({ handle }); onDone(); } catch (requestError) { setError(saveMessage(requestError)); setPending(false); }
-  }
-  const handleError = isHandleError(error) ? error : "";
-  return <Sheet open onClose={() => !pending && onDone()} title="Your link" primary={{ label: "Save", busy: pending, props: { disabled: !ready, onClick: submit } }}>
-    <HandleField id="bv-link-handle" labelHidden value={handle} error={handleError} status={status} onChange={value => { setHandle(value); setError(""); }}>
-      <p className="bv-help">Links you’ve already shared will stop working.</p></HandleField>
-    {error && !handleError && <p className="bv-field-error" role="alert">{error}</p>}
-  </Sheet>;
-}
-
-export function LinkSheet({ profile, open, onClose }) {
-  return open ? <LinkForm profile={profile} onDone={onClose} /> : null;
 }
 
 // ---- Share your profile? (the only way to make a profile public from the page) -------------------------------------------------

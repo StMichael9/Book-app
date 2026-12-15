@@ -5,7 +5,7 @@ import { createList } from "../../api/profile.js";
 import { authorLabel } from "../ui-v2/data.js";
 import { useShare } from "../ui-v2/ShareButton.jsx";
 import { Bookcase, BookcaseSkeleton, BubbleRow, Button, ButtonLink, Cover, ListBubble, ListRow, ListRows, Menu, NewBubble, PersonAvatar, AvatarRing, Sheet } from "../blocks/index.js";
-import { AddBooksSheet, LinkSheet, ShareProfileSheet } from "./ProfileSheets.jsx";
+import { AddBooksSheet, ShareProfileSheet } from "./ProfileSheets.jsx";
 import { EditProfileSheet } from "./ProfileSheets.jsx";
 import { saveMessage } from "./profileForm.js";
 import { useProfile } from "./profileState.js";
@@ -115,9 +115,7 @@ export function ProfileScreen({ own = false, person, handle, counts, readingNow 
         <ListRow title="Add books" chevron onClick={() => setSheet("books")} /><ListRow title="New list" chevron onClick={() => setSheet("new-list")} /></ListRows></Sheet>
       <Sheet open={sheet === "menu"} onClose={closeSheet} title="Menu"><ListRows>
         <ListRow title="Settings" chevron to="/settings" /><ListRow title="Your reading life" chevron to="/reading-life" />
-        {profile.handle && <ListRow title="Your link" detail={"bookvane.me/u/" + profile.handle} chevron onClick={() => setSheet("link")} />}
         <ListRow title={isPublic ? "Make private" : "Make public"} onClick={() => { closeSheet(); if (isPublic) makePrivate(); else setSheet("share"); }} /></ListRows></Sheet>
-      <LinkSheet profile={profile} open={sheet === "link"} onClose={closeSheet} />
       <NewListSheet open={sheet === "new-list"} onClose={closeSheet} />
       <AddBooksSheet open={sheet === "books"} onClose={closeSheet} onAdded={() => { bookcase.reload(); reload(); }} />
       <ShareProfileSheet profile={profile} open={sheet === "share"} onClose={closeSheet} onPublic={() => { setAnnounce("Your profile is now public."); setShareAfter(true); }} />

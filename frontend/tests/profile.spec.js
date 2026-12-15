@@ -211,55 +211,24 @@ test("Edit profile is a sheet that sends only the changed fields: there is no us
 
 const menuButton = page => page.getByRole("button", { name: "Menu", exact: true }).filter({ visible: true }).first();
 
-test("the Menu shows Your link with the address only when the reader has a handle", async ({ page, app }) => {
+test("the Menu has no Your link row, with or without a handle: the link is made once and never changes", async ({ page, app }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  app.profile.handle = "stmichael";
   await page.goto("/profile");
-  await menuButton(page).click();
+  await page.getByRole("button", { name: "Menu", exact: true }).filter({ visible: true }).first().click();
   const menu = page.getByRole("dialog", { name: "Menu" });
   await expect(menu.getByText("Your reading life")).toBeVisible();
   await expect(menu.getByText("Your link")).toHaveCount(0);
-  await page.keyboard.press("Escape");
-  app.profile.handle = "stmichael";
-  await page.reload();
-  await menuButton(page).click();
-  await expect(page.getByRole("dialog", { name: "Menu" }).getByRole("button", { name: /Your link/ })).toContainText("bookvane.me/u/stmichael");
+  await expect(menu.getByText("bookvane.me/u/")).toHaveCount(0);
 });
 
-test("the Your link sheet: Save waits for a new valid link, a taken one is said, saving sends only the handle and closes, and the warning shows", async ({ page, app }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  app.profile.handle = "stmichael";
+test("a link that is not available is said in the Let friends find you sheet", async ({ page, app }) => {
+  app.profile.show_prompt = true;
   await page.goto("/profile");
-  await menuButton(page).click();
-  await page.getByRole("dialog", { name: "Menu" }).getByRole("button", { name: /Your link/ }).click();
-  const sheet = page.getByRole("dialog", { name: "Your link" });
-  const save = sheet.getByRole("button", { name: "Save", exact: true });
-  const field = sheet.getByRole("textbox", { name: "Your link" });
-  await expect(field).toHaveValue("stmichael");
-  await expect(sheet.getByText("bookvane.me/u/", { exact: true })).toBeVisible();
-  await expect(sheet.getByText("3–30 lowercase letters, numbers or hyphens.")).toBeVisible();
-  await expect(sheet.getByText("Links you’ve already shared will stop working.")).toBeVisible();
-  await expect(save).toBeDisabled();
-  await field.fill("taken");
-  await expect(sheet.getByText("Taken. Try another.")).toBeVisible();
-  await expect(save).toBeDisabled();
-  await field.fill("ab");
-  await expect(save).toBeDisabled();
-  await field.fill("michael-reads");
-  await expect(save).toBeEnabled();
-  await save.click();
-  await expect(sheet).toBeHidden();
-  expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ handle: "michael-reads" });
-});
-
-test("the link error words: taken and not available", async ({ page, app }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  app.profile.handle = "stmichael";
-  await page.goto("/profile");
-  await menuButton(page).click();
-  await page.getByRole("dialog", { name: "Menu" }).getByRole("button", { name: /Your link/ }).click();
-  const sheet = page.getByRole("dialog", { name: "Your link" });
-  await sheet.getByRole("textbox", { name: "Your link" }).fill("admin");
-  await sheet.getByRole("button", { name: "Save", exact: true }).click();
+  const sheet = page.getByRole("dialog", { name: "Let friends find you?" });
+  await sheet.getByRole("button", { name: "Make it public" }).click();
+  await sheet.getByLabel("Your link").fill("admin");
+  await sheet.getByRole("button", { name: "Make it public" }).click();
   await expect(sheet.getByText("That link isn’t available.")).toBeVisible();
 });
 
