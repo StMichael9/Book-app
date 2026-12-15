@@ -174,56 +174,105 @@ test("closing the sheet is a final answer even when saving it fails: it stays cl
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
-test("Make it public on the sheet asks for a username first, then sends it with prompted", async ({ page, app }) => {
+test("Make it public on the sheet asks for a link first, then sends it with prompted", async ({ page, app }) => {
   app.profile.show_prompt = true;
   await page.goto("/profile");
   const sheet = page.getByRole("dialog", { name: "Let friends find you?" });
   await sheet.getByRole("button", { name: "Make it public" }).click();
-  await expect(sheet.getByLabel("Username")).toBeVisible();
+  await expect(sheet.getByLabel("Your link")).toBeVisible();
   expect(sent(app, "PATCH", "/me/profile")).toHaveLength(0);
-  await sheet.getByLabel("Username").fill("taken");
+  await sheet.getByLabel("Your link").fill("taken");
   await sheet.getByRole("button", { name: "Make it public" }).click();
-  await expect(sheet.getByText("That username is taken.")).toBeVisible();
-  await sheet.getByLabel("Username").fill("stmichael");
+  await expect(sheet.getByText("That link is taken.")).toBeVisible();
+  await sheet.getByLabel("Your link").fill("stmichael");
   await sheet.getByRole("button", { name: "Make it public" }).click();
   await expect(sheet).toBeHidden();
   expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ handle: "stmichael", profile_public: true, prompted: true });
   await expect(page.getByRole("button", { name: "Share profile" })).toBeVisible();
 });
 
-test("Edit profile is a sheet that sends only the changed fields and explains a taken username", async ({ page, app }) => {
+test("Edit profile is a sheet that sends only the changed fields: there is no username in it, and the name is the Display name", async ({ page, app }) => {
   await page.goto("/profile");
   const open = page.getByRole("button", { name: "Edit profile" });
   await open.click();
   const sheet = page.getByRole("dialog", { name: "Edit profile" });
   await expect(sheet.getByLabel("Bio")).toHaveAttribute("maxlength", "160");
   await expect(sheet.getByText("60/160")).toBeVisible();
-  await sheet.getByLabel("Username").fill("taken");
-  await sheet.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(sheet.getByText("That username is taken.")).toBeVisible();
-  await sheet.getByLabel("Username").fill("ab");
-  await sheet.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(sheet.getByText("Use 3–30 lowercase letters, numbers or hyphens.", { exact: true }).first()).toBeVisible();
-  await sheet.getByLabel("Username").fill("michael-reads");
-  await sheet.getByLabel("Name", { exact: true }).fill("Michael R");
+  await expect(sheet.getByLabel("Username")).toHaveCount(0);
+  await expect(sheet.getByLabel("Your link")).toHaveCount(0);
+  await expect(sheet.getByText("Username")).toHaveCount(0);
+  await sheet.getByLabel("Display name").fill("Michael R");
   await sheet.getByRole("button", { name: "Save", exact: true }).click();
   await expect(sheet).toBeHidden();
   await expect(page.getByRole("heading", { name: "Michael R", level: 1 })).toBeVisible();
-  expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ display_name: "Michael R", handle: "michael-reads" });
-  await expect(page.getByText("michael-reads", { exact: true }).filter({ visible: true })).toBeVisible();
+  expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ display_name: "Michael R" });
   await expect(open).toBeFocused();
+});
+
+const menuButton = page => page.getByRole("button", { name: "Menu", exact: true }).filter({ visible: true }).first();
+
+test("the Menu shows Your link with the address only when the reader has a handle", async ({ page, app }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/profile");
+  await menuButton(page).click();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await expect(menu.getByText("Your reading life")).toBeVisible();
+  await expect(menu.getByText("Your link")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  app.profile.handle = "stmichael";
+  await page.reload();
+  await menuButton(page).click();
+  await expect(page.getByRole("dialog", { name: "Menu" }).getByRole("button", { name: /Your link/ })).toContainText("bookvane.me/u/stmichael");
+});
+
+test("the Your link sheet: Save waits for a new valid link, a taken one is said, saving sends only the handle and closes, and the warning shows", async ({ page, app }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  app.profile.handle = "stmichael";
+  await page.goto("/profile");
+  await menuButton(page).click();
+  await page.getByRole("dialog", { name: "Menu" }).getByRole("button", { name: /Your link/ }).click();
+  const sheet = page.getByRole("dialog", { name: "Your link" });
+  const save = sheet.getByRole("button", { name: "Save", exact: true });
+  const field = sheet.getByRole("textbox", { name: "Your link" });
+  await expect(field).toHaveValue("stmichael");
+  await expect(sheet.getByText("bookvane.me/u/", { exact: true })).toBeVisible();
+  await expect(sheet.getByText("3–30 lowercase letters, numbers or hyphens.")).toBeVisible();
+  await expect(sheet.getByText("Links you’ve already shared will stop working.")).toBeVisible();
+  await expect(save).toBeDisabled();
+  await field.fill("taken");
+  await expect(sheet.getByText("Taken. Try another.")).toBeVisible();
+  await expect(save).toBeDisabled();
+  await field.fill("ab");
+  await expect(save).toBeDisabled();
+  await field.fill("michael-reads");
+  await expect(save).toBeEnabled();
+  await save.click();
+  await expect(sheet).toBeHidden();
+  expect(sent(app, "PATCH", "/me/profile").at(-1).body).toEqual({ handle: "michael-reads" });
+});
+
+test("the link error words: taken and not available", async ({ page, app }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  app.profile.handle = "stmichael";
+  await page.goto("/profile");
+  await menuButton(page).click();
+  await page.getByRole("dialog", { name: "Menu" }).getByRole("button", { name: /Your link/ }).click();
+  const sheet = page.getByRole("dialog", { name: "Your link" });
+  await sheet.getByRole("textbox", { name: "Your link" }).fill("admin");
+  await sheet.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(sheet.getByText("That link isn’t available.")).toBeVisible();
 });
 
 test("Esc and Cancel on the Edit profile sheet discard changes and send nothing", async ({ page, app }) => {
   await page.goto("/profile");
   await page.getByRole("button", { name: "Edit profile" }).click();
   const sheet = page.getByRole("dialog", { name: "Edit profile" });
-  await sheet.getByLabel("Name", { exact: true }).fill("Someone Else");
+  await sheet.getByLabel("Display name").fill("Someone Else");
   await page.keyboard.press("Escape");
   await expect(sheet).toBeHidden();
   await expect(page.getByRole("heading", { name: "St Michael", level: 1 })).toBeVisible();
   await page.getByRole("button", { name: "Edit profile" }).click();
-  await expect(sheet.getByLabel("Name", { exact: true })).toHaveValue("St Michael");
+  await expect(sheet.getByLabel("Display name")).toHaveValue("St Michael");
   await sheet.getByRole("button", { name: "Cancel" }).click();
   await expect(sheet).toBeHidden();
   expect(sent(app, "PATCH", "/me/profile")).toHaveLength(0);
@@ -771,7 +820,7 @@ test("Share profile on a private profile asks first; Make public and share makes
   const sheet = page.getByRole("dialog", { name: "Share your profile?" });
   await expect(sheet.getByText("Anyone with your link will see:")).toBeVisible();
   for (const line of ["Your name, bio and lists you've shared", "The books you've added, and what you're reading now", "How many books you've read this year", "Never your notes, ratings, dates, private lists or the rest of My Books"]) await expect(sheet.getByText(line)).toBeVisible();
-  await expect(sheet.getByText(/bookvane\.me\/u\//)).toHaveCount(0); // no printed address; the suggested handle is used and Edit profile changes it
+  await expect(sheet.getByText("bookvane.me/u/st-michael", { exact: true })).toBeVisible(); // the suggested link, in one read-only line
   await expect(sheet.getByRole("button", { name: "Change" })).toHaveCount(0);
   expect(sent(app, "PATCH", "/me/profile")).toHaveLength(0);
   await sheet.getByRole("button", { name: "Make public and share" }).click();

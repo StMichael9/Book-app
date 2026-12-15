@@ -1,18 +1,17 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { Ban, BookOpen, Calendar, Check, CircleUser, Lock } from "lucide-react";
+import { Ban, BookOpen, Calendar, Check, CircleUser, Link, Lock } from "lucide-react";
 import { addBookcaseBooks, checkHandle, getBookcaseCandidates, getHandleSuggestion } from "../../api/profile.js";
-import { Button as BlockButton, Cover, ListRow, ListRows, PersonAvatar, RowIcon, Sheet } from "../blocks/index.js";
+import { Button as BlockButton, Cover, ListRow, ListRows, PersonAvatar, RowIcon, Sheet, TextField } from "../blocks/index.js";
 import { AVATAR_COLOURS, AVATAR_ICONS, DEFAULT_AVATAR_COLOUR, avatarInk } from "./avatarData.js";
 import { HANDLE, HANDLE_ERROR, isHandleError, saveMessage } from "./profileForm.js";
 import { useProfile } from "./profileState.js";
 
-export function HandleField({ value, onChange, error, id, status }) {
-  return <div className="bv-field"><label htmlFor={id}>Username</label>
-    <input id={id} value={value} maxLength={30} autoCapitalize="none" autoCorrect="off" spellCheck="false" autoComplete="off" aria-invalid={Boolean(error)} aria-describedby={`${id}-help`} onChange={event => onChange(event.target.value.toLowerCase())} />
-    <small id={`${id}-help`}>3–30 lowercase letters, numbers or hyphens.</small>
-    {error && <p className="bv-field-error" role="alert">{error}</p>}
+export function HandleField({ value, onChange, error, id, status, labelHidden = false, children }) {
+  return <div className="bv-handle-field"><TextField id={id} label="Your link" labelHidden={labelHidden} prefix="bookvane.me/u/" helper="3–30 lowercase letters, numbers or hyphens." error={error || undefined}
+    value={value} maxLength={30} autoCapitalize="none" autoCorrect="off" spellCheck="false" autoComplete="off" onChange={event => onChange(event.target.value.toLowerCase())} />
     {!error && status === "available" && <p className="bv-handle-status" role="status"><Check aria-hidden="true" size={18} strokeWidth={2} />Available</p>}
-    {!error && status === "taken" && <p className="bv-handle-status bv-handle-status--taken" role="status">Taken. Try another.</p>}</div>;
+    {!error && status === "taken" && <p className="bv-handle-status bv-handle-status--taken" role="status">Taken. Try another.</p>}
+    {children}</div>;
 }
 
 // Checks a typed handle 400 ms after the last key. The answer is kept with the handle it was for, so a late answer for an
@@ -49,21 +48,19 @@ function EditForm({ profile, onDone }) {
     setReading({ busy: true, error: "" });
     try { await save({ show_reading_now: next }); setReading({ busy: false, error: "" }); } catch { setReading({ busy: false, error: "We couldn’t save that. Please try again." }); }
   }
-  const [form, setForm] = useState({ display_name: profile.display_name || "", handle: profile.handle || "", bio: profile.bio || "",
+  const [form, setForm] = useState({ display_name: profile.display_name || "", bio: profile.bio || "",
     avatar_icon: profile.avatar_icon || null, avatar_color: profile.avatar_color || DEFAULT_AVATAR_COLOUR });
   const [error, setError] = useState(""), [pending, setPending] = useState(false);
   async function submit(event) {
     event.preventDefault();
     const changes = {};
-    for (const field of ["display_name", "handle", "bio"]) if (form[field].trim() !== (profile[field] || "")) changes[field] = form[field].trim();
+    for (const field of ["display_name", "bio"]) if (form[field].trim() !== (profile[field] || "")) changes[field] = form[field].trim();
     if (form.avatar_icon !== (profile.avatar_icon || null)) changes.avatar_icon = form.avatar_icon;
     if (form.avatar_color !== (profile.avatar_color || DEFAULT_AVATAR_COLOUR)) changes.avatar_color = form.avatar_color;
-    if (changes.handle && !HANDLE.test(changes.handle)) { setError(HANDLE_ERROR); return; }
     if (!Object.keys(changes).length) { onDone(); return; }
     setPending(true); setError("");
     try { await save(changes); onDone(); } catch (requestError) { setError(saveMessage(requestError)); setPending(false); }
   }
-  const handleError = isHandleError(error) ? error : "";
   return <form className="bv-profile-edit" onSubmit={submit} aria-busy={pending}>
     <ListRows><ListRow title="Show what I'm reading" error={reading.error} toggle={{ checked: profile.show_reading_now !== false, busy: reading.busy, onChange: setShowReading }} /></ListRows>
     <div className="bv-picker-preview"><PersonAvatar size="xl" person={profile} preview={{ icon: form.avatar_icon, colour: form.avatar_color }} /></div>
@@ -73,10 +70,9 @@ function EditForm({ profile, onDone }) {
     <Picker legend="Colour"><div className="bv-colour-grid">{AVATAR_COLOURS.map(([key, label, hex]) => <label key={key} className="bv-pick bv-pick--colour">
       <input type="radio" name="avatar_color" value={key} checked={form.avatar_color === key} onChange={() => setForm({ ...form, avatar_color: key })} />
       <span style={{ background: hex, "--bv-pick-ink": avatarInk(hex) }}><Check aria-hidden="true" /></span><em>{label}</em></label>)}</div></Picker>
-    <div className="bv-field"><label htmlFor="bv-profile-name">Name</label><input id="bv-profile-name" value={form.display_name} maxLength={40} placeholder="Add your name" autoComplete="name" onChange={event => setForm({ ...form, display_name: event.target.value })} /></div>
-    <HandleField id="bv-profile-handle" value={form.handle} error={handleError} onChange={handle => setForm({ ...form, handle })} />
+    <div className="bv-field"><label htmlFor="bv-profile-name">Display name</label><input id="bv-profile-name" value={form.display_name} maxLength={40} placeholder="Add your name" autoComplete="name" onChange={event => setForm({ ...form, display_name: event.target.value })} /></div>
     <div className="bv-field"><label htmlFor="bv-profile-bio">Bio</label><textarea id="bv-profile-bio" rows={3} value={form.bio} maxLength={160} aria-describedby="bv-profile-bio-count" onChange={event => setForm({ ...form, bio: event.target.value })} /><small id="bv-profile-bio-count">{form.bio.length}/160</small></div>
-    {error && !handleError && <p className="bv-field-error" role="alert">{error}</p>}
+    {error && <p className="bv-field-error" role="alert">{error}</p>}
     <div className="bvb-sheet-actions"><BlockButton kind="primary" type="submit" busy={pending}>{pending ? "Saving…" : "Save"}</BlockButton><BlockButton kind="text" disabled={pending} onClick={onDone}>Cancel</BlockButton></div>
   </form>;
 }
@@ -84,6 +80,29 @@ function EditForm({ profile, onDone }) {
 // A bottom sheet on phones and a dialog on desktop. The form mounts only while open, so it always starts from the saved profile.
 export function EditProfileSheet({ profile, open, onClose }) {
   return <Sheet open={open} onClose={onClose} title="Edit profile" bare>{open && <EditForm profile={profile} onDone={onClose} />}</Sheet>;
+}
+
+// ---- Your link (opened from the profile Menu) ------------------------------------------------------------------------------------
+function LinkForm({ profile, onDone }) {
+  const { save } = useProfile();
+  const saved = profile.handle || "";
+  const [handle, setHandle] = useState(saved), [error, setError] = useState(""), [pending, setPending] = useState(false);
+  const status = useHandleCheck(handle, true, saved);
+  const ready = handle !== saved && HANDLE.test(handle) && status !== "taken";
+  async function submit() {
+    setPending(true); setError("");
+    try { await save({ handle }); onDone(); } catch (requestError) { setError(saveMessage(requestError)); setPending(false); }
+  }
+  const handleError = isHandleError(error) ? error : "";
+  return <Sheet open onClose={() => !pending && onDone()} title="Your link" primary={{ label: "Save", busy: pending, props: { disabled: !ready, onClick: submit } }}>
+    <HandleField id="bv-link-handle" labelHidden value={handle} error={handleError} status={status} onChange={value => { setHandle(value); setError(""); }}>
+      <p className="bv-help">Links you’ve already shared will stop working.</p></HandleField>
+    {error && !handleError && <p className="bv-field-error" role="alert">{error}</p>}
+  </Sheet>;
+}
+
+export function LinkSheet({ profile, open, onClose }) {
+  return open ? <LinkForm profile={profile} onDone={onClose} /> : null;
 }
 
 // ---- Share your profile? (the only way to make a profile public from the page) -------------------------------------------------
@@ -117,6 +136,7 @@ function ShareForm({ profile, onDone, onPublic }) {
   return <Sheet open onClose={() => !pending && onDone()} title="Share your profile?" primary={{ label: "Make public and share", busy: pending, props: { disabled: suggesting, onClick: submit } }}>
     <p>Anyone with your link will see:</p>
     <ListRows>{FACTS.map(([Icon, text]) => <ListRow key={text} full lead={<RowIcon icon={Icon} />} title={text} />)}</ListRows>
+    {!changing && handle && <ListRows><ListRow full lead={<RowIcon icon={Link} />} title={"bookvane.me/u/" + handle} /></ListRows>}
     {changing && <HandleField id="bv-public-handle" value={handle} error={handleError} status={status} onChange={value => { setHandle(value); setError(""); }} />}
     {error && !handleError && <p className="bv-field-error" role="alert">{error}</p>}
   </Sheet>;

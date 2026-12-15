@@ -95,8 +95,9 @@ function PickRows() {
 }
 
 function SelectField() {
-  return <Section id="field-select" title="7b · Dropdown field" note="TextField with select: the same label, pill and helper line, for one-of lists that are too long for chips.">
+  return <Section id="field-select" title="7b · Dropdown field" note="TextField with select: the same label, pill and helper line, for one-of lists that are too long for chips. With `prefix`, fixed muted text sits inside the field before what the reader types.">
     <Pair><TextField select label="Split into" helper="Pages are split evenly. You can change any part." defaultValue="4">{[1, 2, 3, 4, 5, 6].map(count => <option key={count} value={count}>{count === 1 ? "1 part" : `${count} parts`}</option>)}</TextField></Pair>
+    <Pair><TextField label="Your link" prefix="bookvane.me/u/" helper="3–30 lowercase letters, numbers or hyphens." defaultValue="ada-reads" /></Pair>
   </Section>;
 }
 

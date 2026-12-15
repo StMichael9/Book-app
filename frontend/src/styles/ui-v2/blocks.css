@@ -157,6 +157,12 @@
 .bv-root .bvb-field-control::placeholder { color: var(--bv-muted); opacity: 1; }
 .bv-root .bvb-field-control:disabled { background: var(--bv-soft); color: var(--bv-muted); }
 .bv-root .bvb-field[data-invalid] .bvb-field-control { border-color: var(--bv-danger); }
+/* `prefix`: fixed muted text inside the field, before what the reader types (the box is drawn by the wrapper, not the input). */
+.bv-root .bvb-field-affix { display: flex; align-items: center; min-height: var(--bv-size-control); padding-inline-start: var(--bv-space-5); border: 1px solid var(--bv-field-border); border-radius: var(--bv-r-pill); background: var(--bv-raised); }
+.bv-root .bvb-field-prefix { flex: none; color: var(--bv-muted); font: var(--bv-fs-body)/1.4 var(--bv-body); }
+.bv-root.bv-root .bvb-field-affix .bvb-field-control:is(:focus, :focus-visible, :hover), .bv-root.bv-root .bvb-field-affix .bvb-field-control { flex: 1; min-height: calc(var(--bv-size-control) - var(--bv-space-1) / 2); padding-inline-start: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; outline: none; }
+.bv-root .bvb-field-affix:focus-within { border-color: var(--bv-green); box-shadow: inset 0 0 0 1px var(--bv-green); }
+.bv-root .bvb-field[data-invalid] .bvb-field-affix { border-color: var(--bv-danger); }
 .bv-root .bvb-field-foot { display: flex; justify-content: space-between; gap: var(--bv-space-4); font-size: var(--bv-fs-helper); line-height: 1.45; color: var(--bv-muted); }
 .bv-root .bvb-field-foot > span:first-child { flex: 1; }
 .bv-root .bvb-field-counter { font-variant-numeric: tabular-nums; }
@@ -201,7 +207,9 @@
   .bv-root .bv-dialog.bvb-sheet { width: 100%; max-width: none; margin: auto 0 0; border-radius: var(--bv-r-surface) var(--bv-r-surface) 0 0; padding: var(--bv-space-3) var(--bv-page-x) max(var(--bv-space-6), env(safe-area-inset-bottom)); max-height: calc(100dvh - var(--bv-space-10)); overflow: auto; }
   .bv-root .bv-dialog.bvb-sheet:not([open]) { transform: translateY(100%); }
   @starting-style { .bv-root .bv-dialog.bvb-sheet[open] { opacity: 1; transform: translateY(100%); } }
-  .bv-root .bvb-sheet-actions { flex-direction: column; align-items: stretch; padding-top: var(--bv-space-2); }
+  /* The bar also covers the sheet's bottom padding, so a long sheet's content never shows under the pinned buttons. */
+  .bv-root .bvb-sheet-actions { flex-direction: column; align-items: stretch; padding-top: var(--bv-space-2); padding-bottom: max(var(--bv-space-6), env(safe-area-inset-bottom)); margin-bottom: calc(-1 * max(var(--bv-space-6), env(safe-area-inset-bottom))); bottom: calc(-1 * max(var(--bv-space-6), env(safe-area-inset-bottom))); }
+  .bv-root .bvb-sheet-panel .bvb-sheet-actions { padding-bottom: 0; margin-bottom: 0; bottom: 0; }
   .bv-root .bvb-sheet-actions .bvb-btn--text { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {

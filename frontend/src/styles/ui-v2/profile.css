@@ -201,3 +201,8 @@
 .bv-root .bv-header--band:not(.is-collapsed) .bv-header-avatar .bvb-avatar,
 .bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-header-avatar .bvb-avatar { box-shadow: 0 0 0 2px var(--bv-on-band); }
 .bv-root .bv-mobile-nav .bvb-avatar svg { width: 44%; height: 44%; }
+
+/* The link field (HandleField): the Text Field block with its status lines and help under it. */
+.bv-root .bv-handle-field { display: grid; gap: var(--bv-space-2); margin-block: var(--bv-space-4); }
+.bv-root .bv-handle-field > .bv-help { margin: 0; }
+.bv-root .bv-handle-field > .bv-handle-status { margin: 0; }
