@@ -26,6 +26,12 @@ def _resolve_test_database_url() -> str | None:
 APP_DATABASE_URL = os.getenv("DATABASE_URL")   # the configured application database, kept for the "not the app database" check
 if _resolve_test_database_url():
     os.environ["DATABASE_URL"] = _resolve_test_database_url()
+# The same goes for the settings: `database.settings` is read when `database` is first imported, which a test module can do at
+# collection. The lookup worker must be off then too (tests drive the queue directly), or every TestClient starts a background
+# thread whose statements are counted by the statement-count tests, whose row locks deadlock with the test's own transaction, and
+# whose module-level event is torn down under a second client (AttributeError at teardown). Setting it only inside the `app_modules`
+# fixture was too late whenever another module had already imported `database`.
+os.environ["CATALOGUE_WORKER_ENABLED"] = "false"
 
 
 def refuse_non_test_engine(engine, test_database_url: str) -> None:
