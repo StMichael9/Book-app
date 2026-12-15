@@ -27,8 +27,9 @@ HANDLE_PATTERN = re.compile(r"^[a-z0-9-]{3,30}$")
 RESERVED_HANDLES = frozenset({"admin", "api", "me", "u", "settings", "login", "signup", "books", "help", "about", "privacy",
                               "profile", "account", "register", "bookvane", "support", "my-books", "browse", "home"})
 # The only avatar choices a reader can make (the avatar is public with the profile). The schema and the tests import these.
-AVATAR_ICONS = ("book-open", "coffee", "cat", "feather", "moon", "leaf", "lamp", "glasses", "bird", "mountain", "sun", "library")
-AVATAR_COLORS = ("green", "rust", "ink", "mustard", "plum", "sage")
+AVATAR_ICONS = ("book-open", "coffee", "cat", "feather", "moon", "leaf", "lamp", "glasses", "bird", "mountain", "sun", "library",
+                "dog", "rabbit", "hourglass", "telescope")
+AVATAR_COLORS = ("green", "rust", "ink", "mustard", "plum", "sage", "oxblood", "navy", "teal", "dove")
 MAX_LISTS = 50
 MAX_BOOKS_PER_LIST = 500
 PUBLIC_TTL = 60
