@@ -841,7 +841,8 @@ test.describe("Members tab", () => {
     // The switch ignores a tap while its save is still finishing: wait until it is settled and on before turning it off.
     const share = panel.getByRole("switch", { name: "Share my progress" });
     await expect(share).toBeChecked(); await expect(share).not.toHaveAttribute("aria-busy", /.*/);
-    await share.uncheck({ force: true });
+    // The list refresh after the first save can re-render the switch under the click: retry until the uncheck lands (uncheck never clicks an unchecked switch).
+    await expect(async () => { await share.uncheck({ force: true, timeout: 2000 }); }).toPass({ timeout: 10000 });
     await expect(panel.getByRole("status")).toHaveText("Sharing off");
     expect(sent(app, "PATCH", "/clubs/5/me").map(request => request.body)).toEqual([{ share_progress: true }, { share_progress: false }]);
   });

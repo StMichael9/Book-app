@@ -49,6 +49,14 @@ for (const [theme, width, height] of VARIANTS) {
     const sheet = page.getByRole("dialog", { name: "Genres" });
     await expect(sheet).toBeVisible();
     await sheet.getByRole("checkbox", { name: "Poetry", exact: true }).check();
+    // The tick shows in three places (the box, the Show books button's count, the row's state): wait for all of them, and for the
+    // fonts, before the picture, so it is never taken between the tap and its re-render.
+    await expect(sheet.getByRole("checkbox", { name: "Poetry", exact: true })).toBeChecked();
+    await expect(sheet.getByRole("button", { name: /^Show books/ })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    // Ticking scrolls the list to the box, and where it ends up varies with timing (a row apart between runs): put every scrolled box
+    // in the sheet back at the top so the picture is the same every time.
+    await sheet.evaluate(node => { for (const el of [node, ...node.querySelectorAll("*")]) if (el.scrollTop) el.scrollTop = 0; });
     // Wait for the sheet's open animation to finish (or its reduced-motion fade) so the picture is of the settled sheet.
     await sheet.evaluate(node => Promise.all(node.getAnimations({ subtree: true }).map(animation => animation.finished)));
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
