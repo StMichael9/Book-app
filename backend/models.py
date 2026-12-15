@@ -543,9 +543,29 @@ class Entitlement(Base):
     unit_amount: Mapped[int | None] = mapped_column(Integer)                   # cents per interval, for MRR
     currency: Mapped[str | None] = mapped_column(String(3))
     payment_failed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))   # starts the 7-day grace
+    founding: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")   # a founding price (first 20 clubs, first 50 Patrons)
     stripe_event_created: Mapped[int] = mapped_column(BigInteger, nullable=False, default=0, server_default="0")   # ignores stale events
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
+
+
+class BillingConsent(Base):
+    """Proof that a buyer agreed to an auto-renewing plan (launch rules D9): what was shown and when. Kept at least three years, so it
+    outlives the account (the user id becomes NULL); it holds no card or address data."""
+    __tablename__ = "billing_consents"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[uuid.UUID | None] = mapped_column(UUID, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    stripe_subscription_id: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
+    product: Mapped[str] = mapped_column(String(10), nullable=False)
+    interval: Mapped[str | None] = mapped_column("interval", String(5))
+    amount: Mapped[int | None] = mapped_column(Integer)                # cents per interval, as charged after any trial
+    currency: Mapped[str | None] = mapped_column(String(3))
+    trial_days: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    founding: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
+    terms_version: Mapped[str] = mapped_column(String(40), nullable=False)
+    terms_accepted: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
+    consented_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
 
 class BillingEvent(Base):
