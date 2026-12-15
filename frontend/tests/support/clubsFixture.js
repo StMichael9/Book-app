@@ -1,5 +1,14 @@
 import { test as base, expect } from "@playwright/test";
 import { installGenres } from "./genres.js";
+// The club's plan as the server sends it (15 Dec): free 10 (sizes 5, 10), Club Plus 100 (10-100), Club Large no limit (adds null).
+const PLAN_CAPS = { free: 10, plus: 100, large: null }, PLAN_SIZES = { free: [5, 10], plus: [10, 25, 50, 100], large: [10, 25, 50, 100, null] };
+export function planShape(state) {
+  const plan = state.plan || "free", planCap = PLAN_CAPS[plan], own = state.limit ?? null;
+  const shown = own == null ? planCap : (planCap == null ? own : Math.min(own, planCap));
+  return { club_plus: plan !== "free", plan, plan_cap: planCap, member_limit: shown, size_choices: PLAN_SIZES[plan], effective_cap: shown,
+    cap: { free_limit: 10, full: shown != null && state.count >= shown } };
+}
+
 
 // The clubs fixture shared by clubs.spec.js (list, join, layout) and clubs-page.spec.js (the club page). Browser fixtures only: every API request
 // is intercepted, the clubs endpoints included. State is mutable so a test can change what the "server" holds and read what the app sent.
@@ -54,7 +63,7 @@ export const test = base.extend({
       return { user_id: uid(index), name: NAMES[index % NAMES.length], initials: NAMES[index % NAMES.length][0], role, joined_at: "2026-11-01T00:00:00Z", patron: false, me: mine, shares_progress: shares, progress: mine || shares ? progress : null, ...(state.rsvps ? { rsvp: state.rsvps[index] || null } : {}) };
     });
     const detail = (id = 5) => ({ new_posts: state.newPosts || 0, ...(state.voteCloses ? { vote_closes_at: state.voteCloses } : {}), id, name: id === 6 ? state.newName : "Tuesday Readers", description: null, color: "#3f6b52", created_at: "2026-11-01T00:00:00Z", me: { role: state.myRole, share_progress: state.shared, ...(state.meProgress !== undefined ? { progress: state.meProgress } : {}) },
-      member_count: state.count, club_plus: state.plus, ...(state.limit ? { member_limit: state.limit, effective_cap: state.limit } : {}), ...(state.summary ? { progress_summary: state.summary } : {}), ...(state.meeting !== undefined ? { next_meeting: state.meeting } : {}), cap: { free_limit: 25, full: state.count >= (state.limit || 25) && !state.plus }, books: id === 6 ? [] : state.books });
+      member_count: state.count, ...planShape(state), ...(state.summary ? { progress_summary: state.summary } : {}), ...(state.meeting !== undefined ? { next_meeting: state.meeting } : {}), books: id === 6 ? [] : state.books });
     const entry = () => ({ id: 900, book_id: 1, book: BOOKS[0], is_owned: false, is_wanted: true, version: 1 + state.patchCount, reading_state: state.attempt ? "reading" : null, private_title: null, private_author: null, created_at: "2026-01-01T00:00:00Z", updated_at: "2026-01-01T00:00:00Z" });
     page.on("pageerror", error => state.errors.push(error.message));
     await page.route("**/*", async route => {
@@ -104,7 +113,7 @@ export const test = base.extend({
       if (path.startsWith("/club-invites/code/")) return ["K7M4QX", "ACTIVE"].includes(decodeURIComponent(path.split("/").at(-1))) ? reply(200, { ...state.preview, token: TOKEN }) : reply(404, { detail: "Not found" });
       if (path.startsWith("/club-invites/")) return reply(404, { detail: "Not found" });
       if (/^\/clubs\/(5|6)$/.test(path) && method === "GET") return reply(200, detail(Number(path.slice(-1))));
-      if (/^\/clubs\/(5|6)$/.test(path) && method === "PATCH") { if (body.member_limit) state.limit = body.member_limit; return reply(200, { id: 5, ...body }); }
+      if (/^\/clubs\/(5|6)$/.test(path) && method === "PATCH") { if ("member_limit" in body) state.limit = body.member_limit; return reply(200, { id: 5, ...body }); }
       if (path === "/clubs/5" && method === "DELETE") return nothing();
       if (/^\/clubs\/\d+$/.test(path) && method === "GET") return reply(404, { detail: "Club not found" });
       if (path === "/clubs/5/members") return reply(200, { items: members() });

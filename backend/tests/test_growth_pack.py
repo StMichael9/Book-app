@@ -691,7 +691,7 @@ def test_admin_overview_headline_numbers_in_three_statements(growth):
     assert body["readers"] == {"total": 3, "new_7d": 1, "new_30d": 2, "weekly_active": 1}     # not the admin, not the test account
     assert body["clubs"] == {"total": 3, "active_30d": 2}
     assert body["open_loans"] == 1 and body["imports_completed_30d"] == 2
-    assert body["subscriptions"] == {"active": {"patron": 0, "club_plus": 0}, "mrr_minor_units": {}}
+    assert body["subscriptions"] == {"active": {"patron": 0, "club_plus": 0, "club_large": 0}, "mrr_minor_units": {}}
     own = [s for s in statements if not s.startswith("SELECT users.id AS users_id")]       # minus the test admin's own row refresh
     assert len(own) == 3, own
     assert "@" not in response.text and "Pat" not in response.text                              # counts only, nothing per person

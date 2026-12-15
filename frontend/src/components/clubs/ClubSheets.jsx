@@ -6,7 +6,7 @@ import { ChevronLeft } from "lucide-react";
 import { Avatar, Button, ChipChoiceGroup, Cover, Empty, ListRow, ListRows, Loading, Sheet, TextField } from "../blocks/index.js";
 import { colourFor } from "./clubPeople.js";
 import { localToday } from "../reading/localToday.js";
-import { BACK, ADD_A_BOOK, ADD_PAST_BOOKS, ADD_TO_CLUB, ADD, CHOOSE_WHO_RUNS, FROM_YOUR_SHELVES, LEAVE_AND_HAND_OVER, ROLE_ADMIN, INVITE_CODE, OWNED, SUGGEST_A_BOOK, WANT_TO_READ, CLUB_SIZE, LINK_COPIED, READ_IT_NEXT, READ_IT_NOW, SAVE, SHARE_INVITE_LINK, SIZE_CHOICES, SIZE_HELP, START_HELP, STOP_THIS_LINK, inviteLine } from "./clubCopy.js";
+import { BACK, ADD_A_BOOK, ADD_PAST_BOOKS, ADD_TO_CLUB, ADD, CHOOSE_WHO_RUNS, FROM_YOUR_SHELVES, LEAVE_AND_HAND_OVER, ROLE_ADMIN, INVITE_CODE, OWNED, SUGGEST_A_BOOK, WANT_TO_READ, CLUB_SIZE, LINK_COPIED, READ_IT_NEXT, READ_IT_NOW, SAVE, SHARE_INVITE_LINK, SIZE_HELP, START_HELP, STOP_THIS_LINK, inviteLine, sizeLabel } from "./clubCopy.js";
 import "../../styles/ui-v2/club-bits.css";
 import { useClubName } from "./ClubNameSheet.jsx";
 import { CLUB_COLORS, clubColor, codeOf, shortDate } from "./clubFormat.js";
@@ -55,7 +55,7 @@ export function ClubFormSheet({ open, onClose, club, onSaved }) {
   </Sheet>;
 }
 
-// Club size (owners): 10, 15, 20 or 25 places, never fewer than the members already in the club. Only offered when the server sends member_limit.
+// Club size (owners): the plan's sizes from the server (size_choices), never fewer than the members already in the club.
 export function ClubSizeSheet({ club, onClose, onSaved }) {
   const [size, setSize] = useState(club.member_limit), [pending, setPending] = useState(false), [error, setError] = useState("");
   async function save(event) {
@@ -66,7 +66,7 @@ export function ClubSizeSheet({ club, onClose, onSaved }) {
   }
   return <Sheet open onClose={() => { if (!pending) onClose(); }} title={CLUB_SIZE} primary={{ label: SAVE, busy: pending, props: { type: "submit", form: "bv-club-size-form", disabled: size === club.member_limit } }}>
     <form id="bv-club-size-form" onSubmit={save} noValidate aria-busy={pending} className="bvb-sheet-form">
-      <ChipChoiceGroup label={CLUB_SIZE} name="club-size" value={String(size)} onChange={value => setSize(Number(value))} options={SIZE_CHOICES.map(choice => ({ value: String(choice), label: String(choice), disabled: choice < club.member_count }))} />
+      <ChipChoiceGroup label={CLUB_SIZE} name="club-size" value={size == null ? "none" : String(size)} onChange={value => setSize(value === "none" ? null : Number(value))} options={(club.size_choices || []).map(choice => ({ value: choice == null ? "none" : String(choice), label: sizeLabel(choice), disabled: choice != null && choice < club.member_count }))} />
       <p className="bvb-shape-sub">{SIZE_HELP}</p>
       {error && <p className="bvb-field-error" role="alert">{error}</p>}
     </form>

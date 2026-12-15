@@ -17,7 +17,7 @@ MAX_WEBHOOK_BYTES = 1_000_000
 
 class CheckoutRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    product: Literal["patron", "club_plus"]
+    product: Literal["patron", "club_plus", "club_large"]
     interval: Literal["month", "year"]
     club_id: int | None = Field(default=None, ge=1)
 
