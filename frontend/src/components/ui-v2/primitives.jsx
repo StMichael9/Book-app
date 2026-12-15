@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useId, useRef, useState, useMemo } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { AlertCircle, ArrowRight, BookOpen, Bookmark, Check, Search, X } from "lucide-react";
+import { AlertCircle, ArrowRight, BookOpen, Bookmark, Check, ExternalLink, Search, X } from "lucide-react";
 import { useAuth } from "../../hooks/AuthContext.jsx";
 import { useUserBooks } from "../../hooks/UserBooksContext.jsx";
 import { bookshopAffiliateUrl } from "../../api/affiliate.js";
@@ -257,7 +257,7 @@ export function BookCard({ book, priority, buyUrl, preview = false, saveMark = f
     <EnglishTitle book={book} />
     <p className="bv-author"><AuthorLinks authors={book.authors} /></p>
     {!preview && <ShelfActions book={book} compact mark={saveMark} />}
-    {buyUrl && <a className="bv-buy-link" href={buyUrl} target="_blank" rel="noopener noreferrer sponsored" onClick={() => trackEvent("get_copy_click", { placement: "want_card" })}>Get a copy <ArrowRight aria-hidden="true" /></a>}
+    {buyUrl && <a className="bv-buy-link" href={buyUrl} target="_blank" rel="noopener noreferrer sponsored" onClick={() => trackEvent("get_copy_click", { placement: "want_card" })} aria-label={`Get a copy of ${book.title}, opens Bookshop.org in a new tab`}>Get a copy <ExternalLink aria-hidden="true" /></a>}
   </article>;
 }
 
