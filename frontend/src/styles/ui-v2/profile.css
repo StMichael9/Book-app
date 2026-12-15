@@ -206,3 +206,4 @@
 .bv-root .bv-handle-field { display: grid; gap: var(--bv-space-2); margin-block: var(--bv-space-4); }
 .bv-root .bv-handle-field > .bv-help { margin: 0; }
 .bv-root .bv-handle-field > .bv-handle-status { margin: 0; }
+.bv-root .bv-handle-field .bvb-field-foot { margin: 0; }

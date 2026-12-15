@@ -182,7 +182,7 @@
 .bv-root .bvb-menu-divider { border: 0; border-top: 1px solid var(--bv-line); margin: var(--bv-space-2) var(--bv-space-1); }
 
 /* ---- 9. Sheet: a dialog that rises from the bottom on phones and sits centred on desktop ---- */
-.bv-root .bv-dialog.bvb-sheet { width: min(var(--bv-sheet-form), calc(100% - var(--bv-space-10))); padding: var(--bv-space-6); background: var(--bv-sheet); border-radius: var(--bv-r-surface); box-shadow: var(--bv-lift); animation: none; overflow: visible; display: block;
+.bv-root .bv-dialog.bvb-sheet { width: min(var(--bv-sheet-form), calc(100% - var(--bv-space-10))); padding: var(--bv-space-6); background: var(--bv-sheet); border-radius: var(--bv-r-surface); box-shadow: var(--bv-lift); animation: none; overflow: auto; display: block;
   transition: opacity var(--bv-dur-move) var(--bv-ease), transform var(--bv-dur-move) var(--bv-ease), overlay var(--bv-dur-move) var(--bv-ease) allow-discrete, display var(--bv-dur-move) var(--bv-ease) allow-discrete; }
 .bv-root .bv-dialog.bvb-sheet:not([open]) { display: none; opacity: 0; transform: translateY(var(--bv-space-2)); }
 .bv-root .bv-dialog.bvb-sheet[open] { opacity: 1; transform: none; animation: none; }
@@ -195,11 +195,12 @@
 .bv-root .bvb-sheet .bv-dialog-heading { margin-bottom: var(--bv-gap-head); }
 .bv-root .bvb-sheet .bv-dialog-heading h2 { font: 400 var(--bv-fs-section)/1.1 var(--bv-display); margin: 0; }
 .bv-root .bvb-sheet .bv-dialog-heading .bv-button { display: none; }
-.bv-root .bvb-sheet-actions { display: flex; align-items: center; gap: var(--bv-space-3); margin-top: var(--bv-space-6); position: sticky; bottom: 0; background: var(--bv-sheet); }
+/* Pinned at the bottom of a scrolling sheet; the bar also covers the sheet's own bottom padding, so content never shows under the buttons. */
+.bv-root .bvb-sheet-actions { display: flex; align-items: center; gap: var(--bv-space-3); margin-top: var(--bv-space-6); position: sticky; bottom: calc(-1 * var(--bv-space-6)); margin-bottom: calc(-1 * var(--bv-space-6)); padding-bottom: var(--bv-space-6); background: var(--bv-sheet); }
 .bv-root .bvb-sheet-actions .bvb-btn--primary { flex: 1; }
 .bv-root .bvb-grabber { display: none; width: var(--bv-space-10); height: var(--bv-grabber-h); margin: 0 auto var(--bv-space-4); border-radius: var(--bv-r-cover); background: color-mix(in oklab, var(--bv-ink) 25%, transparent); }
 .bv-root .bvb-sheet-panel--phone .bvb-grabber { display: block; }
-.bv-root .bvb-sheet-panel .bvb-sheet-actions { position: static; }
+.bv-root .bvb-sheet-panel .bvb-sheet-actions { position: static; margin-bottom: 0; padding-bottom: 0; }
 .bv-root .bvb-sheet-panel { background: var(--bv-sheet); border-radius: var(--bv-r-surface); box-shadow: var(--bv-lift); padding: var(--bv-space-6); }
 .bv-root .bvb-sheet-panel h3 { font: 400 var(--bv-fs-section)/1.1 var(--bv-display); margin: 0 0 var(--bv-gap-head); }
 @media (max-width: 700px) {
@@ -207,9 +208,7 @@
   .bv-root .bv-dialog.bvb-sheet { width: 100%; max-width: none; margin: auto 0 0; border-radius: var(--bv-r-surface) var(--bv-r-surface) 0 0; padding: var(--bv-space-3) var(--bv-page-x) max(var(--bv-space-6), env(safe-area-inset-bottom)); max-height: calc(100dvh - var(--bv-space-10)); overflow: auto; }
   .bv-root .bv-dialog.bvb-sheet:not([open]) { transform: translateY(100%); }
   @starting-style { .bv-root .bv-dialog.bvb-sheet[open] { opacity: 1; transform: translateY(100%); } }
-  /* The bar also covers the sheet's bottom padding, so a long sheet's content never shows under the pinned buttons. */
   .bv-root .bvb-sheet-actions { flex-direction: column; align-items: stretch; padding-top: var(--bv-space-2); padding-bottom: max(var(--bv-space-6), env(safe-area-inset-bottom)); margin-bottom: calc(-1 * max(var(--bv-space-6), env(safe-area-inset-bottom))); bottom: calc(-1 * max(var(--bv-space-6), env(safe-area-inset-bottom))); }
-  .bv-root .bvb-sheet-panel .bvb-sheet-actions { padding-bottom: 0; margin-bottom: 0; bottom: 0; }
   .bv-root .bvb-sheet-actions .bvb-btn--text { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -89,6 +89,10 @@ for (const [theme, width, height] of VARIANTS) {
     test(`profile, the Menu sheet ${suffix}`, async ({ page }) => { await open(page, "/profile", "Ada Reader"); await page.getByRole("button", { name: "Menu" }).click(); const sheet = page.getByRole("dialog", { name: "Menu" }); await settle(page, sheet); await shoot(page, "sheet-menu", width, theme, sheet); });
     test(`profile, Share your profile? ${suffix}`, async ({ page }) => { await open(page, "/profile", "Ada Reader"); await page.getByRole("button", { name: "Share profile" }).click(); const sheet = page.getByRole("dialog", { name: "Share your profile?" }); await settle(page, sheet); await shoot(page, "sheet-share", width, theme, sheet); });
   });
+  test.describe(() => {
+    test.use({ scene: { profile: { handle: "ada-reads", profile_public: true } } });
+    test(`profile, Your link ${suffix}`, async ({ page }) => { await open(page, "/profile", "Ada Reader"); await page.getByRole("button", { name: "Menu" }).click(); await page.getByRole("dialog", { name: "Menu" }).getByRole("button", { name: /Your link/ }).click(); const sheet = page.getByRole("dialog", { name: "Your link" }); await settle(page, sheet); await shoot(page, "sheet-link", width, theme, sheet); });
+  });
   test(`profile, Add books ${suffix}`, async ({ page }) => { await open(page, "/profile", "Ada Reader"); await page.getByRole("button", { name: "Add", exact: true }).click(); await page.getByRole("dialog", { name: "Add" }).getByRole("button", { name: "Add books" }).click(); const sheet = page.getByRole("dialog", { name: "Add books" }); await settle(page, sheet); await sheet.getByRole("button", { name: "Rebecca" }).click(); await shoot(page, "sheet-add-books", width, theme, sheet); });
   test.describe(() => {
     test.use({ scene: { empty: true } });
