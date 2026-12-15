@@ -217,8 +217,9 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 /* The cloth jacket shows from the first frame while artwork loads, and the artwork fades in over it: a cover is never blank. */
 .bv-root .bv-cover--loading img[data-arrived] { opacity: 1; }
 .bv-root .bv-cover--loading:has(img[data-arrived]) .bv-jacket { opacity: 0; animation: none; }
-.bv-root .bv-jacket { position: relative; height: 100%; display: flex; flex-direction: column; gap: 6cqi; padding: 12cqi 10cqi 10cqi 16cqi; overflow: hidden; background: var(--bv-jacket-bg); color: var(--bv-jacket-ink); box-shadow: inset 5cqi 0 0 color-mix(in srgb, var(--bv-jacket-ink) 14%, transparent); }
-.bv-root .bv-jacket::after { content: ""; position: absolute; left: 7.5cqi; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--bv-jacket-ink) 22%, transparent); }
+.bv-root .bv-jacket { position: relative; height: 100%; display: flex; flex-direction: column; gap: 6cqi; padding: 12cqi 10cqi 10cqi 16cqi; overflow: hidden; background-color: var(--bv-jacket-bg); color: var(--bv-jacket-ink); box-shadow: inset 5cqi 0 0 color-mix(in srgb, var(--bv-jacket-ink) 14%, transparent); }
+/* The pressed hinge beside the spine stripe: a 2px dark groove with a 1px light edge. */
+.bv-root .bv-jacket::after { content: ""; position: absolute; left: 7.5cqi; top: 0; bottom: 0; width: 2px; background: var(--bv-hinge-dark); box-shadow: 1px 0 0 var(--bv-hinge-light); }
 .bv-root .bv-jacket strong { font: 400 clamp(9px, 12cqi, 26px)/1.15 var(--bv-display); letter-spacing: -.01em; overflow-wrap: break-word; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .bv-root .bv-jacket span { margin-top: auto; padding-top: 6cqi; border-top: 1px solid color-mix(in srgb, var(--bv-jacket-ink) 30%, transparent); font: 600 clamp(8px, 6.5cqi, 14px)/1.3 var(--bv-body); font-variant: small-caps; letter-spacing: .04em; opacity: .85; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .bv-root .bv-jacket--sage { --bv-jacket-bg: var(--bv-soft); --bv-jacket-ink: var(--bv-green); }
@@ -583,7 +584,7 @@ body:has(.bv-root) { margin: 0; font-family: var(--bv-body); }
 @media (prefers-reduced-motion: reduce) { .bv-root .bv-arrive { animation: none; } }
 
 /* Home: the header sits on the cloth band (DESIGN.md), so the band starts at the top of the page. Only colours change; once the phone header collapses it is paper again. */
-.bv-root .bv-header--band:not(.is-collapsed) { background: var(--bv-band); color: var(--bv-on-band); }
+.bv-root .bv-header--band:not(.is-collapsed) { background-color: var(--bv-band); color: var(--bv-on-band); }
 .bv-root .bv-header--band:not(.is-collapsed) .bv-brand-ribbon { fill: currentColor; }
 .bv-root .bv-header--band:not(.is-collapsed) .bv-desktop-nav a { color: var(--bv-band-muted); }
 .bv-root .bv-header--band:not(.is-collapsed) .bv-desktop-nav a:hover { background: color-mix(in srgb, var(--bv-on-band) 12%, transparent); }

@@ -69,7 +69,7 @@ function EditForm({ profile, onDone }) {
       <span><Icon aria-hidden="true" /></span><b className="bv-sr-only">{label}</b></label>)}</div></Picker>
     <Picker legend="Colour"><div className="bv-colour-grid">{AVATAR_COLOURS.map(([key, label, hex]) => <label key={key} className="bv-pick bv-pick--colour">
       <input type="radio" name="avatar_color" value={key} checked={form.avatar_color === key} onChange={() => setForm({ ...form, avatar_color: key })} />
-      <span style={{ background: hex, "--bv-pick-ink": avatarInk(hex) }}><Check aria-hidden="true" /></span><em>{label}</em></label>)}</div></Picker>
+      <span style={{ backgroundColor: hex, "--bv-pick-ink": avatarInk(hex) }}><Check aria-hidden="true" /></span><em>{label}</em></label>)}</div></Picker>
     <div className="bv-field"><label htmlFor="bv-profile-name">Display name</label><input id="bv-profile-name" value={form.display_name} maxLength={40} placeholder="Add your name" autoComplete="name" onChange={event => setForm({ ...form, display_name: event.target.value })} /></div>
     <div className="bv-field"><label htmlFor="bv-profile-bio">Bio</label><textarea id="bv-profile-bio" rows={3} value={form.bio} maxLength={160} aria-describedby="bv-profile-bio-count" onChange={event => setForm({ ...form, bio: event.target.value })} /><small id="bv-profile-bio-count">{form.bio.length}/160</small></div>
     {error && <p className="bv-field-error" role="alert">{error}</p>}

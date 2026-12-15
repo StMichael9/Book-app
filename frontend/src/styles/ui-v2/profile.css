@@ -10,7 +10,7 @@
 .bv-root .bv-link-button svg { width: 16px; height: 16px; }
 
 /* Avatar: a line icon on bookcloth. Decorative; the name or link beside it says who this is. */
-.bv-root .bv-avatar { flex: none; position: relative; width: var(--bv-avatar-size, 68px); height: var(--bv-avatar-size, 68px); border-radius: 50%; display: inline-grid; place-items: center; background: var(--bv-avatar-bg); color: var(--bv-avatar-ink, var(--bv-cloth-ink-light)); font-weight: 700; font-size: calc(var(--bv-avatar-size, 68px) * 0.4); line-height: 1; }
+.bv-root .bv-avatar { flex: none; position: relative; width: var(--bv-avatar-size, 68px); height: var(--bv-avatar-size, 68px); border-radius: 50%; display: inline-grid; place-items: center; background-color: var(--bv-avatar-bg); color: var(--bv-avatar-ink, var(--bv-cloth-ink-light)); font-weight: 700; font-size: calc(var(--bv-avatar-size, 68px) * 0.4); line-height: 1; }
 .bv-root .bv-avatar svg { width: calc(var(--bv-avatar-size, 68px) * 0.44); height: calc(var(--bv-avatar-size, 68px) * 0.44); }
 @keyframes bv-avatar-in { from { opacity: 0; } to { opacity: 1; } }
 .bv-root .bv-header-avatar { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; border-radius: 50%; }
