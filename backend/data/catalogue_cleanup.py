@@ -38,7 +38,7 @@ from typing import Callable
 from sqlalchemy import create_engine, insert, select, text
 from sqlalchemy.orm import Session, sessionmaker
 
-from data import author_merge, book_rules, catalogue_audit
+from data import author_merge, book_rules, catalogue_audit, taxonomy
 from models import CatalogueImportIssue
 
 CODE = "cleanup_fact"
@@ -54,6 +54,7 @@ BACKOFF = (2, 4, 8, 16, 32)
 FIELDS = {"published_year": 4, "page_count": 32}       # the `source_managed_fields` bits (data.merge)
 DOC_FIELDS = "key,first_publish_year,number_of_pages_median,publish_year,edition_count,ratings_count,subject,language,author_key"
 STEPS = ("facts", "genres", "hide")
+KEEP_ON_FICTION = {"biography_memoir", "christian_faith"}   # graphic memoirs, Christian fiction: real reader genres on fiction
 
 BOOKS = text("""
     SELECT b.id, b.title, b.source_id, b.published_year, b.page_count, b.source_managed_fields AS bits, b.quality_score,
@@ -194,13 +195,18 @@ def plan_genres(rows, docs: dict[str, dict | None], known: set[str]) -> dict:
         if doc is None:
             unchanged["not_in_open_library"] += 1
             continue
-        new = book_rules.genres(None, None, doc)
-        missing = [g for g in new if g not in known]
-        new = [g for g in new if g in known]
-        if missing:
-            unchanged["genre_without_tag"] += 1
-        if not new:
+        ruled = book_rules.genres(None, None, doc)
+        # Remove only, never add (the T94 lesson): a nonfiction genre the rules no longer give a fiction book goes; drama, children's,
+        # classics and every fiction genre stay as they are (Open Library's subjects misfire there: The Crucible, The Invisible Man).
+        keys = [taxonomy._subject_key(x) for x in doc.get("subject") or [] if isinstance(x, str)]
+        fiction = bool(keys) and taxonomy.is_fiction_work(keys)
+        new = [g for g in sorted(row.genres) if not (fiction and g in taxonomy._NONFICTION - KEEP_ON_FICTION and g not in ruled)]
+        if not fiction:
+            unchanged["genres:not_fiction"] += 1
+        elif not ruled:
             unchanged["genres:none_from_rules"] += 1
+        elif not new:
+            unchanged["genres:would_be_empty"] += 1
         elif set(new) == set(row.genres):
             unchanged["genres:agrees"] += 1
         else:
@@ -363,7 +369,7 @@ class Stopped(RuntimeError):
 def run(factory: sessionmaker, *, step: str = "facts", apply: bool = False, tag: str | None = None, limit: int = 1_000_000, expect: int | None = None,
         max_share: float = MAX_SHARE, golden: Path | None = catalogue_audit.GOLDEN, cache: DocCache | None = None,
         fetch: Callable[[list[str]], dict] = open_library_docs, book_ids: list[int] | None = None, samples: int = 40,
-        seed: int = 2026) -> dict:
+        seed: int = 2026, skip: set[int] | None = None) -> dict:
     if step not in STEPS:
         raise ValueError(f"step must be one of {STEPS}")
     tag = tag or datetime.now(timezone.utc).strftime(f"{step}-%Y%m%d-%H%M")
@@ -376,7 +382,7 @@ def run(factory: sessionmaker, *, step: str = "facts", apply: bool = False, tag:
         known = set(db.scalars(text("SELECT name FROM tags WHERE type = 'genre'")))
     docs = fetch_docs([r.source_id for r in rows], cache or DocCache(), fetch)
     result = plan_facts(rows, docs) if step == "facts" else plan_genres(rows, docs, known) if step == "genres" else plan_hide(rows, docs)
-    changes = result["changes"]
+    changes = [c for c in result["changes"] if c["book_id"] not in (skip or set())]     # books the lead checked and kept
 
     # Breakers, and the golden list with the plan applied, inside one transaction that is always rolled back.
     by_field = Counter(c["field"] for c in changes)
@@ -502,6 +508,7 @@ def main() -> None:
     parser.add_argument("--max-share", type=float, default=MAX_SHARE)
     parser.add_argument("--cache", default=".catalogue-cleanup-cache.sqlite")
     parser.add_argument("--samples", type=int, default=40)
+    parser.add_argument("--skip", default="", help="comma-separated book ids to leave alone (checked by hand)")
     parser.add_argument("--report")
     parser.add_argument("--json", help="also write the full report as JSON here")
     args = parser.parse_args()
@@ -518,7 +525,8 @@ def main() -> None:
             return
         try:
             report = run(factory, step=args.step, apply=args.apply, tag=args.tag, limit=args.limit, expect=args.expect, max_share=args.max_share,
-                         cache=DocCache(args.cache), samples=args.samples)
+                         cache=DocCache(args.cache), samples=args.samples,
+                         skip={int(x) for x in args.skip.split(",") if x.strip()})
         except Stopped as stop:
             print(json.dumps({"stopped": str(stop)}))
             raise SystemExit(4)

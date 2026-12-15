@@ -151,7 +151,7 @@ def _novel(key):
     return {**DICKENS(key), "subject": ["Fiction", "Orphans -- Fiction", "Drama", "Bildungsromans", "Fiction, general"]}
 
 
-def test_genres_drop_a_bare_drama_and_undo_puts_the_links_back(world):
+def test_genres_drop_a_nonfiction_genre_from_a_novel_never_add_and_undo_puts_the_links_back(world):
     models = world.models
     def tag(name):
         found = world.db.query(models.Tag).filter_by(name=name, type=models.TagType.genre).first()
@@ -160,18 +160,18 @@ def test_genres_drop_a_bare_drama_and_undo_puts_the_links_back(world):
             world.db.add(found)
             world.db.flush()
         return found
-    for name in ("drama", "literary_fiction", "classics"):
+    for name in ("drama", "literary_fiction", "classics", "science_nature"):
         tag(name)
     novel = world.book("Stage Novel", 1861, 482, _novel)
     item = world.db.get(models.Book, novel.id)
-    item.tags = [tag("drama")]
+    item.tags = [tag("drama"), tag("science_nature")]
     world.db.commit()
     report = world.run(step="genres", apply=True, tag="t-genres", expect=1, max_share=1.0)
     assert report["changes"] == {"genres": 1}
     names = lambda: sorted(t.name for t in world.fresh(novel).tags)
-    assert "drama" not in names() and names()
-    assert world.cleanup.undo(world.factory, "t-genres")["restored"] == 1
     assert names() == ["drama"]
+    assert world.cleanup.undo(world.factory, "t-genres")["restored"] == 1
+    assert names() == ["drama", "science_nature"]
 
 
 def test_a_stray_early_edition_does_not_replace_our_year(world):
