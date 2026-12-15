@@ -52,6 +52,8 @@ class Settings(BaseSettings):
     stripe_price_patron_year: str | None = Field(default=None, alias="STRIPE_PRICE_PATRON_YEAR")
     stripe_price_clubplus_month: str | None = Field(default=None, alias="STRIPE_PRICE_CLUBPLUS_MONTH")
     stripe_price_clubplus_year: str | None = Field(default=None, alias="STRIPE_PRICE_CLUBPLUS_YEAR")
+    stripe_price_clublarge_month: str | None = Field(default=None, alias="STRIPE_PRICE_CLUBLARGE_MONTH")
+    stripe_price_clublarge_year: str | None = Field(default=None, alias="STRIPE_PRICE_CLUBLARGE_YEAR")
     stripe_allow_live: bool = Field(default=False, alias="STRIPE_ALLOW_LIVE")
     sentry_dsn: str | None = Field(default=None, alias="SENTRY_DSN")
     sentry_environment: str | None = Field(default=None, alias="SENTRY_ENVIRONMENT")

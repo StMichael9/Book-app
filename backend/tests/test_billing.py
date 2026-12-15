@@ -12,8 +12,9 @@ from sqlalchemy import delete, event, select, text
 
 WEBHOOK_SECRET = "whsec_test_fixture_secret"
 PRICES = {"STRIPE_PRICE_PATRON_MONTH": "price_pm", "STRIPE_PRICE_PATRON_YEAR": "price_py",
-          "STRIPE_PRICE_CLUBPLUS_MONTH": "price_cm", "STRIPE_PRICE_CLUBPLUS_YEAR": "price_cy"}
-AMOUNTS = {"price_pm": ("month", 500), "price_py": ("year", 5000), "price_cm": ("month", 1000), "price_cy": ("year", 10000)}
+          "STRIPE_PRICE_CLUBPLUS_MONTH": "price_cm", "STRIPE_PRICE_CLUBPLUS_YEAR": "price_cy",
+          "STRIPE_PRICE_CLUBLARGE_MONTH": "price_lm", "STRIPE_PRICE_CLUBLARGE_YEAR": "price_ly"}
+AMOUNTS = {"price_pm": ("month", 500), "price_py": ("year", 5000), "price_cm": ("month", 1000), "price_cy": ("year", 10000), "price_lm": ("month", 1500), "price_ly": ("year", 14400)}
 NOW = datetime.now(timezone.utc)
 
 
@@ -343,13 +344,40 @@ def test_club_plus_belongs_to_the_club_not_the_payer_and_patron_is_separate(bill
     row = entitlement_of(billing, "sub_club")
     assert (row.kind, row.club_id) == ("club_plus", 7) and counted(billing) == {"club_plus_started": 1}
     billing.db.expire_all()
-    assert entitlements.club_plus(billing.db, 7) and not entitlements.club_plus(billing.db, 8) and not entitlements.is_patron(billing.db, owner)
-    assert entitlements.club_plus_ids(billing.db, [7, 8, 9]) == {7}
+    assert entitlements.club_plan(billing.db, 7) == "plus" and entitlements.club_plan(billing.db, 8) == "free" and not entitlements.is_patron(billing.db, owner)
+    assert entitlements.club_plans(billing.db, [7, 8, 9]) == {7: "plus", 8: "free", 9: "free"}
     billing.db.execute(text("UPDATE entitlements SET status = 'past_due', payment_failed_at = now() - interval '9 days'"))
     billing.db.commit()
     billing.db.expire_all()
-    assert not entitlements.club_plus(billing.db, 7)                                             # lapsed: only the extras stop, nothing is deleted
+    assert entitlements.club_plan(billing.db, 7) == "free"                                             # lapsed: only the extras stop, nothing is deleted
     assert billing.db.scalar(text("SELECT count(*) FROM entitlements WHERE club_id = 7")) == 1
+
+
+def test_a_switch_between_club_plus_and_club_large_follows_the_price_on_the_same_subscription(billing):
+    from services import entitlements
+    owner = billing.user("owner")
+    send(billing, stripe_event("customer.subscription.created", subscription("sub_sw", owner, product="club_plus", price="price_cm", club_id=7), created=100))
+    assert entitlement_of(billing, "sub_sw").kind == "club_plus"
+    # the portal or the switch endpoint swaps the price; the metadata still says club_plus
+    send(billing, stripe_event("customer.subscription.updated", subscription("sub_sw", owner, product="club_plus", price="price_ly", club_id=7), created=200))
+    billing.db.expire_all()
+    row = entitlement_of(billing, "sub_sw")
+    assert (row.kind, row.club_id, row.interval, row.unit_amount) == ("club_large", 7, "year", 14400)
+    assert entitlements.club_plan(billing.db, 7) == "large"
+    send(billing, stripe_event("customer.subscription.updated", subscription("sub_sw", owner, product="club_plus", price="price_cm", club_id=7), created=300))
+    billing.db.expire_all()
+    assert entitlement_of(billing, "sub_sw").kind == "club_plus"
+    assert billing.db.scalar(text("SELECT count(*) FROM entitlements")) == 1                       # never a second plan
+
+
+def test_club_large_is_its_own_product_and_the_bigger_live_plan_wins(billing):
+    from services import entitlements
+    owner = billing.user("owner")
+    send(billing, stripe_event("customer.subscription.created", subscription("sub_large", owner, product="club_large", price="price_lm", club_id=7)))
+    assert entitlement_of(billing, "sub_large").kind == "club_large" and counted(billing) == {"club_large_started": 1}
+    send(billing, stripe_event("customer.subscription.created", subscription("sub_plus2", owner, product="club_plus", price="price_cm", club_id=7)))
+    billing.db.expire_all()
+    assert entitlements.club_plan(billing.db, 7) == "large" and entitlements.club_plans(billing.db, [7]) == {7: "large"}
 
 
 def test_a_club_plus_subscription_for_a_club_that_does_not_exist_is_ignored_not_retried_forever(billing):
@@ -434,7 +462,7 @@ def test_admin_metrics_report_active_subscriptions_and_mrr(billing, monkeypatch)
     billing.db.add(billing.models.Entitlement(user_id=people[0].id, kind="patron", stripe_subscription_id="sub_gone", status="canceled", interval="month", unit_amount=500, currency="usd"))
     billing.db.commit()
     report = billing.client.get("/admin/metrics").json()["billing"]
-    assert report["active_subscriptions"] == {"patron": 2, "club_plus": 2} and report["past_due"] == 1 and report["cancelling"] == 1
+    assert report["active_subscriptions"] == {"patron": 2, "club_plus": 2, "club_large": 0} and report["past_due"] == 1 and report["cancelling"] == 1
     assert report["mrr_minor_units"] == {"usd": 500 + round(5000 / 12) + 1000 + round(10000 / 12)}
 
 

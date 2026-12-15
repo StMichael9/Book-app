@@ -22,7 +22,8 @@ from services.event_counts import record_event
 
 log = logging.getLogger("bookvane.billing")
 
-PRODUCTS = ("patron", "club_plus")
+PRODUCTS = ("patron", "club_plus", "club_large")
+CLUB_PRODUCTS = ("club_plus", "club_large")
 INTERVALS = ("month", "year")
 STATUS = {"active": "active", "trialing": "trialing", "past_due": "past_due", "unpaid": "past_due",
           "canceled": "canceled", "incomplete_expired": "canceled", "paused": "canceled"}       # 'incomplete' is not entitled yet
@@ -74,7 +75,8 @@ def configured() -> bool:
 
 def price_for(product: str, interval: str) -> str | None:
     return {("patron", "month"): settings.stripe_price_patron_month, ("patron", "year"): settings.stripe_price_patron_year,
-            ("club_plus", "month"): settings.stripe_price_clubplus_month, ("club_plus", "year"): settings.stripe_price_clubplus_year}[(product, interval)]
+            ("club_plus", "month"): settings.stripe_price_clubplus_month, ("club_plus", "year"): settings.stripe_price_clubplus_year,
+            ("club_large", "month"): settings.stripe_price_clublarge_month, ("club_large", "year"): settings.stripe_price_clublarge_year}[(product, interval)]
 
 
 def _product_by_price(price_id: str | None) -> str | None:
@@ -137,8 +139,8 @@ def checkout(db: Session, user: User, product: str, interval: str, club_id: int 
             raise fail(422, "club_id_required")
         if not _owns_club(db, user.id, club_id):
             raise HTTPException(404, detail="Club not found")
-        if entitlements.club_plus(db, club_id):
-            raise fail(409, "already_subscribed")
+        if entitlements.is_paid(entitlements.club_plan(db, club_id)):
+            raise fail(409, "already_subscribed")          # one live club plan per club; Plus <-> Large is a switch, not a second plan
     customer = _customer(db, user)
     meta = {"user_id": str(user.id), "product": product, **({"club_id": str(club_id)} if club_id is not None else {})}
     url = gateway.create_checkout_session(customer=customer, line_items=[{"price": price, "quantity": 1}], client_reference_id=str(user.id),
@@ -181,15 +183,18 @@ def apply_subscription(db: Session, sub: dict, created: int, counts: list[str], 
     items = (sub.get("items") or {}).get("data") or [{}]
     item = items[0]
     price = item.get("price") or {}
-    product = meta.get("product") or _product_by_price(price.get("id"))
+    by_price = _product_by_price(price.get("id"))
+    # A club plan's kind follows its price, so a switch between Club Plus and Club Large (same subscription, new price) shows; the
+    # checkout's metadata is the fallback for a price we do not know.
+    product = by_price if by_price in CLUB_PRODUCTS and meta.get("product") in CLUB_PRODUCTS else (meta.get("product") or by_price)
     user_id = meta.get("user_id")
     if user_id is None and sub.get("customer"):
         user_id = db.scalar(select(BillingCustomer.user_id).where(BillingCustomer.stripe_customer_id == sub["customer"]))
     if product not in PRODUCTS or not user_id or db.get(User, user_id) is None:
         log.warning("Subscription %s has no known reader or product; ignored", sub.get("id"))
         return
-    club_id = int(meta["club_id"]) if product == "club_plus" and str(meta.get("club_id", "")).isdigit() else None
-    if product == "club_plus" and (club_id is None or not _club_exists(db, club_id)):
+    club_id = int(meta["club_id"]) if product in CLUB_PRODUCTS and str(meta.get("club_id", "")).isdigit() else None
+    if product in CLUB_PRODUCTS and (club_id is None or not _club_exists(db, club_id)):
         log.warning("Subscription %s is for a club that does not exist; ignored", sub.get("id"))
         return
     recurring = price.get("recurring") or {}
@@ -205,8 +210,10 @@ def apply_subscription(db: Session, sub: dict, created: int, counts: list[str], 
         db.add(Entitlement(user_id=user_id, kind=product, club_id=club_id, stripe_subscription_id=sub["id"],
                            payment_failed_at=now if status == "past_due" else None, **values))
         if status in ("active", "trialing"):
-            counts.append("patron_started" if product == "patron" else "club_plus_started")
+            counts.append(f"{product}_started")
     else:
+        if existing.kind != product and existing.kind in CLUB_PRODUCTS and product in CLUB_PRODUCTS:
+            existing.kind = product                                                   # switched between Club Plus and Club Large
         previous = existing.status
         for key, value in values.items():
             setattr(existing, key, value)
@@ -217,7 +224,7 @@ def apply_subscription(db: Session, sub: dict, created: int, counts: list[str], 
         if status == "canceled" and previous != "canceled":
             counts.append("subscription_canceled")
         if status in ("active", "trialing") and previous == "canceled":
-            counts.append("patron_started" if product == "patron" else "club_plus_started")      # the same subscription came back
+            counts.append(f"{product}_started")      # the same subscription came back
 
 
 def _invoice_subscription(invoice: dict) -> str | None:
@@ -286,7 +293,7 @@ def billing_block(db: Session) -> dict:
                              func.count(), func.coalesce(func.sum(monthly), 0))
                       .where(Entitlement.status.in_(("active", "trialing", "past_due")))
                       .group_by(Entitlement.kind, Entitlement.status, Entitlement.cancel_at_period_end, func.coalesce(Entitlement.currency, "usd"))).all()
-    active = {"patron": 0, "club_plus": 0}
+    active = {"patron": 0, "club_plus": 0, "club_large": 0}
     mrr: dict[str, int] = {}
     past_due = cancelling = 0
     for kind, status, cancel, currency, count, amount in rows:

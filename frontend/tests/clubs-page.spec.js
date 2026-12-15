@@ -744,7 +744,7 @@ test.describe("Members tab", () => {
   test("the Share my progress switch row comes first, then your own row, then the others nearest your page first, with their role and place as text", async ({ page, app: _app }) => {
     await page.goto("/clubs/5?tab=members");
     const panel = page.getByRole("region", { name: "Members" });
-    await expect(panel.getByText("8 of 25 places used", { exact: true })).toBeVisible();
+    await expect(panel.getByText("8 of 10 places used", { exact: true })).toBeVisible();
     const rows = panel.getByRole("listitem");
     await expect(rows).toHaveCount(9); // the switch row and all eight members (no more than 12, so no See all)
     await expect(rows.nth(0)).toContainText("Share my progress");
@@ -785,7 +785,7 @@ test.describe("Members tab", () => {
   });
 
   test("a club of 300 shows the five nearest your page, then See all 300, which opens a sheet with everyone sorted by page; the fore-edge is a density strip with only you marked", async ({ page, app }) => {
-    app.count = 300; app.sharing = 200; app.plus = true; app.myProgress = { state: "reading", unit: "pages", value: 212 };
+    app.count = 300; app.sharing = 200; app.plan = "large"; app.myProgress = { state: "reading", unit: "pages", value: 212 };
     app.summary = { sharing: 200, bins: Array.from({ length: 48 }, (_, index) => 1 + (index % 7)) };
     await page.goto("/clubs/5?tab=members");
     const panel = page.getByRole("region", { name: "Members" });
@@ -800,7 +800,7 @@ test.describe("Members tab", () => {
   });
 
   test("the club detail's own progress and exact past_target are used when the server sends them", async ({ page, app }) => {
-    app.count = 300; app.sharing = 200; app.plus = true; app.meProgress = { state: "reading", unit: "pages", value: 200, total: 880 };
+    app.count = 300; app.sharing = 200; app.plan = "large"; app.meProgress = { state: "reading", unit: "pages", value: 200, total: 880 };
     app.summary = { sharing: 200, bins: Array.from({ length: 48 }, () => 4), past_target: 99 };
     await page.goto("/clubs/5");
     const card = page.getByRole("region", { name: "Now reading" });
@@ -915,7 +915,7 @@ test.describe("Members tab", () => {
   });
 
   test("a club with no limit says when the link works until and no places line", async ({ page, app, context }) => {
-    app.plus = true;
+    app.plan = "large";
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await noShare(page);
     await page.goto("/clubs/5?tab=members");
@@ -926,59 +926,75 @@ test.describe("Members tab", () => {
     await expect(page.getByText("The link works until 5 Dec.", { exact: true })).toBeVisible();
   });
 
-  test("a full club (owner) keeps the existing notice", async ({ page, app }) => {
-    app.count = 25;
+  test("a full free club (owner) says it is full, with no Club Plus line until the plan screens come", async ({ page, app }) => {
+    app.count = 10;
     await page.goto("/clubs/5?tab=members");
     await expect(page.getByText("Your club is full.", { exact: true })).toBeVisible();
-    await expect(page.getByText(/Club Plus removes the limit\./)).toBeVisible();
+    await expect(page.getByText(/Club Plus/)).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Add places" })).toHaveCount(0);
   });
 
-  test("today's backend (no member_limit): the places line has no Change link and a full owner club keeps the Club Plus notice", async ({ page, app: _app }) => {
+  test("a free club shows {n} of 10 places used, and Club size offers 5 and 10, below the member count disabled", async ({ page, app }) => {
     await page.goto("/clubs/5?tab=members");
-    await expect(page.getByText("8 of 25 places used", { exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Change" })).toHaveCount(0);
+    await expect(page.getByText("8 of 10 places used", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Change", exact: true }).click();
+    const sheet = page.getByRole("dialog", { name: "Club size" });
+    await expect(sheet.getByRole("radio")).toHaveCount(2);
+    await expect(sheet.getByRole("radio", { name: "5" })).toBeDisabled();
+    await expect(sheet.getByRole("radio", { name: "10" })).toBeChecked();
   });
 
-  test("with member_limit the owner sees {n} of {limit} places used and a Change link; Club size offers 10, 15, 20 and 25, below the member count disabled, and saves member_limit", async ({ page, app }) => {
-    app.limit = 15; app.count = 12;
+  test("on Club Plus the owner sees {n} of {size} places used; Club size offers 10, 25, 50 and 100 and saves member_limit", async ({ page, app }) => {
+    app.plan = "plus"; app.limit = 25; app.count = 12;
     await page.goto("/clubs/5?tab=members");
-    await expect(page.getByText("12 of 15 places used")).toBeVisible();
+    await expect(page.getByText("12 of 25 places used")).toBeVisible();
     await page.getByRole("button", { name: "Change", exact: true }).click();
     const sheet = page.getByRole("dialog", { name: "Club size" });
     await expect(sheet.getByRole("radio")).toHaveCount(4);
     await expect(sheet.getByRole("radio", { name: "10" })).toBeDisabled();
-    await expect(sheet.getByRole("radio", { name: "15" })).toBeChecked();
-    await expect(sheet.getByRole("radio", { name: "20" })).toBeEnabled();
+    await expect(sheet.getByRole("radio", { name: "25" })).toBeChecked();
+    await expect(sheet.getByRole("radio", { name: "50" })).toBeEnabled();
     await expect(sheet.getByText("Members can join until the club is full.", { exact: true })).toBeVisible();
     await expect(sheet.getByRole("button", { name: "Save", exact: true })).toBeDisabled();
-    await sheet.getByRole("radio", { name: "20" }).check({ force: true });
+    await sheet.getByRole("radio", { name: "50" }).check({ force: true });
     await sheet.getByRole("button", { name: "Save", exact: true }).click();
     await expect(sheet).toHaveCount(0);
-    expect(sent(app, "PATCH", "/clubs/5")[0].body).toEqual({ member_limit: 20 });
-    await expect(page.getByText("12 of 20 places used")).toBeVisible();
+    expect(sent(app, "PATCH", "/clubs/5")[0].body).toEqual({ member_limit: 50 });
+    await expect(page.getByText("12 of 50 places used")).toBeVisible();
+  });
+
+  test("on Club Large, Club size also offers No limit, which saves null", async ({ page, app }) => {
+    app.plan = "large"; app.limit = 50; app.count = 12;
+    await page.goto("/clubs/5?tab=members");
+    await page.getByRole("button", { name: "Change", exact: true }).click();
+    const sheet = page.getByRole("dialog", { name: "Club size" });
+    await expect(sheet.getByRole("radio")).toHaveCount(5);
+    await sheet.getByRole("radio", { name: "No limit" }).check({ force: true });
+    await sheet.getByRole("button", { name: "Save", exact: true }).click();
+    await expect(sheet).toHaveCount(0);
+    expect(sent(app, "PATCH", "/clubs/5")[0].body).toEqual({ member_limit: null });
+    await expect(page.getByText(/places used/)).toHaveCount(0);
   });
 
   test("admins see the count but cannot change it", async ({ page, app }) => {
-    app.limit = 15; app.myRole = "admin";
+    app.plan = "plus"; app.limit = 25; app.myRole = "admin";
     await page.goto("/clubs/5?tab=members");
-    await expect(page.getByText("8 of 15 places used")).toBeVisible();
+    await expect(page.getByText("8 of 25 places used")).toBeVisible();
     await expect(page.getByRole("button", { name: "Change" })).toHaveCount(0);
   });
 
-  test("a full club under 25 offers Add places, which opens Club size; the Club Plus line is not shown", async ({ page, app }) => {
-    app.limit = 15; app.count = 15;
+  test("a full Club Plus club under its top size offers Add places, which opens Club size", async ({ page, app }) => {
+    app.plan = "plus"; app.limit = 25; app.count = 25;
     await page.goto("/clubs/5?tab=members");
     await expect(page.getByText("Your club is full.", { exact: true })).toBeVisible();
-    await expect(page.getByText("Club Plus removes the limit.")).toHaveCount(0);
     await page.getByRole("button", { name: "Add places", exact: true }).click();
     await expect(page.getByRole("dialog", { name: "Club size" })).toBeVisible();
   });
 
-  test("a full club at 25 keeps the Club Plus line, with no button", async ({ page, app }) => {
-    app.limit = 25; app.count = 25;
+  test("a full club at its plan's top size has no Add places button", async ({ page, app }) => {
+    app.plan = "plus"; app.count = 100;
     await page.goto("/clubs/5?tab=members");
     await expect(page.getByText("Your club is full.", { exact: true })).toBeVisible();
-    await expect(page.getByText(/Club Plus removes the limit\./)).toBeVisible();
     await expect(page.getByRole("button", { name: "Add places" })).toHaveCount(0);
   });
 

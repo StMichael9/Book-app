@@ -69,7 +69,7 @@ export default function ClubPage({ notFound, clubId, only: onlyProp, onGone }) {
   const myPage = pageOf(myProgress, current?.page_count), next = current ? nextCheckpoint(current, myPage) : null;
   const onShelf = shelf.data ? Boolean(shelf.data.items?.some(item => item.book_id === current.book_id && item.entry_id != null)) : undefined;
   const sharing = shared ?? data.me.share_progress;
-  const left = data.club_plus || data.effective_cap === null ? null : Math.max(0, (data.effective_cap ?? data.cap.free_limit) - data.member_count);
+  const left = data.effective_cap == null ? null : Math.max(0, data.effective_cap - data.member_count);
   const tab = CLUB_TABS.some(([key]) => key === params.get("tab")) ? params.get("tab") : "discussion";
   const close = () => { setSheet(null); setError(""); };
   const changeTab = key => setParams(before => { const after = new URLSearchParams(before); after.set("tab", key); return after; }, { replace: true });

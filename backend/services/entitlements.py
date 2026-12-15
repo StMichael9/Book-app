@@ -1,10 +1,10 @@
-"""The one place that answers "is this reader a Patron?" and "does this club have Club Plus?" (T77A).
+"""The one place that answers "is this reader a Patron?" and "which plan is this club on?" (T77A; Club Large 15 Dec).
 
 An entitlement is live while its subscription is active or trialing, and for 7 days of GRACE after a failed payment (status
 past_due, counted from the first failure). A canceled subscription is not live. A lapse never deletes anything: callers only
 stop offering the extras, so free features keep working.
 
-Every check is one indexed statement; the batch forms (`patron_ids`, `club_plus_ids`) answer for many readers or clubs in one
+Every check is one indexed statement; the batch forms (`patron_ids`, `club_plans`) answer for many readers or clubs in one
 statement, so lists and member rows never cost one query each.
 """
 from __future__ import annotations
@@ -53,15 +53,33 @@ def patron_ids(db: Session, user_ids, now: datetime | None = None) -> set:
     return set(db.scalars(select(Entitlement.user_id).where(Entitlement.kind == "patron", Entitlement.user_id.in_(ids), _live(now))))
 
 
-def club_plus(db: Session, club_id: int, now: datetime | None = None) -> bool:
-    """True while the club has a live Club Plus subscription (grace included)."""
+CLUB_KINDS = ("club_plus", "club_large")
+_PLAN_OF = {"club_plus": "plus", "club_large": "large"}
+_RANK = {"free": 0, "plus": 1, "large": 2}
+
+
+def _best(kinds) -> str:
+    return max((_PLAN_OF[k] for k in kinds), key=_RANK.__getitem__, default="free")
+
+
+def club_plan(db: Session, club_id: int, now: datetime | None = None) -> str:
+    """The club's live plan: "free", "plus" or "large" (grace included). With two live club plans (a hand-over while the old one runs
+    out) the bigger wins. The one place that answers it."""
     now = now or datetime.now(timezone.utc)
-    return db.scalar(select(Entitlement.id).where(Entitlement.kind == "club_plus", Entitlement.club_id == club_id, _live(now)).limit(1)) is not None
+    return _best(db.scalars(select(Entitlement.kind).where(Entitlement.kind.in_(CLUB_KINDS), Entitlement.club_id == club_id, _live(now))))
 
 
-def club_plus_ids(db: Session, club_ids, now: datetime | None = None) -> set:
+def club_plans(db: Session, club_ids, now: datetime | None = None) -> dict:
+    """club_plan for many clubs in one statement; a club with no live plan is "free"."""
     ids = list(club_ids)
-    if not ids:
-        return set()
-    now = now or datetime.now(timezone.utc)
-    return set(db.scalars(select(Entitlement.club_id).where(Entitlement.kind == "club_plus", Entitlement.club_id.in_(ids), _live(now))))
+    found: dict = {club_id: [] for club_id in ids}
+    if ids:
+        now = now or datetime.now(timezone.utc)
+        for club_id, kind in db.execute(select(Entitlement.club_id, Entitlement.kind)
+                                        .where(Entitlement.kind.in_(CLUB_KINDS), Entitlement.club_id.in_(ids), _live(now))):
+            found[club_id].append(kind)
+    return {club_id: _best(kinds) for club_id, kinds in found.items()}
+
+
+def is_paid(plan: str) -> bool:
+    return plan in ("plus", "large")

@@ -328,7 +328,7 @@ class Club(Base):
         CheckConstraint("char_length(btrim(name)) BETWEEN 1 AND 80", name="ck_club_name"),
         CheckConstraint("description IS NULL OR char_length(description) <= 500", name="ck_club_description"),
         CheckConstraint("visibility = 'invite'", name="ck_club_visibility"),
-        CheckConstraint("member_limit BETWEEN 2 AND 25", name="ck_club_member_limit"),
+        CheckConstraint("member_limit IS NULL OR member_limit BETWEEN 2 AND 1000", name="ck_club_member_limit"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
@@ -337,7 +337,7 @@ class Club(Base):
     owner_id: Mapped[uuid.UUID] = mapped_column(UUID, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     visibility: Mapped[str] = mapped_column(String(10), nullable=False, default="invite", server_default="invite")
     color: Mapped[str | None] = mapped_column(String(12))
-    member_limit: Mapped[int] = mapped_column(Integer, nullable=False, default=25, server_default="25")      # the owner's size limit, 2 to 25
+    member_limit: Mapped[int | None] = mapped_column(Integer, nullable=True)      # the owner's size (one of the plan's sizes); NULL = the plan's limit
     vote_closes_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))      # the book vote closes itself on the first view after this
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
@@ -520,12 +520,12 @@ class BillingCustomer(Base):
 
 
 class Entitlement(Base):
-    """What a paid subscription gives: 'patron' to the payer, or 'club_plus' for one club (the organizer pays)."""
+    """What a paid subscription gives: 'patron' to the payer, or 'club_plus' / 'club_large' for one club (the organizer pays)."""
     __tablename__ = "entitlements"
     __table_args__ = (
-        CheckConstraint("kind IN ('patron', 'club_plus')", name="ck_entitlement_kind"),
+        CheckConstraint("kind IN ('patron', 'club_plus', 'club_large')", name="ck_entitlement_kind"),
         CheckConstraint("status IN ('active', 'trialing', 'past_due', 'canceled')", name="ck_entitlement_status"),
-        CheckConstraint("(kind = 'club_plus') = (club_id IS NOT NULL)", name="ck_entitlement_club"),
+        CheckConstraint("(kind IN ('club_plus', 'club_large')) = (club_id IS NOT NULL)", name="ck_entitlement_club"),
         CheckConstraint("\"interval\" IS NULL OR \"interval\" IN ('month', 'year')", name="ck_entitlement_interval"),
         Index("ix_entitlements_user_id", "user_id"),
         Index("ix_entitlements_club_id", "club_id", postgresql_where=text("club_id IS NOT NULL")),
