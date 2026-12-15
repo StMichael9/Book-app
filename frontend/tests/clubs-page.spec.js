@@ -998,7 +998,7 @@ test.describe("Members tab", () => {
     await expect(page.getByRole("button", { name: "Add places" })).toHaveCount(0);
   });
 
-  test("on a free club the owner is not offered Make admin (co-organizers come with a paid plan)", async ({ page }) => {
+  test("on a free club the owner is not offered Make admin (co-organizers come with a paid plan)", async ({ page, app: _app }) => {
     await page.goto("/clubs/5?tab=members");
     await page.getByRole("region", { name: "Members" }).getByRole("button", { name: /^Ana/ }).click();
     const sheet = page.getByRole("dialog", { name: "Ana" });
