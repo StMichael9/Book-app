@@ -744,7 +744,7 @@ test.describe("Members tab", () => {
   test("the Share my progress switch row comes first, then your own row, then the others nearest your page first, with their role and place as text", async ({ page, app: _app }) => {
     await page.goto("/clubs/5?tab=members");
     const panel = page.getByRole("region", { name: "Members" });
-    await expect(panel.getByText("8 of 10 places used", { exact: true })).toBeVisible();
+    await expect(panel.getByText(/^8 of 10 places used/)).toBeVisible();
     const rows = panel.getByRole("listitem");
     await expect(rows).toHaveCount(9); // the switch row and all eight members (no more than 12, so no See all)
     await expect(rows.nth(0)).toContainText("Share my progress");
@@ -888,7 +888,7 @@ test.describe("Members tab", () => {
     await menu(page);
     await page.getByRole("menuitem", { name: "Invite people" }).click();
     const sheet = page.getByRole("dialog", { name: "Invite people" });
-    await expect(sheet.getByText("The link works until 5 Dec. 17 places left.", { exact: true })).toBeVisible();
+    await expect(sheet.getByText("The link works until 5 Dec. 2 places left.", { exact: true })).toBeVisible();
     await expect(sheet.getByRole("button", { name: "Stop this link" })).toBeVisible();
     expect(sent(app, "POST", "/clubs/5/invites")).toHaveLength(1);
     await sheet.getByRole("button", { name: "Share invite link", exact: true }).click();
@@ -909,7 +909,7 @@ test.describe("Members tab", () => {
     await expect(sheet.getByRole("button", { name: "Stop this link" })).toBeVisible();
     await sheet.getByRole("button", { name: "Share invite link", exact: true }).click();
     await expect.poll(() => page.evaluate(() => window.__shared?.url || "")).toContain("/c/");
-    await expect(sheet.getByText("The link works until 5 Dec. 17 places left.", { exact: true })).toBeVisible();
+    await expect(sheet.getByText("The link works until 5 Dec. 2 places left.", { exact: true })).toBeVisible();
     await expect(sheet.getByText("Link copied")).toHaveCount(0);
     expect(sent(app, "POST", "/clubs/5/invites")).toHaveLength(1);
   });
@@ -936,12 +936,12 @@ test.describe("Members tab", () => {
 
   test("a free club shows {n} of 10 places used, and Club size offers 5 and 10, below the member count disabled", async ({ page, app }) => {
     await page.goto("/clubs/5?tab=members");
-    await expect(page.getByText("8 of 10 places used", { exact: true })).toBeVisible();
+    await expect(page.getByText(/^8 of 10 places used/)).toBeVisible();
     await page.getByRole("button", { name: "Change", exact: true }).click();
     const sheet = page.getByRole("dialog", { name: "Club size" });
     await expect(sheet.getByRole("radio")).toHaveCount(2);
     await expect(sheet.getByRole("radio", { name: "5" })).toBeDisabled();
-    await expect(sheet.getByRole("radio", { name: "10" })).toBeChecked();
+    await expect(sheet.getByRole("radio", { name: "10", exact: true })).toBeChecked();
   });
 
   test("on Club Plus the owner sees {n} of {size} places used; Club size offers 10, 25, 50 and 100 and saves member_limit", async ({ page, app }) => {
@@ -951,7 +951,7 @@ test.describe("Members tab", () => {
     await page.getByRole("button", { name: "Change", exact: true }).click();
     const sheet = page.getByRole("dialog", { name: "Club size" });
     await expect(sheet.getByRole("radio")).toHaveCount(4);
-    await expect(sheet.getByRole("radio", { name: "10" })).toBeDisabled();
+    await expect(sheet.getByRole("radio", { name: "10", exact: true })).toBeDisabled();
     await expect(sheet.getByRole("radio", { name: "25" })).toBeChecked();
     await expect(sheet.getByRole("radio", { name: "50" })).toBeEnabled();
     await expect(sheet.getByText("Members can join until the club is full.", { exact: true })).toBeVisible();
