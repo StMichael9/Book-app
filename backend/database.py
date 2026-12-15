@@ -55,6 +55,13 @@ class Settings(BaseSettings):
     stripe_price_clublarge_month: str | None = Field(default=None, alias="STRIPE_PRICE_CLUBLARGE_MONTH")
     stripe_price_clublarge_year: str | None = Field(default=None, alias="STRIPE_PRICE_CLUBLARGE_YEAR")
     stripe_allow_live: bool = Field(default=False, alias="STRIPE_ALLOW_LIVE")
+    # Pricing build (15 Dec). Until BILLING_PUBLIC=yes only admins (ADMIN_EMAILS) can buy or see the billing screens.
+    billing_public: bool = Field(default=False, alias="BILLING_PUBLIC")
+    stripe_tax_enabled: bool = Field(default=False, alias="STRIPE_TAX_ENABLED")            # on once Michael's WA registration is in Stripe Tax
+    stripe_terms_consent: bool = Field(default=False, alias="STRIPE_TERMS_CONSENT")         # on once the Terms URL is set in Stripe
+    terms_version: str = Field(default="draft", alias="TERMS_VERSION")                      # stored with every consent (D9)
+    stripe_coupon_founding_club: str | None = Field(default=None, alias="STRIPE_COUPON_FOUNDING_CLUB")
+    stripe_coupon_founding_patron: str | None = Field(default=None, alias="STRIPE_COUPON_FOUNDING_PATRON")
     sentry_dsn: str | None = Field(default=None, alias="SENTRY_DSN")
     sentry_environment: str | None = Field(default=None, alias="SENTRY_ENVIRONMENT")
 
