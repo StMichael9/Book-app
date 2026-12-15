@@ -3,15 +3,17 @@
    Tokens only (lint:design). */
 
 /* The header sits on the cloth band (DESIGN.md), so the band starts at the top of the page. Only colours change; once the phone header collapses it is paper again. */
-.bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) { background-color: var(--bv-band); color: var(--bv-on-band); }
+.bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) { background-color: var(--bv-band); color: var(--bv-on-band); --bv-bar-ink: var(--bv-on-band); }
 .bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-brand-ribbon { fill: currentColor; }
 .bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-desktop-nav a { color: var(--bv-band-muted); }
 .bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-desktop-nav a:hover { background: color-mix(in srgb, var(--bv-on-band) 12%, transparent); }
-.bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-desktop-nav .bv-active { background: color-mix(in srgb, var(--bv-on-band) 12%, transparent); box-shadow: none; color: var(--bv-on-band); }
 .bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-header-search input { background: color-mix(in srgb, var(--bv-on-band) 12%, transparent); color: var(--bv-on-band); }
 .bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-header-search svg { color: var(--bv-band-muted); }
 .bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-header-search input::placeholder { color: var(--bv-band-muted); opacity: 1; }
 .bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-header-actions :is(a, button):not(.bv-header-avatar) { color: var(--bv-on-band); }
+.bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-desktop-nav .bv-active { color: var(--bv-bar-ink); }
+.bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-find-scan { background: color-mix(in srgb, var(--bv-on-band) 12%, transparent); color: var(--bv-on-band); }
+.bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-find-scan:hover { background: color-mix(in srgb, var(--bv-on-band) 20%, transparent); }
 .bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) .bv-header-avatar .bv-avatar--empty { background: color-mix(in srgb, var(--bv-on-band) 12%, transparent); border-color: transparent; color: var(--bv-on-band); }
 .bv-root:has(.bv-mybooks-band) .bv-header:not(.is-collapsed) :is(a, button, input, select, summary):focus-visible { outline-color: var(--bv-on-band); }
 

@@ -24,7 +24,9 @@
   .bv-root .bv-leave-close .bv-button, .bv-root .bv-leave > .bv-leave-column > .bv-button { width: 100%; justify-content: center; }
 }
 
-.bv-root .bv-footer-links { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; }
+/* One wrapping group: 8px between rows, 24px between columns, so a wrap looks deliberate. The links are 24px tall at least. */
+.bv-root .bv-footer-links { display: flex; flex-wrap: wrap; gap: var(--bv-space-2) var(--bv-space-6); align-items: center; }
+.bv-root .bv-footer-links a { min-height: 0; padding-block: 2px; }
 /* Footer links are muted grey, never underlined; ink on hover and focus. */
 .bv-root .bv-footer-links a { color: var(--bv-muted); font-weight: 600; background: transparent; box-shadow: none; }
 .bv-root .bv-footer-links a:is(:hover, :focus-visible) { color: var(--bv-ink); background: transparent; box-shadow: none; }

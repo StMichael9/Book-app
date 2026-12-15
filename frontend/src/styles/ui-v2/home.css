@@ -60,7 +60,7 @@
 .bv-root .bv-home-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--bv-gap-item) var(--bv-space-3); }
 /* From a tablet up the shelf still scrolls sideways, three tiles in view (six on a desktop), so a chip can show its whole result. */
 @media (min-width: 701px) {
-  .bv-root .bv-home-shelf { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--bv-gap-item)) / 3); margin-inline: 0; padding: 0 0 var(--bv-space-3); scrollbar-width: thin; }
+  .bv-root .bv-home-shelf { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--bv-gap-item)) / 3); margin-inline: 0; padding: 0 0 var(--bv-space-3); scrollbar-width: thin; scrollbar-color: var(--bv-scrollbar-thumb) transparent; }
   .bv-root .bv-home-shelf::-webkit-scrollbar { display: initial; }
   .bv-root .bv-home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bv-root :is(.bv-home-shelf, .bv-home-grid) .bvb-card--tile, .bv-root :is(.bv-home-shelf, .bv-home-grid) .bvb-card--tile .bvb-cover { --bvb-cover-w: 100%; }
