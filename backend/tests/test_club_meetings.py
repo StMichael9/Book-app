@@ -196,6 +196,7 @@ def test_deleting_a_club_removes_its_meetings_and_votes_and_a_deleted_account_ke
     team.db.commit()
     assert team.db.scalar(text("SELECT count(*) FROM club_suggestions WHERE id = :s"), {"s": sid}) == 0
     assert team.db.scalar(text("SELECT count(*) FROM club_votes WHERE suggestion_id = :s"), {"s": sid}) == 0
+    team.db.execute(text("DELETE FROM entitlements WHERE club_id = :c"), {"c": team.cid})   # the paid plan the admin needed (not the subject here)
     team.db.execute(text("DELETE FROM clubs WHERE id = :c"), {"c": team.cid})
     team.db.commit()
     assert team.db.scalar(text("SELECT count(*) FROM club_meetings WHERE club_id = :c"), {"c": team.cid}) == 0

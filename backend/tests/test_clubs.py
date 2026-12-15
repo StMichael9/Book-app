@@ -82,7 +82,17 @@ def world(client, db_session, app_modules):
         as_(member)
         return client.post("/me/clubs/join", json={"token": token})
 
+    def paid(club_id, kind="club_plus"):
+        """Give the club a live paid plan (co-organizers act only on Club Plus and Club Large, 15 Dec). Once per club."""
+        if db_session.scalar(text("SELECT 1 FROM entitlements WHERE club_id = :c AND status = 'active'"), {"c": club_id}) is None:
+            owner_id = db_session.scalar(text("SELECT owner_id FROM clubs WHERE id = :c"), {"c": club_id})
+            db_session.add(models.Entitlement(user_id=owner_id, kind=kind, club_id=club_id, stripe_subscription_id=f"sub_paid_{club_id}_{uuid.uuid4().hex[:6]}",
+                                              status="active"))
+            db_session.commit()
+
     def add_member(club_id, member, role="member"):
+        if role == "admin":
+            paid(club_id)                       # an admin with powers needs a paid club; tests of the paused state remove the plan
         db_session.add(models.ClubMember(club_id=club_id, user_id=member.id, role=role))
         db_session.commit()
 
@@ -93,6 +103,7 @@ def world(client, db_session, app_modules):
         return response.json()["id"]
 
     w.person, w.as_, w.book, w.read, w.club, w.invite, w.join, w.add_member, w.current_book = person, as_, book, read, club, invite, join, add_member, current_book
+    w.paid = paid
     yield w
     app_modules["main"].app.dependency_overrides.pop(get_current_user, None)
     limiter.reset()
@@ -125,7 +136,7 @@ def test_create_list_and_detail_and_only_members_can_see_a_club(world):
     listed = world.client.get("/me/clubs").json()["items"]
     assert [(c["id"], c["role"], c["member_count"], c["current_book"]) for c in listed] == [(club_id, "owner", 1, None)]
     detail = world.client.get(f"/clubs/{club_id}").json()
-    assert detail["me"] == {"role": "owner", "share_progress": False, "progress": None} and detail["cap"] == {"free_limit": 10, "full": False} and detail["club_plus"] is False and detail["plan"] == "free"
+    assert detail["me"] == {"role": "owner", "role_paused": False, "share_progress": False, "progress": None} and detail["cap"] == {"free_limit": 10, "full": False} and detail["club_plus"] is False and detail["plan"] == "free"
     world.as_(outsider)
     for method, path in (("get", f"/clubs/{club_id}"), ("get", f"/clubs/{club_id}/members"), ("get", f"/clubs/{club_id}/invites"), ("get", f"/clubs/{club_id}/reports"),
                          ("patch", f"/clubs/{club_id}"), ("delete", f"/clubs/{club_id}"), ("post", f"/clubs/{club_id}/leave")):
@@ -303,6 +314,7 @@ def test_roles_removal_and_leaving(world):
     club_id = world.club(owner)
     for member in (admin, ann, ben):
         world.add_member(club_id, member)
+    world.paid(club_id)                                                                       # co-organizers need a paid club
     world.as_(ann)
     assert world.client.patch(f"/clubs/{club_id}/members/{ben.id}", json={"role": "admin"}).status_code == 403
     assert world.client.delete(f"/clubs/{club_id}/members/{ben.id}").status_code == 403
@@ -1049,11 +1061,10 @@ def test_club_detail_statements_do_not_grow_with_clubs_or_new_posts(world, app_m
 def test_the_owner_picks_a_size_from_the_plans_sizes(world):
     owner, admin, member = world.person(), world.person(), world.person()
     club_id = world.club(owner)
-    world.add_member(club_id, admin, "admin")
     world.add_member(club_id, member)
     world.as_(owner)
     detail = world.client.get(f"/clubs/{club_id}").json()
-    assert (detail["member_limit"], detail["effective_cap"], detail["member_count"], detail["size_choices"]) == (10, 10, 3, [5, 10])
+    assert (detail["member_limit"], detail["effective_cap"], detail["member_count"], detail["size_choices"]) == (10, 10, 2, [5, 10])
     for bad in (1, 0, -5, 1001, "ten", 2.5):
         assert world.client.patch(f"/clubs/{club_id}", json={"member_limit": bad}).status_code == 422, bad
     for outside in (3, 25, 100):
@@ -1067,6 +1078,7 @@ def test_the_owner_picks_a_size_from_the_plans_sizes(world):
         assert response.status_code == 200 and response.json()["member_limit"] == 10
         assert world.db.scalar(text("SELECT member_limit FROM clubs WHERE id = :c"), {"c": club_id}) is None
     world.client.patch(f"/clubs/{club_id}", json={"member_limit": 5})
+    world.add_member(club_id, admin, "admin")                                                  # the club becomes paid: its sizes change, the owner's 5 stays
     world.as_(admin)
     refused = world.client.patch(f"/clubs/{club_id}", json={"member_limit": 10, "name": "Hijacked"})
     assert refused.status_code == 403 and refused.json()["detail"]["code"] == "owner_only"
@@ -1299,3 +1311,47 @@ def test_my_clubs_lists_the_two_newest_finished_covers_and_none_for_a_new_club(w
     assert items[club_id]["recent_covers"] == ["https://covers.openlibrary.org/b/id/902-L.jpg",
                                                "https://covers.openlibrary.org/b/id/903-L.jpg"]
     assert items[empty_id]["recent_covers"] == []
+
+
+# --- co-organizers come with a paid plan (15 Dec) ----------------------------------------------------------------------------------
+
+def test_a_free_club_cannot_make_a_co_organizer_but_can_always_make_one_a_member(world):
+    owner, ann = world.person(), world.person()
+    club_id = world.club(owner)
+    world.add_member(club_id, ann)
+    world.as_(owner)
+    refused = world.client.patch(f"/clubs/{club_id}/members/{ann.id}", json={"role": "admin"})
+    assert refused.status_code == 409 and refused.json()["detail"]["code"] == "plan_required"
+    world.paid(club_id)
+    assert world.client.patch(f"/clubs/{club_id}/members/{ann.id}", json={"role": "admin"}).json() == {"role": "admin"}
+    world.db.execute(text("UPDATE entitlements SET status = 'canceled' WHERE club_id = :c"), {"c": club_id})
+    world.db.commit()
+    assert world.client.patch(f"/clubs/{club_id}/members/{ann.id}", json={"role": "member"}).json() == {"role": "member"}
+
+
+def test_a_co_organizer_pauses_when_the_plan_ends_and_comes_back_when_it_is_paid_again(world):
+    owner, admin = world.person(), world.person()
+    club_id = world.club(owner)
+    world.add_member(club_id, admin, "admin")                                              # the club is paid
+    world.as_(admin)
+    assert world.client.patch(f"/clubs/{club_id}", json={"name": "Renamed"}).status_code == 200
+    me = world.client.get(f"/clubs/{club_id}").json()["me"]
+    assert (me["role"], me["role_paused"]) == ("admin", False)
+    # the plan lapses after its grace: the title stays, the powers pause
+    world.db.execute(text("UPDATE entitlements SET status = 'past_due', payment_failed_at = now() - interval '9 days' WHERE club_id = :c"), {"c": club_id})
+    world.db.commit()
+    refused = world.client.patch(f"/clubs/{club_id}", json={"name": "Again"})
+    assert refused.status_code == 403 and refused.json()["detail"]["code"] == "moderators_only"
+    me = world.client.get(f"/clubs/{club_id}").json()["me"]
+    assert (me["role"], me["role_paused"]) == ("member", True)
+    assert world.db.scalar(text("SELECT role FROM club_members WHERE club_id = :c AND user_id = :u"), {"c": club_id, "u": admin.id}) == "admin"
+    world.as_(owner)
+    rows = {m["user_id"]: m for m in world.client.get(f"/clubs/{club_id}/members").json()["items"]}
+    assert (rows[str(admin.id)]["role"], rows[str(admin.id)]["role_paused"]) == ("admin", True) and rows[str(owner.id)]["role_paused"] is False
+    assert world.client.patch(f"/clubs/{club_id}", json={"name": "Owner keeps powers"}).status_code == 200
+    # paying again: back in one step, nothing rewritten
+    world.db.execute(text("UPDATE entitlements SET status = 'active', payment_failed_at = NULL WHERE club_id = :c"), {"c": club_id})
+    world.db.commit()
+    world.as_(admin)
+    assert world.client.patch(f"/clubs/{club_id}", json={"name": "Back again"}).status_code == 200
+    assert world.client.get(f"/clubs/{club_id}").json()["me"]["role_paused"] is False

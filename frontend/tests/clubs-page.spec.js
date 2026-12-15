@@ -998,7 +998,16 @@ test.describe("Members tab", () => {
     await expect(page.getByRole("button", { name: "Add places" })).toHaveCount(0);
   });
 
+  test("on a free club the owner is not offered Make admin (co-organizers come with a paid plan)", async ({ page, app: _app }) => {
+    await page.goto("/clubs/5?tab=members");
+    await page.getByRole("region", { name: "Members" }).getByRole("button", { name: /^Ana/ }).click();
+    const sheet = page.getByRole("dialog", { name: "Ana" });
+    await expect(sheet.getByText("Member · p. 260 · Joined 1 Nov", { exact: true })).toBeVisible();
+    await expect(sheet.getByRole("button", { name: "Make admin", exact: true })).toHaveCount(0);
+  });
+
   test("tapping a member opens their sheet, with role, place and the date they joined: an owner can make a member admin, and an admin a member again", async ({ page, app }) => {
+    app.plan = "plus";
     await page.goto("/clubs/5?tab=members");
     const panel = page.getByRole("region", { name: "Members" });
     await panel.getByRole("button", { name: /^Ana/ }).click();

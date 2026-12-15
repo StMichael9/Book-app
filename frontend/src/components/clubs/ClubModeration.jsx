@@ -40,7 +40,7 @@ export function MemberSheet({ club, member, pageCount, owner, onClose, onChanged
       <div className="bvb-sheet-form">
         <p className="bvb-sheet-text">{[member.role === "admin" ? ROLE_ADMIN : ROLE_MEMBER, progressText(member, pageCount)].filter(Boolean).join(" · ")}{member.joined_at ? ` · ${joined(shortDate(member.joined_at.slice(0, 10)))}` : ""}</p>
         <ListRows>
-          {owner && member.role === "member" && <ListRow title={MAKE_ADMIN} chevron onClick={role("admin")} />}
+          {owner && member.role === "member" && club.plan !== "free" && <ListRow title={MAKE_ADMIN} chevron onClick={role("admin")} />}
           {owner && member.role === "admin" && <ListRow title={MAKE_MEMBER} chevron onClick={role("member")} />}
           {owner && <ListRow title={MAKE_OWNER} chevron onClick={() => setHanding(true)} />}
           <ListRow title={REMOVE_FROM_CLUB} danger onClick={() => setConfirming(true)} />
