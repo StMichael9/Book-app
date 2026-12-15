@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { authorLabel } from "../ui-v2/data.js";
 import { Button, ClubEdge, Cover } from "../blocks/index.js";
-import { GetACopy } from "../ui-v2/primitives.jsx";
+import { GetACopy } from "../ui-v2/GetACopy.jsx";
 import { checkpointPage, dayDate, pageOf, positionLabel, progressText, shareOf } from "./clubFormat.js";
 import { colourFor } from "./clubPeople.js";
 import { NOW_READING, NO_BOOK_CHOSEN, UPDATE_MY_PAGE, UP_TO_DATE, nextPart, pastIt, placeAria, readTo, readToByMeeting, whereClub, youreOn } from "./clubCopy.js";
@@ -30,7 +30,7 @@ export default function NowReading({ book, people, summary, next, myPage, mine, 
     <div className="bvb-now-book">
       <Link className="bvb-now-cover" to={`/book/${book.book_id}`} tabIndex={-1} aria-label={`Open ${book.title}`}><Cover book={{ title: book.title, cover_image_url: book.cover_image_url, authors: book.authors }} size="m" /></Link>
       <div className="bvb-now-text"><h2 className="bvb-now-title"><Link to={`/book/${book.book_id}`}>{book.title}</Link></h2><p className="bvb-now-author">{authorLabel(book)}</p>
-        <GetACopy book={{ title: book.title, authors: (book.authors || []).map(name => ({ name })) }} placement="club_book" /></div>
+        <GetACopy book={{ title: book.title, authors: (book.authors || []).map(a => (typeof a === "string" ? { name: a } : a)) }} placement="club_book" /></div>
     </div>
     <ClubEdge label={whereClub(book.title)} title={`Reading progress for ${book.title}`} value={shelved && share != null ? Math.round(share * 100) : 0} readTo={readToMark} pageCount={book.page_count}
       mine={me} people={others} bins={summary?.bins || null} nameOf={(person, you) => placeAria(you ? "You" : person.name, person.place)} />
