@@ -157,6 +157,12 @@
 .bv-root .bvb-field-control::placeholder { color: var(--bv-muted); opacity: 1; }
 .bv-root .bvb-field-control:disabled { background: var(--bv-soft); color: var(--bv-muted); }
 .bv-root .bvb-field[data-invalid] .bvb-field-control { border-color: var(--bv-danger); }
+/* `prefix`: fixed muted text inside the field, before what the reader types (the box is drawn by the wrapper, not the input). */
+.bv-root .bvb-field-affix { display: flex; align-items: center; min-height: var(--bv-size-control); padding-inline-start: var(--bv-space-5); border: 1px solid var(--bv-field-border); border-radius: var(--bv-r-pill); background: var(--bv-raised); }
+.bv-root .bvb-field-prefix { flex: none; color: var(--bv-muted); font: var(--bv-fs-body)/1.4 var(--bv-body); }
+.bv-root.bv-root .bvb-field-affix .bvb-field-control:is(:focus, :focus-visible, :hover), .bv-root.bv-root .bvb-field-affix .bvb-field-control { flex: 1; min-height: calc(var(--bv-size-control) - var(--bv-space-1) / 2); padding-inline-start: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; outline: none; }
+.bv-root .bvb-field-affix:focus-within { border-color: var(--bv-green); box-shadow: inset 0 0 0 1px var(--bv-green); }
+.bv-root .bvb-field[data-invalid] .bvb-field-affix { border-color: var(--bv-danger); }
 .bv-root .bvb-field-foot { display: flex; justify-content: space-between; gap: var(--bv-space-4); font-size: var(--bv-fs-helper); line-height: 1.45; color: var(--bv-muted); }
 .bv-root .bvb-field-foot > span:first-child { flex: 1; }
 .bv-root .bvb-field-counter { font-variant-numeric: tabular-nums; }
@@ -176,30 +182,34 @@
 .bv-root .bvb-menu-divider { border: 0; border-top: 1px solid var(--bv-line); margin: var(--bv-space-2) var(--bv-space-1); }
 
 /* ---- 9. Sheet: a dialog that rises from the bottom on phones and sits centred on desktop ---- */
-.bv-root .bv-dialog.bvb-sheet { width: min(var(--bv-sheet-form), calc(100% - var(--bv-space-10))); padding: var(--bv-space-6); background: var(--bv-sheet); border-radius: var(--bv-r-surface); box-shadow: var(--bv-lift); animation: none; overflow: visible; display: block;
+.bv-root .bv-dialog.bvb-sheet { width: min(var(--bv-sheet-form), calc(100% - var(--bv-space-10))); padding: var(--bv-space-6); background: var(--bv-sheet); border-radius: var(--bv-r-surface); box-shadow: var(--bv-lift); animation: none; overflow: auto; display: block;
   transition: opacity var(--bv-dur-move) var(--bv-ease), transform var(--bv-dur-move) var(--bv-ease), overlay var(--bv-dur-move) var(--bv-ease) allow-discrete, display var(--bv-dur-move) var(--bv-ease) allow-discrete; }
 .bv-root .bv-dialog.bvb-sheet:not([open]) { display: none; opacity: 0; transform: translateY(var(--bv-space-2)); }
 .bv-root .bv-dialog.bvb-sheet[open] { opacity: 1; transform: none; animation: none; }
 @starting-style { .bv-root .bv-dialog.bvb-sheet[open] { opacity: 0; transform: translateY(var(--bv-space-2)); } }
+/* A sheet body that scrolls gets the thin, quiet bar, never the native one with arrow buttons. */
+.bv-root .bv-dialog.bvb-sheet { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--bv-ink) 25%, transparent) transparent; }
 .bv-root .bv-dialog.bvb-sheet.bvb-sheet--list { width: min(var(--bv-sheet-list), calc(100% - var(--bv-space-10))); }
 .bv-root .bv-dialog.bvb-sheet::backdrop { background: color-mix(in srgb, var(--bv-ink) 45%, transparent); transition: opacity var(--bv-dur-move) var(--bv-ease); }
 .bv-root .bv-dialog.bvb-sheet::before { content: none; }
 .bv-root .bvb-sheet .bv-dialog-heading { margin-bottom: var(--bv-gap-head); }
 .bv-root .bvb-sheet .bv-dialog-heading h2 { font: 400 var(--bv-fs-section)/1.1 var(--bv-display); margin: 0; }
 .bv-root .bvb-sheet .bv-dialog-heading .bv-button { display: none; }
-.bv-root .bvb-sheet-actions { display: flex; align-items: center; gap: var(--bv-space-3); margin-top: var(--bv-space-6); position: sticky; bottom: 0; background: var(--bv-sheet); }
+/* Pinned at the bottom of a scrolling sheet; the bar also covers the sheet's own bottom padding, so content never shows under the buttons. */
+.bv-root .bvb-sheet-actions { display: flex; align-items: center; gap: var(--bv-space-3); margin-top: var(--bv-space-6); position: sticky; bottom: calc(-1 * var(--bv-space-6)); margin-bottom: calc(-1 * var(--bv-space-6)); padding-bottom: var(--bv-space-6); background: var(--bv-sheet); }
 .bv-root .bvb-sheet-actions .bvb-btn--primary { flex: 1; }
 .bv-root .bvb-grabber { display: none; width: var(--bv-space-10); height: var(--bv-grabber-h); margin: 0 auto var(--bv-space-4); border-radius: var(--bv-r-cover); background: color-mix(in oklab, var(--bv-ink) 25%, transparent); }
 .bv-root .bvb-sheet-panel--phone .bvb-grabber { display: block; }
-.bv-root .bvb-sheet-panel .bvb-sheet-actions { position: static; }
+.bv-root .bvb-sheet-panel .bvb-sheet-actions { position: static; margin-bottom: 0; padding-bottom: 0; }
 .bv-root .bvb-sheet-panel { background: var(--bv-sheet); border-radius: var(--bv-r-surface); box-shadow: var(--bv-lift); padding: var(--bv-space-6); }
 .bv-root .bvb-sheet-panel h3 { font: 400 var(--bv-fs-section)/1.1 var(--bv-display); margin: 0 0 var(--bv-gap-head); }
 @media (max-width: 700px) {
   .bv-root .bv-dialog.bvb-sheet::before { content: ""; display: block; width: var(--bv-space-10); height: var(--bv-grabber-h); margin: 0 auto var(--bv-space-4); border-radius: var(--bv-r-cover); background: color-mix(in oklab, var(--bv-ink) 25%, transparent); }
   .bv-root .bv-dialog.bvb-sheet { width: 100%; max-width: none; margin: auto 0 0; border-radius: var(--bv-r-surface) var(--bv-r-surface) 0 0; padding: var(--bv-space-3) var(--bv-page-x) max(var(--bv-space-6), env(safe-area-inset-bottom)); max-height: calc(100dvh - var(--bv-space-10)); overflow: auto; }
+  .bv-root .bv-dialog.bvb-sheet.bvb-sheet--list { width: 100%; }
   .bv-root .bv-dialog.bvb-sheet:not([open]) { transform: translateY(100%); }
   @starting-style { .bv-root .bv-dialog.bvb-sheet[open] { opacity: 1; transform: translateY(100%); } }
-  .bv-root .bvb-sheet-actions { flex-direction: column; align-items: stretch; padding-top: var(--bv-space-2); }
+  .bv-root .bvb-sheet-actions { flex-direction: column; align-items: stretch; padding-top: var(--bv-space-2); padding-bottom: max(var(--bv-space-6), env(safe-area-inset-bottom)); margin-bottom: calc(-1 * max(var(--bv-space-6), env(safe-area-inset-bottom))); bottom: calc(-1 * max(var(--bv-space-6), env(safe-area-inset-bottom))); }
   .bv-root .bvb-sheet-actions .bvb-btn--text { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
