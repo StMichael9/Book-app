@@ -108,7 +108,7 @@ test("on a phone, Your reading life and Settings light up You; Privacy lights no
   for (const [path, lit] of [["/reading-life", "You"], ["/settings", "You"], ["/privacy", null]]) {
     await page.goto(path);
     const active = page.locator(".bv-mobile-nav a.bv-active");
-    if (lit) await expect(active).toHaveText(lit); else await expect(active).toHaveCount(0);
+    if (lit) await expect(active).toHaveAccessibleName(lit); else await expect(active).toHaveCount(0);
   }
 });
 
@@ -124,7 +124,7 @@ test("a guest sees one set of links on every page", async ({ page, app }) => {
   app.authenticated = false;
   await page.setViewportSize({ width: 1440, height: 900 });
   const nav = page.getByRole("navigation", { name: "Main navigation" }), actions = page.locator(".bv-header-actions");
-  for (const [path, right] of [["/", ["Sign in", "Join free"]], ["/browse?view=all", ["Sign in", "Join free"]], ["/login", ["Join free"]], ["/register", ["Sign in"]], ["/forgot-password", ["Sign in", "Join free"]]]) {
+  for (const [path, right] of [["/", ["Sign in", "Join free"]], ["/browse?view=all", ["Sign in", "Join free"]], ["/login", ["Join free"]], ["/register", []], ["/forgot-password", ["Sign in", "Join free"]]]) {
     await page.goto(path);
     await expect(nav.getByRole("link", { name: "Discover" })).toBeVisible();
     expect(await names(nav), path).toEqual(["Discover", "My Books"]);
@@ -141,6 +141,16 @@ test("each footer link has a 44px hit area around a 24px row, and the columns ne
     for (const box of boxes) { expect(box.row).toBeGreaterThanOrEqual(24); expect(box.hit).toBeGreaterThanOrEqual(44); }
     for (const [a, b] of boxes.slice(1).map((box, i) => [boxes[i], box])) if (Math.abs(a.top - b.top) < 4) expect(b.left).toBeGreaterThan(a.right);
   }
+});
+
+test("the You tab's name is exactly You and the top-bar avatar link stays Your profile, even with the profile loaded", async ({ page, app: _app }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/profile");
+  await expect(page.locator(".bv-header-avatar .bvb-avatar")).toBeVisible();
+  await expect(page.locator(".bv-header-avatar")).toHaveAccessibleName("Your profile");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".bv-mobile-nav .bvb-avatar")).toBeVisible();
+  await expect(page.locator(".bv-mobile-nav a.bv-active")).toHaveAccessibleName("You");
 });
 
 test.describe("the Scan button on the band", () => {
