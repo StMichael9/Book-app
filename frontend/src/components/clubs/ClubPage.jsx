@@ -28,6 +28,8 @@ import { clubPeople } from "./clubPeople.js";
 import { checkpointPage, clubColor, meetingDay, members as memberCount, named, nextCheckpoint, pageOf } from "./clubFormat.js";
 import { NEXT_MEETING, ADD_PAST_BOOKS, CANCEL, CLUB_TABS, CLUB_TABS_LABEL, DELETE_CLUB, DELETE_CLUB_TEXT, EDIT_CLUB, EDIT_MEETING, INVITE_PEOPLE, MEMBERS, PLAN_THE_MEETING, JUST_YOU, YOU, YOUR_CLUBS, LEAVE_CLUB, LEAVE_TEXT, POSTS_OPEN_WHEN_BOOK, READING_PLAN, newPosts, deleteClubTitle, leaveTitle, reportedPosts } from "./clubCopy.js";
 import "../../styles/ui-v2/club-bits.css";
+import ClubPlanSheet from "../billing/ClubPlanSheet.jsx";
+import { CLUB_PLAN } from "../billing/billingCopy.js";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
 
@@ -90,6 +92,7 @@ export default function ClubPage({ notFound, clubId, only: onlyProp, onGone }) {
     ...(mod ? [
       { id: "invite", label: INVITE_PEOPLE, onSelect: () => setSheet("invite") },
       { id: "edit", label: EDIT_CLUB, onSelect: () => setSheet("edit") },
+      ...(owner && data.billing?.can_buy ? [{ id: "clubplan", label: CLUB_PLAN, onSelect: () => setSheet("clubplan") }] : []),
       ...(data.next_meeting === null || meeting ? [{ id: "meeting", label: meeting ? EDIT_MEETING : PLAN_THE_MEETING, onSelect: () => setSheet("meeting") }] : []),
       ...(current ? [{ id: "plan", label: READING_PLAN, onSelect: () => setSheet("plan") }] : []),
       { id: "past", label: ADD_PAST_BOOKS, onSelect: () => setSheet("past") },
@@ -104,7 +107,7 @@ export default function ClubPage({ notFound, clubId, only: onlyProp, onGone }) {
   const tabItems = CLUB_TABS.map(([key, text]) => ({ id: key, label: text, ...(key === "discussion" && data.new_posts > 0 ? { count: newPosts(data.new_posts) } : {}) }));
   const panel = key => key === "discussion" ? (current ? <DiscussionTab clubId={id} book={current} myPage={myPage} myName={me?.name} isMod={mod} refreshKey={version} onChanged={refresh} target={checkpointPage(next, current.page_count)} questions={meeting?.questions || []} /> : <p className="bvb-shape-sub">{POSTS_OPEN_WHEN_BOOK}</p>)
     : key === "books" ? <BooksTab onSuggest={mod && sug.ready && !sug.open ? () => setSheet("suggest") : null} clubId={id} books={data.books} current={book} next={next} mod={mod} onAddBook={() => setSheet("book")} onEditPlan={() => setSheet("plan")} onChanged={refresh} choose={wide ? null : vote} />
-      : <MembersTab onInvite={() => setSheet("invite")} club={data} list={list} pageCount={current?.page_count} mod={mod} owner={owner} sharing={sharing} onToggleSharing={toggleSharing} onChanged={refresh} />;
+      : <MembersTab onPlan={owner && data.billing?.can_buy ? () => setSheet("clubplan") : null} onInvite={() => setSheet("invite")} club={data} list={list} pageCount={current?.page_count} mod={mod} owner={owner} sharing={sharing} onToggleSharing={toggleSharing} onChanged={refresh} />;
   const setup = mod && <SetupCard club={data} current={current} onChooseBook={() => setSheet("book")} onMakePlan={() => setSheet("plan")} onInvite={() => setSheet("invite")} />;
   const now = (book || !mod) && <NowReading book={book} people={list} summary={data.progress_summary || null} next={next} myPage={myPage} mine={myProgress} myName={me?.name || YOU} onShelf={onShelf} update={update} meetingDay={meeting ? meetingDay(meeting.starts_at) : ""} />;
   const tabs = <Tabs label={CLUB_TABS_LABEL} tabs={tabItems} value={tab} onChange={changeTab}>{panel}</Tabs>;
@@ -120,6 +123,7 @@ export default function ClubPage({ notFound, clubId, only: onlyProp, onGone }) {
     {sheet === "clubs" && <ClubSwitcher club={data} book={current} onClose={close} onStart={() => setSheet("start")} onJoin={() => setSheet("join")} />}
     {sheet === "suggest" && <AddBookSheet open suggest onClose={close} clubId={id} onAdded={() => { close(); refresh(); }} />}
     {sheet === "invite" && <InviteSheet open onClose={() => { close(); refresh(); }} clubId={id} left={left} />}
+    {sheet === "clubplan" && <ClubPlanSheet club={data} onClose={close} onChanged={refresh} />}
     {sheet === "edit" && <ClubFormSheet open club={data} onClose={close} onSaved={() => { close(); refresh(); }} />}
     {sheet === "past" && <AddBookSheet open past onClose={close} clubId={id} onAdded={() => { close(); changeTab("books"); refresh(); }} />}
     {sheet === "book" && <AddBookSheet open onClose={close} clubId={id} hasCurrent={Boolean(current)} onAdded={added => { setNewPlan(added.now ? added.id : null); setSheet(added.now ? "plan-new" : null); refresh(); }} />}

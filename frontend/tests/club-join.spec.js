@@ -200,7 +200,7 @@ test("Make owner (owners only) asks first, then calls transfer", async ({ page, 
   await page.getByRole("region", { name: "Members" }).getByRole("button", { name: /^Ana/ }).click();
   await page.getByRole("dialog", { name: "Ana" }).getByRole("button", { name: "Make owner", exact: true }).click();
   const ask = page.getByRole("dialog", { name: "Make Ana the owner?" });
-  await expect(ask.getByText("You’ll stay in the club as an admin.", { exact: true })).toBeVisible();
+  await expect(ask.getByText("You’ll stay in the club as a co-organizer.", { exact: true })).toBeVisible();
   await ask.getByRole("button", { name: "Cancel" }).click();
   expect(sent(app, "POST", "/clubs/5/transfer")).toHaveLength(0);
   await page.getByRole("dialog", { name: "Ana" }).getByRole("button", { name: "Make owner", exact: true }).click();

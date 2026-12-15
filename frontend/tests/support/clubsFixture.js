@@ -6,6 +6,7 @@ export function planShape(state) {
   const plan = state.plan || "free", planCap = PLAN_CAPS[plan], own = state.limit ?? null;
   const shown = own == null ? planCap : (planCap == null ? own : Math.min(own, planCap));
   return { club_plus: plan !== "free", plan, plan_cap: planCap, member_limit: shown, size_choices: PLAN_SIZES[plan], effective_cap: shown,
+    billing: { can_buy: Boolean(state.canBuy), plan: state.planDetail || null },
     cap: { free_limit: 10, full: shown != null && state.count >= shown } };
 }
 
@@ -60,7 +61,7 @@ export const test = base.extend({
       const mine = index === (state.myRole === "owner" ? 0 : 1), base = index === 0 ? "owner" : index === 2 && state.myRole !== "admin" ? "admin" : mine ? state.myRole : "member";
       const role = state.roles[uid(index)] || base, shares = mine ? state.shared : index < (state.sharing ?? 3);
       const progress = mine ? state.myProgress : index === 1 ? { state: "reading", unit: "pages", value: 260 } : index === 2 ? { state: "reading", unit: "pages", value: 180 } : (state.sharing ?? 3) > 3 ? { state: "reading", unit: "pages", value: 1 + (index * 97) % 880 } : null;
-      return { user_id: uid(index), name: NAMES[index % NAMES.length], initials: NAMES[index % NAMES.length][0], role, joined_at: "2026-11-01T00:00:00Z", patron: false, me: mine, shares_progress: shares, progress: mine || shares ? progress : null, ...(state.rsvps ? { rsvp: state.rsvps[index] || null } : {}) };
+      return { user_id: uid(index), name: NAMES[index % NAMES.length], initials: NAMES[index % NAMES.length][0], role, role_paused: role === "admin" && (state.plan || "free") === "free", joined_at: "2026-11-01T00:00:00Z", patron: false, me: mine, shares_progress: shares, progress: mine || shares ? progress : null, ...(state.rsvps ? { rsvp: state.rsvps[index] || null } : {}) };
     });
     const detail = (id = 5) => ({ new_posts: state.newPosts || 0, ...(state.voteCloses ? { vote_closes_at: state.voteCloses } : {}), id, name: id === 6 ? state.newName : "Tuesday Readers", description: null, color: "#3f6b52", created_at: "2026-11-01T00:00:00Z", me: { role: state.myRole, share_progress: state.shared, ...(state.meProgress !== undefined ? { progress: state.meProgress } : {}) },
       member_count: state.count, ...planShape(state), ...(state.summary ? { progress_summary: state.summary } : {}), ...(state.meeting !== undefined ? { next_meeting: state.meeting } : {}), books: id === 6 ? [] : state.books });
@@ -77,6 +78,21 @@ export const test = base.extend({
       const reply = (status, json) => route.fulfill({ status, json });
       const nothing = () => route.fulfill({ status: 204, body: "" });
       if (path === "/events") return nothing();
+      // billing (the pricing build): admin-only until go-live, so `canBuy` is off unless a test turns it on
+      if (path === "/me/billing") return reply(200, { enabled: true, public: false, can_buy: Boolean(state.canBuy), us_only: true, patron: false, entitlements: state.entitlements || [] });
+      if (path === "/me/billing/offer") {
+        const product = url.searchParams.get("product"), interval = url.searchParams.get("interval");
+        const cents = { patron: { month: 499, year: 4900 }, club_plus: { month: 800, year: 7200 }, club_large: { month: 1500, year: 14400 } };
+        const founding = product === "patron" && interval === "month" && state.foundingLeft != null, trial = product === "club_plus" && !state.planDetail && !state.noTrial;
+        const price = founding ? 399 : cents[product][interval], name = { patron: "Patron", club_plus: "Club Plus", club_large: "Club Large" }[product];
+        const terms = `${name} renews every ${interval} at $${price % 100 ? (price / 100).toFixed(2) : price / 100} USD plus tax until you cancel. Cancel any time in Settings.`;
+        return reply(200, { product, interval, cents: price, trial_days: trial ? 30 : 0, founding, prices: cents, founding_patrons_left: founding ? state.foundingLeft : null,
+          renewal_line: trial ? `Free for 30 days, no card needed. If you add a card, ${terms}` : terms });
+      }
+      if (path === "/me/billing/checkout") { state.checkout = body; return reply(200, { url: `${new URL(baseURL).origin}/checkout-stub`, renewal_line: "", trial_days: 0 }); }
+      if (path === "/me/billing/portal") { state.portal = body; return reply(200, { url: `${new URL(baseURL).origin}/portal-stub` }); }
+      if (path === "/me/billing/resume") { state.resumed = body; state.entitlements = (state.entitlements || []).map(item => item.id === body.entitlement ? { ...item, cancel_at_period_end: false } : item); return reply(200, { status: "renewing" }); }
+      if (/^\/me\/billing\/club\/\d+\/switch$/.test(path)) { state.switched = body; return reply(200, { status: "switching" }); }
       if (path === "/auth/refresh") return reply(state.guest ? 401 : 200, {});
       if (path === "/me/reading-capabilities") return reply(200, { enabled: true, writable: true, contract_version: 1, features: { reading_actions: true, library_import: false } });
       if (path === "/me/library") return reply(200, { items: url.searchParams.get("facet") === "want" ? state.shelfWant || [] : url.searchParams.get("owned") === "true" ? state.shelfOwned || [] : [], counts: { all: 0, owned: 0, want: 0, reading: 0, paused: 0, finished: 0, dnf: 0 }, total: 0, next_cursor: null, facets: {}, index: null });

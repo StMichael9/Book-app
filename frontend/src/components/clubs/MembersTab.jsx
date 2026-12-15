@@ -4,7 +4,8 @@ import { MemberSheet } from "./ClubModeration.jsx";
 import { ClubSizeSheet } from "./ClubSheets.jsx";
 import { pageOf, progressText } from "./clubFormat.js";
 import { colourFor } from "./clubPeople.js";
-import { ADD_PLACES, CHANGE, INVITE_PEOPLE, CLUB_FULL, SHARE_HELP, SHARE_MY_PROGRESS, SHARING_OFF, SHARING_ON, YOU, placesUsed, rsvpWord, seeAll } from "./clubCopy.js";
+import { ADD_PLACES, CHANGE, INVITE_PEOPLE, CLUB_FULL, SHARE_HELP, SHARE_MY_PROGRESS, SHARING_OFF, SHARING_ON, YOU, placesUsed, roleLabel, rsvpWord, seeAll } from "./clubCopy.js";
+import { MOST_PLUS_ALLOWS, PAUSED_LINE, PLUS_ALLOWS_100, SEE_LARGE, TRY_PLUS_FREE, UPGRADE_TO_RESUME } from "../billing/billingCopy.js";
 
 const BIG = 12, SHOWN = 5;
 
@@ -26,7 +27,7 @@ export function MemberList({ club, list, pageCount, mod, owner, onChanged }) {
   const big = Math.max(club.member_count || 0, list.length) > BIG, ordered = nearest(list, pageCount), shown = big ? ordered.slice(0, SHOWN) : ordered;
   const row = member => {
     const name = member.me ? YOU : member.name;
-    const detail = [member.role !== "member" ? member.role : "", member.rsvp ? rsvpWord(member.rsvp) : "", progressText(member, pageCount)].filter(Boolean).join(" · ");
+    const detail = [roleLabel(member), member.rsvp ? rsvpWord(member.rsvp) : "", progressText(member, pageCount)].filter(Boolean).join(" · ");
     const lead = <Avatar name={name} colour={colourFor(member.name)} size="m" />;
     return canAct(member, mod, owner) ? <ListRow key={member.user_id} lead={lead} title={name} detail={detail} chevron onClick={() => setOpen(member)} /> : <ListRow key={member.user_id} lead={lead} title={name} detail={detail} action={<span />} />;
   };
@@ -40,12 +41,15 @@ export function MemberList({ club, list, pageCount, mod, owner, onChanged }) {
 
 // Members: the switch for sharing your progress, then everyone's place as text; the places count for owners and admins. Invite people and Leave club live in the
 // ⋯ menu in the bar.
-export default function MembersTab({ club, list, pageCount, mod, owner, sharing, onToggleSharing, onChanged, onInvite }) {
+export default function MembersTab({ club, list, pageCount, mod, owner, sharing, onToggleSharing, onChanged, onInvite, onPlan = null }) {
   const [sizing, setSizing] = useState(false), [note, setNote] = useState("");
   const me = list.find(member => member.me);
   const choices = club.size_choices || [], top = choices.length ? choices[choices.length - 1] : null;
   const limited = club.effective_cap != null, adjustable = choices.length > 1, cap = club.effective_cap, full = limited && club.member_count >= cap;
   const canGrow = adjustable && club.member_limit != null && (top == null || club.member_limit < top);
+  // The plan screens (approved 15 Dec): a full free club is offered Club Plus; a Club Plus club at 100, Club Large. Only for readers who can buy.
+  const upsell = !onPlan ? null : club.plan === "free" ? { line: PLUS_ALLOWS_100, button: TRY_PLUS_FREE }
+    : club.plan === "plus" && cap === club.plan_cap ? { line: MOST_PLUS_ALLOWS, button: SEE_LARGE } : null;
   async function toggle(value) {
     setNote("");
     const ok = await onToggleSharing(value);
@@ -53,7 +57,9 @@ export default function MembersTab({ club, list, pageCount, mod, owner, sharing,
   }
   return <section aria-label="Members" className="bvb-tabgap">
     {mod && onInvite && <div><Button kind="secondary" onClick={onInvite}>{INVITE_PEOPLE}</Button></div>}
-    {owner && limited && full && <div><p className="bvb-shape-sub"><b>{CLUB_FULL}</b></p>{canGrow && <Button kind="secondary" onClick={() => setSizing(true)}>{ADD_PLACES}</Button>}</div>}
+    {owner && limited && full && <div><p className="bvb-shape-sub"><b>{CLUB_FULL}</b>{!canGrow && upsell && ` ${upsell.line}`}</p>
+      {canGrow ? <Button kind="secondary" onClick={() => setSizing(true)}>{ADD_PLACES}</Button> : upsell && <Button kind="secondary" onClick={onPlan}>{upsell.button}</Button>}</div>}
+    {owner && onPlan && list.some(member => member.role_paused) && <div><p className="bvb-shape-sub">{PAUSED_LINE}</p><Button kind="secondary" onClick={onPlan}>{UPGRADE_TO_RESUME}</Button></div>}
     {mod && limited && <p className="bvb-shape-sub">{placesUsed(club.member_count, cap)}{owner && adjustable && <> <Button kind="text" size="compact" onClick={() => setSizing(true)}>{CHANGE}</Button></>}</p>}
     {me && <ListRows><ListRow title={SHARE_MY_PROGRESS} detail={SHARE_HELP} toggle={{ checked: sharing, onChange: toggle }} /></ListRows>}
     <MemberList club={club} list={list} pageCount={pageCount} mod={mod} owner={owner} onChanged={onChanged} />

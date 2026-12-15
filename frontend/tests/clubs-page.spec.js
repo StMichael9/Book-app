@@ -415,7 +415,7 @@ test.describe("Discussion", () => {
     await expect(page.getByRole("menuitem")).toHaveText(["Report post"]);
     await page.getByRole("menuitem", { name: "Report post" }).click();
     const sheet = page.getByRole("dialog", { name: "Report this post?" });
-    await expect(sheet.getByText("Only the club’s owner and admins see reports.", { exact: true })).toBeVisible();
+    await expect(sheet.getByText("Only the club’s owner and co-organizers see reports.", { exact: true })).toBeVisible();
     await expect(sheet.getByLabel("Why? (optional)")).not.toHaveAttribute("placeholder", /./);
     await sheet.getByLabel("Why? (optional)").fill("Gives away the ending");
     await sheet.getByRole("button", { name: "Report", exact: true }).click();
@@ -751,9 +751,9 @@ test.describe("Members tab", () => {
     await expect(rows.nth(0).getByRole("switch", { name: "Share my progress" })).not.toBeChecked();
     await expect(rows.nth(0)).toContainText("Members see the page you’re on.");
     await expect(rows.nth(1)).toContainText("You");
-    await expect(rows.nth(1)).toContainText("owner · not sharing");
+    await expect(rows.nth(1)).toContainText("Owner · not sharing");
     await expect(rows.nth(2)).toContainText("Sam");
-    await expect(rows.nth(2)).toContainText("admin · p. 180");
+    await expect(rows.nth(2)).toContainText("Co-organizer (paused) · p. 180");
     await expect(rows.nth(3)).toContainText("Ana");
     await expect(rows.nth(3)).toContainText("p. 260");
     await expect(rows.nth(4)).toContainText("not sharing");
@@ -837,7 +837,7 @@ test.describe("Members tab", () => {
     await panel.getByRole("switch", { name: "Share my progress" }).check({ force: true });
     await expect(panel.getByRole("status")).toHaveText("Sharing on");
     expect(sent(app, "PATCH", "/clubs/5/me")[0].body).toEqual({ share_progress: true });
-    await expect(panel.getByRole("listitem").nth(1)).toContainText("owner · p. 212");
+    await expect(panel.getByRole("listitem").nth(1)).toContainText("Owner · p. 212");
     // The switch ignores a tap while its save is still finishing: wait until it is settled and on before turning it off.
     const share = panel.getByRole("switch", { name: "Share my progress" });
     await expect(share).toBeChecked(); await expect(share).not.toHaveAttribute("aria-busy", /.*/);
@@ -1003,7 +1003,7 @@ test.describe("Members tab", () => {
     await page.getByRole("region", { name: "Members" }).getByRole("button", { name: /^Ana/ }).click();
     const sheet = page.getByRole("dialog", { name: "Ana" });
     await expect(sheet.getByText("Member · p. 260 · Joined 1 Nov", { exact: true })).toBeVisible();
-    await expect(sheet.getByRole("button", { name: "Make admin", exact: true })).toHaveCount(0);
+    await expect(sheet.getByRole("button", { name: "Make co-organizer", exact: true })).toHaveCount(0);
   });
 
   test("tapping a member opens their sheet, with role, place and the date they joined: an owner can make a member admin, and an admin a member again", async ({ page, app }) => {
@@ -1013,14 +1013,14 @@ test.describe("Members tab", () => {
     await panel.getByRole("button", { name: /^Ana/ }).click();
     const sheet = page.getByRole("dialog", { name: "Ana" });
     await expect(sheet.getByText("Member · p. 260 · Joined 1 Nov", { exact: true })).toBeVisible();
-    await expect(sheet.getByRole("button", { name: "Make admin", exact: true })).toBeVisible();
+    await expect(sheet.getByRole("button", { name: "Make co-organizer", exact: true })).toBeVisible();
     await expect(sheet.getByRole("button", { name: "Remove from club", exact: true })).toBeVisible();
     await expect(sheet.getByRole("button", { name: "Make member" })).toHaveCount(0);
-    await sheet.getByRole("button", { name: "Make admin", exact: true }).click();
+    await sheet.getByRole("button", { name: "Make co-organizer", exact: true }).click();
     await expect.poll(() => app.requests.filter(request => request.method === "PATCH" && request.path === `/clubs/5/members/${memberId(1)}`).map(request => request.body)).toEqual([{ role: "admin" }]);
     await panel.getByRole("button", { name: /^Sam/ }).click();
     const admin = page.getByRole("dialog", { name: "Sam" });
-    await expect(admin.getByText("Admin · p. 180 · Joined 1 Nov", { exact: true })).toBeVisible();
+    await expect(admin.getByText("Co-organizer · p. 180 · Joined 1 Nov", { exact: true })).toBeVisible();
     await expect(admin.getByRole("button", { name: "Make member", exact: true })).toBeVisible();
     await admin.getByRole("button", { name: "Make member", exact: true }).click();
     await expect.poll(() => app.requests.filter(request => request.method === "PATCH" && request.path === `/clubs/5/members/${memberId(2)}`).map(request => request.body)).toEqual([{ role: "member" }]);

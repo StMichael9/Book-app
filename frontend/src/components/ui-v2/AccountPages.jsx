@@ -22,6 +22,9 @@ import { ConfirmSheet } from "../clubs/ClubSheets.jsx";
 import LibraryPage from "../reading/LibraryPage.jsx";
 import { useReadingCommand } from "../../hooks/useReadingCommand.js";
 import "../../styles/ui-v2/settings.css";
+import { getBilling } from "../../api/billing.js";
+import PatronSheet from "../billing/PatronSheet.jsx";
+import { BECOME_PATRON, BILLING, SUPPORT_BOOKVANE, plansCount } from "../billing/billingCopy.js";
 
 export function RequireAccount({ children, title }) {
   const auth = useAuth();
@@ -294,6 +297,19 @@ function SettingsGroup({ id, title, help, children }) {
   return <section className="bv-settings-group" aria-labelledby={id}><div className="bv-settings-head"><h2 id={id}>{title}</h2>{help && <p>{help}</p>}</div>{children}</section>;
 }
 
+// Billing and Become a Patron (approved by Michael, 15 Dec). Only for readers who can buy: admins until go-live.
+function BillingRows() {
+  const billing = useRequest(getBilling, "me-billing");
+  const [patron, setPatron] = useState(false);
+  if (!billing.data?.can_buy) return null;
+  const live = (billing.data.entitlements || []).filter(item => item.active || item.status === "past_due");
+  return <>
+    <ListRows><ListRow title={BILLING} detail={plansCount(live.length)} to="/settings/billing" chevron />
+      {!billing.data.patron && <ListRow title={BECOME_PATRON} detail={SUPPORT_BOOKVANE} chevron onClick={() => setPatron(true)} />}</ListRows>
+    {patron && <PatronSheet onClose={() => setPatron(false)} />}
+  </>;
+}
+
 // The profile row: the reader's name (or the @handle, or "Edit profile" until they have one) and a way into Edit profile.
 function ProfileRow({ profile }) {
   const [editing, setEditing] = useState(false);
@@ -330,6 +346,7 @@ export function SettingsPage() {
   const dataLinks = library.readingExport || library.privacyControls || library.libraryExport, importLink = library.libraryImport && !library.readOnly;
   return <section className="bv-container"><div className="bv-settings"><PageHeading title="Settings" />
     <ProfileRow profile={profile} />
+    {auth.isAuthenticated && <BillingRows />}
     <SettingsGroup id="bv-set-reading" title="Reading"><ListRows><ListRow title="Favourite genres" detail="The genres you like best" to="/preferences" chevron />
       <ListRow title="Reading tips by email" detail="A few short emails in your first weeks. Turn off any time." error={tipsError}
         toggle={{ checked: tipsOn, busy: !profile, onChange: toggleTips }} /></ListRows></SettingsGroup>

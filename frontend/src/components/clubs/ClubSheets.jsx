@@ -9,6 +9,7 @@ import { localToday } from "../reading/localToday.js";
 import { BACK, ADD_A_BOOK, ADD_PAST_BOOKS, ADD_TO_CLUB, ADD, CHOOSE_WHO_RUNS, FROM_YOUR_SHELVES, LEAVE_AND_HAND_OVER, ROLE_ADMIN, INVITE_CODE, OWNED, SUGGEST_A_BOOK, WANT_TO_READ, CLUB_SIZE, LINK_COPIED, READ_IT_NEXT, READ_IT_NOW, SAVE, SHARE_INVITE_LINK, SIZE_HELP, START_HELP, STOP_THIS_LINK, inviteLine, sizeLabel } from "./clubCopy.js";
 import "../../styles/ui-v2/club-bits.css";
 import { useClubName } from "./ClubNameSheet.jsx";
+import { NEED_MORE } from "../billing/billingCopy.js";
 import { CLUB_COLORS, clubColor, codeOf, shortDate } from "./clubFormat.js";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
@@ -68,6 +69,7 @@ export function ClubSizeSheet({ club, onClose, onSaved }) {
     <form id="bv-club-size-form" onSubmit={save} noValidate aria-busy={pending} className="bvb-sheet-form">
       <ChipChoiceGroup label={CLUB_SIZE} name="club-size" value={size == null ? "none" : String(size)} onChange={value => setSize(value === "none" ? null : Number(value))} options={(club.size_choices || []).map(choice => ({ value: choice == null ? "none" : String(choice), label: sizeLabel(choice), disabled: choice != null && choice < club.member_count }))} />
       <p className="bvb-shape-sub">{SIZE_HELP}</p>
+      {club.plan === "free" && club.billing?.can_buy && <p className="bvb-shape-sub">{NEED_MORE}</p>}
       {error && <p className="bvb-field-error" role="alert">{error}</p>}
     </form>
   </Sheet>;
