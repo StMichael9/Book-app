@@ -157,7 +157,13 @@ def plan_facts(rows, docs: dict[str, dict | None]) -> dict:
             unchanged["not_in_open_library"] += 1
             continue
         year = book_rules.work_year(None, None, doc)
-        if _stray_first(doc, row.published_year, year):
+        if year.trusted and year.reason == "earliest_edition" and row.published_year is not None:
+            # One edition with nothing near it (The Vikings "1661", Murder at School "1911"): for a book we already hold, not enough.
+            unchanged["published_year:earliest_edition_alone"] += 1
+            review.append({"book_id": row.id, "title": row.title, "authors": row.authors, "field": "published_year",
+                           "ours": row.published_year, "suggestion": year.value, "why": "earliest_edition_alone"})
+            year = book_rules.Fact(None, False, "stray_first_edition")
+        elif _stray_first(doc, row.published_year, year):
             unchanged["published_year:stray_first_edition"] += 1
             review.append({"book_id": row.id, "title": row.title, "authors": row.authors, "field": "published_year",
                            "ours": row.published_year, "suggestion": year.value, "why": "stray_first_edition"})
@@ -296,6 +302,52 @@ def _write(db: Session, change: dict, tag: str) -> bool:
     return True
 
 
+def _logs(db: Session, logs: list[dict]) -> None:
+    if logs:
+        db.execute(insert(CatalogueImportIssue), [{"run_id": None, "code": CODE, "source_id": str(log["book_id"]),
+                                                   "detail": json.dumps(log, separators=(",", ":"))} for log in logs])
+
+
+def _write_many(db: Session, changes: list[dict], tag: str) -> int:
+    """The same writes as `_write`, a few statements per field for the whole list (one round trip per book was far too slow).
+    A book changed since the plan was made is left alone and not logged. Returns the number written."""
+    written = 0
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for field in dict.fromkeys(c["field"] for c in changes):
+        mine = [c for c in changes if c["field"] == field]
+        ids = [c["book_id"] for c in mine]
+        if field == "genres":
+            had: dict[int, list] = {}
+            for r in db.execute(text("SELECT bt.book_id, t.name, bt.source_managed FROM book_tags bt JOIN tags t ON t.id = bt.tag_id "
+                                     "AND t.type = 'genre' WHERE bt.book_id = ANY(:ids)"), {"ids": ids}):
+                had.setdefault(r.book_id, []).append([r.name, r.source_managed])
+            ok = [c for c in mine if sorted(n for n, _ in had.get(c["book_id"], [])) == sorted(c["old"])]
+            ok_ids = [c["book_id"] for c in ok]
+            db.execute(text("DELETE FROM book_tags bt USING tags t WHERE bt.book_id = ANY(:ids) AND t.id = bt.tag_id AND t.type = 'genre'"),
+                       {"ids": ok_ids})
+            pairs = [(c["book_id"], g) for c in ok for g in c["new"]]
+            db.execute(text("INSERT INTO book_tags (book_id, tag_id, source_managed) SELECT x.b, t.id, false "
+                            "FROM unnest(CAST(:bs AS int[]), CAST(:ns AS text[])) AS x(b, n) JOIN tags t ON t.name = x.n AND t.type = 'genre' "
+                            "ON CONFLICT DO NOTHING"), {"bs": [b for b, _ in pairs], "ns": [n for _, n in pairs]})
+            _logs(db, [{"tag": tag, "book_id": c["book_id"], "field": "genres", "old": had.get(c["book_id"], []), "new": c["new"]} for c in ok])
+            written += len(ok)
+            continue
+        column, clear = ("quality_score", "") if field == "hidden" else (field, f", source_managed_fields = b.source_managed_fields & ~{FIELDS[field]}")
+        done = set(db.scalars(text(
+            f"UPDATE books b SET {column} = x.new{clear} FROM unnest(CAST(:ids AS int[]), CAST(:olds AS int[]), CAST(:news AS int[])) "
+            f"AS x(id, old, new) WHERE b.id = x.id AND b.{column} IS NOT DISTINCT FROM x.old RETURNING b.id"),
+            {"ids": ids, "olds": [c["old"] for c in mine], "news": [c["new"] for c in mine]}))
+        if field == "hidden":
+            logs = [{"tag": tag, "book_id": c["book_id"], "field": "hidden", "old": c["old"], "new": 0, "why": c["why"], "hidden_at": now}
+                    for c in mine if c["book_id"] in done]
+        else:
+            logs = [{"tag": tag, "book_id": c["book_id"], "field": field, "old": c["old"], "new": c["new"],
+                     "managed": bool(c["bits"] & FIELDS[field])} for c in mine if c["book_id"] in done]
+        _logs(db, logs)
+        written += len(logs)
+    return written
+
+
 def _golden_lost(before: dict, after: dict) -> list[str]:
     """Golden books that pass now and would fail after the change (verified and unverified rows alike)."""
     def failing(report):
@@ -336,8 +388,7 @@ def run(factory: sessionmaker, *, step: str = "facts", apply: bool = False, tag:
     if golden is not None:
         with factory() as db:
             before = catalogue_audit._golden(db, golden)
-            for change in changes:
-                _write(db, change, tag)
+            _write_many(db, changes, tag)
             after = catalogue_audit._golden(db, golden)
             db.rollback()
         lost = _golden_lost(before, after)
@@ -351,7 +402,7 @@ def run(factory: sessionmaker, *, step: str = "facts", apply: bool = False, tag:
     if apply:
         for start in range(0, len(changes), CHUNK):
             with factory() as db:
-                written += sum(_write(db, change, tag) for change in changes[start:start + CHUNK])
+                written += _write_many(db, changes[start:start + CHUNK], tag)
                 db.commit()
 
     rng = random.Random(seed)

@@ -177,8 +177,7 @@ def test_genres_drop_a_bare_drama_and_undo_puts_the_links_back(world):
 def test_a_stray_early_edition_does_not_replace_our_year(world):
     stray = world.book("Stray Edition", 1969, 205, lambda k: _doc(k, 1956, [1956, 1968, 1969, 1970, 1971, 1972], pages=200))
     report = world.run()
-    assert report["total_changes"] == 0 and report["unchanged"]["published_year:stray_first_edition"] == 1
-    assert report["review"][0]["why"] == "stray_first_edition"
+    assert report["total_changes"] == 0 and report["review"][0]["why"] in ("stray_first_edition", "earliest_edition_alone")
 
 
 def test_hide_takes_non_books_and_foreign_copies_but_never_a_readers_book(world):
@@ -203,3 +202,9 @@ def test_hide_takes_non_books_and_foreign_copies_but_never_a_readers_book(world)
         world.db.execute(text("DELETE FROM user_books WHERE user_id = :u"), {"u": user.id})
         world.db.execute(text("DELETE FROM users WHERE id = :u"), {"u": user.id})
         world.db.commit()
+
+
+def test_a_lone_earliest_edition_does_not_replace_our_year(world):
+    world.book("Lone Edition", 1997, 300, lambda k: _doc(k, 1661, [1661, 1968, 1975, 1980, 1985, 1997], pages=300))
+    report = world.run()
+    assert report["total_changes"] == 0 and report["unchanged"]["published_year:earliest_edition_alone"] == 1
