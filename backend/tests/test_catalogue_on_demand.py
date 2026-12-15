@@ -25,11 +25,16 @@ class OL:
 
 
 @pytest.fixture()
-def ol(monkeypatch, client):
+def ol(monkeypatch, client, world):
     from services import catalogue_resolver
     fake = OL()
     monkeypatch.setattr(catalogue_resolver, "ol_get", fake)
-    return fake
+    yield fake
+    # Let go of the rows this test touched BEFORE `client` leaves the app. Fixtures are torn down in reverse of how they were set up:
+    # `world` is set up first, so its rollback would run after the client's teardown, and leaving the app waits for the lookup worker
+    # thread, which can be waiting for a row lock this test's still-open transaction holds (a deadlock: the full-suite hang on
+    # catalogue_lookups). `ol` is set up after the client, so it is torn down before it.
+    world.db.rollback()
 
 
 @pytest.fixture()

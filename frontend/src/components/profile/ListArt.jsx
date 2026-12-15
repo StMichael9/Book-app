@@ -13,7 +13,7 @@ function Slot({ url, cloth }) {
   const settle = value => setState({ url, status: value, step });
   const fail = () => setState({ url, status: "loading", step: step === 0 && coverFallback(url) ? 1 : 2 });
   return <span className={`bv-art-slot${src && status === "loaded" ? " is-loaded" : ""}`}>
-    {(!src || status !== "loaded") && <span className={`bv-art-spine${src && status === "loading" ? " is-waiting" : ""}`} style={{ background: cloth }} />}
+    {(!src || status !== "loaded") && <span className={`bv-art-spine${src && status === "loading" ? " is-waiting" : ""}`} style={{ backgroundColor: cloth }} />}
     {src && <img key={src} src={src} alt="" loading="lazy" decoding="async"
       ref={node => { if (node?.complete && node.naturalWidth > 0 && status === "loading") settle("loaded"); }}
       onLoad={() => settle("loaded")} onError={fail} />}
@@ -22,7 +22,7 @@ function Slot({ url, cloth }) {
 
 // A coverless book on a list row: its bookcloth spine, never a blank tile.
 export function SpineBlock({ bookId }) {
-  return <span className="bv-art-slot"><span className="bv-art-spine" style={{ background: bookCloth(bookId) }} /></span>;
+  return <span className="bv-art-slot"><span className="bv-art-spine" style={{ backgroundColor: bookCloth(bookId) }} /></span>;
 }
 
 // `items` are { key, url } with the book id as the key: up to four are shown side by side. An empty list shows one

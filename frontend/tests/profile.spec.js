@@ -9,8 +9,8 @@ import { mkdirSync, readFileSync } from "node:fs";
 // Browser fixtures only: every API request is intercepted, including the profile endpoints (the T24 contract).
 const book = (id, title) => ({ id, title, authors: [{ id: 1, name: "Fixture Author" }], tags: [], cover_image_url: null, english_title: null, page_count: 200 });
 const BOOKS = [book(1, "The Murder of Roger Ackroyd"), book(2, "Peril at End House"), book(3, "Murder on the Orient Express")];
-const ICONS = ["book-open", "coffee", "cat", "feather", "moon", "leaf", "lamp", "glasses", "bird", "mountain", "sun", "library"];
-const COLOURS = ["green", "rust", "ink", "mustard", "plum", "sage"];
+const ICONS = ["book-open", "coffee", "cat", "feather", "moon", "leaf", "lamp", "glasses", "bird", "mountain", "sun", "library", "dog", "rabbit", "hourglass", "telescope"];
+const COLOURS = ["green", "rust", "ink", "mustard", "plum", "sage", "oxblood", "navy", "teal", "dove"];
 const month = (...counts) => Array.from({ length: 12 }, (_, index) => counts[index] || 0);
 const stats = (overrides = {}) => ({ year: 2026, books_finished: 18, pages_read: 5940, by_month: month(1, 2, 1, 3, 2, 4, 6, 3, 1, 2), top_genres: [{ name: "Mystery", count: 7 }, { name: "Classics", count: 5 }], biggest_month: 7, ...overrides });
 const detail = (id, extra = {}) => ({ ...BOOKS[id - 1], status: null, finished_month: null, ...extra });
@@ -258,8 +258,8 @@ test("the avatar picker previews the choice, sends the icon and colour, and the 
   await expect(page.locator("main .bvb-ring .bvb-avatar")).toHaveCSS("width", "150px");
   await page.getByRole("button", { name: "Edit profile" }).click();
   const sheet = page.getByRole("dialog", { name: "Edit profile" });
-  await expect(sheet.getByRole("group", { name: "Icon" }).getByRole("radio")).toHaveCount(12);
-  await expect(sheet.getByRole("group", { name: "Colour" }).getByRole("radio")).toHaveCount(6);
+  await expect(sheet.getByRole("group", { name: "Icon" }).getByRole("radio")).toHaveCount(16);
+  await expect(sheet.getByRole("group", { name: "Colour" }).getByRole("radio")).toHaveCount(10);
   await expect(sheet.getByRole("radio", { name: "Green" })).toBeChecked();
   await expect(sheet.locator(".bv-picker-preview .bvb-avatar")).toHaveCSS("width", "72px");
   // The radios are visually hidden and the taller sheet puts the colours under the action bar, so the choice is made on the input itself.

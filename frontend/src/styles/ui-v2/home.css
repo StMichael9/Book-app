@@ -6,7 +6,7 @@
 .bv-root .bv-home .bv-container { padding-inline: var(--bv-page-x); }
 
 /* The band: the greeting and one muted line. The cards rest on its lower edge (`has-cards` leaves room for them). */
-.bv-root .bv-home-band { background: var(--bv-band); color: var(--bv-on-band); padding-block: var(--bv-space-2) var(--bv-space-10); }
+.bv-root .bv-home-band { background-color: var(--bv-band); color: var(--bv-on-band); padding-block: var(--bv-space-2) var(--bv-space-10); }
 .bv-root .bv-home-band.has-cards { padding-bottom: calc(var(--bv-space-16) + var(--bv-space-8)); }
 .bv-root .bv-home-band h1 { margin: var(--bv-space-4) 0 0; font-size: var(--bv-fs-page); line-height: 1.08; color: inherit; }
 .bv-root .bv-home-sub { margin: var(--bv-space-2) 0 0; color: var(--bv-band-muted); }
