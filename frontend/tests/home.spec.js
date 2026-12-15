@@ -930,7 +930,7 @@ for (const width of [390, 320]) test(`Up next loading covers stay inside the pag
   library.release();
 });
 
-test("on the green band the header avatar keeps its own colour and its soft cream outline still shows against the band (2:1)", async ({ page, app: _app }) => {
+test("on the green band the header avatar keeps its own colour and its soft cream outline still shows against the band (3:1)", async ({ page, app: _app }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/home");
   await expect(page.locator(".bv-header-avatar .bvb-avatar")).toBeVisible();
@@ -944,5 +944,5 @@ test("on the green band the header avatar keeps its own colour and its soft crea
     const a = lum(blended), b = lum(bandRgb);
     return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
   });
-  expect(ratio).toBeGreaterThanOrEqual(2);
+  expect(ratio).toBeGreaterThanOrEqual(3);
 });

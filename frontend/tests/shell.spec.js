@@ -132,6 +132,17 @@ test("a guest sees one set of links on every page", async ({ page, app }) => {
   }
 });
 
+test("each footer link has a 44px hit area around a 24px row, and the columns never overlap", async ({ page, app: _app }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/clubs");
+    const boxes = await page.locator(".bv-footer-links a").evaluateAll(nodes => nodes.map(node => { const row = node.getBoundingClientRect(), hit = getComputedStyle(node, "::before"); return { row: row.height, hit: parseFloat(hit.height), left: row.left, right: row.right, top: row.top }; }));
+    expect(boxes).toHaveLength(3);
+    for (const box of boxes) { expect(box.row).toBeGreaterThanOrEqual(24); expect(box.hit).toBeGreaterThanOrEqual(44); }
+    for (const [a, b] of boxes.slice(1).map((box, i) => [boxes[i], box])) if (Math.abs(a.top - b.top) < 4) expect(b.left).toBeGreaterThan(a.right);
+  }
+});
+
 test.describe("the Scan button on the band", () => {
   test.use({ hasTouch: true, isMobile: true });
   test("is a 12% on-band tint with an on-band icon on Home, Discover and My Books", async ({ page, app: _app }) => {
