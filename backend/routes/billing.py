@@ -98,6 +98,14 @@ def my_billing(request: Request, current_user: User = Depends(get_current_user),
     return billing.summary(db, current_user)
 
 
+@router.get("/billing/prices")
+@limiter.limit("60/minute")
+def public_prices(request: Request):
+    """What each plan costs (cents) and the founding prices, for the Plans page: no account needed, nothing personal."""
+    return {"prices": billing.prices(), "founding": {"club_plus_year": billing.FOUNDING_CENTS[("club_plus", "year")],
+                                                     "patron_month": billing.FOUNDING_CENTS[("patron", "month")]}}
+
+
 @router.post("/billing/webhook")
 async def stripe_webhook(request: Request, db: Session = Depends(get_db)):
     """Stripe's event feed. The Stripe-Signature header is verified; each event id is handled once."""

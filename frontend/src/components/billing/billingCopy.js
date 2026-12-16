@@ -36,6 +36,7 @@ export const TRIAL_ROW = "Club Plus · free trial";
 export const noCardBack = date => `Without a card, the club goes back to Free on ${date}. Nobody is removed.`;
 export const ADD_A_CARD = "Add a card";
 export const SWITCH_TO_LARGE = "Switch to Club Large";
+export const SWITCH_TO_PLUS = "Switch to Club Plus";            // a club that has used its trial (Michael, 16 Dec)
 export const TO_CANCEL = "To cancel, go to Settings, Billing.";
 export const CLOSE = "Close";
 export const CANCEL = "Cancel";

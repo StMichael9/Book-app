@@ -13,3 +13,4 @@ export const resumePlan = entitlement => apiRequest("/me/billing/resume", send("
 export const switchClubPlan = (clubId, product, interval) => apiRequest(`/me/billing/club/${Number(clubId)}/switch`, send("POST", { product, interval }));
 export const getPatronIdeas = () => apiRequest("/patron/ideas");
 export const votePatronIdea = id => apiRequest(`/patron/ideas/${Number(id)}/vote`, send("POST"));
+export const getPrices = () => apiRequest("/billing/prices", { skipRefresh: true });

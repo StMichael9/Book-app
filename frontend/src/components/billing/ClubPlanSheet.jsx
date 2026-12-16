@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Sheet } from "../blocks/index.js";
 import { switchClubPlan } from "../../api/billing.js";
 import { BuyFoot, IntervalChips, Perks, Price, StatusRow, UsCheck, goToPortal, useOffer } from "./BuyFlow.jsx";
-import { ADD_A_CARD, CANCEL, CLOSE, CLUB_PLAN, LARGE_PERKS, PLAN_NAMES, PLUS_PERKS, SOMETHING_WRONG, SWITCH_TO_LARGE, TO_CANCEL, TRIAL_ROW, TRY_FREE, US_TITLE,
-  money, noCardBack, onFree, planDetail, shortDate } from "./billingCopy.js";
+import { ADD_A_CARD, CANCEL, CLOSE, CLUB_PLAN, LARGE_PERKS, PLAN_NAMES, PLUS_PERKS, SOMETHING_WRONG, SWITCH_TO_LARGE, SWITCH_TO_PLUS, TO_CANCEL, TRIAL_ROW, TRY_FREE, US_TITLE,
+  noCardBack, onFree, planDetail, shortDate } from "./billingCopy.js";
 
 // The club's plan (owner only, from the club ⋯ menu, "Try Club Plus free", "See Club Large" and "Upgrade to turn back on"). Approved by
 // Michael, 15 Dec: Free offers Club Plus with its 30-day trial; a trial offers "Add a card"; Club Plus offers Club Large. Cancelling lives in
@@ -26,7 +26,7 @@ function FreeView({ club, step, setStep, onClose }) {
     <Perks items={PLUS_PERKS} />
     <IntervalChips prices={data?.prices?.club_plus} value={interval} onChange={setInterval} />
     <Price cents={data?.prices?.club_plus?.[interval]} interval={interval} />
-    <BuyFoot renewal={data?.renewal_line} primaryLabel={data && !data.trial_days ? `${PLAN_NAMES.club_plus} · ${money(data.cents)}` : TRY_FREE}
+    <BuyFoot renewal={data?.renewal_line} primaryLabel={data && !data.trial_days ? SWITCH_TO_PLUS : TRY_FREE}
       disabled={!data} error={offer.error ? SOMETHING_WRONG : ""} onPrimary={() => setStep("us")} cancelLabel={CANCEL} onCancel={onClose} />
   </>;
 }
