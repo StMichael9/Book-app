@@ -39,6 +39,9 @@ class FakeStripe:
     def switch_price(self, subscription_id, price):
         self.calls.append(("switch", subscription_id, price))
 
+    def cancel_subscription(self, subscription_id):
+        self.calls.append(("cancel", subscription_id))
+
     def cancel_and_refund(self, subscription_id):
         self.calls.append(("cancel_and_refund", subscription_id))
 
@@ -736,3 +739,50 @@ def test_the_billing_page_rows_carry_the_club_name_price_and_grace_end(billing):
     billing.sign_in(person)
     row = billing.client.get("/me/billing").json()["entitlements"][0]
     assert (row["club_name"], row["price_cents"], row["in_grace"]) == ("Billing fixture", 800, True) and row["grace_ends"].startswith((NOW + timedelta(days=7)).date().isoformat())
+
+
+# --- plan endings (step 10) ---------------------------------------------------------------------------------------------------
+
+def test_a_payer_who_leaves_or_hands_over_pays_to_the_end_of_the_period_then_stops(billing):
+    owner = billing.user("owner")
+    billing.db.add(billing.models.Entitlement(user_id=owner.id, kind="club_plus", club_id=7, stripe_subscription_id="sub_end", status="active"))
+    billing.db.commit()
+    assert billing.service.end_at_period_end(billing.db, 7, owner.id) == 1
+    billing.db.commit()
+    assert ("cancel_at_period_end", "sub_end", True) in billing.fake.calls and entitlement_of(billing, "sub_end").cancel_at_period_end is True
+    assert entitlement_of(billing, "sub_end").status == "active"                                  # the club keeps it until then
+
+
+def test_the_new_owner_takes_over_a_plan_that_is_running_out_starting_when_it_ends(billing, monkeypatch):
+    old, new = billing.user("old"), billing.user("new")
+    monkeypatch.setattr(billing.service, "_owns_club", lambda db, user_id, club_id: user_id == new.id)
+    ends = NOW + timedelta(days=20)
+    row = billing.models.Entitlement(user_id=old.id, kind="club_plus", club_id=7, stripe_subscription_id="sub_old_plan", status="active",
+                                     interval="month", current_period_end=ends)
+    billing.db.add(row)
+    billing.db.commit()
+    billing.sign_in(new)
+    refused = billing.client.post("/me/billing/checkout", json={"product": "club_plus", "interval": "month", "club_id": 7, "us_buyer": True})
+    assert refused.json()["detail"]["code"] == "already_subscribed"                               # not ending: one plan per club
+    billing.db.execute(text("UPDATE entitlements SET cancel_at_period_end = true WHERE stripe_subscription_id = 'sub_old_plan'"))
+    billing.db.commit()
+    ok = billing.client.post("/me/billing/checkout", json={"product": "club_plus", "interval": "month", "club_id": 7, "us_buyer": True})
+    session = _sessions(billing)[-1]
+    assert ok.status_code == 200 and ok.json()["trial_days"] == 0 and "trial_period_days" not in session["subscription_data"]
+    assert session["subscription_data"]["trial_end"] == int(ends.timestamp()) and session["metadata"]["takeover"] == "1"
+
+
+def test_deleting_an_account_keeps_the_clubs_plan_to_the_end_of_its_period_and_ends_patron_now(billing):
+    from services import account
+    person = billing.user("leaver")
+    billing.db.add(billing.models.Entitlement(user_id=person.id, kind="club_plus", club_id=7, stripe_subscription_id="sub_kept", status="active"))
+    billing.db.add(billing.models.Entitlement(user_id=person.id, kind="patron", stripe_subscription_id="sub_gone", status="active"))
+    billing.db.commit()
+    account.delete_account(billing.db, billing.db.get(billing.models.User, person.id))
+    billing.db.expire_all()
+    kept = entitlement_of(billing, "sub_kept")
+    assert (kept.user_id, kept.status, kept.cancel_at_period_end) == (None, "active", True)
+    assert entitlement_of(billing, "sub_gone") is None and ("cancel_at_period_end", "sub_kept", True) in billing.fake.calls
+    # Stripe's later events still reach the row without a user: the plan ends when its period does
+    send(billing, stripe_event("customer.subscription.deleted", subscription("sub_kept", person, product="club_plus", price="price_cm", club_id=7)))
+    assert entitlement_of(billing, "sub_kept").status == "canceled"

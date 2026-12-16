@@ -1,7 +1,7 @@
 """Self-serve account deletion (`DELETE /me`). One request, one transaction: nothing is half-deleted.
 
-- Paid subscriptions are cancelled with the provider first (no charge, no refund); with billing unconfigured they are only marked
-  cancelled here. Then everything the reader owns goes, most of it through the users foreign keys (ON DELETE CASCADE).
+- Patron is cancelled with the provider first (no charge, no refund). A club plan the reader pays for runs to the end of the period already
+  paid for (the club keeps it until then; the row stays without a user). With billing unconfigured they are only marked here. Then everything the reader owns goes, most of it through the users foreign keys (ON DELETE CASCADE).
 - Clubs the reader owns pass to the longest-serving admin, else the longest-serving member; a club with no one else is deleted with its
   books, checkpoints, posts and invites. The reader's own posts and the reports they filed are deleted, not anonymised, except a post that
   other members replied to: it stays as a bodiless, authorless deleted placeholder so those replies survive.
@@ -18,11 +18,18 @@ from services import billing, clubs
 
 
 def _cancel_subscriptions(db: Session, user_id) -> None:
+    """Patron ends at once. A club plan runs to the end of the period already paid for, then ends: the club keeps it until then and the
+    row stays without a user (entitlements.user_id is SET NULL)."""
     rows = db.scalars(select(Entitlement).where(Entitlement.user_id == user_id, Entitlement.status != "canceled")).all()
     for row in rows:
-        if billing.configured():
-            billing.gateway.cancel_subscription(row.stripe_subscription_id)
-        row.status = "canceled"
+        if row.kind == "patron":
+            if billing.configured():
+                billing.gateway.cancel_subscription(row.stripe_subscription_id)
+            row.status = "canceled"
+        elif not row.cancel_at_period_end:
+            if billing.configured():
+                billing.gateway.set_cancel_at_period_end(row.stripe_subscription_id, True)
+            row.cancel_at_period_end = True
     db.flush()
 
 
@@ -33,7 +40,7 @@ def _hand_over_clubs(db: Session, user_id) -> None:
             select(ClubMember).where(ClubMember.club_id == club.id, ClubMember.user_id != user_id)
             .order_by((ClubMember.role != "admin"), ClubMember.joined_at, ClubMember.user_id).limit(1).with_for_update())
         if successor is None:
-            db.execute(delete(Entitlement).where(Entitlement.club_id == club.id, Entitlement.user_id == user_id))
+            billing.cancel_club_now(db, club.id)       # no one is left: the club goes, and its plan is cancelled at once
             db.delete(club)
             continue
         db.execute(delete(ClubMember).where(ClubMember.club_id == club.id, ClubMember.user_id == user_id))
@@ -60,7 +67,7 @@ def delete_account(db: Session, user: User) -> None:
         _cancel_subscriptions(db, user_id)
         _hand_over_clubs(db, user_id)
         _detach_posts(db, user_id)
-        db.execute(delete(Entitlement).where(Entitlement.user_id == user_id))
+        db.execute(delete(Entitlement).where(Entitlement.user_id == user_id, Entitlement.kind == "patron"))   # club plans stay, without a user
         db.execute(delete(ImportedReadLink).where(ImportedReadLink.user_id == user_id))
         db.execute(delete(ImportedLibraryRecord).where(ImportedLibraryRecord.user_id == user_id))
         db.execute(delete(LibraryImportRun).where(LibraryImportRun.user_id == user_id))
