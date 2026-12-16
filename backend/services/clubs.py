@@ -356,6 +356,7 @@ def detail(db: Session, club_id: int, user: User, touch: bool = True) -> dict:
                      "progress": progress[current[0].book_id]["live"] if current else None},
               "member_count": count, "club_plus": entitlements.is_paid(plan), "plan": plan, "plan_cap": PLAN_CAPS[plan],
               "billing": {"can_buy": billing.can_buy(user), "plan": billing.club_plan_detail(db, club_id) if me.role == "owner" and entitlements.is_paid(plan) else None},
+              "past_meetings": club_meetings.past_meeting_total(db, club_id) if entitlements.is_paid(plan) else None,
               "member_limit": shown_size(club, plan), "size_choices": list(SIZE_CHOICES[plan]), "effective_cap": cap,
               "cap": {"free_limit": FREE_CAP, "full": cap is not None and count >= cap},
               "new_posts": _unlocked_counts(groups, progress).get(club_id, 0), "checkpoint_due_soon": _due_soon(next_cp, _now().date()),

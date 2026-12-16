@@ -11,3 +11,5 @@ export const startCheckout = ({ product, interval, clubId }) =>
 export const openPortal = (options = {}) => apiRequest("/me/billing/portal", send("POST", options));
 export const resumePlan = entitlement => apiRequest("/me/billing/resume", send("POST", { entitlement }));
 export const switchClubPlan = (clubId, product, interval) => apiRequest(`/me/billing/club/${Number(clubId)}/switch`, send("POST", { product, interval }));
+export const getPatronIdeas = () => apiRequest("/patron/ideas");
+export const votePatronIdea = id => apiRequest(`/patron/ideas/${Number(id)}/vote`, send("POST"));

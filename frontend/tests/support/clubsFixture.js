@@ -6,7 +6,7 @@ export function planShape(state) {
   const plan = state.plan || "free", planCap = PLAN_CAPS[plan], own = state.limit ?? null;
   const shown = own == null ? planCap : (planCap == null ? own : Math.min(own, planCap));
   return { club_plus: plan !== "free", plan, plan_cap: planCap, member_limit: shown, size_choices: PLAN_SIZES[plan], effective_cap: shown,
-    billing: { can_buy: Boolean(state.canBuy), plan: state.planDetail || null },
+    billing: { can_buy: Boolean(state.canBuy), plan: state.planDetail || null }, past_meetings: plan === "free" ? null : (state.pastMeetings || []).length,
     cap: { free_limit: 10, full: shown != null && state.count >= shown } };
 }
 
@@ -79,7 +79,7 @@ export const test = base.extend({
       const nothing = () => route.fulfill({ status: 204, body: "" });
       if (path === "/events") return nothing();
       // billing (the pricing build): admin-only until go-live, so `canBuy` is off unless a test turns it on
-      if (path === "/me/billing") return reply(200, { enabled: true, public: false, can_buy: Boolean(state.canBuy), us_only: true, patron: false, entitlements: state.entitlements || [] });
+      if (path === "/me/billing") return reply(200, { enabled: true, public: false, can_buy: Boolean(state.canBuy), us_only: true, patron: Boolean(state.patron), patron_ideas: (state.ideas || []).length, entitlements: state.entitlements || [] });
       if (path === "/me/billing/offer") {
         const product = url.searchParams.get("product"), interval = url.searchParams.get("interval");
         const cents = { patron: { month: 499, year: 4900 }, club_plus: { month: 800, year: 7200 }, club_large: { month: 1500, year: 14400 } };
@@ -89,6 +89,12 @@ export const test = base.extend({
         return reply(200, { product, interval, cents: price, trial_days: trial ? 30 : 0, founding, prices: cents, founding_patrons_left: founding ? state.foundingLeft : null,
           renewal_line: trial ? `Free for 30 days, no card needed. If you add a card, ${terms}` : terms });
       }
+      // club extras (approved 16 Dec)
+      if (path === "/clubs/5/meetings" && url.searchParams.get("when") === "past") return reply(200, { plan: state.plan || "free", items: (state.plan || "free") === "free" ? [] : state.pastMeetings || [] });
+      if (path === "/clubs/5/export/summary") return reply(200, { members: state.count, books: 4, meetings: 3, posts: 12 });
+      if (path === "/clubs/5/export") { state.exported = true; return route.fulfill({ status: 200, body: "PK", headers: { "content-type": "application/zip", "content-disposition": 'attachment; filename="tuesday-readers-2026-12-16.zip"' } }); }
+      if (path === "/patron/ideas") return state.patron ? reply(200, { ideas: state.ideas }) : reply(403, { detail: { code: "not_patron" } });
+      if (/^\/patron\/ideas\/\d+\/vote$/.test(path)) { const id = Number(path.split("/").at(-2)); state.ideas = state.ideas.map(idea => idea.id === id ? { ...idea, mine: !idea.mine, votes: idea.votes + (idea.mine ? -1 : 1) } : idea); const idea = state.ideas.find(item => item.id === id); return reply(200, { id, votes: idea.votes, mine: idea.mine }); }
       if (path === "/me/billing/checkout") { state.checkout = body; return reply(200, { url: `${new URL(baseURL).origin}/checkout-stub`, renewal_line: "", trial_days: 0 }); }
       if (path === "/me/billing/portal") { state.portal = body; return reply(200, { url: `${new URL(baseURL).origin}/portal-stub` }); }
       if (path === "/me/billing/resume") { state.resumed = body; state.entitlements = (state.entitlements || []).map(item => item.id === body.entitlement ? { ...item, cancel_at_period_end: false } : item); return reply(200, { status: "renewing" }); }

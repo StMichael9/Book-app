@@ -453,9 +453,29 @@ class RepeatRequest(BaseModel):
 @router.get("/clubs/{club_id}/meetings")
 @limiter.limit("90/minute")
 def meetings_list(request: Request, response: Response, club_id: int, when: Literal["past"] = Query(...), user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    """Meetings that are over, newest first (at most 12). The upcoming one is `next_meeting` on the club."""
+    """Meetings that are over, newest first: every one on Club Plus and Club Large, none on free (the record is kept, only hidden).
+    The upcoming one is `next_meeting` on the club."""
     _no_store(response)
-    return {"items": club_meetings.past_meetings(db, club_id, user)}
+    from services import club_extras
+    return club_extras.past_meetings(db, club_id, user)
+
+
+@router.get("/clubs/{club_id}/export/summary")
+@limiter.limit("30/minute")
+def export_summary(request: Request, response: Response, club_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """What the club export holds (the owner only): members, books, meetings and posts, as counts."""
+    _no_store(response)
+    from services import club_extras
+    return club_extras.export_summary(db, club_id, user)
+
+
+@router.get("/clubs/{club_id}/export")
+@limiter.limit("6/minute")
+def export_club(request: Request, club_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """The club's data as a zip of four CSV files (the owner only; free for every club). Names and roles only, never email addresses."""
+    from services import club_extras
+    name, data = club_extras.export_zip(db, club_id, user)
+    return Response(data, media_type="application/zip", headers={"Content-Disposition": f'attachment; filename="{name}"', "Cache-Control": "no-store"})
 
 
 @router.post("/clubs/{club_id}/meetings/{meeting_id}/repeat", status_code=201)

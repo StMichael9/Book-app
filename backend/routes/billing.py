@@ -61,6 +61,22 @@ def resume_plan(request: Request, data: ResumeRequest, current_user: User = Depe
     return billing.resume(db, current_user, data.entitlement)
 
 
+@router.get("/patron/ideas")
+@limiter.limit("60/minute")
+def patron_ideas(request: Request, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """"What gets built next": Michael's list, in his order, with votes (Patrons and admins)."""
+    from services import patron
+    return patron.ideas(db, current_user)
+
+
+@router.post("/patron/ideas/{idea_id}/vote")
+@limiter.limit("60/minute")
+def patron_vote(request: Request, idea_id: int, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Vote for an idea, or take the vote back (a second tap)."""
+    from services import patron
+    return patron.toggle_vote(db, current_user, idea_id)
+
+
 @router.get("/me/billing/offer")
 @limiter.limit("60/minute")
 def plan_offer(request: Request, product: Literal["patron", "club_plus", "club_large"], interval: Literal["month", "year"],
