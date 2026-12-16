@@ -572,6 +572,26 @@ class BillingConsent(Base):
     consented_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
 
+class PatronIdea(Base):
+    """An idea Patrons vote on ("What gets built next"). Michael writes them; `position` is his order, never re-sorted by votes."""
+    __tablename__ = "patron_ideas"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    title: Mapped[str] = mapped_column(String(140), nullable=False)
+    position: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default="true")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class PatronVote(Base):
+    """One Patron's vote for one idea (upvote only; a second tap takes it back)."""
+    __tablename__ = "patron_votes"
+
+    idea_id: Mapped[int] = mapped_column(Integer, ForeignKey("patron_ideas.id", ondelete="CASCADE"), primary_key=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
 class EmailLog(Base):
     """Every plan email sent once: a purchase confirmation, a renewal notice, the yearly reminder, a club reminder. `key` names the one
     occasion (for example "renew:sub_x:2027-12-01"), so a rerun never sends it twice."""

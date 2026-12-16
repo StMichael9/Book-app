@@ -65,9 +65,11 @@ def read_to(checkpoints: list, starts_at: datetime) -> dict | None:
     return {"unit": best["unit"], "value": best["value"], "label": best["label"]} if best else None
 
 
-def past_meetings(db: Session, club_id: int, user: User, limit: int = 12) -> list[dict]:
-    """The last meetings (newest first) that are over, each with the title of the club book whose dates held it: one statement."""
-    member_of(db, club_id, user)
+def past_meetings(db: Session, club_id: int, user: User, limit: int = 12, checked: bool = False) -> list[dict]:
+    """The last meetings (newest first) that are over, each with the title of the club book whose dates held it: one statement.
+    `checked`: the caller has already checked membership."""
+    if not checked:
+        member_of(db, club_id, user)
     day = cast(func.timezone("UTC", ClubMeeting.starts_at), Date)
     title = (select(Book.title).join(ClubBook, ClubBook.book_id == Book.id)
              .where(ClubBook.club_id == club_id, ClubBook.starts_on <= day, or_(ClubBook.ends_on.is_(None), ClubBook.ends_on >= day))
@@ -75,6 +77,11 @@ def past_meetings(db: Session, club_id: int, user: User, limit: int = 12) -> lis
     rows = db.execute(_query(user.id).add_columns(title.label("book_title")).where(ClubMeeting.club_id == club_id, ClubMeeting.starts_at < _cutoff())
                       .order_by(ClubMeeting.starts_at.desc(), ClubMeeting.id.desc()).limit(limit)).all()
     return [{**_view(row), "book_title": row.book_title} for row in rows]
+
+
+def past_meeting_total(db: Session, club_id: int) -> int:
+    """How many meetings are over (the Past meetings row on a paid club)."""
+    return db.scalar(select(func.count()).select_from(ClubMeeting).where(ClubMeeting.club_id == club_id, ClubMeeting.starts_at < _cutoff())) or 0
 
 
 def next_meeting_at(db: Session, club_ids: list) -> dict:

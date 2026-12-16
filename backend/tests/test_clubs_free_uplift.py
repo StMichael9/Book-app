@@ -147,7 +147,7 @@ def past(w, who, club_id=None, when_="past"):
     return w.client.get(f"/clubs/{club_id or w.cid}/meetings", params={"when": when_} if when_ else {})
 
 
-def test_past_meetings_are_newest_first_limited_to_twelve_and_leave_out_upcoming_and_in_grace(team):
+def test_past_meetings_on_a_paid_club_are_all_of_them_newest_first_and_leave_out_upcoming_and_in_grace(team):
     now = datetime.now(timezone.utc)
     for n in range(14):
         meeting_row(team, now - timedelta(days=10 + n))
@@ -155,7 +155,7 @@ def test_past_meetings_are_newest_first_limited_to_twelve_and_leave_out_upcoming
     meeting_row(team, now + timedelta(days=2))
     body = past(team, team.m1).json()
     starts = [parsed(m["starts_at"]) for m in body["items"]]
-    assert len(starts) == 12 and starts == sorted(starts, reverse=True)
+    assert len(starts) == 14 and starts == sorted(starts, reverse=True)                    # paid (the team has a co-organizer): every one
     assert all(s < now - timedelta(hours=3) for s in starts) and starts[0] > now - timedelta(days=11)
     assert {"id", "starts_at", "place", "link", "questions", "counts", "my_rsvp", "book_title"} <= set(body["items"][0])
 
@@ -186,7 +186,7 @@ def test_past_meetings_are_one_statement_however_many(team, app_modules):
     for n in range(8, 12):
         meeting_row(team, datetime.now(timezone.utc) - timedelta(days=10 + n))
     second, response = counting(team, app_modules, team.m1, f"/clubs/{team.cid}/meetings", params={"when": "past"})
-    assert len(response.json()["items"]) == 12 and second == first and first <= 3      # the auth lookup, the membership check, the list
+    assert len(response.json()["items"]) == 12 and second == first and first <= 4      # the auth lookup, the membership check, the plan, the list
 
 
 # --- 4. vote deadline --------------------------------------------------------------------------------------------------------
