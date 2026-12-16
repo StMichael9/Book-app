@@ -1055,10 +1055,10 @@ test.describe("Members tab", () => {
 // ---- the "…" menu --------------------------------------------------------------------------------------------------------
 
 test.describe("the club menu", () => {
-  test("owner: Invite people, Edit club, Reading plan, Add past books, Reported posts (n), then Leave club and Delete club last", async ({ page, app: _app }) => {
+  test("owner: Invite people, Edit club, Reading plan, Add past books, Reported posts (n), Export club data, then Leave club and Delete club last", async ({ page, app: _app }) => {
     await page.goto("/clubs/5");
     await menu(page);
-    await expect.poll(() => items(page)).toEqual(["Invite people", "Edit club", "Reading plan", "Add past books", "Reported posts (2)", "Leave club", "Delete club"]);
+    await expect.poll(() => items(page)).toEqual(["Invite people", "Edit club", "Reading plan", "Add past books", "Reported posts (2)", "Export club data", "Leave club", "Delete club"]);
   });
 
   test("admin: the same without Delete club", async ({ page, app }) => {
@@ -1080,7 +1080,7 @@ test.describe("the club menu", () => {
     app.books = app.books.filter(book => book.status !== "current");
     await page.goto("/clubs/5");
     await menu(page);
-    await expect.poll(() => items(page)).toEqual(["Invite people", "Edit club", "Add past books", "Reported posts (2)", "Leave club", "Delete club"]);
+    await expect.poll(() => items(page)).toEqual(["Invite people", "Edit club", "Add past books", "Reported posts (2)", "Export club data", "Leave club", "Delete club"]);
   });
 
   test("Delete club (owner) asks with the full warning; Cancel does nothing, and confirming deletes and goes to /clubs", async ({ page, app }) => {
