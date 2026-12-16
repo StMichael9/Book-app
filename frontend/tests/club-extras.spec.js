@@ -62,6 +62,7 @@ test("Patrons vote on what gets built next in Michael's order; a second tap take
   await page.goto("/settings");
   await page.getByRole("link", { name: /Patron ideas/ }).click();
   await expect(page.getByRole("heading", { name: "What gets built next" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Voted: Reading challenges" })).toHaveCount(0);
   await expect(page.getByText("Vote for as many as you like. Tap again to take a vote back.")).toBeVisible();
   const rows = page.getByRole("listitem");
   await expect(rows.nth(0)).toContainText("Reading challenges");
@@ -79,4 +80,12 @@ test("someone who isn't a Patron is told the page is for Patrons, with Become a 
   await expect(page.getByText("This page is for Patrons.")).toBeVisible();
   await page.getByRole("button", { name: "Become a Patron" }).click();
   await expect(page.getByRole("dialog", { name: "Become a Patron" })).toBeVisible();
+});
+
+
+test("a Patron sees no Patron ideas row until there are ideas", async ({ page, app }) => {
+  app.patron = true; app.canBuy = true; app.ideas = [];
+  await page.goto("/settings");
+  await expect(page.getByRole("link", { name: /Billing/ })).toBeVisible();
+  await expect(page.getByText("Patron ideas")).toHaveCount(0);
 });

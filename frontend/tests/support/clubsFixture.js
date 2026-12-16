@@ -79,7 +79,7 @@ export const test = base.extend({
       const nothing = () => route.fulfill({ status: 204, body: "" });
       if (path === "/events") return nothing();
       // billing (the pricing build): admin-only until go-live, so `canBuy` is off unless a test turns it on
-      if (path === "/me/billing") return reply(200, { enabled: true, public: false, can_buy: Boolean(state.canBuy), us_only: true, patron: Boolean(state.patron), entitlements: state.entitlements || [] });
+      if (path === "/me/billing") return reply(200, { enabled: true, public: false, can_buy: Boolean(state.canBuy), us_only: true, patron: Boolean(state.patron), patron_ideas: (state.ideas || []).length, entitlements: state.entitlements || [] });
       if (path === "/me/billing/offer") {
         const product = url.searchParams.get("product"), interval = url.searchParams.get("interval");
         const cents = { patron: { month: 499, year: 4900 }, club_plus: { month: 800, year: 7200 }, club_large: { month: 1500, year: 14400 } };

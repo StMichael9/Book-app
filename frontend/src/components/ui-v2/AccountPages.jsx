@@ -307,7 +307,7 @@ function BillingRows() {
   const live = (billing.data.entitlements || []).filter(item => item.active || item.status === "past_due");
   return <>
     <ListRows><ListRow title={BILLING} detail={plansCount(live.length)} to="/settings/billing" chevron />
-      {billing.data.patron ? <ListRow title={PATRON_IDEAS} detail={PATRON_IDEAS_DETAIL} to="/patron" chevron />
+      {billing.data.patron ? (billing.data.patron_ideas > 0 && <ListRow title={PATRON_IDEAS} detail={PATRON_IDEAS_DETAIL} to="/patron" chevron />)
         : <ListRow title={BECOME_PATRON} detail={SUPPORT_BOOKVANE} chevron onClick={() => setPatron(true)} />}</ListRows>
     {patron && <PatronSheet onClose={() => setPatron(false)} />}
   </>;

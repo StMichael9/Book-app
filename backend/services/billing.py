@@ -431,6 +431,7 @@ def summary(db: Session, user: User) -> dict:
               "cancel_at_period_end": row.cancel_at_period_end, "interval": row.interval} for row in rows]
     return {"enabled": configured(), "public": settings.billing_public, "can_buy": can_buy(user), "us_only": True,
             "early_access": is_admin(user) or entitlements.is_patron(db, user, now),
+            "patron_ideas": db.scalar(text("SELECT count(*) FROM patron_ideas WHERE active")) or 0,     # the Settings row shows once Michael adds some
             "patron": any(item["kind"] == "patron" and item["active"] for item in items), "entitlements": items}
 
 

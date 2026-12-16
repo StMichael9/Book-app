@@ -187,7 +187,7 @@ def test_billing_is_off_when_stripe_is_not_configured(billing):
     billing.settings.stripe_secret_key = None
     billing.sign_in(billing.user())
     assert billing.client.post("/me/billing/checkout", json={"product": "patron", "interval": "month", "us_buyer": True}).status_code == 503
-    assert billing.client.get("/me/billing").json() == {"enabled": False, "public": True, "can_buy": True, "us_only": True, "early_access": False, "patron": False, "entitlements": []}
+    assert billing.client.get("/me/billing").json() == {"enabled": False, "public": True, "can_buy": True, "us_only": True, "early_access": False, "patron_ideas": 0, "patron": False, "entitlements": []}
     assert billing.client.post("/billing/webhook", content=b"{}").status_code == 503
 
 
