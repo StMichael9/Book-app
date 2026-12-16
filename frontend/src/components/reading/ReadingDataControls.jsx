@@ -1,3 +1,5 @@
+import { useProfile } from "../profile/profileState.js";
+import { plansLive } from "../billing/plansLive.js";
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { deleteReadingAttempt, forgetLibraryEntry, getLibraryCsvExport, getReadingAttempt, getReadingExport, getReadingWorkspace } from "../../api/reading.js";
@@ -130,6 +132,20 @@ export function ReadingDataPage() {
     </section><TextLink to="/privacy">Read the privacy policy</TextLink></div></section>;
 }
 
+// The Privacy additions for paid plans (approved by Michael, 16 Dec): shown once plans are live (or to admins before), like /pricing.
+function PlanPrivacy() {
+  const account = useProfile();
+  if (!plansLive(account?.profile)) return null;
+  return <>
+    <section className="bv-section"><h2>Paying for a plan</h2><p>Stripe handles payments. Bookvane never sees or stores your card. Stripe gives us your billing country and postal address (to charge the right sales tax, and because plans are for US buyers for now), and what you bought and when. We keep a record of what you agreed to when you bought a plan for at least three years, as the law asks.</p></section>
+    <section className="bv-section"><h2>Emails</h2><p>Resend sends our emails: password resets, a receipt-style confirmation when you buy a plan, reminders before a plan renews, and, in paid clubs, reminders the day before a meeting or a reading part. You can turn club reminders off with the link in any of them.</p></section>
+    <section className="bv-section"><h2>Seeing and changing your information</h2><p>You can see and change your name and profile in Settings, download everything from Your reading data, and delete your account in Settings.</p></section>
+    <section className="bv-section"><h2>When this policy changes</h2><p>We post the new version here, with its date. For changes that matter, we email you first.</p></section>
+    <section className="bv-section"><h2>Do Not Track</h2><p>Bookvane doesn’t track you across other websites, so browser Do Not Track settings don’t change anything here.</p></section>
+    <section className="bv-section"><h2>Children</h2><p>Bookvane isn’t for children under 13.</p></section>
+  </>;
+}
+
 export function ReadingPrivacyPage() {
   return <section className="bv-container"><div className="bv-narrow"><PageHeading title="Your privacy">Only you can see your library.</PageHeading>
     <section className="bv-section"><h2>What we keep</h2><ul className="bv-plain-list">
@@ -150,10 +166,11 @@ export function ReadingPrivacyPage() {
       <li>Download everything from <TextLink to="/my-data">Your reading data</TextLink>. It’s a full backup file, and we don’t keep a copy.</li>
       <li>Delete one reading, or a whole book and its history, from My Books.</li>
       <li>Deleted data can stay in our backups for a limited time.</li>
-      <li>Email <a className="bv-text-link" href="mailto:support@bookvane.me">support@bookvane.me</a> to delete your account.</li>
+      <li>Delete your account in <TextLink to="/settings">Settings</TextLink>, or email <a className="bv-text-link" href="mailto:support@bookvane.me">support@bookvane.me</a>.</li>
     </ul></section>
     <section className="bv-section"><h2>Clubs</h2><p>Members of a club see your name and your posts. They see the page you’re on only if you turn on sharing. Nobody outside the club sees any of it.</p></section>
     <section className="bv-section"><h2>Lending</h2><p>A borrower’s link shows the book, its cover and your display name. It stops working soon after the loan ends, or as soon as you stop sharing it.</p></section>
+    <PlanPrivacy />
     <TextLink to="/settings">Settings</TextLink>
   </div></section>;
 }

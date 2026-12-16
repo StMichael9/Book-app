@@ -295,19 +295,16 @@ def test_club_plus_stops_at_100_club_large_has_no_limit_and_dropping_back_remove
     assert world.db.scalar(text("SELECT count(*) FROM club_members WHERE club_id = :c"), {"c": club_id}) == 102
 
 
-def test_a_club_with_billing_history_cannot_be_deleted_while_plus_is_live(world):
+def test_deleting_a_paid_club_cancels_its_plan_at_once_and_keeps_the_record(world):
     owner = world.person()
     club_id = world.club(owner)
     world.db.add(world.models.Entitlement(user_id=owner.id, kind="club_plus", club_id=club_id, stripe_subscription_id="sub_del", status="active"))
     world.db.commit()
     world.as_(owner)
-    assert world.client.delete(f"/clubs/{club_id}").json()["detail"]["code"] == "cancel_club_plus_first"
-    world.db.execute(text("UPDATE entitlements SET status = 'canceled'"))
-    world.db.commit()
-    assert world.client.delete(f"/clubs/{club_id}").json()["detail"]["code"] == "club_has_billing_history"       # the paid record is kept
-
-
-# --- roles and moderation ---------------------------------------------------------------------------------------------------------------
+    assert world.client.delete(f"/clubs/{club_id}").status_code == 204
+    world.db.expire_all()
+    row = world.db.execute(text("SELECT status, club_id FROM entitlements WHERE stripe_subscription_id = 'sub_del'")).one()
+    assert (row.status, row.club_id) == ("canceled", None)                                  # cancelled, and the paid record is kept
 
 def test_roles_removal_and_leaving(world):
     owner, admin, ann, ben = world.person("Owner"), world.person("Admin"), world.person("Ann"), world.person("Ben")

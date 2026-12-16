@@ -527,16 +527,18 @@ class Entitlement(Base):
     __table_args__ = (
         CheckConstraint("kind IN ('patron', 'club_plus', 'club_large')", name="ck_entitlement_kind"),
         CheckConstraint("status IN ('active', 'trialing', 'past_due', 'canceled')", name="ck_entitlement_status"),
-        CheckConstraint("(kind IN ('club_plus', 'club_large')) = (club_id IS NOT NULL)", name="ck_entitlement_club"),
+        CheckConstraint("(kind = 'patron' AND club_id IS NULL) OR (kind IN ('club_plus', 'club_large') AND (club_id IS NOT NULL OR status = 'canceled'))",
+                        name="ck_entitlement_club"),       # a cancelled club plan keeps its record after its club is deleted
         CheckConstraint("\"interval\" IS NULL OR \"interval\" IN ('month', 'year')", name="ck_entitlement_interval"),
         Index("ix_entitlements_user_id", "user_id"),
         Index("ix_entitlements_club_id", "club_id", postgresql_where=text("club_id IS NOT NULL")),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    user_id: Mapped[uuid.UUID] = mapped_column(UUID, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    # SET NULL: a club's plan outlives its payer's account (it runs to the end of the period already paid for)
+    user_id: Mapped[uuid.UUID | None] = mapped_column(UUID, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     kind: Mapped[str] = mapped_column(String(10), nullable=False)
-    club_id: Mapped[int | None] = mapped_column(Integer, ForeignKey("clubs.id", ondelete="RESTRICT"), nullable=True)
+    club_id: Mapped[int | None] = mapped_column(Integer, ForeignKey("clubs.id", ondelete="SET NULL"), nullable=True)
     stripe_subscription_id: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
     status: Mapped[str] = mapped_column(String(10), nullable=False)
     current_period_end: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
@@ -568,6 +570,26 @@ class BillingConsent(Base):
     terms_version: Mapped[str] = mapped_column(String(40), nullable=False)
     terms_accepted: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
     consented_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class PatronIdea(Base):
+    """An idea Patrons vote on ("What gets built next"). Michael writes them; `position` is his order, never re-sorted by votes."""
+    __tablename__ = "patron_ideas"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    title: Mapped[str] = mapped_column(String(140), nullable=False)
+    position: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default="true")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class PatronVote(Base):
+    """One Patron's vote for one idea (upvote only; a second tap takes it back)."""
+    __tablename__ = "patron_votes"
+
+    idea_id: Mapped[int] = mapped_column(Integer, ForeignKey("patron_ideas.id", ondelete="CASCADE"), primary_key=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
 
 class EmailLog(Base):

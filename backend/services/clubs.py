@@ -26,7 +26,7 @@ from sqlalchemy.orm import Session, aliased
 from database import settings
 from models import (Author, Book, Club, ClubBook, ClubCheckpoint, ClubInvite, ClubMeeting, ClubMember, ClubPost, ClubReport, ClubSuggestion,
                     ReadingAttempt, User, UserBook, book_authors)
-from services import entitlements
+from services import billing, entitlements
 from services.event_counts import record_event
 from services.profile import initials, validate_display_name
 
@@ -355,6 +355,8 @@ def detail(db: Session, club_id: int, user: User, touch: bool = True) -> dict:
                      "share_progress": me.share_progress,
                      "progress": progress[current[0].book_id]["live"] if current else None},
               "member_count": count, "club_plus": entitlements.is_paid(plan), "plan": plan, "plan_cap": PLAN_CAPS[plan],
+              "billing": {"can_buy": billing.can_buy(user), "plan": billing.club_plan_detail(db, club_id) if me.role == "owner" and entitlements.is_paid(plan) else None},
+              "past_meetings": club_meetings.past_meeting_total(db, club_id) if entitlements.is_paid(plan) else None,
               "member_limit": shown_size(club, plan), "size_choices": list(SIZE_CHOICES[plan]), "effective_cap": cap,
               "cap": {"free_limit": FREE_CAP, "full": cap is not None and count >= cap},
               "new_posts": _unlocked_counts(groups, progress).get(club_id, 0), "checkpoint_due_soon": _due_soon(next_cp, _now().date()),
@@ -453,8 +455,7 @@ def delete_club(db: Session, club_id: int, user: User) -> None:
     me = member_of(db, club_id, user)
     if me.role != "owner":
         raise fail(403, "owner_only")
-    if entitlements.is_paid(entitlements.club_plan(db, club_id)):
-        raise fail(409, "cancel_club_plus_first")
+    billing.cancel_club_now(db, club_id)            # the club is gone: its plan is cancelled at once; the record stays (club_id becomes NULL)
     try:
         db.delete(db.get(Club, club_id))
         db.commit()
@@ -565,6 +566,7 @@ def transfer_owner(db: Session, club_id: int, user: User, target_id) -> list[dic
     me.role = "admin"
     db.flush()                                      # one owner at a time: demote before promoting
     pass_ownership(db, locked["club"], target)
+    billing.end_at_period_end(db, club_id, user.id)  # the old owner stops paying after the period they paid for; the new owner may take it over
     db.commit()
     return members(db, club_id, user)
 
@@ -590,6 +592,7 @@ def leave(db: Session, club_id: int, user: User, successor_id=None) -> None:
         db.delete(me)
         db.flush()
         pass_ownership(db, locked["club"], successor)
+        billing.end_at_period_end(db, club_id, user.id)   # the plan runs to the end of the period already paid for, then ends
         db.commit()
         return
     club_meetings.drop_member_activity(db, club_id, me.user_id)

@@ -642,6 +642,8 @@ def test_the_welcome_migration_marks_accounts_already_older_than_30_days_as_fini
 
 def test_admin_overview_headline_numbers_in_three_statements(growth):
     models = growth.models
+    growth.db.execute(text("DELETE FROM entitlements"))    # a club plan outlives its payer's account (step 10): start from no plans at all
+    growth.db.commit()
     boss = growth.user("boss", 90)
     growth.admin_as(boss)
     tester = models.User(email=f"t-{uuid.uuid4().hex[:6]}@example.com", hashed_password="x", created_at=days_ago(1))

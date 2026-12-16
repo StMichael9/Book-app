@@ -26,6 +26,7 @@ class CheckoutRequest(BaseModel):
 class PortalRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     cancel: int | None = Field(default=None, ge=1)          # an entitlement id: open the portal straight at cancelling it
+    update_card: bool = False                               # open the portal straight at the card form
 
 
 class SwitchRequest(BaseModel):
@@ -45,7 +46,43 @@ def start_checkout(request: Request, data: CheckoutRequest, current_user: User =
 @limiter.limit("10/minute")
 def open_portal(request: Request, data: PortalRequest | None = None, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     """The Stripe billing portal (manage, cancel, update the card). Needs a Stripe customer, i.e. a first checkout."""
-    return billing.portal(db, current_user, data.cancel if data else None)
+    return billing.portal(db, current_user, data.cancel if data else None, bool(data and data.update_card))
+
+
+class ResumeRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    entitlement: int = Field(ge=1)
+
+
+@router.post("/me/billing/resume")
+@limiter.limit("10/minute")
+def resume_plan(request: Request, data: ResumeRequest, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """"Renew plan" on a plan set to cancel at the end of its period."""
+    return billing.resume(db, current_user, data.entitlement)
+
+
+@router.get("/patron/ideas")
+@limiter.limit("60/minute")
+def patron_ideas(request: Request, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """"What gets built next": Michael's list, in his order, with votes (Patrons and admins)."""
+    from services import patron
+    return patron.ideas(db, current_user)
+
+
+@router.post("/patron/ideas/{idea_id}/vote")
+@limiter.limit("60/minute")
+def patron_vote(request: Request, idea_id: int, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Vote for an idea, or take the vote back (a second tap)."""
+    from services import patron
+    return patron.toggle_vote(db, current_user, idea_id)
+
+
+@router.get("/me/billing/offer")
+@limiter.limit("60/minute")
+def plan_offer(request: Request, product: Literal["patron", "club_plus", "club_large"], interval: Literal["month", "year"],
+               club_id: int | None = None, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """The price, trial, founding price and renewal line a buy flow shows before Checkout opens."""
+    return billing.offer(db, current_user, product, interval, club_id)
 
 
 @router.post("/me/billing/club/{club_id}/switch")
@@ -59,6 +96,14 @@ def switch_club_plan(request: Request, club_id: int, data: SwitchRequest, curren
 @limiter.limit("60/minute")
 def my_billing(request: Request, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     return billing.summary(db, current_user)
+
+
+@router.get("/billing/prices")
+@limiter.limit("60/minute")
+def public_prices(request: Request):
+    """What each plan costs (cents) and the founding prices, for the Plans page: no account needed, nothing personal."""
+    return {"prices": billing.prices(), "founding": {"club_plus_year": billing.FOUNDING_CENTS[("club_plus", "year")],
+                                                     "patron_month": billing.FOUNDING_CENTS[("patron", "month")]}}
 
 
 @router.post("/billing/webhook")
