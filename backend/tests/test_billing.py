@@ -42,6 +42,9 @@ class FakeStripe:
     def cancel_and_refund(self, subscription_id):
         self.calls.append(("cancel_and_refund", subscription_id))
 
+    def set_cancel_at_period_end(self, subscription_id, cancel):
+        self.calls.append(("cancel_at_period_end", subscription_id, cancel))
+
     def paid_invoices(self, subscription_id):
         return self.paid.get(subscription_id, 0)
 
@@ -691,3 +694,45 @@ def test_cancel_opens_the_portal_straight_at_cancelling_that_plan(billing):
     assert billing.client.post("/me/billing/portal", json={"cancel": mine.id}).status_code == 200
     flow = [call for call in billing.fake.calls if call[0] == "portal"][-1][3]
     assert flow["type"] == "subscription_cancel" and flow["subscription_cancel"] == {"subscription": "sub_mine"}
+
+
+
+def test_the_offer_shows_the_price_trial_and_renewal_line_checkout_will_use(billing, monkeypatch):
+    owner = billing.user("owner")
+    monkeypatch.setattr(billing.service, "_owns_club", lambda db, user_id, club_id: user_id == owner.id)
+    monkeypatch.setattr(billing.settings, "stripe_coupon_founding_patron", "coupon_fp")
+    billing.sign_in(owner)
+    club = billing.client.get("/me/billing/offer?product=club_plus&interval=month&club_id=7").json()
+    assert (club["cents"], club["trial_days"], club["founding"]) == (800, 30, False)
+    assert club["renewal_line"].startswith("Free for 30 days, no card needed.") and club["prices"]["club_large"] == {"month": 1500, "year": 14400}
+    patron = billing.client.get("/me/billing/offer?product=patron&interval=month").json()
+    assert (patron["cents"], patron["founding"], patron["founding_patrons_left"]) == (399, True, 50)
+    billing.client.post("/me/billing/checkout", json={"product": "patron", "interval": "month", "us_buyer": True})
+    assert _sessions(billing)[-1]["custom_text"]["submit"]["message"] == patron["renewal_line"]          # the app and Stripe agree
+    assert billing.client.get("/me/billing/offer?product=club_plus&interval=month&club_id=8").status_code == 200
+    billing.sign_in(billing.user("other"))
+    assert billing.client.get("/me/billing/offer?product=club_plus&interval=month&club_id=7").status_code == 404
+
+
+def test_renew_plan_undoes_a_cancel_and_update_card_opens_the_card_form(billing):
+    person = billing.user()
+    billing.db.add(billing.models.BillingCustomer(user_id=person.id, stripe_customer_id="cus_renew"))
+    row = billing.models.Entitlement(user_id=person.id, kind="patron", stripe_subscription_id="sub_renew2", status="active", cancel_at_period_end=True)
+    billing.db.add(row)
+    billing.db.commit()
+    billing.sign_in(person)
+    assert billing.client.post("/me/billing/resume", json={"entitlement": row.id}).json() == {"status": "renewing"}
+    assert ("cancel_at_period_end", "sub_renew2", False) in billing.fake.calls
+    assert billing.client.post("/me/billing/resume", json={"entitlement": row.id}).json()["detail"]["code"] == "not_cancelling"
+    billing.client.post("/me/billing/portal", json={"update_card": True})
+    assert [call for call in billing.fake.calls if call[0] == "portal"][-1][3] == {"type": "payment_method_update"}
+
+
+def test_the_billing_page_rows_carry_the_club_name_price_and_grace_end(billing):
+    person = billing.user()
+    billing.db.add(billing.models.Entitlement(user_id=person.id, kind="club_plus", club_id=7, stripe_subscription_id="sub_rows", status="past_due",
+                                              interval="month", unit_amount=800, payment_failed_at=NOW))
+    billing.db.commit()
+    billing.sign_in(person)
+    row = billing.client.get("/me/billing").json()["entitlements"][0]
+    assert (row["club_name"], row["price_cents"], row["in_grace"]) == ("Billing fixture", 800, True) and row["grace_ends"].startswith((NOW + timedelta(days=7)).date().isoformat())

@@ -3,7 +3,7 @@ import { removeMember, reviewPost, setMemberRole, transferClub } from "../../api
 import { Button, ListRow, ListRows, Sheet } from "../blocks/index.js";
 import { ConfirmSheet } from "./ClubSheets.jsx";
 import { progressText, shortDate } from "./clubFormat.js";
-import { CANCEL, KEEP_IT, MAKE_ADMIN, MAKE_MEMBER, MAKE_OWNER, MAKE_OWNER_TEXT, NOTHING_TO_REVIEW, REMOVE, REMOVE_FROM_CLUB, REMOVE_IT, REMOVE_MEMBER_TEXT, REPORTED_HELP, REPORTED_POSTS, ROLE_ADMIN, ROLE_MEMBER, joined, makeOwnerTitle, removeMemberTitle, reportedTimes } from "./clubCopy.js";
+import { CANCEL, KEEP_IT, MAKE_ADMIN, MAKE_MEMBER, MAKE_OWNER, MAKE_OWNER_TEXT, NOTHING_TO_REVIEW, REMOVE, REMOVE_FROM_CLUB, REMOVE_IT, REMOVE_MEMBER_TEXT, REPORTED_HELP, REPORTED_POSTS, ROLE_ADMIN, ROLE_ADMIN_PAUSED, ROLE_MEMBER, joined, makeOwnerTitle, removeMemberTitle, reportedTimes } from "./clubCopy.js";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
 
@@ -38,7 +38,7 @@ export function MemberSheet({ club, member, pageCount, owner, onClose, onChanged
   return <>
     <Sheet open={!confirming && !handing} onClose={onClose} title={member.name} width="list">
       <div className="bvb-sheet-form">
-        <p className="bvb-sheet-text">{[member.role === "admin" ? ROLE_ADMIN : ROLE_MEMBER, progressText(member, pageCount)].filter(Boolean).join(" · ")}{member.joined_at ? ` · ${joined(shortDate(member.joined_at.slice(0, 10)))}` : ""}</p>
+        <p className="bvb-sheet-text">{[member.role === "admin" ? (member.role_paused ? ROLE_ADMIN_PAUSED : ROLE_ADMIN) : ROLE_MEMBER, progressText(member, pageCount)].filter(Boolean).join(" · ")}{member.joined_at ? ` · ${joined(shortDate(member.joined_at.slice(0, 10)))}` : ""}</p>
         <ListRows>
           {owner && member.role === "member" && club.plan !== "free" && <ListRow title={MAKE_ADMIN} chevron onClick={role("admin")} />}
           {owner && member.role === "admin" && <ListRow title={MAKE_MEMBER} chevron onClick={role("member")} />}

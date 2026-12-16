@@ -81,7 +81,7 @@ def test_get_profile_shape_and_defaults(world):
     assert body == {"display_name": None, "bio": None, "initials": user.email[0].upper(), "handle": None,
                     "profile_public": False, "show_prompt": True, "reading_since": user.created_at.year, "email_tips": False,
                     "avatar_icon": None, "avatar_color": None, "show_reading_now": True, "bookcase_total": 0, "list_count": 0,
-                    "books_finished_year": 0, "year": date.today().year, "reading_now": []}
+                    "books_finished_year": 0, "year": date.today().year, "reading_now": [], "can_buy": False}
 
 
 def test_patch_trims_blanks_to_null_and_prompted_clears_the_prompt(world):

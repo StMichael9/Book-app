@@ -68,6 +68,11 @@ class StripeGateway:
         stripe.Subscription.modify(subscription_id, items=[{"id": sub["items"]["data"][0]["id"], "price": price}],
                                    proration_behavior="create_prorations", api_key=self._key())
 
+    def set_cancel_at_period_end(self, subscription_id: str, cancel: bool) -> None:
+        """True: the plan runs to the end of the paid period, then ends. False: renew it again ("Renew plan")."""
+        import stripe
+        stripe.Subscription.modify(subscription_id, cancel_at_period_end=cancel, api_key=self._key())
+
     def paid_invoices(self, subscription_id: str) -> int:
         import stripe
         return sum(1 for inv in stripe.Invoice.list(subscription=subscription_id, status="paid", limit=5, api_key=self._key())["data"] if inv.get("amount_paid"))
@@ -199,6 +204,54 @@ def _founding_patron(db: Session, user: User, interval: str) -> str | None:
     return coupon if taken < FOUNDING_PATRONS else None
 
 
+def prices() -> dict:
+    """What each plan costs (cents), for the screens: they never type a price in. The same table the renewal line uses."""
+    out: dict = {}
+    for (product, interval), cents in CENTS.items():
+        out.setdefault(product, {})[interval] = cents
+    return out
+
+
+def founding_patrons_left(db: Session) -> int | None:
+    if not settings.stripe_coupon_founding_patron:
+        return None
+    taken = db.scalar(select(func.count()).select_from(Entitlement).where(Entitlement.kind == "patron", Entitlement.founding.is_(True))) or 0
+    return max(0, FOUNDING_PATRONS - taken)
+
+
+def offer(db: Session, user: User, product: str, interval: str, club_id: int | None) -> dict:
+    """What a buy flow shows before Checkout opens: the price, the trial, a founding price, and the exact renewal line Checkout will carry
+    (so the app and Stripe always say the same)."""
+    _gate(user)
+    trial, coupon = False, None
+    if product == "patron":
+        coupon = _founding_patron(db, user, interval)
+    elif club_id is not None and _owns_club(db, user.id, club_id):
+        trial = _trial_eligible(db, club_id)
+    else:
+        raise HTTPException(404, detail="Club not found")
+    cents = FOUNDING_CENTS[(product, interval)] if coupon else CENTS[(product, interval)]
+    return {"product": product, "interval": interval, "cents": cents, "trial_days": TRIAL_DAYS if trial else 0, "founding": bool(coupon),
+            "renewal_line": renewal_line(product, interval, trial=trial, founding=bool(coupon)), "prices": prices(),
+            "founding_patrons_left": founding_patrons_left(db) if product == "patron" else None}
+
+
+def resume(db: Session, user: User, entitlement_id: int) -> dict:
+    """"Renew plan": a plan set to cancel at the end of its period renews again after all."""
+    _gate(user)
+    if not configured():
+        raise fail(503, "billing_not_configured")
+    row = db.scalar(select(Entitlement).where(Entitlement.id == entitlement_id, Entitlement.user_id == user.id, Entitlement.status != "canceled"))
+    if row is None:
+        raise HTTPException(404, detail="Plan not found")
+    if not row.cancel_at_period_end:
+        raise fail(409, "not_cancelling")
+    gateway.set_cancel_at_period_end(row.stripe_subscription_id, False)
+    row.cancel_at_period_end = False                     # the webhook confirms it
+    db.commit()
+    return {"status": "renewing"}
+
+
 def checkout(db: Session, user: User, product: str, interval: str, club_id: int | None, us_buyer: bool = False) -> dict:
     _gate(user)
     if not configured():
@@ -254,7 +307,7 @@ def checkout(db: Session, user: User, product: str, interval: str, club_id: int 
     return {"url": url, "renewal_line": line, "trial_days": TRIAL_DAYS if trial else 0}
 
 
-def portal(db: Session, user: User, cancel_entitlement: int | None = None) -> dict:
+def portal(db: Session, user: User, cancel_entitlement: int | None = None, update_card: bool = False) -> dict:
     """Stripe's billing portal. With `cancel_entitlement` it opens straight at cancelling that plan (launch rules D7: cancel online in a
     click or two, no save offers)."""
     _gate(user)
@@ -270,6 +323,8 @@ def portal(db: Session, user: User, cancel_entitlement: int | None = None) -> di
             raise HTTPException(404, detail="Plan not found")
         flow = {"type": "subscription_cancel", "subscription_cancel": {"subscription": ent.stripe_subscription_id},
                 "after_completion": {"type": "redirect", "redirect": {"return_url": f"{_site()}/settings/billing?cancelled=1"}}}
+    if update_card and flow is None:                     # "Add a card" in a trial, "Payment failed": straight to the card form
+        flow = {"type": "payment_method_update"}
     return {"url": gateway.create_portal_session(customer=row.stripe_customer_id, return_url=f"{_site()}/settings/billing", flow_data=flow)}
 
 
@@ -298,11 +353,33 @@ def switch_club_plan(db: Session, user: User, club_id: int, product: str, interv
     return {"status": "switching", "product": product, "interval": interval}
 
 
+def club_plan_detail(db: Session, club_id: int) -> dict | None:
+    """The club's live plan for its owner's Club plan sheet: status (trialing / active / past_due), when it renews or the trial ends, the
+    price, and whether it is set to cancel. None on free."""
+    now = datetime.now(timezone.utc)
+    rows = db.scalars(select(Entitlement).where(Entitlement.club_id == club_id, Entitlement.kind.in_(CLUB_PRODUCTS))
+                      .order_by(Entitlement.id.desc())).all()
+    row = next((r for r in rows if entitlements.is_live(r, now)), None)
+    if row is None:
+        return None
+    return {"entitlement_id": row.id, "kind": row.kind, "status": row.status, "interval": row.interval, "price_cents": _price_cents(row),
+            "current_period_end": row.current_period_end.isoformat() if row.current_period_end else None,
+            "cancel_at_period_end": row.cancel_at_period_end, "founding": row.founding}
+
+
+def _price_cents(row: Entitlement) -> int | None:
+    founding = FOUNDING_CENTS.get((row.kind, row.interval)) if row.founding else None
+    return founding or row.unit_amount or CENTS.get((row.kind, row.interval or "month"))
+
+
 def summary(db: Session, user: User) -> dict:
     now = datetime.now(timezone.utc)
     rows = db.scalars(select(Entitlement).where(Entitlement.user_id == user.id).order_by(Entitlement.id)).all()
-    items = [{"id": row.id, "kind": row.kind, "club_id": row.club_id, "status": row.status, "active": entitlements.is_live(row, now),
-              "founding": row.founding,
+    club_ids = [row.club_id for row in rows if row.club_id]
+    names = dict(db.execute(text("SELECT id, name FROM clubs WHERE id = ANY(:ids)"), {"ids": club_ids}).all()) if club_ids else {}
+    items = [{"id": row.id, "kind": row.kind, "club_id": row.club_id, "club_name": names.get(row.club_id), "status": row.status,
+              "active": entitlements.is_live(row, now), "founding": row.founding, "price_cents": _price_cents(row),
+              "grace_ends": (row.payment_failed_at + timedelta(days=entitlements.GRACE_DAYS)).astimezone(timezone.utc).isoformat() if row.payment_failed_at else None,
               "in_grace": entitlements.in_grace(row, now), "current_period_end": row.current_period_end.isoformat() if row.current_period_end else None,
               "cancel_at_period_end": row.cancel_at_period_end, "interval": row.interval} for row in rows]
     return {"enabled": configured(), "public": settings.billing_public, "can_buy": can_buy(user), "us_only": True,
