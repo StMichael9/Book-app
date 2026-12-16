@@ -29,10 +29,10 @@
 .bv-root .bvb-plan-card { display: flex; flex-direction: column; gap: var(--bv-space-3); padding: var(--bv-space-5); border: 1px solid var(--bv-field-border); border-radius: var(--bv-r-surface); }
 .bv-root .bvb-plan-card.is-featured { border: 2px solid var(--bv-green); }
 .bv-root .bvb-plan-card h3 { margin: 0; font-size: var(--bv-fs-body); font-weight: 700; }
-.bv-root .bvb-plan-card .bvb-bill-perks { flex: 1; }
+.bv-root .bvb-plan-card .bvb-bill-perks { flex: 1; align-content: start; }
 .bv-root .bvb-plan-card > .bvb-btn { align-self: stretch; }
-.bv-root .bvb-plan-price { margin: 0; font-family: var(--bv-display); font-size: var(--bv-fs-title); line-height: 1.1; }
-.bv-root .bvb-plan-price small { font-family: var(--bv-body); font-size: var(--bv-fs-helper); color: var(--bv-muted); }
+.bv-root .bvb-plan-card .bvb-plan-price { margin: 0; font-family: var(--bv-display); font-size: var(--bv-fs-section); line-height: 1.1; }
+.bv-root .bvb-plan-card .bvb-plan-price small { font-family: var(--bv-body); font-size: var(--bv-fs-helper); color: var(--bv-muted); }
 .bv-root .bvb-plan-unit { margin: calc(-1 * var(--bv-space-2)) 0 0; font-size: var(--bv-fs-helper); color: var(--bv-muted); }
 .bv-root .bvb-plans-found { padding: var(--bv-space-5); border-radius: var(--bv-r-surface); background: var(--bv-soft); }
 .bv-root .bvb-plans-found h3 { margin: 0 0 var(--bv-space-2); font-size: var(--bv-fs-body); }
