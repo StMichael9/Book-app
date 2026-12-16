@@ -454,8 +454,7 @@ def delete_club(db: Session, club_id: int, user: User) -> None:
     me = member_of(db, club_id, user)
     if me.role != "owner":
         raise fail(403, "owner_only")
-    if entitlements.is_paid(entitlements.club_plan(db, club_id)):
-        raise fail(409, "cancel_club_plus_first")
+    billing.cancel_club_now(db, club_id)            # the club is gone: its plan is cancelled at once; the record stays (club_id becomes NULL)
     try:
         db.delete(db.get(Club, club_id))
         db.commit()
@@ -566,6 +565,7 @@ def transfer_owner(db: Session, club_id: int, user: User, target_id) -> list[dic
     me.role = "admin"
     db.flush()                                      # one owner at a time: demote before promoting
     pass_ownership(db, locked["club"], target)
+    billing.end_at_period_end(db, club_id, user.id)  # the old owner stops paying after the period they paid for; the new owner may take it over
     db.commit()
     return members(db, club_id, user)
 
@@ -591,6 +591,7 @@ def leave(db: Session, club_id: int, user: User, successor_id=None) -> None:
         db.delete(me)
         db.flush()
         pass_ownership(db, locked["club"], successor)
+        billing.end_at_period_end(db, club_id, user.id)   # the plan runs to the end of the period already paid for, then ends
         db.commit()
         return
     club_meetings.drop_member_activity(db, club_id, me.user_id)

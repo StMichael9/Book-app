@@ -261,7 +261,7 @@ def checkout(db: Session, user: User, product: str, interval: str, club_id: int 
     price = price_for(product, interval)
     if not price:
         raise fail(503, "price_not_configured")
-    trial = False
+    trial, takeover = False, None
     if product == "patron":
         if club_id is not None:
             raise fail(422, "club_id_not_allowed")
@@ -273,7 +273,8 @@ def checkout(db: Session, user: User, product: str, interval: str, club_id: int 
             raise fail(422, "club_id_required")
         if not _owns_club(db, user.id, club_id):
             raise HTTPException(404, detail="Club not found")
-        if entitlements.is_paid(entitlements.club_plan(db, club_id)):
+        takeover = takeover_from(db, club_id, user.id) if entitlements.is_paid(entitlements.club_plan(db, club_id)) else None
+        if entitlements.is_paid(entitlements.club_plan(db, club_id)) and takeover is None:
             raise fail(409, "already_subscribed")          # one live club plan per club; Plus <-> Large is a switch, not a second plan
         trial = _trial_eligible(db, club_id)
         coupon = None                                      # the founding club price is given at the first payment (invoice.created)
@@ -282,6 +283,10 @@ def checkout(db: Session, user: User, product: str, interval: str, club_id: int 
             "terms_version": settings.terms_version, "trial_days": str(TRIAL_DAYS if trial else 0), "founding": "1" if coupon else "0"}
     subscription_data: dict = {"metadata": meta}
     extra: dict = {}
+    takeover_end = takeover if product in CLUB_PRODUCTS else None
+    if takeover_end is not None and takeover_end > datetime.now(timezone.utc) + timedelta(hours=49):
+        subscription_data["trial_end"] = int(takeover_end.timestamp())   # billing starts when the old plan ends (Stripe needs 48h ahead)
+        meta["takeover"] = "1"
     if trial:
         subscription_data |= {"trial_period_days": TRIAL_DAYS, "trial_settings": {"end_behavior": {"missing_payment_method": "cancel"}}}
         extra["payment_method_collection"] = "if_required"
@@ -353,6 +358,47 @@ def switch_club_plan(db: Session, user: User, club_id: int, product: str, interv
     return {"status": "switching", "product": product, "interval": interval}
 
 
+# --- plan endings (step 10) -------------------------------------------------------------------------------------------------
+
+def _live_club_rows(db: Session, club_id: int, user_id=None) -> list:
+    now = datetime.now(timezone.utc)
+    query = select(Entitlement).where(Entitlement.club_id == club_id, Entitlement.kind.in_(CLUB_PRODUCTS)).with_for_update()
+    if user_id is not None:
+        query = query.where(Entitlement.user_id == user_id)
+    return [row for row in db.scalars(query) if entitlements.is_live(row, now)]
+
+
+def end_at_period_end(db: Session, club_id: int, user_id) -> int:
+    """The payer leaves the club, hands it over or deletes their account: their plan for it runs to the end of the period already paid
+    for, then ends (no proration, no refund). Nothing changes for the club until then. Returns how many plans were set to end."""
+    rows = _live_club_rows(db, club_id, user_id)
+    for row in rows:
+        if not row.cancel_at_period_end:
+            if configured():
+                gateway.set_cancel_at_period_end(row.stripe_subscription_id, True)
+            row.cancel_at_period_end = True
+    db.flush()
+    return len(rows)
+
+
+def cancel_club_now(db: Session, club_id: int) -> None:
+    """The club is deleted: its plan is cancelled at once (the club is gone, there is nothing left to pay for). The record is kept."""
+    for row in _live_club_rows(db, club_id):
+        if configured():
+            gateway.cancel_subscription(row.stripe_subscription_id)
+        row.status = "canceled"
+    db.flush()
+
+
+def takeover_from(db: Session, club_id: int, user_id) -> datetime | None:
+    """A club whose plan is running out (its payer left or handed it over) can be taken over by the new owner: their own plan starts when
+    the old one ends (no new trial, the normal price). Returns that end, or None when the club's live plans aren't all ending."""
+    rows = _live_club_rows(db, club_id)
+    if not rows or any(not row.cancel_at_period_end or row.user_id == user_id for row in rows):
+        return None
+    return max((row.current_period_end for row in rows if row.current_period_end), default=None)
+
+
 def club_plan_detail(db: Session, club_id: int) -> dict | None:
     """The club's live plan for its owner's Club plan sheet: status (trialing / active / past_due), when it renews or the trial ends, the
     price, and whether it is set to cancel. None on free."""
@@ -363,6 +409,7 @@ def club_plan_detail(db: Session, club_id: int) -> dict | None:
     if row is None:
         return None
     return {"entitlement_id": row.id, "kind": row.kind, "status": row.status, "interval": row.interval, "price_cents": _price_cents(row),
+            "payer_id": str(row.user_id) if row.user_id else None,
             "current_period_end": row.current_period_end.isoformat() if row.current_period_end else None,
             "cancel_at_period_end": row.cancel_at_period_end, "founding": row.founding}
 
@@ -408,11 +455,14 @@ def apply_subscription(db: Session, sub: dict, created: int, counts: list[str], 
     user_id = meta.get("user_id")
     if user_id is None and sub.get("customer"):
         user_id = db.scalar(select(BillingCustomer.user_id).where(BillingCustomer.stripe_customer_id == sub["customer"]))
-    if product not in PRODUCTS or not user_id or db.get(User, user_id) is None:
+    known = db.scalar(select(Entitlement.id).where(Entitlement.stripe_subscription_id == sub.get("id")))
+    # A subscription we already hold is updated even when its payer deleted their account or its club was deleted (the plan runs to the
+    # end of its period, and the record stays); a new one needs a reader and, for a club plan, a club.
+    if product not in PRODUCTS or (known is None and (not user_id or db.get(User, user_id) is None)):
         log.warning("Subscription %s has no known reader or product; ignored", sub.get("id"))
         return
     club_id = int(meta["club_id"]) if product in CLUB_PRODUCTS and str(meta.get("club_id", "")).isdigit() else None
-    if product in CLUB_PRODUCTS and (club_id is None or not _club_exists(db, club_id)):
+    if known is None and product in CLUB_PRODUCTS and (club_id is None or not _club_exists(db, club_id)):
         log.warning("Subscription %s is for a club that does not exist; ignored", sub.get("id"))
         return
     recurring = price.get("recurring") or {}

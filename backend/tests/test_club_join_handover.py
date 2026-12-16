@@ -222,6 +222,8 @@ def test_statements_do_not_grow_with_the_number_of_members(team, app_modules):
             team.add_member(team.cid, team.person(f"Extra {k}"))
 
     code = invite(team, team.owner)["code"]
+    team.db.execute(text("UPDATE entitlements SET cancel_at_period_end = true"))     # the paid plan is already ending: no write differs
+    team.db.commit()
     few_lookup, _ = counting(team, app_modules, team.outsider, f"/club-invites/code/{code}")
     few_transfer, response = counting(team, app_modules, team.owner, f"/clubs/{team.cid}/transfer", "post", json={"user_id": str(team.m1.id)})
     assert response.status_code == 200
