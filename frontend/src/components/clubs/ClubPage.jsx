@@ -29,6 +29,8 @@ import { checkpointPage, clubColor, meetingDay, members as memberCount, named, n
 import { NEXT_MEETING, ADD_PAST_BOOKS, CANCEL, CLUB_TABS, CLUB_TABS_LABEL, DELETE_CLUB, DELETE_CLUB_TEXT, EDIT_CLUB, EDIT_MEETING, INVITE_PEOPLE, MEMBERS, PLAN_THE_MEETING, JUST_YOU, YOU, YOUR_CLUBS, LEAVE_CLUB, LEAVE_TEXT, POSTS_OPEN_WHEN_BOOK, READING_PLAN, newPosts, deleteClubTitle, leaveTitle, reportedPosts } from "./clubCopy.js";
 import "../../styles/ui-v2/club-bits.css";
 import ClubPlanSheet from "../billing/ClubPlanSheet.jsx";
+import { ExportSheet, PastMeetingsRow, PastMeetingsSheet } from "./ClubExtras.jsx";
+import { EXPORT_CLUB_DATA } from "../billing/extrasCopy.js";
 import { CLUB_PLAN } from "../billing/billingCopy.js";
 
 const SAVE_FAILED = "That couldn’t be saved. Please try again.";
@@ -46,7 +48,7 @@ export default function ClubPage({ notFound, clubId, only: onlyProp, onGone }) {
   const clubs = useRequest(() => listClubs(), listKey, onlyProp === undefined && auth.isAuthenticated && !kept);
   const only = onlyProp ?? (kept ?? clubs).data?.items?.length === 1;
   const [params, setParams] = useSearchParams();
-  const [version, setVersion] = useState(0), [sheet, setSheet] = useState(location.state?.highlightInvite ? "invite" : null), [busy, setBusy] = useState(false), [error, setError] = useState(""), [shared, setShared] = useState(null), [newPlan, setNewPlan] = useState(null);
+  const [version, setVersion] = useState(0), [sheet, setSheet] = useState(location.state?.highlightInvite ? "invite" : null), [busy, setBusy] = useState(false), [error, setError] = useState(""), [shared, setShared] = useState(null), [newPlan, setNewPlan] = useState(null), [exported, setExported] = useState("");
   const club = useRequest(() => getClub(id), `club:${id}:${auth.sessionGeneration}`, Boolean(id));
   const people = useRequest(() => getMembers(id), `club-members:${id}:${auth.sessionGeneration}`, Boolean(id));
   const data = club.data;
@@ -93,6 +95,7 @@ export default function ClubPage({ notFound, clubId, only: onlyProp, onGone }) {
       { id: "invite", label: INVITE_PEOPLE, onSelect: () => setSheet("invite") },
       { id: "edit", label: EDIT_CLUB, onSelect: () => setSheet("edit") },
       ...(owner && data.billing?.can_buy ? [{ id: "clubplan", label: CLUB_PLAN, onSelect: () => setSheet("clubplan") }] : []),
+      ...(owner ? [{ id: "export", label: EXPORT_CLUB_DATA, onSelect: () => setSheet("export") }] : []),
       ...(data.next_meeting === null || meeting ? [{ id: "meeting", label: meeting ? EDIT_MEETING : PLAN_THE_MEETING, onSelect: () => setSheet("meeting") }] : []),
       ...(current ? [{ id: "plan", label: READING_PLAN, onSelect: () => setSheet("plan") }] : []),
       { id: "past", label: ADD_PAST_BOOKS, onSelect: () => setSheet("past") },
@@ -102,7 +105,8 @@ export default function ClubPage({ notFound, clubId, only: onlyProp, onGone }) {
     ...(owner ? [{ id: "delete", label: DELETE_CLUB, danger: true, onSelect: () => setSheet("delete") }] : []),
   ];
   const planMeeting = mod && data.next_meeting === null && <section aria-labelledby="bv-club-nomeeting-h"><h2 id="bv-club-nomeeting-h" className="bvb-shape-h3 bvb-shape-sechead">{NEXT_MEETING}</h2><Button kind="text" onClick={() => setSheet("meeting")}>{PLAN_THE_MEETING}</Button></section>;
-  const meetingBlock = meeting ? <MeetingCard key={meeting.id} clubId={id} meeting={meeting} onAnswered={people.retry} /> : planMeeting || null;
+  const pastRow = <PastMeetingsRow club={data} owner={owner} onOpen={() => setSheet("pastmeetings")} onPlan={owner && data.billing?.can_buy ? () => setSheet("clubplan") : null} />;
+  const meetingBlock = <>{exported && <p className="bvb-shape-sub" role="status">{exported}</p>}{meeting ? <MeetingCard key={meeting.id} clubId={id} meeting={meeting} onAnswered={people.retry} /> : planMeeting || null}{pastRow}</>;
   const vote = <Suggestions clubId={id} mod={mod} version={version} closes={data.vote_closes_at || null} onChanged={refresh} />;
   const tabItems = CLUB_TABS.map(([key, text]) => ({ id: key, label: text, ...(key === "discussion" && data.new_posts > 0 ? { count: newPosts(data.new_posts) } : {}) }));
   const panel = key => key === "discussion" ? (current ? <DiscussionTab clubId={id} book={current} myPage={myPage} myName={me?.name} isMod={mod} refreshKey={version} onChanged={refresh} target={checkpointPage(next, current.page_count)} questions={meeting?.questions || []} /> : <p className="bvb-shape-sub">{POSTS_OPEN_WHEN_BOOK}</p>)
@@ -124,6 +128,8 @@ export default function ClubPage({ notFound, clubId, only: onlyProp, onGone }) {
     {sheet === "suggest" && <AddBookSheet open suggest onClose={close} clubId={id} onAdded={() => { close(); refresh(); }} />}
     {sheet === "invite" && <InviteSheet open onClose={() => { close(); refresh(); }} clubId={id} left={left} />}
     {sheet === "clubplan" && <ClubPlanSheet club={data} onClose={close} onChanged={refresh} />}
+    {sheet === "export" && <ExportSheet clubId={id} onClose={close} onDone={line => { setExported(line); close(); }} />}
+    {sheet === "pastmeetings" && <PastMeetingsSheet clubId={id} onClose={close} />}
     {sheet === "edit" && <ClubFormSheet open club={data} onClose={close} onSaved={() => { close(); refresh(); }} />}
     {sheet === "past" && <AddBookSheet open past onClose={close} clubId={id} onAdded={() => { close(); changeTab("books"); refresh(); }} />}
     {sheet === "book" && <AddBookSheet open onClose={close} clubId={id} hasCurrent={Boolean(current)} onAdded={added => { setNewPlan(added.now ? added.id : null); setSheet(added.now ? "plan-new" : null); refresh(); }} />}

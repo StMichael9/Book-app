@@ -52,3 +52,8 @@ export const suggestBook = (id, bookId) => apiRequest(`${club(id)}/suggestions`,
 export const removeSuggestion = (id, suggestionId) => apiRequest(`${club(id)}/suggestions/${Number(suggestionId)}`, send("DELETE"));
 export const setVote = (id, suggestionId, voted) => apiRequest(`${club(id)}/suggestions/${Number(suggestionId)}/vote`, send(voted ? "PUT" : "DELETE"));
 export const closeVote = id => apiRequest(`${club(id)}/suggestions/close`, send("POST"));
+
+// Club extras (approved 16 Dec): past meetings (paid clubs), and the owner's export.
+export const getPastMeetings = id => apiRequest(`${club(id)}/meetings?when=past`);
+export const getExportSummary = id => apiRequest(`${club(id)}/export/summary`);
+export const getClubExport = id => apiRequest(`${club(id)}/export`, { responseType: "response" });
