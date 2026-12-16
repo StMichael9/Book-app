@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Sheet } from "../blocks/index.js";
 import { switchClubPlan } from "../../api/billing.js";
-import { BuyFoot, IntervalChips, Price, StatusRow, UsCheck, goToPortal, useOffer } from "./BuyFlow.jsx";
+import { BuyFoot, IntervalChips, Perks, Price, StatusRow, UsCheck, goToPortal, useOffer } from "./BuyFlow.jsx";
 import { ADD_A_CARD, CANCEL, CLOSE, CLUB_PLAN, LARGE_PERKS, PLAN_NAMES, PLUS_PERKS, SOMETHING_WRONG, SWITCH_TO_LARGE, TO_CANCEL, TRIAL_ROW, TRY_FREE, US_TITLE,
   money, noCardBack, onFree, planDetail, shortDate } from "./billingCopy.js";
 
@@ -9,7 +9,6 @@ import { ADD_A_CARD, CANCEL, CLOSE, CLUB_PLAN, LARGE_PERKS, PLAN_NAMES, PLUS_PER
 // Michael, 15 Dec: Free offers Club Plus with its 30-day trial; a trial offers "Add a card"; Club Plus offers Club Large. Cancelling lives in
 // Settings, Billing. One primary per view.
 
-const Perks = ({ items }) => <ul className="bvb-bill-perks">{items.map(item => <li key={item}>{item}</li>)}</ul>;
 
 function members(club) {
   return club.plan_cap ? `${club.member_count} of ${club.plan_cap} members` : `${club.member_count} members`;
@@ -45,7 +44,7 @@ function TrialView({ club, plan, onClose }) {
     } catch { setError(SOMETHING_WRONG); setBusy(false); }
   }
   return <>
-    <StatusRow title={TRIAL_ROW} detail={`Ends ${ends} · ${members(club)}`} />
+    <StatusRow title={TRIAL_ROW} detail={{ text: `Ends ${ends} · ${members(club)}` }} />
     <p className="bvb-bill-note">{noCardBack(ends)}</p>
     <IntervalChips prices={data?.prices?.club_plus} value={interval} onChange={setInterval} />
     <Price cents={data?.prices?.club_plus?.[interval]} interval={interval} />
@@ -65,7 +64,7 @@ function PlusView({ club, plan, onClose, onChanged }) {
     catch { setError(SOMETHING_WRONG); setBusy(false); }
   }
   return <>
-    <StatusRow title={PLAN_NAMES.club_plus} detail={`${detail.text} · ${members(club)}`} failed={detail.failed} />
+    <StatusRow title={PLAN_NAMES.club_plus} detail={{ ...detail, text: `${detail.text} · ${members(club)}` }} />
     <h3 className="bvb-bill-sec">{PLAN_NAMES.club_large}</h3>
     <Perks items={LARGE_PERKS} />
     <IntervalChips prices={data?.prices?.club_large} value={interval} onChange={setInterval} />
@@ -80,7 +79,7 @@ function PlusView({ club, plan, onClose, onChanged }) {
 function LargeView({ club, plan }) {
   const detail = planDetail({ ...plan, kind: "club_large" });
   return <>
-    <StatusRow title={PLAN_NAMES.club_large} detail={`${detail.text} · ${members(club)}`} failed={detail.failed} />
+    <StatusRow title={PLAN_NAMES.club_large} detail={{ ...detail, text: `${detail.text} · ${members(club)}` }} />
     <p className="bvb-shape-sub">{TO_CANCEL}</p>
   </>;
 }

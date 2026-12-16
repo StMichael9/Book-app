@@ -4,7 +4,7 @@ import { Button, ListRow, ListRows } from "../blocks/index.js";
 import { PageHeading } from "../ui-v2/primitives.jsx";
 import { useRequest } from "../ui-v2/data.js";
 import { getBilling, resumePlan } from "../../api/billing.js";
-import { goToPortal } from "./BuyFlow.jsx";
+import { DetailText, goToPortal } from "./BuyFlow.jsx";
 import { BILLING, CANCEL_PLAN, MANAGE_BILLING, MANAGE_HELP, NO_PLANS, QUESTIONS, RENEW_PLAN, SECURE, SOMETHING_WRONG, planDetail, planTitle } from "./billingCopy.js";
 import "../../styles/ui-v2/billing.css";
 
@@ -21,7 +21,7 @@ function PlanRow({ item, onChanged }) {
   const action = item.cancel_at_period_end
       ? <Button kind="text" size="compact" busy={busy} onClick={() => act(async () => { await resumePlan(item.id); onChanged(); setBusy(false); })}>{RENEW_PLAN}</Button>
       : <Button kind="text" size="compact" busy={busy} onClick={() => act(() => goToPortal({ cancel: item.id }))}>{CANCEL_PLAN}</Button>;
-  return <ListRow title={planTitle(item)} detail={detail.failed ? <span className="bvb-bill-failed">{detail.text}</span> : detail.text} action={action}
+  return <ListRow title={planTitle(item)} detail={<DetailText detail={detail} />} action={action}
     after={error ? <p className="bvb-field-error" role="alert">{error}</p> : null} />;
 }
 

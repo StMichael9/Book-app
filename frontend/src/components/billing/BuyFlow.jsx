@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
+import { Check } from "lucide-react";
 import { Button, ChipChoiceGroup, ListRow, ListRows, Sheet } from "../blocks/index.js";
 import { getOffer, openPortal, startCheckout } from "../../api/billing.js";
-import { MONTHLY, NO, NOT_IN_US, NO_REFUNDS, QUESTIONS, SECURE, SOMETHING_WRONG, US_TEXT, YES_CONTINUE, money, priceLine, yearlySave } from "./billingCopy.js";
+import { MONTHLY, NO, NOT_IN_US, NO_REFUNDS, PAYMENT_FAILED, QUESTIONS, SECURE, SOMETHING_WRONG, US_TEXT, YES_CONTINUE, money, priceLine, yearlySave } from "./billingCopy.js";
 import "../../styles/ui-v2/billing.css";
 
 // The shared pieces of every buy flow (Michael approved, 15 Dec): the renewal line directly above the primary, the refund and Stripe lines
@@ -75,8 +76,18 @@ export async function goToPortal(options) {
   redirectTo(url);
 }
 
-export function StatusRow({ title, detail, failed = false }) {
-  return <ListRows><ListRow title={title} detail={failed ? <span className="bvb-bill-failed">{detail}</span> : detail} /></ListRows>;
+// A plan's detail line: only "Payment failed" is in the danger colour, the rest stays muted (approved mock).
+export function DetailText({ detail }) {
+  return detail.failed ? <><span className="bvb-bill-failed">{PAYMENT_FAILED}</span> · {detail.text}</> : detail.text;
+}
+
+export function StatusRow({ title, detail }) {
+  return <ListRows><ListRow title={title} detail={<DetailText detail={detail} />} /></ListRows>;
+}
+
+// A perk list with the green check, as in the mock.
+export function Perks({ items }) {
+  return <ul className="bvb-bill-perks">{items.map(item => <li key={item}><Check aria-hidden="true" />{item}</li>)}</ul>;
 }
 
 export { Sheet };
