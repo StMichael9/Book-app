@@ -89,6 +89,7 @@ export const test = base.extend({
         return reply(200, { product, interval, cents: price, trial_days: trial ? 30 : 0, founding, prices: cents, founding_patrons_left: founding ? state.foundingLeft : null,
           renewal_line: trial ? `Free for 30 days, no card needed. If you add a card, ${terms}` : terms });
       }
+      if (path === "/billing/prices") return reply(200, { prices: { patron: { month: 499, year: 4900 }, club_plus: { month: 800, year: 7200 }, club_large: { month: 1500, year: 14400 } }, founding: { club_plus_year: 4800, patron_month: 399 } });
       // club extras (approved 16 Dec)
       if (path === "/clubs/5/meetings" && url.searchParams.get("when") === "past") return reply(200, { plan: state.plan || "free", items: (state.plan || "free") === "free" ? [] : state.pastMeetings || [] });
       if (path === "/clubs/5/export/summary") return reply(200, { members: state.count, books: 4, meetings: 3, posts: 12 });

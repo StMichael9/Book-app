@@ -786,3 +786,10 @@ def test_deleting_an_account_keeps_the_clubs_plan_to_the_end_of_its_period_and_e
     # Stripe's later events still reach the row without a user: the plan ends when its period does
     send(billing, stripe_event("customer.subscription.deleted", subscription("sub_kept", person, product="club_plus", price="price_cm", club_id=7)))
     assert entitlement_of(billing, "sub_kept").status == "canceled"
+
+
+def test_the_plans_page_reads_prices_without_an_account(billing):
+    from auth.dependencies import get_current_user
+    body = billing.client.get("/billing/prices").json()
+    assert body["prices"]["club_plus"] == {"month": 800, "year": 7200} and body["prices"]["patron"] == {"month": 499, "year": 4900}
+    assert body["founding"] == {"club_plus_year": 4800, "patron_month": 399}
