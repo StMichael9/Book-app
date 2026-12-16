@@ -379,7 +379,7 @@ def summary(db: Session, user: User) -> dict:
     names = dict(db.execute(text("SELECT id, name FROM clubs WHERE id = ANY(:ids)"), {"ids": club_ids}).all()) if club_ids else {}
     items = [{"id": row.id, "kind": row.kind, "club_id": row.club_id, "club_name": names.get(row.club_id), "status": row.status,
               "active": entitlements.is_live(row, now), "founding": row.founding, "price_cents": _price_cents(row),
-              "grace_ends": (row.payment_failed_at + timedelta(days=entitlements.GRACE_DAYS)).isoformat() if row.payment_failed_at else None,
+              "grace_ends": (row.payment_failed_at + timedelta(days=entitlements.GRACE_DAYS)).astimezone(timezone.utc).isoformat() if row.payment_failed_at else None,
               "in_grace": entitlements.in_grace(row, now), "current_period_end": row.current_period_end.isoformat() if row.current_period_end else None,
               "cancel_at_period_end": row.cancel_at_period_end, "interval": row.interval} for row in rows]
     return {"enabled": configured(), "public": settings.billing_public, "can_buy": can_buy(user), "us_only": True,

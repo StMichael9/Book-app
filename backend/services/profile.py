@@ -58,7 +58,13 @@ def profile_view(user: User) -> dict:
             "handle": user.handle, "profile_public": user.profile_public,
             "avatar_icon": user.avatar_icon, "avatar_color": user.avatar_color,
             "show_prompt": user.profile_prompted_at is None, "reading_since": user.created_at.year,
-            "email_tips": user.email_tips, "show_reading_now": user.show_reading_now}
+            "email_tips": user.email_tips, "show_reading_now": user.show_reading_now, "can_buy": _can_buy(user)}
+
+
+def _can_buy(user: User) -> bool:
+    """Whether Settings shows Billing and Become a Patron (admins until go-live); no query."""
+    from services import billing
+    return billing.can_buy(user)
 
 
 def _text(value, limit: int, code: str) -> str | None:

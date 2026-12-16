@@ -99,7 +99,7 @@ export const test = base.extend({
       if (path === "/me/loans" && method === "GET") return reply(200, { items: [] });
       if (path === "/me/home") return reply(200, { current_reads: [], reading_count: 0, paused_count: 0 });
       if (path === "/me/profile" && method === "PATCH") { state.profilePatches = [...(state.profilePatches || []), body]; if (state.nameRefused) return reply(422, { detail: { code: state.nameRefused } }); state.nameless = false; return reply(200, { display_name: body.display_name, handle: "rae-reads", initials: "R", profile_public: false, show_prompt: false, reading_since: 2026 }); }
-      if (path === "/me/profile") return reply(200, { display_name: state.nameless ? null : "Rae", bio: null, initials: "R", handle: state.nameless ? "rae-reads" : null, profile_public: false, show_prompt: false, reading_since: 2026 });
+      if (path === "/me/profile") return reply(200, { display_name: state.nameless ? null : "Rae", bio: null, initials: "R", handle: state.nameless ? "rae-reads" : null, profile_public: false, show_prompt: false, reading_since: 2026, can_buy: Boolean(state.canBuy) });
       if (path === "/me/stats") return reply(200, { year: 2026, books_finished: 0, pages_read: 0, by_month: Array(12).fill(0), top_genres: [], biggest_month: null });
       if (path === "/me/lists") return reply(200, []);
       if (path === "/me/up-next") return reply(200, []);

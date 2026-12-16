@@ -4,7 +4,7 @@
 .bv-root .bvb-bill-perks { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--bv-space-2); line-height: 1.45; }
 .bv-root .bvb-bill-perks li { display: flex; align-items: flex-start; gap: var(--bv-space-2); }
 .bv-root .bvb-bill-perks svg { flex: none; width: 1.1em; height: 1.1em; margin-top: 0.15em; color: var(--bv-green); }
-.bv-root .bvb-bill-price { margin: 0; font-family: var(--bv-display); font-size: 1.75rem; line-height: 1.1; }
+.bv-root .bvb-bill-price { margin: 0; font-family: var(--bv-display); font-size: var(--bv-fs-title); line-height: 1.1; }
 .bv-root .bvb-bill-price small { font-family: var(--bv-body); font-size: var(--bv-fs-helper); color: var(--bv-muted); }
 .bv-root .bvb-bill-founding { margin: 0; font-weight: 600; color: var(--bv-green); }
 .bv-root .bvb-bill-note { margin: 0; line-height: 1.5; }

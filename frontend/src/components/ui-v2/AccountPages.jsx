@@ -297,7 +297,8 @@ function SettingsGroup({ id, title, help, children }) {
   return <section className="bv-settings-group" aria-labelledby={id}><div className="bv-settings-head"><h2 id={id}>{title}</h2>{help && <p>{help}</p>}</div>{children}</section>;
 }
 
-// Billing and Become a Patron (approved by Michael, 15 Dec). Only for readers who can buy: admins until go-live.
+// Billing and Become a Patron (approved by Michael, 15 Dec). Only for readers who can buy (the profile says so; admins until go-live), so
+// nobody else asks for their billing at all.
 function BillingRows() {
   const billing = useRequest(getBilling, "me-billing");
   const [patron, setPatron] = useState(false);
@@ -346,7 +347,7 @@ export function SettingsPage() {
   const dataLinks = library.readingExport || library.privacyControls || library.libraryExport, importLink = library.libraryImport && !library.readOnly;
   return <section className="bv-container"><div className="bv-settings"><PageHeading title="Settings" />
     <ProfileRow profile={profile} />
-    {auth.isAuthenticated && <BillingRows />}
+    {auth.isAuthenticated && profile?.can_buy && <BillingRows />}
     <SettingsGroup id="bv-set-reading" title="Reading"><ListRows><ListRow title="Favourite genres" detail="The genres you like best" to="/preferences" chevron />
       <ListRow title="Reading tips by email" detail="A few short emails in your first weeks. Turn off any time." error={tipsError}
         toggle={{ checked: tipsOn, busy: !profile, onChange: toggleTips }} /></ListRows></SettingsGroup>
