@@ -28,7 +28,7 @@
 .bv-root .bvb-plan-cards { display: grid; gap: var(--bv-space-4); }
 .bv-root .bvb-plan-card { display: flex; flex-direction: column; gap: var(--bv-space-3); padding: var(--bv-space-5); border: 1px solid var(--bv-field-border); border-radius: var(--bv-r-surface); }
 .bv-root .bvb-plan-card.is-featured { border: 2px solid var(--bv-green); }
-.bv-root .bvb-plan-card h3 { margin: 0; font-size: var(--bv-fs-body); font-weight: 700; }
+.bv-root .bvb-plan-card h3 { margin: 0; font-family: var(--bv-display); font-size: var(--bv-fs-name); font-weight: 400; }
 .bv-root .bvb-plan-card .bvb-bill-perks { flex: 1; align-content: start; }
 .bv-root .bvb-plan-card > .bvb-btn { align-self: stretch; }
 .bv-root .bvb-plan-card .bvb-plan-price { margin: 0; font-family: var(--bv-display); font-size: var(--bv-fs-section); line-height: 1.1; }
@@ -37,7 +37,9 @@
 .bv-root .bvb-plans-found { padding: var(--bv-space-5); border-radius: var(--bv-r-surface); background: var(--bv-soft); }
 .bv-root .bvb-plans-found h3 { margin: 0 0 var(--bv-space-2); font-size: var(--bv-fs-body); }
 .bv-root .bvb-plans-found p { margin: var(--bv-space-1) 0 0; line-height: 1.5; }
-.bv-root .bvb-plans-promises { margin: 0; padding-left: 1.2em; display: grid; gap: var(--bv-space-2); line-height: 1.5; }
+.bv-root .bvb-plans-promises { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--bv-space-2); line-height: 1.5; }
+.bv-root .bvb-plans-promises li { display: flex; gap: var(--bv-space-3); align-items: baseline; }
+.bv-root .bvb-plans-promises li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--bv-rust); transform: translateY(-0.15em); }
 .bv-root .bvb-plans-small { font-size: var(--bv-fs-helper); color: var(--bv-muted); line-height: 1.5; }
 .bv-root .bvb-plans-small p { margin: 0 0 var(--bv-space-1); }
 @media (min-width: 900px) {
@@ -57,8 +59,10 @@
 .bv-root .bvb-terms-doc { max-width: 68ch; line-height: 1.6; }
 .bv-root .bvb-terms-doc h1 { margin: 0; font-family: var(--bv-display); font-size: var(--bv-fs-page); font-weight: 400; }
 .bv-root .bvb-terms-upd { margin: var(--bv-space-1) 0 var(--bv-space-5); color: var(--bv-muted); font-size: var(--bv-fs-helper); }
-.bv-root .bvb-terms-doc h2 { margin: var(--bv-space-6) 0 var(--bv-space-2); font-size: var(--bv-fs-body); font-weight: 700; scroll-margin-top: var(--bv-space-16); }
+.bv-root .bvb-terms-doc h2 { margin: var(--bv-space-6) 0 var(--bv-space-2); font-family: var(--bv-body); font-size: var(--bv-fs-title); font-weight: 700; scroll-margin-top: var(--bv-space-16); }
 .bv-root .bvb-terms-doc p, .bv-root .bvb-terms-doc ul { margin: 0 0 var(--bv-space-3); }
+.bv-root .bvb-terms-doc ul { padding-left: 1.25em; list-style: disc; }
+.bv-root .bvb-terms-doc li { margin-bottom: var(--bv-space-1); }
 .bv-root .bvb-terms-doc .fill { color: var(--bv-danger); }
 @media (min-width: 900px) {
   .bv-root .bvb-terms { grid-template-columns: 240px minmax(0, 68ch); column-gap: var(--bv-space-10); align-items: start; }
