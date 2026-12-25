@@ -547,7 +547,7 @@ def is_retelling(candidate: dict, famous: list[dict]) -> dict | None:
 
 KNOCK_OFF_PAGES = 130           # a summary sold under the book's own name is this short at most ...
 KNOCK_OFF_SHARE = 0.5           # ... and at most this share of the real book's length
-KNOCK_OFF_FAME = 10.0           # the real book is this many times as popular
+KNOCK_OFF_FAME = 3.0            # the real book scores this much more (`popularity_score` is a log scale: about 20 times the readers)
 
 
 def is_knock_off(candidate: dict, same_title: list[dict]) -> dict | None:
@@ -563,6 +563,6 @@ def is_knock_off(candidate: dict, same_title: list[dict]) -> dict | None:
             continue
         if any(cleaner.same_person(a, b) or cleaner.same_person(b, a) for a in candidate.get("authors") or [] for b in work.get("authors") or []):
             continue
-        if pages <= work["pages"] * KNOCK_OFF_SHARE and (work.get("popularity") or 0) >= KNOCK_OFF_FAME * max(candidate.get("popularity") or 0, 1.0):
+        if pages <= work["pages"] * KNOCK_OFF_SHARE and (work.get("popularity") or 0) >= KNOCK_OFF_FAME + (candidate.get("popularity") or 0):
             return work
     return None

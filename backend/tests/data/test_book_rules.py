@@ -312,7 +312,7 @@ def test_a_co_author_an_illustrator_and_the_same_person_in_another_script_stay(r
 
 
 def test_a_short_same_title_book_by_someone_else_is_a_knock_off_summary(rules):
-    real = {"id": 1, "title": "Atomic Habits", "authors": ["James Clear"], "pages": 320, "year": 2018, "popularity": 60.0, "fiction": False}
+    real = {"id": 1, "title": "Atomic Habits", "authors": ["James Clear"], "pages": 320, "year": 2018, "popularity": 12.0, "fiction": False}
     fake = {"id": 2, "title": "Atomic Habits", "authors": ["Phil GRAHAM"], "pages": 90, "year": 2019, "popularity": 2.0, "fiction": False}
     assert rules.is_knock_off(fake, [real]) == real
     assert rules.is_knock_off(real, [fake]) is None                                              # never the famous one

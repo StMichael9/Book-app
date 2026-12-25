@@ -110,3 +110,125 @@ def test_an_authors_garbled_or_foreign_script_name_is_corrected_everywhere(world
     assert world.names(book) == ["Toshikazu Kawaguchi"]
     world.cleanup.undo(world.factory, world.tag)
     assert world.names(book) == ["川口俊和"]
+
+
+# --- the plan (pure: rows, Open Library answers and hand lines in; changes out) ---------------------------------------------------------
+
+def _row(id, title, *names, year=2001, pages=300, pop=5.0, genres=("romance",), english=None, listed=True):
+    return SimpleNamespace(id=id, title=title, source_id=f"/works/OL{id}W", published_year=year, page_count=pages, bits=63, quality_score=80,
+                           popularity=pop, listed=listed, english=english, genres=list(genres),
+                           authors=[{"id": id * 10 + i, "key": f"/authors/OL{id}{i}A", "name": n} for i, n in enumerate(names)])
+
+
+def _line(id, field, value, was=""):
+    return {"source_id": f"/works/OL{id}W", "field": field, "value": str(value), "was": was}
+
+
+def _editions(title, n=4, keys=(), lang="eng"):
+    return [{"title": title, "languages": [{"key": f"/languages/{lang}"}], "authors": [{"key": k} for k in keys]} for _ in range(n)]
+
+
+@pytest.fixture()
+def total(app_modules):
+    from data import total_cleanup
+    return total_cleanup
+
+
+def _found(plan):
+    return {(c["book_id"], c["field"]): (c["old"], c["new"], c["why"]) for c in plan["corrections"]}
+
+
+def test_a_hand_correction_beats_the_rule_and_a_rule_needs_editions(total):
+    books = [_row(1, "Alchemik", "Paulo Coelho"), _row(2, "Alchemik Dwa", "Paulo Coelho"), _row(3, "Nie Wiem", "Paulo Coelho")]
+    editions = {"/works/OL1W": _editions("The Alchemist"), "/works/OL2W": _editions("The Alchemist Two")}
+    plan = total.plan_corrections(books, {}, editions, {"/works/OL1W": [_line(1, "title", "The Alchemist: By Hand"), _line(1, "published_year", 1988)]})
+    assert _found(plan) == {(1, "title"): ("Alchemik", "The Alchemist: By Hand", "by_hand"), (1, "published_year"): (2001, 1988, "by_hand"),
+                            (2, "title"): ("Alchemik Dwa", "The Alchemist Two", "english_editions")}
+
+
+def test_a_book_already_shown_in_english_keeps_its_own_title(total):
+    book = _row(1, "Преступление и наказание", "Fyodor Dostoevsky", english="Crime and Punishment")
+    plan = total.plan_corrections([book], {}, {"/works/OL1W": _editions("Crime and Punishment")}, {})
+    assert not plan["corrections"] and plan["unchanged"]["title:shown_in_english"] == 1
+
+
+def test_authors_a_translator_goes_and_a_missing_author_is_filled(total):
+    keys = ["/authors/OL10A", "/authors/OL11A"]
+    books = [_row(1, "Normal People", "Sally Rooney", "Katia Benovich"), _row(2, "Nobody Named")]
+    editions = {"/works/OL1W": _editions("Normal People", keys=keys[:1]) + _editions("Gente normal", 1, keys, "spa")}
+    docs = {"/works/OL1W": {"author_key": ["OL10A", "OL11A"]}, "/works/OL2W": {"author_key": ["OL99A"], "author_name": ["Jane Found"]}}
+    found = _found(total.plan_corrections(books, docs, editions, {}))
+    assert found[(1, "authors")] == ([10, 11], [{"id": 10}], "translation_only")
+    assert found[(2, "authors")] == ([], [{"key": "/authors/OL99A", "name": "Jane Found"}], "from_open_library")
+
+
+def test_an_unknown_field_in_the_corrections_file_stops_the_run(total, tmp_path):
+    path = tmp_path / "c.csv"
+    path.write_text("source_id,field,value,was\n/works/OL1W,titel,X,Y\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        total.read_corrections(path)
+
+
+def test_the_corrections_in_the_repository_are_well_formed(total):
+    lines = [line for rows in total.read_corrections().values() for line in rows]
+    assert len(lines) > 100
+    for line in lines:
+        assert line["source_id"].startswith(("/works/OL", "/authors/OL")) and line["value"].strip() == line["value"] != ""
+        assert (line["field"] == "author_name") == line["source_id"].startswith("/authors/")
+        if line["field"] in ("published_year", "page_count"):
+            assert 0 < int(line["value"]) < 3000
+    single = [(x["source_id"], x["field"]) for x in lines if x["field"] in ("title", "published_year", "page_count", "author_name", "delete")]
+    assert len(single) == len(set(single))
+
+
+def test_only_books_nobody_reads_are_deleted_and_never_a_shelved_or_unknown_one(total):
+    books = [_row(1, "Unread", "A B", pop=None), _row(2, "Unread But Shelved", "A B", pop=None), _row(3, "Read After All", "A B", pop=None),
+             _row(4, "Unknown To Open Library", "A B", pop=None), _row(5, "Has A Score", "A B", pop=1.0)]
+    docs = {"/works/OL1W": {"readinglog_count": 0}, "/works/OL2W": {}, "/works/OL3W": {"readinglog_count": 7}, "/works/OL4W": None, "/works/OL5W": {}}
+    assert total.plan_deletions(books, docs, {}, {2}) == {1: "no_readers"}
+    assert [p[0] for p in total.plan_popularity(books, docs)] == [3]
+
+
+def test_a_knock_off_is_deleted_unless_shelved(total):
+    books = [_row(1, "Atomic Habits", "James Clear", year=2018, pages=320, pop=12.0, genres=("self_help",)),
+             _row(2, "Atomic Habits", "Phil Graham", year=2019, pages=90, pop=1.0, genres=("self_help",))]
+    assert total.plan_deletions(books, {}, {}, set()) == {2: "knock_off"}
+    assert total.plan_deletions(books, {}, {}, {2}) == {}
+
+
+def test_a_garbled_author_name_loses_its_control_characters_but_never_becomes_empty(total):
+    authors = {1: {"source_id": "/authors/OL1A", "name": "Jos\x1a Saramago"}, 2: {"source_id": "/authors/OL2A", "name": "\x1a\x1a \x1a"},
+               3: {"source_id": "/authors/OL3A", "name": "老子"}, 4: {"source_id": None, "name": "Fine Name"}}
+    hand = {"/authors/OL3A": [{"source_id": "/authors/OL3A", "field": "author_name", "value": "Lao Tzu", "was": "老子"}]}
+    assert {c["book_id"]: c["new"] for c in total.plan_author_names(authors, hand)} == {1: "Jos Saramago", 3: "Lao Tzu"}
+
+
+# --- applying the one file ----------------------------------------------------------------------------------------------------------------
+
+def test_the_change_file_is_applied_whole_or_not_at_all(world, monkeypatch):
+    from data import catalogue_clean
+    keep, gone = world.book("Alchemik", world.author("Paulo Coelho")), world.book("Unread", world.author("Pat Writer"))
+    changes = {"version": 1, "tag": world.tag, "merges": [], "years": [], "popularity": [], "descriptions": [], "popularity_refresh": [[keep.id, 9.5]],
+               "corrections": [{"book_id": keep.id, "field": "title", "old": "Alchemik", "new": "The Alchemist", "bits": 63, "why": "t"}],
+               "deletes": [{"id": gone.id, "source_id": gone.source_id, "title": "Unread", "reason": "no_readers"}]}
+    keep_id, gone_id = keep.id, gone.id
+    row = lambda i: world.db.execute(text("SELECT title, popularity FROM books WHERE id = :i"), {"i": i}).first()
+    bad = lambda right: {"passed": 1, "failed": [] if right else [{"title": "Dune", "author": "Frank Herbert"}], "unverified": {"passed": 0, "failed": []}}
+    engine = world.factory.kw["bind"]
+
+    answers = iter([bad(True), bad(False)])                                     # a famous book would break: nothing at all is written
+    monkeypatch.setattr(catalogue_clean, "_famous_books", lambda conn: next(answers))
+    with pytest.raises(RuntimeError), engine.begin() as conn:
+        catalogue_clean.apply_changes(conn, changes)
+    world.db.rollback()
+    assert tuple(row(keep_id)) == ("Alchemik", 5.0) and row(gone_id) is not None
+
+    monkeypatch.setattr(catalogue_clean, "_famous_books", lambda conn: bad(True))
+    with engine.begin() as conn:
+        first = catalogue_clean.apply_changes(conn, changes)
+    world.db.rollback()
+    assert (first["corrected"], first["deleted"], first["popularity_refreshed"]) == (1, 1, 1)
+    assert tuple(row(keep_id)) == ("The Alchemist", 9.5) and row(gone_id) is None
+    with engine.begin() as conn:                                                # a second run changes nothing
+        again = catalogue_clean.apply_changes(conn, changes)
+    assert (again["corrected"], again.get("deleted", 0), again["popularity_refreshed"]) == (0, 0, 0)
