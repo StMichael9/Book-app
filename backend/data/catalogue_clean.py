@@ -26,6 +26,7 @@ Apply is idempotent: ids that are already gone, years already earlier and fields
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 import gzip
 import hashlib
 import json
@@ -443,6 +444,29 @@ def _values(rows: list[tuple]) -> str:
     return ",".join("(" + ",".join(str(int(v)) if isinstance(v, int) else "NULL" for v in row) + ")" for row in rows)
 
 
+TEMPORARY_INDEXES = {"tmp_cleanup_books_preferred_edition": "books (preferred_edition_id)", "tmp_cleanup_book_authors_author": "book_authors (author_id)"}
+
+
+@contextmanager
+def temporary_indexes(engine):
+    """Two links have no index, so every deleted edition and every merged author would read a whole table: ten minutes with the tables locked
+    instead of seconds. Built just before the transaction and dropped after it, both without blocking readers or writers (an index
+    made inside the transaction cannot be used for the rows it has already changed)."""
+    def run(sql: str) -> None:
+        with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as conn:
+            conn.execute(text(sql))
+    drop = [f"DROP INDEX CONCURRENTLY IF EXISTS {name}" for name in TEMPORARY_INDEXES]
+    for sql in drop:                                        # left over from a run that was killed
+        run(sql)
+    try:
+        for name, column in TEMPORARY_INDEXES.items():
+            run(f"CREATE INDEX CONCURRENTLY {name} ON {column}")
+        yield
+    finally:
+        for sql in drop:
+            run(sql)
+
+
 def read_changes(path: str) -> dict:
     """A change file, plain or gzipped. Its checksum is printed: the run log shows it is the very file that was approved."""
     raw = Path(path).read_bytes()
@@ -683,7 +707,7 @@ def main() -> None:
             print(json.dumps(plan.facts))
         else:
             changes = read_changes(args.changes)
-            with engine.connect() as conn:
+            with temporary_indexes(engine), engine.connect() as conn:
                 trans = conn.begin()
                 try:
                     counts = apply_changes(conn, changes, args.max_mb)

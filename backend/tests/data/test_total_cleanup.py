@@ -257,3 +257,18 @@ def test_the_packed_file_names_no_deleted_book_and_reads_back(total, tmp_path):
     assert "Unread Book" not in str(back) and back["deletes"] == [{"id": 9, "source_id": "/works/OL9W"}]
     assert back["corrections"][0]["new"] == "The Alchemist" and back["merges"][0]["drops"] == [{"id": 2, "source_id": "/works/OL2W"}]
     assert total.pack(changes) == path.read_bytes()                          # the same plan always gives the same file
+
+
+def test_the_temporary_indexes_exist_during_the_run_and_never_after_it(world):
+    from data import catalogue_clean
+    engine = world.factory.kw["bind"]
+
+    def there():
+        with engine.connect() as conn:
+            return len(conn.execute(text("SELECT 1 FROM pg_indexes WHERE indexname LIKE 'tmp_cleanup%'")).all())
+
+    world.db.rollback()
+    with pytest.raises(RuntimeError), catalogue_clean.temporary_indexes(engine):
+        assert there() == 2
+        raise RuntimeError("the apply failed")
+    assert there() == 0
