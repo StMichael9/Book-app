@@ -22,12 +22,15 @@ source_id,field,value,was
 /authors/OL18404A,author_name,Homer,Ὅμηρος
 /authors/OL215610A,author_name,Jerome K. Jerome,Jerome Klapka Jérôme
 /authors/OL22242A,author_name,Fyodor Dostoevsky,Fiódor Dostoievski
+/authors/OL2629621A,author_name,R. S. Jones,R.s. Jones
 /authors/OL30241A,author_name,Yevgeny Zamyatin,Евгений Иванович Замятин
 /authors/OL382524A,author_name,Haruki Murakami,村上春樹
 /authors/OL4328A,author_name,Vatsyayana,Vatsyāyana
 /authors/OL52940A,author_name,Mikhail Bulgakov,Михаил Афанасьевич Булгаков
+/authors/OL6341685A,author_name,Åsne Seierstad,p0sAsne Seierstad
 /authors/OL7044246A,author_name,Liu Cixin,刘慈欣
 /authors/OL7539763A,author_name,Koyoharu Gotouge,吾峠呼世晴
+/authors/OL9947207A,author_name,Enrique Maldonado Roldán,Enrique Maldonado Roldn
 /authors/OL9990697A,author_name,Baek Se-hee,Baek Se-Hee [백세희]
 /works/OL20905153W,delete,knock_off,How to Talk to Anyone
 /works/OL24770110W,delete,knock_off,How To Talk To Anyone
@@ -460,6 +463,7 @@ source_id,field,value,was
 /works/OL19657298W,title,Thrawn: Alliances,"Alliances: Thrawn, Book 2"
 /works/OL19728189W,title,Wings of Fire: The Dragonet Prophecy (Graphic Novel),Wings of fire
 /works/OL19735748W,title,Code of Honor,Bravelands #2
+/works/OL19755246W,title,The Battle of the Labyrinth: The Graphic Novel,Battle of the Labyrinth
 /works/OL19761913W,title,Of Blood and Bone,Of Blood and Bone (Chronicles of The One)
 /works/OL19913857W,title,Mistborn: Secret History,Mistborn
 /works/OL20019347W,title,Before the Coffee Gets Cold,Coffee Ga Samenai Uchi Ni
@@ -547,6 +551,7 @@ source_id,field,value,was
 /works/OL26867W,title,Mental Illness and Psychology,Maladie mentale et psychologie
 /works/OL2699770W,title,Soul Made Flesh,Soul Made Flesh Proof
 /works/OL2707184W,title,Royal Assassin,Asesino Real
+/works/OL2707914W,title,Cognitive Neuroscience: A Reader,Cognitive neuroscience
 /works/OL2710173W,title,The Gold of Exodus,The GOLD OF EXODUS CASSETTE
 /works/OL27119539W,title,Rebel,Rebel - The Renegades #3
 /works/OL27147722W,title,Cat Kid Comic Club,Cat Kid Comic Club : Trim Size : 6x9 in Page Count : 100pages Paper Color
@@ -641,6 +646,7 @@ source_id,field,value,was
 /works/OL810991W,title,Paradise Lost,Paradise Lost: A Poem in Twelve Books
 /works/OL8115832W,title,Lost Treasure of the Emerald Eye,El misterio del ojo esmeralda
 /works/OL81625W,title,The Waste Lands,A Torre Negra
+/works/OL8309425W,title,Great American Short Stories [48 stories],Great American Short Stories [48 stories]
 /works/OL85047W,title,Father Goriot,La père Goriot
 /works/OL85526W,title,The Greek Passion,O Christos xanastavronetai
 /works/OL85528W,title,Saint Francis,O Ftohoulis tou Theou
