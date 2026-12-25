@@ -9,6 +9,11 @@ on:
         description: "Run id of the Catalogue stage batch run to load"
         required: true
         type: string
+      fixes_file:
+        description: "Optional: approved fixes to this batch, a file in backend/data/approved"
+        required: false
+        default: ""
+        type: string
       target_env:
         description: "Where to load"
         required: true
@@ -44,6 +49,7 @@ jobs:
       IS_DEV: "false"
       STAGE_RUN_ID: ${{ inputs.stage_run_id }}
       DRY_RUN: ${{ inputs.dry_run }}
+      FIXES_FILE: ${{ inputs.fixes_file }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,4 +71,8 @@ jobs:
         run: |
           args=(load --db "$TARGET_URL" --batch /tmp/batch/batch.json --max-mb 512)
           [[ "$DRY_RUN" == "true" ]] && args+=(--dry-run)
+          if [[ -n "$FIXES_FILE" ]]; then
+            [[ "$FIXES_FILE" =~ ^[a-z0-9-]+\.json\.gz$ ]] || exit 1
+            args+=(--fixes "data/approved/$FIXES_FILE")
+          fi
           python -m data.stage_batch "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

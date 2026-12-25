@@ -56,6 +56,10 @@ CHECKS: dict[str, tuple[str, str]] = {
                                     + " AND " + _TAG.format(cond=f"IN {_FICTION}")),
     "classics_after_1980": ("Classics on a book first published in 1980 or later",
                             f"SELECT b.id FROM books b WHERE {LISTED} AND b.published_year >= 1980 AND " + _TAG.format(cond="= 'classics'")),
+    "description_none": ("no description", f"SELECT b.id FROM books b WHERE {LISTED} AND coalesce(btrim(b.description), '') = ''"),
+    "title_not_latin": ("a title in another alphabet and no English title to show for it",
+                        f"SELECT b.id FROM books b WHERE {LISTED} AND b.title !~ '[A-Za-z0-9]' AND NOT EXISTS (SELECT 1 FROM book_title_aliases a "
+                        "WHERE a.book_id = b.id AND a.language = 'eng')"),
     "authors_none": ("no author", f"SELECT b.id FROM books b WHERE {LISTED} AND NOT EXISTS (SELECT 1 FROM book_authors ba WHERE ba.book_id = b.id)"),
     "authors_over_three": ("more than three authors",
                            f"SELECT b.id FROM books b WHERE {LISTED} AND (SELECT count(*) FROM book_authors ba WHERE ba.book_id = b.id) > 3"),
@@ -214,10 +218,14 @@ def counts(report: dict) -> dict:
                                                                 "failed": len(gold["unverified"]["failed"]), "not_found": gold["unverified"]["not_found"]}}}
 
 
-def compare(now: dict, before: dict) -> dict:
-    """Which checks rose against a baseline, and whether the golden passes fell."""
-    rose = {name: (before["checks"].get(name, 0), value) for name, value in now["checks"].items() if value > before["checks"].get(name, 0)}
-    golden_fell = bool(now["golden"] and before.get("golden") and now["golden"]["passed"] < before["golden"]["passed"])
+def compare(now: dict, before: dict, slack: int = 0) -> dict:
+    """Which checks rose against a baseline, and whether the golden passes fell. `slack` (percent, and at least that many books) is what
+    the nightly top-up may add before a weekly check calls it a problem; a famous book that breaks always counts."""
+    def allowed(count: int) -> int:
+        return count + max(slack, count * slack // 100)
+    rose = {name: (before["checks"].get(name, 0), value) for name, value in now["checks"].items() if value > allowed(before["checks"].get(name, 0))}
+    right = lambda g: g["passed"] + g.get("unverified", {}).get("passed", 0)
+    golden_fell = bool(now["golden"] and before.get("golden") and right(now["golden"]) < right(before["golden"]))
     return {"rose": rose, "golden_fell": golden_fell}
 
 
@@ -258,6 +266,7 @@ def main() -> None:
     parser.add_argument("--report")
     parser.add_argument("--baseline", help="save the counts here (JSON)")
     parser.add_argument("--compare", help="compare with a saved baseline; exit 3 if a count rose or a golden book fails")
+    parser.add_argument("--slack", type=int, default=0, help="with --compare: a count may rise by this percent (and at least this many)")
     parser.add_argument("--golden", default=str(GOLDEN))
     args = parser.parse_args()
     url = os.getenv("CATALOGUE_DATABASE_URL")
@@ -278,7 +287,7 @@ def main() -> None:
         Path(args.report).write_text(markdown(report, baseline=before), encoding="utf-8")
     print(markdown(report, counts_only=True, baseline=before))      # the log is public: counts only; titles go to --report
     if before:
-        verdict = compare(now, before)
+        verdict = compare(now, before, args.slack)
         if verdict["rose"] or verdict["golden_fell"]:
             print("WORSE:", json.dumps(verdict))
             raise SystemExit(3)

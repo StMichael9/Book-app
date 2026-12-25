@@ -26,8 +26,12 @@ Apply is idempotent: ids that are already gone, years already earlier and fields
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+import gzip
+import hashlib
 import json
 import logging
+from pathlib import Path
 import re
 import statistics
 from collections import Counter, defaultdict
@@ -35,6 +39,8 @@ from dataclasses import dataclass, field
 
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Connection
+from sqlalchemy.exc import DBAPIError
+from sqlalchemy.orm import Session
 
 from services.search import DERIVATIVE_TITLE
 
@@ -46,7 +52,8 @@ SAMPLES = 20
 _DERIVATIVE = re.compile(DERIVATIVE_TITLE)
 
 # Every table that points at a book a reader (or a club) chose. A book referenced by any of them is "shelved".
-REFERENCES = ("user_books", "club_books", "club_suggestions", "reading_list_items")
+# (A loan points at the reader's `user_books` row, so a lent or borrowed book is covered by it.)
+REFERENCES = ("user_books", "club_books", "club_suggestions", "reading_list_items", "user_taste")
 SHELVED_SQL = " UNION ".join(f"SELECT book_id FROM {table} WHERE book_id IS NOT NULL" for table in REFERENCES)
 
 SOURCE_ALIAS_READERS = (
@@ -154,11 +161,13 @@ def _blank(value: str | None) -> bool:
 
 def make_plan(books: list[Book], shelved: set[int], source_aliases: dict[str, str], ol: dict[str, dict],
               popularity: dict[str, float], describe=None, authors: dict[int, dict] | None = None,
-              protect_from_id: int | None = None, skip_unlist: bool = False) -> Plan:
+              protect_from_id: int | None = None, skip_unlist: bool = False, only_delete: dict[int, str] | None = None) -> Plan:
     """Everything in memory; `ol` maps a work key to {"description", "first_publish_year"} (the dump extractor's rows),
     `popularity` maps a work key to its score, `describe(book) -> text | None` is an optional fallback for descriptions.
     `protect_from_id`: a book with that id or more is never deleted or folded into another (it is still filled, and can be the kept copy).
-    `skip_unlist`: the textbook candidates are worked out and reported, but nothing is unlisted."""
+    `skip_unlist`: the textbook candidates are worked out and reported, but nothing is unlisted.
+    `only_delete` ({book id: reason}): exactly these books are deleted (never a shelved one) and rules 1 and 2 delete nothing; descriptions
+    are still filled and duplicates still merged."""
     plan = Plan()
     deleted: set[int] = set()
     reasons = Counter()
@@ -184,6 +193,10 @@ def make_plan(books: list[Book], shelved: set[int], source_aliases: dict[str, st
     # 1. hidden, low quality, derivatives
     for book in books:
         if book.id in shelved:
+            continue
+        if only_delete is not None:
+            if book.id in only_delete:
+                drop(book, only_delete[book.id])
             continue
         if book.quality_score is not None and book.quality_score < LOW_QUALITY:
             drop(book, "low_quality")
@@ -223,6 +236,9 @@ def make_plan(books: list[Book], shelved: set[int], source_aliases: dict[str, st
     kept_blank: list[Book] = []
     for book in held:
         if not _blank(book.description):
+            continue
+        if only_delete is not None:
+            kept_blank.append(book)
             continue
         if book.id in shelved:
             continue
@@ -429,12 +445,66 @@ def _values(rows: list[tuple]) -> str:
     return ",".join("(" + ",".join(str(int(v)) if isinstance(v, int) else "NULL" for v in row) + ")" for row in rows)
 
 
+TEMPORARY_INDEXES = {"tmp_cleanup_books_preferred_edition": "books (preferred_edition_id)", "tmp_cleanup_book_authors_author": "book_authors (author_id)"}
+
+
+@contextmanager
+def temporary_indexes(engine):
+    """Two links have no index, so every deleted edition and every merged author would read a whole table: ten minutes with the tables locked
+    instead of seconds. Built just before the transaction and dropped after it, both without blocking readers or writers (an index
+    made inside the transaction cannot be used for the rows it has already changed)."""
+    def run(sql: str) -> None:
+        with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as conn:
+            conn.execute(text("SET lock_timeout = '120s'"))  # it waits for every open transaction: a forgotten one must not hang the run
+            conn.execute(text(sql))
+            conn.execute(text("RESET lock_timeout"))
+    drop = [f"DROP INDEX CONCURRENTLY IF EXISTS {name}" for name in TEMPORARY_INDEXES]
+    for sql in drop:                                        # left over from a run that was killed
+        run(sql)
+    try:
+        for name, column in TEMPORARY_INDEXES.items():
+            run(f"CREATE INDEX CONCURRENTLY {name} ON {column}")
+        yield
+    finally:
+        for sql in drop:
+            try:
+                run(sql)
+            except DBAPIError:                              # harmless if it stays: the next run drops it first
+                print(f"left behind, drop by hand: {sql}")
+
+
+def read_changes(path: str) -> dict:
+    """A change file, plain or gzipped. Its checksum is printed: the run log shows it is the very file that was approved."""
+    raw = Path(path).read_bytes()
+    print("change file sha256", hashlib.sha256(raw).hexdigest())
+    return json.loads(gzip.decompress(raw) if path.endswith(".gz") else raw)
+
+
+def _famous_books(conn: Connection) -> dict:
+    from data import catalogue_audit
+    with Session(bind=conn) as db:
+        result = catalogue_audit._golden(db, catalogue_audit.GOLDEN)
+        db.commit()
+    return result
+
+
 def apply_changes(conn: Connection, changes: dict, max_mb: float = MAX_DATABASE_MB) -> dict:
     """Apply a change file in the caller's transaction; raises (so the caller rolls back) if it would pass `max_mb`."""
     if changes.get("version") != CHANGES_VERSION:
         raise ValueError("unknown change file version")
     conn.execute(text("SET LOCAL lock_timeout = '15s'"))
     out = Counter()
+    famous_before = _famous_books(conn) if changes.get("tag") else None
+    for c in changes.get("adopt", []):          # our oldest books, never linked to a work: only while they still have none and nobody else has it
+        out["adopted"] += conn.execute(text(
+            "UPDATE books SET source_id = :s, page_count = coalesce(page_count, CAST(:p AS int)), popularity = coalesce(popularity, CAST(:v AS float8)) "
+            "WHERE id = :i AND source_id IS NULL AND NOT EXISTS (SELECT 1 FROM books o WHERE o.source_id = :s)"),
+            {"i": c["id"], "s": c["source_id"], "p": c["page_count"], "v": c["popularity"]}).rowcount
+    if changes.get("corrections"):              # titles, authors and facts first: the merges below were worked out on the corrected books
+        from data import catalogue_cleanup
+        with Session(bind=conn) as db:
+            out["corrected"] = catalogue_cleanup._write_many(db, changes["corrections"], changes["tag"])
+            db.commit()                         # the caller's transaction is still open: this only hands the work over to it
     held = " OR ".join(f"EXISTS (SELECT 1 FROM {t} x WHERE x.book_id = b.id)" for t in REFERENCES)
 
     for chunk in _chunks(changes["deletes"]):
@@ -495,6 +565,8 @@ def apply_changes(conn: Connection, changes: dict, max_mb: float = MAX_DATABASE_
                               "(SELECT club_id FROM club_suggestions WHERE book_id = :k)"), p)
             conn.execute(text("UPDATE reading_list_items SET book_id = :k WHERE book_id = :d AND list_id NOT IN "
                               "(SELECT list_id FROM reading_list_items WHERE book_id = :k)"), p)
+            conn.execute(text("UPDATE user_taste SET book_id = :k WHERE book_id = :d AND user_id NOT IN "
+                              "(SELECT user_id FROM user_taste WHERE book_id = :k)"), p)
             conn.execute(text("UPDATE catalogue_lookups SET result_book_id = :k WHERE result_book_id = :d"), p)
             conn.execute(text("UPDATE editions SET book_id = :k WHERE book_id = :d"), p)
             conn.execute(text("INSERT INTO book_tags (book_id, tag_id, source_managed) SELECT :k, tag_id, source_managed "
@@ -521,6 +593,10 @@ def apply_changes(conn: Connection, changes: dict, max_mb: float = MAX_DATABASE_
         for c in chunk:
             out["popularity_set"] += conn.execute(text("UPDATE books SET popularity = :v WHERE id = :i AND popularity IS NULL"),
                                                   {"v": c["value"], "i": c["id"]}).rowcount
+    for chunk in _chunks(changes.get("popularity_refresh", []), 2000):
+        out["popularity_refreshed"] += conn.execute(text(
+            "UPDATE books b SET popularity = x.v FROM unnest(CAST(:i AS int[]), CAST(:v AS float8[])) AS x(i, v) WHERE b.id = x.i "
+            "AND b.popularity IS DISTINCT FROM x.v"), {"i": [c[0] for c in chunk], "v": [c[1] for c in chunk]}).rowcount
     for chunk in _chunks(changes["descriptions"]):
         for c in chunk:
             out["descriptions_set"] += conn.execute(text(
@@ -540,6 +616,12 @@ def apply_changes(conn: Connection, changes: dict, max_mb: float = MAX_DATABASE_
             out["unlisted"] += conn.execute(text(
                 f"UPDATE books b SET quality_score = LEAST(coalesce(b.quality_score, 59), 59) WHERE b.id = :i "
                 f"AND b.source_id IS NOT DISTINCT FROM :s AND NOT ({held})"), {"i": c["id"], "s": c["source_id"]}).rowcount
+    if famous_before is not None:
+        from data import catalogue_cleanup
+        famous_after = _famous_books(conn)
+        out["famous_books_right_before"], out["famous_books_right_after"] = (g["passed"] + g["unverified"]["passed"] for g in (famous_before, famous_after))
+        if lost := catalogue_cleanup._golden_lost(famous_before, famous_after):
+            raise RuntimeError(f"{len(lost)} famous book(s) that are right today would not be afterwards; rolled back.")
     size_mb = conn.execute(text("SELECT pg_database_size(current_database()) / 1048576.0")).scalar_one()
     out["database_mb_after"] = round(float(size_mb))
     if size_mb >= max_mb:
@@ -635,8 +717,8 @@ def main() -> None:
             open(args.report, "w", encoding="utf-8").write(report(plan, float(size_mb), dict(stats)))
             print(json.dumps(plan.facts))
         else:
-            changes = json.load(open(args.changes))
-            with engine.connect() as conn:
+            changes = read_changes(args.changes)
+            with temporary_indexes(engine), engine.connect() as conn:
                 trans = conn.begin()
                 try:
                     counts = apply_changes(conn, changes, args.max_mb)

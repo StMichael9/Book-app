@@ -293,3 +293,27 @@ def test_modern_import_stops_at_the_book_target_and_the_size_limit(topup, db_ses
     assert report["added"] == 1                                    # only up to the target
     report = modern_import.modern_import(db_session, limit=10, dry_run=True, batches=[topup.docs], max_mb=1)
     assert report["stopped"] == "size_limit"
+
+
+def test_an_approved_list_is_read_in_its_order_with_the_records_ahead(topup, db_session, app_modules, monkeypatch):
+    from data import modern_import
+    docs = {d["key"]: d for d in (doc(1, title="Alpha One"), doc(2, title="Beta Two"), doc(3, title="Gamma Three"))}
+    keys, asked = list(docs)[::-1], []
+
+    def records(path, params=None, **kw):
+        asked.append(path)
+        return {"key": path[:-5]}
+
+    monkeypatch.setattr(modern_import, "_search", lambda params: list(docs.values()))
+    monkeypatch.setattr(modern_import, "ol_get", records)
+    batches = list(modern_import.listed_batches(keys))
+    assert [d["key"] for d in batches[0]] == keys and all("_record" in d for d in batches[0])
+    assert sorted(asked) == sorted(f"{k}.json" for k in keys)                 # one request a book, read ahead
+
+
+def test_an_approved_list_adds_only_books_with_a_description(topup, db_session, app_modules):
+    from data import top_up
+    topup.docs = [doc(1, title="Alpha One"), doc(2, title="Beta Two")]
+    plain = top_up.top_up(db_session, 10, True, [topup.docs])
+    strict = top_up.top_up(db_session, 10, True, [topup.docs], need_description=True)
+    assert plain["added"] == strict.get("added", 0) + strict.get("no_description", 0) == 2

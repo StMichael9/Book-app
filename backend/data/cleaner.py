@@ -397,6 +397,16 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-
 REVIEW = re.compile(
     # Star counts alone ("five out of five stars") also appear in real blurbs, so only first-person review phrases count.
     r"\b(?:title\s+of\s+review|my\s+rating|my\s+review|i\s+give\s+this\s+(?:book|one))\b", re.IGNORECASE)
+# What Open Library holds in place of a description: a library's shelf note ("xii, 111 p. : 26 cm"), a note to its editors, a bare or a
+# pirate link, or a line of reader chatter ("its amazing (: i love it.").
+_SHELF_NOTE = re.compile(r"^\W*(?:[xvilc]+,\s*)?\d+\s*(?:v\.|volumes?|pp?\.|pages?).{0,60}?\bcm\b", re.IGNORECASE)
+_NOT_A_DESCRIPTION = re.compile(
+    r"this is a duplicate\b.{0,20}please|\bdownload (?:this book|on|link)\b.{0,20}https?:|^\W*(?:https?://|OCLC \d)\S*\W*$|"
+    r"^missing pages\b|half of the book is missing", re.IGNORECASE | re.DOTALL)
+_CHATTER = re.compile(
+    r"\bi (?:really )?loved? (?:it|this)\b|\b(?:it'?s|it is|tis) (?:a |an |very |really )*(?:good|great|nice) (?:book|read)\b|"
+    r"^(?:great|good) (?:book|read)\b|hey everyone|\(:|:\)", re.IGNORECASE)
+CHATTER_MAX = 200               # a longer text that says "a great read" somewhere is a real blurb
 _CONTENTS_LABEL = re.compile(r"\b(?:table\s+of\s+)?contents\s*:", re.IGNORECASE)
 _SPACED_SLASH = re.compile(r"\s/\s")
 _SENTENCE_END = re.compile(r"[.!?]\s+(?=[A-Z])")
@@ -602,6 +612,8 @@ def clean_description(text: str | None) -> str | None:
         value = value[:cut.start()]
     if EMAIL.search(value) or REVIEW.search(value):
         return None       # a stranger's email address or a reader's review is not a description (and the email is private)
+    if _SHELF_NOTE.search(value) or _NOT_A_DESCRIPTION.search(value) or (len(value) < CHATTER_MAX and _CHATTER.search(value)):
+        return None
     prefix = _contents_prefix(value)
     if prefix is not None:
         if len(prefix.split()) < 8:

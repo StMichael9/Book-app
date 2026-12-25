@@ -24,6 +24,17 @@ FIELD_TITLE, FIELD_DESCRIPTION, FIELD_YEAR, FIELD_COVER, FIELD_ISBN, FIELD_PAGES
 MAX_ALIASES_PER_BOOK = 3
 
 
+def book_title(own: str, names: list[str], aliases: list[dict] | None) -> str:
+    """The title a work is stored under: its own, unless that is messy or another language's and the English editions agree on one."""
+    edition_titles = [item["title"] for item in (aliases or []) if item.get("english") for _ in range(min(item.get("count", 1), 20))]
+    title = cleaner.clean_title(own, names) or own
+    if edition_titles and (title != " ".join(own.split()) or cleaner.is_derivative(title)):
+        # The work's own title is messy: the title most editions agree on is a better one.
+        title = cleaner.clean_title(own, names, edition_titles) or title
+    editions = [{"title": t, "languages": [{"key": "/languages/eng"}]} for t in edition_titles]
+    return book_rules.tidy_title(book_rules.title_correction(title, editions)[0] or title)
+
+
 def _blank(value: object) -> bool:
     return value is None or (isinstance(value, str) and not value.strip(" \t\r\n"))
 
@@ -166,12 +177,7 @@ def _merge_batch(stage: Session, config: ImportConfig, neon: Session | None = No
             continue
         book = next(iter(candidates.values())) if candidates else None
         names = [name for _, name in authors_by_work[work.source_id]]
-        edition_titles = [item["title"] for item in (work.title_aliases or []) if item.get("english")
-                          for _ in range(min(item.get("count", 1), 20))]
-        title = cleaner.clean_title(work.title, names) or work.title
-        if edition_titles and (title != " ".join(work.title.split()) or cleaner.is_derivative(title)):
-            # The work's own title is messy: the title most editions agree on is a better one.
-            title = cleaner.clean_title(work.title, names, edition_titles) or title
+        title = book_title(work.title, names, work.title_aliases)
         description = cleaner.clean_description(work.description)
         if book is None and cleaner.is_derivative(title):
             _issue(stage, run.id, "derivative", work.source_id, "Derivative title (omnibus, collection, set); new Book skipped")

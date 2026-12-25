@@ -1,0 +1,482 @@
+{
+ "doc": {
+  "author_key": [
+   "OL2976628A",
+   "OL7231336A"
+  ],
+  "author_name": [
+   "Peter A. Thiel",
+   "Blake Masters"
+  ],
+  "cover_i": 9002334,
+  "edition_count": 14,
+  "first_publish_year": 2001,
+  "key": "/works/OL17078706W",
+  "language": [
+   "jpn",
+   "chi",
+   "por",
+   "swa",
+   "eng"
+  ],
+  "number_of_pages_median": 239,
+  "publish_year": [
+   2001,
+   2014,
+   2015
+  ],
+  "ratings_count": 107,
+  "subject": [
+   "Diffusion of innovations",
+   "New business enterprises",
+   "New products",
+   "Entrepreneurship",
+   "BUSINESS & ECONOMICS / Entrepreneurship",
+   "BUSINESS & ECONOMICS / Small Business",
+   "POLITICAL SCIENCE / Public Policy / Economic Policy",
+   "BUSINESS & ECONOMICS",
+   "POLITICAL SCIENCE",
+   "Public Policy",
+   "Unternehmensgründung",
+   "Geschäftsidee",
+   "Produktinnovation",
+   "Pionierunternehmen",
+   "Företagsetablering",
+   "Entreprenörskap",
+   "Innovationsspridning",
+   "nyt:advice-how-to-and-miscellaneous=2014-10-05",
+   "New York Times bestseller",
+   "Hd62.5 .t525 2014",
+   "658.1/1",
+   "Bus025000 bus060000 pol024000",
+   "Small business",
+   "Economic policy"
+  ],
+  "title": "Zero to One"
+ },
+ "editions": [
+  {
+   "authors": [
+    {
+     "key": "/authors/OL6660026A"
+    }
+   ],
+   "covers": [
+    13805758
+   ],
+   "isbn_13": [
+    "9780553418286"
+   ],
+   "key": "/books/OL38565226M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "paperback",
+   "publish_date": "Jan 01, 2014",
+   "publishers": [
+    "Penguin Random House USA Ex"
+   ],
+   "title": "Zero to One"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2976628A"
+    }
+   ],
+   "by_statement": "Bide Ti'er, Buleike Masite he zhu ; Ji Jingjing yi =",
+   "contributions": [
+    "Masters, Blake (Blake G.), 1986- author",
+    "Ji, Jingjing, translator"
+   ],
+   "covers": [
+    15127897,
+    11450741
+   ],
+   "isbn_13": [
+    "9789862419533"
+   ],
+   "key": "/books/OL27231701M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 270,
+   "publish_date": "2014",
+   "publishers": [
+    "Tian xia za zhi gu fen you xian gong si"
+   ],
+   "title": "Cong 0 dao 1"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2976628A"
+    }
+   ],
+   "by_statement": "Peter Thiel, Blake Masters cho ; Seki Miwa yaku",
+   "contributions": [
+    "Masters, Blake, author",
+    "Seki, Miwa, translator"
+   ],
+   "covers": [
+    13848488
+   ],
+   "isbn_13": [
+    "9784140816585"
+   ],
+   "key": "/books/OL27170784M",
+   "languages": [
+    {
+     "key": "/languages/jpn"
+    }
+   ],
+   "number_of_pages": 253,
+   "publish_date": "2014",
+   "publishers": [
+    "Enueichikeshuppan."
+   ],
+   "title": "Zero tu wan"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2976628A"
+    }
+   ],
+   "by_statement": "Bide Di'er, Bulaike Masitesi zhu ; Gao Yufang yi = Zero to one : notes on startups, or how to build the future / Peter Thiel with Blake Masters",
+   "contributions": [
+    "Masters, Blake (Blake G.), 1986-",
+    "Gao, Yufang"
+   ],
+   "covers": [
+    15127894,
+    8539507
+   ],
+   "isbn_13": [
+    "9787508649719"
+   ],
+   "key": "/books/OL26850174M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 260,
+   "publish_date": "2015",
+   "publishers": [
+    "Zhong xin chu ban she"
+   ],
+   "title": "Cong 0 dao 1"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL12575193A"
+    },
+    {
+     "key": "/authors/OL7231336A"
+    }
+   ],
+   "isbn_13": [
+    "9780753555187"
+   ],
+   "key": "/books/OL48155926M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "Ebury Publishing"
+   ],
+   "title": "Zero to One"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2965820A"
+    }
+   ],
+   "covers": [
+    10205639
+   ],
+   "isbn_13": [
+    "9788539006205"
+   ],
+   "key": "/books/OL28279068M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "physical_format": "paperback",
+   "publish_date": "Jan 01, 2014",
+   "publishers": [
+    "Objetiva"
+   ],
+   "title": "De Zero A Um"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7630132A"
+    }
+   ],
+   "covers": [
+    8788173
+   ],
+   "isbn_13": [
+    "9780753555194"
+   ],
+   "key": "/books/OL27319598M",
+   "physical_format": "paperback",
+   "publish_date": "Sep 23, 2001",
+   "publishers": [
+    "Virgin Books",
+    "Ebury Publishing"
+   ],
+   "title": "Zero to One Notes on Start-Ups, or How to Build the Future"
+  },
+  {
+   "key": "/books/OL26971807M",
+   "number_of_pages": 224,
+   "publish_date": "2014",
+   "publishers": [
+    "The Crown Publishing Group"
+   ],
+   "title": "Zero to One: Notes on Startups, or How to Build the Future"
+  },
+  {
+   "covers": [
+    10240969
+   ],
+   "isbn_13": [
+    "9780804139298"
+   ],
+   "key": "/books/OL26498045M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "September 16th 2014",
+   "publishers": [
+    "Crown Business"
+   ],
+   "title": "Zero to One"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7231336A"
+    },
+    {
+     "key": "/authors/OL6660026A"
+    }
+   ],
+   "covers": [
+    13174792
+   ],
+   "isbn_13": [
+    "9780753550304",
+    "9780753555200"
+   ],
+   "key": "/books/OL33541083M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 320,
+   "publish_date": "2014",
+   "publishers": [
+    "Ebury Publishing"
+   ],
+   "title": "Zero to One"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL6660026A"
+    },
+    {
+     "key": "/authors/OL7231336A"
+    }
+   ],
+   "isbn_13": [
+    "9780753555200"
+   ],
+   "key": "/books/OL28555940M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 224,
+   "publish_date": "2015",
+   "publishers": [
+    "Penguin Random House"
+   ],
+   "title": "Zero to One"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL6660026A"
+    },
+    {
+     "key": "/authors/OL7231336A"
+    }
+   ],
+   "covers": [
+    10108764
+   ],
+   "isbn_13": [
+    "9783593501604"
+   ],
+   "key": "/books/OL28170842M",
+   "physical_format": "hardcover",
+   "publish_date": "Sep 16, 2014",
+   "publishers": [
+    "Campus Verlag GmbH"
+   ],
+   "title": "Zero to One"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL6660026A"
+    },
+    {
+     "key": "/authors/OL7231336A"
+    }
+   ],
+   "covers": [
+    9002334
+   ],
+   "isbn_13": [
+    "9780804165259"
+   ],
+   "key": "/books/OL27546580M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 213,
+   "physical_format": "audio cd",
+   "publish_date": "Sep 16, 2014",
+   "publishers": [
+    "Random House Audio"
+   ],
+   "title": "Zero to One"
+  },
+  {
+   "covers": [
+    14858425,
+    15288218,
+    15288216,
+    14821670,
+    7318839
+   ],
+   "isbn_13": [
+    "9780804139298"
+   ],
+   "key": "/books/OL25648567M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    },
+    {
+     "key": "/languages/swa"
+    }
+   ],
+   "number_of_pages": 195,
+   "physical_format": "Hardcover",
+   "publish_date": "2014",
+   "publishers": [
+    "Crown Business"
+   ],
+   "title": "Zero to One"
+  }
+ ],
+ "query": {
+  "author": "Peter Thiel",
+  "title": "Zero to One"
+ },
+ "slug": "zero-to-one",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL2976628A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   },
+   {
+    "author": {
+     "key": "/authors/OL7231336A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   9002334,
+   7318839,
+   8788173,
+   10205639,
+   8539507,
+   13848488,
+   11450741,
+   13805758
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "If you want to build a better future, you must believe in secrets.\r\n\r\nThe great secret of our time is that there are still uncharted frontiers to explore and new inventions to create. In Zero to One , legendary entrepreneur and investor Peter Thiel shows how we can find singular ways to create those new things. \r\n\r\nThiel begins with the contrarian premise that we live in an age of technological stagnation, even if we’re too distracted by shiny mobile devices to notice. Information technology has improved rapidly, but there is no reason why progress should be limited to computers or Silicon Valley. Progress can be achieved in any industry or area of business. It comes from the most important skill that every leader must master: learning to think for yourself.\r\n\r\nDoing what someone else already knows how to do takes the world from 1 to n, adding more of something familiar. But when you do something new, you go from 0 to 1. The next Bill Gates will not build an operating system. The next Larry Page or Sergey Brin won’t make a search engine. Tomorrow’s champions will not win by competing ruthlessly in today’s marketplace. They will escape competition altogether, because their businesses will be unique. \r\n\r\nZero to One presents at once an optimistic view of the future of progress in America and a new way of thinking about innovation: it starts by learning to ask the questions that lead you to find value in unexpected places."
+  },
+  "first_publish_date": null,
+  "key": "/works/OL17078706W",
+  "subject_people": null,
+  "subject_places": null,
+  "subject_times": null,
+  "subjects": [
+   "Diffusion of innovations",
+   "New business enterprises",
+   "New products",
+   "Entrepreneurship",
+   "BUSINESS & ECONOMICS / Entrepreneurship",
+   "BUSINESS & ECONOMICS / Small Business",
+   "POLITICAL SCIENCE / Public Policy / Economic Policy",
+   "BUSINESS & ECONOMICS",
+   "POLITICAL SCIENCE",
+   "Public Policy",
+   "Unternehmensgründung",
+   "Geschäftsidee",
+   "Produktinnovation",
+   "Pionierunternehmen",
+   "Företagsetablering",
+   "Entreprenörskap",
+   "Innovationsspridning",
+   "nyt:advice-how-to-and-miscellaneous=2014-10-05",
+   "New York Times bestseller",
+   "Hd62.5 .t525 2014",
+   "658.1/1",
+   "Bus025000 bus060000 pol024000",
+   "Small business",
+   "Economic policy"
+  ],
+  "title": "Zero to One",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

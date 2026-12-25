@@ -224,3 +224,26 @@ def test_the_better_copy_is_kept_whichever_has_the_lower_author_id(client, shelf
     best = copy_by(db_session, shelf, "Mirror Qz Book", 90, second)
     poor = copy_by(db_session, shelf, "Mirror Qz Book", 1, first)
     assert both(client, "mirror qz book")[1] == [best.id]
+
+
+def test_the_article_the_reader_typed_settles_near_equals(client, shelf):
+    """"The Women" is Kristin Hannah's, though Bukowski's Women has more readers."""
+    women = shelf.book("Women", "Charles Bukowski", popularity=7.5)
+    the_women = shelf.book("The Women", "Kristin Hannah", popularity=5.7)
+    assert [i for i, _ in suggest(client, "the women")][:2] == [the_women.id, women.id]
+    assert [i for i, _ in suggest(client, "women")][:2] == [women.id, the_women.id]
+
+
+def test_an_obscure_exact_title_does_not_beat_the_famous_book(client, shelf):
+    famous = shelf.book("Great Gatsby", "F. Scott Fitzgerald", popularity=9.4)
+    obscure = shelf.book("The Great Gatsby", "Nobody Known", popularity=3.0)
+    assert [i for i, _ in suggest(client, "the great gatsby")][:2] == [famous.id, obscure.id]
+
+
+def test_leaving_out_the_article_is_only_a_light_hint(client, shelf):
+    king = shelf.book("The Outsider", "Stephen King", popularity=6.6)
+    palmer = shelf.book("Outsider", "Diana Palmer", popularity=5.0)
+    assert [i for i, _ in suggest(client, "outsider")][:2] == [king.id, palmer.id]
+    romance = shelf.book("The Bride", "Julie Garwood", popularity=6.7)
+    bride = shelf.book("Bride", "Ali Hazelwood", popularity=5.9)
+    assert [i for i, _ in suggest(client, "bride")][:2] == [bride.id, romance.id]
