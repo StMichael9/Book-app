@@ -46,7 +46,7 @@ BOOKS = text("""
 
 class Cache:
     def __init__(self, path: str):
-        self.db = sqlite3.connect(path)
+        self.db = sqlite3.connect(path, timeout=60)
 
     def docs(self) -> dict[str, dict | None]:
         return {k: json.loads(v) if v else None for k, v in self.db.execute("SELECT key, doc FROM d")}
@@ -232,8 +232,8 @@ def plan_deletions(books, docs: dict, hand: dict[str, list[dict]], shelved: set[
     for book in books:
         if book.id in shelved:
             continue
-        if any(line["field"] == "delete" for line in hand.get(book.source_id or "", [])):
-            out[book.id] = "knock_off"
+        if by_hand := next((line["value"] for line in hand.get(book.source_id or "", []) if line["field"] == "delete"), None):
+            out[book.id] = by_hand
         elif book.popularity is None and docs.get(book.source_id) is not None and fresh_popularity(docs[book.source_id]) is None:
             out[book.id] = "no_readers"
     for group in same_title.values():

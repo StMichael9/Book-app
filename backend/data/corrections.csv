@@ -1,6 +1,7 @@
 source_id,field,value,was
 /works/OL17360811W,add_author,/authors/OL23919A,J. K. Rowling
 /works/OL2023849W,add_author,/authors/OL37887A,Margret Rey
+/works/OL1063588W,add_genre,classics,
 /authors/OL128213A,author_name,Viktor E. Frankl,Viktor Emil Frankl
 /authors/OL1774A,author_name,Valmiki,Vālmīki
 /authors/OL182660A,author_name,Arkady Strugatsky,Аркадий Стругацкий
@@ -18,6 +19,7 @@ source_id,field,value,was
 /works/OL20905153W,delete,knock_off,How to Talk to Anyone
 /works/OL24770110W,delete,knock_off,How To Talk To Anyone
 /works/OL25567255W,delete,knock_off,Atomic Habits
+/works/OL26568371W,delete,duplicate,The Odyssey
 /works/OL29693007W,delete,knock_off,Never Split the Difference
 /works/OL38221321W,delete,knock_off,Why Men Love Bitches
 /works/OL1073898W,drop_author,/authors/OL15226554A,讀書新聞社
@@ -68,7 +70,9 @@ source_id,field,value,was
 /works/OL8479867W,drop_author,/authors/OL9118672A,Marc Simonetti
 /works/OL9290241W,drop_author,/authors/OL3056495A,Don Leslie
 /works/OL98454W,drop_author,/authors/OL8741603A,Martí Sales Sariola
+/works/OL61982W,drop_genre,childrens,
 /works/OL1063588W,page_count,1463,520
+/works/OL36287W,page_count,1276,599
 /works/OL100672W,published_year,1759,1746
 /works/OL10215W,published_year,1924,1959
 /works/OL10432709W,published_year,1880,1900
@@ -278,33 +282,93 @@ source_id,field,value,was
 /works/OL98174W,published_year,1886,1885
 /works/OL99529W,published_year,1900,1973
 /works/OL10263W,title,The Little Prince,El Principito / The Little Prince
+/works/OL1064287W,title,The Hollow Needle,L' aiguille creuse
 /works/OL1067314W,title,Mein Kampf,My struggle
 /works/OL1085186W,title,The Alchemist,"The Alchemist, 1612"
+/works/OL1086528W,title,Essays,Essais
+/works/OL109513W,title,Hospital of the Transfiguration,Szpital Przemienienia
+/works/OL109523W,title,The Star Diaries,Dzienniki gwiazdowe
 /works/OL1099280W,title,Twenty Thousand Leagues Under the Sea,Vingt mille lieues sous les mers
+/works/OL1099380W,title,Five Weeks in a Balloon,Cinq semaines en ballon
 /works/OL1099513W,title,Journey to the Center of the Earth,Voyage au Centre de la Terre
 /works/OL1100007W,title,Around the World in Eighty Days,Le Tour du Monde en Quatre-Vingts Jours
+/works/OL1105382W,title,The Conquest of Bread,La conquête du pain
+/works/OL11313831W,title,Shah of Shahs,Szachinszach
 /works/OL1209288W,title,All Quiet on the Western Front,Im Westen nichts Neues
+/works/OL1209315W,title,Shadows in Paradise,Schatten im Paradies
+/works/OL1209320W,title,Three Comrades,Drei Kameraden
+/works/OL1214254W,title,The World as I See It,Mein Weltbild
+/works/OL1223677W,title,On Crimes and Punishments,Dei delitte e delle pene
 /works/OL1230601W,title,The Myth of Sisyphus,Le mythe de Sisyphe
 /works/OL1230613W,title,The Stranger,L’étranger
 /works/OL1230631W,title,The Fall,La chute
 /works/OL1230715W,title,The Plague,La Peste
+/works/OL12332W,title,Eclipse of God,Gottesfinsternis
+/works/OL1238284W,title,The Spiritual Exercises of Saint Ignatius,Exercitia spiritualia
+/works/OL1242646W,title,Maigret on the Riviera,Liberty bar
+/works/OL1244914W,title,The Princess of Cleves,Princesse de Clèves
+/works/OL1261147W,title,The History of Rome,Ab urbe condita
+/works/OL1268029W,title,Dialectic of Enlightenment,Philosophische Fragmente
 /works/OL1268413W,title,Man's Search for Meaning,... Trotzdem Ja zum Leben sagen
+/works/OL1322922W,title,Ecclesiastical History of the English People,Historia ecclesiastica gentis Anglorum
+/works/OL1338849W,title,The Dark Child,Enfant noir
+/works/OL134619W,title,September,Septiembre
+/works/OL1356870W,title,Natural History,Histoire naturelle
+/works/OL1358572W,title,Lost Victories,Verlorene Siege
+/works/OL13683635W,title,I'm Off Then,Ich bin dann mal weg
+/works/OL13730336W,title,"Geronimo Stilton, Secret Agent",Agente Secreto Zero Zero Kappa
 /works/OL137445W,title,Fer-de-Lance,Nero Wolfe:Fer De Lance
+/works/OL1374992W,title,A Lover's Discourse,Fragments d'un discours amoureux
+/works/OL13819976W,title,Nothing,Intet
+/works/OL1401275W,title,The Pledge,Versprechen
+/works/OL1410380W,title,Philosophical Investigations,Philosophische Untersuchungen
+/works/OL1417723W,title,The Eagle of the Ninth,The Eagle of the Ninth. 1400 Grundwörter.
+/works/OL1444327W,title,Infantry Attacks,Infanterie greift an
+/works/OL1449798W,title,Family Lexicon,Lessico famigliare
+/works/OL145025W,title,The History of Alexander,Historia Alexandri Magni
 /works/OL14856842W,title,Night,La Nuit
+/works/OL14860424W,title,Hopscotch,Rayuela
+/works/OL14860715W,title,Avenger,Kostaja
+/works/OL14861980W,title,The Man Who Planted Trees,Homme qui plantait des arbres
+/works/OL14872790W,title,The Night Battles,Benandanti
+/works/OL14872794W,title,Ecstasies,Storia notturna
+/works/OL14872903W,title,Mischievous Meg,Madicken
+/works/OL151054W,title,The Calculus Affair,L'affaire Tournesol
+/works/OL151066W,title,The Red Sea Sharks,Coke en stock
+/works/OL151080W,title,Destination Moon,Objectif Lune
 /works/OL15110516W,title,Diary of a Wimpy Kid: Rodrick Rules,"Diary of a Wimpy Kid, Rodrick Rules"
 /works/OL151515W,title,Poetics,La Poetica
+/works/OL15164672W,title,Waiting for Godot,En attendant Godot
+/works/OL15179844W,title,God and the State,Dieu et l'Etat
 /works/OL15192743W,title,Diary of a Wimpy Kid: The Ugly Truth,The Ugly Truth
 /works/OL1527356W,title,The Adventures of Pinocchio,Le avventure di Pinocchio
+/works/OL15322W,title,The Baron in the Trees,Il barone rampante
+/works/OL15350W,title,The Nonexistent Knight,Il cavaliere inesistente
+/works/OL1546740W,title,The History of the Franks,Historia Francorum
+/works/OL156207W,title,The Arcades Project,Passagen-Werk
 /works/OL15692719W,title,The Antichrist,Ecce homo
+/works/OL15698347W,title,The Cossacks,Казаки (Kazaki)
+/works/OL15798227W,title,The Dragon Can't Dance,La danse du dragon
+/works/OL158630W,title,The White Lioness,Den vita lejoninnan
+/works/OL158657W,title,The Fifth Woman,Den femte kvinnan
+/works/OL158680W,title,Before the Frost,Innan frosten
+/works/OL158685W,title,One Step Behind,Steget efter
+/works/OL158687W,title,The Pyramid,Pyramiden
+/works/OL158693W,title,The Man Who Smiled,Mannen son log
 /works/OL15936512W,title,Ready Player One,Player one
+/works/OL159382W,title,The Lover,L'Amant
 /works/OL16224122W,title,Diary of a Wimpy Kid: Cabin Fever,Cabin Fever
+/works/OL1628788W,title,Letters of a Javanese Princess,Door duisternis tot licht
 /works/OL16325201W,title,Insurgent,Insurgent Movie Tie-in Edition
 /works/OL16444438W,title,The Fault in Our Stars,"The Fault in Our Stars in Vietnamese (""Khi Loi Thuoc Ve Nhung Vi Sao"")"
 /works/OL166894W,title,Crime and Punishment,Преступление и наказание
+/works/OL166923W,title,The Gambler,Игрокъ
 /works/OL166925W,title,The Idiot,Идиот
 /works/OL16797312W,title,Diary of a Wimpy Kid: The Third Wheel,Xun ka ri ji
 /works/OL16810620W,title,Diary of a Wimpy Kid: Hard Luck,Hard luck
 /works/OL17076678W,title,Diary of a Wimpy Kid: The Long Haul,The Long Haul
+/works/OL1724584W,title,Fear and Trembling,Stupeur et tremblements
+/works/OL1732450W,title,The Land of Green Plums,Herztier
 /works/OL17364743W,title,The Hidden Oracle,The Trials of Apollo Book 1
 /works/OL17365W,title,2001: A Space Odyssey,2001
 /works/OL17597083W,title,Big Nate Blasts Off,Big Nate
@@ -312,38 +376,126 @@ source_id,field,value,was
 /works/OL17710050W,title,The Dark Prophecy,Dark Prophecy
 /works/OL17793648W,title,Five Nights at Freddy's: The Silver Eyes,Silver Eyes
 /works/OL17817705W,title,The Ship of the Dead,Magnus Chase
+/works/OL1793164W,title,Three Men in a Boat,Three Men in a Boat (to say nothing of the dog)
+/works/OL1810279W,title,Bastard Out of Carolina,Bastarda
 /works/OL1833873W,title,The Mystery of the Yellow Room,Le Mystère de la Chambre Jaune
 /works/OL1833989W,title,The Phantom of the Opera,Le fantôme de l'opéra
+/works/OL1835386W,title,The Five Dysfunctions of a Team,Las cinco disfunciones de un equipo
+/works/OL1845331W,title,Forbidden Colors,Kinjiki
+/works/OL1870556W,title,Pedagogy of the Oppressed,Pedagogia do Oprimido
+/works/OL1881658W,title,Master of the Game,El Amo Del Juego/Masters of the Game
+/works/OL1888024W,title,Holy Fire,Heiliges Feuer
+/works/OL18989880W,title,Are You a Butterfly?,Ne ka nabi ni?
+/works/OL18993W,title,The Masnavi,Mas̲navī
+/works/OL19075000W,title,Three Bags Full,Glennkill
+/works/OL1914088W,title,Eye of the Needle,Storm Island
+/works/OL1925694W,title,The Mitford Girls,Mitford girls
+/works/OL1929396W,title,Men Who Hate Women and the Women Who Love Them,Ai hen chih chien
+/works/OL1952690W,title,How to Mind Map,Como Crear Mapas Mentales
+/works/OL19570W,title,Wanderlust,Destinos Errantes
+/works/OL19618275W,title,House Harkonnen,Dune
 /works/OL19657298W,title,Thrawn: Alliances,"Alliances: Thrawn, Book 2"
 /works/OL20019347W,title,Before the Coffee Gets Cold,Coffee Ga Samenai Uchi Ni
+/works/OL2002102W,title,Mouse Paint,Pinta ratones
 /works/OL20465177W,title,Diary of a Wimpy Kid: Wrecking Ball,Diary of a Wimpy Kid
 /works/OL2056818W,title,The Complete Maus,Maus I
 /works/OL20657486W,title,Everything Is F*cked,Everything Is
+/works/OL20760166W,title,Little Eyes,Kentukis
 /works/OL20780974W,title,The Tower of Nero,The Trials of Apollo
+/works/OL2079947W,title,Down These Mean Streets,Por Estas Calles Bravas
+/works/OL2087537W,title,Special Tasks,Spet︠s︡operat︠s︡ii
 /works/OL20883297W,title,Klara and the Sun,Klara and the Sun * Christmas EDI
 /works/OL20890488W,title,Diary of a Wimpy Kid: The Deep End,Diary o a Wimpy Wean : Up Tae the Oxters : Diary of a Wimpy Kid
+/works/OL2097670W,title,Flights,Bieguni
 /works/OL21208765W,title,"The Boy, the Mole, the Fox and the Horse","Boy, the Horse, the Fox and the Mole"
 /works/OL2163690W,title,The Hitchhiker's Guide to the Galaxy: A Trilogy in Four Parts,"Novels (Hitch Hiker's Guide to the Galaxy / Restaurant at the End of the Universe / Life, the Universe and Everything / So Long, and Thanks for All the Fish)"
 /works/OL2163706W,title,The Ultimate Hitchhiker's Guide to the Galaxy,"Works (Hitch Hiker's Guide to the Galaxy / Restaurant at the End of the Universe / Life, the Universe and Everything / So Long, and Thanks for All the Fish / Mostly Harmless / Young Zaphod Plays it Safe)"
+/works/OL21747086W,title,Rosemary's Baby,Semilla del Diablo
+/works/OL2195985W,title,Comet in Moominland,Kometen kommer (Kometjakten)
+/works/OL2195990W,title,Finn Family Moomintroll,Trollkarlens hatt
+/works/OL2195994W,title,The Exploits of Moominpappa,Muminpappans bravader / Muminpappans memoarer
+/works/OL2196005W,title,Moominland Midwinter,Trollvinter
+/works/OL2196010W,title,The Summer Book,Sommarboken
+/works/OL2196021W,title,Moominsummer Madness,Farlig midsommar
+/works/OL2196063W,title,Sculptor's Daughter,Bildhuggarens dotter
 /works/OL2271589W,title,The Neverending Story,Die unendliche Geschichte
+/works/OL2286749W,title,Platform,Plateforme
+/works/OL2382360W,title,The Argonautica,Apollonius Rhodius
 /works/OL2383558W,title,Nicholas,Le petit Nicolas
+/works/OL2384812W,title,Norwegian Folk Tales,Norske folke-eventyr
+/works/OL2385321W,title,Hawaii,Hawai
+/works/OL2385346W,title,The Covenant,L' alliance
+/works/OL2385350W,title,Poland,Mazurka. Roman
+/works/OL23868W,title,Cinderella,Cendrillon
+/works/OL2424284W,title,The Soccer War,Wojna futbolowa
+/works/OL2424285W,title,The Emperor,Cesarz
+/works/OL2442353W,title,Still Alive,weiter leben
 /works/OL24617382W,title,Diary of a Wimpy Kid: Big Shot,Diary of a Wimpy Kid #16 Big Shot
+/works/OL2497630W,title,Have Mercy on Us All,Pars vite et reviens tard
+/works/OL2541892W,title,Warrant for Genocide,Histoire d'un mythe
 /works/OL25455333W,title,The Lords of Easy Money,Lords of Easy Money
+/works/OL25525W,title,The Little Match Girl,Lille pige med svovlstikkerne
 /works/OL257746W,title,The Eyes of Darkness,Eyes of Darkness
+/works/OL2577480W,title,Baptism of Fire,Chrzest ognia
+/works/OL2577481W,title,The Time of Contempt,Czas pogardy
 /works/OL2577482W,title,The Last Wish,Ostatnie Życzenie
+/works/OL2577484W,title,The Tower of Fools,Narrenturm
+/works/OL2596026W,title,Structural Anthropology,Anthropologie structurale
 /works/OL26443093W,title,"Babel, or the Necessity of Violence",Babel : Or the Necessity of Violence
 /works/OL266178W,title,The Diary of a Young Girl,Het Achterhuis
+/works/OL2664670W,title,My Brother,Mi Hermano
+/works/OL267110W,title,The Kreutzer Sonata,Крейцерова соната
 /works/OL26770888W,title,The American Roommate Experiment,American Roommate Experiment
+/works/OL2681314W,title,Playing for Time,Sursis pour l'orchestre
+/works/OL2683552W,title,The Futurological Congress,Kongres futurologiczny
+/works/OL26867W,title,Mental Illness and Psychology,Maladie mentale et psychologie
+/works/OL2707184W,title,Royal Assassin,Asesino Real
 /works/OL27172270W,title,Five Nights at Freddy's Character Encyclopedia,Five Nights at Freddy's
 /works/OL27294413W,title,The Diary of a Young Girl,Diary of a Young Girl
+/works/OL273392W,title,Exemplary Stories,Novelas ejemplares
+/works/OL2737402W,title,Slow River,Rio Lento
 /works/OL27420W,title,Blindness,Ensaio Sobre a Cegueira
+/works/OL274509W,title,No One Writes to the Colonel,El coronel no tiene quien le escriba
+/works/OL274515W,title,Strange Pilgrims,Doce cuentos peregrinos
+/works/OL274553W,title,Living to Tell the Tale,Vivir para contarla
 /works/OL278437W,title,The Shadow of the Wind,La sombra del viento
+/works/OL279837W,title,Billiards at Half-Past Nine,Billard um halb zehn
+/works/OL2805043W,title,The Library of Greek Mythology,Bibliotheca
+/works/OL2810872W,title,The Magic Lantern,Laterna magica
+/works/OL28401W,title,Fear,Angst
+/works/OL28429W,title,Chess Story,Schachnovelle
+/works/OL2852373W,title,The Doll,Lalka
 /works/OL28625845W,title,A Million Kisses in Your Lifetime,Million Kisses in Your Lifetime
+/works/OL2874700W,title,Islands,Eilande
+/works/OL289010W,title,My Childhood,Detstvo
+/works/OL2891264W,title,Where There Is No Doctor,Bu mu'yuk jloktor
+/works/OL2914650W,title,A Noble Radiance,Nobleza Obliga
+/works/OL3004157W,title,There's Treasure Everywhere,"Calvin et Hobbes, tome 20"
+/works/OL3004165W,title,"Scientific Progress Goes ""Boink""","Calvin et Hobbes, tome 9"
+/works/OL301829W,title,The Crowd,Psychologie des foules
+/works/OL3029795W,title,Zlata's Diary,Zlatin dnevnik
+/works/OL3041401W,title,Capitalism and Slavery,Capitalismo y Esclavitud
+/works/OL307178W,title,Child of All Nations,Anak Semua Bangsa
+/works/OL307190W,title,The Girl from the Coast,Gadis Pantai
+/works/OL307195W,title,House of Glass,Rumah Kaca
+/works/OL307264W,title,All That Is Gone,Cerita dari Blora
+/works/OL307267W,title,The Mute's Soliloquy,Nyanyi Sunyi Seorang Bisu
+/works/OL3147161W,title,A Dictionary of Symbols,Dictionnaire des symboles
+/works/OL3160238W,title,The Society of the Spectacle,La Société du spectacle
+/works/OL3340132W,title,Ordinary People,Siradan insanlar
+/works/OL3467487W,title,Wife Against Her Will,Contra Su Voluntad
+/works/OL3474158W,title,The Emperor's New Mind,Computerdenken
+/works/OL3482612W,title,Records of the Grand Historian,Shi ji
+/works/OL349392W,title,Catechism of the Catholic Church,Catechismus Ecclesiae Catholicae
+/works/OL3544824W,title,Dictionary of Symbols,Symboler
 /works/OL35603160W,title,The Hidden Hindu,Hidden Hindu
 /works/OL36287W,title,The Count of Monte Cristo,"Le Comte de Monte-Cristo, II"
+/works/OL36371W,title,The Man in the Iron Mask,Le roman du masque de fer
+/works/OL36854W,title,The Black Tulip,La tulipe noire
 /works/OL36861W,title,The Three Musketeers,Les trois Mousquetaires
 /works/OL3946622W,title,The Book of Five Rings,Gorin no sho
 /works/OL42770100W,title,Diary of a Wimpy Kid: Partypooper,Diary of a Wimpy Kid Party Pooper
+/works/OL4484393W,title,The Secret of the Golden Flower,Tai yi jin hua zong zhi jin yi
 /works/OL45790W,title,Charlie and the Chocolate Factory,Prentice Hall Library
 /works/OL471565W,title,And Then There Were None,Ten Little Indians
 /works/OL498556W,title,The Metamorphosis,Metamorphosis
@@ -352,22 +504,49 @@ source_id,field,value,was
 /works/OL51831W,title,The Republic,πολιτεία
 /works/OL547372W,title,"No, David!","No, David! (Spanish)"
 /works/OL5682519W,title,Diary of a Wimpy Kid: Dog Days,Dog Days
+/works/OL573193W,title,Hunger,Sult
 /works/OL5735175W,title,The Complete Persepolis,Persepolis 1-4
 /works/OL5819895W,title,Eragon,Eragon (The Inheritance Cycle)
+/works/OL61982W,title,The Odyssey,Ὀδύσσεια
 /works/OL62073W,title,Jonathan Livingston Seagull,Jonathan Livingston Le Goeland
+/works/OL62744W,title,On War,Vom Kriege
 /works/OL628450W,title,Das Kapital,The people's Marx
 /works/OL629052W,title,The Communist Manifesto,Manifest der Kommunistischen Partei
 /works/OL63073W,title,The Old Man and the Sea,Der alte Mann und das Meer
+/works/OL631007W,title,The Immoralist,L'immoraliste
+/works/OL638174W,title,Conrad: The Factory-Made Boy,Konrad
+/works/OL652938W,title,Man's Hope,L’Espoir
+/works/OL658250W,title,The Golden Ass,Metamorphoses
+/works/OL712012W,title,Amulet,Amuleto
 /works/OL7180368W,title,The Decameron,Decamerone
 /works/OL731644W,title,Atlas Shrugged,Atlas Shrugged (Centennial Ed. HC)
+/works/OL737914W,title,The Sunflower,Sonnenblume
 /works/OL76827W,title,The Wealth of Nations,An inquiry into the nature and causes of the wealth of nations.
+/works/OL777826W,title,Vathek,An Arabian tale
+/works/OL796394W,title,Risk Society,Risikogesellschaft
 /works/OL796465W,title,The Alchemist,Alchemik
+/works/OL802096W,title,Accidental Death of an Anarchist,Morte accidentale di un anarchico
 /works/OL810991W,title,Paradise Lost,Paradise Lost: A Poem in Twelve Books
+/works/OL8115832W,title,Lost Treasure of the Emerald Eye,El misterio del ojo esmeralda
 /works/OL81625W,title,The Waste Lands,A Torre Negra
+/works/OL85047W,title,Father Goriot,La père Goriot
+/works/OL85526W,title,The Greek Passion,O Christos xanastavronetai
+/works/OL85528W,title,Saint Francis,O Ftohoulis tou Theou
+/works/OL85539W,title,Report to Greco,Anaphora ston Gkreko
+/works/OL86701W,title,"Wind, Sand and Stars",Terre des hommes
+/works/OL876504W,title,Silk,Seta
+/works/OL88208W,title,The Works of Horace,Q. Horatii Flacci opera
+/works/OL886846W,title,Three Trapped Tigers,Tres tristes tigres
+/works/OL893957W,title,Three Tales,Trois contes
 /works/OL8972751W,title,The Unbearable Lightness of Being,Nesnesitelná lehkost bytí
+/works/OL8995683W,title,How to Travel with a Salmon,Comment voyager avec un saumon
 /works/OL8996438W,title,Foucault's Pendulum,Il pendolo di Foucault
 /works/OL8996439W,title,The Name of the Rose,Il nome della rosa
+/works/OL8996445W,title,The Open Work,Opera Aperta
+/works/OL913741W,title,Requiem for a Spanish Peasant,Réquiem por un campesino español
 /works/OL922430W,title,Sophie's World,Sofies verden
 /works/OL93082W,title,The Divine Comedy,La Divina Commedia
+/works/OL93840W,title,A Woman's Life,Une vie
 /works/OL941669W,title,Inkheart,Tintenherz
+/works/OL962210W,title,The 120 Days of Sodom,Les 120 Journées de Sodome
 /works/OL98130W,title,Thus Spoke Zarathustra,Also sprach Zarathustra
