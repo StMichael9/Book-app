@@ -273,7 +273,6 @@ def test_the_famous_work_itself_and_a_different_book_with_the_same_title_are_not
     ("before-the-coffee-gets-cold", "Coffee Ga Samenai Uchi Ni", "Before the Coffee Gets Cold"),
     ("fault-in-our-stars", "The Fault in Our Stars in Vietnamese (Khi loi thuoc ve nhung vi sao)", "The Fault in Our Stars"),
     ("monte-cristo", "Le Comte de Monte-Cristo, II", "The Count of Monte Cristo"),                 # the form with its article wins
-    ("monte-cristo", "Count of Monte Cristo", "The Count of Monte Cristo"),
 ])
 def test_a_wrong_title_is_replaced_by_the_one_english_editions_use(rules, slug, ours, wanted):
     _, editions, _ = load(slug)
@@ -330,3 +329,46 @@ def test_a_real_book_that_shares_a_plain_or_older_title_is_not_a_knock_off(rules
     music = {**hit, "title": "Music", "year": 1995}
     assert rules.is_knock_off({**hbr, "title": "Music", "year": 1997, "pages": 32}, [music]) is None      # a one-word title
     assert rules.is_knock_off({**hbr, "year": 2001}, [{**hit, "popularity": 6.0}]) is None       # the other book is no hit
+
+
+def _eng(**titles):
+    return [{"title": t.replace("_", " "), "languages": [{"key": "/languages/eng"}]} for t, n in titles.items() for _ in range(n)]
+
+
+@pytest.mark.parametrize("ours,editions,work_title,wanted", [
+    ("Games People Play", _eng(Games_People_Play=28, The_Games_People_Play=5), "Games People Play", None),
+    ("Little House on the Prairie", _eng(Little_House_on_the_Prairie=45, The_Little_House_on_the_Prairie=2), None, None),
+    ("Utopia", _eng(Utopia=2, The_Utopia=2), None, None),                                                       # one word: no article
+    ("Overstory", _eng(Overstory=8, The_overstory=2), "The Overstory", "The Overstory"),                       # Open Library's own title has it
+    ("Thursday Murder Club", _eng(Thursday_Murder_Club=4, The_Thursday_Murder_Club=3), None, "The Thursday Murder Club"),
+    ("The Case-Book of Sherlock Holmes", _eng(Casebook_of_Sherlock_Holmes=79), None, None),                    # a hyphen is no other title
+    ("The Dark Knight returns", _eng(Batman=9, **{"Batman, the Dark Knight Returns": 4}), None, None),
+    ("Братья Карамазовы", _eng(Brothers_Karamazov=5, The_brothers_Karamazov=12), None, "The Brothers Karamazov"),
+    ("How to Get Rich", _eng(Trump=23), "How to Get Rich", None),                                               # a brand is not the title
+    ("Wings of Fire", _eng(Darkstalker=4), "Darkstalker", "Darkstalker"),
+    ("Rayuela", _eng(Hopscotch=6), "Rayuela", "Hopscotch"),
+    ("Novels (One / Two / Three)", _eng(One=4), None, None),
+])
+def test_a_title_is_changed_only_on_good_evidence(rules, ours, editions, work_title, wanted):
+    assert rules.title_correction(ours, editions, work_title)[0] == wanted
+
+
+def test_title_case_raises_first_letters_only(rules):
+    assert rules.title_case("the art of war: a new translation") == "The Art of War: A New Translation"
+    assert rules.title_case("Tales from a Not-So-Glam TV Star") == "Tales from a Not-So-Glam TV Star"
+
+
+def _credit(lang, *keys, **more):
+    return {"title": "T", "languages": [{"key": f"/languages/{lang}"}], "authors": [{"key": f"/authors/{k}"} for k in keys], **more}
+
+
+@pytest.mark.parametrize("extra,kept", [
+    ([_credit("fre", "A", "B")], False),                                                                   # one translation: its translator
+    ([_credit("fre", "A", "B"), _credit("ger", "A", "B")], True),                                          # two languages: a co-author
+    ([_credit("fre", "A", "B"), _credit("eng", "A", by_statement="William Gibson and Bruce Sterling.")], True),
+    ([_credit("fre", "A", "B"), _credit("eng", "A", contributions=["Sterling, Bruce"])], True),
+])
+def test_a_co_author_the_english_credits_leave_out_is_not_taken_for_a_translator(rules, extra, kept):
+    linked = [{"key": "/authors/A", "name": "William Gibson"}, {"key": "/authors/B", "name": "Bruce Sterling"}]
+    verdict = rules.uncredited_authors([_credit("eng", "A")] * 6 + extra, {"author_key": ["A", "B"]}, linked)
+    assert (len(verdict.keep) == 2) is kept

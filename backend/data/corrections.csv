@@ -1,5 +1,6 @@
 source_id,field,value,was
 /works/OL17360811W,add_author,/authors/OL23919A,J. K. Rowling
+/works/OL2023849W,add_author,/authors/OL37887A,Margret Rey
 /authors/OL128213A,author_name,Viktor E. Frankl,Viktor Emil Frankl
 /authors/OL1774A,author_name,Valmiki,Vālmīki
 /authors/OL182660A,author_name,Arkady Strugatsky,Аркадий Стругацкий
@@ -29,20 +30,33 @@ source_id,field,value,was
 /works/OL18139176W,drop_author,/authors/OL15354929A,Orah Danḳner
 /works/OL18199565W,drop_author,/authors/OL10335428A,KARINE SUHARD - GUIE
 /works/OL1898309W,drop_author,/authors/OL384898A,Simon Mugford
+/works/OL19669285W,drop_author,Dennis Boutsikaris,Dennis Boutsikaris
 /works/OL20019347W,drop_author,/authors/OL7524457A,川口俊和
 /works/OL20029303W,drop_author,/authors/OL8597581A,Ludivine Bouton-Kelly
 /works/OL20126964W,drop_author,/authors/OL16013081A,Gai Herling
 /works/OL20150260W,drop_author,/authors/OL15020935A,Katia Benovich
+/works/OL20422812W,drop_author,/authors/OL7920548A,Adjoa Andoh
 /works/OL20639427W,drop_author,/authors/OL12044473A,Yaʻel Akhmon
 /works/OL20657486W,drop_author,/authors/OL9346428A,Carlos Ramos Malavé
+/works/OL21680947W,drop_author,/authors/OL9160602A,Simon Saito
 /works/OL22017172W,drop_author,/authors/OL3100110A,Jose Garibaldi
 /works/OL23746568W,drop_author,/authors/OL12566445A,Andrea Hernández González
+/works/OL24355843W,drop_author,/authors/OL8368520A,Alanis Morissette
+/works/OL2465682W,drop_author,/authors/OL19610A,Lucius Shepard
+/works/OL24920891W,drop_author,/authors/OL8925593A,Renee Dorian
 /works/OL261169W,drop_author,/authors/OL2624130A,Rik Mayall
 /works/OL2626638W,drop_author,/authors/OL10818155A,Волтер Майкл Міллер-молодший
+/works/OL263271W,drop_author,/authors/OL2710922A,Phil Parks
 /works/OL26443093W,drop_author,/authors/OL192809A,Michel Pagel
 /works/OL26510971W,drop_author,/authors/OL9236425A,Anton Hur
+/works/OL26599673W,drop_author,/authors/OL9958933A,Alexandre Gombau Arnau
+/works/OL2670211W,drop_author,/authors/OL2801780A,Anne Collins
+/works/OL26841W,drop_author,/authors/OL2865744A,Simon Prebble
+/works/OL2709370W,drop_author,/authors/OL9118354A,Aurora Ballester
+/works/OL2752731W,drop_author,/authors/OL3226102A,Ma. Francisca Mayobre
 /works/OL3171087W,drop_author,/authors/OL2865699A,Bernadette Dunne
 /works/OL3295030W,drop_author,/authors/OL7463233A,David Chandler
+/works/OL3296480W,drop_author,/authors/OL9560993A,Sébastien Marty
 /works/OL3335245W,drop_author,/authors/OL7766520A,Shao jia yun
 /works/OL3368231W,drop_author,/authors/OL8448154A,Kjell Hill Silverstein
 /works/OL3486275W,drop_author,/authors/OL581744A,James C. Collins
@@ -50,6 +64,7 @@ source_id,field,value,was
 /works/OL42770100W,drop_author,Liam Fay,Liam Fay
 /works/OL547372W,drop_author,/authors/OL2628636A,Teresa Mlawer
 /works/OL5819456W,drop_author,/authors/OL13164169A,Alexandra Ernst
+/works/OL7944812W,drop_author,/authors/OL9945336A,Blanca Ribera de Madariaga
 /works/OL8479867W,drop_author,/authors/OL9118672A,Marc Simonetti
 /works/OL9290241W,drop_author,/authors/OL3056495A,Don Leslie
 /works/OL98454W,drop_author,/authors/OL8741603A,Martí Sales Sariola
@@ -274,11 +289,13 @@ source_id,field,value,was
 /works/OL1230631W,title,The Fall,La chute
 /works/OL1230715W,title,The Plague,La Peste
 /works/OL1268413W,title,Man's Search for Meaning,... Trotzdem Ja zum Leben sagen
+/works/OL137445W,title,Fer-de-Lance,Nero Wolfe:Fer De Lance
 /works/OL14856842W,title,Night,La Nuit
 /works/OL15110516W,title,Diary of a Wimpy Kid: Rodrick Rules,"Diary of a Wimpy Kid, Rodrick Rules"
 /works/OL151515W,title,Poetics,La Poetica
 /works/OL15192743W,title,Diary of a Wimpy Kid: The Ugly Truth,The Ugly Truth
 /works/OL1527356W,title,The Adventures of Pinocchio,Le avventure di Pinocchio
+/works/OL15692719W,title,The Antichrist,Ecce homo
 /works/OL15936512W,title,Ready Player One,Player one
 /works/OL16224122W,title,Diary of a Wimpy Kid: Cabin Fever,Cabin Fever
 /works/OL16325201W,title,Insurgent,Insurgent Movie Tie-in Edition
@@ -295,7 +312,9 @@ source_id,field,value,was
 /works/OL17710050W,title,The Dark Prophecy,Dark Prophecy
 /works/OL17793648W,title,Five Nights at Freddy's: The Silver Eyes,Silver Eyes
 /works/OL17817705W,title,The Ship of the Dead,Magnus Chase
+/works/OL1833873W,title,The Mystery of the Yellow Room,Le Mystère de la Chambre Jaune
 /works/OL1833989W,title,The Phantom of the Opera,Le fantôme de l'opéra
+/works/OL19657298W,title,Thrawn: Alliances,"Alliances: Thrawn, Book 2"
 /works/OL20019347W,title,Before the Coffee Gets Cold,Coffee Ga Samenai Uchi Ni
 /works/OL20465177W,title,Diary of a Wimpy Kid: Wrecking Ball,Diary of a Wimpy Kid
 /works/OL2056818W,title,The Complete Maus,Maus I
@@ -304,8 +323,10 @@ source_id,field,value,was
 /works/OL20883297W,title,Klara and the Sun,Klara and the Sun * Christmas EDI
 /works/OL20890488W,title,Diary of a Wimpy Kid: The Deep End,Diary o a Wimpy Wean : Up Tae the Oxters : Diary of a Wimpy Kid
 /works/OL21208765W,title,"The Boy, the Mole, the Fox and the Horse","Boy, the Horse, the Fox and the Mole"
+/works/OL2163690W,title,The Hitchhiker's Guide to the Galaxy: A Trilogy in Four Parts,"Novels (Hitch Hiker's Guide to the Galaxy / Restaurant at the End of the Universe / Life, the Universe and Everything / So Long, and Thanks for All the Fish)"
 /works/OL2163706W,title,The Ultimate Hitchhiker's Guide to the Galaxy,"Works (Hitch Hiker's Guide to the Galaxy / Restaurant at the End of the Universe / Life, the Universe and Everything / So Long, and Thanks for All the Fish / Mostly Harmless / Young Zaphod Plays it Safe)"
 /works/OL2271589W,title,The Neverending Story,Die unendliche Geschichte
+/works/OL2383558W,title,Nicholas,Le petit Nicolas
 /works/OL24617382W,title,Diary of a Wimpy Kid: Big Shot,Diary of a Wimpy Kid #16 Big Shot
 /works/OL25455333W,title,The Lords of Easy Money,Lords of Easy Money
 /works/OL257746W,title,The Eyes of Darkness,Eyes of Darkness
@@ -337,6 +358,7 @@ source_id,field,value,was
 /works/OL628450W,title,Das Kapital,The people's Marx
 /works/OL629052W,title,The Communist Manifesto,Manifest der Kommunistischen Partei
 /works/OL63073W,title,The Old Man and the Sea,Der alte Mann und das Meer
+/works/OL7180368W,title,The Decameron,Decamerone
 /works/OL731644W,title,Atlas Shrugged,Atlas Shrugged (Centennial Ed. HC)
 /works/OL76827W,title,The Wealth of Nations,An inquiry into the nature and causes of the wealth of nations.
 /works/OL796465W,title,The Alchemist,Alchemik

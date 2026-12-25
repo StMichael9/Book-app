@@ -349,15 +349,29 @@ def author_links(work: dict | None, editions: list | None, doc: dict | None, lin
 
 CREDIT_MIN = 3                  # English editions that name their authors, before their silence about someone means anything
 CREDIT_LEAD = 0.5               # ... and the leading author must be named on at least this share of them (else the credits are patchy)
-NEVER_MIN = 8                   # someone no edition at all names goes only with this many English credits to go by
 _PICTURES = re.compile(r"comic|graphic novel|picture book|pictorial|illustrat|juvenile|children|cartoon|manga|board book", re.IGNORECASE)
+
+
+def _named_as_author(name: str, key: str, editions: list, contributions: bool = True) -> bool:
+    """Signs of a real co-author that the author field of the English editions left out: the title-page statement or the contributions name
+    them, or translations into two languages credit them (a translator works in one)."""
+    tokens = set(cleaner.name_tokens(name))
+    languages = {str(lang.get("key")) for e in editions if any(_author_key(a) == key for a in e.get("authors") or [])
+                 for lang in e.get("languages") or [] if isinstance(lang, dict)}
+    if len(languages) >= 2:
+        return True
+    for edition in editions:
+        said = [edition.get("by_statement"), edition.get("subtitle"), *((edition.get("contributions") or []) if contributions else [])]
+        if tokens and any(tokens <= set(cleaner.name_tokens(x)) for x in said if isinstance(x, str)):
+            return True
+    return False
 
 
 def uncredited_authors(editions: list | None, doc: dict | None, linked: list[dict]) -> AuthorVerdict:
     """Sort a book's linked authors by who its English editions credit. Open Library's work record lists translators beside the author
     (Normal People: Sally Rooney, Katia Benovich), but only the translated editions name them. Dropped: someone no English edition names
-    and a translation does, or whom the editions credit in another role, or whom no edition names at all when many English ones name the
-    author. A co-author is named on English editions; a picture book's illustrator, or the author's name in another script, stays."""
+    and a translation does, or whom the editions credit in another role. Someone no edition names at all stays, for review: Andrew Grant
+    really wrote No Plan B with Lee Child. A co-author is named on English editions; a picture book's illustrator, or the author's name in another script, stays."""
     verdict = AuthorVerdict(keep=list(linked))
     credits = [(_is_english(e), {_author_key(a) for a in e["authors"]}) for e in editions or [] if e.get("authors")]
     english = [keys for is_eng, keys in credits if is_eng]
@@ -374,7 +388,9 @@ def uncredited_authors(editions: list | None, doc: dict | None, linked: list[dic
         return verdict
     lead_name, roles = lead.get("name") or "", contributors(editions)
     latin = lambda name: any(c.isascii() and c.isalpha() for c in name)
-    pictures = bool(_PICTURES.search(" | ".join(x for x in (doc or {}).get("subject") or [] if isinstance(x, str))))
+    subjects = " | ".join(x for x in (doc or {}).get("subject") or [] if isinstance(x, str))
+    comics = bool(re.search(r"comic|graphic novel|manga", subjects, re.IGNORECASE))
+    pictures = bool(_PICTURES.search(subjects))
     first = next((_author_key({"key": k}) for k in (doc or {}).get("author_key") or []), None)    # the work's first-listed author always stays
     keep = []
     for link in linked:
@@ -388,14 +404,19 @@ def uncredited_authors(editions: list | None, doc: dict | None, linked: list[dic
             continue
         role = next((r for who, r in roles.items() if cleaner.same_person(name, who) or cleaner.same_person(who, name)), None)
         translated = any(link["key"] in keys for is_eng, keys in credits if not is_eng)
+        if role in (None, "narrator") and _named_as_author(name, link["key"], editions or [], contributions=role is None):
+            keep.append(link)                                       # Bruce Sterling on The Difference Engine: patchy author fields, not a translator
+            verdict.review = True
+            continue
         if role == "illustrator" and pictures:
             keep.append(link)
+        elif translated and not role and comics:                    # a comic's artist is a co-author, and often badly credited
+            keep.append(link)
+            verdict.review = True
         elif role:
             verdict.drop.append((link, role))
         elif translated:
             verdict.drop.append((link, "translation_only"))
-        elif len(english) >= NEVER_MIN and share >= 0.8 and not pictures:
-            verdict.drop.append((link, "never_credited"))
         else:
             keep.append(link)
             verdict.review = True
@@ -500,31 +521,57 @@ def english_title(work: dict | None, editions: list | None, doc: dict | None) ->
 TITLE_USED = 3                  # this many English editions with our title ...
 TITLE_USED_SHARE = 0.15         # ... or this share of the leading title's count, and ours is a title the book really goes by
 TITLE_MIN = 3                   # fewer English editions than this under the leading title are too thin to rename a book on
+ARTICLE_SHARE = 0.3             # "The" is added to our title when this share of the editions print it, or Open Library's own title has it
 _IN_LANGUAGE = re.compile(r"\s+in\s+[A-Z][a-z]+(\s*\([^)]*\))?\s*$")            # "The Fault in Our Stars in Vietnamese (Khi loi ...)"
+_SMALL_WORDS = frozenset("a an and as at but by for from in into nor of on or per the to upon via vs with de du la van von".split())
 
 
-def title_correction(ours: str | None, editions: list | None) -> tuple[str | None, str]:
+_PLAIN_ENGLISH = frozenset("the of and to how book for with my is you your".split())
+
+
+def title_case(title: str) -> str:
+    """Library-style lower case ("The brothers Karamazov") as a book cover prints it. Only first letters are raised, never lowered."""
+    words = title.split(" ")
+    return " ".join(w if not w[:1].islower() or (0 < i < len(words) - 1 and w.strip(",;:").lower() in _SMALL_WORDS and not words[i - 1].endswith(":"))
+                    else w[0].upper() + w[1:] for i, w in enumerate(words))
+
+
+def title_correction(ours: str | None, editions: list | None, work_title: str | None = None) -> tuple[str | None, str]:
     """(the title a held book should carry, why), or (None, why it stays). Ours stays when English editions really use it, when it is the
-    leading title with or without a subtitle, and whenever the editions do not agree on one (uncertain means unchanged)."""
+    leading title with or without a subtitle, and whenever the editions do not agree on one (uncertain means unchanged).
+    `work_title`: Open Library's own title for the work, which settles a missing "The"."""
     ours = " ".join((ours or "").split())
     leading = english_title(None, editions, None)
     if not leading:
         return None, "no_english_title"
-    used = Counter(_article_free(_EDITION_NOISE.sub("", str(e.get("title") or ""))) for e in editions or [] if _is_english(e))
+    if ours.count(" / ") > 1:
+        return None, "omnibus"
+    titles = [_EDITION_NOISE.sub("", " ".join(str(e.get("title") or "").split())).strip(" ,;:.") for e in editions or [] if _is_english(e)]
+    used = Counter(map(_article_free, titles))
     lead_key, our_key = _article_free(leading), _article_free(_EDITION_NOISE.sub("", ours))
-    if our_key == lead_key:
-        if _ARTICLE.match(leading) and not re.search(r"\b(the|a|an)\s*$", ours, re.IGNORECASE) and not _ARTICLE.match(ours):
-            return leading, "missing_article"
+    if our_key.replace(" ", "") == lead_key.replace(" ", ""):                   # "Case-Book" and "Casebook" are one title
+        if not _ARTICLE.match(leading) or _ARTICLE.match(ours) or re.search(r"\b(the|a|an)\s*$", ours, re.IGNORECASE):
+            return None, "agrees"
+        share = sum(bool(_ARTICLE.match(t)) for t in titles if _article_free(t) == lead_key) / max(1, used[lead_key])
+        known = _article_free(work_title or "") == lead_key and bool(_ARTICLE.match(work_title or ""))
+        if known or (share >= ARTICLE_SHARE and " " in lead_key):               # "The Physics", "The Utopia": not for a one-word title
+            return title_case(leading), "missing_article"
         return None, "agrees"
     if used[lead_key] < TITLE_MIN:
         return None, "thin_evidence"
     if _article_free(_IN_LANGUAGE.sub("", ours)) == lead_key:
-        return leading, "translation_label"
+        return title_case(leading), "translation_label"
     if (our_key + " ").startswith(lead_key + " ") or (lead_key + " ").startswith(our_key + " ") and our_key:
         return None, "subtitle"
     if used[our_key] >= TITLE_USED or used[our_key] >= max(2, TITLE_USED_SHARE * used[lead_key]):
         return None, "also_used"
-    return leading, "english_editions"
+    if our_key and sum(f" {our_key} " in f" {_article_free(t)} " for t in titles) >= 2:
+        return None, "also_used"                                                # "Batman: The Dark Knight Returns" holds our title
+    if " " not in lead_key and _article_free(work_title or "") != lead_key and _PLAIN_ENGLISH & set(cleaner.name_tokens(ours)):
+        return None, "one_word_title"                                           # "Trump" for How to Get Rich: the brand, not the book
+    if ours.startswith("The ") and not _ARTICLE.match(leading) and our_key.split()[:1] == lead_key.split()[:1]:
+        leading = f"The {leading}"
+    return title_case(leading), "english_editions"
 
 
 def is_retelling(candidate: dict, famous: list[dict]) -> dict | None:

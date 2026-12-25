@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -84,13 +85,28 @@ def _title(book, doc: dict | None, editions: list | None) -> tuple[str | None, s
     shown = _shown_title(book)
     if shown != book.title and not looks_non_english(shown):
         return None, "shown_in_english"                # Crime and Punishment with its Russian title underneath: as designed
-    return book_rules.title_correction(book.title, editions)
+    return book_rules.title_correction(book.title, editions, (doc or {}).get("title"))
+
+
+_NOT_A_WRITER = re.compile(r"\b(conference|workshop|symposium|colloquium|seminar|congress|meeting|summer school|project|various|staff|"
+                           r"publishing|publications?|press|group)\b|\d", re.IGNORECASE)
+
+
+def credible_author(name: str | None) -> str | None:
+    """The name to show for a book that has no author, or None when Open Library only names an event or a publisher."""
+    name = re.sub(r"\s*\((?:b\.\s*|ca\.\s*)?\d{4}[^)]*\)|,?\s*(?:b\.|d\.)?\s*\d{4}-?(?:\d{4})?\s*$|,\s*\d\w*\s+edition$", "", name or "", flags=re.IGNORECASE).strip(" ,")
+    if inverted := re.fullmatch(r"([^,]+),\s*([^,]+?)\.?", name):
+        name = f"{inverted[2]} {inverted[1]}"
+    if name == "Anonymous":
+        return name
+    name = cleaner.clean_author_name(name)
+    return None if not cleaner.name_tokens(name) or _NOT_A_WRITER.search(name) else name
 
 
 def _authors(book, doc: dict | None, editions: list | None) -> tuple[list[dict] | None, str]:
     if not book.authors:
         keys, names = (doc or {}).get("author_key") or [], (doc or {}).get("author_name") or []
-        found = [{"key": f"/authors/{k}", "name": n} for k, n in zip(keys, names) if k and cleaner.name_tokens(n)][:1]
+        found = [{"key": f"/authors/{k}", "name": name} for k, n in zip(keys, names) if k and (name := credible_author(n))][:1]
         return (found, "from_open_library") if found else (None, "no_author_known")
     if len(book.authors) < 2 or editions is None:
         return None, "one_author" if len(book.authors) == 1 else "not_checked"
@@ -141,7 +157,7 @@ def plan_corrections(books, docs: dict, editions: dict, hand: dict[str, list[dic
             held = {a["key"] for a in book.authors}
             names = dict(zip((f"/authors/{k}" for k in (doc or {}).get("author_key") or []), (doc or {}).get("author_name") or []))
             keep += [{"key": k, "name": names.get(k, k)} for k in by["add_author"] if k not in held]
-            if len(keep) != len(book.authors) or by["add_author"]:
+            if {a.get("key") or a["id"] for a in keep} != {a["id"] for a in book.authors}:        # "add" a held author: the rules leave them
                 add(book, "authors", sorted(a["id"] for a in book.authors), keep, "by_hand")
         else:
             keep, why = _authors(book, doc, eds)

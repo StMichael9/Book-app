@@ -398,7 +398,7 @@ def settle_names(work: dict, timeout: float | None = None) -> dict:
     except OpenLibraryUnavailable:
         editions = []
     if differs or looks_non_english(title):
-        if better := book_rules.title_correction(title, editions)[0]:
+        if better := book_rules.title_correction(title, editions, title)[0]:
             work["edition_titles"] = [better]
         elif not looks_non_english(title):
             work["edition_titles"] = []                             # the gate then keeps the work's own title

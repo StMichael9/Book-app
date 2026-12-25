@@ -232,3 +232,13 @@ def test_the_change_file_is_applied_whole_or_not_at_all(world, monkeypatch):
     with engine.begin() as conn:                                                # a second run changes nothing
         again = catalogue_clean.apply_changes(conn, changes)
     assert (again["corrected"], again.get("deleted", 0), again["popularity_refreshed"]) == (0, 0, 0)
+
+
+@pytest.mark.parametrize("name,wanted", [
+    ("MacDonald, Margaret Read.", "Margaret Read MacDonald"), ("Paul Davis (1981-)", "Paul Davis"), ("Knapp, Caroline, d.2002", "Caroline Knapp"),
+    ("Peter S. Rose, 3rd edition", "Peter S. Rose"), ("Anonymous", "Anonymous"), ("John House", "John House"),
+    ("ICVS 2001 (2001 Vancouver, B.C.)", None), ("International Conference, ITS (4th 1998 San Antonio, Tex.)", None), ("Various", None),
+    ("DK Publishing", None), ("", None),
+])
+def test_only_a_person_or_a_real_body_becomes_the_missing_author(total, name, wanted):
+    assert total.credible_author(name) == wanted
