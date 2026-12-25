@@ -42,7 +42,8 @@ _ADULT_FICTION = frozenset({"literary_fiction", "mystery_crime", "thriller", "ro
 _SHORT_FORMS = frozenset({"childrens", "drama", "poetry", "short_stories", "graphic_novels", "humor"})
 _CONFERENCE_WORDS = frozenset("conference workshop symposium congress seminar meeting colloquium convegno proceedings".split())
 _BOX = re.compile(r"box(ed)?[ -]?sets?|gift[ -]?sets?|boxset|collector'?s set|gift (box|pack)|\bset of \d+\b|slipcase", re.IGNORECASE)
-_OMNIBUS = re.compile(r"^works\s*\[|\bomnibus\b|\bcomplete works\b|\bcollected works\b|^works of\b|\bcomplete (novels|stories)\b", re.IGNORECASE)
+_OMNIBUS = re.compile(r"^works\s*\[|\bomnibus\b|\bcomplete works\b|\bcollected works\b|^works of\b|\bcomplete (novels|stories)\b|"
+                      r"\([^()]+ / [^()]+\)$|\s/\s.*\s/\s", re.IGNORECASE)            # "Novels (Congo / Jurassic Park)", "A / B / C"
 _TOY = re.compile(r"(finger|hand|glove|stick) puppets?|puppet book|\btoy book\b|\bbath book\b", re.IGNORECASE)
 _STUDY = re.compile(r"sparknotes|cliffsnotes|cliffs notes|study guide|summary of|workbook for|\bgcse\b.*\bguide\b", re.IGNORECASE)
 _PROCEEDINGS = re.compile(r"^proceedings\b|\bproceedings of the\b|\bconference proceedings\b", re.IGNORECASE)
@@ -139,6 +140,29 @@ def work_year(work: dict | None, editions: list | None, doc: dict | None) -> Fac
     return Fact(None, False, "uncorroborated", suggestion=cluster)
 
 
+LONE_RUN = 3                    # a lone first date gives way when this many editions appear within two years of the next one ...
+LONE_RUN_OLD = 4                # ... or this many in the next year alone, for an older book: its one early edition is often the real one
+LONE_GAP_OLD = 3
+
+
+def lone_first_year(year: int | None, editions: list | None) -> int | None:
+    """The year a book really appeared when only ONE edition carries `year` and the next date starts a run of editions (The Invisible Life of
+    Addie LaRue: one "2015", then ten in 2020), else None. Needs the work's own editions. Two editions with the first date settle it as real,
+    and so does a trickle after it (Pebble in the Sky: 1950, 1953, 1957). A lone bare decade (2000, 1920) gives way to any later date
+    five years on once three editions follow."""
+    dated = Counter(y[0] for e in editions or [] if (y := _edition_years([e])) and FIRST_YEAR <= y[0] <= LAST_YEAR)
+    later = sorted(y for y in dated if y > (year or 0))
+    if not year or not later or dated[year] > 1 or any(y < year for y in dated):
+        return None
+    following, gap = later[0], later[0] - year
+    if year % 10 == 0 and (year % 100 == 0 or year < STRAY_SINCE) and gap >= 5 and sum(dated[y] for y in later) >= LONE_RUN:
+        return following
+    if year >= STRAY_SINCE:
+        run = sum(dated[y] for y in later if y <= following + 2)
+        return following if gap >= 2 and dated[following] >= 2 and run >= LONE_RUN else None
+    return following if gap >= LONE_GAP_OLD and dated[following] >= LONE_RUN_OLD else None
+
+
 STRAY_GAP = 5                   # no edition for this many years after the first date, then ...
 STRAY_LATER = 3                 # ... editions in this many different years: the first date may be a misdated record
 STRAY_SINCE = 1990              # a lone early edition of an older book is often the real first one
@@ -179,6 +203,8 @@ def new_book_year(work: dict | None, editions: list | None, doc: dict | None) ->
     (a recent book with few editions), the search document's `first_publish_year` if plausible; never the work record's own date."""
     fact = work_year(work, editions, doc)
     candidate = _int((doc or {}).get("first_publish_year"))
+    if real := lone_first_year(candidate, editions):
+        return real
     if editions and stray_suspect(candidate, doc):
         if real := stray_year(candidate, editions, doc):
             return real

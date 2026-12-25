@@ -5,7 +5,7 @@ runner. Neon is touched twice: a quick read-only copy at the start, and one load
 
     python -m data.stage_batch watermark --db LOCAL_URL --out watermark.json
     python -m data.stage_batch export    --db LOCAL_URL --watermark watermark.json --out batch.json --report report.md
-    python -m data.stage_batch load      --db TARGET_URL --batch batch.json [--max-mb 512] [--dry-run]
+    python -m data.stage_batch load      --db TARGET_URL --batch batch.json [--fixes fixes.json.gz] [--max-mb 512] [--dry-run]
 
 A batch is self-contained: each book carries its authors (by Open Library key, or name only), its edition and ISBNs, and its
 tags by (name, type). Loading never reuses staged ids, so books readers add to production in the meantime can't collide; a book
@@ -14,10 +14,13 @@ whose work key production already holds is skipped.
 from __future__ import annotations
 
 import argparse
+import gzip
+import hashlib
 import json
 import logging
 from collections import Counter
 from datetime import datetime, timezone
+from pathlib import Path
 
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Connection
@@ -105,6 +108,40 @@ def report(records: list[dict], mark: dict, size_after: int, import_report: dict
     for name in sorted(by_genre):
         lines.append(f"**{name}:** " + "; ".join(f"{r['title']} ({r['published_year']})" for r in by_genre[name]))
     return "\n".join(lines) + "\n"
+
+
+FIXABLE = {"title": 1, "description": 2, "published_year": 4, "page_count": 32, "authors": 0, "genres": 0}          # field: its "Open Library manages this" bit
+
+
+def read_fixes(path: str) -> dict:
+    """The approved fixes to a batch. The checksum goes into the run log: it shows which file was used."""
+    raw = Path(path).read_bytes()
+    print("fixes file sha256", hashlib.sha256(raw).hexdigest())
+    return json.loads(gzip.decompress(raw) if path.endswith(".gz") else raw)
+
+
+def apply_fixes(records: list[dict], fixes: dict) -> tuple[list[dict], dict]:
+    """The batch with the approved fixes: {"skip": [work keys left out], "set": {work key: {field: value}}}. A fixed field stops being
+    managed by Open Library, so a later refresh can't bring the mistake back. A fix for a book the batch doesn't hold, or for a field
+    nobody approved, stops the load: the two files don't belong together."""
+    skip, changes = set(fixes.get("skip", [])), fixes.get("set", {})
+    if stray := (skip | set(changes)) - {r["source_id"] for r in records}:
+        raise ValueError(f"{len(stray)} fixes are for books this batch doesn't hold")
+    if unknown := {f for c in changes.values() for f in c} - set(FIXABLE):
+        raise ValueError(f"unknown fields in the fixes: {sorted(unknown)}")
+    out, counts = [], Counter(skipped=len(skip))
+    for record in records:
+        if record["source_id"] in skip:
+            continue
+        change = dict(changes.get(record["source_id"], {}))
+        bits = record["source_managed_fields"] or 0
+        for field in change:
+            bits &= ~FIXABLE[field]
+            counts[f"fixed_{field}"] += 1
+        if "genres" in change:
+            change["tags"] = [t for t in record["tags"] if t[1] != "genre"] + [[name, "genre"] for name in change.pop("genres")]
+        out.append({**record, **change, "source_managed_fields": bits})
+    return out, dict(counts)
 
 
 _STAGE_DDL = """
@@ -203,6 +240,7 @@ def main() -> None:
     e.add_argument("--out", required=True); e.add_argument("--report", required=True); e.add_argument("--import-report")
     lo = sub.add_parser("load"); lo.add_argument("--db", required=True); lo.add_argument("--batch", required=True)
     lo.add_argument("--max-mb", type=float, default=MAX_DATABASE_MB); lo.add_argument("--dry-run", action="store_true")
+    lo.add_argument("--fixes", help="approved fixes to this batch (.json or .json.gz)")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     engine = create_engine(args.db, pool_pre_ping=True)
@@ -235,6 +273,9 @@ def main() -> None:
                 batch = json.load(handle)
             if batch.get("version") != BATCH_VERSION:
                 parser.error("unknown batch version")
+            if args.fixes:
+                batch["books"], fixed = apply_fixes(batch["books"], read_fixes(args.fixes))
+                print("fixes:", fixed)
             with engine.connect() as conn:
                 trans = conn.begin()
                 try:

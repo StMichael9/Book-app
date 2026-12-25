@@ -59,3 +59,19 @@ def test_slashes_in_ordinary_prose_are_not_a_contents_list():
     long = ("He lived in the town / the village / the hamlet by the river, where the people were kind and the winters long and "
             "dark, and nobody remembered a time before the mill.")
     assert cleaner.clean_description(long) == long
+
+
+def test_shelf_notes_editor_notes_pirate_links_and_chatter_are_not_descriptions():
+    for text in ("xii, 111 p. : 26 cm", "340 pages ; 22 cm.840L Lexile", "1 volume (unpaged) ; 22 cm", "xxi, 761 pages ; 26 cm",
+                 "This is a duplicate. Please update your lists. See", "https://archive.org/details/ElMundoSeLibertaH.G.Wells",
+                 "Download on http://www.example.net/audio-book-The-Toyota-Way-torrent.html", "missing pages xiv and xv",
+                 "its amazing (: i love it.", "It's a good book if your into adventure.", "Hey everyone! My mom just had a baby!"):
+        assert cleaner.clean_description(text) is None, text
+
+
+def test_real_blurbs_that_look_a_little_like_them_are_kept():
+    for text in ("A fence 30 pages long and 12 cm high is the start of this odd and lovely story about two boys and their dog.",
+                 "The duplicate key opens a door in the cellar, and the brothers find a room that nobody has seen for years.",
+                 "I loved it from the first day, says the old gardener of the house by the sea, and this is the story of the house, of the "
+                 "family that built it and of the summer in which it was lost to the bank, the sea and the long war that followed it."):
+        assert cleaner.clean_description(text) == text, text

@@ -410,3 +410,30 @@ def test_a_stray_first_date_gives_way_to_the_real_one(rules, year, dates, editio
     ("Beautiful Signed Letters", "Beautiful Signed Letters")])
 def test_packaging_and_library_notes_are_not_part_of_a_title(rules, raw, wanted):
     assert rules.tidy_title(raw) == wanted
+
+
+def _dated(**years):
+    return [{"publish_date": f"May {y[1:]}"} for y, n in years.items() for _ in range(n)]
+
+
+@pytest.mark.parametrize("year, editions, real", [
+    (2001, _dated(y2001=1, y2014=8, y2015=5), 2014),                             # The Blood of Olympus: one stray record
+    (1900, _dated(y1900=1, y2014=1, y2015=2), 2014),                             # Leaders Eat Last: a placeholder century
+    (1920, _dated(y1920=1, y1939=1, y1952=1, y1958=2), 1939),                    # Madeline: a placeholder decade
+    (1967, _dated(y1967=1, y1980=6, y1981=2), 1980),                             # The Twits
+    (1950, _dated(y1950=1, y1953=1, y1957=1, y1970=5), None),                    # Pebble in the Sky: a trickle after a real first edition
+    (1999, _dated(y1999=1, y2000=1, y2019=4), None),                             # The Pragmatic Programmer
+    (1999, _dated(y1999=2, y2004=9), None),                                      # two editions carry the date
+    (2010, _dated(y2010=1, y2011=8), None),                                      # a year apart: leave it
+    (2005, _dated(y2005=1), None), (2005, [], None), (None, _dated(y2005=3), None)])
+def test_a_lone_first_date_before_a_run_of_editions_is_not_the_first_year(year, editions, real):
+    from data import book_rules
+    assert book_rules.lone_first_year(year, editions) == real
+
+
+@pytest.mark.parametrize("title, reason", [
+    ("Novels (Congo / Jurassic Park)", "omnibus"), ("The Red Pyramid / The Throne of Fire / The Serpent's Shadow", "omnibus"),
+    ("Borderlands/La Frontera", None), ("Down Under (In a Sunburned Country)", None)])
+def test_several_books_in_one_volume_are_not_a_book(title, reason):
+    from data import book_rules
+    assert book_rules.is_non_book(title) == reason
