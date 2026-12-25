@@ -22,6 +22,16 @@ on:
         required: false
         default: "10"
         type: string
+      change_file:
+        description: "First apply this approved change file (backend/data/approved) to the copy, twice: the second run must change nothing"
+        required: false
+        default: ""
+        type: string
+      keys_file:
+        description: "Add the works in this list (backend/data/approved) instead of searching by year"
+        required: false
+        default: ""
+        type: string
       source_env:
         description: "Which database to copy from"
         required: false
@@ -67,6 +77,8 @@ jobs:
       TARGET_BOOKS: ${{ inputs.target_books }}
       LIMIT: ${{ inputs.limit }}
       SINCE_YEARS: ${{ inputs.since_years }}
+      CHANGE_FILE: ${{ inputs.change_file }}
+      KEYS_FILE: ${{ inputs.keys_file }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -82,6 +94,8 @@ jobs:
           [[ "$TARGET_BOOKS" =~ ^[0-9]{1,7}$ ]] || exit 1
           [[ "$LIMIT" =~ ^[0-9]{1,6}$ ]] || exit 1
           [[ "$SINCE_YEARS" =~ ^[0-9]{1,2}$ ]] || exit 1
+          [[ -z "$CHANGE_FILE" || "$CHANGE_FILE" =~ ^[a-z0-9-]+\.json\.gz$ ]] || exit 1
+          [[ -z "$KEYS_FILE" || "$KEYS_FILE" =~ ^[a-z0-9-]+\.txt$ ]] || exit 1
       - name: Postgres 18 client tools
         run: |
           sudo apt-get install -y postgresql-common >/dev/null
@@ -113,11 +127,20 @@ jobs:
             SELECT setval(pg_get_serial_sequence('editions','id'), (SELECT max(id) FROM editions));
             ANALYZE;"
           rm -f /tmp/catalogue.dump
+      - name: Apply the approved clean-up to the copy, twice
+        if: inputs.change_file != ''
+        run: |
+          mkdir -p /tmp/batch
+          for turn in first second; do
+            python -m data.catalogue_clean apply --db "$STAGE_URL" --changes "data/approved/$CHANGE_FILE" --max-mb 512 \
+              | tee "/tmp/batch/clean-$turn.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
       - name: Mark where the batch starts
         run: python -m data.stage_batch watermark --db "$STAGE_URL" --out /tmp/watermark.json
       - name: Add modern books to the copy
         run: |
-          python -m data.modern_import --limit "$LIMIT" --since-years "$SINCE_YEARS" --target-books "$TARGET_BOOKS" \
+          extra=(); [[ -n "$KEYS_FILE" ]] && extra+=(--keys "data/approved/$KEYS_FILE")
+          python -m data.modern_import --limit "$LIMIT" --since-years "$SINCE_YEARS" --target-books "$TARGET_BOOKS" "${extra[@]}" \
             --report-json /tmp/import.json > /tmp/import.log
           head -c 4000 /tmp/import.log
       - name: Export the batch and its report

@@ -375,7 +375,7 @@ def work_by_key(db: Session, key: str, timeout: float | None = None, doc: dict |
     if doc is None:
         return None
     try:
-        record = ol_get(f"{key}.json", timeout=timeout)
+        record = doc.pop("_record", None) or ol_get(f"{key}.json", timeout=timeout)         # a bulk import reads the records ahead
     except OpenLibraryUnavailable:
         record = None
     return settle_names(work_from_doc(doc, record), timeout)

@@ -66,7 +66,7 @@ def _batches():
 
 
 def top_up(db: Session, limit: int = DEFAULT_LIMIT, dry_run: bool = False, batches=None, cap: int = MAX_LIMIT,
-           picked: list | None = None) -> dict:
+           picked: list | None = None, need_description: bool = False) -> dict:
     """Add up to `limit` new books (at most `cap`). Returns counts; `picked`, if given, collects "Title (year)" per added book."""
     limit = max(1, min(limit, cap))
     report = Counter()
@@ -100,6 +100,8 @@ def top_up(db: Session, limit: int = DEFAULT_LIMIT, dry_run: bool = False, batch
             elif isinstance(verdict, catalogue_gate.Deferred):
                 report["stopped_" + verdict.reason] += 1
                 return dict(report)               # the daily cap or the storage guard: stop, never push past it
+            elif need_description and not verdict.work.get("description"):
+                report["no_description"] += 1
             else:
                 report["added"] += 1
                 if picked is not None:

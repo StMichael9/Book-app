@@ -26,8 +26,11 @@ Apply is idempotent: ids that are already gone, years already earlier and fields
 from __future__ import annotations
 
 import argparse
+import gzip
+import hashlib
 import json
 import logging
+from pathlib import Path
 import re
 import statistics
 from collections import Counter, defaultdict
@@ -440,6 +443,13 @@ def _values(rows: list[tuple]) -> str:
     return ",".join("(" + ",".join(str(int(v)) if isinstance(v, int) else "NULL" for v in row) + ")" for row in rows)
 
 
+def read_changes(path: str) -> dict:
+    """A change file, plain or gzipped. Its checksum is printed: the run log shows it is the very file that was approved."""
+    raw = Path(path).read_bytes()
+    print("change file sha256", hashlib.sha256(raw).hexdigest())
+    return json.loads(gzip.decompress(raw) if path.endswith(".gz") else raw)
+
+
 def _famous_books(conn: Connection) -> dict:
     from data import catalogue_audit
     with Session(bind=conn) as db:
@@ -672,7 +682,7 @@ def main() -> None:
             open(args.report, "w", encoding="utf-8").write(report(plan, float(size_mb), dict(stats)))
             print(json.dumps(plan.facts))
         else:
-            changes = json.load(open(args.changes))
+            changes = read_changes(args.changes)
             with engine.connect() as conn:
                 trans = conn.begin()
                 try:

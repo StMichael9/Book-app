@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import json
 import re
 import sqlite3
@@ -280,12 +281,24 @@ def build(conn: Connection, cache: Cache, shelved: set[int], tag: str, hand: dic
     return changes, facts
 
 
+def pack(changes: dict) -> bytes:
+    """The change file as it goes into the (public) repository: ids, old and new values only. No list of the books that go, by name."""
+    keep = {k: v for k, v in changes.items() if k != "facts"}
+    keep["corrections"] = [{k: v for k, v in c.items() if k not in ("title", "authors")} for c in changes["corrections"]]
+    keep["deletes"] = [{"id": d["id"], "source_id": d["source_id"]} for d in changes["deletes"]]
+    for group in ("merges", "author_merges"):
+        keep[group] = [{"keep": m["keep"], "keep_source": m["keep_source"], "drops": [{"id": d["id"], "source_id": d["source_id"]} for d in m["drops"]]}
+                       for m in changes[group]]
+    return gzip.compress(json.dumps(keep, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), mtime=0)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("plan")
     for name in ("--db", "--cache", "--shelved", "--tag", "--out", "--report"):
         p.add_argument(name, required=True)
+    p.add_argument("--pack", help="also write the file the load job applies (.json.gz)")
     p.add_argument("--descriptions", help='JSON: {work key: {"description": text}}')
     args = parser.parse_args()
     engine = create_engine(args.db)
@@ -295,6 +308,8 @@ def main() -> None:
             changes, facts = build(conn, Cache(args.cache), set(json.loads(Path(args.shelved).read_text())), args.tag, descriptions=descriptions)
             conn.rollback()                             # the copy stays as it was: planning again gives the same file
         Path(args.out).write_text(json.dumps(changes, ensure_ascii=False), encoding="utf-8")
+        if args.pack:
+            Path(args.pack).write_bytes(pack(changes))
         Path(args.report).write_text(json.dumps(facts, ensure_ascii=False, indent=1), encoding="utf-8")
         print(json.dumps({k: v if not isinstance(v, list) else len(v) for k, v in facts.items()}))
     finally:

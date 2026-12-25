@@ -242,3 +242,18 @@ def test_the_change_file_is_applied_whole_or_not_at_all(world, monkeypatch):
 ])
 def test_only_a_person_or_a_real_body_becomes_the_missing_author(total, name, wanted):
     assert total.credible_author(name) == wanted
+
+
+def test_the_packed_file_names_no_deleted_book_and_reads_back(total, tmp_path):
+    from data import catalogue_clean
+    changes = {"version": 1, "tag": "t", "facts": {"x": 1}, "years": [], "popularity": [], "descriptions": [], "popularity_refresh": [],
+               "corrections": [{"book_id": 1, "field": "title", "old": "Alchemik", "new": "The Alchemist", "bits": 1, "title": "Alchemik", "authors": "P C", "why": "w"}],
+               "deletes": [{"id": 9, "source_id": "/works/OL9W", "title": "Unread Book", "reason": "no_readers"}],
+               "merges": [{"keep": 1, "keep_source": "/works/OL1W", "keep_title": "K", "drops": [{"id": 2, "source_id": "/works/OL2W", "title": "D"}]}],
+               "author_merges": []}
+    path = tmp_path / "c.json.gz"
+    path.write_bytes(total.pack(changes))
+    back = catalogue_clean.read_changes(str(path))
+    assert "Unread Book" not in str(back) and back["deletes"] == [{"id": 9, "source_id": "/works/OL9W"}]
+    assert back["corrections"][0]["new"] == "The Alchemist" and back["merges"][0]["drops"] == [{"id": 2, "source_id": "/works/OL2W"}]
+    assert total.pack(changes) == path.read_bytes()                          # the same plan always gives the same file
