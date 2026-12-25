@@ -32,7 +32,7 @@ def book_title(own: str, names: list[str], aliases: list[dict] | None) -> str:
         # The work's own title is messy: the title most editions agree on is a better one.
         title = cleaner.clean_title(own, names, edition_titles) or title
     editions = [{"title": t, "languages": [{"key": "/languages/eng"}]} for t in edition_titles]
-    return book_rules.title_correction(title, editions)[0] or title
+    return book_rules.tidy_title(book_rules.title_correction(title, editions)[0] or title)
 
 
 def _blank(value: object) -> bool:

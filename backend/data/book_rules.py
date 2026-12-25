@@ -576,14 +576,40 @@ def title_case(title: str) -> str:
                     else w[0].upper() + w[1:] for i, w in enumerate(words))
 
 
+# What a shop, a printer or a library adds to a title, never part of the name.
+_PACKAGING = [re.compile(p, re.IGNORECASE) for p in (
+    r"\s*[-,]?\s*\d+[- ]copy\b.*(?:display|dump|dumpbin|pack|floor|counter).*$", r"\s+sneak peek$", r"\s*[-(]\s*signed(?:\s*/.*)?\)?(?:\s*copy)?$",
+    r"\s+cloth signed$", r"\s*\((?:arc|b format|exclusive only)\)\s*", r"\s*-?\s*special launch edition$", r"\s+\w+ haven signature edition$",
+    r"\s*\[(?:paperback|hardcover|spiral-bound)\].*$", r"\s*\[movie tie-in\]$", r"\s*\((?:unabridged|abridged) audio[^)]*\)$", r"\s*:?\s*kindle ebook edition$",
+    r"\s*\((?:steeple hill|harlequin|silhouette)\b[^)]*\)$", r"\s*\[\d+ (?:stories|tales|plays|poems|novels|works)\b[^\]]*\]$", r"^\(tm\)\s*",
+    r"\s*:\s*trim size\b.*$", r"\s*:\s*a novel$")]
+
+
+def tidy_title(title: str | None) -> str:
+    """The title without packaging and library notes ("9-Copy Floor Display", "[12 stories]"), with single spaces and no space before a
+    colon. A title that would be left with nothing but "Works" or "Stories" stays as it is."""
+    plain = " ".join((title or "").split())
+    for pattern in _PACKAGING:
+        plain = pattern.sub("", plain).strip()
+    plain = re.sub(r"^(the) the\b", r"\1", re.sub(r"\s+:\s+", ": ", plain), flags=re.IGNORECASE)
+    words = cleaner.name_tokens(plain)
+    return plain if words and words not in (["works"], ["stories"], ["short", "stories"]) else " ".join((title or "").split())
+
+
+_SERIES_NUMBER = re.compile(r"#\s*\d|\b(?:book|volume|vol\.?|part)\s+\d+\W*$", re.IGNORECASE)
+
+
 def title_correction(ours: str | None, editions: list | None, work_title: str | None = None) -> tuple[str | None, str]:
     """(the title a held book should carry, why), or (None, why it stays). Ours stays when English editions really use it, when it is the
     leading title with or without a subtitle, and whenever the editions do not agree on one (uncertain means unchanged).
     `work_title`: Open Library's own title for the work, which settles a missing "The"."""
     ours = " ".join((ours or "").split())
-    leading = english_title(None, editions, None)
+    leading = " ".join((english_title(None, editions, None) or "").split())
+    leading = re.sub(r"(?<=[^\W\d_]{4})\.$", "", leading)                         # a library's full stop, not "Dr." or "..."
     if not leading:
         return None, "no_english_title"
+    if _SERIES_NUMBER.search(leading):
+        return None, "series_number"                                            # "Gilded Ones #2" for The Merciless Ones
     if ours.count(" / ") > 1:
         return None, "omnibus"
     titles = [_EDITION_NOISE.sub("", " ".join(str(e.get("title") or "").split())).strip(" ,;:.") for e in editions or [] if _is_english(e)]

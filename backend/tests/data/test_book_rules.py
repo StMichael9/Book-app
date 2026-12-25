@@ -348,6 +348,9 @@ def _eng(**titles):
     ("Wings of Fire", _eng(Darkstalker=4), "Darkstalker", "Darkstalker"),
     ("Rayuela", _eng(Hopscotch=6), "Rayuela", "Hopscotch"),
     ("Novels (One / Two / Three)", _eng(One=4), None, None),
+    ("暁の寺", _eng(**{"The Temple of Dawn.": 5}), None, "The Temple of Dawn"),                                   # a library's full stop
+    ("Merciless Ones 9-Copy Display", _eng(**{"Gilded Ones #2": 5}), None, None),                              # a number in a series is no title
+    ("Zombie's Excellent Adventure", _eng(**{"Diary of a Minecraft Zombie Book 17": 5}), None, None),
 ])
 def test_a_title_is_changed_only_on_good_evidence(rules, ours, editions, work_title, wanted):
     assert rules.title_correction(ours, editions, work_title)[0] == wanted
@@ -394,3 +397,16 @@ def test_a_stray_first_date_gives_way_to_the_real_one(rules, year, dates, editio
     assert rules.stray_year(year, editions, doc) == wanted
     if wanted and editions:
         assert rules.new_book_year(None, editions, doc) == wanted                  # the doors use it too
+
+
+@pytest.mark.parametrize("raw,wanted", [
+    ("Instructions for Dancing 9-Copy Floor Display", "Instructions for Dancing"), ("Violent Ward-12 Copy Dump", "Violent Ward"),
+    ("The Adventures of Sherlock Holmes [12 stories]", "The Adventures of Sherlock Holmes"), ("She Who Became the Sun Sneak Peek", "She Who Became the Sun"),
+    ("The Boy from the Woods - Signed / Autographed Copy", "The Boy from the Woods"), ("Scared To Live (SIGNED)", "Scared To Live"),
+    ("The Cruelty [Paperback] [Feb 02, 2017] Scott Bergstrom", "The Cruelty"), ("The The Psychiatric Interview", "The Psychiatric Interview"),
+    ("Man Who Died Twice : (the Thursday Murder Club 2)", "Man Who Died Twice: (the Thursday Murder Club 2)"), ("(TM) The Bourne Sanction", "The Bourne Sanction"),
+    ("Works [37 plays, 6 poems, sonnets]", "Works [37 plays, 6 poems, sonnets]"), ("Signed, Mata Hari", "Signed, Mata Hari"),
+    ("The Awakening [adaptation]", "The Awakening [adaptation]"), ("Copy That", "Copy That"), ("The Displaced", "The Displaced"),
+    ("Beautiful Signed Letters", "Beautiful Signed Letters")])
+def test_packaging_and_library_notes_are_not_part_of_a_title(rules, raw, wanted):
+    assert rules.tidy_title(raw) == wanted

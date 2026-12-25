@@ -272,3 +272,32 @@ def test_the_temporary_indexes_exist_during_the_run_and_never_after_it(world):
         assert there() == 2
         raise RuntimeError("the apply failed")
     assert there() == 0
+
+
+@pytest.mark.parametrize("famous,name,same", [("John Milton", "John Milton", True), ("John Milton", "Giles Milton", False), ("H. G. Wells", "G. G. Wells", False),
+                                              ("Homer", "Homer", True), ("Jerome K. Jerome", "Jerome Klapka Jérôme", True), ("Leo Tolstoy", "Lev Tolstoy", True)])
+def test_a_famous_book_s_facts_go_to_its_author_only(famous, name, same):
+    from data import total_cleanup
+    assert total_cleanup._wrote(famous, name) is same
+
+
+def test_a_classic_hidden_by_mistake_comes_back(world, total, monkeypatch):
+    from data import catalogue_clean
+    old, hidden = world.book("Sense and Sensibility", world.author("Jane Austen")), world.book("The Very Hungry Caterpillar", world.author("Eric Carle"))
+    old_id, hidden_id, key, hidden_key = old.id, hidden.id, f"/works/OL{old.id}999W", hidden.source_id
+    world.db.execute(text("UPDATE books SET source_id = NULL, page_count = NULL, popularity = NULL WHERE id = :i"), {"i": old_id})
+    world.db.execute(text("UPDATE books SET quality_score = 0 WHERE id = :i"), {"i": hidden_id})
+    world.db.commit()
+    engine = world.factory.kw["bind"]
+    with engine.connect() as conn:
+        books = [b for b in conn.execute(total.BOOKS).all() if b.id in (old_id, hidden_id)]
+    line = lambda field, value="": [{"source_id": "", "field": field, "value": value, "was": ""}]
+    shown = total.plan_shown_again(books, {key: {"number_of_pages_median": 352, "readinglog_count": 1369}}, {key: line("adopt", str(old_id)), hidden_key: line("relist")})
+    monkeypatch.setattr(catalogue_clean, "_famous_books", lambda conn: {"passed": 1, "failed": [], "unverified": {"passed": 0, "failed": []}})
+    changes = {"version": 1, "tag": world.tag, "deletes": [], "merges": [], "years": [], "popularity": [], "descriptions": []} | shown
+    with engine.begin() as conn:
+        first = catalogue_clean.apply_changes(conn, changes)
+        listed = dict(conn.execute(text("SELECT id, is_listed FROM books WHERE id = ANY(:i)"), {"i": [old_id, hidden_id]}).all())
+        again = catalogue_clean.apply_changes(conn, changes)
+    assert (first["adopted"], first["relisted"]) == (1, 1) and listed == {old_id: True, hidden_id: True}
+    assert (again["adopted"], again["relisted"]) == (0, 0)

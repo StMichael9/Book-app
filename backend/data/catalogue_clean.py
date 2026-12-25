@@ -39,6 +39,7 @@ from dataclasses import dataclass, field
 
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Connection
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session
 
 from services.search import DERIVATIVE_TITLE
@@ -454,7 +455,9 @@ def temporary_indexes(engine):
     made inside the transaction cannot be used for the rows it has already changed)."""
     def run(sql: str) -> None:
         with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as conn:
+            conn.execute(text("SET lock_timeout = '120s'"))  # it waits for every open transaction: a forgotten one must not hang the run
             conn.execute(text(sql))
+            conn.execute(text("RESET lock_timeout"))
     drop = [f"DROP INDEX CONCURRENTLY IF EXISTS {name}" for name in TEMPORARY_INDEXES]
     for sql in drop:                                        # left over from a run that was killed
         run(sql)
@@ -464,7 +467,10 @@ def temporary_indexes(engine):
         yield
     finally:
         for sql in drop:
-            run(sql)
+            try:
+                run(sql)
+            except DBAPIError:                              # harmless if it stays: the next run drops it first
+                print(f"left behind, drop by hand: {sql}")
 
 
 def read_changes(path: str) -> dict:
@@ -489,6 +495,11 @@ def apply_changes(conn: Connection, changes: dict, max_mb: float = MAX_DATABASE_
     conn.execute(text("SET LOCAL lock_timeout = '15s'"))
     out = Counter()
     famous_before = _famous_books(conn) if changes.get("tag") else None
+    for c in changes.get("adopt", []):          # our oldest books, never linked to a work: only while they still have none and nobody else has it
+        out["adopted"] += conn.execute(text(
+            "UPDATE books SET source_id = :s, page_count = coalesce(page_count, CAST(:p AS int)), popularity = coalesce(popularity, CAST(:v AS float8)) "
+            "WHERE id = :i AND source_id IS NULL AND NOT EXISTS (SELECT 1 FROM books o WHERE o.source_id = :s)"),
+            {"i": c["id"], "s": c["source_id"], "p": c["page_count"], "v": c["popularity"]}).rowcount
     if changes.get("corrections"):              # titles, authors and facts first: the merges below were worked out on the corrected books
         from data import catalogue_cleanup
         with Session(bind=conn) as db:

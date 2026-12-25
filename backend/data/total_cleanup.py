@@ -28,7 +28,7 @@ from data import book_rules, catalogue_audit, catalogue_cleanup, cleaner
 from data.popularity import popularity_score
 
 CORRECTIONS = Path(__file__).with_name("corrections.csv")
-CSV_FIELDS = {"title", "published_year", "page_count", "drop_author", "add_author", "author_name", "add_genre", "drop_genre", "delete"}
+CSV_FIELDS = {"title", "published_year", "page_count", "drop_author", "add_author", "author_name", "add_genre", "drop_genre", "delete", "adopt", "relist"}
 FICTION = {"literary_fiction", "fantasy", "science_fiction", "romance", "thriller", "horror", "historical_fiction", "mystery_crime",
            "childrens", "young_adult", "drama", "poetry", "short_stories", "graphic_novels"}
 POPULARITY_STEP = 0.05
@@ -81,12 +81,14 @@ def _shown_title(book) -> str:
 
 def _title(book, doc: dict | None, editions: list | None) -> tuple[str | None, str]:
     from services.alias_display import looks_non_english
-    if editions is None:
-        return None, "not_checked"
-    shown = _shown_title(book)
-    if shown != book.title and not looks_non_english(shown):
-        return None, "shown_in_english"                # Crime and Punishment with its Russian title underneath: as designed
-    return book_rules.title_correction(book.title, editions, (doc or {}).get("title"))
+    shown, new, why = _shown_title(book), None, "not_checked"
+    if editions is not None:
+        if shown != book.title and not looks_non_english(shown):
+            return None, "shown_in_english"            # Crime and Punishment with its Russian title underneath: as designed
+        new, why = book_rules.title_correction(book.title, editions, (doc or {}).get("title"))
+    if new is None and (tidy := book_rules.tidy_title(book.title)) != " ".join((book.title or "").split()):
+        return tidy, "packaging"                       # "Instructions for Dancing 9-Copy Floor Display"
+    return new, why
 
 
 _NOT_A_WRITER = re.compile(r"\b(conference|workshop|symposium|colloquium|seminar|congress|meeting|summer school|project|various|staff|"
@@ -117,6 +119,15 @@ def _authors(book, doc: dict | None, editions: list | None) -> tuple[list[dict] 
     return None, "review" if verdict.review else "credited"
 
 
+def _wrote(famous: str, name: str | None) -> bool:
+    """The famous book's author, not a namesake: John Milton's Paradise Lost is not Giles Milton's, nor H. G. Wells the G. G. Wells of a school edition."""
+    want, have = cleaner.name_tokens(famous), cleaner.name_tokens(name or "")
+    if not want or want[-1] not in have:
+        return False
+    have.remove(want[-1])
+    return len(want) < 2 or not have or want[0][0] in {token[0] for token in have}
+
+
 def plan_corrections(books, docs: dict, editions: dict, hand: dict[str, list[dict]], golden: list[dict] = ()) -> dict:
     """{"corrections": [changes in the form `catalogue_cleanup._write_many` takes], "unchanged": counts, "review": [...]}. Pure."""
     changes, review, unchanged = [], [], Counter()
@@ -124,6 +135,8 @@ def plan_corrections(books, docs: dict, editions: dict, hand: dict[str, list[dic
     for row in golden:
         famous.setdefault(book_rules._article_free(row["title"]), []).append(row)
     used: set[tuple] = set()
+    shown = {int(line["value"]) for lines in hand.values() for line in lines if line["field"] == "adopt"}
+    shown |= {b.id for b in books if any(line["field"] == "relist" for line in hand.get(b.source_id or "", []))}     # hidden today, listed after this
 
     def add(book, field, old, new, why):
         if old != new:
@@ -172,8 +185,7 @@ def plan_corrections(books, docs: dict, editions: dict, hand: dict[str, list[dic
 
         # the famous books checked one by one (golden list) and the hand corrections: years, lengths, genres
         row = next((g for g in famous.get(book_rules._article_free(title), ())
-                    if cleaner.name_tokens(g["author"])[-1:] and any(cleaner.name_tokens(g["author"])[-1] in cleaner.name_tokens(a["name"])
-                                                                     for a in book.authors)), None) if book.listed else None
+                    if any(_wrote(g["author"], a["name"]) for a in book.authors)), None) if book.listed or book.id in shown else None
         year = int(by["published_year"][0]) if by["published_year"] else int(row["first_year"]) if row and row["first_year"] else None
         if year is not None and (by["published_year"] or book.published_year is None or abs(year - book.published_year) > 1):
             add(book, "published_year", book.published_year, year, "by_hand" if by["published_year"] else "famous_book_list")
@@ -201,7 +213,7 @@ def plan_corrections(books, docs: dict, editions: dict, hand: dict[str, list[dic
             add(book, "genres", sorted(book.genres), sorted(genres), why)
 
     missing = [line for key, lines in hand.items() for line in lines
-               if line["field"] != "author_name" and (line["source_id"], line["field"], line["value"]) not in used]
+               if line["field"] not in ("author_name", "adopt", "relist") and (line["source_id"], line["field"], line["value"]) not in used]
     return {"corrections": changes, "review": review, "unchanged": dict(unchanged), "hand_lines_without_a_book": missing}
 
 
@@ -253,6 +265,21 @@ def plan_popularity(books, docs: dict) -> list[list]:
     return out
 
 
+def plan_shown_again(books, docs: dict, hand: dict[str, list[dict]]) -> dict:
+    """Books hidden by mistake, named by hand. "relist" (the work): the hidden record itself is fine. "adopt" (work, our book id): one of our
+    oldest books, added before works were linked, gets its work, and with it a length and a score."""
+    by_key, by_id = {b.source_id: b for b in books if b.source_id}, {b.id: b for b in books}
+    relist, adopt = [], []
+    for key, lines in hand.items():
+        for line in lines:
+            if line["field"] == "relist" and key in by_key and not by_key[key].listed:
+                relist.append({"id": by_key[key].id, "source_id": key, "title": by_key[key].title, "why": "by_hand"})
+            elif line["field"] == "adopt" and key not in by_key and (book := by_id.get(int(line["value"]))) and not book.source_id:
+                adopt.append({"id": book.id, "source_id": key, "page_count": (docs.get(key) or {}).get("number_of_pages_median"),
+                              "popularity": fresh_popularity(docs.get(key))})
+    return {"relist": relist, "adopt": adopt}
+
+
 def build(conn: Connection, cache: Cache, shelved: set[int], tag: str, hand: dict | None = None, descriptions: dict[str, dict] | None = None) -> tuple[dict, dict]:
     """(change file, report facts). `conn` is the copy: corrections are applied inside its transaction to work the merges out, and the
     caller rolls it back."""
@@ -279,10 +306,12 @@ def build(conn: Connection, cache: Cache, shelved: set[int], tag: str, hand: dic
     aliases = dict(conn.execute(text("SELECT old_source_id, canonical_source_id FROM catalogue_source_aliases WHERE source_type <> 'deleted'")).all())
     rest = catalogue_clean.make_plan(catalogue_clean.read_books(conn), shelved, aliases, descriptions or {}, {}, None,
                                      catalogue_clean.read_authors(conn), skip_unlist=True, only_delete=deletions)
-    changes = rest.as_json() | {"tag": tag, "corrections": corrections, "popularity_refresh": refresh}
+    shown = plan_shown_again(books, docs, hand)
+    changes = rest.as_json() | {"tag": tag, "corrections": corrections, "popularity_refresh": refresh, "adopt": shown["adopt"]}
+    changes["relist"] = changes["relist"] + shown["relist"]
     facts = {"books": len(books), "corrections": dict(Counter(c["field"] for c in corrections)), "why": dict(Counter(f"{c['field']}:{c['why']}" for c in corrections)),
              "deletions": dict(Counter(deletions.values())), "merges": rest.facts["merged_away"], "authors_merged": rest.facts["authors_merged_away"],
-             "descriptions": len(rest.descriptions), "popularity": len(refresh), "unchanged": plan["unchanged"], "review": plan["review"],
+             "descriptions": len(rest.descriptions), "popularity": len(refresh), "shown_again": len(changes["relist"]) + len(shown["adopt"]), "unchanged": plan["unchanged"], "review": plan["review"],
              "textbooks_counted_only": len(rest.unlist_candidates), "hand_lines_without_a_book": plan["hand_lines_without_a_book"]}
     return changes, facts
 
@@ -291,6 +320,7 @@ def pack(changes: dict) -> bytes:
     """The change file as it goes into the (public) repository: ids, old and new values only. No list of the books that go, by name."""
     keep = {k: v for k, v in changes.items() if k != "facts"}
     keep["corrections"] = [{k: v for k, v in c.items() if k not in ("title", "authors")} for c in changes["corrections"]]
+    keep["relist"] = [{"id": r["id"], "source_id": r["source_id"]} for r in changes.get("relist", [])]
     keep["deletes"] = [{"id": d["id"], "source_id": d["source_id"]} for d in changes["deletes"]]
     for group in ("merges", "author_merges"):
         keep[group] = [{"keep": m["keep"], "keep_source": m["keep_source"], "drops": [{"id": d["id"], "source_id": d["source_id"]} for d in m["drops"]]}
