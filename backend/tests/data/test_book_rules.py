@@ -321,3 +321,12 @@ def test_a_short_same_title_book_by_someone_else_is_a_knock_off_summary(rules):
     assert rules.is_knock_off({**fake, "authors": ["James Clear"]}, [real]) is None              # the author's own short edition
     assert rules.is_knock_off(fake, [{**real, "popularity": 3.0}]) is None                       # nothing famous to copy
     assert rules.is_knock_off(fake, [{**real, "fiction": True}]) is None                         # a story: a retelling, judged elsewhere
+
+
+def test_a_real_book_that_shares_a_plain_or_older_title_is_not_a_knock_off(rules):
+    hit = {"id": 1, "title": "Difficult Conversations", "authors": ["Douglas Stone"], "pages": 315, "year": 1999, "popularity": 9.0, "fiction": False}
+    hbr = {"id": 2, "title": "Difficult Conversations", "authors": ["HBR"], "pages": 110, "year": 2016, "popularity": 2.5, "fiction": False}
+    assert rules.is_knock_off(hbr, [hit]) is None                                                # years later: its own book
+    music = {**hit, "title": "Music", "year": 1995}
+    assert rules.is_knock_off({**hbr, "title": "Music", "year": 1997, "pages": 32}, [music]) is None      # a one-word title
+    assert rules.is_knock_off({**hbr, "year": 2001}, [{**hit, "popularity": 6.0}]) is None       # the other book is no hit

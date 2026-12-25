@@ -547,6 +547,8 @@ def is_retelling(candidate: dict, famous: list[dict]) -> dict | None:
 
 KNOCK_OFF_PAGES = 130           # a summary sold under the book's own name is this short at most ...
 KNOCK_OFF_SHARE = 0.5           # ... and at most this share of the real book's length
+KNOCK_OFF_YEARS = 10            # it follows the real book's success, not a namesake from another generation
+KNOCK_OFF_HIT = 8.0             # and the real book is a hit
 KNOCK_OFF_FAME = 3.0            # the real book scores this much more (`popularity_score` is a log scale: about 20 times the readers)
 
 
@@ -556,8 +558,12 @@ def is_knock_off(candidate: dict, same_title: list[dict]) -> dict | None:
     pages, year = candidate.get("pages"), candidate.get("year")
     if not pages or pages > KNOCK_OFF_PAGES or not year or candidate.get("fiction"):
         return None
+    if len(_article_free(candidate.get("title") or "").split()) < 2:
+        return None                                 # "Music", "Castle", "Islam": plain titles that many real books share
     for work in sorted(same_title, key=lambda w: -(w.get("popularity") or 0)):
-        if work.get("fiction") or not work.get("pages") or not work.get("year") or year < work["year"]:
+        if work.get("fiction") or not work.get("pages") or not work.get("year") or not 0 <= year - work["year"] <= KNOCK_OFF_YEARS:
+            continue
+        if (work.get("popularity") or 0) < KNOCK_OFF_HIT:
             continue
         if _article_free(work.get("title") or "") != _article_free(candidate.get("title") or ""):
             continue
