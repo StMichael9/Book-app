@@ -193,3 +193,65 @@ def test_the_old_private_rules_are_gone(app_modules):
     assert "number_of_pages_median" not in inspect.getsource(catalogue_resolver.work_from_doc).replace("search_doc", "")
     source = inspect.getsource(catalogue_resolver._by_isbn)
     assert 'edition.get("number_of_pages")' not in source and "first_publish_date" not in source
+
+
+# --- names at the door (25 Dec): the title English readers know, and the real author -------------------------------------------------------
+
+def _named_work(db, monkeypatch, slug, first_edition_title, editions=True):
+    """What the top-up and the "more books" search store: the search result offers one English edition, whichever comes first."""
+    from services import catalogue_resolver as resolver
+    data = fixture(slug)
+    key, asked = data["work"]["key"], []
+    doc = {**data["doc"], "editions": {"docs": [{"key": "/books/OL1M", "title": first_edition_title, "language": ["eng"], "isbn": ["9780000000002"]}]}}
+
+    def get(path, params=None, **kw):
+        asked.append(path)
+        if path == f"{key}/editions.json":
+            if not editions:
+                raise resolver.OpenLibraryUnavailable("503")
+            return {"entries": data["editions"]}
+        return data["work"] if path == f"{key}.json" else None
+
+    monkeypatch.setattr(resolver, "ol_get", get)
+    return resolver.work_by_key(db, key, doc=doc), asked, key
+
+
+def _stored_title(work):
+    from data import cleaner
+    return cleaner.clean_title(work["title"], work["authors"], work["edition_titles"])       # exactly what the gate does
+
+
+@pytest.mark.parametrize("slug,first_edition,wanted", [
+    ("charlie-chocolate-factory", "Prentice Hall Library", "Charlie and the Chocolate Factory"),
+    ("before-the-coffee-gets-cold", "Coffee Ga Samenai Uchi Ni", "Before the Coffee Gets Cold"),
+    ("the-alchemist", "Alchemik", "The Alchemist"),
+    ("mans-search-for-meaning", "Man's Search for Meaning", "Man's Search for Meaning"),
+])
+def test_one_odd_english_edition_does_not_name_the_book(db_session, monkeypatch, slug, first_edition, wanted):
+    work, _, _ = _named_work(db_session, monkeypatch, slug, first_edition)
+    assert _stored_title(work) == wanted
+
+
+def test_a_translator_on_the_work_record_does_not_come_in_as_an_author(db_session, monkeypatch):
+    work, _, _ = _named_work(db_session, monkeypatch, "normal-people", "Normal People")
+    assert work["authors"] == ["Sally Rooney"] and len(work["author_keys"]) == 1
+    work, _, _ = _named_work(db_session, monkeypatch, "good-omens", "Good Omens")
+    assert work["authors"] == ["Terry Pratchett", "Neil Gaiman"]
+
+
+def test_a_plain_book_costs_no_extra_request(db_session, monkeypatch):
+    _, asked, key = _named_work(db_session, monkeypatch, "dune", "Dune")
+    assert f"{key}/editions.json" not in asked
+
+
+def test_when_the_editions_cannot_be_read_an_english_work_title_is_trusted_over_one_edition(db_session, monkeypatch):
+    work, _, _ = _named_work(db_session, monkeypatch, "charlie-chocolate-factory", "Prentice Hall Library", editions=False)
+    assert _stored_title(work) == "Charlie and the Chocolate Factory"
+
+
+def test_the_bulk_merge_names_a_foreign_titled_work_in_english(app_modules):
+    from data import merge
+    aliases = [{"title": "The Alchemist", "english": True, "count": 27}, {"title": "El Alquimista", "english": False, "count": 9}]
+    assert merge.book_title("O Alquimista", ["Paulo Coelho"], aliases) == "The Alchemist"
+    assert merge.book_title("The Alchemist", ["Paulo Coelho"], aliases) == "The Alchemist"
+    assert merge.book_title("O Alquimista", ["Paulo Coelho"], aliases[1:]) == "O Alquimista"           # no English edition: unchanged
