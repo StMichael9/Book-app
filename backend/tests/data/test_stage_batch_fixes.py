@@ -34,7 +34,8 @@ def test_fixes_correct_and_leave_out_books_and_open_library_no_longer_manages_wh
     assert BATCH[0]["published_year"] == 2015                                   # the batch itself is not touched
 
 
-@pytest.mark.parametrize("fixes", [{"skip": ["/works/OL999W"]}, {"set": {"/works/OL999W": {"title": "x"}}}, {"set": {"/works/OL901W": {"popularity": 1}}}])
+@pytest.mark.parametrize("fixes", [{"skip": ["/works/OL999W"]}, {"set": {"/works/OL999W": {"title": "x"}}}, {"set": {"/works/OL901W": {"popularity": 1}}},
+                                   {"set": {"/works/OL901W": {"genres": ["religion"]}}}])
 def test_fixes_that_do_not_belong_to_the_batch_stop_the_load(fixes):
     from data.stage_batch import apply_fixes
     with pytest.raises(ValueError):
@@ -56,3 +57,11 @@ def test_the_fixed_batch_loads_once_and_a_second_load_adds_nothing(import_env, t
         assert dict(session.execute(select(models.Book.title, models.Book.published_year)).all()) == {
             "The Invisible Life of Addie LaRue": 2020, "The Glass Bead Game": 1943}
         assert session.scalar(select(func.count()).select_from(text("book_authors"))) == 2
+
+
+def test_a_fixed_genre_replaces_the_genres_and_keeps_the_other_tags():
+    from data.stage_batch import apply_fixes
+    book = {**BATCH[0], "tags": [["romance", "genre"], ["dark", "mood"]]}
+    books, counts = apply_fixes([book], {"set": {book["source_id"]: {"genres": ["fantasy"]}}})
+    assert books[0]["tags"] == [["dark", "mood"], ["fantasy", "genre"]] and counts["fixed_genres"] == 1
+    assert "genres" not in books[0]

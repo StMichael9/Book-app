@@ -142,24 +142,38 @@ def work_year(work: dict | None, editions: list | None, doc: dict | None) -> Fac
 
 LONE_RUN = 3                    # a lone first date gives way when this many editions appear within two years of the next one ...
 LONE_RUN_OLD = 4                # ... or this many in the next year alone, for an older book: its one early edition is often the real one
-LONE_GAP_OLD = 3
+LONE_GAP = 3                    # closer than this, either date may be right (measured against Wikidata): leave it
+LONE_GAP_OLD = 10
+
+
+ISBN_SINCE = 1967               # no book printed before this can carry an ISBN
+
+
+def _full_record(edition: dict, year: int) -> bool:
+    """A real first edition is catalogued with its language and its length or binding (Effective Python 2015, 256 pages); a stray date sits
+    on a bare record (Sahara "1982-01-01"), or on one with an ISBN from before ISBNs existed."""
+    if year < ISBN_SINCE and (edition.get("isbn_13") or edition.get("isbn_10")):
+        return False
+    return bool(edition.get("languages") and (edition.get("number_of_pages") or edition.get("physical_format")))
 
 
 def lone_first_year(year: int | None, editions: list | None) -> int | None:
     """The year a book really appeared when only ONE edition carries `year` and the next date starts a run of editions (The Invisible Life of
     Addie LaRue: one "2015", then ten in 2020), else None. Needs the work's own editions. Two editions with the first date settle it as real,
     and so does a trickle after it (Pebble in the Sky: 1950, 1953, 1957). A lone bare decade (2000, 1920) gives way to any later date
-    five years on once three editions follow."""
+    once three editions follow, five years on (ten for an older book). A first edition catalogued in full is believed whatever follows."""
     dated = Counter(y[0] for e in editions or [] if (y := _edition_years([e])) and FIRST_YEAR <= y[0] <= LAST_YEAR)
     later = sorted(y for y in dated if y > (year or 0))
     if not year or not later or dated[year] > 1 or any(y < year for y in dated):
         return None
+    if any(_full_record(e, year) for e in editions or [] if _edition_years([e]) == [year]):
+        return None
     following, gap = later[0], later[0] - year
-    if year % 10 == 0 and (year % 100 == 0 or year < STRAY_SINCE) and gap >= 5 and sum(dated[y] for y in later) >= LONE_RUN:
+    if year % 10 == 0 and (year % 100 == 0 or year < STRAY_SINCE) and gap >= (LONE_GAP_OLD if year < STRAY_SINCE and year % 100 else 5) and sum(dated[y] for y in later) >= LONE_RUN:
         return following
     if year >= STRAY_SINCE:
         run = sum(dated[y] for y in later if y <= following + 2)
-        return following if gap >= 2 and dated[following] >= 2 and run >= LONE_RUN else None
+        return following if gap >= LONE_GAP and dated[following] >= 2 and run >= LONE_RUN else None
     return following if gap >= LONE_GAP_OLD and dated[following] >= LONE_RUN_OLD else None
 
 

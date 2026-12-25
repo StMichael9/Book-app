@@ -437,3 +437,13 @@ def test_a_lone_first_date_before_a_run_of_editions_is_not_the_first_year(year, 
 def test_several_books_in_one_volume_are_not_a_book(title, reason):
     from data import book_rules
     assert book_rules.is_non_book(title) == reason
+
+
+def test_a_first_edition_catalogued_in_full_is_believed():
+    from data import book_rules
+    later = _dated(y2019=3, y2024=3)
+    english = [{"key": "/languages/eng"}]
+    assert book_rules.lone_first_year(2015, [{"publish_date": "2015", "languages": english, "number_of_pages": 256}, *later]) is None      # Effective Python
+    assert book_rules.lone_first_year(2015, [{"publish_date": "2015", "isbn_13": ["9780134034287"]}, *later]) == 2019                      # a bare record
+    assert book_rules.lone_first_year(1857, [{"publish_date": "1857", "languages": english, "number_of_pages": 400, "isbn_13": ["9780316159760"]},
+                                             *_dated(y2005=19)]) == 2005                                                                   # an ISBN in 1857

@@ -25,7 +25,7 @@ from pathlib import Path
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Connection
 
-from data import clean, cleaner
+from data import clean, cleaner, taxonomy
 
 log = logging.getLogger("bookvane.catalogue")
 BATCH_VERSION = 1
@@ -129,6 +129,8 @@ def apply_fixes(records: list[dict], fixes: dict) -> tuple[list[dict], dict]:
         raise ValueError(f"{len(stray)} fixes are for books this batch doesn't hold")
     if unknown := {f for c in changes.values() for f in c} - set(FIXABLE):
         raise ValueError(f"unknown fields in the fixes: {sorted(unknown)}")
+    if unknown := {g for c in changes.values() for g in c.get("genres", [])} - set(taxonomy.GENRE_KEYS):
+        raise ValueError(f"unknown genres in the fixes: {sorted(unknown)}")
     out, counts = [], Counter(skipped=len(skip))
     for record in records:
         if record["source_id"] in skip:
