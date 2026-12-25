@@ -52,3 +52,33 @@ jobs:
             args+=(--limit "$LIMIT")
           fi
           python -m data.catalogue_health "${args[@]}"
+
+  # Reads the catalogue once, writes nothing, and compares it with the counts saved after the clean-up of December 2026
+  # (backend/data/catalogue_baseline.json). The run fails when a kind of fault has grown by more than 5% or a famous book has broken.
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: catalogue-production
+    if: ${{ github.event_name != 'schedule' || vars.CATALOGUE_AUDIT != 'off' }}
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      CATALOGUE_DATABASE_URL: ${{ secrets.CATALOGUE_DATABASE_URL }}
+      DATABASE_URL: ${{ secrets.CATALOGUE_DATABASE_URL }}
+      SECRET_KEY: importer-only-key-not-used-to-sign-app-tokens
+      IS_DEV: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - name: Compare the catalogue with its baseline (counts only)
+        run: |
+          set -o pipefail
+          python -m data.catalogue_audit --mode production --compare data/catalogue_baseline.json --slack 5 | tee -a "$GITHUB_STEP_SUMMARY"
