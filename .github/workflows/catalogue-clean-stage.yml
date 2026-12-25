@@ -29,6 +29,11 @@ on:
         required: false
         default: true
         type: boolean
+      snapshot_only:
+        description: "Only copy the catalogue tables (no reader tables) and keep the copy as an artifact for a few days"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -105,7 +110,26 @@ jobs:
                      catalogue_source_aliases CASCADE;"
           PGPASSWORD=stage /usr/lib/postgresql/18/bin/pg_restore -h localhost -U postgres -d stage --data-only --disable-triggers --exit-on-error /tmp/catalogue.dump
           rm -f /tmp/catalogue.dump
+      - name: Keep the copy (catalogue tables only, read from the runner's copy, not from Neon)
+        if: ${{ inputs.snapshot_only }}
+        run: |
+          mkdir -p /tmp/snapshot
+          for t in books authors book_authors tags book_tags editions edition_isbns book_title_aliases catalogue_source_aliases; do
+            cols=$(PGPASSWORD=stage /usr/lib/postgresql/18/bin/psql -h localhost -U postgres -d stage -At -c "
+              SELECT string_agg(quote_ident(column_name), ',' ORDER BY ordinal_position) FROM information_schema.columns
+              WHERE table_schema = 'public' AND table_name = '$t' AND is_generated = 'NEVER'")
+            PGPASSWORD=stage /usr/lib/postgresql/18/bin/psql -h localhost -U postgres -d stage -v ON_ERROR_STOP=1 -c \
+              "\\copy (SELECT $cols FROM $t) TO STDOUT WITH (FORMAT csv, HEADER)" | gzip > "/tmp/snapshot/$t.csv.gz"
+          done
+          ls -la /tmp/snapshot
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.snapshot_only }}
+        with:
+          name: catalogue-snapshot-${{ github.run_id }}
+          path: /tmp/snapshot
+          retention-days: 3
       - name: Open Library works dump (first publication year, descriptions)
+        if: ${{ !inputs.snapshot_only }}
         run: |
           PGPASSWORD=stage /usr/lib/postgresql/18/bin/psql -h localhost -U postgres -d stage -At -c \
             "SELECT source_id FROM books WHERE source_id LIKE '/works/%' ORDER BY id" > /tmp/works.txt
@@ -114,8 +138,10 @@ jobs:
           python -m data.extract_catalogue_backfill --works-file /tmp/works.txt --works-dump /tmp/works.txt.gz --output /tmp/ol.jsonl
           rm -f /tmp/works.txt.gz
       - name: Popularity from the reading-log and ratings dumps
+        if: ${{ !inputs.snapshot_only }}
         run: python -m data.catalogue_clean popularity --db "$STAGE_URL" --out /tmp/popularity.json
       - name: Plan the changes and write the report
+        if: ${{ !inputs.snapshot_only }}
         run: |
           mkdir -p /tmp/clean
           extra=""
@@ -126,6 +152,7 @@ jobs:
             --out /tmp/clean/changes.json --report /tmp/clean/report.md $extra
           cat /tmp/clean/report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.snapshot_only }}
         with:
           name: catalogue-clean-${{ github.run_id }}
           path: /tmp/clean
