@@ -140,6 +140,19 @@ def mix_page(db: Session, base, page: int, size: int, cache_key=None) -> tuple[l
     return interleave([r.id for r in found if r.tier == 0], [r.id for r in found if r.tier == 1]), totals[0] + totals[1]
 
 
+TYPED_ARTICLE = re.compile(r"^(the|a|an)\s+\S", re.I)
+ARTICLE_TYPED_BONUS = 2.5       # popularity is a logarithm: this is about twelve times the readers
+ARTICLE_LEFT_OUT_BONUS = 1.0    # readers often leave "the" out, so its absence says little
+
+
+def closeness(book: str):
+    """Popularity, plus a bonus for the title exactly as typed. The search key drops a leading article, so "The Women" and "Women" tie on
+    it; the reader's own words settle near-equals, and an obscure copy still can't pass a famous book."""
+    typed = book.strip().lower()
+    bonus = ARTICLE_TYPED_BONUS if TYPED_ARTICLE.match(typed) else ARTICLE_LEFT_OUT_BONUS
+    return func.coalesce(Book.popularity, 0) + case((func.lower(Book.title) == typed, bonus), else_=0)
+
+
 class SearchService:
     def __init__(self, db: Session):
         self.db = db
@@ -281,7 +294,8 @@ class SearchService:
         if (book is not None or author is not None) and sort is None:
             # A typed search puts the closest title first (exact, prefix, substring, typo), then the most popular.
             query = query.order_by(None).order_by(*([title_rank, derivative_rank()] if title_rank is not None else []),
-                                                  *lead, Book.popularity.desc().nulls_last(), Book.id)
+                                                  *lead, *([closeness(book).desc()] if book is not None else []),
+                                                  Book.popularity.desc().nulls_last(), Book.id)
         if sort == "popular":
             # An explicit sort wins over the reader's subject order; a text match still ranks closest titles first.
             query = query.order_by(None).order_by(*([title_rank, derivative_rank()] if title_rank is not None else []),
