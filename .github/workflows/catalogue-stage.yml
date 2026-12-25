@@ -80,7 +80,7 @@ jobs:
       CHANGE_FILE: ${{ inputs.change_file }}
       KEYS_FILE: ${{ inputs.keys_file }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
