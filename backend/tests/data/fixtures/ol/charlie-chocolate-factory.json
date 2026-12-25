@@ -1,0 +1,2405 @@
+{
+ "doc": {
+  "author_key": [
+   "OL34184A"
+  ],
+  "author_name": [
+   "Roald Dahl"
+  ],
+  "cover_i": 12459564,
+  "edition_count": 245,
+  "first_publish_year": 1964,
+  "key": "/works/OL45790W",
+  "language": [
+   "nor",
+   "eng",
+   "heb",
+   "por",
+   "chi",
+   "pol",
+   "enm",
+   "sco",
+   "baq",
+   "ger",
+   "oci",
+   "ast",
+   "jpn",
+   "fre",
+   "bur",
+   "kor",
+   "spa",
+   "tur",
+   "wel",
+   "ita"
+  ],
+  "number_of_pages_median": 176,
+  "publish_year": [
+   1964,
+   1967,
+   1971,
+   1972,
+   1973,
+   1977,
+   1979,
+   1980,
+   1981,
+   1982,
+   1983,
+   1984,
+   1985,
+   1986,
+   1987,
+   1988,
+   1989,
+   1991,
+   1992,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2024
+  ],
+  "ratings_count": 295,
+  "subject": [
+   "Childrens Media Tie-In Books",
+   "Children's Middle Grade Action & Adventure Books",
+   "Children's Picture Books",
+   "Avarice",
+   "Behavior",
+   "Chocolat",
+   "Chocolate",
+   "Chocolate factories",
+   "Conducta",
+   "Conduct of life",
+   "Cuentos humorísticos",
+   "Eccentrics and eccentricities",
+   "Factories",
+   "Fantasy",
+   "Ficción juvenil",
+   "Fiction",
+   "Grandparent and child",
+   "Human behavior",
+   "Humorous fiction",
+   "Humorous stories",
+   "Humourous stories",
+   "Juvenile fiction",
+   "Juvenile works",
+   "Literatura juvenil",
+   "Romans",
+   "Spanish language materials",
+   "Wonka Bars",
+   "Willy Wonka (Fictitious character)",
+   "Charlie Bucket (Fictitious character)",
+   "Children's fiction",
+   "Behavior, fiction",
+   "Fiction, fantasy, general",
+   "Literature and fiction, juvenile",
+   "Romans, nouvelles, etc. pour la jeunesse",
+   "Morale pratique",
+   "Industrie",
+   "Behavior -- Fiction",
+   "Chocolate industry",
+   "Candy industry",
+   "Accelerated Reader",
+   "Plays",
+   "Children's plays",
+   "Literatura angielska dla młodzieży",
+   "Tłumaczenia polskie",
+   "Open Library Staff Picks",
+   "Récits humoristiques",
+   "Fantasy fiction",
+   "Candy",
+   "Short stories",
+   "Young adult fiction",
+   "Juvenile literature"
+  ],
+  "title": "Charlie and the Chocolate Factory"
+ },
+ "editions": [
+  {
+   "key": "/books/OL62596961M",
+   "publish_date": "July 17, 2000",
+   "publishers": [
+    "penguin"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "covers": [
+    15465872
+   ],
+   "isbn_13": [
+    "9780606103886"
+   ],
+   "key": "/books/OL60328179M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 176,
+   "publish_date": "1996-01-",
+   "publishers": [
+    "Turtleback"
+   ],
+   "title": "Charlie y la Fabrica de Chocolate"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL15735787A"
+    }
+   ],
+   "by_statement": "by Roald Dahl ; Moṅʻ Deʺ, Mranʻ mā pranʻ saññʻ",
+   "key": "/books/OL59817195M",
+   "languages": [
+    {
+     "key": "/languages/bur"
+    }
+   ],
+   "number_of_pages": 178,
+   "publish_date": "2006",
+   "publishers": [
+    "Muṃ rveʺ cā pe"
+   ],
+   "title": "Khyālī nhaṅʻʹ thūʺ chanʻʺ so khyokalakʻ cakʻ ruṃ krīʺ"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "key": "/books/OL58694731M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 198,
+   "publish_date": "1973",
+   "publishers": [
+    "alfred a. knopf"
+   ],
+   "title": "charlie and the chocolate factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "key": "/books/OL58676783M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 210,
+   "publish_date": "2013",
+   "publishers": [
+    "Puffin"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL145209A"
+    },
+    {
+     "key": "/authors/OL15026304A"
+    }
+   ],
+   "by_statement": "Roʾald Dal ; tirgem me-Anglit Uriʾel Ofeḳ ; tsiyer Yosef Shindelman",
+   "key": "/books/OL57659162M",
+   "languages": [
+    {
+     "key": "/languages/heb"
+    }
+   ],
+   "number_of_pages": 143,
+   "publish_date": "2005",
+   "publishers": [
+    "Zemorah-Bitan",
+    "Kineret"
+   ],
+   "title": "Ts'arli be-mamlekhet ha-shoḳolad"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9781536487381"
+   ],
+   "key": "/books/OL56878173M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "publish_date": "2024",
+   "publishers": [
+    "Penguin Young Readers Group"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "covers": [
+    15625519
+   ],
+   "key": "/books/OL58751553M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 138,
+   "publish_date": "1964",
+   "publishers": [
+    "Roald Dahl Ltd"
+   ],
+   "title": "Charlie And The Chocolate Factory "
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "key": "/books/OL58886577M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 178,
+   "publish_date": "1998",
+   "publishers": [
+    "Puffin Books"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9781320307970"
+   ],
+   "key": "/books/OL52019605M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "Blurb"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "isbn_13": [
+    "9780689874321"
+   ],
+   "key": "/books/OL51609199M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "Little Simon"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "covers": [
+    14653686
+   ],
+   "isbn_13": [
+    "9780593886779"
+   ],
+   "key": "/books/OL50718552M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "Penguin Young Readers Group"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "isbn_13": [
+    "9780593886762"
+   ],
+   "key": "/books/OL50718561M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "Penguin Young Readers Group"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "covers": [
+    15773094
+   ],
+   "isbn_13": [
+    "9780241677254"
+   ],
+   "key": "/books/OL51045320M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "Penguin Books, Limited"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9780606040327"
+   ],
+   "key": "/books/OL49663044M",
+   "publish_date": "1994-06-01",
+   "publishers": [
+    "Demco Media"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    },
+    {
+     "key": "/authors/OL12586379A"
+    }
+   ],
+   "covers": [
+    13986519
+   ],
+   "isbn_13": [
+    "9788416839308"
+   ],
+   "key": "/books/OL47390651M",
+   "languages": [
+    {
+     "key": "/languages/baq"
+    }
+   ],
+   "number_of_pages": 240,
+   "physical_format": "paperback",
+   "publish_date": "Mar 20, 2019",
+   "publishers": [
+    "Zubia Editoriala, S.L."
+   ],
+   "title": "Charlie eta txokolate-lantegia"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    },
+    {
+     "key": "/authors/OL12586379A"
+    }
+   ],
+   "covers": [
+    13986520
+   ],
+   "isbn_13": [
+    "9788416839308"
+   ],
+   "key": "/books/OL47390652M",
+   "languages": [
+    {
+     "key": "/languages/baq"
+    }
+   ],
+   "number_of_pages": 240,
+   "physical_format": "paperback",
+   "publish_date": "Mar 20, 2019",
+   "publishers": [
+    "Zubia Editoriala, S.L."
+   ],
+   "title": "Charlie eta txokolate-lantegia"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    },
+    {
+     "key": "/authors/OL7990975A"
+    }
+   ],
+   "covers": [
+    13923060
+   ],
+   "isbn_13": [
+    "9788498256680"
+   ],
+   "key": "/books/OL47335739M",
+   "languages": [
+    {
+     "key": "/languages/oci"
+    }
+   ],
+   "number_of_pages": 20,
+   "physical_format": "hardcover",
+   "publish_date": "Oct 13, 2011",
+   "publishers": [
+    "Combel Editorial"
+   ],
+   "title": "En Charlie i la fàbrica de xocolata"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "covers": [
+    15451377
+   ],
+   "isbn_13": [
+    "9780131166066"
+   ],
+   "key": "/books/OL46982395M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 178,
+   "publish_date": "2013-08-12",
+   "title": "Prentice Hall Library"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL12422401A"
+    },
+    {
+     "key": "/authors/OL4891834A"
+    }
+   ],
+   "covers": [
+    15248814,
+    15248813,
+    13215767
+   ],
+   "isbn_13": [
+    "9782070501946"
+   ],
+   "key": "/books/OL46533826M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 192,
+   "physical_format": "hardcover",
+   "publish_date": "Sep 22, 1988",
+   "publishers": [
+    "GALLIMARD JEUNE"
+   ],
+   "title": "Charlie et la chocolaterie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "contributions": [
+    "Ofek, Uriel",
+    "Shindelman, Yosef"
+   ],
+   "key": "/books/OL45295176M",
+   "languages": [
+    {
+     "key": "/languages/heb"
+    }
+   ],
+   "number_of_pages": 144,
+   "publish_date": "1964",
+   "title": "Ts'arli be-mamlekhet ha-shoḳolad"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9780224032704"
+   ],
+   "key": "/books/OL40353107M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1991",
+   "publishers": [
+    "Penguin Random House"
+   ],
+   "title": "Charlie and Choc Fac(Set Only)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL3043706A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "isbn_13": [
+    "9781849675031"
+   ],
+   "key": "/books/OL39243970M",
+   "languages": [
+    {
+     "key": "/languages/wel"
+    }
+   ],
+   "publish_date": "2013",
+   "publishers": [
+    "Rily Publications Limited"
+   ],
+   "title": "Charlie a'r Ffatri Siocled"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "covers": [
+    108848
+   ],
+   "isbn_13": [
+    "9780141319933"
+   ],
+   "key": "/books/OL7359792M",
+   "number_of_pages": 40,
+   "publishers": [
+    "Puffin Books"
+   ],
+   "title": "Charlie and the Chocolate Factory Picture Book"
+  },
+  {
+   "covers": [
+    15166214
+   ],
+   "isbn_13": [
+    "9788533609822"
+   ],
+   "key": "/books/OL61212885M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 159,
+   "physical_format": "Paperback",
+   "publish_date": "2005",
+   "publishers": [
+    "Martins Fontes"
+   ],
+   "title": "A Fantástica Fábrica de Chocolate"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "by_statement": "tirgem me-ʾAnglit Uriʾel Ofeḳ",
+   "key": "/books/OL50230205M",
+   "languages": [
+    {
+     "key": "/languages/heb"
+    }
+   ],
+   "publish_date": "1979",
+   "publishers": [
+    "Zemorah, Bitan, Modan"
+   ],
+   "title": "Charli be-mamlekhet ha-shoḳolad"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "covers": [
+    14301431
+   ],
+   "isbn_13": [
+    "9788481471243"
+   ],
+   "key": "/books/OL47674608M",
+   "number_of_pages": 208,
+   "physical_format": "paperback",
+   "publish_date": "Jan 23, 2006",
+   "publishers": [
+    "Zubia Editoriala, S.L."
+   ],
+   "title": "CHARLIE ETA TXOKOLATE-LANTEGIA - ZUBIA"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "covers": [
+    14301433
+   ],
+   "isbn_13": [
+    "9788481471243"
+   ],
+   "key": "/books/OL47674611M",
+   "number_of_pages": 208,
+   "physical_format": "paperback",
+   "publish_date": "Jan 23, 2006",
+   "publishers": [
+    "Zubia Editoriala, S.L."
+   ],
+   "title": "CHARLIE ETA TXOKOLATE-LANTEGIA - ZUBIA"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "covers": [
+    14301432
+   ],
+   "isbn_13": [
+    "9788481471243"
+   ],
+   "key": "/books/OL47674609M",
+   "number_of_pages": 208,
+   "physical_format": "paperback",
+   "publish_date": "Jan 23, 2006",
+   "publishers": [
+    "Zubia Editoriala, S.L."
+   ],
+   "title": "CHARLIE ETA TXOKOLATE-LANTEGIA - ZUBIA"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "covers": [
+    14301434
+   ],
+   "isbn_13": [
+    "9788481471243"
+   ],
+   "key": "/books/OL47674610M",
+   "number_of_pages": 208,
+   "physical_format": "paperback",
+   "publish_date": "Jan 23, 2006",
+   "publishers": [
+    "Zubia Editoriala, S.L."
+   ],
+   "title": "CHARLIE ETA TXOKOLATE-LANTEGIA - ZUBIA"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    }
+   ],
+   "isbn_13": [
+    "9788324033041"
+   ],
+   "key": "/books/OL43361930M",
+   "number_of_pages": 224,
+   "physical_format": "hardcover",
+   "publish_date": "Dec 08, 2015",
+   "publishers": [
+    "Znak"
+   ],
+   "title": "Charlie i fabryka czekolady"
+  },
+  {
+   "key": "/books/OL57961460M",
+   "publish_date": "1980-06",
+   "publishers": [
+    "Bantam Books"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "key": "/books/OL48639943M",
+   "publish_date": "1996",
+   "publishers": [
+    "The piffin book"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL10082785A"
+    }
+   ],
+   "covers": [
+    14095632
+   ],
+   "isbn_13": [
+    "9788418365171"
+   ],
+   "key": "/books/OL47486548M",
+   "languages": [
+    {
+     "key": "/languages/ast"
+    }
+   ],
+   "number_of_pages": 234,
+   "physical_format": "paperback",
+   "publish_date": "Nov 15, 2021",
+   "publishers": [
+    "Ediciones Radagast"
+   ],
+   "title": "Charlie y la fábrica de chocolate"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL10082785A"
+    }
+   ],
+   "covers": [
+    14095633
+   ],
+   "isbn_13": [
+    "9788418365171"
+   ],
+   "key": "/books/OL47486549M",
+   "number_of_pages": 234,
+   "physical_format": "paperback",
+   "publish_date": "Nov 15, 2021",
+   "publishers": [
+    "Ediciones Radagast"
+   ],
+   "title": "Charlie y la fábrica de chocolate"
+  },
+  {
+   "isbn_13": [
+    "9789686026085"
+   ],
+   "key": "/books/OL9175013M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "1989",
+   "publishers": [
+    "Juvenil Alfaguara"
+   ],
+   "title": "Charlie y la fabrica de chocolate"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "covers": [
+    13777967
+   ],
+   "isbn_13": [
+    "9786042156028"
+   ],
+   "key": "/books/OL47313301M",
+   "physical_format": "paperback",
+   "publish_date": "Jan 01, 2021",
+   "publishers": [
+    "Kim Dong"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "covers": [
+    13938369
+   ],
+   "isbn_13": [
+    "9780553150308"
+   ],
+   "key": "/books/OL47348511M",
+   "physical_format": "paperback",
+   "publishers": [
+    "Not Available"
+   ],
+   "title": "Charlie And The Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL3043706A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "isbn_13": [
+    "9781904357582"
+   ],
+   "key": "/books/OL40382454M",
+   "languages": [
+    {
+     "key": "/languages/wel"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Rily Publications Limited"
+   ],
+   "title": "Charlie a'r Ffatri Siocled"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    },
+    {
+     "key": "/authors/OL3043706A"
+    }
+   ],
+   "covers": [
+    15571186
+   ],
+   "isbn_13": [
+    "9781849673075"
+   ],
+   "key": "/books/OL40440186M",
+   "languages": [
+    {
+     "key": "/languages/wel"
+    }
+   ],
+   "number_of_pages": 190,
+   "publish_date": "2015",
+   "publishers": [
+    "Rily Publications Limited"
+   ],
+   "title": "Charlie a'r Ffatri Siocled"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL3043706A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "isbn_13": [
+    "9781849673440"
+   ],
+   "key": "/books/OL40454600M",
+   "languages": [
+    {
+     "key": "/languages/wel"
+    }
+   ],
+   "publish_date": "2017",
+   "publishers": [
+    "Rily Publications Limited"
+   ],
+   "title": "Charlie A'r Ffatri Siocled"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL3043706A"
+    },
+    {
+     "key": "/authors/OL10845521A"
+    }
+   ],
+   "isbn_13": [
+    "9781904357018"
+   ],
+   "key": "/books/OL40352974M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2005",
+   "publishers": [
+    "Rily Publications Limited"
+   ],
+   "title": "Charlie a'r Ffatri Siocled"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "by_statement": "Roald Dahl ; illustrated by Joseph Schindelman",
+   "key": "/books/OL47071902M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 160,
+   "publish_date": "1979",
+   "publishers": [
+    "Bantam Books"
+   ],
+   "title": "Charlie and the chocolate factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "key": "/books/OL47027664M",
+   "publish_date": "1964-01-01",
+   "publishers": [
+    "Alfred A. Knopf"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "covers": [
+    13153173
+   ],
+   "isbn_13": [
+    "9784566014114"
+   ],
+   "key": "/books/OL46525118M",
+   "languages": [
+    {
+     "key": "/languages/jpn"
+    }
+   ],
+   "number_of_pages": 268,
+   "physical_format": "Paperback",
+   "publish_date": "2009-12-20",
+   "publishers": [
+    "評論社"
+   ],
+   "title": "チョコレート工場の秘密"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "covers": [
+    14612728,
+    13153010
+   ],
+   "key": "/books/OL43460426M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 162,
+   "physical_format": "Hardcover",
+   "publish_date": "1964",
+   "publishers": [
+    "Alfred A. Knopf"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "covers": [
+    15374200
+   ],
+   "isbn_13": [
+    "9780141352596"
+   ],
+   "key": "/books/OL40217808M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 160,
+   "physical_format": "paperback",
+   "publish_date": "Oct 01, 2013",
+   "publishers": [
+    "Puffin"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9781484461679"
+   ],
+   "key": "/books/OL39655169M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2007",
+   "publishers": [
+    "Penguin Publishing Group"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9780798149228"
+   ],
+   "key": "/books/OL39831600M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2008",
+   "publishers": [
+    "Kwela Books"
+   ],
+   "title": "Charlie en die Sjokoladefabriek"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9788498256697"
+   ],
+   "key": "/books/OL39581520M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2013",
+   "publishers": [
+    "Combel Editorial, S.A."
+   ],
+   "title": "CHARLIE Y LA FÁBRICA DE CHOCOLATE"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9788893810777"
+   ],
+   "key": "/books/OL37871621M",
+   "physical_format": "paperback",
+   "publish_date": "Mar 30, 2017",
+   "publishers": [
+    "Salani"
+   ],
+   "title": "La fabbrica di cioccolato"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "covers": [
+    15166216
+   ],
+   "isbn_13": [
+    "9788884515803"
+   ],
+   "key": "/books/OL37871742M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "number_of_pages": 202,
+   "physical_format": "paperback",
+   "publish_date": "Jan 30, 2005",
+   "publishers": [
+    "Pacini"
+   ],
+   "title": "La Fabbrica Di Cioccolato"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9788869186318"
+   ],
+   "key": "/books/OL37871961M",
+   "physical_format": "hardcover",
+   "publish_date": "Mar 31, 2016",
+   "publishers": [
+    "Salani"
+   ],
+   "title": "La fabbrica di cioccolato"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "isbn_13": [
+    "9780141378558"
+   ],
+   "key": "/books/OL38793581M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2016",
+   "publishers": [
+    "Penguin Books, Limited"
+   ],
+   "title": "Charlie and the Chocolate Factory (Colour Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "isbn_13": [
+    "9780141960616"
+   ],
+   "key": "/books/OL38678853M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2010",
+   "publishers": [
+    "Penguin Books, Limited"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "covers": [
+    15112476
+   ],
+   "isbn_13": [
+    "9780140371543"
+   ],
+   "key": "/books/OL38581216M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 109,
+   "physical_format": "Paperback",
+   "publish_date": "1995",
+   "publishers": [
+    "Puffin"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "by_statement": "Roald Dahl ; illustrations by Quentin Blake ; translated from English by Elisabeth Gaspar.",
+   "contributions": [
+    "Blake, Quentin.",
+    "Gaspar, Elisabeth."
+   ],
+   "covers": [
+    15651617
+   ],
+   "key": "/books/OL21999037M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 234,
+   "publish_date": "2003",
+   "publishers": [
+    "Editions Gallimard Jeunesse",
+    "Folio Junior",
+    "Gallimard"
+   ],
+   "title": "Charlie et la chocolaterie"
+  },
+  {
+   "covers": [
+    12895002
+   ],
+   "key": "/books/OL39486895M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 162,
+   "physical_format": "Hardcover",
+   "publish_date": "1964",
+   "publishers": [
+    "Alfred A. Knopf"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "covers": [
+    14831767,
+    12894969
+   ],
+   "isbn_13": [
+    "9780394810119"
+   ],
+   "key": "/books/OL39486869M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 162,
+   "physical_format": "Hardcover",
+   "publish_date": "1973",
+   "publishers": [
+    "Alfred A. Knopf"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "covers": [
+    12884587
+   ],
+   "isbn_13": [
+    "9788420447711"
+   ],
+   "key": "/books/OL39480967M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 173,
+   "physical_format": "Paperback",
+   "publish_date": "2000",
+   "publishers": [
+    "Alfaguara"
+   ],
+   "title": "Charlie y la fábrica de chocolate"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "by_statement": "Roald Dahl ; traducción de Verónica Head ; ilustraciones de Faith Jacques.",
+   "contributions": [
+    "Head, Verónica.",
+    "Jaques, Faith, ill."
+   ],
+   "key": "/books/OL22902385M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 172,
+   "publish_date": "1987",
+   "publishers": [
+    "Salvat",
+    "Alfaguara"
+   ],
+   "title": "Charlie y la fábrica de chocolate"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "isbn_13": [
+    "9780241558324"
+   ],
+   "key": "/books/OL35879311M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Penguin Books, Limited"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "isbn_13": [
+    "9780141376707"
+   ],
+   "key": "/books/OL29338084M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 16,
+   "publish_date": "2017",
+   "publishers": [
+    "Penguin Books, Limited"
+   ],
+   "title": "Charlie and the Chocolate Factory Whipple-Scrumptious Sticker Activity Book"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "isbn_13": [
+    "9789953312965"
+   ],
+   "key": "/books/OL37926448M",
+   "number_of_pages": 232,
+   "physical_format": "paperback",
+   "publish_date": "Apr 01, 2010",
+   "publishers": [
+    "SAMIR JEUNESSE"
+   ],
+   "title": "Charlie et la chocolaterie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9786073136570"
+   ],
+   "key": "/books/OL37872232M",
+   "number_of_pages": 200,
+   "physical_format": "paperback",
+   "publish_date": "Jan 26, 2016",
+   "publishers": [
+    "Roald Dahl",
+    "Alfaguara Infantil"
+   ],
+   "title": "Charlie y la fábrica de chocolate / Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "isbn_13": [
+    "9781682923764"
+   ],
+   "key": "/books/OL37872358M",
+   "number_of_pages": 200,
+   "physical_format": "paperback",
+   "publish_date": "Nov 26, 2016",
+   "publishers": [
+    "Santillana USA"
+   ],
+   "title": "Charlie y la fábrica de chocolate / Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9789667047474"
+   ],
+   "key": "/books/OL37859725M",
+   "number_of_pages": 240,
+   "physical_format": "hardcover",
+   "publish_date": "Oct 05, 2015",
+   "publishers": [
+    "A-BA-BA-GA-LA-MA-GA"
+   ],
+   "title": "Charli i shokoladna fabryka"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL3437171A"
+    }
+   ],
+   "isbn_13": [
+    "9782070558315"
+   ],
+   "key": "/books/OL37853301M",
+   "number_of_pages": 1,
+   "physical_format": "audio cd",
+   "publish_date": "Mar 22, 2004",
+   "publishers": [
+    "French and European Publications Inc",
+    "GALLIMARD JEUNE"
+   ],
+   "title": "Charlie et la Chocolaterie [Charlie and the chocolate factory] audiolivre ; audiobook 3CD"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL4891834A"
+    }
+   ],
+   "covers": [
+    13215772
+   ],
+   "isbn_13": [
+    "9782075091138"
+   ],
+   "key": "/books/OL37831284M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "physical_format": "MP3 CD",
+   "publish_date": "Jan 04, 2018",
+   "publishers": [
+    "Gallimard Jeunesse"
+   ],
+   "title": "Charlie et la chocolaterie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    },
+    {
+     "key": "/authors/OL4891834A"
+    },
+    {
+     "key": "/authors/OL217829A"
+    }
+   ],
+   "isbn_13": [
+    "9782070653706"
+   ],
+   "key": "/books/OL37845178M",
+   "number_of_pages": 224,
+   "physical_format": "paperback",
+   "publish_date": "May 30, 2013",
+   "publishers": [
+    "GALLIMARD JEUNE"
+   ],
+   "title": "Charlie et la chocolaterie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9782070380121"
+   ],
+   "key": "/books/OL37845184M",
+   "number_of_pages": 160,
+   "physical_format": "paperback",
+   "publish_date": "Nov 05, 1982",
+   "publishers": [
+    "GALLIMARD JEUNE"
+   ],
+   "title": "CHARLIE ET LA CHOCOLATERIE"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9782070603558"
+   ],
+   "key": "/books/OL37853532M",
+   "physical_format": "audio cd",
+   "publish_date": "Jun 16, 2016",
+   "publishers": [
+    "French and European Publications Inc",
+    "GALLIMARD JEUNE"
+   ],
+   "title": "Charlie et la chocolaterie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    },
+    {
+     "key": "/authors/OL4891834A"
+    }
+   ],
+   "isbn_13": [
+    "9782070640287"
+   ],
+   "key": "/books/OL37925173M",
+   "number_of_pages": 10,
+   "physical_format": "hardcover",
+   "publish_date": "Aug 25, 2011",
+   "publishers": [
+    "GALLIMARD JEUNE"
+   ],
+   "title": "Charlie et la chocolaterie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9783150199299"
+   ],
+   "key": "/books/OL37829917M",
+   "physical_format": "paperback",
+   "publish_date": "Mar 16, 2018",
+   "publishers": [
+    "Reclam Philipp Jun."
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9780141376943"
+   ],
+   "key": "/books/OL37798034M",
+   "number_of_pages": 96,
+   "physical_format": "paperback",
+   "publish_date": "Jul 01, 2016",
+   "publishers": [
+    "Puffin"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9782070601578"
+   ],
+   "key": "/books/OL37749026M",
+   "number_of_pages": 224,
+   "physical_format": "pocket book",
+   "publish_date": "Jun 16, 2016",
+   "publishers": [
+    "French and European Publications Inc",
+    "GALLIMARD JEUNE"
+   ],
+   "title": "Charlie et la chocolaterie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9781947783355"
+   ],
+   "key": "/books/OL37469430M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2018",
+   "publishers": [
+    "Penguin Random House Grupo Editorial"
+   ],
+   "title": "Charlie y la Fábrica de Chocolate / Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9780141323411"
+   ],
+   "key": "/books/OL37349200M",
+   "number_of_pages": 208,
+   "physical_format": "paperback",
+   "publish_date": "Sep 06, 2007",
+   "publishers": [
+    "Puffin / Penguin Books"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9780141305622"
+   ],
+   "key": "/books/OL37425688M",
+   "physical_format": "paperback",
+   "publish_date": "Feb 27, 1999",
+   "publishers": [
+    "PUFFIN"
+   ],
+   "title": "Charlie & the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9783125737686"
+   ],
+   "key": "/books/OL37746794M",
+   "physical_format": "paperback",
+   "publish_date": "Jun 20, 2016",
+   "publishers": [
+    "Klett Sprachen GmbH"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "covers": [
+    12521676
+   ],
+   "isbn_13": [
+    "9788420472263"
+   ],
+   "key": "/books/OL36628160M",
+   "number_of_pages": 160,
+   "physical_format": "hardcover",
+   "publish_date": "Aug 06, 2007",
+   "publishers": [
+    "Alfaguara"
+   ],
+   "title": "CHARLIE Y LA FABRICA DE CHOCOLATE 40 ANIV"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL3043706A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "isbn_13": [
+    "9781849678193"
+   ],
+   "key": "/books/OL36244322M",
+   "languages": [
+    {
+     "key": "/languages/wel"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Rily Publications Limited"
+   ],
+   "title": "Charlie a'r Ffatri Siocled"
+  },
+  {
+   "covers": [
+    9304033
+   ],
+   "key": "/books/OL27927961M",
+   "number_of_pages": 212,
+   "publish_date": "2020-02-11",
+   "publishers": [
+    "اوتان کلچر اکیڈمی"
+   ],
+   "title": "شارلئ و چاکلیٹ نا کارخانہ"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "covers": [
+    10144079
+   ],
+   "isbn_13": [
+    "9781785300837"
+   ],
+   "key": "/books/OL28209621M",
+   "physical_format": "paperback",
+   "publish_date": "Sep 28, 2016",
+   "publishers": [
+    "Black & White Publishing (Itchy Coo)",
+    "imusti"
+   ],
+   "title": "Chairlie and the Chocolate Works"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "isbn_13": [
+    "9780670882977"
+   ],
+   "key": "/books/OL37768534M",
+   "number_of_pages": 128,
+   "physical_format": "hardcover",
+   "publish_date": "Mar 19, 1997",
+   "publishers": [
+    "Viking Puffin and Ted Smart"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "covers": [
+    10524606
+   ],
+   "isbn_13": [
+    "9780606399838"
+   ],
+   "key": "/books/OL31488870M",
+   "number_of_pages": 198,
+   "physical_format": "library binding",
+   "publish_date": "Dec 16, 2016",
+   "publishers": [
+    "Turtleback"
+   ],
+   "title": "Charlie Y La Fabrica De Chocolate"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "covers": [
+    10520198
+   ],
+   "isbn_13": [
+    "9788420401447"
+   ],
+   "key": "/books/OL31443431M",
+   "number_of_pages": 179,
+   "physical_format": "hardcover",
+   "publish_date": "Apr 14, 2004",
+   "publishers": [
+    "Alfaguara"
+   ],
+   "title": "Charlie y la fábrica de chocolate"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9780582456204"
+   ],
+   "key": "/books/OL9760059M",
+   "physical_format": "Paperback",
+   "publish_date": "May 17, 2001",
+   "publishers": [
+    "Longman"
+   ],
+   "title": "Penguin Young Readers Level 3"
+  },
+  {
+   "covers": [
+    11371662
+   ],
+   "key": "/books/OL32745515M",
+   "languages": [
+    {
+     "key": "/languages/enm"
+    }
+   ],
+   "number_of_pages": 176,
+   "physical_format": "Hardcover",
+   "publish_date": "1964",
+   "publishers": [
+    "Penguin Publishers"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "contributions": [
+    "Quentin Blake (Illustrator)"
+   ],
+   "covers": [
+    233846
+   ],
+   "isbn_13": [
+    "9780375915260"
+   ],
+   "key": "/books/OL7429757M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 176,
+   "publish_date": "September 11, 2001",
+   "publishers": [
+    "Knopf Books for Young Readers"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9780864570673"
+   ],
+   "key": "/books/OL34368321M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1999",
+   "publishers": [
+    "People Learn Productions"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "covers": [
+    15455242
+   ],
+   "isbn_13": [
+    "9780321150325"
+   ],
+   "key": "/books/OL34369666M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 178,
+   "publish_date": "2002",
+   "publishers": [
+    "Allyn & Bacon, Incorporated"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    }
+   ],
+   "isbn_13": [
+    "9781484498958"
+   ],
+   "key": "/books/OL34226983M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 248,
+   "publish_date": "2016",
+   "publishers": [
+    "Alfaguara"
+   ],
+   "title": "Charlie y la Fabrica de Chocolate (Charlie and the Chocolate Factory)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL3056459A"
+    }
+   ],
+   "covers": [
+    11132421
+   ],
+   "isbn_13": [
+    "9781611761818"
+   ],
+   "key": "/books/OL32476548M",
+   "number_of_pages": 3,
+   "physical_format": "audio cd",
+   "publish_date": "Jul 03, 2013",
+   "publishers": [
+    "Listening Library"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34184A"
+    },
+    {
+     "key": "/authors/OL236943A"
+    }
+   ],
+   "covers": [
+    11219909
+   ],
+   "isbn_13": [
+    "9780593349663"
+   ],
+   "key": "/books/OL32578435M",
+   "number_of_pages": 192,
+   "physical_format": "paperback",
+   "publish_date": "May 04, 2021",
+   "publishers": [
+    "Puffin Books"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "covers": [
+    13326817
+   ],
+   "isbn_13": [
+    "9788491221166"
+   ],
+   "key": "/books/OL31978945M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 240,
+   "physical_format": "Paperback",
+   "publish_date": "2019-09",
+   "publishers": [
+    "Loqueleo"
+   ],
+   "title": "Charlie y la fábrica de chocolate"
+  },
+  {
+   "covers": [
+    10654857
+   ],
+   "isbn_13": [
+    "9780141371351"
+   ],
+   "key": "/books/OL31978696M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 196,
+   "physical_format": "Paperback",
+   "publish_date": "2016",
+   "publishers": [
+    "Puffin"
+   ],
+   "title": "Charlie and the Chocolate Factory"
+  },
+  {
+   "covers": [
+    10503750
+   ],
+   "isbn_13": [
+    "9788324051915"
+   ],
+   "key": "/books/OL30840272M",
+   "number_of_pages": 210,
+   "publish_date": "2020",
+   "publishers": [
+    "Znak Emotikon"
+   ],
+   "title": "Charlie i fabryka czekolady"
+  },
+  {
+   "covers": [
+    9315036,
+    9315033
+   ],
+   "isbn_13": [
+    "9788324039500"
+   ],
+   "key": "/books/OL27931205M",
+   "publish_date": "2016",
+   "publishers": [
+    "Społeczny Instytut Wydawniczy Znak"
+   ],
+   "title": "Charlie i fabryka czekolady"
+  },
+  {
+   "key": "/books/OL28309620M",
+   "publish_date": "2001",
+   "publishers": [
+    "roald dahl"
+   ],
+   "title": "charile and the chocolate factory"
+  }
+ ],
+ "query": {
+  "author": "Roald Dahl",
+  "title": "Charlie and the Chocolate Factory"
+ },
+ "slug": "charlie-chocolate-factory",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL34184A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   12459564,
+   -1,
+   14301431,
+   108848,
+   13215767,
+   13923060,
+   13986519,
+   13986520
+  ],
+  "description": "Charlie and the Chocolate Factory is a 1964 children's novel by British author Roald Dahl. The story features the adventures of young Charlie Bucket inside the chocolate factory of eccentric chocolatier Willy Wonka.\r\n\r\nCharlie and the Chocolate Factory was first published in the United States by Alfred A. Knopf, Inc. in 1964 and in the United Kingdom by George Allen & Unwin 11 months later. \r\n\r\nIn the 2012 survey published by SLJ, a monthly with primarily US audience, Charlie was the second of four books by Dahl among their Top 100 Chapter Books, one more than any other writer. Time magazine in the US included the novel in its list of the 100 Best Young-Adult Books of All Time.",
+  "first_publish_date": null,
+  "key": "/works/OL45790W",
+  "subject_people": [
+   "Charlie Bucket",
+   "Willy Wonka",
+   "Augustus Gloop",
+   "Veruca Salt",
+   "Violet Beauregarde",
+   "Mike Teavee",
+   "Grandpa Joe",
+   "Oompa-Loompas",
+   "Willy Wonka (Fictitious character)"
+  ],
+  "subject_places": [
+   "Willy Wonka's Chocolate Factory",
+   "Loompaland",
+   "Chocolate Room",
+   "Inventing Room",
+   "Nut Room",
+   "Television Room",
+   "new york"
+  ],
+  "subject_times": [
+   "2011"
+  ],
+  "subjects": [
+   "Childrens Media Tie-In Books",
+   "Children's Middle Grade Action & Adventure Books",
+   "Children's Picture Books",
+   "Avarice",
+   "Behavior",
+   "Chocolat",
+   "Chocolate",
+   "Chocolate factories",
+   "Conducta",
+   "Conduct of life",
+   "Cuentos humorísticos",
+   "Eccentrics and eccentricities",
+   "Factories",
+   "Fantasy",
+   "Ficción juvenil",
+   "Fiction",
+   "Grandparent and child",
+   "Human behavior",
+   "Humorous fiction",
+   "Humorous stories",
+   "Humourous stories",
+   "Juvenile fiction",
+   "Juvenile works",
+   "Literatura juvenil",
+   "Romans",
+   "Spanish language materials",
+   "Wonka Bars",
+   "Willy Wonka (Fictitious character)",
+   "Charlie Bucket (Fictitious character)",
+   "Children's fiction",
+   "Behavior, fiction",
+   "Fiction, fantasy, general",
+   "Literature and fiction, juvenile",
+   "Romans, nouvelles, etc. pour la jeunesse",
+   "Morale pratique",
+   "Industrie",
+   "Behavior -- Fiction",
+   "Chocolate industry",
+   "Candy industry",
+   "Accelerated Reader",
+   "Plays",
+   "Children's plays",
+   "Literatura angielska dla młodzieży",
+   "Tłumaczenia polskie",
+   "Open Library Staff Picks",
+   "Récits humoristiques",
+   "Fantasy fiction",
+   "Candy",
+   "Short stories",
+   "Young adult fiction",
+   "Juvenile literature"
+  ],
+  "title": "Charlie and the Chocolate Factory",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

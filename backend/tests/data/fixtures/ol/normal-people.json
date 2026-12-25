@@ -1,0 +1,819 @@
+{
+ "doc": {
+  "author_key": [
+   "OL7919580A",
+   "OL15020935A"
+  ],
+  "author_name": [
+   "Sally Rooney",
+   "Katia Benovich"
+  ],
+  "cover_i": 8794265,
+  "edition_count": 28,
+  "first_publish_year": 2018,
+  "key": "/works/OL20150260W",
+  "language": [
+   "ger",
+   "eng",
+   "fre",
+   "ita",
+   "spa",
+   "cat",
+   "heb",
+   "pol",
+   "baq"
+  ],
+  "number_of_pages_median": 304,
+  "publish_year": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "ratings_count": 88,
+  "subject": [
+   "romance",
+   "fiction",
+   "Man-woman relationships",
+   "nyt:combined-print-and-e-book-fiction=2019-05-05",
+   "New York Times bestseller",
+   "New York Times reviewed",
+   "Fiction, romance, contemporary",
+   "Dublin (ireland), fiction",
+   "Man-woman relationships, fiction",
+   "English literature",
+   "First loves",
+   "Social classes",
+   "College students",
+   "New Fiction",
+   "FICTION / Coming of Age",
+   "FICTION / Literary",
+   "FICTION / Psychological",
+   "Literary",
+   "Psychological",
+   "Man-woman relationship",
+   "Best friends",
+   "18.05 English literature",
+   "Romance fiction",
+   "Love stories",
+   "Best friends - Fiction",
+   "Étudiants",
+   "Romans, nouvelles",
+   "Large type books",
+   "Premier amour",
+   "Classes sociales",
+   "Relations entre hommes et femmes",
+   "Livres en gros caractères",
+   "Adult",
+   "Novels",
+   "Dublin (Ireland)",
+   "Sex",
+   "Literary Fiction",
+   "Contemporary",
+   "Coming of age"
+  ],
+  "title": "Normal People"
+ },
+ "editions": [
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    },
+    {
+     "key": "/authors/OL15020935A"
+    }
+   ],
+   "key": "/books/OL61194164M",
+   "languages": [
+    {
+     "key": "/languages/heb"
+    }
+   ],
+   "number_of_pages": 231,
+   "publish_date": "2019",
+   "publishers": [
+    "Modan"
+   ],
+   "title": "אנשים נורמלים"
+  },
+  {
+   "covers": [
+    15087216
+   ],
+   "isbn_13": [
+    "9783442771509"
+   ],
+   "key": "/books/OL59102236M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 320,
+   "publish_date": "2020",
+   "publishers": [
+    "btb-Verlag"
+   ],
+   "title": "Normale Menschen"
+  },
+  {
+   "covers": [
+    15213474
+   ],
+   "isbn_13": [
+    "9781785417290"
+   ],
+   "key": "/books/OL43133062M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 278,
+   "physical_format": "Paperback",
+   "publish_date": "2019",
+   "publishers": [
+    "ISIS"
+   ],
+   "title": "Normal People"
+  },
+  {
+   "covers": [
+    12804580
+   ],
+   "isbn_13": [
+    "9780571334650"
+   ],
+   "key": "/books/OL38566709M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 266,
+   "publish_date": "2019",
+   "publishers": [
+    "Faber"
+   ],
+   "title": "Normal People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    },
+    {
+     "key": "/authors/OL12737031A"
+    }
+   ],
+   "covers": [
+    14202985
+   ],
+   "isbn_13": [
+    "9788498686418"
+   ],
+   "key": "/books/OL47580924M",
+   "number_of_pages": 314,
+   "physical_format": "paperback",
+   "publish_date": "Nov 30, 2020",
+   "publishers": [
+    "Alberdania"
+   ],
+   "title": "Jende normala"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    },
+    {
+     "key": "/authors/OL12737031A"
+    }
+   ],
+   "covers": [
+    14202984
+   ],
+   "isbn_13": [
+    "9788498686418"
+   ],
+   "key": "/books/OL47580925M",
+   "languages": [
+    {
+     "key": "/languages/baq"
+    }
+   ],
+   "number_of_pages": 314,
+   "physical_format": "paperback",
+   "publish_date": "Nov 30, 2020",
+   "publishers": [
+    "Alberdania"
+   ],
+   "title": "Jende normala"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    },
+    {
+     "key": "/authors/OL12737031A"
+    }
+   ],
+   "covers": [
+    14202987
+   ],
+   "isbn_13": [
+    "9788498686418"
+   ],
+   "key": "/books/OL47580927M",
+   "languages": [
+    {
+     "key": "/languages/baq"
+    }
+   ],
+   "number_of_pages": 314,
+   "physical_format": "Paperback",
+   "publish_date": "Nov 30, 2020",
+   "publishers": [
+    "Alberdania"
+   ],
+   "title": "Jende normala"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    },
+    {
+     "key": "/authors/OL12737031A"
+    }
+   ],
+   "covers": [
+    14202986
+   ],
+   "isbn_13": [
+    "9788498686418"
+   ],
+   "key": "/books/OL47580926M",
+   "languages": [
+    {
+     "key": "/languages/baq"
+    }
+   ],
+   "number_of_pages": 314,
+   "physical_format": "paperback",
+   "publish_date": "Nov 30, 2020",
+   "publishers": [
+    "Alberdania"
+   ],
+   "title": "Jende normala"
+  },
+  {
+   "covers": [
+    13274408
+   ],
+   "isbn_13": [
+    "9780735276499"
+   ],
+   "key": "/books/OL46541231M",
+   "physical_format": "paperback",
+   "publish_date": "2020-01-01",
+   "publishers": [
+    "Vintage Canada"
+   ],
+   "title": "Normal People"
+  },
+  {
+   "covers": [
+    12773851
+   ],
+   "isbn_13": [
+    "9788328097308"
+   ],
+   "key": "/books/OL38225706M",
+   "languages": [
+    {
+     "key": "/languages/pol"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "W.A.B. - Grupa Wydawnicza Foksal"
+   ],
+   "title": "Normalni ludzie"
+  },
+  {
+   "covers": [
+    12604604
+   ],
+   "isbn_13": [
+    "9788806245740"
+   ],
+   "key": "/books/OL37025299M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "number_of_pages": 248,
+   "physical_format": "Brossura",
+   "publish_date": "2019",
+   "publishers": [
+    "Einaudi"
+   ],
+   "title": "Persone Normali"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    },
+    {
+     "key": "/authors/OL7972250A"
+    }
+   ],
+   "covers": [
+    10168510
+   ],
+   "isbn_13": [
+    "9788417339272"
+   ],
+   "key": "/books/OL28237078M",
+   "languages": [
+    {
+     "key": "/languages/cat"
+    }
+   ],
+   "number_of_pages": 304,
+   "physical_format": "paperback",
+   "publish_date": "Sep 30, 2019",
+   "publishers": [
+    "Periscopi"
+   ],
+   "title": "Gent normal"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    }
+   ],
+   "covers": [
+    10849167
+   ],
+   "isbn_13": [
+    "9789750741173"
+   ],
+   "key": "/books/OL32199950M",
+   "number_of_pages": 264,
+   "physical_format": "paperback",
+   "publish_date": "Oct 01, 2019",
+   "publishers": [
+    "Can Yayınları"
+   ],
+   "title": "Normal İnsanlar"
+  },
+  {
+   "covers": [
+    9290890
+   ],
+   "isbn_13": [
+    "9788328067059"
+   ],
+   "key": "/books/OL27924588M",
+   "languages": [
+    {
+     "key": "/languages/pol"
+    }
+   ],
+   "number_of_pages": 304,
+   "publish_date": "2020",
+   "publishers": [
+    "Wydawnictwo W.A.B.",
+    "W.A.B."
+   ],
+   "title": "Normalni ludzie"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    }
+   ],
+   "covers": [
+    13217759
+   ],
+   "isbn_13": [
+    "9788439736318"
+   ],
+   "key": "/books/OL29826435M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 256,
+   "publish_date": "2020",
+   "publishers": [
+    "Penguin Random House Grupo Editorial"
+   ],
+   "title": "Gente Normal / Normal People"
+  },
+  {
+   "key": "/books/OL28367807M",
+   "publish_date": "2018",
+   "publishers": [
+    "Faber and Faber"
+   ],
+   "title": "Normal People "
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    }
+   ],
+   "covers": [
+    10637678
+   ],
+   "isbn_13": [
+    "9781528813129"
+   ],
+   "key": "/books/OL31957872M",
+   "number_of_pages": 8,
+   "physical_format": "audio cd",
+   "publish_date": "Aug 28, 2018",
+   "publishers": [
+    "Whole Story Audiobooks"
+   ],
+   "title": "Normal People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    },
+    {
+     "key": "/authors/OL9086500A"
+    }
+   ],
+   "covers": [
+    10665180
+   ],
+   "isbn_13": [
+    "9782823615241"
+   ],
+   "key": "/books/OL31993414M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 320,
+   "physical_format": "Paperback",
+   "publish_date": "Mar 04, 2021",
+   "publishers": [
+    "Éditions de l'Olivier"
+   ],
+   "title": "Normal People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    },
+    {
+     "key": "/authors/OL9086500A"
+    }
+   ],
+   "covers": [
+    10665181
+   ],
+   "isbn_13": [
+    "9782823615241"
+   ],
+   "key": "/books/OL31993416M",
+   "number_of_pages": 320,
+   "physical_format": "paperback",
+   "publish_date": "Mar 04, 2021",
+   "publishers": [
+    "OLIVIER"
+   ],
+   "title": "Normal People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    },
+    {
+     "key": "/authors/OL9086500A"
+    }
+   ],
+   "covers": [
+    10665182
+   ],
+   "isbn_13": [
+    "9782823615241"
+   ],
+   "key": "/books/OL31993415M",
+   "number_of_pages": 320,
+   "physical_format": "paperback",
+   "publish_date": "Mar 04, 2021",
+   "publishers": [
+    "OLIVIER"
+   ],
+   "title": "Normal People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    }
+   ],
+   "covers": [
+    9854488
+   ],
+   "isbn_13": [
+    "9781984822185"
+   ],
+   "key": "/books/OL28119565M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 272,
+   "physical_format": "paperback",
+   "publish_date": "Feb 18, 2020",
+   "publishers": [
+    "Hogarth"
+   ],
+   "title": "Normal People"
+  },
+  {
+   "key": "/books/OL27856861M",
+   "publish_date": "2019",
+   "publishers": [
+    "Sally Rooney"
+   ],
+   "title": "Normal people"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    }
+   ],
+   "covers": [
+    9158361
+   ],
+   "isbn_13": [
+    "9780735276475"
+   ],
+   "key": "/books/OL27735765M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 273,
+   "physical_format": "hardcover",
+   "publish_date": "2019",
+   "publishers": [
+    "Knopf Canada"
+   ],
+   "title": "Normal People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    }
+   ],
+   "covers": [
+    9158360
+   ],
+   "isbn_13": [
+    "9780571347292"
+   ],
+   "key": "/books/OL27735764M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "paperback",
+   "publish_date": "2018",
+   "publishers": [
+    "Faber & Faber"
+   ],
+   "title": "Normal People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    }
+   ],
+   "covers": [
+    9158359
+   ],
+   "isbn_13": [
+    "9780571334643"
+   ],
+   "key": "/books/OL27735763M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 266,
+   "physical_format": "Hardcover",
+   "publish_date": "2018",
+   "publishers": [
+    "Faber & Faber"
+   ],
+   "title": "Normal People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    }
+   ],
+   "covers": [
+    9158358
+   ],
+   "isbn_13": [
+    "9780593168202"
+   ],
+   "key": "/books/OL27735762M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 400,
+   "physical_format": "paperback",
+   "publish_date": "Jun 11, 2019",
+   "publishers": [
+    "Random House Large Print"
+   ],
+   "title": "Normal People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    }
+   ],
+   "covers": [
+    9158357
+   ],
+   "isbn_13": [
+    "9780571334650"
+   ],
+   "key": "/books/OL27735761M",
+   "number_of_pages": 304,
+   "physical_format": "paperback",
+   "publish_date": "May 02, 2019",
+   "publishers": [
+    "Faber & Faber"
+   ],
+   "title": "Normal People"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7919580A"
+    }
+   ],
+   "covers": [
+    15228808,
+    15228807,
+    8794265
+   ],
+   "isbn_13": [
+    "9781984822178"
+   ],
+   "key": "/books/OL27330017M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 288,
+   "physical_format": "hardcover",
+   "publish_date": "Apr 16, 2019",
+   "publishers": [
+    "Hogarth"
+   ],
+   "title": "Normal People"
+  }
+ ],
+ "query": {
+  "author": "Sally Rooney",
+  "title": "Normal People"
+ },
+ "slug": "normal-people",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL7919580A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   },
+   {
+    "author": {
+     "key": "/authors/OL15020935A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   8794265,
+   9854488,
+   10849167,
+   10168510,
+   12773851,
+   13274408,
+   14202984,
+   14202985,
+   15213474
+  ],
+  "description": "At school Connell and Marianne pretend not to know each other. He’s popular and well-adjusted, star of the school soccer team while she is lonely, proud, and intensely private. But when Connell comes to pick his mother up from her housekeeping job at Marianne’s house, a strange and indelible connection grows between the two teenagers - one they are determined to conceal.\r\n\r\nA year later, they’re both studying at Trinity College in Dublin. Marianne has found her feet in a new social world while Connell hangs at the sidelines, shy and uncertain. Throughout their years in college, Marianne and Connell circle one another, straying toward other people and possibilities but always magnetically, irresistibly drawn back together. Then, as she veers into self-destruction and he begins to search for meaning elsewhere, each must confront how far they are willing to go to save the other.\r\n\r\nSally Rooney brings her brilliant psychological acuity and perfectly spare prose to a story that explores the subtleties of class, the electricity of first love, and the complex entanglements of family and friendship.",
+  "first_publish_date": null,
+  "key": "/works/OL20150260W",
+  "subject_people": [
+   "Marianne Sheridan (fictional character)",
+   "Connell Waldron (fictional character)",
+   "Lorraine Waldron (fictional character)",
+   "Denise Sheridan (fictional character)",
+   "Alan Sheridan (fictional character)"
+  ],
+  "subject_places": [
+   "Sligo (Ireland)",
+   "Dublin (Ireland)",
+   "Trieste (Italy)",
+   "Lund (Sweden)",
+   "Ireland",
+   "Dublin"
+  ],
+  "subject_times": [
+   "2010s Ireland"
+  ],
+  "subjects": [
+   "romance",
+   "fiction",
+   "Man-woman relationships",
+   "nyt:combined-print-and-e-book-fiction=2019-05-05",
+   "New York Times bestseller",
+   "New York Times reviewed",
+   "Fiction, romance, contemporary",
+   "Dublin (ireland), fiction",
+   "Man-woman relationships, fiction",
+   "English literature",
+   "First loves",
+   "Social classes",
+   "College students",
+   "New Fiction",
+   "FICTION / Coming of Age",
+   "FICTION / Literary",
+   "FICTION / Psychological",
+   "Literary",
+   "Psychological",
+   "Man-woman relationship",
+   "Best friends",
+   "18.05 English literature",
+   "Romance fiction",
+   "Love stories",
+   "Best friends - Fiction",
+   "Étudiants",
+   "Romans, nouvelles",
+   "Large type books",
+   "Premier amour",
+   "Classes sociales",
+   "Relations entre hommes et femmes",
+   "Livres en gros caractères",
+   "Adult",
+   "Novels",
+   "Dublin (Ireland)",
+   "Sex",
+   "Literary Fiction",
+   "Contemporary",
+   "Coming of age"
+  ],
+  "title": "Normal People",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

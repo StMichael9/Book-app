@@ -1,0 +1,667 @@
+{
+ "doc": {
+  "author_key": [
+   "OL7524457A",
+   "OL16582214A"
+  ],
+  "author_name": [
+   "川口俊和",
+   "Toshikazu Kawaguchi"
+  ],
+  "cover_i": 9334159,
+  "edition_count": 24,
+  "first_publish_year": 2015,
+  "key": "/works/OL20019347W",
+  "language": [
+   "tur",
+   "jpn",
+   "fre",
+   "spa",
+   "ita",
+   "ger",
+   "eng",
+   "pol"
+  ],
+  "number_of_pages_median": 240,
+  "publish_year": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2015
+  ],
+  "ratings_count": 73,
+  "subject": [
+   "Japanese fiction",
+   "Time travel",
+   "Fiction",
+   "Fantasy",
+   "Magical Realism",
+   "Contemporary",
+   "Japanese Literature",
+   "Science Fiction",
+   "slice-of-life",
+   "romance",
+   "loss",
+   "second chances",
+   "Coffeehouses",
+   "Interpersonal relations",
+   "Voyages dans le temps",
+   "Romans, nouvelles",
+   "Coffee",
+   "Redemption",
+   "Forgiveness",
+   "Friendship",
+   "Love",
+   "Family"
+  ],
+  "title": "コーヒーが冷めないうちに"
+ },
+ "editions": [
+  {
+   "covers": [
+    12631240
+   ],
+   "isbn_13": [
+    "9782226458506"
+   ],
+   "key": "/books/OL37057625M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Albin Michel"
+   ],
+   "title": "Tant que le café est encore chaud"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7524457A"
+    }
+   ],
+   "covers": [
+    13125640
+   ],
+   "isbn_13": [
+    "9782253940920"
+   ],
+   "key": "/books/OL45295136M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 232,
+   "physical_format": "poche",
+   "publish_date": "2022-09-14",
+   "publishers": [
+    "Le livre de poche",
+    "LGF"
+   ],
+   "title": "Tant que le café est encore chaud"
+  },
+  {
+   "covers": [
+    13119621,
+    -1
+   ],
+   "isbn_13": [
+    "9788811608769"
+   ],
+   "key": "/books/OL45007466M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "number_of_pages": 192,
+   "physical_format": "paperback",
+   "publish_date": "2020",
+   "publishers": [
+    "Garzanti"
+   ],
+   "title": "Finché il caffè è caldo"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7524457A"
+    }
+   ],
+   "covers": [
+    15196017
+   ],
+   "isbn_13": [
+    "9786267406120"
+   ],
+   "key": "/books/OL61427352M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 430,
+   "physical_format": "Paperback",
+   "publish_date": "2015",
+   "publishers": [
+    "悅知文化"
+   ],
+   "title": "Coffee Ga Samenai Uchi Ni"
+  },
+  {
+   "covers": [
+    13348795
+   ],
+   "isbn_13": [
+    "9788367216463"
+   ],
+   "key": "/books/OL47067616M",
+   "languages": [
+    {
+     "key": "/languages/pol"
+    }
+   ],
+   "number_of_pages": 224,
+   "physical_format": "Paperback",
+   "publish_date": "2022",
+   "publishers": [
+    "Relacja"
+   ],
+   "title": "Zanim wystygnie kawa"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7524457A"
+    }
+   ],
+   "covers": [
+    12209280
+   ],
+   "isbn_13": [
+    "9786051738956"
+   ],
+   "key": "/books/OL35366818M",
+   "languages": [
+    {
+     "key": "/languages/tur"
+    }
+   ],
+   "number_of_pages": 200,
+   "physical_format": "paperback",
+   "publish_date": "2021-06-02",
+   "publishers": [
+    "Epsilon"
+   ],
+   "title": "Kahve Soğumadan Önce"
+  },
+  {
+   "covers": [
+    10673446
+   ],
+   "isbn_13": [
+    "9788401024191"
+   ],
+   "key": "/books/OL32005399M",
+   "publish_date": "2021",
+   "publishers": [
+    "Plaza & Janés"
+   ],
+   "title": "Antes de que se enfríe el café"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7524457A"
+    },
+    {
+     "key": "/authors/OL8013200A"
+    }
+   ],
+   "covers": [
+    14060617
+   ],
+   "isbn_13": [
+    "9788466364041"
+   ],
+   "key": "/books/OL47456295M",
+   "number_of_pages": 272,
+   "physical_format": "mass market paperback",
+   "publish_date": "Jan 19, 2023",
+   "publishers": [
+    "Debolsillo"
+   ],
+   "title": "Antes de que se enfríe el café"
+  },
+  {
+   "covers": [
+    15227759
+   ],
+   "isbn_13": [
+    "9788401024986"
+   ],
+   "key": "/books/OL62084601M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 224,
+   "physical_format": "Ebook",
+   "publish_date": "2021-01-21",
+   "publishers": [
+    "Plaza & Janés"
+   ],
+   "title": "Antes de que se enfríe el café"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7524457A"
+    }
+   ],
+   "covers": [
+    10138333,
+    -1
+   ],
+   "isbn_13": [
+    "9781529029581"
+   ],
+   "key": "/books/OL28203220M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 293,
+   "physical_format": "Paperback",
+   "publish_date": "2019-09-19",
+   "publishers": [
+    "Picador"
+   ],
+   "title": "Before the Coffee Gets Cold"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7524457A"
+    }
+   ],
+   "covers": [
+    10231045
+   ],
+   "isbn_13": [
+    "9781335430991"
+   ],
+   "key": "/books/OL28303994M",
+   "number_of_pages": 240,
+   "physical_format": "hardcover",
+   "publish_date": "Nov 17, 2020",
+   "publishers": [
+    "Hanover Square Press"
+   ],
+   "title": "Before the Coffee Gets Cold"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7524457A"
+    }
+   ],
+   "covers": [
+    10627870,
+    -1
+   ],
+   "isbn_13": [
+    "9781335474780"
+   ],
+   "key": "/books/OL31947012M",
+   "languages": [
+    {
+     "key": "/languages/jpn"
+    }
+   ],
+   "number_of_pages": 272,
+   "physical_format": "paperback",
+   "publish_date": "Nov 02, 2021",
+   "publishers": [
+    "Hanover Square Press"
+   ],
+   "title": "Before the Coffee Gets Cold"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7524457A"
+    }
+   ],
+   "covers": [
+    10627871
+   ],
+   "isbn_13": [
+    "9781799920915"
+   ],
+   "key": "/books/OL31947013M",
+   "number_of_pages": 1,
+   "physical_format": "audio cd",
+   "publish_date": "Nov 17, 2020",
+   "publishers": [
+    "Hanover Square Press",
+    "Harlequin Audio and Blackstone Publishing"
+   ],
+   "title": "Before the Coffee Gets Cold"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7524457A"
+    }
+   ],
+   "isbn_13": [
+    "9781488077210"
+   ],
+   "key": "/books/OL35984755M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Harlequin Enterprises ULC"
+   ],
+   "title": "Before the Coffee Gets Cold"
+  },
+  {
+   "covers": [
+    10504441
+   ],
+   "isbn_13": [
+    "9781529050868"
+   ],
+   "key": "/books/OL30872434M",
+   "physical_format": "paperback",
+   "title": "Before the coffee gets cold: Tales from the Café"
+  },
+  {
+   "covers": [
+    10827447
+   ],
+   "isbn_13": [
+    "9781529056198"
+   ],
+   "key": "/books/OL32159579M",
+   "physical_format": "audio cd",
+   "title": "Before The Coffee Gets Cold"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7524457A"
+    }
+   ],
+   "isbn_13": [
+    "9781432899011"
+   ],
+   "key": "/books/OL37585072M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2022",
+   "publishers": [
+    "Cengage Gale"
+   ],
+   "title": "Before the Coffee Gets Cold"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7524457A"
+    },
+    {
+     "key": "/authors/OL10816749A"
+    }
+   ],
+   "isbn_13": [
+    "9781799920908"
+   ],
+   "key": "/books/OL40221148M",
+   "physical_format": "audio cd",
+   "publish_date": "Nov 17, 2020",
+   "publishers": [
+    "Blackstone Pub",
+    "Hanover Square Press"
+   ],
+   "title": "Before the Coffee Gets Cold"
+  },
+  {
+   "covers": [
+    14175987
+   ],
+   "isbn_13": [
+    "9783426879146"
+   ],
+   "key": "/books/OL47556652M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 239,
+   "physical_format": "paperback",
+   "publish_date": "2021",
+   "publishers": [
+    "Knaur"
+   ],
+   "title": "Bevor der Kaffee kalt wird"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7524457A"
+    },
+    {
+     "key": "/authors/OL12914967A"
+    }
+   ],
+   "isbn_13": [
+    "9781035032280"
+   ],
+   "key": "/books/OL48185435M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "Pan Macmillan"
+   ],
+   "title": "Before the Coffee Gets Cold"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7524457A"
+    }
+   ],
+   "isbn_13": [
+    "9780369748577"
+   ],
+   "key": "/books/OL48254404M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "Harlequin Enterprises ULC"
+   ],
+   "title": "Before the Coffee Gets Cold"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7524457A"
+    }
+   ],
+   "isbn_13": [
+    "9781335080080"
+   ],
+   "key": "/books/OL51137436M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2024",
+   "publishers": [
+    "Harlequin Enterprises ULC"
+   ],
+   "title": "Before the Coffee Gets Cold"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7524457A"
+    }
+   ],
+   "covers": [
+    9334159
+   ],
+   "isbn_13": [
+    "9783426292907"
+   ],
+   "key": "/books/OL27946198M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 240,
+   "physical_format": "Hardcover",
+   "publish_date": "2018-11-02",
+   "publishers": [
+    "Barth O.W."
+   ],
+   "title": "Das magische Café"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL7524457A"
+    }
+   ],
+   "by_statement": "Kawaguchi Toshikazu",
+   "covers": [
+    14853387
+   ],
+   "isbn_13": [
+    "9784763135070"
+   ],
+   "key": "/books/OL27199410M",
+   "languages": [
+    {
+     "key": "/languages/jpn"
+    }
+   ],
+   "number_of_pages": 348,
+   "physical_format": "Paperback",
+   "publish_date": "2015",
+   "publishers": [
+    "Sunmark Publishing"
+   ],
+   "title": "Kōhī ga samenai uchi ni"
+  }
+ ],
+ "query": {
+  "author": "Toshikazu Kawaguchi",
+  "title": "Before the Coffee Gets Cold"
+ },
+ "slug": "before-the-coffee-gets-cold",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL7524457A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   },
+   {
+    "author": {
+     "key": "/authors/OL16582214A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   9334159,
+   10138333,
+   10504441,
+   10827447,
+   15096604,
+   10673446,
+   12209280,
+   14175987,
+   -1,
+   12631240,
+   13119621,
+   15196017
+  ],
+  "description": "とある街の、とある喫茶店の\r\nとある座席には不思議な都市伝説があった\r\nその席に座ると、望んだとおりの時間に戻れるという\r\n\r\nただし、そこにはめんどくさい……\r\n非常にめんどくさいルールがあった\r\n\r\n1.過去に戻っても、この喫茶店を訪れた事のない者には会う事はできない\r\n2.過去に戻って、どんな努力をしても、現実は変わらない\r\n3.過去に戻れる席には先客がいる\r\nその席に座れるのは、その先客が席を立った時だけ\r\n4.過去に戻っても、席を立って移動する事はできない\r\n5.過去に戻れるのは、コーヒーをカップに注いでから、\r\nそのコーヒーが冷めてしまうまでの間だけ\r\n\r\nめんどくさいルールはこれだけではない\r\nそれにもかかわらず、今日も都市伝説の噂を聞いた客がこの喫茶店を訪れる\r\n\r\n喫茶店の名は、フニクリフニクラ\r\n\r\nあなたなら、これだけのルールを聞かされて\r\nそれでも過去に戻りたいと思いますか?\r\n\r\nこの物語は、そんな不思議な喫茶店で起こった、心温まる四つの奇跡",
+  "first_publish_date": null,
+  "key": "/works/OL20019347W",
+  "subject_people": [
+   "Kazu Tokita",
+   "Kei Tokita",
+   "Nagare Tokita"
+  ],
+  "subject_places": [
+   "Tokyo (Japan)",
+   "Japan"
+  ],
+  "subject_times": null,
+  "subjects": [
+   "Japanese fiction",
+   "Time travel",
+   "Fiction",
+   "Fantasy",
+   "Magical Realism",
+   "Contemporary",
+   "Japanese Literature",
+   "Science Fiction",
+   "slice-of-life",
+   "romance",
+   "loss",
+   "second chances",
+   "Coffeehouses",
+   "Interpersonal relations",
+   "Voyages dans le temps",
+   "Romans, nouvelles",
+   "Coffee",
+   "Redemption",
+   "Forgiveness",
+   "Friendship",
+   "Love",
+   "Family"
+  ],
+  "title": "コーヒーが冷めないうちに",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

@@ -203,3 +203,12 @@ def test_golden_books_csv_is_well_formed(app_modules):
     for title in ("Great Expectations", "The Time Machine", "Animal Farm", "Moby-Dick", "Wuthering Heights", "Hamlet",
                   "How to Win Friends and Influence People"):
         assert title in famous
+
+
+def test_the_weekly_comparison_allows_a_little_growth_but_never_a_broken_famous_book(app_modules):
+    from data import catalogue_audit
+    side = lambda count, passed, loose: {"checks": {"x": count}, "golden": {"passed": passed, "unverified": {"passed": loose}}}
+    assert catalogue_audit.compare(side(104, 5, 5), side(100, 5, 5), slack=5) == {"rose": {}, "golden_fell": False}
+    assert catalogue_audit.compare(side(106, 5, 5), side(100, 5, 5), slack=5)["rose"] == {"x": (100, 106)}
+    assert catalogue_audit.compare(side(5, 5, 5), side(0, 5, 5), slack=5)["rose"] == {}                 # a handful on a zero is noise
+    assert catalogue_audit.compare(side(100, 5, 4), side(100, 5, 5), slack=5)["golden_fell"] is True

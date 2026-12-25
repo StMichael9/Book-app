@@ -1,0 +1,992 @@
+{
+ "doc": {
+  "author_key": [
+   "OL440715A",
+   "OL7519918A"
+  ],
+  "author_name": [
+   "Alan Moore",
+   "David Lloyd"
+  ],
+  "cover_i": 12293384,
+  "edition_count": 36,
+  "first_publish_year": 1988,
+  "key": "/works/OL2897797W",
+  "language": [
+   "fre",
+   "ita",
+   "por",
+   "eng",
+   "chi"
+  ],
+  "number_of_pages_median": 296,
+  "publish_year": [
+   1988,
+   1989,
+   1990,
+   1995,
+   1999,
+   2000,
+   2003,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2012,
+   2013,
+   2014,
+   2015,
+   2018,
+   2019,
+   2020,
+   2021,
+   2023
+  ],
+  "ratings_count": 104,
+  "subject": [
+   "Fiction",
+   "Graphic novels",
+   "Comic books, strips",
+   "Politics and government",
+   "Anarchism",
+   "England in fiction",
+   "Great Britain in fiction",
+   "Totalitarianism in fiction",
+   "English Science fiction",
+   "Totalitarianism",
+   "Anarchism in fiction",
+   "Comics & graphic novels, crime & mystery",
+   "Literature",
+   "nyt:paperback-graphic-books=2009-03-29",
+   "New York Times bestseller",
+   "Fiction, mystery & detective, general",
+   "Comics & graphic novels, general",
+   "nyt:hardcover-graphic-books=2009-09-27",
+   "Comics & graphic novels, literary",
+   "Comics & graphic novels, dystopian",
+   "Anarchism--fiction",
+   "Vendetta",
+   "Vendetta--england--comic books, strips, etc",
+   "Anarchism--comic books, strips, etc",
+   "Totalitarianism--comic books, strips, etc",
+   "Basic reader",
+   "Pn6737.m66 v2 2005",
+   "741.5/941"
+  ],
+  "title": "V for Vendetta"
+ },
+ "editions": [
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10828316A"
+    }
+   ],
+   "isbn_13": [
+    "9788415844303"
+   ],
+   "key": "/books/OL40269544M",
+   "physical_format": "paperback",
+   "publish_date": "Jan 01, 2013",
+   "publishers": [
+    "Agapea"
+   ],
+   "title": "V DE VENDETA"
+  },
+  {
+   "covers": [
+    13110427
+   ],
+   "key": "/books/OL44707955M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 308,
+   "physical_format": "paperback",
+   "publish_date": "1990",
+   "publishers": [
+    "Editora Globo S/A"
+   ],
+   "title": "V de Vingança"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9276657A"
+    },
+    {
+     "key": "/authors/OL2493224A"
+    },
+    {
+     "key": "/authors/OL7948784A"
+    }
+   ],
+   "covers": [
+    12342148
+   ],
+   "isbn_13": [
+    "9788418326943"
+   ],
+   "key": "/books/OL35635195M",
+   "number_of_pages": 288,
+   "physical_format": "paperback",
+   "publish_date": "Aug 11, 2020",
+   "publishers": [
+    "ECC Ediciones"
+   ],
+   "title": "V de Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9276657A"
+    },
+    {
+     "key": "/authors/OL2493224A"
+    }
+   ],
+   "covers": [
+    15205583
+   ],
+   "isbn_13": [
+    "9781779523396"
+   ],
+   "key": "/books/OL48815488M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "DC Comics"
+   ],
+   "title": "Absolute V for Vendetta (2023 Edition)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9276657A"
+    }
+   ],
+   "covers": [
+    14643264
+   ],
+   "isbn_13": [
+    "9781845762278"
+   ],
+   "key": "/books/OL48123294M",
+   "publish_date": "2009-01-01",
+   "publishers": [
+    "Unknown"
+   ],
+   "title": "V for Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL440715A"
+    }
+   ],
+   "isbn_13": [
+    "9781845761820"
+   ],
+   "key": "/books/OL47041116M",
+   "publish_date": "2005-10-21",
+   "publishers": [
+    "Titan Books Ltd"
+   ],
+   "title": "V for Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL440715A"
+    }
+   ],
+   "covers": [
+    15205587
+   ],
+   "isbn_13": [
+    "9787510069536"
+   ],
+   "key": "/books/OL37772629M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "physical_format": "hardcover",
+   "publish_date": "Feb 01, 2014",
+   "publishers": [
+    "World Publishing Company"
+   ],
+   "title": "V for Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9276657A"
+    },
+    {
+     "key": "/authors/OL2493224A"
+    }
+   ],
+   "covers": [
+    13136177
+   ],
+   "isbn_13": [
+    "9781779511195"
+   ],
+   "key": "/books/OL36244445M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 296,
+   "publish_date": "2020",
+   "publishers": [
+    "DC Comics"
+   ],
+   "title": "V for Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9276657A"
+    },
+    {
+     "key": "/authors/OL2493224A"
+    }
+   ],
+   "isbn_13": [
+    "9781663621894"
+   ],
+   "key": "/books/OL37679445M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Perfection Learning Corporation"
+   ],
+   "title": "V for Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9276657A"
+    },
+    {
+     "key": "/authors/OL2493224A"
+    }
+   ],
+   "isbn_13": [
+    "9781417827077"
+   ],
+   "key": "/books/OL38349684M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2006",
+   "publishers": [
+    "Turtleback"
+   ],
+   "title": "V for Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9276657A"
+    }
+   ],
+   "isbn_13": [
+    "9780784837429"
+   ],
+   "key": "/books/OL38355740M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2009",
+   "publishers": [
+    "Marco Book Company"
+   ],
+   "title": "V for Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9276657A"
+    },
+    {
+     "key": "/authors/OL2493224A"
+    },
+    {
+     "key": "/authors/OL727724A"
+    },
+    {
+     "key": "/authors/OL22820A"
+    }
+   ],
+   "isbn_13": [
+    "9781401236311"
+   ],
+   "key": "/books/OL38376060M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2012",
+   "publishers": [
+    "DC Comics"
+   ],
+   "title": "V for Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9276657A"
+    },
+    {
+     "key": "/authors/OL2493224A"
+    }
+   ],
+   "covers": [
+    15205585
+   ],
+   "isbn_13": [
+    "9781779511737"
+   ],
+   "key": "/books/OL34187833M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 296,
+   "publish_date": "2021",
+   "publishers": [
+    "DC Comics"
+   ],
+   "title": "V for Vendetta Book and Mask Set"
+  },
+  {
+   "covers": [
+    7674499
+   ],
+   "isbn_13": [
+    "9781401238582"
+   ],
+   "key": "/books/OL26072966M",
+   "publish_date": "2012",
+   "publishers": [
+    "Vertigo"
+   ],
+   "title": "V For Vendetta Deluxe Collector Set"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL862657A"
+    }
+   ],
+   "by_statement": "by Alan Moore and David Lloyd ; coloring by David Lloyd, Steve Whitaker, Siobhan Dodds ; lettering by Jenny O'Connor, Steve Craddock, Elitta Fell",
+   "contributions": [
+    "Lloyd, David, 1950-",
+    "Whitaker, Steve",
+    "Dodds, Siobhan"
+   ],
+   "covers": [
+    13913260
+   ],
+   "isbn_13": [
+    "9781401223618"
+   ],
+   "key": "/books/OL24913027M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 366,
+   "publish_date": "2009",
+   "publishers": [
+    "DC Comics",
+    "Vertigo"
+   ],
+   "title": "The absolute V for Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2710839A"
+    }
+   ],
+   "isbn_13": [
+    "9780446391900"
+   ],
+   "key": "/books/OL7536497M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "May 1, 1990",
+   "publishers": [
+    "Warner Books"
+   ],
+   "title": "V for Vendetta"
+  },
+  {
+   "covers": [
+    15249113
+   ],
+   "isbn_13": [
+    "9782809409659"
+   ],
+   "key": "/books/OL47070070M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "physical_format": "Hardcover",
+   "publish_date": "2009",
+   "publishers": [
+    "Panini Comics"
+   ],
+   "title": "V pour Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL440715A"
+    }
+   ],
+   "covers": [
+    11282041
+   ],
+   "isbn_13": [
+    "9783866075054"
+   ],
+   "key": "/books/OL32653228M",
+   "physical_format": "paperback",
+   "publish_date": "Jun 13, 2007",
+   "publishers": [
+    "Panini Verlags GmbH"
+   ],
+   "title": "V wie Vendetta"
+  },
+  {
+   "covers": [
+    10527802
+   ],
+   "isbn_13": [
+    "9788417827359"
+   ],
+   "key": "/books/OL31743658M",
+   "number_of_pages": 288,
+   "publish_date": "2019",
+   "publishers": [
+    "ECC Ediciones"
+   ],
+   "title": "V de Vendetta"
+  },
+  {
+   "isbn_13": [
+    "9788417827359"
+   ],
+   "key": "/books/OL31743656M",
+   "publish_date": "2019",
+   "publishers": [
+    "ECC Ediciones"
+   ],
+   "title": "V de Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL440715A"
+    }
+   ],
+   "covers": [
+    8430648
+   ],
+   "isbn_13": [
+    "9783936068122"
+   ],
+   "key": "/books/OL26776418M",
+   "publish_date": "Apr 30, 2003",
+   "publishers": [
+    "Tilsner Thomas"
+   ],
+   "title": "V wie Vendetta."
+  },
+  {
+   "covers": [
+    7428498
+   ],
+   "isbn_13": [
+    "9788416374199"
+   ],
+   "key": "/books/OL25927649M",
+   "publish_date": "2015",
+   "publishers": [
+    "ECC"
+   ],
+   "title": "V de Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL862657A"
+    },
+    {
+     "key": "/authors/OL2634314A"
+    }
+   ],
+   "isbn_13": [
+    "9783551018052"
+   ],
+   "key": "/books/OL12813698M",
+   "number_of_pages": 56,
+   "physical_format": "Paperback",
+   "publish_date": "January 1, 1988",
+   "publishers": [
+    "Carlsen Verlag"
+   ],
+   "title": "V Wie Vendetta Volume Text In German"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2679866A"
+    },
+    {
+     "key": "/authors/OL862657A"
+    }
+   ],
+   "isbn_13": [
+    "9782840552635"
+   ],
+   "key": "/books/OL8942299M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 271,
+   "physical_format": "Board book",
+   "publish_date": "January 25, 1999",
+   "publishers": [
+    "Delcourt"
+   ],
+   "title": "V pour Vendetta, l'intégrale"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL440715A"
+    }
+   ],
+   "covers": [
+    10232101
+   ],
+   "isbn_13": [
+    "9780606340069"
+   ],
+   "key": "/books/OL28304683M",
+   "number_of_pages": 296,
+   "physical_format": "library binding",
+   "publish_date": "Oct 24, 2008",
+   "publishers": [
+    "Turtleback Books"
+   ],
+   "title": "V For Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL862657A"
+    }
+   ],
+   "by_statement": "Alan Moore, David Lloyd ; with Steve Whitaker and Siobhan Dodds",
+   "contributions": [
+    "Lloyd, David, 1950- illustrator",
+    "Whitaker, Steve, illustrator",
+    "Dodds, Siobhan, illustrator"
+   ],
+   "covers": [
+    15205586
+   ],
+   "isbn_13": [
+    "9781401285005"
+   ],
+   "key": "/books/OL26976568M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 366,
+   "publish_date": "2018",
+   "title": "V for vendetta"
+  },
+  {
+   "covers": [
+    12293384
+   ],
+   "isbn_13": [
+    "9781401208417"
+   ],
+   "key": "/books/OL24226193M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 296,
+   "publish_date": "2009",
+   "publishers": [
+    "Vertigo, DC Comics"
+   ],
+   "title": "V for Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL440715A"
+    }
+   ],
+   "by_statement": "Alan Moore, David Lloyd ; [with Steve Whitaker and Siobhan Dodds].",
+   "contributions": [
+    "Lloyd, David, 1950-",
+    "Whitaker, Steve.",
+    "Dodds, Siobhan."
+   ],
+   "covers": [
+    14614864
+   ],
+   "isbn_13": [
+    "9780930289522"
+   ],
+   "key": "/books/OL18587198M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 286,
+   "publish_date": "1989",
+   "publishers": [
+    "DC Comics"
+   ],
+   "title": "V for vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL440715A"
+    }
+   ],
+   "by_statement": "written by Alan Moore ; art by David Lloyd ; coloring by David Lloyd, Steve Whitaker, Siobhan Dodds.",
+   "contributions": [
+    "Lloyd, David, 1950-",
+    "Whitaker, Steve.",
+    "Dodds, Siobhan."
+   ],
+   "covers": [
+    14643265
+   ],
+   "key": "/books/OL23277389M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 286,
+   "publish_date": "2005",
+   "publishers": [
+    "DC Comics"
+   ],
+   "title": "V for vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL862657A"
+    }
+   ],
+   "contributions": [
+    "David Lloyd (Illustrator)"
+   ],
+   "covers": [
+    901269
+   ],
+   "isbn_13": [
+    "9781852862916"
+   ],
+   "key": "/books/OL8976531M",
+   "number_of_pages": 288,
+   "physical_format": "Paperback",
+   "publish_date": "April 14, 2000",
+   "publishers": [
+    "Titan Books Ltd"
+   ],
+   "title": "V for Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL862657A"
+    },
+    {
+     "key": "/authors/OL2679866A"
+    }
+   ],
+   "covers": [
+    710379
+   ],
+   "isbn_13": [
+    "9780930289522"
+   ],
+   "key": "/books/OL8359663M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 296,
+   "physical_format": "Paperback",
+   "publish_date": "April 1, 1995",
+   "publishers": [
+    "Vertigo"
+   ],
+   "title": "V for Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL862657A"
+    },
+    {
+     "key": "/authors/OL2679866A"
+    }
+   ],
+   "covers": [
+    749345
+   ],
+   "isbn_13": [
+    "9781401207922"
+   ],
+   "key": "/books/OL8367553M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 296,
+   "physical_format": "Hardcover",
+   "publish_date": "October 12, 2005",
+   "publishers": [
+    "Vertigo"
+   ],
+   "title": "V for Vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL440715A"
+    }
+   ],
+   "by_statement": "Alan Moore, David Lloyd ; traduzione di Leonardo Rizzi.",
+   "contributions": [
+    "Lloyd, David, 1950-",
+    "Rizzi, Leonardo."
+   ],
+   "isbn_13": [
+    "9788817009287"
+   ],
+   "key": "/books/OL17633083M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "number_of_pages": 300,
+   "publish_date": "2006",
+   "publishers": [
+    "Rizzoli"
+   ],
+   "title": "V per vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL440715A"
+    }
+   ],
+   "by_statement": "Alan Moore, David Lloyd.",
+   "contributions": [
+    "Lloyd, David, 1945-"
+   ],
+   "covers": [
+    12293381
+   ],
+   "key": "/books/OL22077873M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 286,
+   "publish_date": "1990",
+   "publishers": [
+    "DC Comics"
+   ],
+   "title": "V for vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL440715A"
+    }
+   ],
+   "by_statement": "Alan Moore, David Lloyd.",
+   "contributions": [
+    "Lloyd, David, 1945-"
+   ],
+   "key": "/books/OL20174197M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1988",
+   "publishers": [
+    "DC Comics"
+   ],
+   "title": "V for vendetta"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL440715A"
+    }
+   ],
+   "by_statement": "Alan Moore, David Lloyd ; [with Steve Whitaker and Siobhan Dodds].",
+   "contributions": [
+    "Lloyd, David.",
+    "Whitaker, Steve.",
+    "Dodds, Siobhan."
+   ],
+   "key": "/books/OL18918623M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 286,
+   "publish_date": "1989",
+   "publishers": [
+    "DC Comics"
+   ],
+   "title": "V for vendetta"
+  }
+ ],
+ "query": {
+  "author": "Alan Moore",
+  "title": "V for Vendetta"
+ },
+ "slug": "v-for-vendetta",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL440715A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   },
+   {
+    "author": {
+     "key": "/authors/OL7519918A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   12293384,
+   6387323,
+   10232101,
+   8053105,
+   8430648,
+   11282041,
+   13913260,
+   7674518,
+   12342148
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "A seminal graphic novel that defined sophisticated storytelling, Alan Moore's best-selling V For Vendetta is a terrifying portrait of totalitarianism and resistance, superbly illustrated by artist David Lloyd. The graphic novel that inspired the hit movie V For Vendetta is a powerful story about loss of freedom and individuality.Set in a futuristic totalitarian England, a country without political freedom, personal freedom and precious little faith in anything,a mysterious man in a white porcelain mask fights political oppressors through terrorism and seemingly absurd acts. It's a gripping tale of the blurred lines between ideological good and evil. - Publisher."
+  },
+  "first_publish_date": "1988",
+  "key": "/works/OL2897797W",
+  "subject_people": null,
+  "subject_places": [
+   "Great Britain",
+   "England"
+  ],
+  "subject_times": [
+   "1979-1997"
+  ],
+  "subjects": [
+   "Fiction",
+   "Graphic novels",
+   "Comic books, strips",
+   "Politics and government",
+   "Anarchism",
+   "England in fiction",
+   "Great Britain in fiction",
+   "Totalitarianism in fiction",
+   "English Science fiction",
+   "Totalitarianism",
+   "Anarchism in fiction",
+   "Comics & graphic novels, crime & mystery",
+   "Literature",
+   "nyt:paperback-graphic-books=2009-03-29",
+   "New York Times bestseller",
+   "Fiction, mystery & detective, general",
+   "Comics & graphic novels, general",
+   "nyt:hardcover-graphic-books=2009-09-27",
+   "Comics & graphic novels, literary",
+   "Comics & graphic novels, dystopian",
+   "Anarchism--fiction",
+   "Vendetta",
+   "Vendetta--england--comic books, strips, etc",
+   "Anarchism--comic books, strips, etc",
+   "Totalitarianism--comic books, strips, etc",
+   "Basic reader",
+   "Pn6737.m66 v2 2005",
+   "741.5/941"
+  ],
+  "title": "V for Vendetta",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "doc": {
+  "author_key": [
+   "OL9659096A"
+  ],
+  "author_name": [
+   "Phil GRAHAM"
+  ],
+  "cover_i": 15279483,
+  "edition_count": 1,
+  "first_publish_year": 2021,
+  "key": "/works/OL25567255W",
+  "language": [
+   "eng"
+  ],
+  "number_of_pages_median": 90,
+  "publish_year": [
+   2021
+  ],
+  "ratings_count": 2,
+  "title": "Atomic Habits"
+ },
+ "editions": [
+  {
+   "authors": [
+    {
+     "key": "/authors/OL9659096A"
+    }
+   ],
+   "covers": [
+    15279483
+   ],
+   "isbn_13": [
+    "9798535811406"
+   ],
+   "key": "/books/OL34291872M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 90,
+   "publish_date": "2021",
+   "publishers": [
+    "Independently Published"
+   ],
+   "title": "Atomic Habits"
+  }
+ ],
+ "query": {
+  "author": "Phil Graham",
+  "title": "Atomic Habits"
+ },
+ "slug": "atomic-habits-knock-off",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL9659096A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": null,
+  "description": null,
+  "first_publish_date": null,
+  "key": "/works/OL25567255W",
+  "subject_people": null,
+  "subject_places": null,
+  "subject_times": null,
+  "subjects": null,
+  "title": "Atomic Habits",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

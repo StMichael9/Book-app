@@ -2,7 +2,7 @@
 import pytest
 
 from models import Book, BookTitleAlias
-from services.alias_display import clean_alias_title
+from services.alias_display import clean_alias_title, display_titles, looks_non_english
 
 
 def book(title, *aliases, language="eng"):
@@ -36,3 +36,19 @@ def test_first_alias_that_still_differs_wins_and_only_english_counts():
     assert book("Odyssey", "The Odyssey (Paperback)", "Homer's Odyssey").english_title == "Homer's Odyssey"
     assert book("Ὀδύσσεια", "The Odyssey (Paperback)", "Homer's Odyssey").english_title == "The Odyssey"
     assert book("Ὀδύσσεια", "The Odyssey", language="fre").english_title is None
+
+
+@pytest.mark.parametrize("title,alias", [("Les Misérables", "Miserables"), ("My Ántonia", "My Antonia"), ("El Dorado", "Dorado"), ("Shōgun", "Shogun")])
+def test_a_title_without_its_accents_or_article_is_the_same_title(title, alias):
+    assert book(title, alias).english_title is None
+
+
+@pytest.mark.parametrize("title", ["Fools Die", "A Summer to Die", "How to Not Die Alone", "Fear and Loathing in Las Vegas", "The Children of Húrin"])
+def test_an_english_title_is_never_replaced_by_another_edition_s(title):
+    assert not looks_non_english(title)
+    assert display_titles(title, "Aptallar erken ölür") == (title, None)
+
+
+@pytest.mark.parametrize("title", ["Die Wand", "Le Petit Prince", "Emil und die Detektive", "Cien años de soledad", "Анна Каренина", "πολιτεία", "Мастер and Маргарита"])
+def test_foreign_titles_are_still_recognised(title):
+    assert looks_non_english(title)

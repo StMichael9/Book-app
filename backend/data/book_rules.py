@@ -19,6 +19,7 @@ book alone and puts it on a review list. Nothing here guesses.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from statistics import median
 
@@ -41,7 +42,8 @@ _ADULT_FICTION = frozenset({"literary_fiction", "mystery_crime", "thriller", "ro
 _SHORT_FORMS = frozenset({"childrens", "drama", "poetry", "short_stories", "graphic_novels", "humor"})
 _CONFERENCE_WORDS = frozenset("conference workshop symposium congress seminar meeting colloquium convegno proceedings".split())
 _BOX = re.compile(r"box(ed)?[ -]?sets?|gift[ -]?sets?|boxset|collector'?s set|gift (box|pack)|\bset of \d+\b|slipcase", re.IGNORECASE)
-_OMNIBUS = re.compile(r"^works\s*\[|\bomnibus\b|\bcomplete works\b|\bcollected works\b|^works of\b|\bcomplete (novels|stories)\b", re.IGNORECASE)
+_OMNIBUS = re.compile(r"^works\s*\[|\bomnibus\b|\bcomplete works\b|\bcollected works\b|^works of\b|\bcomplete (novels|stories)\b|"
+                      r"\([^()]+ / [^()]+\)$|\s/\s.*\s/\s", re.IGNORECASE)            # "Novels (Congo / Jurassic Park)", "A / B / C"
 _TOY = re.compile(r"(finger|hand|glove|stick) puppets?|puppet book|\btoy book\b|\bbath book\b", re.IGNORECASE)
 _STUDY = re.compile(r"sparknotes|cliffsnotes|cliffs notes|study guide|summary of|workbook for|\bgcse\b.*\bguide\b", re.IGNORECASE)
 _PROCEEDINGS = re.compile(r"^proceedings\b|\bproceedings of the\b|\bconference proceedings\b", re.IGNORECASE)
@@ -138,13 +140,92 @@ def work_year(work: dict | None, editions: list | None, doc: dict | None) -> Fac
     return Fact(None, False, "uncorroborated", suggestion=cluster)
 
 
+LONE_RUN = 3                    # a lone first date gives way when this many editions appear within two years of the next one ...
+LONE_RUN_OLD = 4                # ... or this many in the next year alone, for an older book: its one early edition is often the real one
+LONE_GAP = 3                    # closer than this, either date may be right (measured against Wikidata): leave it
+LONE_GAP_OLD = 10
+
+
+ISBN_SINCE = 1967               # no book printed before this can carry an ISBN
+
+
+def _full_record(edition: dict, year: int) -> bool:
+    """A real first edition is catalogued with its language and its length or binding (Effective Python 2015, 256 pages); a stray date sits
+    on a bare record (Sahara "1982-01-01"), or on one with an ISBN from before ISBNs existed."""
+    if year < ISBN_SINCE and (edition.get("isbn_13") or edition.get("isbn_10")):
+        return False
+    return bool(edition.get("languages") and (edition.get("number_of_pages") or edition.get("physical_format")))
+
+
+def lone_first_year(year: int | None, editions: list | None) -> int | None:
+    """The year a book really appeared when only ONE edition carries `year` and the next date starts a run of editions (The Invisible Life of
+    Addie LaRue: one "2015", then ten in 2020), else None. Needs the work's own editions. Two editions with the first date settle it as real,
+    and so does a trickle after it (Pebble in the Sky: 1950, 1953, 1957). A lone bare decade (2000, 1920) gives way to any later date
+    once three editions follow, five years on (ten for an older book). A first edition catalogued in full is believed whatever follows."""
+    dated = Counter(y[0] for e in editions or [] if (y := _edition_years([e])) and FIRST_YEAR <= y[0] <= LAST_YEAR)
+    later = sorted(y for y in dated if y > (year or 0))
+    if not year or not later or dated[year] > 1 or any(y < year for y in dated):
+        return None
+    if any(_full_record(e, year) for e in editions or [] if _edition_years([e]) == [year]):
+        return None
+    following, gap = later[0], later[0] - year
+    if year % 10 == 0 and (year % 100 == 0 or year < STRAY_SINCE) and gap >= (LONE_GAP_OLD if year < STRAY_SINCE and year % 100 else 5) and sum(dated[y] for y in later) >= LONE_RUN:
+        return following
+    if year >= STRAY_SINCE:
+        run = sum(dated[y] for y in later if y <= following + 2)
+        return following if gap >= LONE_GAP and dated[following] >= 2 and run >= LONE_RUN else None
+    return following if gap >= LONE_GAP_OLD and dated[following] >= LONE_RUN_OLD else None
+
+
+STRAY_GAP = 5                   # no edition for this many years after the first date, then ...
+STRAY_LATER = 3                 # ... editions in this many different years: the first date may be a misdated record
+STRAY_SINCE = 1990              # a lone early edition of an older book is often the real first one
+
+
+def stray_suspect(year: int | None, doc: dict | None) -> bool:
+    """A first date with a long gap after it and then a run of editions: worth a look at the editions themselves."""
+    later = sorted({y for y in _dated_years(None, doc) if y > (year or 0)})
+    return bool(year) and (year % 100 == 0 or year >= STRAY_SINCE) and len(later) >= STRAY_LATER and later[0] - year >= STRAY_GAP
+
+
+def _believable(edition: dict) -> bool:
+    """An edition whose date can stand for the book's: it has a length, and is not one of the Turkish shop records that carry a made-up
+    date (Fifty Shades of Grey "Oct 17, 2000", The Deal "2000-01-01")."""
+    isbns = [str(i).replace("-", "") for i in [*(edition.get("isbn_13") or []), *(edition.get("isbn_10") or [])]]
+    return bool(_int(edition.get("number_of_pages"))) and not any(i.startswith(("978605", "978975", "605", "975")) for i in isbns)
+
+
+def stray_year(year: int | None, editions: list | None, doc: dict | None) -> int | None:
+    """The year a book really appeared when `year` is only a stray date before it, else None. An old bare century (The Source "1900",
+    then 1965 on) gives way to the next dated edition. A recent date gives way only when we have seen the editions that carry it and none
+    is believable (Girl in Pieces "2000"); Feminism Is for Everybody really is from 2000."""
+    if not stray_suspect(year, doc):
+        return None
+    later = sorted({y for y in _dated_years(None, doc) if y > year})
+    if year < STRAY_SINCE:
+        return later[0] if year >= 1800 else None
+    dated = [(e, y[0]) for e in editions or [] if (y := _edition_years([e]))]
+    carrying = [e for e, y in dated if y == year]
+    if not carrying or any(_believable(e) for e in carrying):
+        return None
+    real = [y for e, y in dated if y > year and _believable(e)]
+    return min(real) if real else next((a for a, b in zip(later, later[1:]) if b - a <= 1), later[0])
+
+
 def new_book_year(work: dict | None, editions: list | None, doc: dict | None) -> int | None:
     """The year for a book we do not hold yet (nothing to leave unchanged): the trusted year; else, when the evidence is only thin
     (a recent book with few editions), the search document's `first_publish_year` if plausible; never the work record's own date."""
     fact = work_year(work, editions, doc)
+    candidate = _int((doc or {}).get("first_publish_year"))
+    if real := lone_first_year(candidate, editions):
+        return real
+    if editions and stray_suspect(candidate, doc):
+        if real := stray_year(candidate, editions, doc):
+            return real
+        if any(_believable(e) and _edition_years([e]) == [candidate] for e in editions):
+            return candidate
     if fact.trusted:
         return fact.value
-    candidate = _int((doc or {}).get("first_publish_year"))
     if fact.reason == "thin_evidence" and candidate and FIRST_YEAR <= candidate <= LAST_YEAR:
         return candidate
     if candidate is None and not (doc or {}) and not _dated_years(editions, doc):
@@ -346,6 +427,83 @@ def author_links(work: dict | None, editions: list | None, doc: dict | None, lin
     return verdict
 
 
+CREDIT_MIN = 3                  # English editions that name their authors, before their silence about someone means anything
+CREDIT_LEAD = 0.5               # ... and the leading author must be named on at least this share of them (else the credits are patchy)
+_PICTURES = re.compile(r"comic|graphic novel|picture book|pictorial|illustrat|juvenile|children|cartoon|manga|board book", re.IGNORECASE)
+
+
+def _named_as_author(name: str, key: str, editions: list, contributions: bool = True) -> bool:
+    """Signs of a real co-author that the author field of the English editions left out: the title-page statement or the contributions name
+    them, or translations into two languages credit them (a translator works in one)."""
+    tokens = set(cleaner.name_tokens(name))
+    languages = {str(lang.get("key")) for e in editions if any(_author_key(a) == key for a in e.get("authors") or [])
+                 for lang in e.get("languages") or [] if isinstance(lang, dict)}
+    if len(languages) >= 2:
+        return True
+    for edition in editions:
+        said = [edition.get("by_statement"), edition.get("subtitle"), *((edition.get("contributions") or []) if contributions else [])]
+        if tokens and any(tokens <= set(cleaner.name_tokens(x)) for x in said if isinstance(x, str)):
+            return True
+    return False
+
+
+def uncredited_authors(editions: list | None, doc: dict | None, linked: list[dict]) -> AuthorVerdict:
+    """Sort a book's linked authors by who its English editions credit. Open Library's work record lists translators beside the author
+    (Normal People: Sally Rooney, Katia Benovich), but only the translated editions name them. Dropped: someone no English edition names
+    and a translation does, or whom the editions credit in another role. Someone no edition names at all stays, for review: Andrew Grant
+    really wrote No Plan B with Lee Child. A co-author is named on English editions; a picture book's illustrator, or the author's name in another script, stays."""
+    verdict = AuthorVerdict(keep=list(linked))
+    credits = [(_is_english(e), {_author_key(a) for a in e["authors"]}) for e in editions or [] if e.get("authors")]
+    english = [keys for is_eng, keys in credits if is_eng]
+    if len(linked) < 2:
+        return verdict
+    if len(english) < CREDIT_MIN:
+        verdict.review = True
+        return verdict
+    count = {id(link): sum(link.get("key") in keys for keys in english) for link in linked}
+    lead = max(linked, key=lambda link: count[id(link)])
+    share = count[id(lead)] / len(english)
+    if share < CREDIT_LEAD:
+        verdict.review = True
+        return verdict
+    lead_name, roles = lead.get("name") or "", contributors(editions)
+    latin = lambda name: any(c.isascii() and c.isalpha() for c in name)
+    subjects = " | ".join(x for x in (doc or {}).get("subject") or [] if isinstance(x, str))
+    comics = bool(re.search(r"comic|graphic novel|manga", subjects, re.IGNORECASE))
+    pictures = bool(_PICTURES.search(subjects))
+    first = next((_author_key({"key": k}) for k in (doc or {}).get("author_key") or []), None)    # the work's first-listed author always stays
+    keep = []
+    for link in linked:
+        name = link.get("name") or ""
+        if link is lead or count[id(link)] or not link.get("key") or link["key"] == first:
+            keep.append(link)
+            continue
+        if cleaner.same_person(name, lead_name) or cleaner.same_person(lead_name, name) or (latin(name) and not latin(lead_name)):
+            keep.append(link)                                       # one person under two records: the author merge's business
+            verdict.review = True
+            continue
+        role = next((r for who, r in roles.items() if cleaner.same_person(name, who) or cleaner.same_person(who, name)), None)
+        translated = any(link["key"] in keys for is_eng, keys in credits if not is_eng)
+        if role in (None, "narrator") and _named_as_author(name, link["key"], editions or [], contributions=role is None):
+            keep.append(link)                                       # Bruce Sterling on The Difference Engine: patchy author fields, not a translator
+            verdict.review = True
+            continue
+        if role == "illustrator" and pictures:
+            keep.append(link)
+        elif translated and not role and comics:                    # a comic's artist is a co-author, and often badly credited
+            keep.append(link)
+            verdict.review = True
+        elif role:
+            verdict.drop.append((link, role))
+        elif translated:
+            verdict.drop.append((link, "translation_only"))
+        else:
+            keep.append(link)
+            verdict.review = True
+    verdict.keep = keep
+    return verdict
+
+
 # --- non-books --------------------------------------------------------------------------------------------------------------
 
 def is_non_book(title: str | None, authors: list[str] | None = None, subjects: list[str] | None = None) -> str | None:
@@ -405,6 +563,9 @@ RETELLING_MAX_PAGES = 150       # a same-title book this short by another author
 RETELLING_SHARE = 0.35          # ... or this share of the famous work's length, whatever the subjects say
 
 
+_ARTICLE = re.compile(r"(the|a|an)\s", re.IGNORECASE)
+
+
 def _article_free(title: str) -> str:
     words = cleaner.name_tokens(re.sub(r",\s*(the|a|an)\s*$", "", title or "", flags=re.IGNORECASE))
     return " ".join(words[1:] if words and words[0] in ("the", "a", "an") else words)
@@ -429,8 +590,94 @@ def english_title(work: dict | None, editions: list | None, doc: dict | None) ->
     key, titles = max(groups.items(), key=lambda item: (len(item[1]), -len(item[0])))
     if len(titles) < 2:
         return None
+    # "Count of Monte Cristo" 11 times and "The Count of Monte Cristo" twice are one title: the full form is the real one.
+    whole = [t for t in titles if _ARTICLE.match(t)]
+    if len(whole) >= 2:
+        titles = whole
     shown = max(set(titles), key=lambda t: (titles.count(t), t != t.upper(), t))
     return re.sub(r"^(.*),\s*(The|A|An)$", r"\2 \1", shown)
+
+
+TITLE_USED = 3                  # this many English editions with our title ...
+TITLE_USED_SHARE = 0.15         # ... or this share of the leading title's count, and ours is a title the book really goes by
+TITLE_MIN = 3                   # fewer English editions than this under the leading title are too thin to rename a book on
+ARTICLE_SHARE = 0.3             # "The" is added to our title when this share of the editions print it, or Open Library's own title has it
+_IN_LANGUAGE = re.compile(r"\s+in\s+[A-Z][a-z]+(\s*\([^)]*\))?\s*$")            # "The Fault in Our Stars in Vietnamese (Khi loi ...)"
+_SMALL_WORDS = frozenset("a an and as at but by for from in into nor of on or per the to upon via vs with de du la van von".split())
+
+
+_PLAIN_ENGLISH = frozenset("the of and to how book for with my is you your".split())
+
+
+def title_case(title: str) -> str:
+    """Library-style lower case ("The brothers Karamazov") as a book cover prints it. Only first letters are raised, never lowered."""
+    words = title.split(" ")
+    return " ".join(w if not w[:1].islower() or (0 < i < len(words) - 1 and w.strip(",;:").lower() in _SMALL_WORDS and not words[i - 1].endswith(":"))
+                    else w[0].upper() + w[1:] for i, w in enumerate(words))
+
+
+# What a shop, a printer or a library adds to a title, never part of the name.
+_PACKAGING = [re.compile(p, re.IGNORECASE) for p in (
+    r"\s*[-,]?\s*\d+[- ]copy\b.*(?:display|dump|dumpbin|pack|floor|counter).*$", r"\s+sneak peek$", r"\s*[-(]\s*signed(?:\s*/.*)?\)?(?:\s*copy)?$",
+    r"\s+cloth signed$", r"\s*\((?:arc|b format|exclusive only)\)\s*", r"\s*-?\s*special launch edition$", r"\s+\w+ haven signature edition$",
+    r"\s*\[(?:paperback|hardcover|spiral-bound)\].*$", r"\s*\[movie tie-in\]$", r"\s*\((?:unabridged|abridged) audio[^)]*\)$", r"\s*:?\s*kindle ebook edition$",
+    r"\s*\((?:steeple hill|harlequin|silhouette)\b[^)]*\)$", r"\s*\[\d+ (?:stories|tales|plays|poems|novels|works)\b[^\]]*\]$", r"^\(tm\)\s*",
+    r"\s*:\s*trim size\b.*$", r"\s*:\s*a novel$")]
+
+
+def tidy_title(title: str | None) -> str:
+    """The title without packaging and library notes ("9-Copy Floor Display", "[12 stories]"), with single spaces and no space before a
+    colon. A title that would be left with nothing but "Works" or "Stories" stays as it is."""
+    plain = " ".join((title or "").split())
+    for pattern in _PACKAGING:
+        plain = pattern.sub("", plain).strip()
+    plain = re.sub(r"^(the) the\b", r"\1", re.sub(r"\s+:\s+", ": ", plain), flags=re.IGNORECASE)
+    words = cleaner.name_tokens(plain)
+    return plain if words and words not in (["works"], ["stories"], ["short", "stories"]) else " ".join((title or "").split())
+
+
+_SERIES_NUMBER = re.compile(r"#\s*\d|\b(?:book|volume|vol\.?|part)\s+\d+\W*$", re.IGNORECASE)
+
+
+def title_correction(ours: str | None, editions: list | None, work_title: str | None = None) -> tuple[str | None, str]:
+    """(the title a held book should carry, why), or (None, why it stays). Ours stays when English editions really use it, when it is the
+    leading title with or without a subtitle, and whenever the editions do not agree on one (uncertain means unchanged).
+    `work_title`: Open Library's own title for the work, which settles a missing "The"."""
+    ours = " ".join((ours or "").split())
+    leading = " ".join((english_title(None, editions, None) or "").split())
+    leading = re.sub(r"(?<=[^\W\d_]{4})\.$", "", leading)                         # a library's full stop, not "Dr." or "..."
+    if not leading:
+        return None, "no_english_title"
+    if _SERIES_NUMBER.search(leading):
+        return None, "series_number"                                            # "Gilded Ones #2" for The Merciless Ones
+    if ours.count(" / ") > 1:
+        return None, "omnibus"
+    titles = [_EDITION_NOISE.sub("", " ".join(str(e.get("title") or "").split())).strip(" ,;:.") for e in editions or [] if _is_english(e)]
+    used = Counter(map(_article_free, titles))
+    lead_key, our_key = _article_free(leading), _article_free(_EDITION_NOISE.sub("", ours))
+    if our_key.replace(" ", "") == lead_key.replace(" ", ""):                   # "Case-Book" and "Casebook" are one title
+        if not _ARTICLE.match(leading) or _ARTICLE.match(ours) or re.search(r"\b(the|a|an)\s*$", ours, re.IGNORECASE):
+            return None, "agrees"
+        share = sum(bool(_ARTICLE.match(t)) for t in titles if _article_free(t) == lead_key) / max(1, used[lead_key])
+        known = _article_free(work_title or "") == lead_key and bool(_ARTICLE.match(work_title or ""))
+        if known or (share >= ARTICLE_SHARE and " " in lead_key):               # "The Physics", "The Utopia": not for a one-word title
+            return title_case(leading), "missing_article"
+        return None, "agrees"
+    if used[lead_key] < TITLE_MIN:
+        return None, "thin_evidence"
+    if _article_free(_IN_LANGUAGE.sub("", ours)) == lead_key:
+        return title_case(leading), "translation_label"
+    if (our_key + " ").startswith(lead_key + " ") or (lead_key + " ").startswith(our_key + " ") and our_key:
+        return None, "subtitle"
+    if used[our_key] >= TITLE_USED or used[our_key] >= max(2, TITLE_USED_SHARE * used[lead_key]):
+        return None, "also_used"
+    if our_key and sum(f" {our_key} " in f" {_article_free(t)} " for t in titles) >= 2:
+        return None, "also_used"                                                # "Batman: The Dark Knight Returns" holds our title
+    if " " not in lead_key and _article_free(work_title or "") != lead_key and _PLAIN_ENGLISH & set(cleaner.name_tokens(ours)):
+        return None, "one_word_title"                                           # "Trump" for How to Get Rich: the brand, not the book
+    if ours.startswith("The ") and not _ARTICLE.match(leading) and our_key.split()[:1] == lead_key.split()[:1]:
+        leading = f"The {leading}"
+    return title_case(leading), "english_editions"
 
 
 def is_retelling(candidate: dict, famous: list[dict]) -> dict | None:
@@ -447,5 +694,34 @@ def is_retelling(candidate: dict, famous: list[dict]) -> dict | None:
         short = bool(pages) and pages <= RETELLING_MAX_PAGES and bool(_RETELLING_WORDS.search(subjects))
         small = bool(pages) and bool(work.get("pages")) and pages <= work["pages"] * RETELLING_SHARE
         if short or small:
+            return work
+    return None
+
+
+KNOCK_OFF_PAGES = 130           # a summary sold under the book's own name is this short at most ...
+KNOCK_OFF_SHARE = 0.5           # ... and at most this share of the real book's length
+KNOCK_OFF_YEARS = 10            # it follows the real book's success, not a namesake from another generation
+KNOCK_OFF_HIT = 8.0             # and the real book is a hit
+KNOCK_OFF_FAME = 3.0            # the real book scores this much more (`popularity_score` is a log scale: about 20 times the readers)
+
+
+def is_knock_off(candidate: dict, same_title: list[dict]) -> dict | None:
+    """The famous nonfiction book a short summary is sold under the name of ("Atomic Habits" by someone else, 90 pages), or None.
+    Each: {title, authors, pages, year, popularity, fiction}. A story is never judged here (see `is_retelling`)."""
+    pages, year = candidate.get("pages"), candidate.get("year")
+    if not pages or pages > KNOCK_OFF_PAGES or not year or candidate.get("fiction"):
+        return None
+    if len(_article_free(candidate.get("title") or "").split()) < 2:
+        return None                                 # "Music", "Castle", "Islam": plain titles that many real books share
+    for work in sorted(same_title, key=lambda w: -(w.get("popularity") or 0)):
+        if work.get("fiction") or not work.get("pages") or not work.get("year") or not 0 <= year - work["year"] <= KNOCK_OFF_YEARS:
+            continue
+        if (work.get("popularity") or 0) < KNOCK_OFF_HIT:
+            continue
+        if _article_free(work.get("title") or "") != _article_free(candidate.get("title") or ""):
+            continue
+        if any(cleaner.same_person(a, b) or cleaner.same_person(b, a) for a in candidate.get("authors") or [] for b in work.get("authors") or []):
+            continue
+        if pages <= work["pages"] * KNOCK_OFF_SHARE and (work.get("popularity") or 0) >= KNOCK_OFF_FAME + (candidate.get("popularity") or 0):
             return work
     return None

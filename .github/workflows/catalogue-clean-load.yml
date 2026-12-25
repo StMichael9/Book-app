@@ -7,8 +7,14 @@ on:
   workflow_dispatch:
     inputs:
       stage_run_id:
-        description: "Run id of the Catalogue clean-up stage run to apply"
-        required: true
+        description: "Run id of the Catalogue clean-up stage run to apply (or give change_file)"
+        required: false
+        default: ""
+        type: string
+      change_file:
+        description: "Instead: an approved change file in the repository, such as total-cleanup-2026-12.json.gz (backend/data/approved)"
+        required: false
+        default: ""
         type: string
       target_env:
         description: "Where to apply"
@@ -45,6 +51,7 @@ jobs:
       IS_DEV: "false"
       STAGE_RUN_ID: ${{ inputs.stage_run_id }}
       DRY_RUN: ${{ inputs.dry_run }}
+      CHANGE_FILE: ${{ inputs.change_file }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,10 +66,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [[ -n "$CHANGE_FILE" ]]; then
+            [[ "$CHANGE_FILE" =~ ^[a-z0-9-]+\.json\.gz$ ]] || exit 1
+            mkdir -p /tmp/clean && cp "data/approved/$CHANGE_FILE" /tmp/clean/changes.json.gz
+            exit 0
+          fi
           [[ "$STAGE_RUN_ID" =~ ^[0-9]{1,20}$ ]] || exit 1
           gh run download "$STAGE_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "catalogue-clean-$STAGE_RUN_ID" --dir /tmp/clean
       - name: Apply
         run: |
-          args=(apply --db "$TARGET_URL" --changes /tmp/clean/changes.json --max-mb 512)
+          file=/tmp/clean/changes.json; [[ -n "$CHANGE_FILE" ]] && file=/tmp/clean/changes.json.gz
+          args=(apply --db "$TARGET_URL" --changes "$file" --max-mb 512)
           [[ "$DRY_RUN" == "true" ]] && args+=(--dry-run)
           python -m data.catalogue_clean "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

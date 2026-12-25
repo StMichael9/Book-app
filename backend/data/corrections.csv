@@ -1,0 +1,673 @@
+source_id,field,value,was
+/works/OL1338484W,add_author,/authors/OL362214A,Ronald Searle
+/works/OL17360811W,add_author,/authors/OL23919A,J. K. Rowling
+/works/OL1980226W,add_author,/authors/OL83326A,Jean Mohr
+/works/OL2023849W,add_author,/authors/OL37887A,Margret Rey
+/works/OL20891043W,add_author,/authors/OL34596A,Gabrielle Charbonnet
+/works/OL2104194W,add_author,/authors/OL431646A,Grace Nichols
+/works/OL2196450W,add_author,/authors/OL1046213A,Евгений Петрович Петров
+/works/OL275834W,add_author,/authors/OL28258A,David Lehman
+/works/OL2915274W,add_author,/authors/OL5992216A,Weedon Grossmith
+/works/OL3489562W,add_author,/authors/OL1435799A,Jeremy Mark Berg
+/works/OL97383W,add_author,/authors/OL1758415A,Martin H. Greenberg
+/works/OL993135W,add_author,/authors/OL186845A,Miguel Barnet
+/works/OL1063588W,add_genre,classics,
+/works/OL24166W,adopt,1933,Kidnapped
+/works/OL43024W,adopt,1808,As a man thinketh
+/works/OL66562W,adopt,2034,Sense and Sensibility
+/authors/OL128213A,author_name,Viktor E. Frankl,Viktor Emil Frankl
+/authors/OL1774A,author_name,Valmiki,Vālmīki
+/authors/OL182660A,author_name,Arkady Strugatsky,Аркадий Стругацкий
+/authors/OL18293A,author_name,Lao Tzu,老子
+/authors/OL18404A,author_name,Homer,Ὅμηρος
+/authors/OL215610A,author_name,Jerome K. Jerome,Jerome Klapka Jérôme
+/authors/OL22242A,author_name,Fyodor Dostoevsky,Fiódor Dostoievski
+/authors/OL2629621A,author_name,R. S. Jones,R.s. Jones
+/authors/OL30241A,author_name,Yevgeny Zamyatin,Евгений Иванович Замятин
+/authors/OL382524A,author_name,Haruki Murakami,村上春樹
+/authors/OL4328A,author_name,Vatsyayana,Vatsyāyana
+/authors/OL52940A,author_name,Mikhail Bulgakov,Михаил Афанасьевич Булгаков
+/authors/OL6341685A,author_name,Åsne Seierstad,p0sAsne Seierstad
+/authors/OL7044246A,author_name,Liu Cixin,刘慈欣
+/authors/OL7539763A,author_name,Koyoharu Gotouge,吾峠呼世晴
+/authors/OL9947207A,author_name,Enrique Maldonado Roldán,Enrique Maldonado Roldn
+/authors/OL9990697A,author_name,Baek Se-hee,Baek Se-Hee [백세희]
+/works/OL20905153W,delete,knock_off,How to Talk to Anyone
+/works/OL24770110W,delete,knock_off,How To Talk To Anyone
+/works/OL25567255W,delete,knock_off,Atomic Habits
+/works/OL26568371W,delete,duplicate,The Odyssey
+/works/OL29693007W,delete,knock_off,Never Split the Difference
+/works/OL38221321W,delete,knock_off,Why Men Love Bitches
+/works/OL1073898W,drop_author,/authors/OL15226554A,讀書新聞社
+/works/OL1085186W,drop_author,/authors/OL1126148A,Elizabeth Cook
+/works/OL16444438W,drop_author,/authors/OL7980821A,Laia Font Mateu
+/works/OL16809803W,drop_author,/authors/OL15020935A,Katia Benovich
+/works/OL17619634W,drop_author,/authors/OL7932826A,Anna Llisterri
+/works/OL17710052W,drop_author,Make Your Make Your Bed,Make Your Make Your Bed
+/works/OL1812933W,drop_author,/authors/OL4570461A,Mariano Antolín Rato
+/works/OL18139176W,drop_author,/authors/OL15354929A,Orah Danḳner
+/works/OL18199565W,drop_author,/authors/OL10335428A,KARINE SUHARD - GUIE
+/works/OL1898309W,drop_author,/authors/OL384898A,Simon Mugford
+/works/OL19669285W,drop_author,Dennis Boutsikaris,Dennis Boutsikaris
+/works/OL20019347W,drop_author,/authors/OL7524457A,川口俊和
+/works/OL20029303W,drop_author,/authors/OL8597581A,Ludivine Bouton-Kelly
+/works/OL20126964W,drop_author,/authors/OL16013081A,Gai Herling
+/works/OL20150260W,drop_author,/authors/OL15020935A,Katia Benovich
+/works/OL20422812W,drop_author,/authors/OL7920548A,Adjoa Andoh
+/works/OL20639427W,drop_author,/authors/OL12044473A,Yaʻel Akhmon
+/works/OL20657486W,drop_author,/authors/OL9346428A,Carlos Ramos Malavé
+/works/OL21680947W,drop_author,/authors/OL9160602A,Simon Saito
+/works/OL22017172W,drop_author,/authors/OL3100110A,Jose Garibaldi
+/works/OL23746568W,drop_author,/authors/OL12566445A,Andrea Hernández González
+/works/OL24355843W,drop_author,/authors/OL8368520A,Alanis Morissette
+/works/OL2465682W,drop_author,/authors/OL19610A,Lucius Shepard
+/works/OL24920891W,drop_author,/authors/OL8925593A,Renee Dorian
+/works/OL261169W,drop_author,/authors/OL2624130A,Rik Mayall
+/works/OL2626638W,drop_author,/authors/OL10818155A,Волтер Майкл Міллер-молодший
+/works/OL263271W,drop_author,/authors/OL2710922A,Phil Parks
+/works/OL26443093W,drop_author,/authors/OL192809A,Michel Pagel
+/works/OL26510971W,drop_author,/authors/OL9236425A,Anton Hur
+/works/OL26599673W,drop_author,/authors/OL9958933A,Alexandre Gombau Arnau
+/works/OL2670211W,drop_author,/authors/OL2801780A,Anne Collins
+/works/OL26841W,drop_author,/authors/OL2865744A,Simon Prebble
+/works/OL2709370W,drop_author,/authors/OL9118354A,Aurora Ballester
+/works/OL2752731W,drop_author,/authors/OL3226102A,Ma. Francisca Mayobre
+/works/OL3171087W,drop_author,/authors/OL2865699A,Bernadette Dunne
+/works/OL3295030W,drop_author,/authors/OL7463233A,David Chandler
+/works/OL3296480W,drop_author,/authors/OL9560993A,Sébastien Marty
+/works/OL3335245W,drop_author,/authors/OL7766520A,Shao jia yun
+/works/OL3368231W,drop_author,/authors/OL8448154A,Kjell Hill Silverstein
+/works/OL3486275W,drop_author,/authors/OL581744A,James C. Collins
+/works/OL35616W,drop_author,/authors/OL2964716A,SparkNotes
+/works/OL42770100W,drop_author,Liam Fay,Liam Fay
+/works/OL547372W,drop_author,/authors/OL2628636A,Teresa Mlawer
+/works/OL5819456W,drop_author,/authors/OL13164169A,Alexandra Ernst
+/works/OL7944812W,drop_author,/authors/OL9945336A,Blanca Ribera de Madariaga
+/works/OL8479867W,drop_author,/authors/OL9118672A,Marc Simonetti
+/works/OL9290241W,drop_author,/authors/OL3056495A,Don Leslie
+/works/OL98454W,drop_author,/authors/OL8741603A,Martí Sales Sariola
+/works/OL61982W,drop_genre,childrens,
+/works/OL1063588W,page_count,1463,520
+/works/OL36287W,page_count,1276,599
+/works/OL100672W,published_year,1759,1746
+/works/OL10215W,published_year,1924,1959
+/works/OL10432709W,published_year,1880,1900
+/works/OL1063588W,published_year,1862,1863
+/works/OL1067314W,published_year,1925,1922
+/works/OL1089297W,published_year,1532,1959
+/works/OL1099513W,published_year,1864,1867
+/works/OL114967W,published_year,1906,1991
+/works/OL115602W,published_year,1999,1994
+/works/OL1161171W,published_year,1938,2005
+/works/OL116250W,published_year,1998,1988
+/works/OL1230601W,published_year,1942,1941
+/works/OL1230631W,published_year,1956,1963
+/works/OL1230715W,published_year,1947,1948
+/works/OL1253285W,published_year,1905,1900
+/works/OL1327453W,published_year,1950,1800
+/works/OL1327807W,published_year,1891,1800
+/works/OL13850788W,published_year,2010,2009
+/works/OL14868771W,published_year,1861,1800
+/works/OL15110516W,published_year,2008,2007
+/works/OL151406W,published_year,1871,1865
+/works/OL15155002W,published_year,1843,1985
+/works/OL151798W,published_year,1947,2005
+/works/OL1518012W,published_year,1921,1900
+/works/OL15192743W,published_year,2010,2010
+/works/OL152161W,published_year,1852,1850
+/works/OL152226W,published_year,1859,1800
+/works/OL15270622W,published_year,2009,2008
+/works/OL1546094W,published_year,1866,1800
+/works/OL15719630W,published_year,2011,2010
+/works/OL15723140W,published_year,1963,1962
+/works/OL15833328W,published_year,1999,1997
+/works/OL15839737W,published_year,2006,2000
+/works/OL15854658W,published_year,1877,1963
+/works/OL15936512W,published_year,2011,2008
+/works/OL159621W,published_year,1998,1999
+/works/OL159642W,published_year,1986,1983
+/works/OL16002468W,published_year,2011,1925
+/works/OL16142094W,published_year,2012,2001
+/works/OL16224122W,published_year,2011,2007
+/works/OL16239762W,published_year,2012,2011
+/works/OL16282945W,published_year,2012,2011
+/works/OL16325201W,published_year,2012,2011
+/works/OL16336633W,published_year,2011,2000
+/works/OL16444438W,published_year,2012,2010
+/works/OL1657953W,published_year,1879,1800
+/works/OL166894W,published_year,1866,1884
+/works/OL166925W,published_year,1869,1931
+/works/OL16797312W,published_year,2012,2003
+/works/OL16805415W,published_year,2013,1969
+/works/OL16808471W,published_year,2013,2011
+/works/OL16810620W,published_year,2013,2013
+/works/OL16810944W,published_year,2013,2007
+/works/OL16925622W,published_year,2014,2012
+/works/OL17078706W,published_year,2014,2001
+/works/OL17095301W,published_year,2014,1980
+/works/OL17112428W,published_year,2015,2014
+/works/OL17116910W,published_year,2015,2000
+/works/OL1715316W,published_year,1975,1992
+/works/OL17184556W,published_year,2015,2013
+/works/OL1719746W,published_year,1932,2005
+/works/OL17203233W,published_year,2014,2015
+/works/OL17267509W,published_year,2015,2007
+/works/OL17352669W,published_year,2015,2013
+/works/OL17360811W,published_year,2016,2001
+/works/OL17370186W,published_year,2015,2008
+/works/OL1737320W,published_year,1967,1972
+/works/OL17603394W,published_year,2016,2007
+/works/OL176092W,published_year,1868,1800
+/works/OL17715454W,published_year,2017,2000
+/works/OL17793648W,published_year,2015,2016
+/works/OL17797857W,published_year,2017,2014
+/works/OL17825802W,published_year,2016,2014
+/works/OL17837119W,published_year,2018,2015
+/works/OL17860744W,published_year,2016,2014
+/works/OL17864836W,published_year,2017,2015
+/works/OL17930368W,published_year,2018,2016
+/works/OL1794862W,published_year,1900,1900
+/works/OL18016709W,published_year,2018,2014
+/works/OL18020194W,published_year,2016,2012
+/works/OL1807518W,published_year,1967,1973
+/works/OL1811898W,published_year,1985,1980
+/works/OL1814743W,published_year,2000,2000
+/works/OL1815447W,published_year,1976,1980
+/works/OL1822313W,published_year,1997,1994
+/works/OL1833989W,published_year,1910,1911
+/works/OL1846069W,published_year,2000,2001
+/works/OL1846074W,published_year,1989,2003
+/works/OL1865528W,published_year,1963,2006
+/works/OL1892617W,published_year,1988,1989
+/works/OL1906484W,published_year,1959,2003
+/works/OL19096402W,published_year,2019,2018
+/works/OL1938178W,published_year,1999,2000
+/works/OL1948704W,published_year,1942,1997
+/works/OL1955906W,published_year,2011,2008
+/works/OL19888731W,published_year,2011,2016
+/works/OL2010436W,published_year,1994,1995
+/works/OL20165W,published_year,1906,1900
+/works/OL2020133W,published_year,1900,1900
+/works/OL20234863W,published_year,2016,2000
+/works/OL20465177W,published_year,2019,2019
+/works/OL2056818W,published_year,1986,1986
+/works/OL20650912W,published_year,2020,2019
+/works/OL20758187W,published_year,2017,2020
+/works/OL207636W,published_year,1800,1800
+/works/OL207979W,published_year,1875,1800
+/works/OL20867W,published_year,1872,1999
+/works/OL20883297W,published_year,2021,2019
+/works/OL20890488W,published_year,2020,2009
+/works/OL20907281W,published_year,2020,2019
+/works/OL21025633W,published_year,1864,2000
+/works/OL21177W,published_year,1847,1846
+/works/OL2159997W,published_year,1981,1991
+/works/OL22017172W,published_year,2016,2021
+/works/OL23535656W,published_year,2017,2014
+/works/OL23865W,published_year,1697,1800
+/works/OL24034W,published_year,1883,1880
+/works/OL24156W,published_year,1886,1875
+/works/OL24617382W,published_year,2021,2016
+/works/OL248590W,published_year,1882,1900
+/works/OL2564006W,published_year,1021,1900
+/works/OL257939W,published_year,1998,1999
+/works/OL258758W,published_year,1600,1992
+/works/OL258850W,published_year,1622,2006
+/works/OL258902W,published_year,1606,2003
+/works/OL259010W,published_year,1600,1963
+/works/OL261155W,published_year,1971,1992
+/works/OL261169W,published_year,1957,2004
+/works/OL261196W,published_year,1990,1991
+/works/OL262454W,published_year,1902,1900
+/works/OL262460W,published_year,1912,1900
+/works/OL2625412W,published_year,1994,1997
+/works/OL2625431W,published_year,2002,2001
+/works/OL26460746W,published_year,1902,1934
+/works/OL265426W,published_year,2005,2006
+/works/OL266178W,published_year,1947,1944
+/works/OL267096W,published_year,1878,1876
+/works/OL267171W,published_year,1869,1970
+/works/OL267174W,published_year,1886,1927
+/works/OL2693077W,published_year,2000,2001
+/works/OL27079W,published_year,1977,1972
+/works/OL27294413W,published_year,1947,2001
+/works/OL273644W,published_year,1982,1983
+/works/OL274433W,published_year,1922,1991
+/works/OL27448W,published_year,1954,2001
+/works/OL27455W,published_year,1955,1950
+/works/OL2746369W,published_year,1980,2000
+/works/OL276558W,published_year,1997,1998
+/works/OL277761W,published_year,1991,1995
+/works/OL27776452W,published_year,1895,1893
+/works/OL28952677W,published_year,2022,2020
+/works/OL28996W,published_year,2000,1999
+/works/OL29049148W,published_year,2010,2022
+/works/OL2950903W,published_year,1985,1986
+/works/OL2965102W,published_year,2003,2002
+/works/OL29983W,published_year,1868,1996
+/works/OL30021W,published_year,1873,1900
+/works/OL3053004W,published_year,1370,1900
+/works/OL3126628W,published_year,1994,1995
+/works/OL32195W,published_year,2000,1998
+/works/OL326262W,published_year,1928,1900
+/works/OL3295030W,published_year,2007,2005
+/works/OL3368231W,published_year,1964,1963
+/works/OL3368235W,published_year,1974,2005
+/works/OL35677398W,published_year,2018,2018
+/works/OL3593545W,published_year,1592,1900
+/works/OL362702W,published_year,1623,1684
+/works/OL36287W,published_year,1844,2001
+/works/OL38285W,published_year,1918,1959
+/works/OL3946622W,published_year,1645,1963
+/works/OL3972834W,published_year,1900,1967
+/works/OL41059W,published_year,1843,1958
+/works/OL41072W,published_year,1841,1994
+/works/OL42430111W,published_year,2015,2000
+/works/OL450063W,published_year,1818,1818
+/works/OL45089W,published_year,1719,1982
+/works/OL455305W,published_year,1850,1800
+/works/OL45885W,published_year,1982,1980
+/works/OL465360W,published_year,1961,1989
+/works/OL471576W,published_year,1934,1933
+/works/OL47181W,published_year,1960,2003
+/works/OL482313W,published_year,1998,1999
+/works/OL492640W,published_year,2008,2005
+/works/OL498463W,published_year,1925,1825
+/works/OL503666W,published_year,1605,1600
+/works/OL52114W,published_year,1898,1912
+/works/OL52456W,published_year,1808,1800
+/works/OL531767W,published_year,1400,1987
+/works/OL53908W,published_year,1884,1876
+/works/OL53919W,published_year,1876,1817
+/works/OL55649W,published_year,1854,1995
+/works/OL5682519W,published_year,2009,2007
+/works/OL5720022W,published_year,2008,2000
+/works/OL5735175W,published_year,2007,2007
+/works/OL5781992W,published_year,2003,2004
+/works/OL5819456W,published_year,2005,1998
+/works/OL5939113W,published_year,1838,1900
+/works/OL59863W,published_year,1974,1975
+/works/OL6216050W,published_year,2002,2002
+/works/OL627084W,published_year,1955,1777
+/works/OL629052W,published_year,1848,1988
+/works/OL637777W,published_year,1886,1900
+/works/OL655908W,published_year,1823,1857
+/works/OL66346W,published_year,1949,1998
+/works/OL675722W,published_year,2003,2002
+/works/OL69630W,published_year,1905,1993
+/works/OL70988W,published_year,1950,1970
+/works/OL71037W,published_year,1950,1970
+/works/OL71042W,published_year,1955,2000
+/works/OL71056W,published_year,1952,1943
+/works/OL71058W,published_year,1954,1997
+/works/OL71078W,published_year,1953,2000
+/works/OL71124W,published_year,1956,2001
+/works/OL71132W,published_year,1952,1990
+/works/OL731737W,published_year,1938,1936
+/works/OL76396W,published_year,1900,1900
+/works/OL77744W,published_year,1909,1987
+/works/OL77746W,published_year,1908,1993
+/works/OL77826W,published_year,1976,1672
+/works/OL7985190W,published_year,1554,1997
+/works/OL8115854W,published_year,2000,2005
+/works/OL81294W,published_year,1920,1877
+/works/OL81600W,published_year,2004,1990
+/works/OL81601W,published_year,2000,1999
+/works/OL81602W,published_year,1984,1959
+/works/OL81608W,published_year,1978,1960
+/works/OL81609W,published_year,1998,1999
+/works/OL81624W,published_year,1999,1998
+/works/OL81625W,published_year,1991,1992
+/works/OL81632W,published_year,1975,1959
+/works/OL81634W,published_year,1987,1978
+/works/OL8165007W,published_year,1926,1955
+/works/OL8193465W,published_year,1859,1800
+/works/OL86318W,published_year,1922,1992
+/works/OL86707W,published_year,1993,1990
+/works/OL891636W,published_year,1880,1880
+/works/OL893707W,published_year,1857,1856
+/works/OL9264548W,published_year,2007,2008
+/works/OL93082W,published_year,1321,2007
+/works/OL93227W,published_year,1321,1947
+/works/OL979517W,published_year,1924,1969
+/works/OL98130W,published_year,1883,1998
+/works/OL98174W,published_year,1886,1885
+/works/OL99529W,published_year,1900,1973
+/works/OL259028W,relist,yes,"Works [37 plays, 6 poems, sonnets]"
+/works/OL3743751W,relist,yes,The Polar Express Gift Set
+/works/OL52987W,relist,yes,The Very Hungry Caterpillars Finger Puppet Book
+/works/OL10263W,title,The Little Prince,El Principito / The Little Prince
+/works/OL1064287W,title,The Hollow Needle,L' aiguille creuse
+/works/OL1067314W,title,Mein Kampf,My struggle
+/works/OL1085186W,title,The Alchemist,"The Alchemist, 1612"
+/works/OL1086528W,title,Essays,Essais
+/works/OL109513W,title,Hospital of the Transfiguration,Szpital Przemienienia
+/works/OL109523W,title,The Star Diaries,Dzienniki gwiazdowe
+/works/OL1099280W,title,Twenty Thousand Leagues Under the Sea,Vingt mille lieues sous les mers
+/works/OL1099380W,title,Five Weeks in a Balloon,Cinq semaines en ballon
+/works/OL1099513W,title,Journey to the Center of the Earth,Voyage au Centre de la Terre
+/works/OL1100007W,title,Around the World in Eighty Days,Le Tour du Monde en Quatre-Vingts Jours
+/works/OL1105382W,title,The Conquest of Bread,La conquête du pain
+/works/OL11313831W,title,Shah of Shahs,Szachinszach
+/works/OL1209288W,title,All Quiet on the Western Front,Im Westen nichts Neues
+/works/OL1209315W,title,Shadows in Paradise,Schatten im Paradies
+/works/OL1209320W,title,Three Comrades,Drei Kameraden
+/works/OL1214254W,title,The World as I See It,Mein Weltbild
+/works/OL1223677W,title,On Crimes and Punishments,Dei delitte e delle pene
+/works/OL1230601W,title,The Myth of Sisyphus,Le mythe de Sisyphe
+/works/OL1230613W,title,The Stranger,L’étranger
+/works/OL1230631W,title,The Fall,La chute
+/works/OL1230715W,title,The Plague,La Peste
+/works/OL12332W,title,Eclipse of God,Gottesfinsternis
+/works/OL1238284W,title,The Spiritual Exercises of Saint Ignatius,Exercitia spiritualia
+/works/OL1242646W,title,Maigret on the Riviera,Liberty bar
+/works/OL1244914W,title,The Princess of Cleves,Princesse de Clèves
+/works/OL1261147W,title,The History of Rome,Ab urbe condita
+/works/OL1268029W,title,Dialectic of Enlightenment,Philosophische Fragmente
+/works/OL1268413W,title,Man's Search for Meaning,... Trotzdem Ja zum Leben sagen
+/works/OL1322922W,title,Ecclesiastical History of the English People,Historia ecclesiastica gentis Anglorum
+/works/OL1338849W,title,The Dark Child,Enfant noir
+/works/OL13420527W,title,The Four Obsessions of an Extraordinary Executive,Four obsessions of an extraordinary executive :$ba leadership fable /$cPatrick Lencioni
+/works/OL134619W,title,September,Septiembre
+/works/OL1356870W,title,Natural History,Histoire naturelle
+/works/OL1358572W,title,Lost Victories,Verlorene Siege
+/works/OL13683635W,title,I'm Off Then,Ich bin dann mal weg
+/works/OL13730336W,title,"Geronimo Stilton, Secret Agent",Agente Secreto Zero Zero Kappa
+/works/OL137445W,title,Fer-de-Lance,Nero Wolfe:Fer De Lance
+/works/OL1374992W,title,A Lover's Discourse,Fragments d'un discours amoureux
+/works/OL13819976W,title,Nothing,Intet
+/works/OL1401275W,title,The Pledge,Versprechen
+/works/OL1410380W,title,Philosophical Investigations,Philosophische Untersuchungen
+/works/OL1417723W,title,The Eagle of the Ninth,The Eagle of the Ninth. 1400 Grundwörter.
+/works/OL1444327W,title,Infantry Attacks,Infanterie greift an
+/works/OL144961W,title,The Swindler,Historia de la vida del Buscón
+/works/OL1449798W,title,Family Lexicon,Lessico famigliare
+/works/OL145025W,title,The History of Alexander,Historia Alexandri Magni
+/works/OL14856842W,title,Night,La Nuit
+/works/OL14860424W,title,Hopscotch,Rayuela
+/works/OL14860715W,title,Avenger,Kostaja
+/works/OL14861980W,title,The Man Who Planted Trees,Homme qui plantait des arbres
+/works/OL14870939W,title,The Hundred Days,The Hundred Days (Aubrey-Maturin (Audio))
+/works/OL14872790W,title,The Night Battles,Benandanti
+/works/OL14872794W,title,Ecstasies,Storia notturna
+/works/OL14872903W,title,Mischievous Meg,Madicken
+/works/OL151054W,title,The Calculus Affair,L'affaire Tournesol
+/works/OL151066W,title,The Red Sea Sharks,Coke en stock
+/works/OL151080W,title,Destination Moon,Objectif Lune
+/works/OL15110516W,title,Diary of a Wimpy Kid: Rodrick Rules,"Diary of a Wimpy Kid, Rodrick Rules"
+/works/OL151515W,title,Poetics,La Poetica
+/works/OL15164672W,title,Waiting for Godot,En attendant Godot
+/works/OL15179844W,title,God and the State,Dieu et l'Etat
+/works/OL15192743W,title,Diary of a Wimpy Kid: The Ugly Truth,The Ugly Truth
+/works/OL1527356W,title,The Adventures of Pinocchio,Le avventure di Pinocchio
+/works/OL15322W,title,The Baron in the Trees,Il barone rampante
+/works/OL15350W,title,The Nonexistent Knight,Il cavaliere inesistente
+/works/OL1546740W,title,The History of the Franks,Historia Francorum
+/works/OL156207W,title,The Arcades Project,Passagen-Werk
+/works/OL15692719W,title,The Antichrist,Ecce homo
+/works/OL15698347W,title,The Cossacks,Казаки (Kazaki)
+/works/OL15798227W,title,The Dragon Can't Dance,La danse du dragon
+/works/OL158630W,title,The White Lioness,Den vita lejoninnan
+/works/OL158657W,title,The Fifth Woman,Den femte kvinnan
+/works/OL158680W,title,Before the Frost,Innan frosten
+/works/OL158685W,title,One Step Behind,Steget efter
+/works/OL158687W,title,The Pyramid,Pyramiden
+/works/OL158693W,title,The Man Who Smiled,Mannen son log
+/works/OL15936512W,title,Ready Player One,Player one
+/works/OL159382W,title,The Lover,L'Amant
+/works/OL16224122W,title,Diary of a Wimpy Kid: Cabin Fever,Cabin Fever
+/works/OL1628788W,title,Letters of a Javanese Princess,Door duisternis tot licht
+/works/OL16325201W,title,Insurgent,Insurgent Movie Tie-in Edition
+/works/OL16444438W,title,The Fault in Our Stars,"The Fault in Our Stars in Vietnamese (""Khi Loi Thuoc Ve Nhung Vi Sao"")"
+/works/OL166894W,title,Crime and Punishment,Преступление и наказание
+/works/OL166923W,title,The Gambler,Игрокъ
+/works/OL166925W,title,The Idiot,Идиот
+/works/OL1672346W,title,Stone Soup,Stone Soup (Aladdin Picture Books)
+/works/OL16797312W,title,Diary of a Wimpy Kid: The Third Wheel,Xun ka ri ji
+/works/OL16810620W,title,Diary of a Wimpy Kid: Hard Luck,Hard luck
+/works/OL17076678W,title,Diary of a Wimpy Kid: The Long Haul,The Long Haul
+/works/OL1724584W,title,Fear and Trembling,Stupeur et tremblements
+/works/OL1732450W,title,The Land of Green Plums,Herztier
+/works/OL17364743W,title,The Hidden Oracle,The Trials of Apollo Book 1
+/works/OL17365W,title,2001: A Space Odyssey,2001
+/works/OL17597083W,title,Big Nate Blasts Off,Big Nate
+/works/OL17603394W,title,Diary of a Wimpy Kid: Double Down,Double Down
+/works/OL17610983W,title,Middle School: Dog's Best Friend,Middle School
+/works/OL17710050W,title,The Dark Prophecy,Dark Prophecy
+/works/OL17793648W,title,Five Nights at Freddy's: The Silver Eyes,Silver Eyes
+/works/OL17796132W,title,"I Survived the American Revolution, 1776","American Revolution, 1776"
+/works/OL17817705W,title,The Ship of the Dead,Magnus Chase
+/works/OL17826879W,title,"Sing, Unburied, Sing","Sing, Unburied, Sing: A Novel"
+/works/OL17879669W,title,Magpie Murders,Magpie Murders: A Novel
+/works/OL1793164W,title,Three Men in a Boat,Three Men in a Boat (to say nothing of the dog)
+/works/OL1810279W,title,Bastard Out of Carolina,Bastarda
+/works/OL1833873W,title,The Mystery of the Yellow Room,Le Mystère de la Chambre Jaune
+/works/OL1833989W,title,The Phantom of the Opera,Le fantôme de l'opéra
+/works/OL1835386W,title,The Five Dysfunctions of a Team,Las cinco disfunciones de un equipo
+/works/OL1845331W,title,Forbidden Colors,Kinjiki
+/works/OL18457359W,title,Let Us C,"Let Us C, 3rd. Revised Updated Ed"
+/works/OL1870556W,title,Pedagogy of the Oppressed,Pedagogia do Oprimido
+/works/OL1881658W,title,Master of the Game,El Amo Del Juego/Masters of the Game
+/works/OL1888024W,title,Holy Fire,Heiliges Feuer
+/works/OL18989880W,title,Are You a Butterfly?,Ne ka nabi ni?
+/works/OL18993W,title,The Masnavi,Mas̲navī
+/works/OL19075000W,title,Three Bags Full,Glennkill
+/works/OL1914088W,title,Eye of the Needle,Storm Island
+/works/OL19197254W,title,Batman: Nightwalker,Batman
+/works/OL1925694W,title,The Mitford Girls,Mitford girls
+/works/OL1929396W,title,Men Who Hate Women and the Women Who Love Them,Ai hen chih chien
+/works/OL19342314W,title,The Exile's Journey,Survivors : the Gathering Darkness #5
+/works/OL1952690W,title,How to Mind Map,Como Crear Mapas Mentales
+/works/OL19570W,title,Wanderlust,Destinos Errantes
+/works/OL19618275W,title,House Harkonnen,Dune
+/works/OL19657298W,title,Thrawn: Alliances,"Alliances: Thrawn, Book 2"
+/works/OL19728189W,title,Wings of Fire: The Dragonet Prophecy (Graphic Novel),Wings of fire
+/works/OL19735748W,title,Code of Honor,Bravelands #2
+/works/OL19755246W,title,The Battle of the Labyrinth: The Graphic Novel,Battle of the Labyrinth
+/works/OL19761913W,title,Of Blood and Bone,Of Blood and Bone (Chronicles of The One)
+/works/OL19913857W,title,Mistborn: Secret History,Mistborn
+/works/OL20019347W,title,Before the Coffee Gets Cold,Coffee Ga Samenai Uchi Ni
+/works/OL2002102W,title,Mouse Paint,Pinta ratones
+/works/OL20034989W,title,365 Days of Memorable Moments and Impossible Things,365 Days of Memorable Moments and Impossible Things
+/works/OL20036147W,title,SAS: Rogue Heroes,SAS
+/works/OL20098004W,title,The Girl of Ink & Stars,The cartographer's daughter
+/works/OL20152848W,title,Lost Stars,Warriors : The Broken Code #1
+/works/OL2022085W,title,"Law (in plain English) for doctors, dentists, and other health professionals","Law (in plain English) for doctors, dentists, and other health professionals"
+/works/OL20327758W,title,Rebel,Rebel (Legend)
+/works/OL20465177W,title,Diary of a Wimpy Kid: Wrecking Ball,Diary of a Wimpy Kid
+/works/OL20522242W,title,"Money: Know More, Make More, Give More",Money Know More Make More Give More
+/works/OL2056818W,title,The Complete Maus,Maus I
+/works/OL20657486W,title,Everything Is F*cked,Everything Is
+/works/OL20760166W,title,Little Eyes,Kentukis
+/works/OL20780723W,title,The Wife Stalker,Liv Constantine 2020 Thriller
+/works/OL20780974W,title,The Tower of Nero,The Trials of Apollo
+/works/OL20781727W,title,Unsouled,Unsouled : Cradle
+/works/OL2079947W,title,Down These Mean Streets,Por Estas Calles Bravas
+/works/OL20803307W,title,Nancy Drew: The Curse,Nancy Drew
+/works/OL2087537W,title,Special Tasks,Spet︠s︡operat︠s︡ii
+/works/OL20883297W,title,Klara and the Sun,Klara and the Sun * Christmas EDI
+/works/OL20890488W,title,Diary of a Wimpy Kid: The Deep End,Diary o a Wimpy Wean : Up Tae the Oxters : Diary of a Wimpy Kid
+/works/OL2097670W,title,Flights,Bieguni
+/works/OL21181790W,title,The End of Everything,End of Everything : (Astrophysically Speaking)
+/works/OL21208765W,title,"The Boy, the Mole, the Fox and the Horse","Boy, the Horse, the Fox and the Mole"
+/works/OL21214559W,title,Minecraft: Let's Build!,Chessington World of Adventures Resort's Minecraft Themed Area Built In Minecraft!
+/works/OL21513587W,title,Diary of a Minecraft Zombie: Zombie's Excellent Adventure,Diary of a Minecraft Zombie: Zombie's Excellent Adventure
+/works/OL21591224W,title,Trek the Halls,Trek the Halls
+/works/OL2163690W,title,The Hitchhiker's Guide to the Galaxy: A Trilogy in Four Parts,"Novels (Hitch Hiker's Guide to the Galaxy / Restaurant at the End of the Universe / Life, the Universe and Everything / So Long, and Thanks for All the Fish)"
+/works/OL2163706W,title,The Ultimate Hitchhiker's Guide to the Galaxy,"Works (Hitch Hiker's Guide to the Galaxy / Restaurant at the End of the Universe / Life, the Universe and Everything / So Long, and Thanks for All the Fish / Mostly Harmless / Young Zaphod Plays it Safe)"
+/works/OL21747086W,title,Rosemary's Baby,Semilla del Diablo
+/works/OL21815223W,title,A Shadow in RiverClan,Warriors
+/works/OL21902613W,title,Unlocked,Unlocked Book 8. 5
+/works/OL2195985W,title,Comet in Moominland,Kometen kommer (Kometjakten)
+/works/OL2195990W,title,Finn Family Moomintroll,Trollkarlens hatt
+/works/OL2195994W,title,The Exploits of Moominpappa,Muminpappans bravader / Muminpappans memoarer
+/works/OL2196005W,title,Moominland Midwinter,Trollvinter
+/works/OL2196010W,title,The Summer Book,Sommarboken
+/works/OL2196021W,title,Moominsummer Madness,Farlig midsommar
+/works/OL2196063W,title,Sculptor's Daughter,Bildhuggarens dotter
+/works/OL2196450W,title,The Twelve Chairs,Двенадцать стульев
+/works/OL2271589W,title,The Neverending Story,Die unendliche Geschichte
+/works/OL2286749W,title,Platform,Plateforme
+/works/OL2382360W,title,The Argonautica,Apollonius Rhodius
+/works/OL2383558W,title,Nicholas,Le petit Nicolas
+/works/OL2384812W,title,Norwegian Folk Tales,Norske folke-eventyr
+/works/OL2385321W,title,Hawaii,Hawai
+/works/OL2385346W,title,The Covenant,L' alliance
+/works/OL2385350W,title,Poland,Mazurka. Roman
+/works/OL23868W,title,Cinderella,Cendrillon
+/works/OL2411457W,title,Wheelock's Latin,Latin (Wheelock's Latin)
+/works/OL24210358W,title,Empire of the Vampire,Empire of the Vampire Untitled 2
+/works/OL2424284W,title,The Soccer War,Wojna futbolowa
+/works/OL2424285W,title,The Emperor,Cesarz
+/works/OL2435445W,title,In the Company of Cheerful Ladies,In the Company of Cheerful Ladies (No. 1 Ladies Detective Agency (Audio))
+/works/OL2442353W,title,Still Alive,weiter leben
+/works/OL24535323W,title,Plague Year,America under Covid
+/works/OL2454224W,title,The Bourne Sanction,(TM) The Bourne Sanction
+/works/OL24617382W,title,Diary of a Wimpy Kid: Big Shot,Diary of a Wimpy Kid #16 Big Shot
+/works/OL24662687W,title,The Man Who Died Twice,Man Who Died Twice : (the Thursday Murder Club 2)
+/works/OL24730212W,title,The Merciless Ones,Merciless Ones 9-Copy Solid Floor Display
+/works/OL24745250W,title,The Black Phone,Black Phone [Movie Tie-In]
+/works/OL2497630W,title,Have Mercy on Us All,Pars vite et reviens tard
+/works/OL2541892W,title,Warrant for Genocide,Histoire d'un mythe
+/works/OL25455333W,title,The Lords of Easy Money,Lords of Easy Money
+/works/OL25525W,title,The Little Match Girl,Lille pige med svovlstikkerne
+/works/OL257746W,title,The Eyes of Darkness,Eyes of Darkness
+/works/OL2577480W,title,Baptism of Fire,Chrzest ognia
+/works/OL2577481W,title,The Time of Contempt,Czas pogardy
+/works/OL2577482W,title,The Last Wish,Ostatnie Życzenie
+/works/OL2577484W,title,The Tower of Fools,Narrenturm
+/works/OL2581142W,title,Dragon Prince,Dragon Prince #1 (Dragon Prince)
+/works/OL259028W,title,The Complete Works of William Shakespeare,"Works [37 plays, 6 poems, sonnets]"
+/works/OL2596026W,title,Structural Anthropology,Anthropologie structurale
+/works/OL26347330W,title,The Bullet That Missed,The Bullet That Missed : A Thursday Murder Club Mystery
+/works/OL26435208W,title,Sky,Warriors : a Starless Clan #2
+/works/OL26443093W,title,"Babel, or the Necessity of Violence",Babel : Or the Necessity of Violence
+/works/OL266178W,title,The Diary of a Young Girl,Het Achterhuis
+/works/OL2664670W,title,My Brother,Mi Hermano
+/works/OL267110W,title,The Kreutzer Sonata,Крейцерова соната
+/works/OL26770888W,title,The American Roommate Experiment,American Roommate Experiment
+/works/OL2681314W,title,Playing for Time,Sursis pour l'orchestre
+/works/OL2683552W,title,The Futurological Congress,Kongres futurologiczny
+/works/OL26867W,title,Mental Illness and Psychology,Maladie mentale et psychologie
+/works/OL2699770W,title,Soul Made Flesh,Soul Made Flesh Proof
+/works/OL2707184W,title,Royal Assassin,Asesino Real
+/works/OL2707914W,title,Cognitive Neuroscience: A Reader,Cognitive neuroscience
+/works/OL2710173W,title,The Gold of Exodus,The GOLD OF EXODUS CASSETTE
+/works/OL27119539W,title,Rebel,Rebel - The Renegades #3
+/works/OL27147722W,title,Cat Kid Comic Club,Cat Kid Comic Club : Trim Size : 6x9 in Page Count : 100pages Paper Color
+/works/OL27172270W,title,Five Nights at Freddy's Character Encyclopedia,Five Nights at Freddy's
+/works/OL27294413W,title,The Diary of a Young Girl,Diary of a Young Girl
+/works/OL273392W,title,Exemplary Stories,Novelas ejemplares
+/works/OL2737402W,title,Slow River,Rio Lento
+/works/OL27420W,title,Blindness,Ensaio Sobre a Cegueira
+/works/OL274498W,title,The Heinie Prize,Rotten School #6 - The Heinie Prize
+/works/OL274509W,title,No One Writes to the Colonel,El coronel no tiene quien le escriba
+/works/OL274515W,title,Strange Pilgrims,Doce cuentos peregrinos
+/works/OL274553W,title,Living to Tell the Tale,Vivir para contarla
+/works/OL278437W,title,The Shadow of the Wind,La sombra del viento
+/works/OL279837W,title,Billiards at Half-Past Nine,Billard um halb zehn
+/works/OL2805043W,title,The Library of Greek Mythology,Bibliotheca
+/works/OL28056389W,title,Everything You'll Ever Need,Everything You'll Ever Need : (You Can Find Within Yourself)
+/works/OL2810872W,title,The Magic Lantern,Laterna magica
+/works/OL28215457W,title,A Soul to Keep,A Soul to Keep : Duskwalker Brides
+/works/OL28401W,title,Fear,Angst
+/works/OL28429W,title,Chess Story,Schachnovelle
+/works/OL28520883W,title,The Serpent and the Wings of Night,Serpent and the Wings of Night - Special Launch Edition
+/works/OL2852373W,title,The Doll,Lalka
+/works/OL28625845W,title,A Million Kisses in Your Lifetime,Million Kisses in Your Lifetime
+/works/OL2874700W,title,Islands,Eilande
+/works/OL289010W,title,My Childhood,Detstvo
+/works/OL2891264W,title,Where There Is No Doctor,Bu mu'yuk jloktor
+/works/OL2914650W,title,A Noble Radiance,Nobleza Obliga
+/works/OL3004157W,title,There's Treasure Everywhere,"Calvin et Hobbes, tome 20"
+/works/OL3004165W,title,"Scientific Progress Goes ""Boink""","Calvin et Hobbes, tome 9"
+/works/OL301829W,title,The Crowd,Psychologie des foules
+/works/OL3029795W,title,Zlata's Diary,Zlatin dnevnik
+/works/OL3041401W,title,Capitalism and Slavery,Capitalismo y Esclavitud
+/works/OL307178W,title,Child of All Nations,Anak Semua Bangsa
+/works/OL307190W,title,The Girl from the Coast,Gadis Pantai
+/works/OL307195W,title,House of Glass,Rumah Kaca
+/works/OL307264W,title,All That Is Gone,Cerita dari Blora
+/works/OL307267W,title,The Mute's Soliloquy,Nyanyi Sunyi Seorang Bisu
+/works/OL3147161W,title,A Dictionary of Symbols,Dictionnaire des symboles
+/works/OL3160238W,title,The Society of the Spectacle,La Société du spectacle
+/works/OL3340132W,title,Ordinary People,Siradan insanlar
+/works/OL3467487W,title,Wife Against Her Will,Contra Su Voluntad
+/works/OL3474158W,title,The Emperor's New Mind,Computerdenken
+/works/OL3482612W,title,Records of the Grand Historian,Shi ji
+/works/OL349392W,title,Catechism of the Catholic Church,Catechismus Ecclesiae Catholicae
+/works/OL3544824W,title,Dictionary of Symbols,Symboler
+/works/OL35603160W,title,The Hidden Hindu,Hidden Hindu
+/works/OL3585479W,title,The Harvest,The Harvest (Buffy the Vampire Slayer
+/works/OL36287W,title,The Count of Monte Cristo,"Le Comte de Monte-Cristo, II"
+/works/OL36371W,title,The Man in the Iron Mask,Le roman du masque de fer
+/works/OL36854W,title,The Black Tulip,La tulipe noire
+/works/OL36861W,title,The Three Musketeers,Les trois Mousquetaires
+/works/OL3743751W,title,The Polar Express,The Polar Express Gift Set
+/works/OL37759680W,title,Where's Molly,Where's Molly International Edition
+/works/OL3946622W,title,The Book of Five Rings,Gorin no sho
+/works/OL42573327W,title,"Introduction to AI Safety, Ethics, and Society",{$$#!!『guía rápida~Avianca⨊Guatemala⨊contact center~』¿Cómo comunicarme con Avianca en Guatemala?
+/works/OL42770100W,title,Diary of a Wimpy Kid: Partypooper,Diary of a Wimpy Kid Party Pooper
+/works/OL4484393W,title,The Secret of the Golden Flower,Tai yi jin hua zong zhi jin yi
+/works/OL45790W,title,Charlie and the Chocolate Factory,Prentice Hall Library
+/works/OL471565W,title,And Then There Were None,Ten Little Indians
+/works/OL498556W,title,The Metamorphosis,Metamorphosis
+/works/OL503666W,title,Don Quixote,Don Quijote de la Mancha
+/works/OL506946W,title,The Rainbow Fish,Der Regenbogenfisch
+/works/OL51831W,title,The Republic,πολιτεία
+/works/OL52987W,title,The Very Hungry Caterpillar,The Very Hungry Caterpillars Finger Puppet Book
+/works/OL547372W,title,"No, David!","No, David! (Spanish)"
+/works/OL5682519W,title,Diary of a Wimpy Kid: Dog Days,Dog Days
+/works/OL5725987W,title,Benny and Babe,Benny And Babe Audio
+/works/OL5727067W,title,Demon Thief,"Demonata #2, The: Demon Thief"
+/works/OL573193W,title,Hunger,Sult
+/works/OL5735175W,title,The Complete Persepolis,Persepolis 1-4
+/works/OL5819895W,title,Eragon,Eragon (The Inheritance Cycle)
+/works/OL61982W,title,The Odyssey,Ὀδύσσεια
+/works/OL62073W,title,Jonathan Livingston Seagull,Jonathan Livingston Le Goeland
+/works/OL62744W,title,On War,Vom Kriege
+/works/OL628450W,title,Das Kapital,The people's Marx
+/works/OL629052W,title,The Communist Manifesto,Manifest der Kommunistischen Partei
+/works/OL63073W,title,The Old Man and the Sea,Der alte Mann und das Meer
+/works/OL631007W,title,The Immoralist,L'immoraliste
+/works/OL638174W,title,Conrad: The Factory-Made Boy,Konrad
+/works/OL652938W,title,Man's Hope,L’Espoir
+/works/OL658250W,title,The Golden Ass,Metamorphoses
+/works/OL712012W,title,Amulet,Amuleto
+/works/OL7180368W,title,The Decameron,Decamerone
+/works/OL731644W,title,Atlas Shrugged,Atlas Shrugged (Centennial Ed. HC)
+/works/OL737914W,title,The Sunflower,Sonnenblume
+/works/OL76827W,title,The Wealth of Nations,An inquiry into the nature and causes of the wealth of nations.
+/works/OL777826W,title,Vathek,An Arabian tale
+/works/OL796394W,title,Risk Society,Risikogesellschaft
+/works/OL796465W,title,The Alchemist,Alchemik
+/works/OL7967650W,title,Stone Cold,Large Print Press - Stone Cold
+/works/OL802096W,title,Accidental Death of an Anarchist,Morte accidentale di un anarchico
+/works/OL810991W,title,Paradise Lost,Paradise Lost: A Poem in Twelve Books
+/works/OL8115832W,title,Lost Treasure of the Emerald Eye,El misterio del ojo esmeralda
+/works/OL81625W,title,The Waste Lands,A Torre Negra
+/works/OL8309425W,title,Great American Short Stories [48 stories],Great American Short Stories [48 stories]
+/works/OL85047W,title,Father Goriot,La père Goriot
+/works/OL85526W,title,The Greek Passion,O Christos xanastavronetai
+/works/OL85528W,title,Saint Francis,O Ftohoulis tou Theou
+/works/OL85539W,title,Report to Greco,Anaphora ston Gkreko
+/works/OL86701W,title,"Wind, Sand and Stars",Terre des hommes
+/works/OL8702045W,title,Desolation Island,Desolation Island Audio
+/works/OL876504W,title,Silk,Seta
+/works/OL88208W,title,The Works of Horace,Q. Horatii Flacci opera
+/works/OL886846W,title,Three Trapped Tigers,Tres tristes tigres
+/works/OL893957W,title,Three Tales,Trois contes
+/works/OL8972751W,title,The Unbearable Lightness of Being,Nesnesitelná lehkost bytí
+/works/OL8995683W,title,How to Travel with a Salmon,Comment voyager avec un saumon
+/works/OL8996438W,title,Foucault's Pendulum,Il pendolo di Foucault
+/works/OL8996439W,title,The Name of the Rose,Il nome della rosa
+/works/OL8996445W,title,The Open Work,Opera Aperta
+/works/OL913741W,title,Requiem for a Spanish Peasant,Réquiem por un campesino español
+/works/OL922430W,title,Sophie's World,Sofies verden
+/works/OL93082W,title,The Divine Comedy,La Divina Commedia
+/works/OL93230W,title,Paradiso,Il Paradiso
+/works/OL93840W,title,A Woman's Life,Une vie
+/works/OL941669W,title,Inkheart,Tintenherz
+/works/OL942495W,title,Letters from My Windmill,Les lettres de mon moulin
+/works/OL962210W,title,The 120 Days of Sodom,Les 120 Journées de Sodome
+/works/OL98130W,title,Thus Spoke Zarathustra,Also sprach Zarathustra

@@ -207,7 +207,7 @@ def _by_isbn(db: Session, isbn: str, title, author) -> Resolution:
         if not work["description"]:
             work["description"] = _description_from_siblings(work["title"], names[0], skip=key, docs=docs)
     _fall_back(work)
-    return Resolution(work=work, ol_description=work["description"], confidence="isbn")
+    return Resolution(work=settle_names(work), ol_description=work["description"], confidence="isbn")
 
 
 def _scanned(edition: dict) -> dict:
@@ -300,7 +300,7 @@ def _by_search(db: Session, title: str, author: str) -> Resolution:
             "languages": [v for v in best.get("language") or [] if isinstance(v, str)]}
     _fill_from_docs(work, docs, first=best["key"])
     _fall_back(work)
-    return Resolution(work=work, ol_description=description, confidence="title_author")
+    return Resolution(work=settle_names(work), ol_description=description, confidence="title_author")
 
 
 # The search fields that name an English edition of each work (ask for these with `language:eng` in the query).
@@ -356,6 +356,8 @@ def work_from_doc(doc: dict, record: dict | None) -> dict:
             "subjects": [s for s in doc.get("subject") or [] if isinstance(s, str)][:100],
             "popularity": round(popularity_score(count(doc.get("readinglog_count")), count(doc.get("ratings_count"))), 4)}
     _fall_back(work)
+    if book_rules.stray_suspect(count(doc.get("first_publish_year")), doc):
+        work["_dates"] = doc                                # `settle_names` looks at the editions before that date is believed
     return work
 
 
@@ -375,10 +377,41 @@ def work_by_key(db: Session, key: str, timeout: float | None = None, doc: dict |
     if doc is None:
         return None
     try:
-        record = ol_get(f"{key}.json", timeout=timeout)
+        record = doc.pop("_record", None) or ol_get(f"{key}.json", timeout=timeout)         # a bulk import reads the records ahead
     except OpenLibraryUnavailable:
         record = None
-    return work_from_doc(doc, record)
+    return settle_names(work_from_doc(doc, record), timeout)
+
+
+def settle_names(work: dict, timeout: float | None = None) -> dict:
+    """The title and authors English readers know, decided by the rulebook on the work's own editions. A search result names whichever
+    English edition comes first ("Prentice Hall Library" for Charlie and the Chocolate Factory), and a work record lists translators beside
+    the author. One extra request, only for a work whose names are in doubt: titles that differ, a title in another language, two or more
+    authors. When the editions cannot be read, an English work title beats one edition's."""
+    from services.alias_display import looks_non_english
+    title, offered = work.get("title") or "", next(iter(work.get("edition_titles") or []), None)
+    differs = bool(offered) and book_rules._article_free(offered) != book_rules._article_free(title)
+    keys, names = work.get("author_keys") or [], work.get("authors") or []
+    paired = len(keys) == len(names) > 1
+    dates = work.pop("_dates", None)                                # set by `work_from_doc` when the first date looks like a stray one
+    if not (differs or paired or dates or looks_non_english(title)):
+        return work
+    try:
+        editions = (ol_get(f"{work['source_id']}/editions.json", {"limit": 100}, timeout=timeout) or {}).get("entries") or []
+    except OpenLibraryUnavailable:
+        editions = []
+    if differs or looks_non_english(title):
+        if better := book_rules.title_correction(title, editions, title)[0]:
+            work["edition_titles"] = [better]
+        elif not looks_non_english(title):
+            work["edition_titles"] = []                             # the gate then keeps the work's own title
+    if dates and editions:
+        work["published_year"] = book_rules.new_book_year(None, editions, dates) or work.get("published_year")
+    if paired:
+        links = [{"key": key, "name": name} for key, name in zip(keys, names)]
+        kept = book_rules.uncredited_authors(editions, {"author_key": keys, "subject": work.get("subjects")}, links).keep
+        work["author_keys"], work["authors"] = [a["key"] for a in kept], [a["name"] for a in kept]
+    return work
 
 
 def _google_tier(db: Session, title: str, author: str) -> Resolution:

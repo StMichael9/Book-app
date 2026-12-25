@@ -261,3 +261,189 @@ def test_the_famous_work_itself_and_a_different_book_with_the_same_title_are_not
     assert rules.is_retelling(other, famous) is None                                    # full length, no retelling subject
     thin = {"title": "The Count of Monte Cristo", "authors": ["Another Writer"], "pages": 60, "subjects": ["Fiction"]}
     assert rules.is_retelling(thin, famous) is not None                                 # a tiny fraction of the length
+
+
+# --- the 25 Dec clean-up: a held book under another language's title, a translator listed as an author, a knock-off summary ---------------
+
+@pytest.mark.parametrize("slug,ours,wanted", [
+    ("the-alchemist", "Alchemik", "The Alchemist"),
+    ("the-alchemist", "O Alquimista", "The Alchemist"),
+    ("mans-search-for-meaning", "... Trotzdem Ja zum Leben sagen", "Man's Search for Meaning"),
+    ("charlie-chocolate-factory", "Prentice Hall Library", "Charlie and the Chocolate Factory"),      # one odd English edition
+    ("before-the-coffee-gets-cold", "Coffee Ga Samenai Uchi Ni", "Before the Coffee Gets Cold"),
+    ("fault-in-our-stars", "The Fault in Our Stars in Vietnamese (Khi loi thuoc ve nhung vi sao)", "The Fault in Our Stars"),
+    ("monte-cristo", "Le Comte de Monte-Cristo, II", "The Count of Monte Cristo"),                 # the form with its article wins
+])
+def test_a_wrong_title_is_replaced_by_the_one_english_editions_use(rules, slug, ours, wanted):
+    _, editions, _ = load(slug)
+    assert rules.title_correction(ours, editions)[0] == wanted
+
+
+@pytest.mark.parametrize("slug,ours", [
+    ("the-alchemist", "The Alchemist"), ("dune", "Dune"), ("sapiens", "Sapiens: A Brief History of Humankind"),
+    ("harry-potter-1", "Harry Potter and the Philosopher's Stone"), ("harry-potter-1", "Harry Potter and the Sorcerer's Stone"),
+    ("les-miserables", "Les Misérables"),
+    ("atomic-habits-knock-off", "Atomic Habits"), ("good-omens", "Good Omens"),
+])
+def test_a_title_english_editions_use_stays(rules, slug, ours):
+    _, editions, _ = load(slug)
+    assert rules.title_correction(ours, editions)[0] is None
+
+
+def _linked(slug):
+    _, _, doc = load(slug)
+    return [{"key": f"/authors/{k}", "name": n} for k, n in zip(doc["author_key"], doc["author_name"])]
+
+
+@pytest.mark.parametrize("slug,dropped", [("normal-people", "Katia Benovich"), ("educated", "Orah Danḳner")])
+def test_someone_only_translations_credit_is_not_an_author(rules, slug, dropped):
+    _, editions, doc = load(slug)
+    verdict = rules.uncredited_authors(editions, doc, _linked(slug))
+    assert [link["name"] for link, _ in verdict.drop] == [dropped]
+    assert len(verdict.keep) == 1
+
+
+@pytest.mark.parametrize("slug", ["good-omens", "guess-how-much", "v-for-vendetta", "zero-to-one", "before-the-coffee-gets-cold"])
+def test_a_co_author_an_illustrator_and_the_same_person_in_another_script_stay(rules, slug):
+    _, editions, doc = load(slug)
+    verdict = rules.uncredited_authors(editions, doc, _linked(slug))
+    assert not verdict.drop and len(verdict.keep) == 2
+
+
+def test_a_short_same_title_book_by_someone_else_is_a_knock_off_summary(rules):
+    real = {"id": 1, "title": "Atomic Habits", "authors": ["James Clear"], "pages": 320, "year": 2018, "popularity": 12.0, "fiction": False}
+    fake = {"id": 2, "title": "Atomic Habits", "authors": ["Phil GRAHAM"], "pages": 90, "year": 2019, "popularity": 2.0, "fiction": False}
+    assert rules.is_knock_off(fake, [real]) == real
+    assert rules.is_knock_off(real, [fake]) is None                                              # never the famous one
+    assert rules.is_knock_off({**fake, "pages": 300}, [real]) is None                            # a full-length book of the same name
+    assert rules.is_knock_off({**fake, "year": 1990}, [real]) is None                            # older than the book it would summarise
+    assert rules.is_knock_off({**fake, "authors": ["James Clear"]}, [real]) is None              # the author's own short edition
+    assert rules.is_knock_off(fake, [{**real, "popularity": 3.0}]) is None                       # nothing famous to copy
+    assert rules.is_knock_off(fake, [{**real, "fiction": True}]) is None                         # a story: a retelling, judged elsewhere
+
+
+def test_a_real_book_that_shares_a_plain_or_older_title_is_not_a_knock_off(rules):
+    hit = {"id": 1, "title": "Difficult Conversations", "authors": ["Douglas Stone"], "pages": 315, "year": 1999, "popularity": 9.0, "fiction": False}
+    hbr = {"id": 2, "title": "Difficult Conversations", "authors": ["HBR"], "pages": 110, "year": 2016, "popularity": 2.5, "fiction": False}
+    assert rules.is_knock_off(hbr, [hit]) is None                                                # years later: its own book
+    music = {**hit, "title": "Music", "year": 1995}
+    assert rules.is_knock_off({**hbr, "title": "Music", "year": 1997, "pages": 32}, [music]) is None      # a one-word title
+    assert rules.is_knock_off({**hbr, "year": 2001}, [{**hit, "popularity": 6.0}]) is None       # the other book is no hit
+
+
+def _eng(**titles):
+    return [{"title": t.replace("_", " "), "languages": [{"key": "/languages/eng"}]} for t, n in titles.items() for _ in range(n)]
+
+
+@pytest.mark.parametrize("ours,editions,work_title,wanted", [
+    ("Games People Play", _eng(Games_People_Play=28, The_Games_People_Play=5), "Games People Play", None),
+    ("Little House on the Prairie", _eng(Little_House_on_the_Prairie=45, The_Little_House_on_the_Prairie=2), None, None),
+    ("Utopia", _eng(Utopia=2, The_Utopia=2), None, None),                                                       # one word: no article
+    ("Overstory", _eng(Overstory=8, The_overstory=2), "The Overstory", "The Overstory"),                       # Open Library's own title has it
+    ("Thursday Murder Club", _eng(Thursday_Murder_Club=4, The_Thursday_Murder_Club=3), None, "The Thursday Murder Club"),
+    ("The Case-Book of Sherlock Holmes", _eng(Casebook_of_Sherlock_Holmes=79), None, None),                    # a hyphen is no other title
+    ("The Dark Knight returns", _eng(Batman=9, **{"Batman, the Dark Knight Returns": 4}), None, None),
+    ("Братья Карамазовы", _eng(Brothers_Karamazov=5, The_brothers_Karamazov=12), None, "The Brothers Karamazov"),
+    ("How to Get Rich", _eng(Trump=23), "How to Get Rich", None),                                               # a brand is not the title
+    ("Wings of Fire", _eng(Darkstalker=4), "Darkstalker", "Darkstalker"),
+    ("Rayuela", _eng(Hopscotch=6), "Rayuela", "Hopscotch"),
+    ("Novels (One / Two / Three)", _eng(One=4), None, None),
+    ("暁の寺", _eng(**{"The Temple of Dawn.": 5}), None, "The Temple of Dawn"),                                   # a library's full stop
+    ("Merciless Ones 9-Copy Display", _eng(**{"Gilded Ones #2": 5}), None, None),                              # a number in a series is no title
+    ("Zombie's Excellent Adventure", _eng(**{"Diary of a Minecraft Zombie Book 17": 5}), None, None),
+])
+def test_a_title_is_changed_only_on_good_evidence(rules, ours, editions, work_title, wanted):
+    assert rules.title_correction(ours, editions, work_title)[0] == wanted
+
+
+def test_title_case_raises_first_letters_only(rules):
+    assert rules.title_case("the art of war: a new translation") == "The Art of War: A New Translation"
+    assert rules.title_case("Tales from a Not-So-Glam TV Star") == "Tales from a Not-So-Glam TV Star"
+
+
+def _credit(lang, *keys, **more):
+    return {"title": "T", "languages": [{"key": f"/languages/{lang}"}], "authors": [{"key": f"/authors/{k}"} for k in keys], **more}
+
+
+@pytest.mark.parametrize("extra,kept", [
+    ([_credit("fre", "A", "B")], False),                                                                   # one translation: its translator
+    ([_credit("fre", "A", "B"), _credit("ger", "A", "B")], True),                                          # two languages: a co-author
+    ([_credit("fre", "A", "B"), _credit("eng", "A", by_statement="William Gibson and Bruce Sterling.")], True),
+    ([_credit("fre", "A", "B"), _credit("eng", "A", contributions=["Sterling, Bruce"])], True),
+])
+def test_a_co_author_the_english_credits_leave_out_is_not_taken_for_a_translator(rules, extra, kept):
+    linked = [{"key": "/authors/A", "name": "William Gibson"}, {"key": "/authors/B", "name": "Bruce Sterling"}]
+    verdict = rules.uncredited_authors([_credit("eng", "A")] * 6 + extra, {"author_key": ["A", "B"]}, linked)
+    assert (len(verdict.keep) == 2) is kept
+
+
+def _dated(year, pages=300, isbn="9780896086289"):
+    return {"publish_date": str(year), "number_of_pages": pages, "isbn_13": [isbn]}
+
+
+@pytest.mark.parametrize("year,dates,editions,wanted", [
+    (2000, [2000, 2014, 2016, 2017], [_dated(2000, None), _dated(2016), _dated(2017)], 2016),                    # Girl in Pieces: a bare stub
+    (2000, [2000, 2015, 2016, 2018], [_dated("2000-01-01", 448, "9786055016715"), _dated(2015)], 2015),          # The Deal: a Turkish shop date
+    (2000, [2000, 2012, 2014, 2017], [_dated(2000), _dated(2014)], None),                                        # Feminism Is for Everybody
+    (1997, [1997, 2004, 2005, 2006], [_dated(1997), _dated(2004)], None),                                        # The Way of the Superior Man
+    (2000, [2000, 2014, 2016, 2017], None, None),                                                                # editions not read: unchanged
+    (2000, [2000, 2001, 2002, 2003], [_dated(2000, None)], None),                                                # no gap: Life of Pi
+    (1922, [1922, 1965, 1966, 1970], None, None),
+    (1900, [1900, 1965, 1966, 1967], None, 1965),                                                                # The Source
+    (1200, [1200, 1400, 1611, 1637], None, None),
+])
+def test_a_stray_first_date_gives_way_to_the_real_one(rules, year, dates, editions, wanted):
+    doc = {"first_publish_year": year, "publish_year": dates, "edition_count": len(dates)}
+    assert rules.stray_year(year, editions, doc) == wanted
+    if wanted and editions:
+        assert rules.new_book_year(None, editions, doc) == wanted                  # the doors use it too
+
+
+@pytest.mark.parametrize("raw,wanted", [
+    ("Instructions for Dancing 9-Copy Floor Display", "Instructions for Dancing"), ("Violent Ward-12 Copy Dump", "Violent Ward"),
+    ("The Adventures of Sherlock Holmes [12 stories]", "The Adventures of Sherlock Holmes"), ("She Who Became the Sun Sneak Peek", "She Who Became the Sun"),
+    ("The Boy from the Woods - Signed / Autographed Copy", "The Boy from the Woods"), ("Scared To Live (SIGNED)", "Scared To Live"),
+    ("The Cruelty [Paperback] [Feb 02, 2017] Scott Bergstrom", "The Cruelty"), ("The The Psychiatric Interview", "The Psychiatric Interview"),
+    ("Man Who Died Twice : (the Thursday Murder Club 2)", "Man Who Died Twice: (the Thursday Murder Club 2)"), ("(TM) The Bourne Sanction", "The Bourne Sanction"),
+    ("Works [37 plays, 6 poems, sonnets]", "Works [37 plays, 6 poems, sonnets]"), ("Signed, Mata Hari", "Signed, Mata Hari"),
+    ("The Awakening [adaptation]", "The Awakening [adaptation]"), ("Copy That", "Copy That"), ("The Displaced", "The Displaced"),
+    ("Beautiful Signed Letters", "Beautiful Signed Letters")])
+def test_packaging_and_library_notes_are_not_part_of_a_title(rules, raw, wanted):
+    assert rules.tidy_title(raw) == wanted
+
+
+def _dated(**years):
+    return [{"publish_date": f"May {y[1:]}"} for y, n in years.items() for _ in range(n)]
+
+
+@pytest.mark.parametrize("year, editions, real", [
+    (2001, _dated(y2001=1, y2014=8, y2015=5), 2014),                             # The Blood of Olympus: one stray record
+    (1900, _dated(y1900=1, y2014=1, y2015=2), 2014),                             # Leaders Eat Last: a placeholder century
+    (1920, _dated(y1920=1, y1939=1, y1952=1, y1958=2), 1939),                    # Madeline: a placeholder decade
+    (1967, _dated(y1967=1, y1980=6, y1981=2), 1980),                             # The Twits
+    (1950, _dated(y1950=1, y1953=1, y1957=1, y1970=5), None),                    # Pebble in the Sky: a trickle after a real first edition
+    (1999, _dated(y1999=1, y2000=1, y2019=4), None),                             # The Pragmatic Programmer
+    (1999, _dated(y1999=2, y2004=9), None),                                      # two editions carry the date
+    (2010, _dated(y2010=1, y2011=8), None),                                      # a year apart: leave it
+    (2005, _dated(y2005=1), None), (2005, [], None), (None, _dated(y2005=3), None)])
+def test_a_lone_first_date_before_a_run_of_editions_is_not_the_first_year(year, editions, real):
+    from data import book_rules
+    assert book_rules.lone_first_year(year, editions) == real
+
+
+@pytest.mark.parametrize("title, reason", [
+    ("Novels (Congo / Jurassic Park)", "omnibus"), ("The Red Pyramid / The Throne of Fire / The Serpent's Shadow", "omnibus"),
+    ("Borderlands/La Frontera", None), ("Down Under (In a Sunburned Country)", None)])
+def test_several_books_in_one_volume_are_not_a_book(title, reason):
+    from data import book_rules
+    assert book_rules.is_non_book(title) == reason
+
+
+def test_a_first_edition_catalogued_in_full_is_believed():
+    from data import book_rules
+    later = _dated(y2019=3, y2024=3)
+    english = [{"key": "/languages/eng"}]
+    assert book_rules.lone_first_year(2015, [{"publish_date": "2015", "languages": english, "number_of_pages": 256}, *later]) is None      # Effective Python
+    assert book_rules.lone_first_year(2015, [{"publish_date": "2015", "isbn_13": ["9780134034287"]}, *later]) == 2019                      # a bare record
+    assert book_rules.lone_first_year(1857, [{"publish_date": "1857", "languages": english, "number_of_pages": 400, "isbn_13": ["9780316159760"]},
+                                             *_dated(y2005=19)]) == 2005                                                                   # an ISBN in 1857
