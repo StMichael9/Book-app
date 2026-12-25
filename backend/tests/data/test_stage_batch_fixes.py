@@ -65,3 +65,18 @@ def test_a_fixed_genre_replaces_the_genres_and_keeps_the_other_tags():
     books, counts = apply_fixes([book], {"set": {book["source_id"]: {"genres": ["fantasy"]}}})
     assert books[0]["tags"] == [["dark", "mood"], ["fantasy", "genre"]] and counts["fixed_genres"] == 1
     assert "genres" not in books[0]
+
+
+def test_a_batch_is_sent_in_bulk_not_a_row_at_a_time(import_env):
+    """12,683 books a row at a time held a transaction open for half an hour over the network."""
+    from sqlalchemy import event
+    from data.stage_batch import load_batch
+    _models, factory, _importer, _config = import_env
+    books = [{**BATCH[0], "source_id": f"/works/OL7{n:05d}W", "title": f'Book "{n}" é\\', "edition": None} for n in range(300)]
+    seen = []
+    with factory.begin() as session:
+        conn = session.connection()
+        event.listen(conn, "before_cursor_execute", lambda c, cur, sql, params, ctx, many: seen.append(len(params) if many else 1))
+        assert load_batch(conn, books, 10_000)["books"] == 300
+        assert session.execute(text("select title from books where source_id='/works/OL700007W'")).scalar() == 'Book "7" é\\'
+    assert sum(seen) < 60
