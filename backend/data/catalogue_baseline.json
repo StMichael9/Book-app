@@ -1,0 +1,40 @@
+{
+ "listed": 66775,
+ "checks": {
+  "pages_tiny": 205,
+  "pages_huge": 59,
+  "year_after_edition": 993,
+  "year_placeholder": 1543,
+  "drama_beside_novel_genre": 177,
+  "genres_over_three": 59,
+  "genres_none": 2085,
+  "childrens_with_adult_length": 324,
+  "classics_after_1980": 418,
+  "description_none": 3124,
+  "title_not_latin": 3,
+  "authors_none": 45,
+  "authors_over_three": 0,
+  "duplicate_title": 6301,
+  "cover_colour_missing": 19047,
+  "foreign_title_or_language": 571,
+  "author_names_need_cleaning": 0,
+  "non_books": 133
+ },
+ "golden": {
+  "total": 67,
+  "passed": 66,
+  "failed": 1,
+  "not_found": {
+   "found_unlisted": 0,
+   "found_foreign_title": 0,
+   "only_retellings": 1,
+   "missing": 0
+  },
+  "unverified": {
+   "total": 410,
+   "passed": 382,
+   "failed": 2,
+   "not_found": 26
+  }
+ }
+}
