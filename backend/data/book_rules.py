@@ -139,13 +139,53 @@ def work_year(work: dict | None, editions: list | None, doc: dict | None) -> Fac
     return Fact(None, False, "uncorroborated", suggestion=cluster)
 
 
+STRAY_GAP = 5                   # no edition for this many years after the first date, then ...
+STRAY_LATER = 3                 # ... editions in this many different years: the first date may be a misdated record
+STRAY_SINCE = 1990              # a lone early edition of an older book is often the real first one
+
+
+def stray_suspect(year: int | None, doc: dict | None) -> bool:
+    """A first date with a long gap after it and then a run of editions: worth a look at the editions themselves."""
+    later = sorted({y for y in _dated_years(None, doc) if y > (year or 0)})
+    return bool(year) and (year % 100 == 0 or year >= STRAY_SINCE) and len(later) >= STRAY_LATER and later[0] - year >= STRAY_GAP
+
+
+def _believable(edition: dict) -> bool:
+    """An edition whose date can stand for the book's: it has a length, and is not one of the Turkish shop records that carry a made-up
+    date (Fifty Shades of Grey "Oct 17, 2000", The Deal "2000-01-01")."""
+    isbns = [str(i).replace("-", "") for i in [*(edition.get("isbn_13") or []), *(edition.get("isbn_10") or [])]]
+    return bool(_int(edition.get("number_of_pages"))) and not any(i.startswith(("978605", "978975", "605", "975")) for i in isbns)
+
+
+def stray_year(year: int | None, editions: list | None, doc: dict | None) -> int | None:
+    """The year a book really appeared when `year` is only a stray date before it, else None. An old bare century (The Source "1900",
+    then 1965 on) gives way to the next dated edition. A recent date gives way only when we have seen the editions that carry it and none
+    is believable (Girl in Pieces "2000"); Feminism Is for Everybody really is from 2000."""
+    if not stray_suspect(year, doc):
+        return None
+    later = sorted({y for y in _dated_years(None, doc) if y > year})
+    if year < STRAY_SINCE:
+        return later[0] if year >= 1800 else None
+    dated = [(e, y[0]) for e in editions or [] if (y := _edition_years([e]))]
+    carrying = [e for e, y in dated if y == year]
+    if not carrying or any(_believable(e) for e in carrying):
+        return None
+    real = [y for e, y in dated if y > year and _believable(e)]
+    return min(real) if real else next((a for a, b in zip(later, later[1:]) if b - a <= 1), later[0])
+
+
 def new_book_year(work: dict | None, editions: list | None, doc: dict | None) -> int | None:
     """The year for a book we do not hold yet (nothing to leave unchanged): the trusted year; else, when the evidence is only thin
     (a recent book with few editions), the search document's `first_publish_year` if plausible; never the work record's own date."""
     fact = work_year(work, editions, doc)
+    candidate = _int((doc or {}).get("first_publish_year"))
+    if editions and stray_suspect(candidate, doc):
+        if real := stray_year(candidate, editions, doc):
+            return real
+        if any(_believable(e) and _edition_years([e]) == [candidate] for e in editions):
+            return candidate
     if fact.trusted:
         return fact.value
-    candidate = _int((doc or {}).get("first_publish_year"))
     if fact.reason == "thin_evidence" and candidate and FIRST_YEAR <= candidate <= LAST_YEAR:
         return candidate
     if candidate is None and not (doc or {}) and not _dated_years(editions, doc):

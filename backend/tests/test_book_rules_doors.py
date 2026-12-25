@@ -255,3 +255,15 @@ def test_the_bulk_merge_names_a_foreign_titled_work_in_english(app_modules):
     assert merge.book_title("O Alquimista", ["Paulo Coelho"], aliases) == "The Alchemist"
     assert merge.book_title("The Alchemist", ["Paulo Coelho"], aliases) == "The Alchemist"
     assert merge.book_title("O Alquimista", ["Paulo Coelho"], aliases[1:]) == "O Alquimista"           # no English edition: unchanged
+
+
+def test_a_made_up_first_date_is_settled_by_the_editions_at_the_door(db_session, monkeypatch):
+    from services import catalogue_resolver as resolver
+    dates = [2000, 2015, 2016, 2018, 2021]
+    doc = {"key": "/works/OL1W", "title": "The Deal", "author_name": ["Elle Kennedy"], "author_key": ["OL1A"], "first_publish_year": 2000,
+           "publish_year": dates, "edition_count": 16, "number_of_pages_median": 342, "language": ["eng"], "cover_i": 1}
+    entries = [{"title": "Anlasma", "publish_date": "2000-01-01", "number_of_pages": 448, "isbn_13": ["9786055016715"]},
+               {"title": "The Deal", "publish_date": "Feb 24, 2015", "number_of_pages": 342, "languages": [{"key": "/languages/eng"}]}]
+    monkeypatch.setattr(resolver, "ol_get", lambda path, params=None, **kw: {"entries": entries} if path.endswith("editions.json") else {})
+    work = resolver.work_by_key(db_session, "/works/OL1W", doc=doc)
+    assert work["published_year"] == 2015 and "_dates" not in work

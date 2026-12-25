@@ -372,3 +372,25 @@ def test_a_co_author_the_english_credits_leave_out_is_not_taken_for_a_translator
     linked = [{"key": "/authors/A", "name": "William Gibson"}, {"key": "/authors/B", "name": "Bruce Sterling"}]
     verdict = rules.uncredited_authors([_credit("eng", "A")] * 6 + extra, {"author_key": ["A", "B"]}, linked)
     assert (len(verdict.keep) == 2) is kept
+
+
+def _dated(year, pages=300, isbn="9780896086289"):
+    return {"publish_date": str(year), "number_of_pages": pages, "isbn_13": [isbn]}
+
+
+@pytest.mark.parametrize("year,dates,editions,wanted", [
+    (2000, [2000, 2014, 2016, 2017], [_dated(2000, None), _dated(2016), _dated(2017)], 2016),                    # Girl in Pieces: a bare stub
+    (2000, [2000, 2015, 2016, 2018], [_dated("2000-01-01", 448, "9786055016715"), _dated(2015)], 2015),          # The Deal: a Turkish shop date
+    (2000, [2000, 2012, 2014, 2017], [_dated(2000), _dated(2014)], None),                                        # Feminism Is for Everybody
+    (1997, [1997, 2004, 2005, 2006], [_dated(1997), _dated(2004)], None),                                        # The Way of the Superior Man
+    (2000, [2000, 2014, 2016, 2017], None, None),                                                                # editions not read: unchanged
+    (2000, [2000, 2001, 2002, 2003], [_dated(2000, None)], None),                                                # no gap: Life of Pi
+    (1922, [1922, 1965, 1966, 1970], None, None),
+    (1900, [1900, 1965, 1966, 1967], None, 1965),                                                                # The Source
+    (1200, [1200, 1400, 1611, 1637], None, None),
+])
+def test_a_stray_first_date_gives_way_to_the_real_one(rules, year, dates, editions, wanted):
+    doc = {"first_publish_year": year, "publish_year": dates, "edition_count": len(dates)}
+    assert rules.stray_year(year, editions, doc) == wanted
+    if wanted and editions:
+        assert rules.new_book_year(None, editions, doc) == wanted                  # the doors use it too

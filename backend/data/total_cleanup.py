@@ -177,6 +177,12 @@ def plan_corrections(books, docs: dict, editions: dict, hand: dict[str, list[dic
         year = int(by["published_year"][0]) if by["published_year"] else int(row["first_year"]) if row and row["first_year"] else None
         if year is not None and (by["published_year"] or book.published_year is None or abs(year - book.published_year) > 1):
             add(book, "published_year", book.published_year, year, "by_hand" if by["published_year"] else "famous_book_list")
+        elif year is None and (real := book_rules.stray_year(book.published_year, eds, doc)):
+            add(book, "published_year", book.published_year, real, "stray_first_date")
+        elif year is None and book.published_year and doc and book.published_year % 100 == 0:
+            fact = book_rules.work_year(None, eds, doc)             # "Breaking Dawn" 2000: Open Library itself has the year by now
+            if fact.trusted and fact.reason == "corroborated":
+                add(book, "published_year", book.published_year, fact.value, "corroborated")
         if by["page_count"]:
             add(book, "page_count", book.page_count, int(by["page_count"][0]), "by_hand")
         elif not book.page_count:

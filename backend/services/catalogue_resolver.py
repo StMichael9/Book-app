@@ -356,6 +356,8 @@ def work_from_doc(doc: dict, record: dict | None) -> dict:
             "subjects": [s for s in doc.get("subject") or [] if isinstance(s, str)][:100],
             "popularity": round(popularity_score(count(doc.get("readinglog_count")), count(doc.get("ratings_count"))), 4)}
     _fall_back(work)
+    if book_rules.stray_suspect(count(doc.get("first_publish_year")), doc):
+        work["_dates"] = doc                                # `settle_names` looks at the editions before that date is believed
     return work
 
 
@@ -391,7 +393,8 @@ def settle_names(work: dict, timeout: float | None = None) -> dict:
     differs = bool(offered) and book_rules._article_free(offered) != book_rules._article_free(title)
     keys, names = work.get("author_keys") or [], work.get("authors") or []
     paired = len(keys) == len(names) > 1
-    if not (differs or paired or looks_non_english(title)):
+    dates = work.pop("_dates", None)                                # set by `work_from_doc` when the first date looks like a stray one
+    if not (differs or paired or dates or looks_non_english(title)):
         return work
     try:
         editions = (ol_get(f"{work['source_id']}/editions.json", {"limit": 100}, timeout=timeout) or {}).get("entries") or []
@@ -402,6 +405,8 @@ def settle_names(work: dict, timeout: float | None = None) -> dict:
             work["edition_titles"] = [better]
         elif not looks_non_english(title):
             work["edition_titles"] = []                             # the gate then keeps the work's own title
+    if dates and editions:
+        work["published_year"] = book_rules.new_book_year(None, editions, dates) or work.get("published_year")
     if paired:
         links = [{"key": key, "name": name} for key, name in zip(keys, names)]
         kept = book_rules.uncredited_authors(editions, {"author_key": keys, "subject": work.get("subjects")}, links).keep
