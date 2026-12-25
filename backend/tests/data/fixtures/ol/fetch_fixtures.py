@@ -35,6 +35,17 @@ WORKS = {  # slug: (title, author)
     "les-trois-mousquetaires": ("Les trois Mousquetaires", "Alexandre Dumas"), "vingt-mille-lieues": ("Vingt mille lieues sous les mers", "Jules Verne"),
     "tour-du-monde": ("Le Tour du Monde en Quatre-Vingts Jours", "Jules Verne"), "monte-cristo": ("The Count of Monte Cristo", "Alexandre Dumas"),
     "retelling-monte-cristo": ("The Count of Monte Cristo", "Karen Holmes"), "retelling-around-the-world": ("Around the World", "Jane Bingham"),
+    # works whose record carries another language's title, or a translator as an author (25 Dec clean-up)
+    "the-alchemist": ("The Alchemist", "Paulo Coelho", "/works/OL796465W"),
+    "charlie-chocolate-factory": ("Charlie and the Chocolate Factory", "Roald Dahl", "/works/OL45790W"),
+    "fault-in-our-stars": ("The Fault in Our Stars", "John Green", "/works/OL16444438W"),
+    "mans-search-for-meaning": ("Man's Search for Meaning", "Viktor E. Frankl", "/works/OL1268413W"),
+    "before-the-coffee-gets-cold": ("Before the Coffee Gets Cold", "Toshikazu Kawaguchi", "/works/OL20019347W"),
+    "normal-people": ("Normal People", "Sally Rooney", "/works/OL20150260W"),
+    "educated": ("Educated", "Tara Westover", "/works/OL18139176W"),
+    "good-omens": ("Good Omens", "Neil Gaiman"), "v-for-vendetta": ("V for Vendetta", "Alan Moore"),
+    "zero-to-one": ("Zero to One", "Peter Thiel"), "guess-how-much": ("Guess How Much I Love You", "Sam McBratney"),
+    "atomic-habits-knock-off": ("Atomic Habits", "Phil Graham"),
 }
 DOC_FIELDS = ("key,title,author_name,author_key,first_publish_year,number_of_pages_median,subject,language,edition_count,cover_i,"
               "publish_year,ratings_count")

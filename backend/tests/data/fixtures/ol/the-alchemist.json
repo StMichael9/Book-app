@@ -1,0 +1,2595 @@
+{
+ "doc": {
+  "author_key": [
+   "OL66700A"
+  ],
+  "author_name": [
+   "Paulo Coelho"
+  ],
+  "cover_i": 7414780,
+  "edition_count": 141,
+  "first_publish_year": 1988,
+  "key": "/works/OL796465W",
+  "language": [
+   "dut",
+   "eng",
+   "vie",
+   "por",
+   "chi",
+   "pol",
+   "rus",
+   "tha",
+   "ger",
+   "gre",
+   "fre",
+   "kor",
+   "spa",
+   "dan",
+   "tur",
+   "may",
+   "ind",
+   "urd",
+   "ita"
+  ],
+  "number_of_pages_median": 197,
+  "publish_year": [
+   1988,
+   1990,
+   1991,
+   1993,
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021
+  ],
+  "ratings_count": 519,
+  "subject": [
+   "Translations into Indonesian",
+   "Voyages and travels",
+   "Fiction",
+   "Portuguese Fiction",
+   "Self-realization",
+   "Alchemists",
+   "Young men",
+   "Shepherds",
+   "New York Times bestseller",
+   "nyt:trade_fiction_paperback=2008-01-05",
+   "nyt:trade_fiction_paperback=2007-12-02",
+   "Fiction, visionary & metaphysical",
+   "Spain, fiction",
+   "FICTION / Literary",
+   "BODY, MIND & SPIRIT / Spirituality / General",
+   "BODY, MIND & SPIRIT / Inspiration & Personal Growth",
+   "Fables",
+   "Translations from English",
+   "Thai fiction",
+   "French language",
+   "Reading materials",
+   "Russian language edition",
+   "Powieść brazylijska",
+   "Tłumaczenia polskie",
+   "Comics & graphic novels, general",
+   "Mexican literature",
+   "Alquimia",
+   "Novela",
+   "Pastores",
+   "Andalucía (España)",
+   "Alquimistas",
+   "Large type books",
+   "Fiction, fantasy, general",
+   "Alchemy",
+   "Quests (Expeditions)",
+   "Literary",
+   "BODY, MIND & SPIRIT",
+   "Spirituality",
+   "General",
+   "Inspiration & Personal Growth",
+   "Expeditions",
+   "Parodies, imitations",
+   "Comic books, strips",
+   "Graphic novels",
+   "Translations into Russian",
+   "Literature",
+   "Ficción",
+   "Reading Level-Grade 11",
+   "Reading Level-Grade 10",
+   "Reading Level-Grade 12"
+  ],
+  "title": "O Alquimista"
+ },
+ "editions": [
+  {
+   "covers": [
+    15168571
+   ],
+   "isbn_13": [
+    "9788845269110"
+   ],
+   "key": "/books/OL61278269M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "Bompiani"
+   ],
+   "title": "L'alchimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "by_statement": "Paulo Coelho ; translated by Alan R. Clarke.",
+   "covers": [
+    48238
+   ],
+   "key": "/books/OL1745833M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 177,
+   "publish_date": "1993",
+   "publishers": [
+    "HarperSanFrancisco"
+   ],
+   "title": "The alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    45762
+   ],
+   "isbn_13": [
+    "9780061122415"
+   ],
+   "key": "/books/OL9242938M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 197,
+   "physical_format": "Paperback",
+   "publish_date": "April 25, 2006",
+   "publishers": [
+    "HarperOne"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "covers": [
+    15121520
+   ],
+   "key": "/books/OL60091780M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 204,
+   "physical_format": "Paperback",
+   "publish_date": "1997",
+   "publishers": [
+    "Obelisco"
+   ],
+   "title": "El alquimista"
+  },
+  {
+   "key": "/books/OL50982366M",
+   "publish_date": "1988",
+   "publishers": [
+    "Harper Collins"
+   ],
+   "title": "The Alchemist "
+  },
+  {
+   "covers": [
+    15091614
+   ],
+   "key": "/books/OL50208756M",
+   "number_of_pages": 208,
+   "publish_date": "2014",
+   "publishers": [
+    "HarperCollins Publishers"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "isbn_13": [
+    "9784042750017"
+   ],
+   "key": "/books/OL50060637M",
+   "publish_date": "1997-02-01",
+   "publishers": [
+    "Kadokawa Shoten/Tsai Fong Books"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    },
+    {
+     "key": "/authors/OL10464276A"
+    }
+   ],
+   "isbn_13": [
+    "9781869409258"
+   ],
+   "key": "/books/OL38396209M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2021",
+   "publishers": [
+    "Auckland University Press"
+   ],
+   "title": "Te Ruanuku [The Alchemist]"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL10464276A"
+    },
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "isbn_13": [
+    "9781776710676"
+   ],
+   "key": "/books/OL38948100M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2020",
+   "publishers": [
+    "Auckland University Press"
+   ],
+   "title": "Te Ruanuku"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "isbn_13": [
+    "9780062439994"
+   ],
+   "key": "/books/OL37746225M",
+   "number_of_pages": 208,
+   "physical_format": "hardcover",
+   "publish_date": "Mar 09, 2014",
+   "publishers": [
+    "Harper One"
+   ],
+   "title": "Paulo Coehlo The Alchemist 25th Anniversary"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    10035593
+   ],
+   "key": "/books/OL16815480M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "publishers": [
+    "Bompiani."
+   ],
+   "title": "L' alchimista."
+  },
+  {
+   "covers": [
+    14632861
+   ],
+   "isbn_13": [
+    "9782290258064"
+   ],
+   "key": "/books/OL51729049M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 190,
+   "physical_format": "Poche",
+   "publish_date": "2013",
+   "publishers": [
+    "J'ai lu"
+   ],
+   "title": "L'Alchimiste"
+  },
+  {
+   "covers": [
+    14579241
+   ],
+   "isbn_13": [
+    "9789708103008"
+   ],
+   "key": "/books/OL51015577M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 205,
+   "physical_format": "Paperback",
+   "publish_date": "2012",
+   "publishers": [
+    "Grijalbo"
+   ],
+   "title": "El Alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    13557742
+   ],
+   "isbn_13": [
+    "9789029511964"
+   ],
+   "key": "/books/OL47153341M",
+   "physical_format": "paperback",
+   "publish_date": "Mar 17, 1999",
+   "publishers": [
+    "Harper Collins Publishers Ltd"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    13557741
+   ],
+   "isbn_13": [
+    "9789029511964"
+   ],
+   "key": "/books/OL47153342M",
+   "physical_format": "paperback",
+   "publish_date": "Mar 17, 1999",
+   "publishers": [
+    "Harper Collins Publishers Ltd"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "isbn_13": [
+    "9780007487943"
+   ],
+   "key": "/books/OL44152599M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2012",
+   "publishers": [
+    "HarperCollins Publishers Limited"
+   ],
+   "title": "Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "isbn_13": [
+    "9780062502537"
+   ],
+   "key": "/books/OL37404959M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1993",
+   "publishers": [
+    "HarperCollins Publishers"
+   ],
+   "title": "Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    },
+    {
+     "key": "/authors/OL1204921A"
+    }
+   ],
+   "covers": [
+    12550169
+   ],
+   "isbn_13": [
+    "9781616570286"
+   ],
+   "key": "/books/OL36659138M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "physical_format": "preloaded digital audio player",
+   "publish_date": "Nov 01, 2011",
+   "publishers": [
+    "Coffragants"
+   ],
+   "title": "L' Alchimiste/ the Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "isbn_13": [
+    "9780062416216"
+   ],
+   "key": "/books/OL36213251M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "HarperCollins Publishers"
+   ],
+   "title": "Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    12553993
+   ],
+   "isbn_13": [
+    "9788126401901"
+   ],
+   "key": "/books/OL36664484M",
+   "physical_format": "paperback",
+   "publish_date": "Jan 14, 2019",
+   "publishers": [
+    "DC Books"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    },
+    {
+     "key": "/authors/OL2906800A"
+    }
+   ],
+   "isbn_13": [
+    "9780061160646"
+   ],
+   "key": "/books/OL37353695M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2005",
+   "publishers": [
+    "HarperCollins Publishers"
+   ],
+   "title": "Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    11556111
+   ],
+   "isbn_13": [
+    "9780008140236"
+   ],
+   "key": "/books/OL32936827M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "paperback",
+   "publish_date": "Aug 05, 2018",
+   "publishers": [
+    "Harper Collins"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    11556110,
+    -1
+   ],
+   "isbn_13": [
+    "9780008283643"
+   ],
+   "key": "/books/OL32936826M",
+   "physical_format": "paperback",
+   "publish_date": "Apr 19, 2018",
+   "publishers": [
+    "Harper Thorsons"
+   ],
+   "title": "The Alchemist 30th Anniversary Edition by Paulo Coelho"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    },
+    {
+     "key": "/authors/OL9351373A"
+    }
+   ],
+   "covers": [
+    11556103
+   ],
+   "isbn_13": [
+    "9781627656573"
+   ],
+   "key": "/books/OL32936819M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 208,
+   "physical_format": "Hardcover",
+   "publish_date": "Apr 15, 2014",
+   "publishers": [
+    "Perfection Learning"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    11556104
+   ],
+   "isbn_13": [
+    "9780007529483"
+   ],
+   "key": "/books/OL32936820M",
+   "physical_format": "hardcover",
+   "publish_date": "Aug 05, 2013",
+   "publishers": [
+    "HarperCollins Publishers"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    11556105
+   ],
+   "isbn_13": [
+    "9780007492190"
+   ],
+   "key": "/books/OL32936821M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "hardcover",
+   "publish_date": "Aug 05, 2013",
+   "publishers": [
+    "Easton Press"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    11556107
+   ],
+   "isbn_13": [
+    "9780007233670"
+   ],
+   "key": "/books/OL32936823M",
+   "number_of_pages": 177,
+   "physical_format": "hardcover",
+   "publish_date": "Apr 01, 2006",
+   "publishers": [
+    "Brand: Collins",
+    "Collins"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    11556112
+   ],
+   "isbn_13": [
+    "9781547099009"
+   ],
+   "key": "/books/OL32936828M",
+   "number_of_pages": 264,
+   "physical_format": "paperback",
+   "publish_date": "Jun 04, 2017",
+   "publishers": [
+    "CreateSpace Independent Publishing Platform"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    11556115
+   ],
+   "isbn_13": [
+    "9780007835393"
+   ],
+   "key": "/books/OL32936831M",
+   "physical_format": "paperback",
+   "publishers": [
+    "FSC + HarperCollins"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    },
+    {
+     "key": "/authors/OL2906800A"
+    }
+   ],
+   "covers": [
+    11556117
+   ],
+   "isbn_13": [
+    "9780756972714"
+   ],
+   "key": "/books/OL32936833M",
+   "number_of_pages": 197,
+   "physical_format": "paperback",
+   "publish_date": "Apr 01, 2006",
+   "publishers": [
+    "Perfection Learning"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    11556119
+   ],
+   "isbn_13": [
+    "9780007227655"
+   ],
+   "key": "/books/OL32936835M",
+   "number_of_pages": 192,
+   "physical_format": "paperback",
+   "publish_date": "Aug 05, 2005",
+   "publishers": [
+    "Thorsons"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    11556120
+   ],
+   "isbn_13": [
+    "9780007174362"
+   ],
+   "key": "/books/OL32936836M",
+   "number_of_pages": 64,
+   "physical_format": "paperback",
+   "publish_date": "Aug 05, 2003",
+   "publishers": [
+    "HarperOne"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    11556123
+   ],
+   "isbn_13": [
+    "9780553476583"
+   ],
+   "key": "/books/OL32936839M",
+   "physical_format": "audio cassette",
+   "publish_date": "Nov 01, 1995",
+   "publishers": [
+    "Random House Audio"
+   ],
+   "title": "Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    11556102
+   ],
+   "isbn_13": [
+    "9780008172640"
+   ],
+   "key": "/books/OL32936818M",
+   "physical_format": "hardcover",
+   "publish_date": "Aug 05, 2015",
+   "publishers": [
+    "Thorsons"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL2965820A"
+    }
+   ],
+   "covers": [
+    12372777
+   ],
+   "isbn_13": [
+    "9788584390670"
+   ],
+   "key": "/books/OL35669258M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "physical_format": "paperback",
+   "publish_date": "Nov 14, 2017",
+   "publishers": [
+    "Paralela"
+   ],
+   "title": "O Alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    10668393
+   ],
+   "isbn_13": [
+    "9781519006110"
+   ],
+   "key": "/books/OL31998007M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 232,
+   "physical_format": "paperback",
+   "publish_date": "Mar 09, 2016",
+   "publishers": [
+    "Independently published"
+   ],
+   "title": "O Alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "isbn_13": [
+    "9789700514574"
+   ],
+   "key": "/books/OL13127057M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "physical_format": "Audio Cassette",
+   "publish_date": "January 2002",
+   "publishers": [
+    "Grijalbo Mondadori Sa"
+   ],
+   "title": "El Alquimistal"
+  },
+  {
+   "covers": [
+    7320232
+   ],
+   "key": "/books/OL25649880M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "1996",
+   "publishers": [
+    "Círculo de Lectores"
+   ],
+   "title": "El alquimista"
+  },
+  {
+   "covers": [
+    8232496,
+    8077853,
+    7369867
+   ],
+   "isbn_13": [
+    "9788408045076"
+   ],
+   "key": "/books/OL25773978M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 184,
+   "physical_format": "Hardcover",
+   "publish_date": "2002",
+   "publishers": [
+    "Editorial Planeta, S.A."
+   ],
+   "title": "El alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    8784256
+   ],
+   "isbn_13": [
+    "9788423964482"
+   ],
+   "key": "/books/OL27312908M",
+   "physical_format": "paperback",
+   "publish_date": "Sep 18, 2001",
+   "publishers": [
+    "Espasa-Calpe"
+   ],
+   "title": "El Alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    8860898
+   ],
+   "isbn_13": [
+    "9788408144755"
+   ],
+   "key": "/books/OL27398491M",
+   "physical_format": "hardcover",
+   "publish_date": "Mar 02, 2017",
+   "publishers": [
+    "PLANETA"
+   ],
+   "title": "El alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    8993544
+   ],
+   "isbn_13": [
+    "9788408130451"
+   ],
+   "key": "/books/OL27537659M",
+   "physical_format": "paperback",
+   "publish_date": "2014",
+   "publishers": [
+    "Planeta"
+   ],
+   "title": "El Alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    9370281
+   ],
+   "isbn_13": [
+    "9788408080664"
+   ],
+   "key": "/books/OL27981793M",
+   "physical_format": "paperback",
+   "publish_date": "May 01, 2008",
+   "publishers": [
+    "Editorial Planeta, S.A."
+   ],
+   "title": "El Alquimista"
+  },
+  {
+   "by_statement": "English Version: Alan R.Clarke",
+   "covers": [
+    11106473
+   ],
+   "isbn_13": [
+    "9788172234980"
+   ],
+   "key": "/books/OL9080511M",
+   "number_of_pages": 192,
+   "physical_format": "Paperback",
+   "publish_date": "2018",
+   "publishers": [
+    "HarperCollins"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    10705682
+   ],
+   "isbn_13": [
+    "9780008144227"
+   ],
+   "key": "/books/OL32038883M",
+   "physical_format": "novelty book",
+   "publish_date": "Mar 14, 2012",
+   "publishers": [
+    "imusti",
+    "Harper"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "by_statement": "Paulo Coelho ; paintings by Moebius ; translated by Alan R. Clarke.",
+   "contributions": [
+    "Clarke, Alan",
+    "Moebius, 1938-"
+   ],
+   "covers": [
+    22871
+   ],
+   "key": "/books/OL347814M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 198,
+   "publish_date": "1998",
+   "publishers": [
+    "HarperFlamingo"
+   ],
+   "title": "The illustrated Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "by_statement": "Paulo Coelho, przełozyli Basia Stępień, Andrzej Kowalski.",
+   "contributions": [
+    "Stępień, Basia.",
+    "Kowalski, Andrzej."
+   ],
+   "covers": [
+    15776319,
+    8501947
+   ],
+   "key": "/books/OL18179494M",
+   "languages": [
+    {
+     "key": "/languages/pol"
+    }
+   ],
+   "number_of_pages": 218,
+   "publish_date": "1995",
+   "publishers": [
+    "Drzewo Babel"
+   ],
+   "title": "Alchemik"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "by_statement": "Paulo Coelho ; translated by Basia Stepien and Andrzej Kowalski.",
+   "contributions": [
+    "Stepien, Basia.",
+    "Kowalski, Andrzej."
+   ],
+   "covers": [
+    8501951
+   ],
+   "key": "/books/OL16412090M",
+   "languages": [
+    {
+     "key": "/languages/pol"
+    }
+   ],
+   "number_of_pages": 205,
+   "publish_date": "1995",
+   "publishers": [
+    "Drzewo Babel"
+   ],
+   "title": "Alchemik"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    994195
+   ],
+   "isbn_13": [
+    "9782910188139"
+   ],
+   "key": "/books/OL9011054M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 274,
+   "physical_format": "Unknown Binding",
+   "publish_date": "1994",
+   "publishers": [
+    "Diffusion Hachette"
+   ],
+   "title": "l'Alchimiste"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    15108099,
+    981805
+   ],
+   "isbn_13": [
+    "9782290141205"
+   ],
+   "key": "/books/OL8910637M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 220,
+   "physical_format": "Paperback",
+   "publish_date": "1999",
+   "publishers": [
+    "J'ai lu"
+   ],
+   "title": "L'Alchimiste"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "contributions": [
+    "Jean Orecchioni (Translator)"
+   ],
+   "covers": [
+    2156134
+   ],
+   "isbn_13": [
+    "9782290004449"
+   ],
+   "key": "/books/OL9513852M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 190,
+   "physical_format": "Paperback",
+   "publish_date": "January 2007",
+   "publishers": [
+    "J'Ai Lu"
+   ],
+   "title": "L'Alchimiste"
+  },
+  {
+   "covers": [
+    10698705
+   ],
+   "isbn_13": [
+    "9789671897614"
+   ],
+   "key": "/books/OL32031839M",
+   "languages": [
+    {
+     "key": "/languages/may"
+    }
+   ],
+   "number_of_pages": 248,
+   "physical_format": "Softcover",
+   "publish_date": "2021",
+   "publishers": [
+    "Biblio Press"
+   ],
+   "title": "Ahli Alkimia"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    10571420
+   ],
+   "isbn_13": [
+    "9783257237276"
+   ],
+   "key": "/books/OL31888039M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 172,
+   "physical_format": "Taschenbuch",
+   "publish_date": "2008",
+   "publishers": [
+    "Diogenes Verlag AG"
+   ],
+   "title": "Der Alchimist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "by_statement": "Paulo Coelho",
+   "covers": [
+    8684195
+   ],
+   "isbn_13": [
+    "9782843372575"
+   ],
+   "key": "/books/OL27068423M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 252,
+   "publish_date": "1988",
+   "publishers": [
+    "ANNE CARRIERE"
+   ],
+   "title": "L'alchimiste"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "by_statement": "traduit du portugais (Brésil) par Jean Orecchioni.",
+   "covers": [
+    7257534
+   ],
+   "isbn_13": [
+    "9782253150909"
+   ],
+   "key": "/books/OL22817166M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 188,
+   "publish_date": "1994",
+   "publishers": [
+    "Anne Carrière"
+   ],
+   "title": "L'alchimiste"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    13130628,
+    4859547
+   ],
+   "isbn_13": [
+    "9782277241201"
+   ],
+   "key": "/books/OL8910344M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 220,
+   "physical_format": "Paperback",
+   "publish_date": "December 1998",
+   "publishers": [
+    "Editions 84",
+    "J'AI LU"
+   ],
+   "title": "L’Alchimiste"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    998454
+   ],
+   "isbn_13": [
+    "9783257061260"
+   ],
+   "key": "/books/OL9021112M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 172,
+   "physical_format": "Hardcover",
+   "publish_date": "January 1, 1999",
+   "publishers": [
+    "Diogenes Verlag AG,Switzerland"
+   ],
+   "title": "Der Alchimist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    12151719
+   ],
+   "isbn_13": [
+    "9785955000640"
+   ],
+   "key": "/books/OL12617955M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "physical_format": "Unknown Binding",
+   "publish_date": "August 31, 2003",
+   "publishers": [
+    "Kurier der Zarin"
+   ],
+   "title": "The Growing Popularity of Live Casino Experiences in Canada"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "by_statement": "Paulo Coelho ; translated by Alan R. Clarke.",
+   "covers": [
+    6597299,
+    -1
+   ],
+   "key": "/books/OL1116683M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 207,
+   "publish_date": "1995",
+   "publishers": [
+    "G.K. Hall"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "isbn_13": [
+    "9789700508603"
+   ],
+   "key": "/books/OL9178221M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "April 1997",
+   "publishers": [
+    "Grijalbo Mondadori Sa"
+   ],
+   "title": "El alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    48240
+   ],
+   "isbn_13": [
+    "9780062502667"
+   ],
+   "key": "/books/OL9245094M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 192,
+   "physical_format": "Paperback",
+   "publish_date": "1993",
+   "publishers": [
+    "HarperCollins Publishers Canada, Limited"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "isbn_13": [
+    "9788408033431"
+   ],
+   "key": "/books/OL13188702M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 222,
+   "physical_format": "Paperback",
+   "publish_date": "March 2000",
+   "publishers": [
+    "Planeta"
+   ],
+   "title": "El Alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    14151008
+   ],
+   "isbn_13": [
+    "9780007222551"
+   ],
+   "key": "/books/OL7264421M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 208,
+   "publish_date": "2006",
+   "publishers": [
+    "HarperSanFrancisco"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    6409480
+   ],
+   "isbn_13": [
+    "9780060882693",
+    "9780061741241",
+    "9780060882686"
+   ],
+   "key": "/books/OL24261278M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Electronic resource",
+   "publish_date": "2005",
+   "publishers": [
+    "HarperCollins"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    28673
+   ],
+   "isbn_13": [
+    "9780060543884"
+   ],
+   "key": "/books/OL9233038M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 167,
+   "physical_format": "Paperback",
+   "publish_date": "December 17, 2002",
+   "publishers": [
+    "Harper San Francisco"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "by_statement": "Paulo Coelho ; [ilustraciones de Mario Diniz ; traducción de Juan Godo Costa].",
+   "covers": [
+    8065377
+   ],
+   "key": "/books/OL23025422M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 206,
+   "publish_date": "1990",
+   "publishers": [
+    "Ediciones Obelisco"
+   ],
+   "title": "El alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    37519
+   ],
+   "isbn_13": [
+    "9780060834838"
+   ],
+   "key": "/books/OL9237418M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 224,
+   "physical_format": "Paperback",
+   "publish_date": "November 1, 2005",
+   "publishers": [
+    "Thorndike Press"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "isbn_13": [
+    "9780007222551"
+   ],
+   "key": "/books/OL9219136M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 208,
+   "physical_format": "Paperback",
+   "publish_date": "2006",
+   "publishers": [
+    "HarperSanFrancisco"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    6414045
+   ],
+   "isbn_13": [
+    "9780061741241"
+   ],
+   "key": "/books/OL24265366M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Electronic resource",
+   "publish_date": "2005",
+   "publishers": [
+    "HarperCollins"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "contributions": [
+    "Alan R. Clarke (Translator)"
+   ],
+   "covers": [
+    15271736,
+    15215212,
+    -1
+   ],
+   "isbn_13": [
+    "9780061122415"
+   ],
+   "key": "/books/OL7288233M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 208,
+   "physical_format": "Paperback",
+   "publish_date": "25 April 2006",
+   "publishers": [
+    "HarperCollins"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "isbn_13": [
+    "9781417753321"
+   ],
+   "key": "/books/OL11763471M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Library Binding",
+   "publish_date": "May 2006",
+   "publishers": [
+    "Tandem Library"
+   ],
+   "title": "Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "by_statement": "Paulo Koėlʹo ; [perevod s portugalʹskogo, A. Bogdanovskiĭ].",
+   "covers": [
+    14826568,
+    14810437,
+    11587023
+   ],
+   "key": "/books/OL23041589M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "number_of_pages": 221,
+   "publish_date": "2002",
+   "publishers": [
+    "Sofiíà",
+    "Gelios"
+   ],
+   "title": "Алхимик"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    48026
+   ],
+   "isbn_13": [
+    "9780061351341"
+   ],
+   "key": "/books/OL9244751M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 192,
+   "physical_format": "Hardcover",
+   "publish_date": "April 10, 2007",
+   "publishers": [
+    "Rayo"
+   ],
+   "title": "El Alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    1051978
+   ],
+   "isbn_13": [
+    "9789504903581"
+   ],
+   "key": "/books/OL9137407M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 189,
+   "physical_format": "Paperback",
+   "publish_date": "March 2000",
+   "publishers": [
+    "Planeta"
+   ],
+   "title": "El Alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    28672
+   ],
+   "isbn_13": [
+    "9780060543884"
+   ],
+   "key": "/books/OL7278330M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 167,
+   "publish_date": "December 17, 2002",
+   "publishers": [
+    "Harper San Francisco"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    1052009
+   ],
+   "isbn_13": [
+    "9789504915164"
+   ],
+   "key": "/books/OL9137489M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "August 2006",
+   "publishers": [
+    "Planeta"
+   ],
+   "title": "El Alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "by_statement": "Paulo Coelho ; translated by Alan R. Clarke.",
+   "key": "/books/OL22373556M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 174,
+   "publish_date": "2002",
+   "publishers": [
+    "HarperSanFrancisco"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "contributions": [
+    "Montserrat Mira (Translator)"
+   ],
+   "covers": [
+    1055738
+   ],
+   "isbn_13": [
+    "9789871144921"
+   ],
+   "key": "/books/OL9199573M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 219,
+   "physical_format": "Hardcover",
+   "publish_date": "November 2004",
+   "publishers": [
+    "Planeta"
+   ],
+   "title": "El Alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    12474208
+   ],
+   "key": "/books/OL22943393M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 181,
+   "publish_date": "1997",
+   "publishers": [
+    "Shi bao wen hua chu ban qi yeh gu fen yu xian gong si"
+   ],
+   "title": "Mu yang shao nian qi huan zhi lü / Baoluo Ke'erhe zhu ; Zhou Huiling yi."
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "contributions": [
+    "Samuel West (Narrator)"
+   ],
+   "covers": [
+    12168
+   ],
+   "isbn_13": [
+    "9780007175253"
+   ],
+   "key": "/books/OL7263207M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "July 12, 2004",
+   "publishers": [
+    "Thorsons"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "by_statement": "Paulo Coelho ; translated by Alan R. Clarke.",
+   "covers": [
+    48243,
+    48239
+   ],
+   "key": "/books/OL3706100M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 174,
+   "publish_date": "1998",
+   "publishers": [
+    "HarperSanFrancisco"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "isbn_13": [
+    "9788477201441"
+   ],
+   "key": "/books/OL9140907M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "January 1996",
+   "publishers": [
+    "Aims Intl Books Corp"
+   ],
+   "title": "El Alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "isbn_13": [
+    "9789504910589"
+   ],
+   "key": "/books/OL9137453M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 192,
+   "physical_format": "Paperback",
+   "publish_date": "April 2003",
+   "publishers": [
+    "Planeta"
+   ],
+   "title": "El Alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "isbn_13": [
+    "9789507428951"
+   ],
+   "key": "/books/OL9138962M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "December 1997",
+   "publishers": [
+    "Planeta"
+   ],
+   "title": "El Alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    48027
+   ],
+   "isbn_13": [
+    "9780061351341"
+   ],
+   "key": "/books/OL7290046M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 192,
+   "publish_date": "April 10, 2007",
+   "publishers": [
+    "Rayo"
+   ],
+   "title": "El Alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "contributions": [
+    "Alan R. Clarke (Translator)"
+   ],
+   "covers": [
+    5024355
+   ],
+   "isbn_13": [
+    "9780606204743"
+   ],
+   "key": "/books/OL9889595M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Unknown Binding",
+   "publish_date": "March 2003",
+   "publishers": [
+    "Turtleback Books Distributed by Demco Media"
+   ],
+   "title": "Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    15096125,
+    15075996,
+    48242
+   ],
+   "isbn_13": [
+    "9780062502186"
+   ],
+   "key": "/books/OL9245075M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 176,
+   "physical_format": "Paperback",
+   "publish_date": "2005",
+   "publishers": [
+    "HarperSanFrancisco"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    1054120
+   ],
+   "isbn_13": [
+    "9789700512471"
+   ],
+   "key": "/books/OL9178260M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 203,
+   "physical_format": "Paperback",
+   "publish_date": "2002",
+   "publishers": [
+    "Grijalbo"
+   ],
+   "title": "El alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    11137013,
+    -1
+   ],
+   "isbn_13": [
+    "9780007155668"
+   ],
+   "key": "/books/OL9217358M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "2002",
+   "publishers": [
+    "HarperCollins Publishers"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "by_statement": "Paulo Coelho.",
+   "covers": [
+    15158134,
+    15156524,
+    15145699,
+    14579036,
+    48567
+   ],
+   "key": "/books/OL1103908M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 190,
+   "publish_date": "1994",
+   "publishers": [
+    "HarperSanFrancisco"
+   ],
+   "title": "El alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    4901491
+   ],
+   "isbn_13": [
+    "9788408022930"
+   ],
+   "key": "/books/OL9112425M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 173,
+   "physical_format": "Paperback",
+   "publish_date": "1997",
+   "publishers": [
+    "Planeta Pub Corp"
+   ],
+   "title": "El Alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    37520
+   ],
+   "isbn_13": [
+    "9780060834838"
+   ],
+   "key": "/books/OL7282711M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 224,
+   "publish_date": "November 1, 2005",
+   "publishers": [
+    "Thorndike Press"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    11179
+   ],
+   "isbn_13": [
+    "9780007155668"
+   ],
+   "key": "/books/OL7262643M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2002",
+   "publishers": [
+    "HarperCollins Publishers"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "by_statement": "Paulo Coelho ; translated by Alan R. Clarke.",
+   "key": "/books/OL22475118M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 177,
+   "publish_date": "1994",
+   "publishers": [
+    "HarperSanFrancisco"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "isbn_13": [
+    "9780060533779"
+   ],
+   "key": "/books/OL9950156M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 192,
+   "physical_format": "Hardcover",
+   "publish_date": "2002",
+   "publishers": [
+    "HarperCollins Publishers"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    1054121
+   ],
+   "isbn_13": [
+    "9789700513362"
+   ],
+   "key": "/books/OL9178279M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "October 2001",
+   "publishers": [
+    "Distribooks"
+   ],
+   "title": "El Alquimista"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "contributions": [
+    "Samuel West (Narrator)"
+   ],
+   "covers": [
+    12167
+   ],
+   "isbn_13": [
+    "9780007175253"
+   ],
+   "key": "/books/OL9217922M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio CD",
+   "publish_date": "July 12, 2004",
+   "publishers": [
+    "Thorsons"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    48244,
+    -1
+   ],
+   "isbn_13": [
+    "9780062502667"
+   ],
+   "key": "/books/OL7290389M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 192,
+   "publish_date": "1993",
+   "publishers": [
+    "HarperCollins Publishers Canada, Limited"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "covers": [
+    15166938,
+    15075455
+   ],
+   "isbn_13": [
+    "9780062502186"
+   ],
+   "key": "/books/OL7290370M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 176,
+   "publish_date": "1995",
+   "publishers": [
+    "HarperSanFrancisco"
+   ],
+   "title": "The Alchemist"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL66700A"
+    }
+   ],
+   "contributions": [
+    "Alan R. Clarke (Illustrator)"
+   ],
+   "covers": [
+    392444
+   ],
+   "isbn_13": [
+    "9780613334587"
+   ],
+   "key": "/books/OL7599298M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 167,
+   "publish_date": "October 2001",
+   "publishers": [
+    "Rebound by Sagebrush"
+   ],
+   "title": "The Alchemist"
+  }
+ ],
+ "query": {
+  "author": "Paulo Coelho",
+  "title": "The Alchemist"
+ },
+ "slug": "the-alchemist",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL66700A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   7414780,
+   6765020,
+   445076,
+   445074,
+   1359373,
+   39162,
+   8004606,
+   8023014,
+   8314135,
+   8616079,
+   8761615,
+   10541289,
+   10582587,
+   10582586,
+   998454,
+   4859547,
+   7257534,
+   8684195,
+   10571420,
+   4923420,
+   2156134,
+   5423842,
+   1054121,
+   7105277,
+   48241,
+   6390304,
+   7414779,
+   6930155,
+   8071914,
+   10079291,
+   8756737,
+   -1,
+   22871,
+   10705682,
+   11106473,
+   8784256,
+   8860898,
+   8993544,
+   9370281,
+   10668393,
+   12372777,
+   6669308
+  ],
+  "description": "The Alchemist details the journey of a young Andalusian shepherd boy named Santiago. Santiago, believing a recurring dream to be prophetic, decides to travel to the pyramids of Egypt to find treasure. On the way, he encounters love, danger, opportunity and disaster. One of the significant characters that he meets is an old king named Melchizedek who tells him that \"When you want something, all the universe conspires in helping you to achieve it.\" This is the core philosophy and motif of the book.",
+  "first_publish_date": null,
+  "key": "/works/OL796465W",
+  "subject_people": [
+   "Paulo Coelho",
+   "Daniel Sampere",
+   "Derek Ruiz",
+   "Sea Lion Books",
+   "HarperCollins"
+  ],
+  "subject_places": [
+   "Spain",
+   "Saara Desert",
+   "Andalusia",
+   "Andalusia (Spain)"
+  ],
+  "subject_times": null,
+  "subjects": [
+   "Translations into Indonesian",
+   "Voyages and travels",
+   "Fiction",
+   "Portuguese Fiction",
+   "Self-realization",
+   "Alchemists",
+   "Young men",
+   "Shepherds",
+   "New York Times bestseller",
+   "nyt:trade_fiction_paperback=2008-01-05",
+   "nyt:trade_fiction_paperback=2007-12-02",
+   "Fiction, visionary & metaphysical",
+   "Spain, fiction",
+   "FICTION / Literary",
+   "BODY, MIND & SPIRIT / Spirituality / General",
+   "BODY, MIND & SPIRIT / Inspiration & Personal Growth",
+   "Fables",
+   "Translations from English",
+   "Thai fiction",
+   "French language",
+   "Reading materials",
+   "Russian language edition",
+   "Powieść brazylijska",
+   "Tłumaczenia polskie",
+   "Comics & graphic novels, general",
+   "Mexican literature",
+   "Alquimia",
+   "Novela",
+   "Pastores",
+   "Andalucía (España)",
+   "Alquimistas",
+   "Large type books",
+   "Fiction, fantasy, general",
+   "Alchemy",
+   "Quests (Expeditions)",
+   "Literary",
+   "BODY, MIND & SPIRIT",
+   "Spirituality",
+   "General",
+   "Inspiration & Personal Growth",
+   "Expeditions",
+   "Parodies, imitations",
+   "Comic books, strips",
+   "Graphic novels",
+   "Translations into Russian",
+   "Literature",
+   "Ficción",
+   "Reading Level-Grade 11",
+   "Reading Level-Grade 10",
+   "Reading Level-Grade 12"
+  ],
+  "title": "O Alquimista",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

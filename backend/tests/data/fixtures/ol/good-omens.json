@@ -1,0 +1,1878 @@
+{
+ "doc": {
+  "author_key": [
+   "OL25712A",
+   "OL53305A"
+  ],
+  "author_name": [
+   "Terry Pratchett",
+   "Neil Gaiman"
+  ],
+  "cover_i": 10482258,
+  "edition_count": 73,
+  "first_publish_year": 1990,
+  "key": "/works/OL453936W",
+  "language": [
+   "rus",
+   "chi",
+   "tur",
+   "ita",
+   "cat",
+   "ger",
+   "por",
+   "cze",
+   "srp",
+   "spa",
+   "pol",
+   "swe",
+   "eng",
+   "fre"
+  ],
+  "number_of_pages_median": 400,
+  "publish_year": [
+   1990,
+   1991,
+   1992,
+   1994,
+   1996,
+   1997,
+   2001,
+   2002,
+   2005,
+   2006,
+   2007,
+   2009,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "ratings_count": 92,
+  "subject": [
+   "End of the world",
+   "Humorous",
+   "Fantasy fiction",
+   "Fiction",
+   "Prophecies",
+   "Occult fiction",
+   "Witches",
+   "Humorous fiction",
+   "Apocalypse",
+   "Roman",
+   "Sorcières",
+   "Antichrist",
+   "Angels",
+   "Fiction, fantasy, contemporary",
+   "Fiction, humorous",
+   "Fiction, fantasy, general",
+   "nyt:trade-fiction-paperback=2019-06-23",
+   "New York Times bestseller",
+   "New York Times reviewed",
+   "Fiction, humorous, general",
+   "Fin du monde",
+   "Romans, nouvelles",
+   "Large type books",
+   "Prophéties",
+   "Livres en gros caractères",
+   "Large print books",
+   "Fantasy",
+   "Humor"
+  ],
+  "title": "Good Omens"
+ },
+ "editions": [
+  {
+   "covers": [
+    14844070
+   ],
+   "isbn_13": [
+    "9788674360170"
+   ],
+   "key": "/books/OL57726548M",
+   "languages": [
+    {
+     "key": "/languages/srp"
+    }
+   ],
+   "number_of_pages": 416,
+   "physical_format": "Paperback",
+   "publish_date": "2020",
+   "publishers": [
+    "Laguna"
+   ],
+   "title": "Dobra predskazanja"
+  },
+  {
+   "covers": [
+    14657945
+   ],
+   "isbn_13": [
+    "9780061991127"
+   ],
+   "key": "/books/OL53415142M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 390,
+   "physical_format": "EPub",
+   "publish_date": "2011-06",
+   "publishers": [
+    "HarperCollins"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "covers": [
+    12686994
+   ],
+   "isbn_13": [
+    "9787559418364"
+   ],
+   "key": "/books/OL37779463M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 432,
+   "publish_date": "2018",
+   "publishers": [
+    "江苏凤凰文艺出版社"
+   ],
+   "title": "好兆头"
+  },
+  {
+   "covers": [
+    14649235
+   ],
+   "isbn_13": [
+    "9780060853976"
+   ],
+   "key": "/books/OL25757642M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2007",
+   "publishers": [
+    "Harper"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "covers": [
+    14573018
+   ],
+   "isbn_13": [
+    "9783492285056"
+   ],
+   "key": "/books/OL50567192M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 460,
+   "physical_format": "Taschenbuch",
+   "publish_date": "May 1, 2005",
+   "publishers": [
+    "Piper"
+   ],
+   "title": "Ein gutes Omen"
+  },
+  {
+   "covers": [
+    14548438
+   ],
+   "isbn_13": [
+    "9788804686330"
+   ],
+   "key": "/books/OL49953161M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "number_of_pages": 392,
+   "physical_format": "Brossura",
+   "publish_date": "2017",
+   "publishers": [
+    "Mondadori"
+   ],
+   "title": "Buona Apocalisse a tutti"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    }
+   ],
+   "by_statement": "Terry Pratchett e Neil Gaiman ; trad. di Luca Fusari",
+   "contributions": [
+    "Gaiman, Neil"
+   ],
+   "covers": [
+    13325362,
+    8625613
+   ],
+   "isbn_13": [
+    "9788804544623"
+   ],
+   "key": "/books/OL27022584M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "number_of_pages": 381,
+   "publish_date": "2007",
+   "publishers": [
+    "Mondadori"
+   ],
+   "title": "Buona apocalisse a tutti!"
+  },
+  {
+   "covers": [
+    13739430
+   ],
+   "isbn_13": [
+    "9789178039029"
+   ],
+   "key": "/books/OL47281277M",
+   "languages": [
+    {
+     "key": "/languages/swe"
+    }
+   ],
+   "publish_date": "2020-03-13",
+   "publishers": [
+    "Bonnier Carlsen"
+   ],
+   "title": "Goda omen"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    },
+    {
+     "key": "/authors/OL53305A"
+    }
+   ],
+   "covers": [
+    13934443
+   ],
+   "isbn_13": [
+    "9788412493023"
+   ],
+   "key": "/books/OL47344941M",
+   "languages": [
+    {
+     "key": "/languages/cat"
+    }
+   ],
+   "number_of_pages": 464,
+   "physical_format": "hardcover",
+   "publish_date": "Sep 28, 2022",
+   "publishers": [
+    "Mai Més"
+   ],
+   "title": "Bons averanys"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL12632907A"
+    }
+   ],
+   "covers": [
+    13823593
+   ],
+   "isbn_13": [
+    "9785041604820"
+   ],
+   "key": "/books/OL47317497M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "number_of_pages": 512,
+   "physical_format": "hardcover",
+   "publish_date": "Apr 04, 2022",
+   "publishers": [
+    "Eksmo"
+   ],
+   "title": "Blagie znamenija"
+  },
+  {
+   "covers": [
+    9257582
+   ],
+   "isbn_13": [
+    "9788381690867"
+   ],
+   "key": "/books/OL27903667M",
+   "languages": [
+    {
+     "key": "/languages/pol"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Prószyński i S-ka"
+   ],
+   "title": "Dobry omen"
+  },
+  {
+   "covers": [
+    14648263
+   ],
+   "isbn_13": [
+    "9788374692724"
+   ],
+   "key": "/books/OL46931939M",
+   "languages": [
+    {
+     "key": "/languages/pol"
+    }
+   ],
+   "publish_date": "1990",
+   "publishers": [
+    "Prószyński i S-ka"
+   ],
+   "title": "Dobry Omen"
+  },
+  {
+   "covers": [
+    14589606,
+    11463850
+   ],
+   "isbn_13": [
+    "9783807702476"
+   ],
+   "key": "/books/OL32831849M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 423,
+   "physical_format": "hardcover",
+   "publish_date": "1991",
+   "publishers": [
+    "Rogner und Bernhard bei Zweitausendeins"
+   ],
+   "title": "Ein Gutes Omen"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    },
+    {
+     "key": "/authors/OL53305A"
+    },
+    {
+     "key": "/authors/OL4095544A"
+    }
+   ],
+   "covers": [
+    14119554
+   ],
+   "isbn_13": [
+    "9788445006474"
+   ],
+   "key": "/books/OL47506650M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 400,
+   "physical_format": "paperback",
+   "publish_date": "Apr 02, 2019",
+   "publishers": [
+    "Minotauro"
+   ],
+   "title": "Buenos presagios"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    },
+    {
+     "key": "/authors/OL53305A"
+    },
+    {
+     "key": "/authors/OL4095544A"
+    }
+   ],
+   "covers": [
+    14119553
+   ],
+   "isbn_13": [
+    "9788445006474"
+   ],
+   "key": "/books/OL47506649M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 400,
+   "physical_format": "paperback",
+   "publish_date": "Apr 02, 2019",
+   "publishers": [
+    "Minotauro"
+   ],
+   "title": "Buenos presagios"
+  },
+  {
+   "isbn_13": [
+    "9788804712022"
+   ],
+   "key": "/books/OL37798108M",
+   "languages": [
+    {
+     "key": "/languages/ita"
+    }
+   ],
+   "physical_format": "paperback",
+   "title": "Good omens."
+  },
+  {
+   "isbn_13": [
+    "9788528606621"
+   ],
+   "key": "/books/OL9157511M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "2005",
+   "publishers": [
+    "Bertrand Brasil"
+   ],
+   "title": "Belas Maldições"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL53305A"
+    }
+   ],
+   "isbn_13": [
+    "9788528624021"
+   ],
+   "key": "/books/OL39817467M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "physical_format": "paperback",
+   "publishers": [
+    "Bertrand Brasil"
+   ],
+   "title": "Belas Maldicoes"
+  },
+  {
+   "covers": [
+    13771813
+   ],
+   "isbn_13": [
+    "9780753125809"
+   ],
+   "key": "/books/OL47307215M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "audio cd",
+   "publishers": [
+    "Isis Audiobooks"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL12634302A"
+    }
+   ],
+   "covers": [
+    15273165,
+    13872819
+   ],
+   "isbn_13": [
+    "9786558380764"
+   ],
+   "key": "/books/OL47323681M",
+   "languages": [
+    {
+     "key": "/languages/por"
+    }
+   ],
+   "number_of_pages": 490,
+   "physical_format": "hardcover",
+   "publish_date": "Nov 21, 2022",
+   "publishers": [
+    "Bertrand Brasil",
+    "Grupo Record"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    }
+   ],
+   "covers": [
+    12257632
+   ],
+   "isbn_13": [
+    "9786257650519"
+   ],
+   "key": "/books/OL35415699M",
+   "languages": [
+    {
+     "key": "/languages/tur"
+    }
+   ],
+   "number_of_pages": 448,
+   "physical_format": "unbound",
+   "publish_date": "Oct 31, 2021",
+   "publishers": [
+    "Ithaki Yayinlari"
+   ],
+   "title": "Kiyamet Gösterisi"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL53305A"
+    }
+   ],
+   "covers": [
+    11131330
+   ],
+   "isbn_13": [
+    "9788376488592"
+   ],
+   "key": "/books/OL32475318M",
+   "languages": [
+    {
+     "key": "/languages/pol"
+    }
+   ],
+   "number_of_pages": 416,
+   "physical_format": "paperback",
+   "publish_date": "2011",
+   "publishers": [
+    "Prószyński i S-ka"
+   ],
+   "title": "Dobry omen"
+  },
+  {
+   "covers": [
+    1008873
+   ],
+   "isbn_13": [
+    "9783453126770"
+   ],
+   "key": "/books/OL9040863M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "May 1, 1997",
+   "publishers": [
+    "Heyne"
+   ],
+   "title": "Ein gutes Omen"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL53305A"
+    }
+   ],
+   "covers": [
+    12126116
+   ],
+   "isbn_13": [
+    "9786053751830"
+   ],
+   "key": "/books/OL35315365M",
+   "languages": [
+    {
+     "key": "/languages/tur"
+    }
+   ],
+   "number_of_pages": 416,
+   "physical_format": "paperback",
+   "publish_date": "Oct 17, 2012",
+   "publishers": [
+    "Ithaki Yayinlari"
+   ],
+   "title": "Kiyamet Gösterisi"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL53305A"
+    }
+   ],
+   "covers": [
+    14592197
+   ],
+   "isbn_13": [
+    "9783492285056"
+   ],
+   "key": "/books/OL37770803M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 459,
+   "physical_format": "paperback",
+   "publish_date": "Mar 19, 2005",
+   "publishers": [
+    "Piper Verlag"
+   ],
+   "title": "Ein gutes Omen"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL53305A"
+    }
+   ],
+   "isbn_13": [
+    "9780613673297"
+   ],
+   "key": "/books/OL34815406M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1996",
+   "publishers": [
+    "Turtleback"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL53305A"
+    },
+    {
+     "key": "/authors/OL25712A"
+    }
+   ],
+   "covers": [
+    14188813
+   ],
+   "isbn_13": [
+    "9781448110230"
+   ],
+   "key": "/books/OL33391661M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 416,
+   "publish_date": "2011",
+   "publishers": [
+    "Transworld Publishers Limited",
+    "Trans-World"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "covers": [
+    12804571
+   ],
+   "isbn_13": [
+    "9780552176453"
+   ],
+   "key": "/books/OL38566687M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Corgi Books"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    }
+   ],
+   "covers": [
+    981354
+   ],
+   "isbn_13": [
+    "9782277238928"
+   ],
+   "key": "/books/OL8910327M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 439,
+   "physical_format": "Mass Market Paperback",
+   "publish_date": "November 18, 1997",
+   "publishers": [
+    "Editions 84"
+   ],
+   "title": "De Bons Presages"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL53305A"
+    }
+   ],
+   "covers": [
+    8740271
+   ],
+   "isbn_13": [
+    "9782290315866"
+   ],
+   "key": "/books/OL27102102M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "Jul 11, 2001",
+   "publishers": [
+    "J'ai Lu"
+   ],
+   "title": "De bons présages"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    },
+    {
+     "key": "/authors/OL53305A"
+    }
+   ],
+   "covers": [
+    9396209
+   ],
+   "isbn_13": [
+    "9783492281669"
+   ],
+   "key": "/books/OL28012728M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "physical_format": "paperback",
+   "publish_date": "May 02, 2018",
+   "publishers": [
+    "Piper Verlag"
+   ],
+   "title": "Ein gutes Omen"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL53305A"
+    },
+    {
+     "key": "/authors/OL3113904A"
+    }
+   ],
+   "covers": [
+    989680
+   ],
+   "isbn_13": [
+    "9782846260213"
+   ],
+   "key": "/books/OL8943913M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 476,
+   "physical_format": "Paperback",
+   "publish_date": "February 1, 2002",
+   "publishers": [
+    "Au Diable Vauvert"
+   ],
+   "title": "De bons présages"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    },
+    {
+     "key": "/authors/OL53305A"
+    }
+   ],
+   "covers": [
+    14649237
+   ],
+   "isbn_13": [
+    "9788479048778"
+   ],
+   "key": "/books/OL27102136M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2002",
+   "publishers": [
+    "Norma Editorial"
+   ],
+   "title": "Buenos Presagios"
+  },
+  {
+   "covers": [
+    7277323
+   ],
+   "isbn_13": [
+    "9788448040253"
+   ],
+   "key": "/books/OL25442995M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2009",
+   "publishers": [
+    "Timun Mas"
+   ],
+   "title": "Buenos presagios"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    },
+    {
+     "key": "/authors/OL53305A"
+    },
+    {
+     "key": "/authors/OL4095544A"
+    }
+   ],
+   "covers": [
+    10445982
+   ],
+   "isbn_13": [
+    "9788448006983"
+   ],
+   "key": "/books/OL30153206M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 400,
+   "physical_format": "paperback",
+   "publish_date": "Nov 08, 2012",
+   "publishers": [
+    "Timun Mas Narrativa"
+   ],
+   "title": "Buenos presagios"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL53305A"
+    },
+    {
+     "key": "/authors/OL25712A"
+    }
+   ],
+   "covers": [
+    14646696
+   ],
+   "isbn_13": [
+    "9780062836977"
+   ],
+   "key": "/books/OL27333286M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 512,
+   "physical_format": "mass market paperback",
+   "publish_date": "2019",
+   "publishers": [
+    "William Morrow"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL53305A"
+    },
+    {
+     "key": "/authors/OL25712A"
+    }
+   ],
+   "covers": [
+    8797563
+   ],
+   "isbn_13": [
+    "9780062697257"
+   ],
+   "key": "/books/OL27332992M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 400,
+   "physical_format": "paperback",
+   "publish_date": "Mar 05, 2019",
+   "publishers": [
+    "William Morrow"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL53305A"
+    }
+   ],
+   "covers": [
+    9932716
+   ],
+   "isbn_13": [
+    "9781417767601"
+   ],
+   "key": "/books/OL28124832M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 432,
+   "physical_format": "library binding",
+   "publish_date": "Nov 28, 2006",
+   "publishers": [
+    "Turtleback Books"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    }
+   ],
+   "covers": [
+    14649001
+   ],
+   "isbn_13": [
+    "9781473214712"
+   ],
+   "key": "/books/OL27102163M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2015",
+   "publishers": [
+    "Victor Gollancz"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    },
+    {
+     "key": "/authors/OL53305A"
+    }
+   ],
+   "covers": [
+    14649236
+   ],
+   "isbn_13": [
+    "9780552176453"
+   ],
+   "key": "/books/OL28713282M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 416,
+   "publish_date": "2019",
+   "publishers": [
+    "Corgi Books"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL53305A"
+    },
+    {
+     "key": "/authors/OL25712A"
+    }
+   ],
+   "covers": [
+    8740290
+   ],
+   "isbn_13": [
+    "9780061991127"
+   ],
+   "key": "/books/OL27102137M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 383,
+   "physical_format": "Ebook",
+   "publish_date": "Jun 28, 2011",
+   "publishers": [
+    "William Morrow",
+    "HarperCollins"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "covers": [
+    873613
+   ],
+   "isbn_13": [
+    "9781594970986"
+   ],
+   "key": "/books/OL8880058M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 318,
+   "physical_format": "Paperback",
+   "publish_date": "April 25, 2005",
+   "publishers": [
+    "Public Square Books",
+    "UNKNO"
+   ],
+   "title": "Buenos Presagios: las buenas y ajustadas profecias de Agnes La Chalada / Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    },
+    {
+     "key": "/authors/OL53305A"
+    }
+   ],
+   "covers": [
+    8740291
+   ],
+   "isbn_13": [
+    "9781473200852"
+   ],
+   "key": "/books/OL27102138M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 368,
+   "publish_date": "Oct 01, 2013",
+   "publishers": [
+    "Victor Gollancz"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    },
+    {
+     "key": "/authors/OL53305A"
+    },
+    {
+     "key": "/authors/OL4095544A"
+    }
+   ],
+   "covers": [
+    10196485
+   ],
+   "isbn_13": [
+    "9788445006696"
+   ],
+   "key": "/books/OL28268482M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "number_of_pages": 400,
+   "physical_format": "paperback",
+   "publish_date": "Jun 04, 2019",
+   "publishers": [
+    "Booket"
+   ],
+   "title": "Buenos Presagios"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL53305A"
+    },
+    {
+     "key": "/authors/OL25712A"
+    }
+   ],
+   "covers": [
+    8740287
+   ],
+   "isbn_13": [
+    "9780575080485"
+   ],
+   "key": "/books/OL27102132M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 320,
+   "publish_date": "Jul 11, 2007",
+   "publishers": [
+    "Victor Gollancz",
+    "Orion Publishing Group"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "isbn_13": [
+    "9780739474143"
+   ],
+   "key": "/books/OL7917175M",
+   "number_of_pages": 330,
+   "physical_format": "Hardcover",
+   "title": "Good Omens"
+  },
+  {
+   "covers": [
+    379638
+   ],
+   "isbn_13": [
+    "9780575048003"
+   ],
+   "key": "/books/OL7878155M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 288,
+   "physical_format": "Hardcover",
+   "publish_date": "1990",
+   "publishers": [
+    "Workman"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    },
+    {
+     "key": "/authors/OL53305A"
+    }
+   ],
+   "covers": [
+    8740267
+   ],
+   "isbn_13": [
+    "9781473227835"
+   ],
+   "key": "/books/OL27102093M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 400,
+   "publish_date": "Apr 04, 2019",
+   "publishers": [
+    "Victor Gollancz"
+   ],
+   "title": "The Illustrated Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    },
+    {
+     "key": "/authors/OL53305A"
+    }
+   ],
+   "covers": [
+    8469336
+   ],
+   "isbn_13": [
+    "9780552171892"
+   ],
+   "key": "/books/OL26811647M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 416,
+   "publish_date": "Mar 17, 2015",
+   "publishers": [
+    "Corgi"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "covers": [
+    -1
+   ],
+   "key": "/books/OL27924202M",
+   "title": "Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    },
+    {
+     "key": "/authors/OL53305A"
+    }
+   ],
+   "covers": [
+    8578268
+   ],
+   "isbn_13": [
+    "9781473227828"
+   ],
+   "key": "/books/OL26969925M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "Apr 04, 2019",
+   "publishers": [
+    "Victor Gollancz"
+   ],
+   "title": "The Illustrated Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL53305A"
+    },
+    {
+     "key": "/authors/OL25712A"
+    }
+   ],
+   "covers": [
+    14648145
+   ],
+   "isbn_13": [
+    "9780062934918"
+   ],
+   "key": "/books/OL27102096M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 608,
+   "publish_date": "2006",
+   "publishers": [
+    "HarperLuxe"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "covers": [
+    8753536
+   ],
+   "isbn_13": [
+    "9780552176729"
+   ],
+   "key": "/books/OL27264293M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "2019",
+   "publishers": [
+    "Corgi"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "isbn_13": [
+    "8071970099"
+   ],
+   "key": "/books/OL26454934M",
+   "languages": [
+    {
+     "key": "/languages/cze"
+    }
+   ],
+   "publish_date": "2007",
+   "publishers": [
+    "Talpress"
+   ],
+   "title": "Dobrá znamení"
+  },
+  {
+   "covers": [
+    10482256
+   ],
+   "isbn_13": [
+    "9780441003259"
+   ],
+   "key": "/books/OL7523970M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 384,
+   "publish_date": "1996",
+   "publishers": [
+    "Ace"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "covers": [
+    1315353
+   ],
+   "isbn_13": [
+    "9780606311779"
+   ],
+   "key": "/books/OL9860497M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 366,
+   "physical_format": "Unknown Binding",
+   "publish_date": "May 1996",
+   "publishers": [
+    "Turtleback Books Distributed by Demco Media"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "covers": [
+    4941765,
+    4553422
+   ],
+   "isbn_13": [
+    "9780060853976"
+   ],
+   "key": "/books/OL9237851M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 400,
+   "physical_format": "Paperback",
+   "publish_date": "August 7, 2007",
+   "publishers": [
+    "Harper Paperbacks"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "covers": [
+    10482257
+   ],
+   "isbn_13": [
+    "9780425132159"
+   ],
+   "key": "/books/OL7503394M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "1992",
+   "publishers": [
+    "Berkley Books"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL53305A"
+    },
+    {
+     "key": "/authors/OL25712A"
+    }
+   ],
+   "covers": [
+    4941764,
+    4553421
+   ],
+   "isbn_13": [
+    "9780060853976"
+   ],
+   "key": "/books/OL7283144M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 400,
+   "publish_date": "August 7, 2007",
+   "publishers": [
+    "Harper Paperbacks"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "covers": [
+    10482243
+   ],
+   "isbn_13": [
+    "9780060853969"
+   ],
+   "key": "/books/OL7283143M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 400,
+   "publish_date": "2006",
+   "publishers": [
+    "William Morrow"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "covers": [
+    14648042
+   ],
+   "isbn_13": [
+    "9780552159845"
+   ],
+   "key": "/books/OL24084500M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 416,
+   "physical_format": "Paperback",
+   "publish_date": "2014",
+   "publishers": [
+    "Corgi Books"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    }
+   ],
+   "covers": [
+    6776192
+   ],
+   "isbn_13": [
+    "9780517126646"
+   ],
+   "key": "/books/OL7677672M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Hardcover",
+   "publish_date": "July 3, 1994",
+   "publishers": [
+    "Random House Value Publishing"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    }
+   ],
+   "by_statement": "Terry Pratchett and Neil Gaiman.",
+   "contributions": [
+    "Gaiman, Neil."
+   ],
+   "covers": [
+    6776190
+   ],
+   "key": "/books/OL22628222M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 288,
+   "publish_date": "1990",
+   "publishers": [
+    "Gollancz",
+    "Workman"
+   ],
+   "title": "Good omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL53305A"
+    },
+    {
+     "key": "/authors/OL25712A"
+    },
+    {
+     "key": "/authors/OL2471027A"
+    }
+   ],
+   "covers": [
+    10693806
+   ],
+   "isbn_13": [
+    "9780061735813"
+   ],
+   "key": "/books/OL32028150M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 10,
+   "physical_format": "audiobook on cd",
+   "publish_date": "Nov 10, 2009",
+   "publishers": [
+    "HarperAudio"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "isbn_13": [
+    "9780061121302"
+   ],
+   "key": "/books/OL9242903M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 480,
+   "physical_format": "Paperback",
+   "publish_date": "April 1, 2006",
+   "publishers": [
+    "HarperLargePrint"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL25712A"
+    }
+   ],
+   "covers": [
+    366178
+   ],
+   "isbn_13": [
+    "9780552137034"
+   ],
+   "key": "/books/OL7814940M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 384,
+   "physical_format": "Paperback",
+   "publish_date": "1991",
+   "publishers": [
+    "Corgi"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "by_statement": "Neil Gaiman and Terry Pratchett.",
+   "contributions": [
+    "Pratchett, Terry."
+   ],
+   "covers": [
+    10482258
+   ],
+   "key": "/books/OL1888869M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 354,
+   "publish_date": "1990",
+   "publishers": [
+    "Workman Publishing"
+   ],
+   "title": "Good omens"
+  },
+  {
+   "by_statement": "Neil Gaiman and Terry Pratchett.",
+   "contributions": [
+    "Pratchett, Terry."
+   ],
+   "covers": [
+    10482254
+   ],
+   "key": "/books/OL3954463M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 354,
+   "publish_date": "2001",
+   "publishers": [
+    "Ace Books"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "covers": [
+    10482245
+   ],
+   "isbn_13": [
+    "9780060853983"
+   ],
+   "key": "/books/OL7283145M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 432,
+   "publish_date": "2006",
+   "publishers": [
+    "HarperTorch"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "isbn_13": [
+    "9780061121302"
+   ],
+   "key": "/books/OL7288198M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 480,
+   "publish_date": "April 1, 2006",
+   "publishers": [
+    "HarperLargePrint"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "covers": [
+    10482237,
+    38357
+   ],
+   "isbn_13": [
+    "9780060853969"
+   ],
+   "key": "/books/OL9237850M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 400,
+   "physical_format": "Hardcover",
+   "publish_date": "February 28, 2006",
+   "publishers": [
+    "William Morrow"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "covers": [
+    38360
+   ],
+   "isbn_13": [
+    "9780060853983"
+   ],
+   "key": "/books/OL9237852M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 432,
+   "physical_format": "Mass Market Paperback",
+   "publish_date": "November 28, 2006",
+   "publishers": [
+    "HarperTorch"
+   ],
+   "title": "Good Omens"
+  },
+  {
+   "covers": [
+    6776188
+   ],
+   "isbn_13": [
+    "9780061967085"
+   ],
+   "key": "/books/OL24659743M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Digital Audiobook",
+   "publish_date": "2009",
+   "publishers": [
+    "Harper Audio"
+   ],
+   "title": "Good Omens"
+  }
+ ],
+ "query": {
+  "author": "Neil Gaiman",
+  "title": "Good Omens"
+ },
+ "slug": "good-omens",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL25712A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   },
+   {
+    "author": {
+     "key": "/authors/OL53305A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   10482258
+  ],
+  "description": {
+   "type": "/type/text",
+   "value": "Armageddon only happens once, you know. They don't let you go around again until you get it right.\r\n\r\nAccording to the Nice and Accurate Prophecies of Agnes Nutter, Witch - the world's only totally reliable guide to the future, written in 1655, before she exploded - the world will end on a Saturday.\r\n\r\nNext Saturday, in fact. Just after tea...\r\n\r\nPeople have been predicting the end of the world almost from its very beginning, so it's only natural to be sceptical when a new date is set for Judgement Day.\r\n\r\nThis time though, the armies of Good and Evil really do appear to be massing. The four Bikers of the Apocalypse are hitting the road. But both the angels and demons - well, one fast-living demon and a somewhat fussy angel - would quite like the Rapture not to happen.\r\n\r\nOh, and someone seems to have misplaced the Antichrist..."
+  },
+  "first_publish_date": null,
+  "key": "/works/OL453936W",
+  "subject_people": null,
+  "subject_places": [
+   "Lower Tadfield",
+   "Slough",
+   "Manchester",
+   "London"
+  ],
+  "subject_times": null,
+  "subjects": [
+   "End of the world",
+   "Humorous",
+   "Fantasy fiction",
+   "Fiction",
+   "Prophecies",
+   "Occult fiction",
+   "Witches",
+   "Humorous fiction",
+   "Apocalypse",
+   "Roman",
+   "Sorcières",
+   "Antichrist",
+   "Angels",
+   "Fiction, fantasy, contemporary",
+   "Fiction, humorous",
+   "Fiction, fantasy, general",
+   "nyt:trade-fiction-paperback=2019-06-23",
+   "New York Times bestseller",
+   "New York Times reviewed",
+   "Fiction, humorous, general",
+   "Fin du monde",
+   "Romans, nouvelles",
+   "Large type books",
+   "Prophéties",
+   "Livres en gros caractères",
+   "Large print books",
+   "Fantasy",
+   "Humor"
+  ],
+  "title": "Good Omens",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

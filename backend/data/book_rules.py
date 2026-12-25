@@ -19,6 +19,7 @@ book alone and puts it on a review list. Nothing here guesses.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from statistics import median
 
@@ -346,6 +347,62 @@ def author_links(work: dict | None, editions: list | None, doc: dict | None, lin
     return verdict
 
 
+CREDIT_MIN = 3                  # English editions that name their authors, before their silence about someone means anything
+CREDIT_LEAD = 0.5               # ... and the leading author must be named on at least this share of them (else the credits are patchy)
+NEVER_MIN = 8                   # someone no edition at all names goes only with this many English credits to go by
+_PICTURES = re.compile(r"comic|graphic novel|picture book|pictorial|illustrat|juvenile|children|cartoon|manga|board book", re.IGNORECASE)
+
+
+def uncredited_authors(editions: list | None, doc: dict | None, linked: list[dict]) -> AuthorVerdict:
+    """Sort a book's linked authors by who its English editions credit. Open Library's work record lists translators beside the author
+    (Normal People: Sally Rooney, Katia Benovich), but only the translated editions name them. Dropped: someone no English edition names
+    and a translation does, or whom the editions credit in another role, or whom no edition names at all when many English ones name the
+    author. A co-author is named on English editions; a picture book's illustrator, or the author's name in another script, stays."""
+    verdict = AuthorVerdict(keep=list(linked))
+    credits = [(_is_english(e), {_author_key(a) for a in e["authors"]}) for e in editions or [] if e.get("authors")]
+    english = [keys for is_eng, keys in credits if is_eng]
+    if len(linked) < 2:
+        return verdict
+    if len(english) < CREDIT_MIN:
+        verdict.review = True
+        return verdict
+    count = {id(link): sum(link.get("key") in keys for keys in english) for link in linked}
+    lead = max(linked, key=lambda link: count[id(link)])
+    share = count[id(lead)] / len(english)
+    if share < CREDIT_LEAD:
+        verdict.review = True
+        return verdict
+    lead_name, roles = lead.get("name") or "", contributors(editions)
+    latin = lambda name: any(c.isascii() and c.isalpha() for c in name)
+    pictures = bool(_PICTURES.search(" | ".join(x for x in (doc or {}).get("subject") or [] if isinstance(x, str))))
+    first = next((_author_key({"key": k}) for k in (doc or {}).get("author_key") or []), None)    # the work's first-listed author always stays
+    keep = []
+    for link in linked:
+        name = link.get("name") or ""
+        if link is lead or count[id(link)] or not link.get("key") or link["key"] == first:
+            keep.append(link)
+            continue
+        if cleaner.same_person(name, lead_name) or cleaner.same_person(lead_name, name) or (latin(name) and not latin(lead_name)):
+            keep.append(link)                                       # one person under two records: the author merge's business
+            verdict.review = True
+            continue
+        role = next((r for who, r in roles.items() if cleaner.same_person(name, who) or cleaner.same_person(who, name)), None)
+        translated = any(link["key"] in keys for is_eng, keys in credits if not is_eng)
+        if role == "illustrator" and pictures:
+            keep.append(link)
+        elif role:
+            verdict.drop.append((link, role))
+        elif translated:
+            verdict.drop.append((link, "translation_only"))
+        elif len(english) >= NEVER_MIN and share >= 0.8 and not pictures:
+            verdict.drop.append((link, "never_credited"))
+        else:
+            keep.append(link)
+            verdict.review = True
+    verdict.keep = keep
+    return verdict
+
+
 # --- non-books --------------------------------------------------------------------------------------------------------------
 
 def is_non_book(title: str | None, authors: list[str] | None = None, subjects: list[str] | None = None) -> str | None:
@@ -405,6 +462,9 @@ RETELLING_MAX_PAGES = 150       # a same-title book this short by another author
 RETELLING_SHARE = 0.35          # ... or this share of the famous work's length, whatever the subjects say
 
 
+_ARTICLE = re.compile(r"(the|a|an)\s", re.IGNORECASE)
+
+
 def _article_free(title: str) -> str:
     words = cleaner.name_tokens(re.sub(r",\s*(the|a|an)\s*$", "", title or "", flags=re.IGNORECASE))
     return " ".join(words[1:] if words and words[0] in ("the", "a", "an") else words)
@@ -429,8 +489,42 @@ def english_title(work: dict | None, editions: list | None, doc: dict | None) ->
     key, titles = max(groups.items(), key=lambda item: (len(item[1]), -len(item[0])))
     if len(titles) < 2:
         return None
+    # "Count of Monte Cristo" 11 times and "The Count of Monte Cristo" twice are one title: the full form is the real one.
+    whole = [t for t in titles if _ARTICLE.match(t)]
+    if len(whole) >= 2:
+        titles = whole
     shown = max(set(titles), key=lambda t: (titles.count(t), t != t.upper(), t))
     return re.sub(r"^(.*),\s*(The|A|An)$", r"\2 \1", shown)
+
+
+TITLE_USED = 3                  # this many English editions with our title ...
+TITLE_USED_SHARE = 0.15         # ... or this share of the leading title's count, and ours is a title the book really goes by
+TITLE_MIN = 3                   # fewer English editions than this under the leading title are too thin to rename a book on
+_IN_LANGUAGE = re.compile(r"\s+in\s+[A-Z][a-z]+(\s*\([^)]*\))?\s*$")            # "The Fault in Our Stars in Vietnamese (Khi loi ...)"
+
+
+def title_correction(ours: str | None, editions: list | None) -> tuple[str | None, str]:
+    """(the title a held book should carry, why), or (None, why it stays). Ours stays when English editions really use it, when it is the
+    leading title with or without a subtitle, and whenever the editions do not agree on one (uncertain means unchanged)."""
+    ours = " ".join((ours or "").split())
+    leading = english_title(None, editions, None)
+    if not leading:
+        return None, "no_english_title"
+    used = Counter(_article_free(_EDITION_NOISE.sub("", str(e.get("title") or ""))) for e in editions or [] if _is_english(e))
+    lead_key, our_key = _article_free(leading), _article_free(_EDITION_NOISE.sub("", ours))
+    if our_key == lead_key:
+        if _ARTICLE.match(leading) and not re.search(r"\b(the|a|an)\s*$", ours, re.IGNORECASE) and not _ARTICLE.match(ours):
+            return leading, "missing_article"
+        return None, "agrees"
+    if used[lead_key] < TITLE_MIN:
+        return None, "thin_evidence"
+    if _article_free(_IN_LANGUAGE.sub("", ours)) == lead_key:
+        return leading, "translation_label"
+    if (our_key + " ").startswith(lead_key + " ") or (lead_key + " ").startswith(our_key + " ") and our_key:
+        return None, "subtitle"
+    if used[our_key] >= TITLE_USED or used[our_key] >= max(2, TITLE_USED_SHARE * used[lead_key]):
+        return None, "also_used"
+    return leading, "english_editions"
 
 
 def is_retelling(candidate: dict, famous: list[dict]) -> dict | None:
@@ -447,5 +541,28 @@ def is_retelling(candidate: dict, famous: list[dict]) -> dict | None:
         short = bool(pages) and pages <= RETELLING_MAX_PAGES and bool(_RETELLING_WORDS.search(subjects))
         small = bool(pages) and bool(work.get("pages")) and pages <= work["pages"] * RETELLING_SHARE
         if short or small:
+            return work
+    return None
+
+
+KNOCK_OFF_PAGES = 130           # a summary sold under the book's own name is this short at most ...
+KNOCK_OFF_SHARE = 0.5           # ... and at most this share of the real book's length
+KNOCK_OFF_FAME = 10.0           # the real book is this many times as popular
+
+
+def is_knock_off(candidate: dict, same_title: list[dict]) -> dict | None:
+    """The famous nonfiction book a short summary is sold under the name of ("Atomic Habits" by someone else, 90 pages), or None.
+    Each: {title, authors, pages, year, popularity, fiction}. A story is never judged here (see `is_retelling`)."""
+    pages, year = candidate.get("pages"), candidate.get("year")
+    if not pages or pages > KNOCK_OFF_PAGES or not year or candidate.get("fiction"):
+        return None
+    for work in sorted(same_title, key=lambda w: -(w.get("popularity") or 0)):
+        if work.get("fiction") or not work.get("pages") or not work.get("year") or year < work["year"]:
+            continue
+        if _article_free(work.get("title") or "") != _article_free(candidate.get("title") or ""):
+            continue
+        if any(cleaner.same_person(a, b) or cleaner.same_person(b, a) for a in candidate.get("authors") or [] for b in work.get("authors") or []):
+            continue
+        if pages <= work["pages"] * KNOCK_OFF_SHARE and (work.get("popularity") or 0) >= KNOCK_OFF_FAME * max(candidate.get("popularity") or 0, 1.0):
             return work
     return None

@@ -261,3 +261,63 @@ def test_the_famous_work_itself_and_a_different_book_with_the_same_title_are_not
     assert rules.is_retelling(other, famous) is None                                    # full length, no retelling subject
     thin = {"title": "The Count of Monte Cristo", "authors": ["Another Writer"], "pages": 60, "subjects": ["Fiction"]}
     assert rules.is_retelling(thin, famous) is not None                                 # a tiny fraction of the length
+
+
+# --- the 25 Dec clean-up: a held book under another language's title, a translator listed as an author, a knock-off summary ---------------
+
+@pytest.mark.parametrize("slug,ours,wanted", [
+    ("the-alchemist", "Alchemik", "The Alchemist"),
+    ("the-alchemist", "O Alquimista", "The Alchemist"),
+    ("mans-search-for-meaning", "... Trotzdem Ja zum Leben sagen", "Man's Search for Meaning"),
+    ("charlie-chocolate-factory", "Prentice Hall Library", "Charlie and the Chocolate Factory"),      # one odd English edition
+    ("before-the-coffee-gets-cold", "Coffee Ga Samenai Uchi Ni", "Before the Coffee Gets Cold"),
+    ("fault-in-our-stars", "The Fault in Our Stars in Vietnamese (Khi loi thuoc ve nhung vi sao)", "The Fault in Our Stars"),
+    ("monte-cristo", "Le Comte de Monte-Cristo, II", "The Count of Monte Cristo"),                 # the form with its article wins
+    ("monte-cristo", "Count of Monte Cristo", "The Count of Monte Cristo"),
+])
+def test_a_wrong_title_is_replaced_by_the_one_english_editions_use(rules, slug, ours, wanted):
+    _, editions, _ = load(slug)
+    assert rules.title_correction(ours, editions)[0] == wanted
+
+
+@pytest.mark.parametrize("slug,ours", [
+    ("the-alchemist", "The Alchemist"), ("dune", "Dune"), ("sapiens", "Sapiens: A Brief History of Humankind"),
+    ("harry-potter-1", "Harry Potter and the Philosopher's Stone"), ("harry-potter-1", "Harry Potter and the Sorcerer's Stone"),
+    ("les-miserables", "Les Misérables"),
+    ("atomic-habits-knock-off", "Atomic Habits"), ("good-omens", "Good Omens"),
+])
+def test_a_title_english_editions_use_stays(rules, slug, ours):
+    _, editions, _ = load(slug)
+    assert rules.title_correction(ours, editions)[0] is None
+
+
+def _linked(slug):
+    _, _, doc = load(slug)
+    return [{"key": f"/authors/{k}", "name": n} for k, n in zip(doc["author_key"], doc["author_name"])]
+
+
+@pytest.mark.parametrize("slug,dropped", [("normal-people", "Katia Benovich"), ("educated", "Orah Danḳner")])
+def test_someone_only_translations_credit_is_not_an_author(rules, slug, dropped):
+    _, editions, doc = load(slug)
+    verdict = rules.uncredited_authors(editions, doc, _linked(slug))
+    assert [link["name"] for link, _ in verdict.drop] == [dropped]
+    assert len(verdict.keep) == 1
+
+
+@pytest.mark.parametrize("slug", ["good-omens", "guess-how-much", "v-for-vendetta", "zero-to-one", "before-the-coffee-gets-cold"])
+def test_a_co_author_an_illustrator_and_the_same_person_in_another_script_stay(rules, slug):
+    _, editions, doc = load(slug)
+    verdict = rules.uncredited_authors(editions, doc, _linked(slug))
+    assert not verdict.drop and len(verdict.keep) == 2
+
+
+def test_a_short_same_title_book_by_someone_else_is_a_knock_off_summary(rules):
+    real = {"id": 1, "title": "Atomic Habits", "authors": ["James Clear"], "pages": 320, "year": 2018, "popularity": 60.0, "fiction": False}
+    fake = {"id": 2, "title": "Atomic Habits", "authors": ["Phil GRAHAM"], "pages": 90, "year": 2019, "popularity": 2.0, "fiction": False}
+    assert rules.is_knock_off(fake, [real]) == real
+    assert rules.is_knock_off(real, [fake]) is None                                              # never the famous one
+    assert rules.is_knock_off({**fake, "pages": 300}, [real]) is None                            # a full-length book of the same name
+    assert rules.is_knock_off({**fake, "year": 1990}, [real]) is None                            # older than the book it would summarise
+    assert rules.is_knock_off({**fake, "authors": ["James Clear"]}, [real]) is None              # the author's own short edition
+    assert rules.is_knock_off(fake, [{**real, "popularity": 3.0}]) is None                       # nothing famous to copy
+    assert rules.is_knock_off(fake, [{**real, "fiction": True}]) is None                         # a story: a retelling, judged elsewhere

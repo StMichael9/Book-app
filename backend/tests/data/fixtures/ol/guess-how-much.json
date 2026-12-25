@@ -1,0 +1,2800 @@
+{
+ "doc": {
+  "author_key": [
+   "OL34796A",
+   "OL222412A"
+  ],
+  "author_name": [
+   "Sam McBratney",
+   "Anita Jeram"
+  ],
+  "cover_i": 13282906,
+  "edition_count": 129,
+  "first_publish_year": 1994,
+  "key": "/works/OL58402W",
+  "language": [
+   "glg",
+   "rus",
+   "dut",
+   "ger",
+   "eng",
+   "fre",
+   "kor",
+   "chi",
+   "gle",
+   "gem",
+   "spa",
+   "gla",
+   "mul",
+   "wel",
+   "baq"
+  ],
+  "number_of_pages_median": 32,
+  "publish_year": [
+   1994,
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2018,
+   2019,
+   2020,
+   2023
+  ],
+  "ratings_count": 95,
+  "subject": [
+   "Fiction",
+   "Juvenile fiction",
+   "Love",
+   "Fathers and sons",
+   "Bedtime",
+   "Hares",
+   "Ficción juvenil",
+   "Padre e hijo",
+   "Hora de acostarse",
+   "Amor",
+   "Specimens",
+   "Conejos",
+   "Amour",
+   "Ouvrages pour la jeunesse",
+   "Vietnamese language materials",
+   "Bilingual",
+   "Board books",
+   "Children's picture book",
+   "Pictorial works",
+   "Animals",
+   "Rabbits",
+   "Children's picture books",
+   "Children's stories, English",
+   "Translations into German",
+   "Drama",
+   "Juvenile films",
+   "Parent and child",
+   "Spring",
+   "Children's fiction",
+   "Fathers and sons, fiction",
+   "Bedtime, fiction",
+   "Love, fiction",
+   "Rabbits, fiction",
+   "Colors",
+   "Emotions, fiction",
+   "Picture books",
+   "Toy and movable books",
+   "Parent and infant",
+   "Romance-language fiction",
+   "Blind",
+   "Books and reading",
+   "Love stories",
+   "Adventure and adventurers, fiction",
+   "Russian language",
+   "Russian language materials",
+   "Children's books",
+   "Eltern",
+   "Kind",
+   "Liebe",
+   "Feldhase",
+   "Children's Books/Ages 4-8 Fiction",
+   "Social Issues - Emotions & Feelings",
+   "Children: Preschool",
+   "Animals - Rabbits",
+   "Family - General",
+   "Juvenile Fiction / Classics",
+   "Classics",
+   "Children's Books/Baby-Preschool",
+   "Children: Kindergarten",
+   "Bedtime & Dreams",
+   "Family - Parents",
+   "Children's Baby - Boardbooks",
+   "Juvenile Fiction / Bedtime & Dreams",
+   "Preschool Picture Story Books",
+   "Juvenile Fiction / Social Situations / Emotions & Feelings",
+   "Translations into Irish",
+   "American fiction",
+   "Social Situations - Emotions & Feelings",
+   "Children's Audio - 4-8",
+   "Toys, Dolls, & Puppets",
+   "Audio - Children's",
+   "France, fiction",
+   "Orphans, fiction",
+   "Child and youth fiction",
+   "Non-classifiable",
+   "Animals, fiction",
+   "Picture books for children",
+   "Humorous stories"
+  ],
+  "title": "Guess How Much I Love You"
+ },
+ "editions": [
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "isbn_13": [
+    "9780760713747"
+   ],
+   "key": "/books/OL43622062M",
+   "publish_date": "1999-01-01",
+   "publishers": [
+    "Candlewick Press"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "isbn_13": [
+    "9781536231151"
+   ],
+   "key": "/books/OL46759634M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2023",
+   "publishers": [
+    "Candlewick Press"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "isbn_13": [
+    "9781406362350"
+   ],
+   "key": "/books/OL43637896M",
+   "publish_date": "2015-01-01",
+   "publishers": [
+    "Walker Books Ltd"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "isbn_13": [
+    "9781406347401"
+   ],
+   "key": "/books/OL39512539M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "Walker Books, Limited"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "isbn_13": [
+    "9781406347180"
+   ],
+   "key": "/books/OL39521343M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2014",
+   "publishers": [
+    "Walker Books, Limited"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "covers": [
+    9076266
+   ],
+   "isbn_13": [
+    "9781406342864"
+   ],
+   "key": "/books/OL27627249M",
+   "physical_format": "pop-up",
+   "publishers": [
+    "Walker Books Ltd"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "isbn_13": [
+    "9780763641757"
+   ],
+   "key": "/books/OL40474251M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2008",
+   "publishers": [
+    "Candlewick Press"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "by_statement": "written by Sam McBratney ; illustrated by Anita Jeram",
+   "contributions": [
+    "Jeram, Anita, illustrator",
+    "Whately, Kevin, narrator",
+    "King Rollo Films"
+   ],
+   "covers": [
+    14855780,
+    14658149,
+    14657904,
+    12963524,
+    -1
+   ],
+   "isbn_13": [
+    "9781406349559"
+   ],
+   "key": "/books/OL40208661M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 28,
+   "publish_date": "2016",
+   "publishers": [
+    "Walker Books"
+   ],
+   "title": "Guess how much I love you"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    },
+    {
+     "key": "/authors/OL9323232A"
+    }
+   ],
+   "covers": [
+    11456508
+   ],
+   "isbn_13": [
+    "9788496629585"
+   ],
+   "key": "/books/OL32824226M",
+   "languages": [
+    {
+     "key": "/languages/baq"
+    }
+   ],
+   "number_of_pages": 40,
+   "physical_format": "hardcover",
+   "publish_date": "Dec 12, 2007",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "Ezetz asmatu zenbat maite zaitudan"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    },
+    {
+     "key": "/authors/OL9323232A"
+    }
+   ],
+   "covers": [
+    11456507
+   ],
+   "isbn_13": [
+    "9788496629585"
+   ],
+   "key": "/books/OL32824225M",
+   "number_of_pages": 40,
+   "physical_format": "hardcover",
+   "publish_date": "Dec 12, 2007",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "Ezetz asmatu zenbat maite zaitudan"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    },
+    {
+     "key": "/authors/OL9323232A"
+    }
+   ],
+   "covers": [
+    11456505
+   ],
+   "isbn_13": [
+    "9788496629585"
+   ],
+   "key": "/books/OL32824223M",
+   "number_of_pages": 40,
+   "physical_format": "hardcover",
+   "publish_date": "Dec 12, 2007",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "Ezetz asmatu zenbat maite zaitudan"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    10326231
+   ],
+   "isbn_13": [
+    "9783737360883"
+   ],
+   "key": "/books/OL28468788M",
+   "physical_format": "hardcover",
+   "publish_date": "Jun 15, 2007",
+   "publishers": [
+    "Fischer Sauerländer"
+   ],
+   "title": "Weißt du eigentlich, wie lieb ich dich hab?"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "covers": [
+    10100415
+   ],
+   "isbn_13": [
+    "9783737360265"
+   ],
+   "key": "/books/OL28160781M",
+   "languages": [
+    {
+     "key": "/languages/gem"
+    }
+   ],
+   "physical_format": "hardcover",
+   "publish_date": "Jun 15, 2004",
+   "publishers": [
+    "Fischer Sauerländer"
+   ],
+   "title": "Woisch du, wia saumäßig i di mag?"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    9827611
+   ],
+   "isbn_13": [
+    "9783737360616"
+   ],
+   "key": "/books/OL28118511M",
+   "physical_format": "hardcover",
+   "publish_date": "Apr 15, 2006",
+   "publishers": [
+    "FISCHER Sauerländer"
+   ],
+   "title": "Waßt üwahaupt wia gern i di hab?"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    9374991
+   ],
+   "isbn_13": [
+    "9783737360470"
+   ],
+   "key": "/books/OL27987196M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 32,
+   "physical_format": "hardcover",
+   "publish_date": "Mar 11, 2014",
+   "publishers": [
+    "Fischer Duden"
+   ],
+   "title": "Weisst du eigentlich, wie lieb ich dich hab?"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    9374880
+   ],
+   "isbn_13": [
+    "9783737367028"
+   ],
+   "key": "/books/OL27987082M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 60,
+   "physical_format": "Hardcover",
+   "publish_date": "Feb 01, 2013",
+   "publishers": [
+    "Fischer Sauerländer"
+   ],
+   "title": "Weißt du eigentlich, wie lieb ich dich hab? Postkartenbuch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    },
+    {
+     "key": "/authors/OL8310710A"
+    },
+    {
+     "key": "/authors/OL529210A"
+    }
+   ],
+   "covers": [
+    13849214
+   ],
+   "isbn_13": [
+    "9785437001912"
+   ],
+   "key": "/books/OL29557023M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "number_of_pages": 28,
+   "publish_date": "2018",
+   "publishers": [
+    "IZDATEL`STVO \"ROZOVY`I ZhIRAF\"",
+    "Rozovyy zhiraf"
+   ],
+   "title": "Znaesh, Kak IA Tebia Liubliu?"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "covers": [
+    10104834
+   ],
+   "isbn_13": [
+    "9783737360869"
+   ],
+   "key": "/books/OL28165988M",
+   "physical_format": "hardcover",
+   "publish_date": "Jun 15, 2003",
+   "publishers": [
+    "FISCHER Sauerländer"
+   ],
+   "title": "I ha di weisch wie gärn"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    10093624
+   ],
+   "isbn_13": [
+    "9783737361422"
+   ],
+   "key": "/books/OL28153407M",
+   "physical_format": "hardcover",
+   "publish_date": "May 29, 2012",
+   "publishers": [
+    "Fischer Sauerländer"
+   ],
+   "title": "Weißt du eigentlich wie lieb ich dich hab? Friesisch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    9397595
+   ],
+   "isbn_13": [
+    "9783737360005"
+   ],
+   "key": "/books/OL28014385M",
+   "number_of_pages": 32,
+   "physical_format": "hardcover",
+   "publish_date": "May 08, 2011",
+   "publishers": [
+    "Fischer Duden"
+   ],
+   "title": "Weisst du eigentlich, wie lieb ich dich hab? Minibuch"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    9404280
+   ],
+   "isbn_13": [
+    "9783737360739"
+   ],
+   "key": "/books/OL28021910M",
+   "physical_format": "hardcover",
+   "publish_date": "Jan 15, 2009",
+   "publishers": [
+    "Fischer Sauerländer"
+   ],
+   "title": "Waßt du eigenli, wäi gern i di mooch?"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    10331711
+   ],
+   "isbn_13": [
+    "9783737360029"
+   ],
+   "key": "/books/OL28676424M",
+   "physical_format": "hardcover",
+   "publish_date": "Feb 01, 2011",
+   "publishers": [
+    "Fischer Sauerländer"
+   ],
+   "title": "Weißt du eigentlich, wie lieb ich dich hab"
+  },
+  {
+   "covers": [
+    7777653
+   ],
+   "isbn_13": [
+    "9781406341089"
+   ],
+   "key": "/books/OL26127763M",
+   "languages": [
+    {
+     "key": "/languages/gle"
+    }
+   ],
+   "number_of_pages": 30,
+   "publish_date": "2012",
+   "publishers": [
+    "Walker Éireann"
+   ],
+   "title": "Tomhais méid mo ghrá duit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)",
+    "Dylan Williams (Translator)"
+   ],
+   "isbn_13": [
+    "9781902416120"
+   ],
+   "key": "/books/OL12262079M",
+   "languages": [
+    {
+     "key": "/languages/wel"
+    }
+   ],
+   "number_of_pages": 8,
+   "physical_format": "Hardcover",
+   "publish_date": "July 1999",
+   "publishers": [
+    "Cymdeithas Lyfrau Ceredigion"
+   ],
+   "title": "Dyma Faint Dwi'n Dy Garu Di"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)",
+    "John Murray (Translator)"
+   ],
+   "covers": [
+    10314398
+   ],
+   "isbn_13": [
+    "9780861522064"
+   ],
+   "key": "/books/OL11664324M",
+   "languages": [
+    {
+     "key": "/languages/gla"
+    }
+   ],
+   "number_of_pages": 20,
+   "physical_format": "Paperback",
+   "publish_date": "June 16, 1999",
+   "publishers": [
+    "Acair Ltd"
+   ],
+   "title": "Cho Mor's A Tha Mo Ghaol Ort"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    516600
+   ],
+   "isbn_13": [
+    "9780763628529"
+   ],
+   "key": "/books/OL8036501M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 1,
+   "physical_format": "Audio CD",
+   "publish_date": "January 27, 2005",
+   "publishers": [
+    "Candlewick"
+   ],
+   "title": "Guess How Much I Love You CD (Guess How Much I Love You)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    },
+    {
+     "key": "/authors/OL9323232A"
+    }
+   ],
+   "covers": [
+    11456506
+   ],
+   "isbn_13": [
+    "9788496629585"
+   ],
+   "key": "/books/OL32824224M",
+   "number_of_pages": 40,
+   "physical_format": "hardcover",
+   "publish_date": "Dec 12, 2007",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "Ezetz asmatu zenbat maite zaitudan"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    },
+    {
+     "key": "/authors/OL9323232A"
+    }
+   ],
+   "covers": [
+    11456509
+   ],
+   "isbn_13": [
+    "9788496629585"
+   ],
+   "key": "/books/OL32824227M",
+   "number_of_pages": 40,
+   "physical_format": "hardcover",
+   "publish_date": "Dec 12, 2007",
+   "publishers": [
+    "Editorial Kókinos"
+   ],
+   "title": "Ezetz asmatu zenbat maite zaitudan"
+  },
+  {
+   "covers": [
+    7773517
+   ],
+   "isbn_13": [
+    "9780763665708"
+   ],
+   "key": "/books/OL26125620M",
+   "publish_date": "2013",
+   "publishers": [
+    "Candlewick Press (MA)"
+   ],
+   "title": "Tomhais Meid Mo Ghra Duit"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL3212617A"
+    },
+    {
+     "key": "/authors/OL2628636A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    2272391
+   ],
+   "isbn_13": [
+    "9788488342157"
+   ],
+   "key": "/books/OL9147933M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "physical_format": "Paperback",
+   "publish_date": "January 1, 1997",
+   "publishers": [
+    "Lectorum Publications"
+   ],
+   "title": "Adivina Cuanto Te Quiero"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    10093002
+   ],
+   "isbn_13": [
+    "9783737360067"
+   ],
+   "key": "/books/OL28152666M",
+   "physical_format": "calendar",
+   "publish_date": "Jan 01, 2012",
+   "publishers": [
+    "FISCHER Sauerländer"
+   ],
+   "title": "Baby-Tagebuch. Weißt du eigentlich, wie lieb ich dich hab?"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    516235
+   ],
+   "isbn_13": [
+    "9780763622404"
+   ],
+   "key": "/books/OL8036298M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "physical_format": "Hardcover",
+   "publish_date": "December 1, 2003",
+   "publishers": [
+    "Candlewick"
+   ],
+   "title": "Guess How Much I Love You Sweetheart Edition (Guess How Much I Love You)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    516821
+   ],
+   "isbn_13": [
+    "9780763635039"
+   ],
+   "key": "/books/OL8036688M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "physical_format": "Hardcover",
+   "publish_date": "December 26, 2006",
+   "publishers": [
+    "Candlewick"
+   ],
+   "title": "Guess How Much I Love You and Storytime DVD (Guess How Much I Love You)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    516519
+   ],
+   "isbn_13": [
+    "9780763627294"
+   ],
+   "key": "/books/OL8036453M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "physical_format": "Hardcover",
+   "publish_date": "November 23, 2004",
+   "publishers": [
+    "Candlewick"
+   ],
+   "title": "Guess How Much I Love You 10th Anniversary Edition"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    516028
+   ],
+   "isbn_13": [
+    "9780763619428"
+   ],
+   "key": "/books/OL8036193M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 20,
+   "physical_format": "Board book",
+   "publish_date": "July 22, 2002",
+   "publishers": [
+    "Candlewick"
+   ],
+   "title": "Guess How Much I Love You (Board Book and Soft Toy)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    516361
+   ],
+   "isbn_13": [
+    "9780763624354"
+   ],
+   "key": "/books/OL8036359M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "physical_format": "Hardcover",
+   "publish_date": "November 23, 2004",
+   "publishers": [
+    "Candlewick"
+   ],
+   "title": "Guess How Much I Love You 10th Anniversary Edition (Guess How Much I Love You)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "isbn_13": [
+    "9781406308570"
+   ],
+   "key": "/books/OL11651784M",
+   "number_of_pages": 32,
+   "physical_format": "Unknown Binding",
+   "publish_date": "January 1, 2007",
+   "publishers": [
+    "Walker Childrens Paperbacks"
+   ],
+   "title": "Guess How Much I Love You X20 Copy C/Pak"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "isbn_13": [
+    "9780744567632"
+   ],
+   "key": "/books/OL10726572M",
+   "physical_format": "Hardcover",
+   "publish_date": "September 7, 1998",
+   "publishers": [
+    "Walker Books Ltd"
+   ],
+   "title": "Guess How Much Pop-up Book"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    2613158
+   ],
+   "isbn_13": [
+    "9780763628505"
+   ],
+   "key": "/books/OL10929819M",
+   "physical_format": "Hardcover",
+   "publish_date": "January 27, 2005",
+   "publishers": [
+    "Candlewick Press"
+   ],
+   "title": "Guess How Much I Love You Tenth Anniversary Gift Box"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "covers": [
+    9079996
+   ],
+   "isbn_13": [
+    "9783737360166"
+   ],
+   "key": "/books/OL27632236M",
+   "physical_format": "hardcover",
+   "publish_date": "2011-05",
+   "publishers": [
+    "Sauerlaender Gmbh"
+   ],
+   "title": "Weißt du eigentlich, wie lieb ich dich hab?"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL222412A"
+    },
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    10030691
+   ],
+   "isbn_13": [
+    "9783737360807"
+   ],
+   "key": "/books/OL28130218M",
+   "physical_format": "hardcover",
+   "publish_date": "Jan 15, 2009",
+   "publishers": [
+    "Fischer Sauerländer"
+   ],
+   "title": "Weißt du eigentlich, wie lieb ich dich hab?"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "covers": [
+    10080667
+   ],
+   "isbn_13": [
+    "9783737361477"
+   ],
+   "key": "/books/OL28137618M",
+   "physical_format": "board book",
+   "publish_date": "Nov 01, 2013",
+   "publishers": [
+    "FISCHER Sauerländer"
+   ],
+   "title": "Weißt du eigentlich, wie lieb ich dich hab?"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "by_statement": "escrito por Sam McBratney ; ilustrado por Anita Jeram ; [tradución de Manuel Janeiro]",
+   "contributions": [
+    "Jeram, Anita 1965- ilustrador",
+    "Janeiro, Manuel 1951- traductor"
+   ],
+   "covers": [
+    12629477
+   ],
+   "isbn_13": [
+    "9788496629578"
+   ],
+   "key": "/books/OL37054509M",
+   "languages": [
+    {
+     "key": "/languages/glg"
+    }
+   ],
+   "number_of_pages": 32,
+   "publish_date": "2016",
+   "publishers": [
+    "Kókinos"
+   ],
+   "title": "Adiviña canto te quero"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    },
+    {
+     "key": "/authors/OL4115408A"
+    }
+   ],
+   "by_statement": "Sam McBratney ; Anita Jeram. Dt. von Rolf Inhauser",
+   "covers": [
+    11321873
+   ],
+   "isbn_13": [
+    "9783794151257"
+   ],
+   "key": "/books/OL32698534M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "number_of_pages": 32,
+   "publish_date": "2006",
+   "publishers": [
+    "Sauerländer"
+   ],
+   "title": "Weißt du eigentlich, wie lieb ich dich hab?"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    9139947
+   ],
+   "isbn_13": [
+    "9780763690588"
+   ],
+   "key": "/books/OL27704128M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "physical_format": "hardcover",
+   "publish_date": "Dec 27, 2016",
+   "publishers": [
+    "Candlewick"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "by_statement": "rasskazal Sėm Makbratni ; narisoval Anita Dzheram",
+   "contributions": [
+    "Jeram, Anita"
+   ],
+   "covers": [
+    8672354
+   ],
+   "isbn_13": [
+    "9785942823344"
+   ],
+   "key": "/books/OL27056008M",
+   "languages": [
+    {
+     "key": "/languages/rus"
+    }
+   ],
+   "number_of_pages": 32,
+   "publish_date": "2005",
+   "publishers": [
+    "OGI"
+   ],
+   "title": "Знаешь, как я тебя люблю?"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    8585540
+   ],
+   "isbn_13": [
+    "9781406303605"
+   ],
+   "key": "/books/OL26990796M",
+   "number_of_pages": 32,
+   "publish_date": "Sep 04, 2006",
+   "publishers": [
+    "Walker Books Ltd"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    8469772
+   ],
+   "isbn_13": [
+    "9781406358780"
+   ],
+   "key": "/books/OL26811981M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "Mar 27, 2014",
+   "publishers": [
+    "Walker Books Ltd"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "covers": [
+    14657902,
+    8327473
+   ],
+   "isbn_13": [
+    "9780590679817"
+   ],
+   "key": "/books/OL7542827M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "publish_date": "1996",
+   "publishers": [
+    "Scholastic"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    482226
+   ],
+   "isbn_13": [
+    "9780744581898"
+   ],
+   "key": "/books/OL7954339M",
+   "number_of_pages": 32,
+   "physical_format": "Hardcover",
+   "publish_date": "July 9, 2001",
+   "publishers": [
+    "Walker Books"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "isbn_13": [
+    "9781536216806"
+   ],
+   "key": "/books/OL29881865M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "publish_date": "2020",
+   "publishers": [
+    "Candlewick Press"
+   ],
+   "title": "Guess How Much I Love You Blush Sweetheart Edition"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "isbn_13": [
+    "9781536210644"
+   ],
+   "key": "/books/OL28901566M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 40,
+   "publish_date": "2019",
+   "publishers": [
+    "Candlewick Press"
+   ],
+   "title": "Guess How Much I Love You 25th Anniversary Slipcase Edition"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "isbn_13": [
+    "9780763670061"
+   ],
+   "key": "/books/OL28782146M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 24,
+   "publish_date": "2013",
+   "publishers": [
+    "Candlewick Press"
+   ],
+   "title": "Guess How Much I Love You Lap-Size Board Book"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "by_statement": "by Sam McBratney ; illustrated by Anita Jeram",
+   "contributions": [
+    "Jeram, Anita, illustrator"
+   ],
+   "covers": [
+    15270358,
+    8014119
+   ],
+   "isbn_13": [
+    "9780763602048"
+   ],
+   "key": "/books/OL26334730M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "publish_date": "1996",
+   "publishers": [
+    "Candlewick Press"
+   ],
+   "title": "Guess how much I love you"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "by_statement": "Sam McBratney ; illustrated by Anita Jeram",
+   "contributions": [
+    "Jeram, Anita"
+   ],
+   "covers": [
+    13282906,
+    8013763
+   ],
+   "isbn_13": [
+    "9780763642648"
+   ],
+   "key": "/books/OL26334481M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 24,
+   "publish_date": "2008",
+   "publishers": [
+    "Candlewick Press"
+   ],
+   "title": "Guess how much I love you"
+  },
+  {
+   "covers": [
+    7535044
+   ],
+   "isbn_13": [
+    "9781854303851"
+   ],
+   "key": "/books/OL25998313M",
+   "publishers": [
+    "Magi Publications"
+   ],
+   "title": "Guess How Much I Love You Andz Lag Main Tainnu Kinn Pira Karad Hn"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "isbn_13": [
+    "9780763603328"
+   ],
+   "key": "/books/OL9472721M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Unknown Binding",
+   "publish_date": "February 1997",
+   "publishers": [
+    "Candlewick Press (MA)"
+   ],
+   "title": "Guess How Much I Love You with Toy"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)",
+    "Derek Hockridge (Translator)"
+   ],
+   "covers": [
+    5166955
+   ],
+   "isbn_13": [
+    "9781854303844"
+   ],
+   "key": "/books/OL11992260M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "number_of_pages": 40,
+   "physical_format": "Hardcover",
+   "publish_date": "March 1996",
+   "publishers": [
+    "Magi Publications"
+   ],
+   "title": "Guess How Much I Love You = Devine Combien Je T'Aime"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    646768
+   ],
+   "isbn_13": [
+    "9780849959714"
+   ],
+   "key": "/books/OL8263165M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 24,
+   "physical_format": "Board book",
+   "publish_date": "February 15, 1999",
+   "publishers": [
+    "Thomas Nelson Publishers"
+   ],
+   "title": "Guess How Much I Love You Board Book"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "isbn_13": [
+    "9780744538861"
+   ],
+   "key": "/books/OL10726051M",
+   "physical_format": "Paperback",
+   "publish_date": "September 30, 1994",
+   "publishers": [
+    "Non Basic Stock Line"
+   ],
+   "title": "Free Guess How Much I Love You Poster"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "isbn_13": [
+    "9781406390742"
+   ],
+   "key": "/books/OL35837965M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2019",
+   "publishers": [
+    "Walker Books, Limited"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    12549679
+   ],
+   "isbn_13": [
+    "9781844281084"
+   ],
+   "key": "/books/OL36658610M",
+   "physical_format": "hardcover",
+   "publish_date": "Jan 13, 2007",
+   "publishers": [
+    "Kohl's"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "covers": [
+    12549680
+   ],
+   "isbn_13": [
+    "9780744549188"
+   ],
+   "key": "/books/OL36658611M",
+   "number_of_pages": 20,
+   "physical_format": "board book",
+   "publish_date": "Jun 30, 1996",
+   "publishers": [
+    "Gardners Books",
+    "Walker Books Ltd"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "isbn_13": [
+    "9781406321296"
+   ],
+   "key": "/books/OL37845780M",
+   "number_of_pages": 8,
+   "physical_format": "paperback",
+   "publish_date": "Apr 29, 2011",
+   "publishers": [
+    "imusti",
+    "Walker & Company"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "by_statement": "stori gan Sam McBratney ; lluniau gan Anita Jeram ; addasiad gan Bethan Mair",
+   "contributions": [
+    "Jeram, Anita",
+    "Mair, Bethan"
+   ],
+   "covers": [
+    10750465
+   ],
+   "isbn_13": [
+    "9781849671194"
+   ],
+   "key": "/books/OL32095138M",
+   "languages": [
+    {
+     "key": "/languages/wel"
+    }
+   ],
+   "number_of_pages": 35,
+   "publish_date": "2012",
+   "publishers": [
+    "Rily"
+   ],
+   "title": "Dyfala faint rydw i'n dy garu"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL3777578A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "covers": [
+    12433114
+   ],
+   "isbn_13": [
+    "9781849673358"
+   ],
+   "key": "/books/OL33557974M",
+   "languages": [
+    {
+     "key": "/languages/wel"
+    }
+   ],
+   "number_of_pages": 22,
+   "publish_date": "2016",
+   "publishers": [
+    "Rily Publications Limited"
+   ],
+   "title": "Dyfala Faint Rydw I'n Dy Garu"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "covers": [
+    10232586
+   ],
+   "isbn_13": [
+    "9780763653781"
+   ],
+   "key": "/books/OL28305232M",
+   "number_of_pages": 16,
+   "physical_format": "hardcover",
+   "publish_date": "Sep 13, 2011",
+   "publishers": [
+    "Candlewick",
+    "Candlewick Press MA"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "covers": [
+    13808482
+   ],
+   "isbn_13": [
+    "9780763681081"
+   ],
+   "key": "/books/OL28567223M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 20,
+   "publish_date": "2016",
+   "publishers": [
+    "Candlewick Press",
+    "Candlewick Press MA",
+    "Candlewick"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "isbn_13": [
+    "9780763674465"
+   ],
+   "key": "/books/OL28786231M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 30,
+   "publish_date": "2014",
+   "publishers": [
+    "Candlewick Press"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "isbn_13": [
+    "9781536210637"
+   ],
+   "key": "/books/OL28926151M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 24,
+   "publish_date": "2019",
+   "publishers": [
+    "Candlewick Press"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "isbn_13": [
+    "9781536210620"
+   ],
+   "key": "/books/OL28932422M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 30,
+   "publish_date": "2019",
+   "publishers": [
+    "Candlewick Press"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "covers": [
+    10388874
+   ],
+   "isbn_13": [
+    "9781406300406"
+   ],
+   "key": "/books/OL29388578M",
+   "number_of_pages": 32,
+   "physical_format": "paperback",
+   "publish_date": "Nov 05, 2007",
+   "publishers": [
+    "Walker Books Ltd",
+    "imusti"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "by_statement": "[Sam McBratney ; illustrated by Anita Jeram]",
+   "contributions": [
+    "Jeram, Anita, ill"
+   ],
+   "covers": [
+    10760332
+   ],
+   "isbn_13": [
+    "9780763649760"
+   ],
+   "key": "/books/OL30612245M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2011",
+   "publishers": [
+    "Candlewick Press"
+   ],
+   "title": "Guess how much I love you"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "by_statement": "written by Sam McBratney ; illustrated by Anita Jeram",
+   "contributions": [
+    "Jeram, Anita"
+   ],
+   "covers": [
+    10594958
+   ],
+   "isbn_13": [
+    "9780744592528"
+   ],
+   "key": "/books/OL31913167M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2002",
+   "publishers": [
+    "Walker Books"
+   ],
+   "title": "Guess how much I love you"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    9079694
+   ],
+   "isbn_13": [
+    "9783794152841"
+   ],
+   "key": "/books/OL27631920M",
+   "physical_format": "hardcover",
+   "publish_date": "2011-01",
+   "publishers": [
+    "Sauerlaender Gmbh"
+   ],
+   "title": "GUESS HOW MUCH I LOVE YOU"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "isbn_13": [
+    "9781406391169"
+   ],
+   "key": "/books/OL28060508M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "publish_date": "2020",
+   "publishers": [
+    "Walker Books, Limited",
+    "Walker Books Ltd"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "isbn_13": [
+    "9781406391152"
+   ],
+   "key": "/books/OL28060510M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "publish_date": "2020",
+   "publishers": [
+    "Walker Books, Limited"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    1027429
+   ],
+   "isbn_13": [
+    "9783794142170"
+   ],
+   "key": "/books/OL8936147M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "physical_format": "Turtleback",
+   "publish_date": "April 2002",
+   "publishers": [
+    "Distribooks"
+   ],
+   "title": "Weisst Du Eigentlich, Wir Lieb Ich Dich Hab? / Guess How Much I Love You?"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "isbn_13": [
+    "9780744584479"
+   ],
+   "key": "/books/OL10726897M",
+   "physical_format": "Paperback",
+   "publish_date": "September 4, 2000",
+   "publishers": [
+    "Walker Books Ltd"
+   ],
+   "title": "Guess How Much I Love You Pb X 25"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "isbn_13": [
+    "9780763606169"
+   ],
+   "key": "/books/OL10929757M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Hardcover",
+   "publish_date": "March 1998",
+   "publishers": [
+    "Candlewick Press (MA)"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    3004365
+   ],
+   "isbn_13": [
+    "9781854309877"
+   ],
+   "key": "/books/OL11992397M",
+   "languages": [
+    {
+     "key": "/languages/kor"
+    }
+   ],
+   "number_of_pages": 32,
+   "physical_format": "Hardcover",
+   "publish_date": "December 15, 2003",
+   "publishers": [
+    "Magi"
+   ],
+   "title": "Guess How Much I Love You (Korean/English)"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    755946
+   ],
+   "isbn_13": [
+    "9781406302844"
+   ],
+   "key": "/books/OL8407806M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "physical_format": "Paperback",
+   "publish_date": "March 6, 2006",
+   "publishers": [
+    "Walker Books Ltd"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    904706
+   ],
+   "isbn_13": [
+    "9781854309884"
+   ],
+   "key": "/books/OL8989369M",
+   "number_of_pages": 32,
+   "physical_format": "Hardcover",
+   "publish_date": "December 15, 2003",
+   "publishers": [
+    "Magi"
+   ],
+   "title": "Guess How Much I Love You (Arabic/English)"
+  },
+  {
+   "covers": [
+    7306215
+   ],
+   "isbn_13": [
+    "9788492750849"
+   ],
+   "key": "/books/OL25631753M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "2012",
+   "publishers": [
+    "Kókinos"
+   ],
+   "title": "Adivina cuánto te quiero"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    4915899
+   ],
+   "isbn_13": [
+    "9788488342089"
+   ],
+   "key": "/books/OL9147932M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "physical_format": "Hardcover",
+   "publish_date": "October 1995",
+   "publishers": [
+    "Lectorum Publications"
+   ],
+   "title": "Adivina cuánto te quiero / Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "by_statement": "escrito por Sam McBratney ; ilustrado por Anita Jeram ; [traducción, Esther Roehrich, Teresa Mlawer].",
+   "contributions": [
+    "Jeram, Anita, ill."
+   ],
+   "covers": [
+    15217911,
+    10454287,
+    10454286
+   ],
+   "key": "/books/OL22950522M",
+   "languages": [
+    {
+     "key": "/languages/spa"
+    }
+   ],
+   "publish_date": "1995",
+   "publishers": [
+    "KóKinos"
+   ],
+   "title": "Adivina cuanto te quiero"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "by_statement": "by Sam McBratney ; illustrated by Anita Jeram",
+   "contributions": [
+    "Jeram, Anita"
+   ],
+   "covers": [
+    6509908
+   ],
+   "isbn_13": [
+    "9780763634919"
+   ],
+   "key": "/books/OL24208816M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "publish_date": "2007",
+   "publishers": [
+    "Candlewick Press"
+   ],
+   "title": "Guess how much I love you"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    516134
+   ],
+   "isbn_13": [
+    "9780763621063"
+   ],
+   "key": "/books/OL8036254M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "physical_format": "Hardcover",
+   "publish_date": "February 1, 2003",
+   "publishers": [
+    "Candlewick"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    2993921
+   ],
+   "isbn_13": [
+    "9781844289011"
+   ],
+   "key": "/books/OL11909315M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "physical_format": "Audio CD",
+   "publish_date": "March 1, 2004",
+   "publishers": [
+    "Walker Books Ltd"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    2664175
+   ],
+   "isbn_13": [
+    "9780849959042"
+   ],
+   "key": "/books/OL11562204M",
+   "number_of_pages": 32,
+   "physical_format": "Hardcover",
+   "publish_date": "September 22, 1998",
+   "publishers": [
+    "Thomas Nelson Publishers"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "by_statement": "written by Sam McBratney ; illustrated by Anita Jeram.",
+   "contributions": [
+    "Jeram, Anita."
+   ],
+   "key": "/books/OL22819834M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 28,
+   "publish_date": "1998",
+   "publishers": [
+    "Walker"
+   ],
+   "title": "Guess how much I love you"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    481973
+   ],
+   "isbn_13": [
+    "9780744554397"
+   ],
+   "key": "/books/OL7954123M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 32,
+   "physical_format": "Paperback",
+   "publish_date": "September 4, 2000",
+   "publishers": [
+    "Walker Books Ltd"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "by_statement": "Samu Maikebulateni wen ; Anita Jielamu tu = Guess how much I love you / written by Sam McBratney ; illustrated by Anita Jeram ; translated by East Word.",
+   "contributions": [
+    "Jeram, Anita."
+   ],
+   "covers": [
+    14845524,
+    12765879
+   ],
+   "isbn_13": [
+    "9787532463459"
+   ],
+   "key": "/books/OL22943753M",
+   "languages": [
+    {
+     "key": "/languages/chi"
+    }
+   ],
+   "number_of_pages": 30,
+   "publish_date": "2005",
+   "publishers": [
+    "少年儿童出版社"
+   ],
+   "title": "猜猜我有多爱你"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "by_statement": "tekst Sam McBratney ; illustraties Anita Jeram.",
+   "contributions": [
+    "Jeram, Anita."
+   ],
+   "covers": [
+    15165942,
+    15165941
+   ],
+   "key": "/books/OL18497357M",
+   "languages": [
+    {
+     "key": "/languages/dut"
+    }
+   ],
+   "number_of_pages": 30,
+   "publish_date": "1999",
+   "publishers": [
+    "Lemniscaat"
+   ],
+   "title": "Raad eens hoeveel ik van je hou"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    2581536
+   ],
+   "isbn_13": [
+    "9780744597776"
+   ],
+   "key": "/books/OL10727133M",
+   "number_of_pages": 32,
+   "physical_format": "Hardcover",
+   "publish_date": "January 31, 2005",
+   "publishers": [
+    "Walker Books Ltd"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)",
+    "My Tang (Translator)"
+   ],
+   "covers": [
+    3004276
+   ],
+   "isbn_13": [
+    "9781854303875"
+   ],
+   "key": "/books/OL11992261M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 40,
+   "physical_format": "Hardcover",
+   "publish_date": "March 1996",
+   "publishers": [
+    "Talman Company",
+    "Magi Pubns"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "covers": [
+    12734809
+   ],
+   "key": "/books/OL22333601M",
+   "languages": [
+    {
+     "key": "/languages/ger"
+    }
+   ],
+   "publish_date": "1997",
+   "publishers": [
+    "Verlag Sauerlander"
+   ],
+   "title": "Weisst du eigentlich, wie lieb ich dich hab?."
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    },
+    {
+     "key": "/authors/OL222412A"
+    }
+   ],
+   "covers": [
+    2581110
+   ],
+   "isbn_13": [
+    "9780744553840"
+   ],
+   "key": "/books/OL10726309M",
+   "number_of_pages": 24,
+   "physical_format": "Board book",
+   "publish_date": "September 8, 1997",
+   "publishers": [
+    "Walker Books"
+   ],
+   "title": "Guess How Much I Love You"
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "key": "/books/OL22348124M",
+   "languages": [
+    {
+     "key": "/languages/fre"
+    }
+   ],
+   "publish_date": "1997",
+   "publishers": [
+    "Pastel"
+   ],
+   "title": "Devine combien je t'aime."
+  },
+  {
+   "authors": [
+    {
+     "key": "/authors/OL34796A"
+    }
+   ],
+   "contributions": [
+    "Anita Jeram (Illustrator)"
+   ],
+   "covers": [
+    5166950
+   ],
+   "isbn_13": [
+    "9781854303820"
+   ],
+   "key": "/books/OL11992259M",
+   "languages": [
+    {
+     "key": "/languages/eng"
+    }
+   ],
+   "number_of_pages": 40,
+   "physical_format": "Hardcover",
+   "publish_date": "May 1996",
+   "publishers": [
+    "Magi Pubns"
+   ],
+   "title": "Guess How Much I Love You"
+  }
+ ],
+ "query": {
+  "author": "Sam McBratney",
+  "title": "Guess How Much I Love You"
+ },
+ "slug": "guess-how-much",
+ "work": {
+  "authors": [
+   {
+    "author": {
+     "key": "/authors/OL34796A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   },
+   {
+    "author": {
+     "key": "/authors/OL222412A"
+    },
+    "type": {
+     "key": "/type/author_role"
+    }
+   }
+  ],
+  "covers": [
+   13282906,
+   12549679,
+   7535044,
+   1314791,
+   8291156,
+   515296,
+   10760336,
+   755946,
+   10232586,
+   10750465,
+   7535064,
+   8013763,
+   8014119,
+   482226,
+   8327473,
+   8469772,
+   8585540,
+   8672354,
+   9139947,
+   11321873,
+   12629477,
+   9079996,
+   516361,
+   516028,
+   516519,
+   516821,
+   516235,
+   10093002,
+   7773528,
+   11456506,
+   516600,
+   10314398,
+   7777664,
+   9404280,
+   10331711,
+   9397595,
+   10093624,
+   10104834,
+   9374880,
+   9374991,
+   9827611,
+   10100415,
+   10326231,
+   11456505,
+   11456507,
+   11456508
+  ],
+  "description": "Welcome the family classic with an elegant, refreshed cover — the quintessential picture book, just waiting to be shared.\r\n\r\nSometimes, when you love someone very, very much, you want to find a way of describing how much you treasure them. But, as Little Nutbrown Hare and Big Nutbrown Hare discover, love is not an easy thing to measure! For two decades, Sam McBratney’s timelessly endearing story, beautifully rendered in Anita Jeram’s exquisite watercolors, has captured the deep and tender bond between parent and child. Guess How Much I Love You is one of the world’s best-loved picture books.",
+  "first_publish_date": "December 18, 1996",
+  "key": "/works/OL58402W",
+  "subject_people": null,
+  "subject_places": null,
+  "subject_times": null,
+  "subjects": [
+   "Fiction",
+   "Juvenile fiction",
+   "Love",
+   "Fathers and sons",
+   "Bedtime",
+   "Hares",
+   "Ficción juvenil",
+   "Padre e hijo",
+   "Hora de acostarse",
+   "Amor",
+   "Specimens",
+   "Conejos",
+   "Amour",
+   "Ouvrages pour la jeunesse",
+   "Vietnamese language materials",
+   "Bilingual",
+   "Board books",
+   "Children's picture book",
+   "Pictorial works",
+   "Animals",
+   "Rabbits",
+   "Children's picture books",
+   "Children's stories, English",
+   "Translations into German",
+   "Drama",
+   "Juvenile films",
+   "Parent and child",
+   "Spring",
+   "Children's fiction",
+   "Fathers and sons, fiction",
+   "Bedtime, fiction",
+   "Love, fiction",
+   "Rabbits, fiction",
+   "Colors",
+   "Emotions, fiction",
+   "Picture books",
+   "Toy and movable books",
+   "Parent and infant",
+   "Romance-language fiction",
+   "Blind",
+   "Books and reading",
+   "Love stories",
+   "Adventure and adventurers, fiction",
+   "Russian language",
+   "Russian language materials",
+   "Children's books",
+   "Eltern",
+   "Kind",
+   "Liebe",
+   "Feldhase",
+   "Children's Books/Ages 4-8 Fiction",
+   "Social Issues - Emotions & Feelings",
+   "Children: Preschool",
+   "Animals - Rabbits",
+   "Family - General",
+   "Juvenile Fiction / Classics",
+   "Classics",
+   "Children's Books/Baby-Preschool",
+   "Children: Kindergarten",
+   "Bedtime & Dreams",
+   "Family - Parents",
+   "Children's Baby - Boardbooks",
+   "Juvenile Fiction / Bedtime & Dreams",
+   "Preschool Picture Story Books",
+   "Juvenile Fiction / Social Situations / Emotions & Feelings",
+   "Translations into Irish",
+   "American fiction",
+   "Social Situations - Emotions & Feelings",
+   "Children's Audio - 4-8",
+   "Toys, Dolls, & Puppets",
+   "Audio - Children's",
+   "France, fiction",
+   "Orphans, fiction",
+   "Child and youth fiction",
+   "Non-classifiable",
+   "Animals, fiction",
+   "Picture books for children",
+   "Humorous stories"
+  ],
+  "title": "Guess How Much I Love You",
+  "type": {
+   "key": "/type/work"
+  }
+ }
+}

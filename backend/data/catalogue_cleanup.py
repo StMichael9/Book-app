@@ -53,6 +53,7 @@ PAGES_SHARE, PAGES_STEP = 0.15, 16   # a trusted length replaces ours when it di
 BACKOFF = (2, 4, 8, 16, 32)
 FIELDS = {"published_year": 4, "page_count": 32}       # the `source_managed_fields` bits (data.merge)
 DOC_FIELDS = "key,first_publish_year,number_of_pages_median,publish_year,edition_count,ratings_count,subject,language,author_key"
+TITLE_BIT = 1
 STEPS = ("facts", "genres", "hide")
 KEEP_ON_FICTION = {"biography_memoir", "christian_faith"}   # graphic memoirs, Christian fiction: real reader genres on fiction
 
@@ -314,6 +315,94 @@ def _logs(db: Session, logs: list[dict]) -> None:
                                                    "detail": json.dumps(log, separators=(",", ":"))} for log in logs])
 
 
+def _write_titles(db: Session, changes: list[dict], tag: str) -> int:
+    """Rename books; the old title stays as a search alias, so whoever types it still finds the book."""
+    ids, olds, news = [c["book_id"] for c in changes], [c["old"] for c in changes], [c["new"] for c in changes]
+    rows = "FROM unnest(CAST(:ids AS int[]), CAST(:olds AS text[]), CAST(:news AS text[])) AS x(id, old, new)"
+    done = set(db.scalars(text(f"UPDATE books b SET title = x.new, source_managed_fields = b.source_managed_fields & ~{TITLE_BIT} {rows} "
+                               "WHERE b.id = x.id AND b.title = x.old RETURNING b.id"), {"ids": ids, "olds": olds, "news": news}))
+    mine = [c for c in changes if c["book_id"] in done]
+    aliased = set(db.scalars(text(
+        "INSERT INTO book_title_aliases (book_id, title, language, source) SELECT x.id, x.old, NULL, 'openlibrary_edition' " + rows +
+        " WHERE bookvane_search_key(x.old) <> '' AND bookvane_search_key(x.old) <> bookvane_search_key(x.new) AND NOT EXISTS "
+        "(SELECT 1 FROM book_title_aliases a WHERE a.book_id = x.id AND a.title_key = bookvane_search_key(x.old)) "
+        "ON CONFLICT DO NOTHING RETURNING book_id"),
+        {"ids": [c["book_id"] for c in mine], "olds": [c["old"] for c in mine], "news": [c["new"] for c in mine]}))
+    _logs(db, [{"tag": tag, "book_id": c["book_id"], "field": "title", "old": c["old"], "new": c["new"],
+                "managed": bool(c["bits"] & TITLE_BIT), "alias": c["book_id"] in aliased} for c in mine])
+    return len(mine)
+
+
+AUTHOR_LINKS = text("SELECT book_id, author_id, source_managed FROM book_authors WHERE book_id = ANY(:ids)")
+
+
+def _author_links(db: Session, book_ids: list[int]) -> dict[int, list[list]]:
+    links: dict[int, list[list]] = {b: [] for b in book_ids}
+    for r in db.execute(AUTHOR_LINKS, {"ids": book_ids}):
+        links[r.book_id].append([r.author_id, r.source_managed])
+    return {b: sorted(v) for b, v in links.items()}
+
+
+def _set_authors(db: Session, wanted: dict[int, list[tuple[int, bool]]]) -> None:
+    db.execute(text("DELETE FROM book_authors WHERE book_id = ANY(:ids)"), {"ids": list(wanted)})
+    rows = [(b, a, m) for b, links in wanted.items() for a, m in links]
+    db.execute(text("INSERT INTO book_authors (book_id, author_id, source_managed) "
+                    "SELECT * FROM unnest(CAST(:b AS int[]), CAST(:a AS int[]), CAST(:m AS boolean[])) ON CONFLICT DO NOTHING"),
+               {"b": [r[0] for r in rows], "a": [r[1] for r in rows], "m": [r[2] for r in rows]})
+
+
+def _write_authors(db: Session, changes: list[dict], tag: str) -> int:
+    """Set who a book is by: `new` lists {"id"} (an author row we hold) or {"key", "name"} (Open Library's; found by key, else created)."""
+    if any(not c["new"] for c in changes):
+        raise ValueError("a book needs at least one author")
+    had = _author_links(db, [c["book_id"] for c in changes])
+    mine = [c for c in changes if [a for a, _ in had[c["book_id"]]] == sorted(c["old"])]
+    keys = {p["key"]: p["name"] for c in mine for p in c["new"] if not p.get("id")}
+    find = text("SELECT min(id) AS id, source_id FROM authors WHERE source_id = ANY(:k) GROUP BY source_id")
+    held = {r.source_id: r.id for r in db.execute(find, {"k": list(keys)})}
+    fresh = [k for k in keys if k not in held]
+    if fresh:
+        db.execute(text("INSERT INTO authors (name, source_id, source_managed_name) "
+                        "SELECT n, k, true FROM unnest(CAST(:n AS text[]), CAST(:k AS text[])) AS x(n, k)"),
+                   {"n": [keys[k] for k in fresh], "k": fresh})
+        held.update({r.source_id: r.id for r in db.execute(find, {"k": fresh})})
+    wanted = {c["book_id"]: [(p.get("id") or held[p["key"]], False) for p in c["new"]] for c in mine}
+    _set_authors(db, wanted)
+    _logs(db, [{"tag": tag, "book_id": c["book_id"], "field": "authors", "old": had[c["book_id"]],
+                "new": sorted({a for a, _ in wanted[c["book_id"]]})} for c in mine])
+    return len(mine)
+
+
+def _write_author_names(db: Session, changes: list[dict], tag: str) -> int:
+    """Correct an author's own name (`book_id` holds the author's id): garbled characters, or a script most readers cannot type."""
+    done = set(db.scalars(text("UPDATE authors a SET name = x.new, source_managed_name = false FROM unnest(CAST(:ids AS int[]), "
+                               "CAST(:olds AS text[]), CAST(:news AS text[])) AS x(id, old, new) WHERE a.id = x.id AND a.name = x.old RETURNING a.id"),
+                          {"ids": [c["book_id"] for c in changes], "olds": [c["old"] for c in changes], "news": [c["new"] for c in changes]}))
+    mine = [c for c in changes if c["book_id"] in done]
+    _logs(db, [{"tag": tag, "book_id": c["book_id"], "field": "author_name", "old": c["old"], "new": c["new"]} for c in mine])
+    return len(mine)
+
+
+NAME_WRITERS = {"title": _write_titles, "authors": _write_authors, "author_name": _write_author_names}
+
+
+def _undo_name(db: Session, item: dict) -> int:
+    """Take one title, author list or author name back, if it still is what the run wrote."""
+    p = {"id": item["book_id"], "old": item["old"], "new": item["new"]}
+    if item["field"] == "author_name":
+        return db.execute(text("UPDATE authors SET name = :old, source_managed_name = true WHERE id = :id AND name = :new"), p).rowcount
+    if item["field"] == "authors":
+        if [a for a, _ in _author_links(db, [item["book_id"]])[item["book_id"]]] != sorted(item["new"]):
+            return 0
+        _set_authors(db, {item["book_id"]: [tuple(link) for link in item["old"]]})
+        return 1
+    back = f"source_managed_fields | {TITLE_BIT}" if item["managed"] else "source_managed_fields"
+    done = db.execute(text(f"UPDATE books SET title = :old, source_managed_fields = {back} WHERE id = :id AND title = :new"), p).rowcount
+    if done and item["alias"]:
+        db.execute(text("DELETE FROM book_title_aliases WHERE book_id = :id AND title = :old"), p)
+    return done
+
+
 def _write_many(db: Session, changes: list[dict], tag: str) -> int:
     """The same writes as `_write`, a few statements per field for the whole list (one round trip per book was far too slow).
     A book changed since the plan was made is left alone and not logged. Returns the number written."""
@@ -322,6 +411,9 @@ def _write_many(db: Session, changes: list[dict], tag: str) -> int:
     for field in dict.fromkeys(c["field"] for c in changes):
         mine = [c for c in changes if c["field"] == field]
         ids = [c["book_id"] for c in mine]
+        if field in NAME_WRITERS:
+            written += NAME_WRITERS[field](db, mine, tag)
+            continue
         if field == "genres":
             had: dict[int, list] = {}
             for r in db.execute(text("SELECT bt.book_id, t.name, bt.source_managed FROM book_tags bt JOIN tags t ON t.id = bt.tag_id "
@@ -433,6 +525,11 @@ def undo(factory: sessionmaker, tag: str) -> dict:
             CatalogueImportIssue.code == CODE, CatalogueImportIssue.detail.like(f'{{"tag":"{tag}"%')).order_by(CatalogueImportIssue.id)).all()
         for issue_id, detail in logs:
             item = json.loads(detail)
+            if item["field"] in NAME_WRITERS:
+                done = _undo_name(db, item)
+                restored, left = restored + done, left + (1 - done)
+                db.execute(text("DELETE FROM catalogue_import_issues WHERE id = :i"), {"i": issue_id})
+                continue
             if item["field"] == "hidden":
                 done = db.execute(text("UPDATE books SET quality_score = :old WHERE id = :id AND quality_score = 0"),
                                   {"old": item["old"], "id": item["book_id"]}).rowcount
