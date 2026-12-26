@@ -158,6 +158,17 @@ CREATE TEMP TABLE sb_edition_map (id int, src text) ON COMMIT DROP;
 """
 
 
+SEND_ROWS = 2000
+
+
+def _send(conn: Connection, table: str, rows: list[dict]) -> None:
+    """Fill a staging table, thousands of rows a statement. One statement a row costs a network round trip each: 12,683 books and their
+    authors, ISBNs and tags would have held the transaction open for over half an hour."""
+    for start in range(0, len(rows), SEND_ROWS):
+        conn.execute(text(f"INSERT INTO {table} SELECT * FROM jsonb_populate_recordset(NULL::{table}, CAST(:rows AS jsonb)) ON CONFLICT DO NOTHING"),
+                     {"rows": json.dumps(rows[start:start + SEND_ROWS])})
+
+
 def load_batch(conn: Connection, records: list[dict], max_mb: float = MAX_DATABASE_MB) -> dict:
     """Insert a batch in the caller's transaction. Raises (so the caller rolls back) if it would pass `max_mb`."""
     for statement in filter(str.strip, _STAGE_DDL.split(";")):
@@ -167,20 +178,13 @@ def load_batch(conn: Connection, records: list[dict], max_mb: float = MAX_DATABA
              "edition_cover": (r["edition"] or {}).get("cover_image_url")} for r in records if r.get("source_id")]
     if not rows:
         return {"books": 0}
-    conn.execute(text("INSERT INTO sb_books VALUES (:src, :title, :subtitle, :description, :published_year, :cover_image_url, "
-                      ":page_count, :isbn13, :source_managed_fields, :popularity, :quality_score, :added_via, "
-                      "cast(:added_at AS timestamptz), :edition_src, :edition_pages, :edition_cover) ON CONFLICT DO NOTHING"), rows)
+    _send(conn, "sb_books", rows)
     # Production stores author keys as "/authors/OL1A"; a batch may carry the bare "OL1A". Always load the stored form.
     authors = [{"book_src": r["source_id"], "pos": i, "author_src": clean.author_key(a["key"]) if a["key"] else None,
                 "name": cleaner.clean_author_name(a["name"])} for r in records for i, a in enumerate(r["authors"])]
-    if authors:
-        conn.execute(text("INSERT INTO sb_authors VALUES (:book_src, :pos, :author_src, :name)"), authors)
-    isbns = [{"e": r["edition"]["source_id"], "i": i} for r in records if r["edition"] for i in r["edition"]["isbns"]]
-    if isbns:
-        conn.execute(text("INSERT INTO sb_isbns VALUES (:e, :i)"), isbns)
-    tags = [{"b": r["source_id"], "n": n, "t": t} for r in records for n, t in r["tags"]]
-    if tags:
-        conn.execute(text("INSERT INTO sb_tags VALUES (:b, :n, :t)"), tags)
+    _send(conn, "sb_authors", authors)
+    _send(conn, "sb_isbns", [{"edition_src": r["edition"]["source_id"], "isbn13": i} for r in records if r["edition"] for i in r["edition"]["isbns"]])
+    _send(conn, "sb_tags", [{"book_src": r["source_id"], "name": n, "type": t} for r in records for n, t in r["tags"]])
 
     counts = {}
     # A work production already holds (a reader added it since the copy) is skipped, never duplicated.
