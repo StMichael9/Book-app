@@ -46,6 +46,11 @@ test("without keys there is no visit-counting script and nothing leaves the site
 test("the privacy page says, in plain words, that errors are reported and visits are counted without cookies", async ({ page }) => {
   await page.goto("/privacy");
   await expect(page.getByText(PRIVACY_LINE, { exact: true })).toBeVisible();
+  for (const line of ["Render hosts Bookvane, Neon stores the data, and Resend sends our emails.",
+    "Render’s server logs record your network address and the page asked for, never what you search for.",
+    "If you scan a book we don’t know, we ask Open Library and Google Books about its barcode. We don’t tell them who you are.",
+    "We keep a list of problems, such as a page that crashed, for up to 30 days. It never says who had them."])
+    await expect(page.getByText(line, { exact: true })).toBeVisible();
   const text = await page.locator("main").innerText();
   expect(text).not.toMatch(/sentry|cloudflare/i);
 });

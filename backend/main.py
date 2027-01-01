@@ -85,12 +85,13 @@ app = FastAPI(lifespan=app_lifespan)
 
 
 class PrivateQueryLogFilter(logging.Filter):
-    """Keep private library search text out of Uvicorn access logs."""
+    """Keep what a reader typed or filtered by out of the access log: the page asked for stays, everything after the "?" goes.
+    The Privacy page says so."""
 
     def filter(self, record):
         if isinstance(record.args, tuple) and len(record.args) == 5:
             client, method, target, protocol, status = record.args
-            if isinstance(target, str) and target.split("?", 1)[0].startswith("/me/"):
+            if isinstance(target, str) and "?" in target:
                 record.args = (client, method, target.split("?", 1)[0], protocol, status)
         return True
 

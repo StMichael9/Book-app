@@ -146,6 +146,7 @@ engine = create_engine(
     pool_pre_ping=True,
     pool_recycle=240,
     connect_args=_CONNECT_ARGS,
+    hide_parameters=True,          # an error in the log never shows what was typed
 )
 _time_new_connections(engine, "write")
 if _CONNECT_ARGS and _POOLED:
@@ -160,6 +161,7 @@ _read_engine = create_engine(
     settings.database_url,
     pool_recycle=240,
     connect_args=_CONNECT_ARGS,
+    hide_parameters=True,          # an error in the log never shows what was typed
 )
 _time_new_connections(_read_engine, "read")
 if _CONNECT_ARGS and _POOLED:
