@@ -130,6 +130,9 @@ const test = base.extend({
     expect(state.errors).toEqual([]);
   },
 });
+
+// Dates in these tests are from December 2026; the site adds the year to any other year's date, so "today" is fixed.
+test.beforeEach(async ({ page }) => { await page.clock.setFixedTime(new Date("2026-12-08T09:00:00Z")); });
 const sent = (app, method, path) => app.requests.filter(request => request.method === method && request.path === path);
 
 test("the one-time sheet shows once and Keep my profile private sends prompted", async ({ page, app }) => {
