@@ -1,6 +1,9 @@
 import { expect } from "@playwright/test";
 import { test, NOTES, NOTE_METAS, notesFor, paused, notStarted, withClub } from "./support/readingFixture.js";
 
+// Dates in these tests are from December 2026; the site adds the year to any other year's date, so "today" is fixed.
+test.beforeEach(async ({ page }) => { await page.clock.setFixedTime(new Date("2026-12-08T09:00:00Z")); });
+
 // The reading page (/my-books/:entryId), rebuilt on the blocks (8 Dec 2026): the page box on the page, day ticks, notes by page, the finished
 // moment, the ⋯ menu. Every API call is mocked from the contract; `app` holds what the "server" has and what the app sent.
 const box = page => page.getByRole("textbox", { name: "Page or %" });
