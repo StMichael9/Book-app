@@ -1,5 +1,8 @@
 import { test, expect } from "@playwright/test";
 
+// Dates in these tests are from December 2026; the site adds the year to any other year's date, so "today" is fixed.
+test.beforeEach(async ({ page }) => { await page.clock.setFixedTime(new Date("2026-12-08T09:00:00Z")); });
+
 // Lending (T75B): Lend this book and I borrowed this in the book page's ⋯ menu (Book shape), the loan rows, its sheets, share and the borrower's page. Every API request is intercepted.
 const book = id => ({ id, title: `Lending fixture ${id}`, authors: [{ id: 1, name: "Fixture Author" }], tags: [], isbn13: null, description: "A fixture.",
   published_year: 2001, page_count: 200, cover_image_url: null, english_title: null });

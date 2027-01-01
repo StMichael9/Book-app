@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from auth.dependencies import get_current_user, get_current_user_optional
 from database import get_db, settings
 from models import User
-from services import admin_overview, billing, catalogue_health, event_counts
+from services import admin_overview, billing, catalogue_health, event_counts, real_visits
 
 router = APIRouter(tags=["events"])
 
@@ -18,9 +18,13 @@ router = APIRouter(tags=["events"])
 async def count_event(request: Request, db: Session = Depends(get_db)) -> Response:
     """Count one anonymous event. Never errors to the client: anything invalid, over the cap or failing is a quiet 204.
 
-    No cookie, header or address is read, and the body is never logged. text/plain is accepted for sendBeacon.
+    No cookie is read and the body is never logged. text/plain is accepted for sendBeacon. A landing_visit is counted only when the
+    browser name and address look like a person's; both are read for that decision and neither is kept (services/real_visits.py).
     """
     event = event_counts.parse_event(await request.body())
+    if event and event[0] == "landing_visit" and not real_visits.is_person(
+            request.headers.get("user-agent"), request.client.host if request.client else None):
+        event = None
     if event and event_counts.window.allow():
         # The database work runs in the thread pool: on the event loop a slow connection froze every request (2 Dec, ~20 s).
         await run_in_threadpool(_record, db, event)
