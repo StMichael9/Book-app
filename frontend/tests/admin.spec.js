@@ -88,7 +88,7 @@ test("readers, sources, scanning, imports, catalogue and money show the numbers"
   await expect(rows.nth(10)).toHaveText("Direct30012"); // unknown or missing sources count as Direct
   await expect(page.getByRole("columnheader")).toHaveText(["Source", "Visits", "Sign-ups"]);
   const scanning = section("Scanning");
-  for (const [label, value] of [["Scans opened", "40"], ["Books added by scan", "55"], ["Gave up after 8 seconds", "6"], ["Barcode wasn’t an ISBN", "2"], ["Typed the ISBN instead", "4"], ["Read by the phone’s own reader", "20"],
+  for (const [label, value] of [["Scans opened", "40"], ["Books added by scan", "55"], ["No book read in the first 8 seconds", "6"], ["Barcode wasn’t an ISBN", "2"], ["Typed the ISBN instead", "4"], ["Read by the phone’s own reader", "20"],
     ["Read by the built-in reader", "9"], ["Snapped an ISBN", "3"], ["Snapped a cover", "1"], ["Library sticker seen", "8"]])
     await expect(scanning.locator(".bv-admin-tile").filter({ has: page.getByText(label, { exact: true }) }).locator("dd")).toHaveText(value);
   await expect(section("Imports").locator("dd")).toHaveText(["6", "800"]);

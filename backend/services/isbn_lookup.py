@@ -1,8 +1,9 @@
 """Barcode scan lookup (T67 part A): what do we know about this ISBN? Read-only: nothing here writes to the catalogue.
 
 Order: an edition that carries the ISBN, a book whose own isbn13 it is, a catalogue lookup already resolved for `isbn:{isbn}`,
-then one Open Library preview (the edition, then its work and authors). The log line `scan_lookup status=... source=...`
-carries no ISBN and no user id; the share of `open_library` / `not_found` answers measures what the 3-edition cap costs.
+then one Open Library preview (the edition, then its work and authors). When Open Library does not know the edition, Google Books
+may name the book, and that name finds it in our catalogue or in Open Library (Google's own words are never returned).
+The log line `scan_lookup status=... source=...` carries no ISBN and no user id; the share of `open_library` / `not_found` answers measures what the 3-edition cap costs.
 """
 from __future__ import annotations
 
@@ -56,6 +57,24 @@ def _open_library_preview(isbn: str) -> dict | None:
     return {"title": title, "authors": names, "cover_url": next((url for item in covers if (url := clean.cover_url(item))), None)}
 
 
+def _by_google_title(db: Session, isbn: str) -> tuple[int | None, dict | None]:
+    """(a catalogue book id, an Open Library preview) for an edition Open Library does not know: at most one of them is set."""
+    from services import google_books
+    named = google_books.title_for(isbn)
+    if not named:
+        return None, None
+    if held := resolver._from_neon(db, None, *named):
+        return held.book_id, None
+    docs = resolver._search_docs(*named)
+    for doc in docs:
+        if book_id := resolver.book_for_work_key(db, doc["key"]):
+            return book_id, None
+    if not docs or not (title := clean._text(docs[0].get("title"))):
+        return None, None
+    return None, {"title": title, "authors": [name for name in docs[0].get("author_name") or [] if isinstance(name, str)],
+                  "cover_url": clean.cover_url(docs[0].get("cover_i"))}
+
+
 def lookup(db: Session, user_id, isbn: str) -> dict:
     """`isbn` is a valid ISBN-13. Returns the response body."""
     result = {"isbn13": isbn, "status": "not_found", "book_id": None, "edition_id": None, "title": None, "authors": [],
@@ -70,18 +89,21 @@ def lookup(db: Session, user_id, isbn: str) -> dict:
             CatalogueLookup.key == f"isbn:{isbn}", CatalogueLookup.status == "done", CatalogueLookup.result_book_id.is_not(None)))
         if done:
             found, source = (done, None), "catalogue_lookup"
-    if found:
-        result |= {"status": "catalogue", "book_id": found[0], "edition_id": found[1]} | _book_card(db, found[0])
-        result["on_shelf"] = _on_shelf(db, user_id, isbn, found[0])
-    else:
+    if not found:
         try:
-            preview = _open_library_preview(isbn)
+            preview, via = _open_library_preview(isbn), "open_library"
+            if not preview:
+                book_id, preview = _by_google_title(db, isbn)
+                found, via = (book_id, None) if book_id else None, "google_title"
         except OpenLibraryUnavailable:
             result["status"], source = "unavailable", "open_library"
         else:
             if preview:
                 result |= {"status": "open_library"} | preview
-                source = "open_library"
-        result["on_shelf"] = _on_shelf(db, user_id, isbn, None)
+            if preview or found:
+                source = via
+    if found:
+        result |= {"status": "catalogue", "book_id": found[0], "edition_id": found[1]} | _book_card(db, found[0])
+    result["on_shelf"] = _on_shelf(db, user_id, isbn, found[0] if found else None)
     log.info("scan_lookup status=%s source=%s", result["status"], source)
     return result

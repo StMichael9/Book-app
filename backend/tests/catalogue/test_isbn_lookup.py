@@ -144,6 +144,24 @@ def test_not_found_and_unavailable_are_distinct(client, reader, ol):
     assert get(client, OTHER).json()["status"] == "unavailable"
 
 
+def test_a_scan_open_library_does_not_know_is_named_through_google(client, reader, ol, held, monkeypatch, db_session, app_modules):
+    from services import google_books
+    from test_catalogue_on_demand import doc
+    models, (book, _) = app_modules["models"], held
+    named = {"value": ("Held Book", "Hannah Held")}
+    monkeypatch.setattr(google_books, "title_for", lambda isbn: named["value"])
+    body = get(client, OTHER).json()                                                     # a book we hold under another edition
+    assert body["status"] == "catalogue" and body["book_id"] == book.id and body["title"] == "Held Book"
+    named["value"] = ("orphan x", "Gregg Hurwitz")
+    ol.routes = {"/search.json": {"docs": [doc("/works/OL77W")]}}
+    body = get(client, OTHER).json()                                                     # a book only Open Library holds
+    assert body["status"] == "open_library" and body["title"] == "Orphan X" and body["authors"] == ["Gregg Hurwitz"]
+    assert body["book_id"] is None
+    ol.routes = {}
+    assert get(client, OTHER).json()["status"] == "not_found"                            # Google's own words are never shown or saved
+    assert db_session.scalar(select(func.count()).select_from(models.CatalogueLookup)) == 0
+
+
 def test_the_log_line_has_status_and_source_but_no_isbn_or_user(client, reader, ol, held, caplog):
     with caplog.at_level(logging.INFO, logger="bookvane.catalogue.scan"):
         get(client, ISBN13)
