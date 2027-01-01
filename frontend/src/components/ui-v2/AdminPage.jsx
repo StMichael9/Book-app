@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../../hooks/AuthContext.jsx";
-import { getAdminMetrics, getAdminOverview } from "../../api/admin.js";
+import { getAdminMetrics, getAdminOverview, getAdminProblems, lookIntoProblem } from "../../api/admin.js";
 import { Button } from "./primitives.jsx";
 import "../../styles/ui-v2/admin.css";
 
@@ -66,6 +66,38 @@ function flatten(value, prefix = "") {
   return [[prefix, value == null ? "0" : String(value)]];
 }
 
+const KINDS = { crash: "Page crashed", save_failed: "Save failed", slow: "Opened slowly", server_error: "Server error", search_empty: "Search found nothing" };
+const PLACES = { home: "Home", discover: "Discover", search: "Search", my_books: "My Books", book: "Book", author: "Author", clubs: "Clubs", club: "Club", profile: "Profile", reading: "Reading",
+  reading_life: "Reading life", import: "Import", settings: "Settings", sign_in: "Sign in", landing: "Front page", plans: "Plans", admin: "Admin", other: "Another page" };
+const problemName = item => item.kind === "search_empty" ? KINDS.search_empty : `${KINDS[item.kind] || item.kind} · ${PLACES[item.place] || item.place}`;
+const times = count => `${number(count)} ${count === 1 ? "time" : "times"}`;
+const shortDay = value => new Date(value).toDateString() === new Date().toDateString() ? "today" : new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" }).format(new Date(value));
+
+// What went wrong for readers in the last 30 days. "Looked into" moves a problem to the second list, which empties itself after 7 days.
+function Problems({ load }) {
+  const [marking, setMarking] = useState(null), [failed, setFailed] = useState(false), [fresh, setFresh] = useState(null);
+  const data = fresh || load.data;
+  async function mark(id) {
+    setMarking(id); setFailed(false);
+    try { await lookIntoProblem(id); setFresh(await getAdminProblems()); } catch { setFailed(true); } finally { setMarking(null); }
+  }
+  if (load.error) return <Failed retry={load.retry} />;
+  if (!data) return <Waiting />;
+  return <>
+    <p className="bv-admin-note">New readers who added a first book: {number(data.first_books.today)} today, {number(data.first_books.last_7_days)} in the last 7 days</p>
+    <Section id="problems" title="Problems">
+      <p className="bv-admin-note">Last 30 days</p>
+      {failed && <p role="alert" className="bv-admin-note">We couldn’t save that just now. Try again.</p>}
+      {data.open.length ? <ul className="bv-admin-problems">{data.open.map(item => <li key={item.id}>
+        <div><strong>{problemName(item)}</strong><span>{times(item.count)} · last seen {shortDay(item.last_seen)}</span></div>
+        <Button variant="secondary" disabled={marking != null} aria-label={`Looked into: ${problemName(item)}`} onClick={() => mark(item.id)}>Looked into</Button>
+      </li>)}</ul> : <p>No problems.</p>}
+      {data.looked_into.length > 0 && <><h3>Looked into</h3><ul className="bv-admin-problems">{data.looked_into.map(item => <li key={item.id}>
+        <div><strong>{problemName(item)}</strong><span>{times(item.count)} · deletes {shortDay(item.deletes_at)}</span></div></li>)}</ul></>}
+    </Section>
+  </>;
+}
+
 function Overview({ load }) {
   if (load.error) return <Failed retry={load.retry} />;
   if (!load.data) return <Waiting />;
@@ -103,12 +135,14 @@ export default function AdminPage({ notFound }) {
   const [days, setDays] = useState(30);
   const signedIn = !auth.isLoading && auth.isAuthenticated;
   const overview = useAdminLoad(getAdminOverview, "overview", signedIn);
+  const problems = useAdminLoad(getAdminProblems, "problems", signedIn && Boolean(overview.data));
   const metrics = useAdminLoad(() => getAdminMetrics(days), `metrics:${days}`, signedIn && Boolean(overview.data));
   const denied = !auth.isLoading && (!auth.isAuthenticated || [401, 403, 404].includes(overview.error?.status));
   useEffect(() => { if (denied) document.title = "Page not found · Bookvane"; }, [denied]);
   if (denied) return notFound;
   return <section className="bv-container bv-admin"><h1>Admin</h1>
     <Section id="overview" title="Overview"><Overview load={overview} /></Section>
+    {overview.data && <Problems load={problems} />}
     <div className="bv-admin-period" role="group">{PERIODS.map(value => <button key={value} type="button" className="bv-pill" aria-pressed={days === value} onClick={() => setDays(value)}>{value} days</button>)}</div>
     {overview.data ? <Metrics load={metrics} /> : overview.error ? null : <Waiting />}
   </section>;

@@ -1,4 +1,5 @@
 import { trackEvent } from "./events.js";
+import { watchOpening } from "../../problems.js";
 import { useRefCapture } from "./refCapture.js";
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
@@ -276,6 +277,7 @@ function AccountPrompt() {
 function RouteEffects() {
   const location = useLocation();
   const first = useRef(true);
+  useEffect(() => watchOpening(location.pathname), [location.pathname]);
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     if (!first.current) {

@@ -36,6 +36,7 @@ from routes import loans as loan_routes
 from routes import welcome as welcome_routes
 from routes import up_next
 from routes import genres
+from services import problems, real_visits
 
 from auth.auth import router as auth_router
 
@@ -142,6 +143,18 @@ SLOW_REQUEST_SECONDS = 2.0
 slow_logger = logging.getLogger("bookvane.slow")
 
 
+def _note_problem(request: Request, status: int) -> None:
+    """Counts a server error by the place it happened in, and saves problems that waited for the database. Health checks do neither:
+    they run all the time and must never wake the database."""
+    if request.url.path in ("/livez", "/health"):
+        return
+    if status >= 500 and real_visits.is_person(request.headers.get("user-agent"), request.client.host if request.client else None):
+        route = request.scope.get("route")
+        problems.record("server_error", problems.place_of(getattr(route, "path", "")))
+    else:
+        problems.save_soon()
+
+
 @app.middleware("http")
 async def log_slow_requests(request: Request, call_next):
     # One line per request slower than the threshold: method, path template, status, milliseconds. No ids, query or body.
@@ -153,6 +166,7 @@ async def log_slow_requests(request: Request, call_next):
         return response
     finally:
         elapsed = time.perf_counter() - started
+        _note_problem(request, status)
         if elapsed > SLOW_REQUEST_SECONDS:
             route = request.scope.get("route")
             slow_logger.warning("slow request %s %s %s %dms", request.method, getattr(route, "path", "unmatched"), status, elapsed * 1000)

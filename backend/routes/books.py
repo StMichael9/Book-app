@@ -8,7 +8,7 @@ from sqlalchemy.orm import joinedload, Session
 from database import get_db
 from models import Book, User, UserBook, UserBookStatus
 from schemas import BookSchema
-from services import catalogue_cache, combined_search, event_counts, google_books, search
+from services import catalogue_cache, combined_search, event_counts, google_books, problems, real_visits, search
 from rate_limit import limiter
 from auth.dependencies import get_current_user_optional
 from pydantic import BaseModel, ConfigDict
@@ -72,6 +72,8 @@ def get_books(
             background.add_task(event_counts.record_server_event, "search_run")
             if total == 0:
                 background.add_task(event_counts.record_server_event, "search_empty")
+                if real_visits.is_person(request.headers.get("user-agent"), request.client.host if request.client else None):
+                    problems.record("search_empty", "search")
 
     if cache_key is not None and (hit := catalogue_cache.get(cache_key)) is not None:
         count_search(hit.get("total", 1) if isinstance(hit, dict) else 1)

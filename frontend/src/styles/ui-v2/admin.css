@@ -16,5 +16,15 @@
 .bv-root .bv-admin-table :is(td, thead th:not(:first-child)) { text-align: right; font-variant-numeric: tabular-nums; }
 .bv-root .bv-admin-table--plain td { text-align: right; overflow-wrap: anywhere; }
 .bv-root .bv-admin-table--plain th[scope="row"] { color: var(--bv-muted); font-size: var(--bv-fs-helper); }
+.bv-root .bv-admin-note { margin: 0 0 var(--bv-space-3); color: var(--bv-muted); font-size: var(--bv-fs-helper); }
+.bv-root .bv-admin > .bv-admin-note { margin: var(--bv-space-6) 0 0; }
+.bv-root .bv-admin-section h3 { margin: var(--bv-space-6) 0 var(--bv-space-3); font-size: var(--bv-fs-body); }
+.bv-root .bv-admin-problems { list-style: none; margin: 0; padding: 0; border: 1px solid var(--bv-line); border-radius: var(--bv-radius-sheet); background: var(--bv-sheet); }
+.bv-root .bv-admin-problems li { display: flex; align-items: center; justify-content: space-between; gap: var(--bv-space-4); padding: var(--bv-space-3) var(--bv-space-4); border-bottom: 1px solid var(--bv-line); }
+.bv-root .bv-admin-problems li:last-child { border-bottom: 0; }
+.bv-root .bv-admin-problems li > div { min-width: 0; display: grid; gap: var(--bv-space-1); }
+.bv-root .bv-admin-problems strong { font-weight: 600; }
+.bv-root .bv-admin-problems span { color: var(--bv-muted); font-size: var(--bv-fs-helper); }
+.bv-root .bv-admin-problems .bv-button { flex: none; }
 .bv-root .bv-admin-waiting { display: grid; gap: 12px; }
 @media (max-width: 700px) { .bv-root .bv-admin-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bv-root .bv-admin-tile dd { font-size: 1.5rem; } }

@@ -105,7 +105,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
     api, admin_key = os.environ["BOOKVANE_API"].rstrip("/"), os.environ["ADMIN_API_KEY"]
-    headers = {"X-Admin-Key": admin_key}
+    headers = {"X-Admin-Key": admin_key, "Origin": "https://bookvane.me"}      # the live API refuses a write without the site as its origin
     session = requests.Session()
     result = check(api, args.limit, session)
     queued = None

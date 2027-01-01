@@ -228,7 +228,9 @@ def db_session(app_modules) -> Session:
     session.commit()
 
     # Discover chooses from an index of the catalogue kept in memory; here every commit may have changed the catalogue.
-    from services import pick_index
+    from services import pick_index, problems
+    problems._start = lambda _work: None       # no saving on another thread while a test counts statements; problem tests call save()
+    problems._held.clear()
     forget = lambda _session: pick_index.reset()
     forget(session)
     event.listen(session, "after_commit", forget)
