@@ -63,6 +63,9 @@ async def app_lifespan(_app):
                     ImportWorkflow(maintenance).cleanup()
         except SQLAlchemyError:
             logging.getLogger(__name__).warning("Import staging cleanup deferred; next import activity can retry.")
+    if settings.catalogue_worker_enabled:                  # off in tests, like the worker below
+        from services import pick_index
+        pick_index.refresh_in_background()                 # the server starts at once; a reader who is first waits for this build
     worker = None
     if settings.catalogue_worker_enabled:
         from services.catalogue_queue import run_worker
