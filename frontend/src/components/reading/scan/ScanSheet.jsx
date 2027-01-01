@@ -89,10 +89,11 @@ export default function ScanSheet({ open, onClose, camera: wantCamera, initialIs
     if (counted.current || !open || !wantCamera) return;
     counted.current = true; trackEvent("scan_opened");
   }, [open, wantCamera]);
-  // Eight seconds of the camera running with nothing read: offer the tips.
+  // Eight seconds of the camera running with nothing read: offer the tips. Counted only before the first read: a pause after a book was
+  // read is not giving up.
   useEffect(() => {
     if (camera !== "on") return undefined;
-    const timer = setTimeout(() => { setTrouble(true); trackEvent("scan_timeout"); }, TROUBLE_MS);
+    const timer = setTimeout(() => { setTrouble(true); if (!idleStamp) trackEvent("scan_timeout"); }, TROUBLE_MS);
     return () => clearTimeout(timer);
   }, [camera, idleStamp]);
   useEffect(() => {
