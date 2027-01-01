@@ -6,7 +6,7 @@ import "../../styles/ui-v2/admin.css";
 
 const PERIODS = [7, 30, 90];
 const SOURCES = [["tt", "TikTok"], ["ig", "Instagram"], ["rd", "Reddit"], ["ph", "Product Hunt"], ["yt", "YouTube"], ["x", "X"], ["club", "Clubs"], ["share", "Shares"], ["email", "Email"], ["loan", "Loans"]];
-const SCAN_ROWS = [["scan_timeout", "Gave up after 8 seconds"], ["scan_non_isbn", "Barcode wasn’t an ISBN"], ["scan_typed", "Typed the ISBN instead"], ["scan_engine_native", "Read by the phone’s own reader"],
+const SCAN_ROWS = [["scan_timeout", "No book read in the first 8 seconds"], ["scan_non_isbn", "Barcode wasn’t an ISBN"], ["scan_typed", "Typed the ISBN instead"], ["scan_engine_native", "Read by the phone’s own reader"],
   ["scan_engine_wasm", "Read by the built-in reader"], ["scan_snap_isbn", "Snapped an ISBN"], ["scan_snap_cover", "Snapped a cover"], ["scan_library_code", "Library sticker seen"]];
 
 const number = value => new Intl.NumberFormat("en-US").format(Number(value) || 0);

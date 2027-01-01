@@ -227,6 +227,78 @@ def test_tier_4_is_skipped_when_google_is_off(world, ol, monkeypatch):
     assert resolve(world.db, title="Orphan X", author="Gregg Hurwitz").work is None
 
 
+# --- a barcode Open Library does not know --------------------------------------------------------------------------
+
+SEARCH = {"/search.json": {"docs": [doc("/works/OL77W")]}, "/works/OL77W.json": work_json(description=None)}
+
+
+def test_an_isbn_open_library_does_not_know_is_named_by_google_and_found_in_open_library(world, ol, google):
+    from services.catalogue_resolver import resolve
+    google.items = [volume()]
+    ol.routes = SEARCH
+    result = resolve(world.db, isbn=ISBN)
+    assert result.work["source_id"] == "/works/OL77W" and result.work["title"] == "Orphan X"
+    assert result.confidence == "title_author" and MARK not in str(result.work)
+    assert [call["params"]["q"] for call in google.calls] == [f"isbn:{ISBN}"]
+
+
+def test_the_book_google_names_is_found_in_our_own_catalogue_first(world, ol, google):
+    from services.catalogue_resolver import resolve
+    models = world.models
+    book = models.Book(title="Held Under Another Edition", source_id="/works/OL90077W", added_via="reader_backfill")
+    book.authors.append(models.Author(name="Hannah Held", source_id="/authors/OL90007A"))
+    world.db.add(book)
+    world.db.commit()
+    google.items = [volume(title="Held under another edition", authors=["Hannah Held"])]
+    assert resolve(world.db, isbn=ISBN).book_id == book.id
+    assert [path for path, _ in ol.calls] == [f"/isbn/{ISBN}.json"]          # no Open Library search was needed
+
+
+@pytest.mark.parametrize("item", [
+    volume(industryIdentifiers=[{"type": "ISBN_13", "identifier": "9781861972712"}]),   # some other book's barcode
+    volume(industryIdentifiers=[]), volume(authors=[]), volume(title=" "), volume(title="A Different Book")])
+def test_a_google_answer_that_does_not_settle_the_book_finds_nothing(world, ol, google, item):
+    from services.catalogue_resolver import resolve
+    google.items = [item]
+    ol.routes = SEARCH
+    found = resolve(world.db, isbn=ISBN)
+    assert found.work is None and found.book_id is None
+
+
+def test_an_isbn10_from_google_names_the_same_barcode(world, ol, google):
+    from services.catalogue_resolver import resolve
+    google.items = [volume(industryIdentifiers=[{"type": "ISBN_10", "identifier": "0306406152"}])]
+    ol.routes = SEARCH
+    assert resolve(world.db, isbn=ISBN).work["source_id"] == "/works/OL77W"
+
+
+def test_google_is_not_asked_when_open_library_knows_the_isbn_or_when_it_is_off(world, ol, google, monkeypatch):
+    from services import google_books
+    from services.catalogue_resolver import resolve
+    google.forbidden = True
+    ol.routes = {f"/isbn/{ISBN}.json": {"key": "/books/OL77M", "works": [{"key": "/works/OL77W"}]}, "/works/OL77W.json": work_json(),
+                 "/authors/OL90001A.json": {"name": "Gregg Hurwitz"}}
+    assert resolve(world.db, isbn=ISBN).confidence == "isbn"
+    monkeypatch.setattr(google_books.settings, "google_books_enabled", False)
+    ol.routes = SEARCH
+    assert resolve(world.db, isbn=ISBN).work is None
+
+
+def test_an_untitled_scan_gets_its_book_and_nothing_from_google_is_stored(world, ol, google):
+    from services import catalogue_queue as q
+    google.items = [volume(title="Orphan X", subtitle=MARK, publisher=MARK)]
+    ol.routes = SEARCH
+    entry = world.make_entry(world.make_user(), title=f"ISBN {ISBN}", author=None, private_catalogue={"isbn": ISBN})
+    lookup = q.enqueue(world.db, isbn=ISBN, title=f"ISBN {ISBN}", author=None, user_book_id=entry.id)
+    world.db.commit()
+    assert q.process(world.db, lookup) == "done"
+    world.db.commit()
+    world.db.refresh(entry)
+    assert entry.book_id == lookup.result_book_id and world.db.get(world.models.Book, entry.book_id).title == "Orphan X"
+    for table in TABLES:
+        assert world.db.scalar(text(f"SELECT count(*) FROM {table} t WHERE t::text LIKE :m"), {"m": f"%{MARK}%"}) == 0, table
+
+
 # --- nothing from Google is ever stored --------------------------------------------------------------------------
 
 TABLES = ("books", "authors", "editions", "edition_isbns", "user_books", "catalogue_lookups", "catalogue_lookup_waiters",

@@ -1,7 +1,8 @@
 """Google Books, used live and never stored.
 
-Two uses only: (a) turn a title and author into an ISBN when Open Library finds nothing (the ISBN then goes back into
-the Open Library lookup), and (b) supply a description when Open Library has none. Descriptions are shown unaltered
+Three uses only: (a) turn a title and author into an ISBN when Open Library finds nothing (the ISBN then goes back into
+the Open Library lookup), (b) turn an ISBN Open Library does not know into a title and author (which are then looked up in our
+catalogue and in Open Library), and (c) supply a description when Open Library has none. Descriptions are shown unaltered
 (HTML turned into plain text, never shortened) with a link to the volume's Google Books page. Results live in a small
 in-memory cache only; nothing from Google is ever written to the database.
 """
@@ -125,6 +126,20 @@ def isbn_for(title: str, author: str) -> str | None:
             if isinstance(identifier, dict) and identifier.get("type") == "ISBN_13":
                 if isbn := clean.isbn13(identifier.get("identifier")):
                     return isbn
+    return None
+
+
+def title_for(isbn: str) -> tuple[str, str] | None:
+    """(title, first author) of the volume that carries exactly this ISBN-13, or None. Only ever used to find the same book in our
+    catalogue or in Open Library: never shown and never stored."""
+    for item in _items(isbn, None, None, "title,authors,industryIdentifiers"):
+        values = [i.get("identifier") for i in item.get("industryIdentifiers") or [] if isinstance(i, dict)]
+        if isbn not in {clean.isbn13(value) or clean.isbn10_to_13(value) for value in values if isinstance(value, str)}:
+            continue
+        title = clean._text(item.get("title"))
+        author = next((name for a in item.get("authors") or [] if (name := clean._text(a, 225))), None)
+        if title and author:
+            return title, author
     return None
 
 
