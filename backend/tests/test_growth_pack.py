@@ -514,12 +514,9 @@ def test_the_approved_welcome_copy_paths_reply_line_and_footer(growth):
         assert "/switch" not in parts["text"] and "lend" not in parts["text"].lower()
 
 
-def test_the_sender_is_michael_at_bookvane_on_the_reset_address_with_replies_to_support(growth, monkeypatch):
+def test_emails_come_from_saint_at_hello_never_the_reset_address():
     from services import welcome
-    monkeypatch.setattr(growth.settings, "password_reset_from", "Bookvane <hello@bookvane.me>")
-    assert welcome.sender() == "Michael at Bookvane <hello@bookvane.me>" and welcome.REPLY_TO == "support@bookvane.me"
-    monkeypatch.setattr(growth.settings, "password_reset_from", "hello@bookvane.me")
-    assert welcome.sender() == "Michael at Bookvane <hello@bookvane.me>"
+    assert welcome.SENDER == "Saint at Bookvane <hello@bookvane.me>" and welcome.REPLY_TO == "support@bookvane.me"
 
 
 def test_each_email_has_one_link_plain_text_html_and_an_unsubscribe_header(growth):
@@ -587,7 +584,7 @@ def test_the_send_endpoint_needs_the_service_key_and_a_configured_mailer(growth,
     response = growth.client.post("/admin/send-welcome", headers={"x-admin-key": "service-key-123"})
     assert response.status_code == 200 and response.json()["sent"] >= 1
     mine = [kwargs for url, kwargs in posts if kwargs["json"]["to"] == [person.email]]
-    assert len(mine) == 1 and mine[0]["json"]["from"] == "Michael at Bookvane <hello@example.com>" and "List-Unsubscribe" in mine[0]["json"]["headers"]
+    assert len(mine) == 1 and mine[0]["json"]["from"] == "Saint at Bookvane <hello@bookvane.me>" and "List-Unsubscribe" in mine[0]["json"]["headers"]
     assert mine[0]["json"]["reply_to"] == "support@bookvane.me"
     assert growth.client.post("/admin/send-welcome?limit=201", headers={"x-admin-key": "service-key-123"}).status_code == 422
 
