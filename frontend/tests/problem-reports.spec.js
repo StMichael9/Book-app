@@ -47,3 +47,22 @@ test("leaving a page before two seconds are over counts nothing for it", async (
   await settle(page);
   expect(app.reports).toEqual([]);
 });
+
+const busySection = () => { const busy = document.createElement("section"); busy.setAttribute("aria-busy", "true"); busy.style.cssText = "position:fixed;top:0;height:40px;width:40px"; document.getElementById("bv-main").append(busy); };
+
+test("once the reader uses a page that is showing, what loads after that is not a slow opening", async ({ page, app }) => {
+  await page.goto("/privacy");
+  await page.getByRole("heading", { name: "Your privacy" }).click();
+  await page.evaluate(busySection);
+  await settle(page);
+  expect(app.reports).toEqual([]);
+});
+
+test("tapping a page that is still loading does not hide a slow opening", async ({ page, app }) => {
+  app.delay = 6000;
+  await page.goto("/browse");
+  await page.locator("#bv-main .bvb-blank, #bv-main .bvb-loading, #bv-main .bv-skeleton").first().waitFor();
+  await page.mouse.click(200, 400);
+  await expect.poll(() => app.reports.length, { timeout: 15_000 }).toBe(1);
+  expect(app.reports[0].kind).toBe("slow");
+});

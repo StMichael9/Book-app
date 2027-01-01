@@ -595,7 +595,7 @@ test("the privacy and data pages are short bullets, with the plain backup lines 
   await expect(page.getByText("Deleted data can stay in our backups for a limited time.")).toBeVisible();
   await expect(page.getByText("Only you can see your library.")).toBeVisible();
   await expect(page.getByRole("link", { name: "support@bookvane.me" })).toHaveAttribute("href", "mailto:support@bookvane.me");
-  await expect(page.getByText(/\d+ days/)).toHaveCount(0);
+  await expect(page.getByText(/backups?[^.]*\d+ days|\d+ days[^.]*backup/i)).toHaveCount(0); // the backup line promises no number; the problem list's 30 days is ours
   expect((await page.locator("main").innerText()).match(/operator|onboarding channel/i)).toBeNull();
 });
 

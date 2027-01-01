@@ -43,20 +43,27 @@ function stillLoading() {
 let opened = false;
 
 // Called when a page opens: two seconds later (from the start of the visit for the first page) it is either showing or counted as slow.
+// Once the reader uses a page that is showing, it has opened: what loads after that is their own doing, such as an import they started.
 // A tab in the background, or a reader without internet, says nothing about our speed and is left out. Returns a way to stop.
 export function watchOpening(pathname) {
   const place = placeOf(pathname), elapsed = opened ? 0 : performance.now();
   const startedHidden = !opened && performance.getEntriesByType?.("visibility-state").some(entry => entry.name === "hidden");
   opened = true;
   if (startedHidden || document.visibilityState === "hidden") return () => {};
-  let hidden = false;
-  const onHide = () => { hidden = true; };
-  document.addEventListener("visibilitychange", onHide);
+  const USES = ["pointerdown", "keydown", "change"];
+  const stop = () => {
+    clearTimeout(timer);
+    document.removeEventListener("visibilitychange", stop);
+    for (const use of USES) document.removeEventListener(use, onUse, true);
+  };
+  const onUse = () => { if (!stillLoading()) stop(); };
   const timer = setTimeout(() => {
-    document.removeEventListener("visibilitychange", onHide);
-    if (!hidden && navigator.onLine !== false && (elapsed > SLOW_AFTER || stillLoading())) reportProblem("slow", place);
+    stop();
+    if (navigator.onLine !== false && (elapsed > SLOW_AFTER || stillLoading())) reportProblem("slow", place);
   }, Math.max(0, SLOW_AFTER - elapsed));
-  return () => { clearTimeout(timer); document.removeEventListener("visibilitychange", onHide); };
+  document.addEventListener("visibilitychange", stop);
+  for (const use of USES) document.addEventListener(use, onUse, true);
+  return stop;
 }
 
 export function installProblemReports() {
