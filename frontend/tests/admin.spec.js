@@ -13,9 +13,13 @@ const metrics = days => ({ days, since: "2026-10-01", counts: [], totals: { scan
   billing: { active_subscriptions: { patron: 3, club_plus: 2 }, past_due: 0, cancelling: 0, mrr_minor_units: { usd: 123400 } },
   new_accounts: 40 * (days / 30), new_accounts_with_3_saves_in_7_days: 10 });
 
+const ago = days => new Date(Date.now() - days * 86_400_000).toISOString();
+const PROBLEMS = { first_books: { today: 1, last_7_days: 3 }, looked_into: [{ id: 9, kind: "crash", place: "club", count: 1, last_seen: ago(3), deletes_at: ago(-5) }],
+  open: [{ id: 1, kind: "save_failed", place: "my_books", count: 3, last_seen: ago(0) }, { id: 2, kind: "search_empty", place: "search", count: 1, last_seen: ago(4) }] };
+
 const test = base.extend({
   app: [async ({ page, baseURL }, provide) => {
-    const state = { requests: [], errors: [], role: "admin", overviewStatus: null, metricsFailOnce: false, delay: 0 };
+    const state = { requests: [], errors: [], role: "admin", overviewStatus: null, metricsFailOnce: false, delay: 0, problems: PROBLEMS, problemsFail: false, markFails: false };
     page.on("pageerror", error => state.errors.push(error.message));
     await page.route("**/*", async route => {
       const url = new URL(route.request().url()), method = route.request().method();
@@ -36,6 +40,13 @@ const test = base.extend({
         if (state.delay) await new Promise(done => setTimeout(done, state.delay));
         if (state.role !== "admin") return reply(403, { detail: "Not allowed" });
         return state.overviewStatus ? reply(state.overviewStatus, { detail: "down" }) : reply(200, OVERVIEW);
+      }
+      if (path === "/admin/problems") return state.problemsFail ? reply(500, { detail: "down" }) : reply(200, state.problems);
+      if (/^\/admin\/problems\/\d+\/looked-into$/.test(path)) {
+        if (state.markFails) return reply(500, { detail: "down" });
+        const id = Number(path.split("/")[3]), item = state.problems.open.find(row => row.id === id);
+        state.problems = { ...state.problems, open: state.problems.open.filter(row => row.id !== id), looked_into: [{ ...item, deletes_at: ago(-7) }, ...state.problems.looked_into] };
+        return route.fulfill({ status: 204, body: "" });
       }
       if (path === "/admin/metrics") {
         if (state.metricsFailOnce) { state.metricsFailOnce = false; return reply(500, { detail: "down" }); }
@@ -60,7 +71,7 @@ test("an admin sees the Overview tiles first, then the period switch over the me
   await expect(tile("Monthly revenue").first().locator("dd")).toHaveText("$1,234.00");
   // Overview, then the switch, then the sections (document order).
   const order = await page.locator("main h2, .bv-admin-period").evaluateAll(nodes => nodes.map(node => node.matches(".bv-admin-period") ? "switch" : node.textContent));
-  expect(order).toEqual(["Overview", "switch", "Readers", "Where readers come from", "Scanning", "Imports", "Catalogue", "Money"]);
+  expect(order).toEqual(["Overview", "Problems", "switch", "Readers", "Where readers come from", "Scanning", "Imports", "Catalogue", "Money"]);
   await expect(page.getByRole("button", { name: "30 days" })).toHaveAttribute("aria-pressed", "true");
 });
 
@@ -157,4 +168,35 @@ test("admin screenshots", async ({ page }) => {
       await page.screenshot({ path: `${dir}/admin-${width}-${theme}.png`, fullPage: true });
     }
   }
+});
+
+test("the problem list names each problem once, and Looked into moves it to the second list", async ({ page, app }) => {
+  await page.goto("/admin");
+  const list = page.getByRole("region", { name: "Problems" }), rows = list.getByRole("listitem");
+  await expect(page.getByText("New readers who added a first book: 1 today, 3 in the last 7 days")).toBeVisible();
+  await expect(rows.nth(0)).toContainText("Save failed · My Books");
+  await expect(rows.nth(0)).toContainText("3 times · last seen today");
+  await expect(rows.nth(1)).toContainText("Search found nothing");
+  await expect(rows.nth(1)).toContainText("1 time · last seen ");
+  await expect(rows.nth(2)).toContainText("Page crashed · Club");
+  await expect(rows.nth(2)).toContainText("deletes ");
+  app.markFails = true;
+  await list.getByRole("button", { name: "Looked into: Save failed · My Books" }).click();
+  await expect(list.getByRole("alert")).toHaveText("We couldn’t save that just now. Try again.");
+  app.markFails = false;
+  await list.getByRole("button", { name: "Looked into: Save failed · My Books" }).click();
+  await expect(list.getByRole("button")).toHaveCount(1);
+  await expect(rows.nth(1)).toContainText("Save failed · My Books");
+  await expect(rows.nth(1)).toContainText("deletes ");
+  await expect(list.getByRole("alert")).toHaveCount(0);
+});
+
+test("no problems reads as one calm line, and a list that fails to load can be asked for again", async ({ page, app }) => {
+  app.problems = { ...PROBLEMS, open: [], looked_into: [] };
+  app.problemsFail = true;
+  await page.goto("/admin");
+  await expect(page.getByText("We couldn’t load this just now.")).toBeVisible();
+  app.problemsFail = false;
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByText("No problems.", { exact: true })).toBeVisible();
 });

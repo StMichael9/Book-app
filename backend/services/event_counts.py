@@ -66,15 +66,20 @@ def clean_ref(value) -> str:
     return value if isinstance(value, str) and value in REFS else ""
 
 
-def parse_event(raw: bytes) -> tuple[str, str, str, str, int] | None:
-    """The (name, src, placement, ref, n) of a valid client event, else None. Accepts JSON sent as text/plain too.
-    An unknown ref counts as none. `n` is 1 except for scan_added, which carries 1 to 100 books and is refused outside that."""
+def read_body(raw: bytes):
+    """The JSON of a small body, else None."""
     if not raw or len(raw) > MAX_BODY_BYTES:
         return None
     try:
-        body = json.loads(raw)
+        return json.loads(raw)
     except (ValueError, UnicodeDecodeError):
         return None
+
+
+def parse_event(raw: bytes) -> tuple[str, str, str, str, int] | None:
+    """The (name, src, placement, ref, n) of a valid client event, else None. Accepts JSON sent as text/plain too.
+    An unknown ref counts as none. `n` is 1 except for scan_added, which carries 1 to 100 books and is refused outside that."""
+    body = read_body(raw)
     if not isinstance(body, dict) or body.get("name") not in CLIENT_NAMES:
         return None
     src, placement = body.get("src", ""), body.get("placement", "")

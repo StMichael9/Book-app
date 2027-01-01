@@ -1002,6 +1002,30 @@ class EventCount(Base):
     count: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
 
 
+class Problem(Base):
+    """One kind of problem in one place, never per reader. See services/problems.py."""
+    __tablename__ = 'problems'
+    __table_args__ = (UniqueConstraint('kind', 'place', name='uq_problem_kind_place'),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    place: Mapped[str] = mapped_column(String(20), nullable=False)
+    first_seen: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    last_seen: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    opened_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)     # when it last became new
+    looked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    told_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)  # when the morning email named it
+
+
+class ProblemDay(Base):
+    """How often a problem happened on one day."""
+    __tablename__ = 'problem_days'
+
+    problem_id: Mapped[int] = mapped_column(ForeignKey('problems.id', ondelete='CASCADE'), primary_key=True)
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
+    count: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
 # Keep ORM metadata aligned with the search/index migration so fresh schema
 # creation in disposable tests matches Alembic-managed environments.
 Index("ix_books_title_trgm", Book.title, postgresql_using="gin", postgresql_ops={"title": "gin_trgm_ops"})

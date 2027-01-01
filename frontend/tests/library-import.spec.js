@@ -24,6 +24,7 @@ const test = base.extend({
       state.requests.push({ path, method, body, receivedAt: Date.now() });
       const reply = json => route.fulfill({ status: 200, json });
       if (path === "/auth/refresh") return reply({});
+      if (path === "/events" && body?.kind === "save_failed") return route.fulfill({ status: 204 }); // a slow opening stays an error: an upload is not one
       if (path === "/me/reading-capabilities") return reply({ enabled: true, writable: true, contract_version: 1,
         features: { reading_actions: true, library_import: state.enabled } });
       if (path === "/me/library") return reply({ items: [], counts: { all: 0, own: 0, want: 0 }, total: 0, next_cursor: null });

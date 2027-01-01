@@ -6,10 +6,12 @@ import App from "./components/ui-v2/BookvaneApp.jsx";
 import { AuthProvider } from "./hooks/AuthContext.jsx";
 import { UserBooksProvider } from "./hooks/UserBooksContext.jsx";
 import { installAnalytics, startObservability } from "./observability.js";
+import { installProblemReports } from "./problems.js";
 
 // Both are no-ops unless their keys were set for this build.
 startObservability().catch(() => {});
 installAnalytics();
+installProblemReports();
 
 // The static summary in index.html is for crawlers that do not run JavaScript.
 document.getElementById("static-landing")?.remove();
