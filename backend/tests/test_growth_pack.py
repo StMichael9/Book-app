@@ -592,6 +592,26 @@ def test_the_send_endpoint_needs_the_service_key_and_a_configured_mailer(growth,
     assert growth.client.post("/admin/send-welcome?limit=201", headers={"x-admin-key": "service-key-123"}).status_code == 422
 
 
+def test_a_repeated_send_carries_the_same_key_so_nobody_is_mailed_twice(growth, monkeypatch):
+    from services import welcome
+    for name, value in (("resend_api_key", "k"), ("password_reset_from", "hello@example.com")):
+        monkeypatch.setattr(growth.settings, name, value)
+    keys = []
+    monkeypatch.setattr(welcome.httpx, "post", lambda url, **kwargs: keys.append(kwargs["headers"]["Idempotency-Key"])
+                        or type("Reply", (), {"raise_for_status": lambda self: None})())
+    reader = uuid.uuid4()
+    for to, step in (("a@example.com", 1), ("a@example.com", 1), ("a@example.com", 2), ("b@example.com", 1)):
+        welcome.send_email(to, welcome.build_email(step, reader))
+    assert keys[0] == keys[1] and len(set(keys)) == 3 and not [k for k in keys if "example" in k or len(k) > 256]
+
+
+@pytest.mark.parametrize("name", ["welcome-emails", "plan-emails"])
+def test_a_daily_email_job_fails_visibly_when_the_call_or_any_email_fails(name):
+    workflow = yaml.safe_load((ROOT / ".github" / "workflows" / f"{name}.yml").read_text(encoding="utf-8"))
+    script = workflow["jobs"]["send"]["steps"][0]["run"]
+    assert script.startswith("set -euo pipefail") and ".failed == 0" in script and script.index("curl") < script.index(".failed == 0")
+
+
 def test_the_daily_job_is_off_unless_the_variable_is_on_and_a_manual_run_is_off_too():
     workflow = yaml.safe_load((ROOT / ".github" / "workflows" / "welcome-emails.yml").read_text(encoding="utf-8"))
     job = workflow["jobs"]["send"]
