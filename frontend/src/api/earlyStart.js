@@ -2,6 +2,7 @@ import { asSpeculative } from "./client.js";
 import { likelySignedIn } from "./bookCache.js";
 import { getBookById, getBooks, getDiscover } from "./books.js";
 import { getUpNext } from "./home.js";
+import { getForYou } from "./taste.js";
 import { getProfile, getStats } from "./profile.js";
 import { getLibraryPage, getReadingCapabilities, getReadingHome, getReadingWorkspace, lookupLibraryBooks } from "./reading.js";
 import { startEarlyRequest } from "./requestCache.js";
@@ -43,6 +44,7 @@ export function startEarly(generation, { pathname = window.location.pathname, se
     go(keys.shelf, loadHomeShelf);
     go(keys.stats, () => getStats());
     go(keys.pins, getUpNext);
+    go(`for-you:${generation}`, () => getForYou(20)); // the key ForYou.jsx uses
   } else if (path === "/my-books") {
     // Coming back from a book restores a longer list under another key; that case asks for itself.
     if (Number(window.history.state?.usr?.libraryLoaded) > PAGE_SIZE) return true;
