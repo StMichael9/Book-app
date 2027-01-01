@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import html
+import json
 import uuid
 from email.utils import formataddr, parseaddr
 from datetime import datetime, timedelta, timezone
@@ -100,10 +101,13 @@ def send_email(to: str, parts: dict) -> None:
     """One message through Resend, as the password-reset email is sent. Raises on failure."""
     if not all((settings.resend_api_key, settings.password_reset_from, settings.frontend_base_url)):
         raise NotConfigured("Email is not configured")
+    message = {"from": sender(), "reply_to": REPLY_TO, "to": [to], **parts}
+    # Resend sends one message per key for 24 hours, so a run that is cut short and repeated can't mail anyone twice.
+    once = hashlib.sha256(json.dumps(message, sort_keys=True).encode("utf-8")).hexdigest()
     response = httpx.post(
         "https://api.resend.com/emails",
-        headers={"Authorization": f"Bearer {settings.resend_api_key}"},
-        json={"from": sender(), "reply_to": REPLY_TO, "to": [to], **parts},
+        headers={"Authorization": f"Bearer {settings.resend_api_key}", "Idempotency-Key": once},
+        json=message,
         timeout=10,
     )
     response.raise_for_status()
