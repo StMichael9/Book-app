@@ -6,7 +6,7 @@ that is more than LATE_DAYS overdue (a long pause in the schedule) are skipped w
 
 The wording below is the growth lead's edited copy, approved by Michael (.local-dev/growth/landing-review.md, "Welcome emails").
 
-Mail goes through the existing Resend sender settings (`RESEND_API_KEY`, `PASSWORD_RESET_FROM`). Tests replace `send_email`.
+Mail goes through Resend (`RESEND_API_KEY`) from SENDER, on the domain the password-reset emails already use. Tests replace `send_email`.
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import hmac
 import html
 import json
 import uuid
-from email.utils import formataddr, parseaddr
+from email.utils import formataddr
 from datetime import datetime, timedelta, timezone
 
 import httpx
@@ -42,7 +42,7 @@ COPY = (
      "share it.", "Make a list", "/my-books"),
 )
 REPLY_LINE = "Reply if something isn’t working."      # day 0 only: replies reach the support inbox
-SENDER_NAME = "Michael at Bookvane"
+SENDER = formataddr(("Saint at Bookvane", "hello@bookvane.me"))      # the founder's name on Bookvane; password resets keep their own address
 REPLY_TO = "support@bookvane.me"
 
 
@@ -92,16 +92,11 @@ def build_email(step: int, user_id: uuid.UUID) -> dict:
             "headers": {"List-Unsubscribe": f"<{opt_out}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}}
 
 
-def sender() -> str:
-    """"Michael at Bookvane" on the address (and so the domain) of the existing password-reset sender."""
-    return formataddr((SENDER_NAME, parseaddr(settings.password_reset_from or "")[1]))
-
-
 def send_email(to: str, parts: dict) -> None:
     """One message through Resend, as the password-reset email is sent. Raises on failure."""
     if not all((settings.resend_api_key, settings.password_reset_from, settings.frontend_base_url)):
         raise NotConfigured("Email is not configured")
-    message = {"from": sender(), "reply_to": REPLY_TO, "to": [to], **parts}
+    message = {"from": SENDER, "reply_to": REPLY_TO, "to": [to], **parts}
     # Resend sends one message per key for 24 hours, so a run that is cut short and repeated can't mail anyone twice.
     once = hashlib.sha256(json.dumps(message, sort_keys=True).encode("utf-8")).hexdigest()
     response = httpx.post(
