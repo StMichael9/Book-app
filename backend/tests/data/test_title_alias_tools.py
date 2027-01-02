@@ -164,6 +164,8 @@ def test_german_titles_come_from_german_editions_only_and_leave_out_what_nobody_
         edition("/works/OL1W", "Die Mitternachtsbibliothek", ["ger"]),
         edition("/works/OL1W", "Die Mitternachtsbibliothek: Roman", ["ger"]),
         edition("/works/OL1W", "Die Mitternachtsbibliothek (German Edition)", ["ger"]),
+        edition("/works/OL1W", "Die Mitternachtsbibliothek. Sonderausgabe.", ["ger"]),
+        edition("/works/OL1W", "Gesammelte Werke", ["ger"]),
         edition("/works/OL1W", "The Midnight Library", ["ger"]),                     # folds to the work's own title
         edition("/works/OL1W", "La biblioteca de la medianoche", ["spa"]),
         edition("/works/OL1W", "Mixed", ["eng", "ger"]),

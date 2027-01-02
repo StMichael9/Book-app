@@ -24,9 +24,9 @@ MAX_PER_WORK = 3
 MAX_TITLE_CHARS = 500
 LANGUAGES = ("eng", "ger")
 # What publishers add to a German title that nobody types: "(German Edition)", "[Taschenbuch]", ": Roman".
-_GERMAN_TAIL = re.compile(r"\s*(?:[(\[][^)\]]*(?:edition|ausgabe|auflage|taschenbuch|hardcover|gebunden|roman|band|bd\.)[^)\]]*[)\]]|[:.,-]\s*(?:ein\s+)?roman)\s*$", re.I)
-# A book about the book, not the book.
-_GERMAN_DERIVATIVE = re.compile(r"\b(?:zusammenfassung|lektüreschlüssel|königs erläuterungen|interpretationen?|erläuterungen|unterrichtsmaterial|arbeitsheft|lehrerheft|hörbuch)\b", re.I)
+_GERMAN_TAIL = re.compile(r"\s*(?:[(\[][^)\]]*(?:edition|ausgabe|auflage|taschenbuch|hardcover|gebunden|roman|band|bd\.)[^)\]]*[)\]]|[:.,-]\s*(?:(?:ein\s+)?roman|sonderausgabe))[.\s]*$", re.I)
+# A book about the book, or a collection with it inside, not the book.
+_GERMAN_DERIVATIVE = re.compile(r"\b(?:zusammenfassung|lektüreschlüssel|königs erläuterungen|interpretationen?|erläuterungen|unterrichtsmaterial|arbeitsheft|lehrerheft|hörbuch|(?:gesammelte|sämtliche|ausgewählte)\s+\w+|gesamtausgabe|sammelband)\b", re.I)
 
 
 def _read_works(path: Path) -> dict[str, str | None]:
