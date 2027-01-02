@@ -24,7 +24,7 @@ const test = base.extend({
       state.requests.push({ path, method, body, receivedAt: Date.now() });
       const reply = json => route.fulfill({ status: 200, json });
       if (path === "/auth/refresh") return reply({});
-      if (path === "/events" && body?.kind === "save_failed") return route.fulfill({ status: 204 }); // a slow opening stays an error: an upload is not one
+      if (path === "/events" && body?.name === "problem") return route.fulfill({ status: 204 }); // the admin page's problem list; a busy test computer really can open a page slowly (problem-reports.spec.js covers when)
       if (path === "/me/reading-capabilities") return reply({ enabled: true, writable: true, contract_version: 1,
         features: { reading_actions: true, library_import: state.enabled } });
       if (path === "/me/library") return reply({ items: [], counts: { all: 0, own: 0, want: 0 }, total: 0, next_cursor: null });
@@ -601,9 +601,11 @@ test("a long file takes several advance calls, and the count follows each one", 
   const total = 2000, steps = [300, 700, 1100, 1500, 1900, 2000].map(cursor => ({ phase: "analyzing", row_count: total, analyze_cursor: cursor }));
   app.analyzeSteps = [...steps, { phase: "preview_ready" }];
   await page.goto("/my-books/import");
+  // Every count the page shows, as it shows it: looking now and then can miss a step.
+  await page.evaluate(() => { window.__counts = []; new MutationObserver(() => { const text = document.querySelector("main [role=status]")?.textContent.match(/Found (\d+) of 2000 books/)?.[1]; if (text && window.__counts.at(-1) !== text) window.__counts.push(text); }).observe(document.body, { childList: true, subtree: true, characterData: true }); });
   await page.getByLabel("Choose your export file", { exact: false }).setInputFiles(csv());
-  for (const cursor of [300, 1100, 1900]) await expect(page.locator("main").getByRole("status")).toContainText(`Found ${cursor} of 2000 books`, { timeout: 15000 });
-  await expect(page.getByRole("heading", { name: "Ready to add your books", exact: true })).toBeVisible({ timeout: 15000 });
+  await expect(page.getByRole("heading", { name: "Ready to add your books", exact: true })).toBeVisible({ timeout: 30_000 });
+  expect((await page.evaluate(() => window.__counts)).filter(count => count !== "0")).toEqual(["300", "700", "1100", "1500", "1900", "2000"]);
   expect(app.advanceCalls).toBe(7);
   await expect(page.locator(".bv-import-summary")).toContainText("2000 books in your file");
 });

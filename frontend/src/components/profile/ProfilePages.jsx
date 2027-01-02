@@ -35,9 +35,10 @@ export function ProfileHubPage() {
   const { profile, loading, failed, reload } = useProfile();
   const lists = useLoad(getLists);
   const feed = useBookcaseFeed(getBookcase);
-  if (failed) return <section className="bv-container"><div className="bv-profile"><OwnMenuBar /><Failed retry={reload}>We couldn’t load your profile.</Failed></div></section>;
-  if (loading || !profile?.reading_since) return <section className="bv-container"><ProfileSkeleton own colour={profile?.avatar_color} /></section>;
-  return <section className="bv-container"><ProfileScreen own person={profile} handle={profile.handle} counts={countsOf(profile, lists.data)} readingNow={readingNowOf(profile)}
+  const [menuOpen, setMenuOpen] = useState(false); // opened while the page was still loading: it stays open when the page is there
+  if (failed) return <section className="bv-container"><div className="bv-profile"><OwnMenuBar open={menuOpen} setOpen={setMenuOpen} /><Failed retry={reload}>We couldn’t load your profile.</Failed></div></section>;
+  if (loading || !profile?.reading_since) return <section className="bv-container"><ProfileSkeleton own colour={profile?.avatar_color} menuOpen={menuOpen} setMenuOpen={setMenuOpen} /></section>;
+  return <section className="bv-container"><ProfileScreen own menuOpen={menuOpen} person={profile} handle={profile.handle} counts={countsOf(profile, lists.data)} readingNow={readingNowOf(profile)}
     lists={Array.isArray(lists.data) ? lists.data : undefined} listLink={item => `/profile/lists/${item.id}`} bookcase={feed} signedIn>
     {lists.error && <Failed retry={lists.retry}>We couldn’t load your lists.</Failed>}</ProfileScreen></section>;
 }
