@@ -6,7 +6,7 @@ import json
 import pytest
 from sqlalchemy import delete, func, select
 
-from data import extract_title_aliases, load_title_aliases
+from data import extract_title_aliases, fetch_german_editions, load_title_aliases
 
 
 def edition(work, title, languages=None, key="/books/OL1M"):
@@ -157,3 +157,67 @@ def test_loader_cli_is_a_dry_run_by_default(catalogue, aliases_file, test_databa
     assert load_title_aliases.main(["--database-url", test_database_url, "--input", str(aliases_file)]) == 0
     assert "dry run" in capsys.readouterr().out.lower()
     assert alias_count(db_session, app_modules["models"]) == 0
+
+
+def test_german_titles_come_from_german_editions_only_and_leave_out_what_nobody_types(tmp_path):
+    lines = [
+        edition("/works/OL1W", "Die Mitternachtsbibliothek", ["ger"]),
+        edition("/works/OL1W", "Die Mitternachtsbibliothek: Roman", ["ger"]),
+        edition("/works/OL1W", "Die Mitternachtsbibliothek (German Edition)", ["ger"]),
+        edition("/works/OL1W", "Die Mitternachtsbibliothek. Sonderausgabe.", ["ger"]),
+        edition("/works/OL1W", "Gesammelte Werke", ["ger"]),
+        edition("/works/OL1W", "The Midnight Library", ["ger"]),                     # folds to the work's own title
+        edition("/works/OL1W", "La biblioteca de la medianoche", ["spa"]),
+        edition("/works/OL1W", "Mixed", ["eng", "ger"]),
+        edition("/works/OL1W", "Lektüreschlüssel Die Mitternachtsbibliothek", ["ger"]),
+        edition("/works/OL2W", "Märchen", ["ger"]), edition("/works/OL2W", "MARCHEN", ["ger"]),
+        *[edition("/works/OL2W", f"Titel {n}", ["ger"]) for n in range(4)],
+        edition("/works/OL4W", "Nicht gefragt", ["ger"]),
+        json.dumps({"no": "columns /languages/ger"}),
+    ]
+    both = json.loads(edition("/works/OL1W", "Zwei Romane in einem", ["ger"]).split("\t")[-1])
+    both["works"].append({"key": "/works/OL2W"})
+    lines.append("/type/edition\t/books/OL9M\t1\t2026-01-01\t" + json.dumps(both))
+    path, works = tmp_path / "editions.txt.gz", tmp_path / "works.txt"
+    with gzip.open(path, "wt", encoding="utf-8") as handle:
+        handle.write("\n".join(lines) + "\n")
+    works.write_text("/works/OL1W\tThe Midnight Library\n/works/OL2W\tTales\n", encoding="utf-8")
+    rows = list(extract_title_aliases.extract(path, works, "ger"))
+    assert [row["title"] for row in rows if row["work"] == "/works/OL1W"] == ["Die Mitternachtsbibliothek"]
+    assert [row["title"] for row in rows if row["work"] == "/works/OL2W"] == ["Märchen", "Titel 0", "Titel 1"]
+    assert {row["language"] for row in rows} == {"ger"} and len(rows) == 4
+
+
+def test_a_german_name_is_for_search_only_and_never_shown(app_modules):
+    from models import Book, BookTitleAlias
+    book = Book(id=1, title="The Midnight Library", title_aliases=[BookTitleAlias(title="Die Mitternachtsbibliothek", language="ger", source="openlibrary_edition")])
+    assert book.english_title is None
+
+
+def test_german_editions_from_open_library_search_read_like_a_dump_and_carry_on_after_a_stop(tmp_path):
+    asked = []
+
+    class Session:
+        broken = True
+
+        def get(self, url, params, timeout):
+            asked.append(params["q"])
+            if "OL26W" in params["q"] and self.broken:
+                raise fetch_german_editions.requests.ConnectionError()
+            docs = [{"key": "/works/OL1W", "editions": {"docs": [{"key": "/books/OL5M", "title": "Der Alchimist", "language": ["ger"]}]}},
+                    {"key": "/works/OL2W", "editions": {"docs": [{"key": "/books/OL6M", "title": "Both", "language": ["ger", "eng"]}]}},
+                    {"key": "/works/OL999W", "editions": {"docs": [{"key": "/books/OL7M", "title": "Nicht gefragt", "language": ["ger"]}]}},
+                    {"key": "/works/OL3W"}] if "/works/OL1W " in params["q"] else []
+            answer = fetch_german_editions.requests.Response()
+            answer.status_code, answer._content = 200, json.dumps({"docs": docs}).encode()
+            return answer
+
+    works, output = tmp_path / "works.txt", tmp_path / "german.txt.gz"
+    works.write_text("".join(f"/works/OL{n}W\tTitle {n}\n" for n in range(1, 51)), encoding="utf-8")
+    session = Session()
+    with pytest.raises(fetch_german_editions.requests.ConnectionError):
+        fetch_german_editions.fetch(works, output, session, pause=0)
+    assert len(asked) == 1 + fetch_german_editions.TRIES          # the second batch was tried again, then it stopped
+    session.broken = False
+    assert fetch_german_editions.fetch(works, output, session, pause=0) == 0 and len(asked) == 2 + fetch_german_editions.TRIES
+    assert list(extract_title_aliases.extract(output, works, "ger")) == [{"work": "/works/OL1W", "title": "Der Alchimist", "language": "ger"}]
