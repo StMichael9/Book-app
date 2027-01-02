@@ -155,6 +155,19 @@ offline steps. Neither runs on import or on deploy, and neither reads `DATABASE_
    database is larger than `--max-database-mb`. Run it only against a database you have
    chosen deliberately; the Neon run is a separate, approved step.
 
+### German titles (search only)
+
+A reader who types "Die Mitternachtsbibliothek" should find *The Midnight Library*. German edition titles are aliases with
+`language = 'ger'`: search reads them, and no page shows them (`english_title` takes `eng` only). No dump is needed:
+
+```
+python -m data.fetch_german_editions --works-file works.txt --output german-editions.txt.gz
+python -m data.extract_title_aliases --language ger --editions-dump german-editions.txt.gz --works-file works.txt --output aliases.jsonl
+```
+
+The first step asks Open Library's search about 100 books at a time (a few hours for the whole catalogue) and can be stopped and
+run again. Then load as above: dry run first, and the live load only after approval.
+
 ## Completeness backfill from the dumps (description, year, pages, cover)
 
 Discovery shows only complete books, so gaps are filled in two offline steps (neither runs on import or deploy,

@@ -6,7 +6,7 @@ import json
 import pytest
 from sqlalchemy import delete, func, select
 
-from data import extract_title_aliases, load_title_aliases
+from data import extract_title_aliases, fetch_german_editions, load_title_aliases
 
 
 def edition(work, title, languages=None, key="/books/OL1M"):
@@ -190,3 +190,32 @@ def test_a_german_name_is_for_search_only_and_never_shown(app_modules):
     from models import Book, BookTitleAlias
     book = Book(id=1, title="The Midnight Library", title_aliases=[BookTitleAlias(title="Die Mitternachtsbibliothek", language="ger", source="openlibrary_edition")])
     assert book.english_title is None
+
+
+def test_german_editions_from_open_library_search_read_like_a_dump_and_carry_on_after_a_stop(tmp_path):
+    asked = []
+
+    class Session:
+        broken = True
+
+        def get(self, url, params, timeout):
+            asked.append(params["q"])
+            if "OL101W" in params["q"] and self.broken:
+                raise fetch_german_editions.requests.ConnectionError()
+            docs = [{"key": "/works/OL1W", "editions": {"docs": [{"key": "/books/OL5M", "title": "Der Alchimist", "language": ["ger"]}]}},
+                    {"key": "/works/OL2W", "editions": {"docs": [{"key": "/books/OL6M", "title": "Both", "language": ["ger", "eng"]}]}},
+                    {"key": "/works/OL999W", "editions": {"docs": [{"key": "/books/OL7M", "title": "Nicht gefragt", "language": ["ger"]}]}},
+                    {"key": "/works/OL3W"}] if "/works/OL1W " in params["q"] else []
+            answer = fetch_german_editions.requests.Response()
+            answer.status_code, answer._content = 200, json.dumps({"docs": docs}).encode()
+            return answer
+
+    works, output = tmp_path / "works.txt", tmp_path / "german.txt.gz"
+    works.write_text("".join(f"/works/OL{n}W\tTitle {n}\n" for n in range(1, 151)), encoding="utf-8")
+    session = Session()
+    with pytest.raises(fetch_german_editions.requests.ConnectionError):
+        fetch_german_editions.fetch(works, output, session, pause=0)
+    assert len(asked) == 1 + fetch_german_editions.TRIES          # the second hundred was tried again, then it stopped
+    session.broken = False
+    assert fetch_german_editions.fetch(works, output, session, pause=0) == 0 and len(asked) == 2 + fetch_german_editions.TRIES
+    assert list(extract_title_aliases.extract(output, works, "ger")) == [{"work": "/works/OL1W", "title": "Der Alchimist", "language": "ger"}]

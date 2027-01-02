@@ -29,7 +29,6 @@ on:
           - author_bios_apply
           - author_merge_dry_run
           - author_merge_apply
-          - german_editions
       target_env:
         description: GitHub environment, which selects the database secret (a safety copy or production)
         required: true
@@ -62,34 +61,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Cuts Open Library's 12 GB editions file down to the German editions (title, work and language only), for
-  # data.extract_title_aliases --language ger. Public data in, public data out: no database, no secrets.
-  german-editions:
-    if: ${{ inputs.task == 'german_editions' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 180
-    env:
-      SNAPSHOT: ${{ inputs.snapshot }}
-    steps:
-      - name: Keep the German editions
-        run: |
-          set -euo pipefail
-          [[ "$SNAPSHOT" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::Give the snapshot date, YYYY-MM-DD"; exit 1; }
-          cd "$RUNNER_TEMP"; df -h .
-          curl --fail --silent --show-error --location --retry 5 --retry-all-errors -C - -o editions.txt.gz \
-            "https://archive.org/download/ol_dump_${SNAPSHOT}/ol_dump_editions_${SNAPSHOT}.txt.gz"
-          gzip -dc editions.txt.gz | grep -F '"/languages/ger"' | cut -f5- \
-            | jq -rc '"/type/edition\t\t\t\t" + ({title, works, languages} | tojson)' | gzip > german-editions.txt.gz
-          echo "German editions: $(gzip -dc german-editions.txt.gz | wc -l)" | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: german-editions
-          path: ${{ runner.temp }}/german-editions.txt.gz
-          if-no-files-found: error
-          retention-days: 14
-
   maintain:
-    if: ${{ inputs.task != 'german_editions' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     environment: ${{ inputs.target_env }}
