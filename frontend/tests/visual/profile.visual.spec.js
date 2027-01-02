@@ -27,6 +27,7 @@ const test = base.extend({
       if (!url.pathname.startsWith("/test-api/")) return route.continue();
       const path = url.pathname.slice("/test-api".length), reply = (status, json) => route.fulfill({ status, json });
       const own = { ...OWN, ...(scene.profile || {}) }, bookcase = scene.empty ? [] : BOOKS, lists = scene.empty ? [] : LISTS;
+      if (path === "/health") return route.fulfill({ status: 200, json: { status: "ok" } }); // a returning reader's page wakes the database
       if (path === "/events") return route.fulfill({ status: 204, body: "" });
       if (path === "/auth/refresh") return scene.guest ? reply(401, {}) : reply(200, {});
       if (path === "/me/reading-capabilities") return reply(200, { enabled: true, writable: true, contract_version: 1, features: { reading_actions: true } });

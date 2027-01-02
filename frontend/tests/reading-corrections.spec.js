@@ -27,6 +27,7 @@ const test = base.extend({
       // (which the app does after its own writes) can hand the app the new version before the click: the app stays stale, as the test means it to.
       const seen = () => state.seenEntry || state.entry;
       if (path === '/auth/refresh') return reply({});
+      if (path === "/health") return route.fulfill({ status: 200, json: { status: "ok" } }); // a returning reader's page wakes the database
       if (path === '/events' && body?.name === 'problem') return route.fulfill({ status: 204 }); // the admin page's problem list
       if (path === '/me/reading-capabilities') return reply({ enabled: true, writable: !state.readOnly, contract_version: 1,
         features: { reading_actions: true, private_context: true, privacy_controls: true, library_import: true } });

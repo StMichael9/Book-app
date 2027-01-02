@@ -20,6 +20,7 @@ const test = base.extend({
       const body = ["POST", "PUT", "PATCH"].includes(method) ? route.request().postDataJSON() : null;
       state.requests.push({ path, method, body, query: url.searchParams });
       const reply = (status, json) => route.fulfill({ status, json });
+      if (path === "/health") return route.fulfill({ status: 200, json: { status: "ok" } }); // a returning reader's page wakes the database
       if (path === "/events") return route.fulfill({ status: 204, body: "" });
       if (path === "/me/bookcase") return route.fulfill({ status: 200, json: { on: false, pinned: false, pins_left: 3 } });
       if (path === "/auth/refresh") return reply(200, {});

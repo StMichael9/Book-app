@@ -16,6 +16,7 @@ async function mock(page, { signedIn = false, isbn13 = ISBN, nextRead = false } 
     const path = url.pathname.slice("/test-api".length), reply = json => route.fulfill({ status: 200, json });
     if (path === "/auth/refresh") return route.fulfill({ status: signedIn ? 200 : 401, json: {} });
     if (path === "/me/reading-capabilities") return reply({ enabled: true, writable: true, contract_version: 1, features: { reading_actions: true, library_import: false, next_read: nextRead } });
+    if (path === "/health") return route.fulfill({ status: 200, json: { status: "ok" } }); // a returning reader's page wakes the database
     if (path === "/events") return route.fulfill({ status: 204, body: "" });
     if (path === "/me/home") return reply({ current_reads: [], reading_count: 0, paused_count: 0 });
     if (path === "/me/next-read") return reply({ source: "want", session_id: url.searchParams.get("session_id"), rotation: 0, interests: [], eligible_count: 1, remaining_count: 1, known_page_count: 1,

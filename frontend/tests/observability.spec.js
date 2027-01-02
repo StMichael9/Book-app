@@ -14,6 +14,7 @@ const test = base.extend({
       if (!url.pathname.startsWith("/test-api/")) return route.continue();
       const path = url.pathname.slice("/test-api".length);
       const reply = (status, json) => route.fulfill({ status, json });
+      if (path === "/health") return route.fulfill({ status: 200, json: { status: "ok" } }); // a returning reader's page wakes the database
       if (path === "/events") {
         const body = route.request().postDataJSON();
         if (body.name === "problem") state.problems.push(body);

@@ -23,6 +23,7 @@ const test = base.extend({
       const body = ["POST", "PUT", "PATCH"].includes(method) ? request.postDataJSON() : null;
       state.requests.push({ path, method, body });
       const reply = (status, json) => route.fulfill({ status, json });
+      if (path === "/health") return route.fulfill({ status: 200, json: { status: "ok" } }); // a returning reader's page wakes the database
       if (path === "/events") return route.fulfill({ status: 204, body: "" });
       if (path === "/auth/refresh") return reply(state.guest ? 401 : 200, {});
       if (path === "/me/reading-capabilities") return reply(200, { enabled: true, writable: true, contract_version: 1, features: { reading_actions: true, library_import: state.libraryImport, reading_export: state.readingExport } });

@@ -50,6 +50,14 @@
         document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#16130f" : "#f3eee3");
         document.documentElement.classList.add("js");
       })();
+      (() => {
+        // The database sleeps when nobody is reading. Someone who was signed in last time will need it, so wake it now, while the
+        // app's code is still on its way, instead of after. Nothing is read from the answer and a failure means nothing.
+        try {
+          if (window.localStorage.getItem("bookvane:session-hint:v1") === "1")
+            fetch("%BOOKVANE_API%/health", { credentials: "include", cache: "no-store" }).catch(() => {});
+        } catch { /* Storage is optional: the app asks for its data as usual. */ }
+      })();
     </script>
     <link rel="preconnect" href="https://wsrv.nl" />
     <style>.js #static-landing { display: none; }</style>
