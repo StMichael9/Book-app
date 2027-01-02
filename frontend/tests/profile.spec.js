@@ -582,6 +582,22 @@ test("Settings is in the Menu sheet, and Sign out lives there", async ({ page, a
   await expect.poll(() => sent(app, "POST", "/auth/logout").length).toBe(1);
   await expect(page.getByRole("link", { name: "Sign in" }).first()).toBeVisible();
 });
+for (const closed of [false, true]) test(`the menu ${closed ? "closed" : "opened"} while the profile loads stays ${closed ? "closed" : "open"} once it is there`, async ({ page, app: _app }) => {
+  let release;
+  const held = new Promise(done => { release = done; });
+  await page.route("**/me/profile", async route => { await held; await route.fallback(); });
+  await page.goto("/profile");
+  await expect(page.getByRole("region", { name: "Profile" })).toHaveAttribute("aria-busy", "true");
+  await page.getByRole("button", { name: "Menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await expect(menu).toBeVisible();
+  if (closed) { await page.keyboard.press("Escape"); await expect(menu).toBeHidden(); }
+  release();
+  await expect(page.locator(".bvp--loading")).toHaveCount(0);
+  await page.waitForTimeout(400);
+  await expect(menu).toBeVisible({ visible: !closed });
+});
+
 test("Sign out is not on the profile page any more", async ({ page, app: _app }) => {
   await page.goto("/profile");
   await page.getByRole("button", { name: "Menu" }).click();

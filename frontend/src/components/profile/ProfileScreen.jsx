@@ -66,10 +66,10 @@ function VisitorMenu({ name, share }) {
 
 // One page for the reader and their visitors (the visitor's has no controls). `own` is the reader looking at their own profile page (/profile);
 // `visitor` is anyone looking at /u/{handle}, the owner included.
-export function ProfileScreen({ own = false, person, handle, counts, readingNow = [], lists, listLink, bookcase, signedIn, back, children }) {
+export function ProfileScreen({ own = false, person, handle, counts, readingNow = [], lists, listLink, bookcase, signedIn, back, menuOpen = false, children }) {
   const { profile, save, reload } = useProfile();
   const navigate = useNavigate();
-  const [sheet, setSheet] = useState(null), [announce, setAnnounce] = useState(""), [error, setError] = useState(""), [shareAfter, setShareAfter] = useState(false);
+  const [sheet, setSheet] = useState(menuOpen ? "menu" : null), [announce, setAnnounce] = useState(""), [error, setError] = useState(""), [shareAfter, setShareAfter] = useState(false);
   const name = nameOf(person, handle), isPublic = own ? Boolean(person.profile_public) : true;
   const share = useShare({ path: `/u/${handle}`, title: name, text: `${name}'s reading on Bookvane` });
   useEffect(() => {
@@ -140,14 +140,13 @@ function BookcaseSection({ own, feed, onAdd }) {
 }
 
 // While the reader's own page loads, or if it can't: the Menu is still there, so Settings (and Sign out inside it) is never out of reach.
-export function OwnMenuBar() {
-  const [open, setOpen] = useState(false);
+export function OwnMenuBar({ open, setOpen }) {
   return <div className="bvp-fallback"><span className="bvp-bar-end"><Button kind="icon" clear aria-label="Menu" onClick={() => setOpen(true)}><MenuIcon aria-hidden="true" /></Button></span>
     <Sheet open={open} onClose={() => setOpen(false)} title="Menu"><ListRows><ListRow title="Settings" chevron to="/settings" /><ListRow title="Your reading life" chevron to="/reading-life" /></ListRows></Sheet></div>;
 }
 
-export function ProfileSkeleton({ colour, own = false }) {
-  return <section className="bvp bvp--loading" aria-busy="true" aria-label="Profile">{own && <OwnMenuBar />}<p className="bv-sr-only" role="status">Loading…</p>
+export function ProfileSkeleton({ colour, own = false, menuOpen = false, setMenuOpen }) {
+  return <section className="bvp bvp--loading" aria-busy="true" aria-label="Profile">{own && <OwnMenuBar open={menuOpen} setOpen={setMenuOpen} />}<p className="bv-sr-only" role="status">Loading…</p>
     <header className="bvp-head"><div className="bvp-ring"><span className="bvb-ring"><PersonAvatar person={{ avatar_color: colour }} size="profile" /></span></div>
       <div className="bvp-counts" aria-hidden="true"><i className="bvb-bar" /><i className="bvb-bar" /><i className="bvb-bar" /></div>
       <div className="bvp-name" aria-hidden="true"><i className="bvb-bar" /></div></header>
