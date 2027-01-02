@@ -335,3 +335,24 @@ def test_a_failing_description_request_does_not_stop_the_book_being_stored(clien
 
     monkeypatch.setattr(catalogue_resolver, "ol_get", flaky)
     assert client.post("/books/resolve", json={"work_key": "/works/OL700001W"}).status_code == 200
+
+
+# --- German titles: found by search, never in the way, never shown --------------------------------------------------------------
+
+def test_a_german_title_finds_the_book_and_never_goes_before_a_title_or_an_author(client, titles, db_session, app_modules):
+    models = app_modules["models"]
+    for name, title in (("pride", "Stolz und Vorurteil"), ("fahr", "Tolkienhafte Hobbitgeschichten"), ("odyssey", "Wibblewik")):
+        db_session.add(models.BookTitleAlias(book_id=titles[name].id, title=title, language="ger", source="openlibrary_edition"))
+    db_session.commit()
+    found = lambda query: [(i["id"], i["match"]) for i in client.get("/books", params={"book": query}).json()["items"]]
+    assert found("stolz und vorurteil") == [(titles["pride"].id, "alias")] and found("Vorurteil") == [(titles["pride"].id, "alias")]
+    assert found("hobbit") == [(titles["hobbit"].id, "title"), (titles["fahr"].id, "alias")]
+    assert (titles["hobbit"].id, "author") in found("tolkien")[:-1] and found("tolkien")[-1] == (titles["fahr"].id, "alias")
+    assert client.get("/books", params={"book": "stolz und vorurteil"}).json()["items"][0]["english_title"] is None
+    assert found("stolz und vorurteill") == []                                  # a typo is never matched against a German title
+
+
+def test_a_typo_still_finds_the_english_title_when_a_german_one_is_closer(client, titles, db_session, app_modules):
+    db_session.add(app_modules["models"].BookTitleAlias(book_id=titles["fahr"].id, title="Wibblewik Chronik", language="ger", source="openlibrary_edition"))
+    db_session.commit()
+    assert [i["id"] for i in client.get("/books", params={"book": "wibblewik chronicles"}).json()["items"]] == [titles["wib"].id]
