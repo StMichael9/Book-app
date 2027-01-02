@@ -7,7 +7,7 @@ from sqlalchemy.engine import make_url
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine, delete, select, text
+from sqlalchemy import create_engine, delete, event, select, text
 from sqlalchemy.orm import Session
 
 
@@ -227,9 +227,17 @@ def db_session(app_modules) -> Session:
     session.add_all([*authors.values(), *tags.values(), *books.values()])
     session.commit()
 
+    # Discover chooses from an index of the catalogue kept in memory; here every commit may have changed the catalogue.
+    from services import pick_index, problems
+    problems._start = lambda _work: None       # no saving on another thread while a test counts statements; problem tests call save()
+    problems._held.clear()
+    forget = lambda _session: pick_index.reset()
+    forget(session)
+    event.listen(session, "after_commit", forget)
     try:
         yield session
     finally:
+        event.remove(session, "after_commit", forget)
         session.close()
 
 

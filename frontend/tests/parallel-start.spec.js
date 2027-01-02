@@ -107,7 +107,7 @@ test("Home: with the hint set, every page request starts before the account chec
   await expect(page.getByRole("heading", { name: "Reading now" })).toBeVisible();
   await expect(page.getByText(OWN.a.title).filter({ visible: true }).first()).toBeVisible();
   const answered = refreshEnd(app);
-  for (const path of ["/me/profile", "/me/reading-capabilities", "/me/home", "/me/library", "/me/stats", "/me/up-next"]) {
+  for (const path of ["/me/profile", "/me/reading-capabilities", "/me/home", "/me/library", "/me/stats", "/me/up-next", "/me/for-you"]) {
     const calls = shelfCalls(app, path);
     expect(calls.length, `${path} is requested once`).toBe(1);
     expect(calls[0].start, `${path} starts before /auth/refresh answers`).toBeLessThan(answered);

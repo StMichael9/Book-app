@@ -128,16 +128,17 @@ def enqueue_missing(db: Session, items: list[dict]) -> dict:
 SUPPORT_INBOX = "support@bookvane.me"
 
 
-def send_alert(lines: list[str]) -> bool:
+def send_alert(lines: list[str], intro: str = "The weekly catalogue check found:",
+               subject: str = "Bookvane catalogue: a limit was crossed") -> bool:
     """One short email to the support inbox through the existing mailer. False when no mailer is configured."""
     from database import settings
     import httpx
     clean_lines = [" ".join(str(line).split())[:200] for line in lines if str(line).strip()][:10]
     if not clean_lines or not (settings.resend_api_key and settings.password_reset_from):
         return False
-    body = "<p>The weekly catalogue check found:</p><ul>" + "".join(f"<li>{line}</li>" for line in clean_lines) + "</ul>"
+    body = f"<p>{intro}</p><ul>" + "".join(f"<li>{line}</li>" for line in clean_lines) + "</ul>"
     response = httpx.post("https://api.resend.com/emails", headers={"Authorization": f"Bearer {settings.resend_api_key}"},
                           json={"from": settings.password_reset_from, "to": [SUPPORT_INBOX],
-                                "subject": "Bookvane catalogue: a limit was crossed", "html": body}, timeout=10)
+                                "subject": subject, "html": body}, timeout=10)
     response.raise_for_status()
     return True
