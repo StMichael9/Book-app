@@ -24,6 +24,7 @@ const test = base.extend({
       state.requests.push({ path, method, body, receivedAt: Date.now() });
       const reply = json => route.fulfill({ status: 200, json });
       if (path === "/auth/refresh") return reply({});
+      if (path === "/health") return route.fulfill({ status: 200, json: { status: "ok" } }); // a returning reader's page wakes the database
       if (path === "/events" && body?.name === "problem") return route.fulfill({ status: 204 }); // the admin page's problem list; a busy test computer really can open a page slowly (problem-reports.spec.js covers when)
       if (path === "/me/reading-capabilities") return reply({ enabled: true, writable: true, contract_version: 1,
         features: { reading_actions: true, library_import: state.enabled } });

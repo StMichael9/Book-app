@@ -12,6 +12,7 @@ const test = base.extend({
       if (!url.pathname.startsWith("/test-api/")) return route.continue();
       const path = url.pathname.slice("/test-api".length), reply = (status, json) => route.fulfill({ status, json });
       if (path === "/auth/refresh") return reply(401, { detail: "no" });
+      if (path === "/health") return route.fulfill({ status: 200, json: { status: "ok" } }); // a returning reader's page wakes the database
       if (path === "/events") return route.fulfill({ status: 204, body: "" });
       if (path === "/genres") return reply(200, GENRES);
       if (path === "/autocomplete/tags/batch") return reply(200, []);

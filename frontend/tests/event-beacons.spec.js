@@ -13,6 +13,7 @@ const test = base.extend({
       if (url.origin !== new URL(baseURL).origin) return route.abort();
       if (!url.pathname.startsWith("/test-api/")) return route.continue();
       const path = url.pathname.slice("/test-api".length), reply = (status, json) => route.fulfill({ status, json });
+      if (path === "/health") return route.fulfill({ status: 200, json: { status: "ok" } }); // a returning reader's page wakes the database
       if (path === "/events") { if (state.failEvents) return route.abort(); state.events.push({ type: route.request().headers()["content-type"], cookie: route.request().headers().cookie, body: JSON.parse(route.request().postData()) }); return route.fulfill({ status: 204, body: "" }); }
       if (path === "/auth/register") state.registerUrl = url.search;
       if (path === "/auth/refresh") return reply(401, {});

@@ -99,6 +99,28 @@ const shelfCalls = (state, path) => (path === "/me/library" ? state.calls(path).
 const pickCalls = state => state.calls("/me/library").filter(call => !isShelf(call));
 const refreshEnd = state => state.calls("/auth/refresh", "POST")[0]?.end;
 
+// ---- The database is woken before the app's code arrives ---------------------------------------------------------------------
+
+test("a returning reader's page wakes the database before its code has loaded; a guest's page does not", async ({ page, app }) => {
+  let letCodeThrough;
+  const held = new Promise(done => { letCodeThrough = done; });
+  await page.route("**/assets/*.js", async route => { await held; await route.fallback(); });
+  await withHint(page);
+  await page.goto("/home", { waitUntil: "commit" });
+  await expect.poll(() => app.calls("/health").length).toBe(1);
+  expect(mine(app), "no page data can be asked for yet").toEqual([]);
+  letCodeThrough();
+  await expect(page.getByRole("heading", { name: "Reading now" })).toBeVisible();
+  expect(app.calls("/health").length).toBe(1);
+
+  await page.evaluate(() => localStorage.removeItem("bookvane:session-hint:v1"));
+  app.authenticated = false; app.log.length = 0;
+  await page.goto("/browse");
+  await expect(page.getByText("Live Browse 1").filter({ visible: true }).first()).toBeVisible();
+  expect(app.calls("/health")).toEqual([]);
+  expect(app.errors).toEqual([]);
+});
+
 // ---- Requests start with the account check -----------------------------------------------------------------------------------
 
 test("Home: with the hint set, every page request starts before the account check answers, and each is made once", async ({ page, app }) => {
