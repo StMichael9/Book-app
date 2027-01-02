@@ -1,7 +1,8 @@
 name: Daily health check
 
 # Runs on GitHub every morning, with no laptop needed. It fails (so GitHub emails the repository owner) when the live API is
-# unhealthy or Neon's monthly compute reaches 95 of the free 100 CU-h. It reads nothing private and changes nothing.
+# unhealthy or Neon's monthly compute reaches 95 of the free 100 CU-h. The last job asks the API to email the owner when the admin
+# page has a new problem; the answer, and so this public log, is counts only.
 on:
   schedule:
     - cron: "15 17 * * *" # 09:15 Pacific
@@ -42,3 +43,20 @@ jobs:
         run: |
           echo "::error::Neon compute is at or above 95 of 100 CU-h (or unreadable). Check the Neon console before the monthly reset."
           exit 1
+
+  problems:
+    needs: health
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BOOKVANE_API: ${{ vars.BOOKVANE_API }}
+      ADMIN_API_KEY: ${{ secrets.ADMIN_API_KEY }}
+    steps:
+      - name: Email when a problem is new or back
+        run: |
+          set -euo pipefail
+          [[ "$BOOKVANE_API" =~ ^https://[A-Za-z0-9.-]+$ ]] || { echo "::error::BOOKVANE_API is not set to an https origin"; exit 1; }
+          [[ -n "$ADMIN_API_KEY" ]] || { echo "::error::ADMIN_API_KEY is not set"; exit 1; }
+          curl --fail --silent --show-error --max-time 60 -X POST -H "Origin: https://bookvane.me" -H "X-Admin-Key: $ADMIN_API_KEY" "$BOOKVANE_API/admin/problems/morning" -o answer.json
+          jq '{new, sent}' answer.json
+          jq -e '.new == 0 or .sent' answer.json > /dev/null || { echo "::error::There are new problems on the admin page, but the email was not sent"; exit 1; }

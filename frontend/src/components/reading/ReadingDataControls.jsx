@@ -155,11 +155,14 @@ export function ReadingPrivacyPage() {
       <li>Our team can look at stored data only to help you or keep Bookvane safe.</li>
     </ul></section>
     <section className="bv-section"><h2>Who we use</h2><ul className="bv-plain-list">
-      <li>Render hosts Bookvane, Neon stores the data, and Resend sends password-reset emails.</li>
+      <li>Render hosts Bookvane, Neon stores the data, and Resend sends our emails.</li>
+      <li>Render’s server logs record your network address and the page asked for, never what you search for.</li>
       <li>Covers come from Open Library through the wsrv.nl image cache, so loading a cover contacts them.</li>
       <li>If a book has no description, we may show one from Google Books, with a link back. We don’t keep it.</li>
+      <li>If you scan a book we don’t know, we ask Open Library and Google Books about its barcode. We don’t tell them who you are.</li>
       <li>Some book links go to Bookshop.org. If you buy, Bookvane may earn a small commission at no cost to you.</li>
       <li>We get an error report when something breaks, and we count visits without cookies. Cookies only keep you signed in.</li>
+      <li>We keep a list of problems, such as a page that crashed, for up to 30 days. It never says who had them.</li>
       <li>We count visits and sign-ups by where they came from (for example TikTok), in daily totals only. Nothing is linked to you.</li>
     </ul></section>
     <section className="bv-section"><h2>Download or delete</h2><ul className="bv-plain-list">

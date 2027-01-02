@@ -38,6 +38,13 @@ export async function checkService() {
 }
 // POSTs that only read or only record a visit, so they do not count as changes to the reader's data.
 const NOT_WRITES = new Set(["/me/library/lookup", "/events", "/books/resolve"]);
+// A change the reader made did not reach us because of our side: counted for the admin page (problems.js). A reader without internet,
+// a refused value or the sign-in calls are not that.
+function noteFailedSave(method, path) {
+  if (method === "GET" || method === "HEAD" || NOT_WRITES.has(path.split("?")[0]) || path.startsWith("/auth/") || typeof window === "undefined") return;
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+  window.dispatchEvent(new Event("bookvane:save-failed"));
+}
 let sessionChanges = 0;
 let sessionEpoch = 0;
 let speculativeCalls = 0;
@@ -100,6 +107,7 @@ export async function apiRequest(path, options = {}) {
   // `quiet`: a background request (search suggestions) that must neither raise nor clear the "trouble on our end" banner.
   const { skipRefresh = false, responseType, quiet = false, speculative = speculativeCalls > 0 || speculativeWindows > 0, ...requestOptions } = options;
   const url = `${API_BASE_URL}${path}`;
+  const method = String(requestOptions.method || "GET").toUpperCase();
 
   let response;
   try {
@@ -114,6 +122,7 @@ export async function apiRequest(path, options = {}) {
   } catch (error) {
     // Render's own 502 page carries no CORS headers, so an outage reaches the browser as a network error.
     if (error.name !== "AbortError" && !quiet) setServiceDown(true);
+    if (error.name !== "AbortError") noteFailedSave(method, path);
     throw error;
   }
   if (!quiet) setServiceDown([502, 503, 504].includes(response.status));
@@ -121,7 +130,7 @@ export async function apiRequest(path, options = {}) {
   // Early (speculative) requests are exempt: they expect a 401 after a quiet spell, and the account check that follows decides.
   if (response.status === 401 && !speculative) clearRequestCache();
   // A write of the reader's own data (GET and the read-only lookup aside) makes every private answer kept so far out of date.
-  const method = String(requestOptions.method || "GET").toUpperCase();
+  if (response.status >= 500) noteFailedSave(method, path);
   if (response.ok && method !== "GET" && method !== "HEAD" && !NOT_WRITES.has(path.split("?")[0]) && !path.startsWith("/auth/")) dropPrivateRequests();
 
   if (response.status === 401 && !skipRefresh && path !== "/auth/refresh" && sessionChanges === 0 && epoch === sessionEpoch) {

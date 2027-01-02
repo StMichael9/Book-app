@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from auth.dependencies import get_current_user, get_current_user_optional
 from database import get_db, settings
 from models import User
-from services import admin_overview, billing, catalogue_health, event_counts, real_visits
+from services import admin_overview, billing, catalogue_health, event_counts, problems, real_visits
 
 router = APIRouter(tags=["events"])
 
@@ -21,9 +21,15 @@ async def count_event(request: Request, db: Session = Depends(get_db)) -> Respon
     No cookie is read and the body is never logged. text/plain is accepted for sendBeacon. A landing_visit is counted only when the
     browser name and address look like a person's; both are read for that decision and neither is kept (services/real_visits.py).
     """
-    event = event_counts.parse_event(await request.body())
-    if event and event[0] == "landing_visit" and not real_visits.is_person(
-            request.headers.get("user-agent"), request.client.host if request.client else None):
+    raw = await request.body()
+    person = lambda: real_visits.is_person(request.headers.get("user-agent"), request.client.host if request.client else None)
+    problem = problems.parse(event_counts.read_body(raw))
+    if problem is not None:                                # a page that crashed, a save that failed, a slow opening
+        if person() and event_counts.window.allow():
+            problems.record(*problem)
+        return Response(status_code=204)
+    event = event_counts.parse_event(raw)
+    if event and event[0] == "landing_visit" and not person():
         event = None
     if event and event_counts.window.allow():
         # The database work runs in the thread pool: on the event loop a slow connection froze every request (2 Dec, ~20 s).
@@ -65,6 +71,26 @@ def admin_or_service_key(request: Request, user: User | None = Depends(get_curre
 def get_admin_overview(response: Response, _admin: User = Depends(require_admin), db: Session = Depends(get_db)):
     response.headers["Cache-Control"] = "private, no-store"
     return admin_overview.overview(db)
+
+
+@router.get("/admin/problems")
+def get_problems(response: Response, _admin: User = Depends(require_admin), db: Session = Depends(get_db)):
+    response.headers["Cache-Control"] = "private, no-store"
+    return problems.listing(db)
+
+
+@router.post("/admin/problems/{problem_id}/looked-into", status_code=204)
+def look_into_problem(problem_id: int, _admin: User = Depends(require_admin), db: Session = Depends(get_db)):
+    if not problems.look_into(db, problem_id):
+        raise HTTPException(status_code=404, detail="Not found")
+    return Response(status_code=204)
+
+
+@router.post("/admin/problems/morning")
+def morning_problems(_admin: User | None = Depends(admin_or_service_key), db: Session = Depends(get_db)):
+    """The daily check: one email when a problem is new or open again. Answers with counts only."""
+    return problems.morning(db, lambda lines: catalogue_health.send_alert(
+        lines, intro="New or back since the last check:", subject="Bookvane: something needs a look"))
 
 
 @router.get("/admin/metrics")

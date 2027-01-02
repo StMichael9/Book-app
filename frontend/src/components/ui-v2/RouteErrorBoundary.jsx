@@ -1,5 +1,6 @@
 import { Component } from "react";
 import { reportError } from "../../observability.js";
+import { reportProblem } from "../../problems.js";
 import { ActionLink, Button, EmptyState } from "./primitives.jsx";
 
 // A page that throws while rendering would otherwise take the whole app to a blank screen. This keeps the header and
@@ -18,6 +19,7 @@ export default class RouteErrorBoundary extends Component {
 
   componentDidCatch(error, info) {
     reportError(error, info);
+    reportProblem("crash");
   }
 
   render() {
