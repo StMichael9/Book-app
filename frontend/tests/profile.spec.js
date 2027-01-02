@@ -45,6 +45,7 @@ const test = base.extend({
       const fail = (status, code) => reply(status, { detail: { code } });
       const failure = state.failNext[`${method} ${path}`];
       if (failure) { delete state.failNext[`${method} ${path}`]; return failure === "network" ? route.abort() : fail(...failure); }
+      if (path === "/health") return route.fulfill({ status: 200, json: { status: "ok" } }); // a returning reader's page wakes the database
       if (path === "/events") return route.fulfill({ status: 204, body: "" });
       if (/^\/books\/\d+\/description$/.test(path)) return fail(404, "not_found");
       if (path === "/auth/register" || path === "/auth/login") return reply(200, {});

@@ -21,6 +21,7 @@ async function mock(page, { signedIn = true, shelf = { 5: { entry_id: 50, is_own
     state.requests.push({ method, path, search: url.search, body: request.postData() ? JSON.parse(request.postData()) : null });
     if (path === "/auth/refresh") return route.fulfill({ status: signedIn ? 200 : 401, json: {} });
     if (path === "/me/reading-capabilities") return reply({ enabled: true, writable: true, contract_version: 1, features: { reading_actions: true, library_import: false, next_read: false } });
+    if (path === "/health") return route.fulfill({ status: 200, json: { status: "ok" } }); // a returning reader's page wakes the database
     if (path === "/events") return route.fulfill({ status: 204, body: "" });
     if (path === "/me/home") return reply({ current_reads: [], reading_count: 0, paused_count: 0 });
     if (path === "/me/library/lookup") return reply({ items: JSON.parse(request.postData()).book_ids.map(id => ({ book_id: id, entry_id: null, version: null, is_owned: false, is_wanted: false, reading_state: null, ...(state.shelf[id] || {}), ...(state.shelf[id] ? { version: 1 } : {}) })) });

@@ -43,6 +43,7 @@ const test = base.extend({
       state.requests.push({ path, method, body, query: url.searchParams });
       const reply = (status, json, headers) => route.fulfill({ status, json, headers });
       if (path === "/me/reading-capabilities") return reply(200, { enabled: false, contract_version: 1 });
+      if (path === "/health") return route.fulfill({ status: 200, json: { status: "ok" } }); // a returning reader's page wakes the database
       if (path === "/events") return route.fulfill({ status: 204, body: "" });
       if (path === "/me/bookcase") return route.fulfill({ status: 200, json: { on: false, pinned: false, pins_left: 3 } });
       if (path === "/auth/refresh") {

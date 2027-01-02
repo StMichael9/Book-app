@@ -23,6 +23,7 @@ const test = base.extend({
       const path = url.pathname.slice("/test-api".length);
       const reply = (status, json) => route.fulfill({ status, json });
       if (path === "/auth/refresh") return reply(200, {});
+      if (path === "/health") return route.fulfill({ status: 200, json: { status: "ok" } }); // a returning reader's page wakes the database
       if (path === "/events") { state.events.push(JSON.parse(request.postData()).name); return route.fulfill({ status: 204, body: "" }); }
       if (path === "/me/loans" && request.method() === "GET") return reply(200, { items: [] }); // My Books and Home ask for open loans; none here
       if (path === "/genres") return reply(200, GENRES);

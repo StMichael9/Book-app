@@ -21,6 +21,7 @@ const test = base.extend({
       if (!url.pathname.startsWith("/test-api/")) return route.continue();
       const path = url.pathname.slice("/test-api".length), reply = (status, json) => route.fulfill({ status, json });
       state.requests.push({ path, method });
+      if (path === "/health") return route.fulfill({ status: 200, json: { status: "ok" } }); // a returning reader's page wakes the database
       if (path === "/events") return route.fulfill({ status: 204, body: "" });
       if (path === "/me/bookcase") return route.fulfill({ status: 200, json: { on: false, pinned: false, pins_left: 3 } });
       if (/^\/books\/\d+\/description$/.test(path)) return reply(404, { detail: { code: "not_found" } });

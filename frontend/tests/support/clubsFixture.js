@@ -77,6 +77,7 @@ export const test = base.extend({
       state.requests.push({ path, method, body });
       const reply = (status, json) => route.fulfill({ status, json });
       const nothing = () => route.fulfill({ status: 204, body: "" });
+      if (path === "/health") return route.fulfill({ status: 200, json: { status: "ok" } }); // a returning reader's page wakes the database
       if (path === "/events") return nothing();
       // billing (the pricing build): admin-only until go-live, so `canBuy` is off unless a test turns it on
       if (path === "/me/billing") return reply(200, { enabled: true, public: false, can_buy: Boolean(state.canBuy), us_only: true, patron: Boolean(state.patron), patron_ideas: (state.ideas || []).length, entitlements: state.entitlements || [] });
