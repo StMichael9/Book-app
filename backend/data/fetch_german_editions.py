@@ -6,7 +6,8 @@ The output has the lines of an Open Library editions dump, so the next step is t
 
 python -m data.extract_title_aliases --language ger --editions-dump german-editions.txt.gz --works-file works.txt --output aliases.jsonl
 
-One request for every 100 books, one at a time, at most one a second. Run again with the same --output, it carries on where it stopped.
+One request for every 25 books, one at a time with a pause between (100 books at once made the service answer "busy"). Put the books
+that matter most first. Run again with the same --output, it carries on where it stopped.
 """
 from __future__ import annotations
 
@@ -21,8 +22,8 @@ import requests
 from data import clean
 
 SEARCH_URL = "https://openlibrary.org/search.json"
-PER_REQUEST = 100
-PAUSE = 1.0
+PER_REQUEST = 25
+PAUSE = 2.0
 TRIES = 4
 
 
@@ -44,7 +45,7 @@ def ask(session: requests.Session, keys: list[str], pause: float = PAUSE) -> lis
         except (requests.RequestException, ValueError, KeyError):
             if attempt == TRIES - 1:
                 raise
-            time.sleep(pause * 5 * (attempt + 1))
+            time.sleep(pause * 15 * 2 ** attempt)        # busy: half a minute, a minute, two
     asked = set(keys)
     return [{"key": edition.get("key"), "title": edition["title"], "works": [{"key": doc["key"]}],
              "languages": [{"key": f"/languages/{code}"} for code in edition.get("language") or []]}

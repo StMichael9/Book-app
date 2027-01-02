@@ -165,7 +165,7 @@ python -m data.fetch_german_editions --works-file works.txt --output german-edit
 python -m data.extract_title_aliases --language ger --editions-dump german-editions.txt.gz --works-file works.txt --output aliases.jsonl
 ```
 
-The first step asks Open Library's search about 100 books at a time (a few hours for the whole catalogue) and can be stopped and
+The first step asks Open Library's search about 25 books at a time (20,000 books take about an hour) and can be stopped and
 run again. Then load as above: dry run first, and the live load only after approval.
 
 ## Completeness backfill from the dumps (description, year, pages, cover)

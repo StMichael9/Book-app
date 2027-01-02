@@ -200,7 +200,7 @@ def test_german_editions_from_open_library_search_read_like_a_dump_and_carry_on_
 
         def get(self, url, params, timeout):
             asked.append(params["q"])
-            if "OL101W" in params["q"] and self.broken:
+            if "OL26W" in params["q"] and self.broken:
                 raise fetch_german_editions.requests.ConnectionError()
             docs = [{"key": "/works/OL1W", "editions": {"docs": [{"key": "/books/OL5M", "title": "Der Alchimist", "language": ["ger"]}]}},
                     {"key": "/works/OL2W", "editions": {"docs": [{"key": "/books/OL6M", "title": "Both", "language": ["ger", "eng"]}]}},
@@ -211,11 +211,11 @@ def test_german_editions_from_open_library_search_read_like_a_dump_and_carry_on_
             return answer
 
     works, output = tmp_path / "works.txt", tmp_path / "german.txt.gz"
-    works.write_text("".join(f"/works/OL{n}W\tTitle {n}\n" for n in range(1, 151)), encoding="utf-8")
+    works.write_text("".join(f"/works/OL{n}W\tTitle {n}\n" for n in range(1, 51)), encoding="utf-8")
     session = Session()
     with pytest.raises(fetch_german_editions.requests.ConnectionError):
         fetch_german_editions.fetch(works, output, session, pause=0)
-    assert len(asked) == 1 + fetch_german_editions.TRIES          # the second hundred was tried again, then it stopped
+    assert len(asked) == 1 + fetch_german_editions.TRIES          # the second batch was tried again, then it stopped
     session.broken = False
     assert fetch_german_editions.fetch(works, output, session, pause=0) == 0 and len(asked) == 2 + fetch_german_editions.TRIES
     assert list(extract_title_aliases.extract(output, works, "ger")) == [{"work": "/works/OL1W", "title": "Der Alchimist", "language": "ger"}]
