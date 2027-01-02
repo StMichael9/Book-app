@@ -96,7 +96,7 @@ def send(app_modules, address, agent, **body):
 def test_only_people_reach_the_visit_count(app_modules, visits):
     send(app_modules, HOME, SAFARI, ref="tt")
     send(app_modules, RELAY[0], SAFARI)
-    send(app_modules, CLOUD["Huawei Cloud"], CHROME, ref="tt")
+    send(app_modules, CLOUD["Alibaba Cloud"], CHROME, ref="tt")
     send(app_modules, HOME, "Mozilla/5.0 (compatible; Googlebot/2.1)")
     assert visits() == [("landing_visit", "", 1), ("landing_visit", "tt", 1)]
 
@@ -125,3 +125,74 @@ def test_neither_the_address_nor_the_browser_name_is_stored_or_logged_by_us(app_
     for secret in (HOME, CLOUD["OVH"], "Mozilla", "iPhone"):
         assert secret not in kept
         assert not [r for r in caplog.records if secret in r.getMessage() and not r.name.startswith("sqlalchemy")]
+
+
+# --- Huawei's robot is turned away before the database is touched ----------------------------------------------------------------
+
+PETAL = "Mozilla/5.0 (compatible; PetalBot;+https://webmaster.petalsearch.com/site/petalbot)"
+HUAWEI = ["159.138.122.186", "114.119.188.185", "119.13.110.46", "124.243.173.197", "94.74.95.104", "101.44.162.164", "110.238.108.18",
+          "190.92.216.148", "49.0.201.37", "166.108.206.25", "::ffff:114.119.188.185"]          # seen in the log on 1 Jan 2027
+
+
+@pytest.fixture()
+def ask():
+    """Sends one request through the door and says whether it got past."""
+    import asyncio
+    from services import real_visits
+
+    def go(address, agent=CHROME, cookie=None, path="/books/1", method="GET"):
+        passed, sent = [], []
+        async def app(scope, receive, send): passed.append(True)
+        async def send(message): sent.append(message)
+        async def receive(): return {"type": "http.request", "body": b""}
+        headers = [(b"user-agent", agent.encode())] + ([(b"cookie", cookie.encode())] if cookie else [])
+        asyncio.run(real_visits.TurnAwayRobot(app)({"type": "http", "method": method, "path": path, "headers": headers,
+                                                    "client": (address, 0) if address else None}, receive, send))
+        assert bool(passed) != bool(sent)
+        return True if passed else sent[0]["status"]
+    return go
+
+
+@pytest.mark.parametrize("address", HUAWEI)
+def test_huaweis_addresses_are_turned_away(ask, address):
+    assert ask(address) == 403 and ask(address, path="/health") == 403 and ask(address, path="/events", method="POST") == 403
+
+
+def test_the_robot_is_turned_away_by_name_from_anywhere(ask):
+    assert ask(HOME, PETAL) == 403
+
+
+def test_sign_in_and_signed_in_readers_get_through_from_huawei(ask):
+    for path in ("/auth/login", "/auth/register", "/auth/refresh", "/auth/forgot-password", "/livez"):
+        assert ask(HUAWEI[0], path=path) is True
+    assert ask(HUAWEI[0], cookie="access_token=x") is True and ask(HUAWEI[0], cookie="a=b; refresh_token=y") is True
+    assert ask(HUAWEI[0], cookie="theme=dark") == 403
+
+
+@pytest.mark.parametrize("address", [HOME, *RELAY, *(v for k, v in CLOUD.items() if k not in ("Huawei Cloud", "PetalBot")), "127.0.0.1", "testclient", None])
+def test_everyone_else_gets_through(ask, address):
+    assert ask(address) is True and ask(address, SAFARI) is True
+    assert ask(address, "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)") is True
+
+
+def test_a_refusal_carries_the_sites_cors_headers_and_reads_nothing(client, monkeypatch):
+    import database
+    monkeypatch.setattr(database, "SessionLocal", None)
+    answer = client.get("/discover", headers={"User-Agent": PETAL, "Origin": "http://localhost:5173"})
+    assert answer.status_code == 403 and answer.headers.get("access-control-allow-origin")
+
+
+def test_the_blocked_list_is_whole_and_only_part_of_the_cloud_list():
+    from services import real_visits
+    nets = [ipaddress.ip_network(line) for line in real_visits.BLOCKED.read_text(encoding="utf-8").split("\n") if line and line[0] != "#"]
+    assert len(nets) > 100 and min(n.prefixlen for n in nets if n.version == 4) >= 12
+    assert all(real_visits.in_datacentre(str(n.network_address)) for n in nets)
+
+
+def test_robots_txt_names_petalbot_and_leaves_the_others_welcome():
+    from pathlib import Path
+    from urllib.robotparser import RobotFileParser
+    rules = RobotFileParser()
+    rules.parse((Path(__file__).resolve().parents[2] / "frontend/public/robots.txt").read_text(encoding="utf-8").splitlines())
+    assert not rules.can_fetch("PetalBot", "https://bookvane.me/book/1")
+    assert all(rules.can_fetch(name, "https://bookvane.me/book/1") for name in ("Googlebot", "Bingbot", "GPTBot", "ClaudeBot", "DuckDuckBot"))

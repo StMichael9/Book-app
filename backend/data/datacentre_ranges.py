@@ -1,4 +1,5 @@
-"""Rebuilds `services/datacentre_ranges.txt`: the address ranges of cloud and hosting companies, whose traffic is not counted as a visit.
+"""Rebuilds `services/datacentre_ranges.txt`: the address ranges of cloud and hosting companies, whose traffic is not counted as a visit,
+and `services/blocked_ranges.txt`: Huawei's part of them, which the server turns away.
 
     python -m data.datacentre_ranges
 
@@ -18,6 +19,7 @@ from pathlib import Path
 import requests
 
 OUT = Path(__file__).resolve().parents[1] / "services" / "datacentre_ranges.txt"
+BLOCKED_OUT = OUT.with_name("blocked_ranges.txt")
 URL = "https://stat.ripe.net/data/announced-prefixes/data.json"
 NETWORKS = {
     136907: "Huawei Cloud", 55990: "Huawei Cloud", 265443: "Huawei Cloud", 45102: "Alibaba Cloud", 37963: "Alibaba Cloud",
@@ -48,8 +50,10 @@ def main() -> int:
         print(f"No ranges for {empty}: nothing written")
         return 1
     ranges = merge([p for prefixes in found.values() for p in prefixes])
-    OUT.write_text("# Made by `python -m data.datacentre_ranges`. Do not edit by hand.\n" + "\n".join(ranges) + "\n", encoding="utf-8", newline="\n")
-    print({NETWORKS[a] + f" {a}": len(p) for a, p in found.items()}, len(ranges), "ranges written")
+    blocked = merge([p for asn, prefixes in found.items() if NETWORKS[asn] == "Huawei Cloud" for p in prefixes])
+    for path, lines in ((OUT, ranges), (BLOCKED_OUT, blocked)):
+        path.write_text("# Made by `python -m data.datacentre_ranges`. Do not edit by hand.\n" + "\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    print({NETWORKS[a] + f" {a}": len(p) for a, p in found.items()}, len(ranges), "ranges written,", len(blocked), "blocked")
     return 0
 
 

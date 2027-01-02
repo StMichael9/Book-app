@@ -117,6 +117,7 @@ def _parse_cors_origins() -> list[str]:
 
 
 app.add_middleware(library_imports.ImportBodyLimit)
+app.add_middleware(real_visits.TurnAwayRobot)         # inside CORS, so a refusal still reaches the page as a refusal
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_parse_cors_origins(),

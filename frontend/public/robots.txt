@@ -12,6 +12,10 @@ Disallow: /forgot-password
 Disallow: /c/
 Disallow: /l/
 
+# Huawei's search robot visits day and night, which keeps the database from ever sleeping.
+User-agent: PetalBot
+Disallow: /
+
 # AI search and assistants may read and cite Bookvane's public pages.
 User-agent: GPTBot
 User-agent: OAI-SearchBot
