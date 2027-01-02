@@ -153,6 +153,10 @@ def closeness(book: str):
     return func.coalesce(Book.popularity, 0) + case((func.lower(Book.title) == typed, bonus), else_=0)
 
 
+# Aliases a page may show (see Book.english_title) or that have no language; the German ones are for search only.
+_SHOWN_LANGUAGE = BookTitleAlias.language.is_distinct_from("ger")
+
+
 class SearchService:
     def __init__(self, db: Session):
         self.db = db
@@ -210,8 +214,9 @@ class SearchService:
                     words = [func.bookvane_search_key(word) for word in _fuzzy_words(book)]
                     title_ids = select(Book.id).where(func.word_similarity(key, Book.title_key) >= FUZZY_FLOOR,
                                                       *(func.word_similarity(word, Book.title_key) >= FUZZY_FLOOR for word in words))
+                    # German titles are left out here: they made English typos find the wrong book ("Veriy" is Verity).
                     alias_ids = select(BookTitleAlias.book_id).where(
-                        func.word_similarity(key, BookTitleAlias.title_key) >= FUZZY_FLOOR,
+                        _SHOWN_LANGUAGE, func.word_similarity(key, BookTitleAlias.title_key) >= FUZZY_FLOOR,
                         *(func.word_similarity(word, BookTitleAlias.title_key) >= FUZZY_FLOOR for word in words))
                 else:
                     title_ids = select(Book.id).where(or_(Book.title_key == key, Book.title_key.like(key.concat("%")),
@@ -231,9 +236,11 @@ class SearchService:
                     author_ids = (select(book_authors.c.book_id).join(Author, Author.id == book_authors.c.author_id)
                                   .where(Author.name.ilike(pattern, escape="\\")))
                     query = query.where(Book.id.in_(union(title_ids, alias_ids, author_ids)))
-                    # A match on the book's own title ranks before one that only an alias gives, then authors.
-                    title_rank = case((by_title < 3, by_title), (Book.id.in_(alias_ids), 3), else_=4)
-                    self.match = case((by_title < 3, "title"), (Book.id.in_(alias_ids), "alias"), else_="author")
+                    # A match on the book's own title ranks before one that only an alias gives, then authors, then German titles:
+                    # those must never push down what an English search or an author's name finds.
+                    named_ids = alias_ids.where(_SHOWN_LANGUAGE)
+                    title_rank = case((by_title < 3, by_title), (Book.id.in_(named_ids), 3), (Book.id.in_(author_ids), 4), else_=5)
+                    self.match = case((by_title < 3, "title"), (Book.id.in_(named_ids), "alias"), (Book.id.in_(author_ids), "author"), else_="alias")
                 else:
                     query = query.where(Book.id.in_(found))
                     title_rank = by_title
